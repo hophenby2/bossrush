@@ -6,16 +6,8 @@ for k, v in pairs(lstg) do native[k] = v end
 local function expose(name, value) lstg[name] = value; _G[name] = value end
 local function empty() end
 
-local function points(a, b, c, d)
-    if type(a) ~= 'number' then
-        if type(b) ~= 'number' then return a.x, a.y, b.x, b.y end
-        return a.x, a.y, b, c
-    end
-    if type(c) ~= 'number' then return a, b, c.x, c.y end
-    return a, b, c, d
-end
-expose('Dist', function(...) return native.Dist(points(...)) end)
-expose('Angle', function(...) return native.Angle(points(...)) end)
+-- 在 Lapi 缓存 lstg 数学函数前安装 Sub 的 Lua 实现；Mac 共用此兼容入口。
+assert(loadstring(fu:getStringFromFile('game/android/sub_math.lua'), '@game/android/sub_math.lua'))()(expose)
 
 -- x 的 Sign 用 uint32 做 0*2-1，负号在64位Lua整数中变成4294967295。
 -- Int(0,1)消耗相同的一次随机数，先转为Lua有符号数再计算，所有Rand实例共用修正。

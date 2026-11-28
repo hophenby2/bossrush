@@ -175,17 +175,18 @@ function M.new(environment)
         return not not (rawget(o,'_dead') or go and (go._dead or go._native and IsValid and not IsValid(go._native)))
     end
     function C.as(o,kind) if C.is(o,kind) then return o end end
+    -- 递归初始化器不捕获单次创建的实例，避免每次 new 创建闭包并阻断调用方 JIT。
+    local function defaults(c,o)
+        local base=c.__base and C.env[c.__base]
+        if base and base.defaults then defaults(base,o) end
+        c.defaults(o)
+    end
     function C.new(kind,...)
         if C[kind] then return C[kind](...) end
         local class=assert(C.env[kind],'原作 C# 类型缺失：'..kind)
         if class.__new then return class.__new(...) end
         local o=setmetatable({__type=kind},class)
-        local function defaults(c)
-            local base=c.__base and C.env[c.__base]
-            if base and base.defaults then defaults(base) end
-            c.defaults(o)
-        end
-        defaults(class)
+        defaults(class,o)
         if class.ctor then class.ctor(o,...) end;return o
     end
     function C.initialize(o,values) for k,v in pairs(values) do o[k]=v end;return o end

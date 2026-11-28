@@ -3,8 +3,9 @@ local M={}
 local function hasMask(o)
     return o.active and o.maskOn and o.maskType and o.maskType>0 and o.halfw>0 and o.halfh>0
 end
-local function figure(c,o,project)
+local function figure(c,o,project,dx,dy)
     local x,y=project(o.x+c.offsetx,o.y+c.offsety)
+    x,y=x+(dx or 0),y+(dy or 0)
     local rotation=o.Circle and 0 or -(o.degree or 0)
     local ca,sa=cos(rotation),sin(rotation)
     local w,h=o.halfw*2/3,o.halfh*2/3
@@ -22,7 +23,7 @@ local function figure(c,o,project)
     end
     return edges
 end
-function M.layers(c,project)
+function M.layers(c,project,dx,dy)
     local sources={}
     for _,o in ipairs(c.emitters) do
         if o.kind=='cover' then
@@ -37,7 +38,7 @@ function M.layers(c,project)
     local result={}
     if #sources==0 then return result end
     for _,o in ipairs(sources) do
-        o.maskPolygon=figure(c,o,project)
+        o.maskPolygon=figure(c,o,project,dx,dy)
     end
     for _,s in ipairs(c.particles) do
         local layer=s.layerid

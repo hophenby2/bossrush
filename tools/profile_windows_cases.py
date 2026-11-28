@@ -41,6 +41,9 @@ def main():
     parser.add_argument('--jit-cache', action='store_true', help='隔离对照较大的 LuaJIT 轨迹缓存，不改弹幕参数')
     parser.add_argument('--jit-default', action='store_true', help='隔离对照 LuaJIT 官方默认缓存容量')
     parser.add_argument('--jit-off', action='store_true', help='仅隔离诊断：关闭JIT，与同卡同密度场景对照')
+    parser.add_argument('--disable-api', action='append', default=[], choices=[
+        'CopySourceTable','SyncSourceBulletGeometry','FindSourceTargetInList','CreateSourceTargetView',
+        'RenderSourceObjectImage'], help='仅隔离诊断：移除指定原生捷径，测量同一引擎上的 Lua 回退成本')
     parser.add_argument('--hp-fraction', type=float, help='仅隔离诊断：固定Boss血量比例，覆盖神德后段等低血量分支')
     parser.add_argument('--pool-probe', action='store_true', help='记录风神录弹槽扫描和各后端对象池计数')
     parser.add_argument('--no-state-pool', action='store_true', help='仅隔离诊断：关闭春雪/雪莲华状态表复用')

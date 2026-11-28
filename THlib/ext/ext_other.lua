@@ -50,10 +50,14 @@ function ext.DurationAchievement()
 end
 do
     local cheatKeyDown = false
-    local t, err = io.open("testing.lua", "r")
-    local now
+    -- 移动端的 APK 资源不可写；缺失文件检查还会经过原生目录枚举。
+    -- 控制台只读私有目录，ADB 可追加脚本，正常帧不再反复扫描 APK。
+    local consolePath = AndroidPlatform and not BossRushDesktop and "User/testing.lua" or "testing.lua"
+    local t, err = io.open(consolePath, "r")
+    local consoleRequested = t ~= nil
+    local now = 1
     if not err then
-        now = #t:read("*a") + 1
+        now = t:seek("end") + 1
         t:close()
         t = nil
     end
@@ -97,15 +101,23 @@ do
                 end
                 ext.FastMusic()
             end--快进
+        end
+        if DEBUG or consoleRequested then
             do
-                local testing = io.open("testing.lua", "r")
+                local testing = io.open(consolePath, "r")
                 if testing then
-                    local text = testing:read("*a")
-                    if string.match(text, "\n", now) then
-                        t = string.sub(text, now)
-                        now = #text + 1
-                        Print(t)
-                        load(t)()
+                    local size = testing:seek("end")
+                    if size < now - 1 then now = 1 end
+                    if size >= now then
+                        -- 仅读取新追加的命令，避免长脚本历史在每个游戏帧反复分配和扫描。
+                        testing:seek("set", now - 1)
+                        local text = testing:read("*a")
+                        local last = text:match(".*()\n")
+                        if last then
+                            now = now + last
+                            local chunk, message = loadstring(text:sub(1,last), "@" .. consolePath)
+                            assert(chunk,message)()
+                        end
                     end
                     testing:close()
                 end

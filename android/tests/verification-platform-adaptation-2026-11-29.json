@@ -1,0 +1,195 @@
+{
+  "date": "2026-11-29",
+  "scope": "按用户要求仅检查源码、Windows 本机夹具及 Android 交叉编译，未使用 ADB。不能据此声称手机帧率恢复。",
+  "object_dispatch": {
+    "scope": "本机 C++ 原始内核、实际线程池与实际任务分发对照；组件只记录调用次数，不是 Android 整帧实测",
+    "rows": [
+      {
+        "objects": 2000,
+        "before_us": 19.2178,
+        "after_us": 28.5825,
+        "before_tasks": 0,
+        "after_tasks": 0,
+        "frames": 400,
+        "exact_fields": true
+      },
+      {
+        "objects": 2047,
+        "before_us": 16.5725,
+        "after_us": 14.5053,
+        "before_tasks": 0,
+        "after_tasks": 0,
+        "frames": 400,
+        "exact_fields": true
+      },
+      {
+        "objects": 2048,
+        "before_us": 11.262,
+        "after_us": 15.0253,
+        "before_tasks": 1200,
+        "after_tasks": 0,
+        "frames": 400,
+        "exact_fields": true
+      },
+      {
+        "objects": 2200,
+        "before_us": 12.2453,
+        "after_us": 16.51,
+        "before_tasks": 1200,
+        "after_tasks": 0,
+        "frames": 400,
+        "exact_fields": true
+      },
+      {
+        "objects": 6000,
+        "before_us": 31.1015,
+        "after_us": 49.9483,
+        "before_tasks": 1200,
+        "after_tasks": 0,
+        "frames": 400,
+        "exact_fields": true
+      },
+      {
+        "objects": 9999,
+        "before_us": 46.7212,
+        "after_us": 86.3498,
+        "before_tasks": 1200,
+        "after_tasks": 0,
+        "frames": 400,
+        "exact_fields": true
+      },
+      {
+        "objects": 10000,
+        "before_us": 47.3802,
+        "after_us": 45.134,
+        "before_tasks": 1200,
+        "after_tasks": 1200,
+        "frames": 400,
+        "exact_fields": true
+      },
+      {
+        "objects": 16000,
+        "before_us": 69.4688,
+        "after_us": 70.0555,
+        "before_tasks": 1200,
+        "after_tasks": 1200,
+        "frames": 400,
+        "exact_fields": true
+      }
+    ],
+    "sha256": {
+      "frameworks/LSTG/Object/GameObjectPool.cpp": "63a996baecdc4560aecf74c7bd6fb546e0a01d45d6ee9cf5364a48e1c3e773ec",
+      "frameworks/LSTG/Object/GameObjectManager.cpp": "7338ae8ea139da765cef0e51e7eadeef9e0cb61acdcfe2168a7634f220e1d8a9",
+      "frameworks/LSTG/Util/Utility.cpp": "61f36cca33b96593adb9ff6a5faa4f31d608a609e8c62aefc80f6d2c5c951d8f",
+      "frameworks/Classes/XThreadPool.hpp": "01fee1bfb7d1c08ec60152d17461476061c3dadf4b5cfeca03cb83960b7eb8e7"
+    }
+  },
+  "math_microbenchmark": {
+    "scope": "本机 Windows x64 数学接口及弹幕逻辑桩对照，不是 Android 原生运行",
+    "old_median_ms": 23.0,
+    "new_median_ms": 10.0,
+    "sub_median_ms": 10.0,
+    "speedup": 2.3,
+    "angle_precision_error": 0.014418791883854
+  },
+  "math_runtime_number_modes": {
+    "upstream_version": "2.1.1794214635",
+    "arch": "x64",
+    "jit_options": {
+      "maxtrace": 8192,
+      "maxside": 1024,
+      "maxmcode": 16384
+    },
+    "rows": [
+      {
+        "number_mode": 1,
+        "math_backend": "native",
+        "update_ms": 0.604938,
+        "peak": 2002
+      },
+      {
+        "number_mode": 1,
+        "math_backend": "sub",
+        "update_ms": 0.642593,
+        "peak": 2002
+      },
+      {
+        "number_mode": 1,
+        "math_backend": "reference",
+        "update_ms": 0.633951,
+        "peak": 2002
+      },
+      {
+        "number_mode": 1,
+        "math_backend": "sub",
+        "update_ms": 0.717901,
+        "peak": 2002
+      },
+      {
+        "number_mode": 1,
+        "math_backend": "native",
+        "update_ms": 0.609259,
+        "peak": 2002
+      },
+      {
+        "number_mode": 1,
+        "math_backend": "reference",
+        "update_ms": 0.781481,
+        "peak": 2002
+      },
+      {
+        "number_mode": 2,
+        "math_backend": "native",
+        "update_ms": 0.624074,
+        "peak": 2002
+      },
+      {
+        "number_mode": 2,
+        "math_backend": "sub",
+        "update_ms": 0.696914,
+        "peak": 2002
+      },
+      {
+        "number_mode": 2,
+        "math_backend": "reference",
+        "update_ms": 0.812963,
+        "peak": 2002
+      },
+      {
+        "number_mode": 2,
+        "math_backend": "sub",
+        "update_ms": 0.780247,
+        "peak": 2002
+      },
+      {
+        "number_mode": 2,
+        "math_backend": "native",
+        "update_ms": 0.62284,
+        "peak": 2002
+      },
+      {
+        "number_mode": 2,
+        "math_backend": "reference",
+        "update_ms": 0.618519,
+        "peak": 2002
+      }
+    ],
+    "new_matches_sub_trajectory": true,
+    "single_dual_trajectory_equal": true,
+    "conclusion": "实际卡脚本未显示稳定的整体提速，数学微基准不代表全帧；数值模式未复现数量级变慢。"
+  },
+  "native_compile": {
+    "platform": "Android arm64-v8a",
+    "command": "cmake --build android/build/native-gfx --target cocos2dlua -j 8",
+    "passed": true
+  },
+  "patch_idempotence": true,
+  "source_sha256": {
+    "android/patch_engine.py": "f1e72c2ac62fc25bc7301796eec707720d5f0f8c2f6e6bbe22040db840f682d1",
+    "android/lua/sub_math.lua": "86b439b56deeb24ff1b33b7bf01cc3f4bb0de9e6c192124fc66e4bae906c5380",
+    "android/lua/compat.lua": "9f5f663709f3615b18aab0efdcde2017293acb24200d648702f10713f1095a8b",
+    "android/tests/check_object_update_dispatch.py": "3f3be67f54b559fdf128ea5015b777cbd55c808658dce4003c60fab7288fde29",
+    "android/tests/check_sub_math.lua": "7bd589dbe6c4930d60c22c79cb89d61c085f725581de8bb1308db00d57895f2d",
+    "tools/th39-tests/profile_math_backend.lua": "7bc75369af6685b8c046359a0fc1769457ee60ef557e122ba276b8e4a3f4f1c5"
+  }
+}

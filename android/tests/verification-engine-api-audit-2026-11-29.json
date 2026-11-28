@@ -1,0 +1,361 @@
+{
+  "日期": "2026-11-29",
+  "范围": "Windows Sub 原生隔离运行；用户要求停止 ADB 后未再访问手机。Windows 结果不能外推为 ARM64 实测。",
+  "Windows_LuaJIT": "2.1.1762868428",
+  "Android_LuaJIT": "2.1.1794214635",
+  "runs": [
+    {
+      "name": "sub-native",
+      "frames": 1800,
+      "measured_frames": "181-1800",
+      "error": null,
+      "inputs": {
+        "level": 37,
+        "card": 39005,
+        "machine": "original:reimu",
+        "shoot": true,
+        "fps": 1000,
+        "disable_api": [],
+        "sample": false,
+        "checkpoints": false
+      },
+      "metrics": {
+        "logic_ms": {
+          "mean": 6.572379506172896,
+          "p95": 9.8571000000014
+        },
+        "render_ms": {
+          "mean": 2.6814666460777667,
+          "p95": 3.9806999999996
+        },
+        "engine_total_ms": {
+          "mean": 9.68780012345679,
+          "p95": 14.2146
+        },
+        "engine_update_ms": {
+          "mean": 6.685759938271605,
+          "p95": 9.973
+        },
+        "engine_render_ms": {
+          "mean": 2.712616851851852,
+          "p95": 4.0164
+        }
+      },
+      "peak_bullets": 2133,
+      "cheat_false": true,
+      "jit_enabled": true,
+      "source_sha256": {
+        "LuaSTGSub.exe": "2aa7f55f1e6c86b3f84dca2c1375227415271a95836848bddfd2fec18836e8c8",
+        "mod/GAME/th37/background.lua": "713e62255668432b51e7859d420a93d57b337bee083033f984a359801acfd15b",
+        "mod/GAME/th37/source_mesh.lua": "9215cfd3e745897ccec15608dcd3c2fb64886d559cd2564bed0757ffc7a4dde5",
+        "mod/GAME/th39/runtime.lua": "2f9794e9bc1e7f1f4161baece14221f186892817e144002046be9189b3d25491",
+        "mod/GAME/ports/binding_index.lua": "f784c69023adea321c26465f271d5089c5e5af7f1291b34799b6c77a9743b06a",
+        "mod/GAME/ports/mhj/native_players/night_system.lua": "6d0c7c8c7e59cc80c4c717b93a6e5ed7badf3da78159207834281b2cd852afbb",
+        "mod/GAME/ports/mhj/native_players/night_barrage_view.lua": "2698a0df47ec589bbc7d178be1c026e80fa900b4a1d713b1abdb8acc759b0d09",
+        "THlib/lib/Lresources.lua": "d288119ad1aa0d672cb034b28cab444fab366728f56daca45b58ecef2f447357",
+        "mod/GAME/ports/source_csharp.lua": "7463648f2e634cbd423f0965904ca4f1ed9616d48cda88883ec9c4b2e0c2ea5f",
+        "launch.lua": "c6f32486498cbcab33079726fa2354a8694cc66adb172162b796afadb3621f87"
+      },
+      "raw_report_sha256": "77f845ea77385d0d30d28d0d15277ad2eeba3c91287a8522f4dc864e002edbd0"
+    },
+    {
+      "name": "sub-lua-fallback",
+      "frames": 1800,
+      "measured_frames": "181-1800",
+      "error": null,
+      "inputs": {
+        "level": 37,
+        "card": 39005,
+        "machine": "original:reimu",
+        "shoot": true,
+        "fps": 1000,
+        "disable_api": [
+          "RenderSourceObjectImage",
+          "CopySourceTable",
+          "SyncSourceBulletGeometry",
+          "FindSourceTargetInList",
+          "CreateSourceTargetView"
+        ],
+        "sample": false,
+        "checkpoints": false
+      },
+      "metrics": {
+        "logic_ms": {
+          "mean": 8.018592098765412,
+          "p95": 11.8793
+        },
+        "render_ms": {
+          "mean": 2.990556825200703,
+          "p95": 4.6949999999981
+        },
+        "engine_total_ms": {
+          "mean": 11.484368456790124,
+          "p95": 16.5842
+        },
+        "engine_update_ms": {
+          "mean": 8.128869012345678,
+          "p95": 11.9918
+        },
+        "engine_render_ms": {
+          "mean": 3.0214372839506174,
+          "p95": 4.733
+        }
+      },
+      "peak_bullets": 2133,
+      "cheat_false": true,
+      "jit_enabled": true,
+      "source_sha256": {
+        "LuaSTGSub.exe": "2aa7f55f1e6c86b3f84dca2c1375227415271a95836848bddfd2fec18836e8c8",
+        "mod/GAME/th37/background.lua": "713e62255668432b51e7859d420a93d57b337bee083033f984a359801acfd15b",
+        "mod/GAME/th37/source_mesh.lua": "9215cfd3e745897ccec15608dcd3c2fb64886d559cd2564bed0757ffc7a4dde5",
+        "mod/GAME/th39/runtime.lua": "2f9794e9bc1e7f1f4161baece14221f186892817e144002046be9189b3d25491",
+        "mod/GAME/ports/binding_index.lua": "f784c69023adea321c26465f271d5089c5e5af7f1291b34799b6c77a9743b06a",
+        "mod/GAME/ports/mhj/native_players/night_system.lua": "6d0c7c8c7e59cc80c4c717b93a6e5ed7badf3da78159207834281b2cd852afbb",
+        "mod/GAME/ports/mhj/native_players/night_barrage_view.lua": "2698a0df47ec589bbc7d178be1c026e80fa900b4a1d713b1abdb8acc759b0d09",
+        "THlib/lib/Lresources.lua": "d288119ad1aa0d672cb034b28cab444fab366728f56daca45b58ecef2f447357",
+        "mod/GAME/ports/source_csharp.lua": "7463648f2e634cbd423f0965904ca4f1ed9616d48cda88883ec9c4b2e0c2ea5f",
+        "launch.lua": "c6f32486498cbcab33079726fa2354a8694cc66adb172162b796afadb3621f87"
+      },
+      "raw_report_sha256": "c75e172318f716fc0915b8773d8941df1484dd73f367837b6a8db2446a818520",
+      "same_bullet_counts_by_stage_frame": true,
+      "compared_stage_frames": 1678
+    },
+    {
+      "name": "sub-api-gaps",
+      "frames": 1800,
+      "measured_frames": "181-1800",
+      "error": null,
+      "inputs": {
+        "level": 37,
+        "card": 39005,
+        "machine": "original:reimu",
+        "shoot": true,
+        "fps": 1000,
+        "disable_api": [
+          "RenderSourceObjectImage",
+          "CopySourceTable",
+          "FindSourceTargetInList",
+          "CreateSourceTargetView"
+        ],
+        "sample": false,
+        "checkpoints": false
+      },
+      "metrics": {
+        "logic_ms": {
+          "mean": 7.39511432098762,
+          "p95": 10.924199999998
+        },
+        "render_ms": {
+          "mean": 2.856508956145699,
+          "p95": 4.1381999999999
+        },
+        "engine_total_ms": {
+          "mean": 10.69028537037037,
+          "p95": 15.1991
+        },
+        "engine_update_ms": {
+          "mean": 7.507888518518518,
+          "p95": 11.0465
+        },
+        "engine_render_ms": {
+          "mean": 2.8849192592592594,
+          "p95": 4.1687
+        }
+      },
+      "peak_bullets": 2133,
+      "cheat_false": true,
+      "jit_enabled": true,
+      "source_sha256": {
+        "LuaSTGSub.exe": "2aa7f55f1e6c86b3f84dca2c1375227415271a95836848bddfd2fec18836e8c8",
+        "mod/GAME/th37/background.lua": "713e62255668432b51e7859d420a93d57b337bee083033f984a359801acfd15b",
+        "mod/GAME/th37/source_mesh.lua": "9215cfd3e745897ccec15608dcd3c2fb64886d559cd2564bed0757ffc7a4dde5",
+        "mod/GAME/th39/runtime.lua": "2f9794e9bc1e7f1f4161baece14221f186892817e144002046be9189b3d25491",
+        "mod/GAME/ports/binding_index.lua": "f784c69023adea321c26465f271d5089c5e5af7f1291b34799b6c77a9743b06a",
+        "mod/GAME/ports/mhj/native_players/night_system.lua": "6d0c7c8c7e59cc80c4c717b93a6e5ed7badf3da78159207834281b2cd852afbb",
+        "mod/GAME/ports/mhj/native_players/night_barrage_view.lua": "2698a0df47ec589bbc7d178be1c026e80fa900b4a1d713b1abdb8acc759b0d09",
+        "THlib/lib/Lresources.lua": "d288119ad1aa0d672cb034b28cab444fab366728f56daca45b58ecef2f447357",
+        "mod/GAME/ports/source_csharp.lua": "7463648f2e634cbd423f0965904ca4f1ed9616d48cda88883ec9c4b2e0c2ea5f",
+        "launch.lua": "c6f32486498cbcab33079726fa2354a8694cc66adb172162b796afadb3621f87"
+      },
+      "raw_report_sha256": "c630115ded0ffda3840fa5255ae242657bf76366105d387664a82e080ad4b28b",
+      "same_bullet_counts_by_stage_frame": true,
+      "compared_stage_frames": 1678
+    },
+    {
+      "name": "sub-without-copy",
+      "frames": 1800,
+      "measured_frames": "181-1800",
+      "error": null,
+      "inputs": {
+        "level": 37,
+        "card": 39005,
+        "machine": "original:reimu",
+        "shoot": true,
+        "fps": 1000,
+        "disable_api": [
+          "CopySourceTable"
+        ],
+        "sample": false,
+        "checkpoints": false
+      },
+      "metrics": {
+        "logic_ms": {
+          "mean": 6.413495555555607,
+          "p95": 9.9727999999999
+        },
+        "render_ms": {
+          "mean": 2.7107086473131274,
+          "p95": 4.5582000000053
+        },
+        "engine_total_ms": {
+          "mean": 9.537926296296297,
+          "p95": 15.1475
+        },
+        "engine_update_ms": {
+          "mean": 6.528453148148148,
+          "p95": 10.1024
+        },
+        "engine_render_ms": {
+          "mean": 2.742161975308642,
+          "p95": 4.6085
+        }
+      },
+      "peak_bullets": 2133,
+      "cheat_false": true,
+      "jit_enabled": true,
+      "source_sha256": {
+        "LuaSTGSub.exe": "2aa7f55f1e6c86b3f84dca2c1375227415271a95836848bddfd2fec18836e8c8",
+        "mod/GAME/th37/background.lua": "713e62255668432b51e7859d420a93d57b337bee083033f984a359801acfd15b",
+        "mod/GAME/th37/source_mesh.lua": "9215cfd3e745897ccec15608dcd3c2fb64886d559cd2564bed0757ffc7a4dde5",
+        "mod/GAME/th39/runtime.lua": "2f9794e9bc1e7f1f4161baece14221f186892817e144002046be9189b3d25491",
+        "mod/GAME/ports/binding_index.lua": "f784c69023adea321c26465f271d5089c5e5af7f1291b34799b6c77a9743b06a",
+        "mod/GAME/ports/mhj/native_players/night_system.lua": "6d0c7c8c7e59cc80c4c717b93a6e5ed7badf3da78159207834281b2cd852afbb",
+        "mod/GAME/ports/mhj/native_players/night_barrage_view.lua": "2698a0df47ec589bbc7d178be1c026e80fa900b4a1d713b1abdb8acc759b0d09",
+        "THlib/lib/Lresources.lua": "d288119ad1aa0d672cb034b28cab444fab366728f56daca45b58ecef2f447357",
+        "mod/GAME/ports/source_csharp.lua": "7463648f2e634cbd423f0965904ca4f1ed9616d48cda88883ec9c4b2e0c2ea5f",
+        "launch.lua": "c6f32486498cbcab33079726fa2354a8694cc66adb172162b796afadb3621f87"
+      },
+      "raw_report_sha256": "e23a670470d7e8ef430ce0469cd64b77b2f013010d3ef2201f14c293d1da564e",
+      "same_bullet_counts_by_stage_frame": true,
+      "compared_stage_frames": 1678
+    },
+    {
+      "name": "sub-without-draw",
+      "frames": 1800,
+      "measured_frames": "181-1800",
+      "error": null,
+      "inputs": {
+        "level": 37,
+        "card": 39005,
+        "machine": "original:reimu",
+        "shoot": true,
+        "fps": 1000,
+        "disable_api": [
+          "RenderSourceObjectImage"
+        ],
+        "sample": false,
+        "checkpoints": false
+      },
+      "metrics": {
+        "logic_ms": {
+          "mean": 6.32395703703706,
+          "p95": 9.4607999999994
+        },
+        "render_ms": {
+          "mean": 2.8778953057442305,
+          "p95": 4.630199999994
+        },
+        "engine_total_ms": {
+          "mean": 9.609312654320988,
+          "p95": 14.2444
+        },
+        "engine_update_ms": {
+          "mean": 6.439564197530864,
+          "p95": 9.5763
+        },
+        "engine_render_ms": {
+          "mean": 2.9060066049382716,
+          "p95": 4.66
+        }
+      },
+      "peak_bullets": 2133,
+      "cheat_false": true,
+      "jit_enabled": true,
+      "source_sha256": {
+        "LuaSTGSub.exe": "2aa7f55f1e6c86b3f84dca2c1375227415271a95836848bddfd2fec18836e8c8",
+        "mod/GAME/th37/background.lua": "713e62255668432b51e7859d420a93d57b337bee083033f984a359801acfd15b",
+        "mod/GAME/th37/source_mesh.lua": "9215cfd3e745897ccec15608dcd3c2fb64886d559cd2564bed0757ffc7a4dde5",
+        "mod/GAME/th39/runtime.lua": "2f9794e9bc1e7f1f4161baece14221f186892817e144002046be9189b3d25491",
+        "mod/GAME/ports/binding_index.lua": "f784c69023adea321c26465f271d5089c5e5af7f1291b34799b6c77a9743b06a",
+        "mod/GAME/ports/mhj/native_players/night_system.lua": "6d0c7c8c7e59cc80c4c717b93a6e5ed7badf3da78159207834281b2cd852afbb",
+        "mod/GAME/ports/mhj/native_players/night_barrage_view.lua": "2698a0df47ec589bbc7d178be1c026e80fa900b4a1d713b1abdb8acc759b0d09",
+        "THlib/lib/Lresources.lua": "d288119ad1aa0d672cb034b28cab444fab366728f56daca45b58ecef2f447357",
+        "mod/GAME/ports/source_csharp.lua": "7463648f2e634cbd423f0965904ca4f1ed9616d48cda88883ec9c4b2e0c2ea5f",
+        "launch.lua": "c6f32486498cbcab33079726fa2354a8694cc66adb172162b796afadb3621f87"
+      },
+      "raw_report_sha256": "2614722a4c29184e43d16bb46b5402e4929876a3b40966ab894882593356a87e",
+      "same_bullet_counts_by_stage_frame": true,
+      "compared_stage_frames": 1678
+    },
+    {
+      "name": "sub-without-target",
+      "frames": 1800,
+      "measured_frames": "181-1800",
+      "error": null,
+      "inputs": {
+        "level": 37,
+        "card": 39005,
+        "machine": "original:reimu",
+        "shoot": true,
+        "fps": 1000,
+        "disable_api": [
+          "FindSourceTargetInList",
+          "CreateSourceTargetView"
+        ],
+        "sample": false,
+        "checkpoints": false
+      },
+      "metrics": {
+        "logic_ms": {
+          "mean": 7.166137716049407,
+          "p95": 10.687399999998
+        },
+        "render_ms": {
+          "mean": 2.5585108709079223,
+          "p95": 4.0426999999994
+        },
+        "engine_total_ms": {
+          "mean": 10.140725432098765,
+          "p95": 15.0565
+        },
+        "engine_update_ms": {
+          "mean": 7.282852901234568,
+          "p95": 10.8148
+        },
+        "engine_render_ms": {
+          "mean": 2.587352345679012,
+          "p95": 4.081
+        }
+      },
+      "peak_bullets": 2133,
+      "cheat_false": true,
+      "jit_enabled": true,
+      "source_sha256": {
+        "LuaSTGSub.exe": "2aa7f55f1e6c86b3f84dca2c1375227415271a95836848bddfd2fec18836e8c8",
+        "mod/GAME/th37/background.lua": "713e62255668432b51e7859d420a93d57b337bee083033f984a359801acfd15b",
+        "mod/GAME/th37/source_mesh.lua": "9215cfd3e745897ccec15608dcd3c2fb64886d559cd2564bed0757ffc7a4dde5",
+        "mod/GAME/th39/runtime.lua": "2f9794e9bc1e7f1f4161baece14221f186892817e144002046be9189b3d25491",
+        "mod/GAME/ports/binding_index.lua": "f784c69023adea321c26465f271d5089c5e5af7f1291b34799b6c77a9743b06a",
+        "mod/GAME/ports/mhj/native_players/night_system.lua": "6d0c7c8c7e59cc80c4c717b93a6e5ed7badf3da78159207834281b2cd852afbb",
+        "mod/GAME/ports/mhj/native_players/night_barrage_view.lua": "2698a0df47ec589bbc7d178be1c026e80fa900b4a1d713b1abdb8acc759b0d09",
+        "THlib/lib/Lresources.lua": "d288119ad1aa0d672cb034b28cab444fab366728f56daca45b58ecef2f447357",
+        "mod/GAME/ports/source_csharp.lua": "7463648f2e634cbd423f0965904ca4f1ed9616d48cda88883ec9c4b2e0c2ea5f",
+        "launch.lua": "c6f32486498cbcab33079726fa2354a8694cc66adb172162b796afadb3621f87"
+      },
+      "raw_report_sha256": "4d7e7492bf839e7c6414b6e5cf3bb59c78d9bed5d5e8a4320b31b69ba0c94588",
+      "same_bullet_counts_by_stage_frame": true,
+      "compared_stage_frames": 1678
+    }
+  ],
+  "结论边界": "单项关闭目标查询显示约0.45ms整帧均值差异；对象绘制主要改变提交开销。均为单次Windows对照，未证明Android根因或60fps修复。未改变LuaJIT锁定版本。"
+}

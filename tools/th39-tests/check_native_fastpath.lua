@@ -4,11 +4,13 @@ local f=assert(io.open('tools/check_stage.lua'));local source=f:read('*a');f:clo
 assert(loadstring(source:sub(1,assert(source:find('if path == "--all" then',1,true))-1)))()
 dofile('THlib/lib/Ltask.lua')
 local original={Render=Render,SetImageState=SetImageState,FindResSprite=FindResSprite,
-    CheckRes=CheckRes,LoadImage=LoadImage,project=lstg.AndroidProjectBullet,draw=lstg.AndroidRenderSprite}
+    CheckRes=CheckRes,LoadImage=LoadImage,project=lstg.AndroidProjectBullet,draw=lstg.AndroidRenderSprite,
+    objectDraw=lstg.AndroidRenderObjectSprite,generation=lstg.ResourceGeneration}
 local function clone(t) local out={};for k,v in pairs(t) do out[k]=v end;return out end
 local function run(fast)
     local rows,draws,colors={}, {},{}
-    local projects,states,finds=0,0,0
+    local projects,states,finds,objectDraws=0,0,0,0
+    lstg.ResourceGeneration=0
     SetImageState=function(img,blend,a,r,g,b) states=states+1;colors[img]={blend,a,r,g,b} end
     Render=function(img,x,y,rot,hs,vs)
         local c=assert(colors[img]);draws[#draws+1]={img,x,y,rot,hs,vs,unpack(c)}
@@ -20,6 +22,10 @@ local function run(fast)
     lstg.AndroidRenderSprite=fast and function(resource,blend,x,y,rot,hs,vs,a,r,g,b)
         assert(resource.generation==(images[resource.img] or 0),'绘制使用了已释放的资源')
         draws[#draws+1]={resource.img,x,y,rot,hs,vs,blend,a,r,g,b}
+    end or nil
+    lstg.AndroidRenderObjectSprite=fast=='object' and function(resource,obj,blend,a,r,g,b,hs,vs)
+        objectDraws=objectDraws+1
+        lstg.AndroidRenderSprite(resource,blend,obj.x,obj.y,obj.rot,hs or obj.hscale,vs or obj.vscale,a,r,g,b)
     end or nil
     lstg.AndroidProjectBullet=fast and function(b,img,x,y,rot,hs,vs,a,bb,layer,group,colli)
         assert(img==nil,'属性投影意外更换图像')
@@ -45,6 +51,7 @@ local function run(fast)
         rows[tick]=row;b.class.render(b)
     end
     if fast then assert(projects==81 and states==0,'未合并属性/顶点色提交') end
+    if fast=='object' then assert(objectDraws==#draws and objectDraws>15,'弹雾或普通弹仍逐项读取原生属性') end
 
     -- 同一场景资源可复用句柄；退出后重新创建同名图片必须取得新句柄。
     local present={}
@@ -62,7 +69,8 @@ local function run(fast)
     local last=draws[#draws];assert(last,'背景没有实际绘制')
     local previous=finds;R.drawBackground(effect,1,0,0)
     if fast then assert(finds==previous,'每帧重复查找同一图像') end
-    present[last[1]]=nil;R.drawBackground(effect,1,0,0)
+    present[last[1]]=nil;lstg.ResourceGeneration=lstg.ResourceGeneration+1
+    R.drawBackground(effect,1,0,0)
     if fast then assert(finds==previous+1,'重建后没有更新图像句柄') end
     CheckRes,LoadImage=original.CheckRes,original.LoadImage
     R.clear(c)
@@ -70,14 +78,19 @@ local function run(fast)
 end
 local slow,slowDraw=run(false)
 local fast,fastDraw=run(true)
+local objects,objectDraw=run('object')
 for i,row in ipairs(slow) do for key,value in pairs(row) do
     assert(fast[i][key]==value,'投影属性不一致：'..i..'/'..key)
+    assert(objects[i][key]==value,'对象绘制路径改变了投影属性：'..i..'/'..key)
 end end
 assert(#slowDraw==#fastDraw,'绘制数量不一致')
+assert(#slowDraw==#objectDraw,'对象绘制数量不一致')
 for i,row in ipairs(slowDraw) do for k,value in ipairs(row) do
     assert(fastDraw[i][k]==value,'绘制参数不一致：'..i..'/'..k)
+    assert(objectDraw[i][k]==value,'对象绘制参数不一致：'..i..'/'..k)
 end end
 Render,SetImageState,FindResSprite=original.Render,original.SetImageState,original.FindResSprite
 CheckRes,LoadImage=original.CheckRes,original.LoadImage
 lstg.AndroidProjectBullet,lstg.AndroidRenderSprite=original.project,original.draw
-print('PASS 永夜批量属性投影、普通弹/弹雾/背景绘制参数、颜色隔离与资源重建')
+lstg.AndroidRenderObjectSprite,lstg.ResourceGeneration=original.objectDraw,original.generation
+print('PASS 永夜批量属性投影、原生对象/普通弹/弹雾/背景绘制参数、颜色隔离与资源重建')

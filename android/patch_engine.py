@@ -627,6 +627,7 @@ header=manager_header.read_text(encoding='utf-8-sig')
 extensions=(
     'const std::set<GameObject*, less_obj>& androidCollisionGroup(size_t group) const { return colliList[group]; }',
     'void androidZeroVelocity(GameObject* p) { pool.vx[p->id]=0;pool.vy[p->id]=0; }',
+    'void androidSpriteTransform(GameObject* p, lua_Number& x, lua_Number& y, lua_Number& rotation, lua_Number& sx, lua_Number& sy) const { const auto i=p->id;x=pool.x[i];y=pool.y[i];rotation=pool.rot[i]*LRAD2DEGREE_D;sx=pool.hscale[i];sy=pool.vscale[i]; }',
 )
 for declaration in extensions:
     header=re.sub(r'^[ \t]*'+re.escape(declaration)+r'[ \t]*\n','',header,flags=re.M)
@@ -687,6 +688,13 @@ replace(manager, '''\t\t\tconst auto size = to_colli_lhs.size();
             }
             auto dat_l = to_colli_lhs.data();''')
 # 这些内部任务只处理独立对象/顶点。少量或零元素直接执行，避免创建三份空 future。
+# DoFrame 直接调用分段更新，曾绕过 GameObjectPool.update() 的 10000 对象串行门槛。
+# 这里沿用对象池原有策略，避免两千粒普通弹就逐帧唤醒三名工作线程并等待 future。
+replace(manager, '''\tif (LTHP.empty())
+\t{
+\t\tpool.update(0, pool.size());''', '''\tif (pool.size() < 10000 || LTHP.empty())
+\t{
+\t\tpool.update(0, pool.size());''')
 replace('frameworks/LSTG/Util/Utility.cpp', '''void lstg::deployThreadTaskAndWait(size_t taskSize, size_t nSlice, const std::function<void(int, int, int)>& task)
 {
 \tconst auto nThr = nSlice;''', '''void lstg::deployThreadTaskAndWait(size_t taskSize, size_t nSlice, const std::function<void(int, int, int)>& task)

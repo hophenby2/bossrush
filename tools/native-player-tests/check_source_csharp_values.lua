@@ -47,4 +47,16 @@ local dictionary=C.Dictionary();dictionary:Add('a',1);dictionary:Add('b',2);dict
 dictionary:Remove('b');observed={}
 for i,pair in C.each(dictionary) do observed[#observed+1]=i..pair.Key..pair.Value end
 assert(table.concat(observed,',')=='0a1,2c3','字典删除空位或 KeyValue 值语义改变')
-print(('单精度边界与 20000 组位模式、矩形值语义通过；解释执行 100000 次转换增量 %.2f KB'):format(allocated))
+-- 递归初始化保持基类到子类的顺序，重入创建不能串用实例或丢失构造参数。
+local order={}
+C.env.ValueBase={defaults=function(o) o.values={};order[#order+1]='base' end}
+C.env.ValueChild={__base='ValueBase',defaults=function(o)
+    order[#order+1]='child';o.values[1]=7
+    if not o.nested then o.nested=C.new('ValueBase') end
+end,ctor=function(o,...) o.argCount=select('#',...);o.args={...} end}
+local first=C.new('ValueChild',1,nil,3)
+local second=C.new('ValueChild',4)
+assert(table.concat(order,',')=='base,child,base,base,child,base','继承初始化或重入顺序改变')
+assert(first.values~=second.values and first.values~=first.nested.values,'初始化串用了实例')
+assert(first.argCount==3 and first.args[1]==1 and first.args[3]==3 and second.argCount==1,'构造参数改变')
+print(('单精度边界与 20000 组位模式、矩形/继承初始化/重入值语义通过；解释执行 100000 次转换增量 %.2f KB'):format(allocated))

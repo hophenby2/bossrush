@@ -406,6 +406,32 @@ LUA_REGISTER_FUNC_DEF(lstg, AndroidRenderSprite) {
     return 0;
 }
 
+// 保持 AndroidRenderSprite 的精度转换、顶点色与提交顺序，直接从对象池读取几何。
+// 弹雾可以覆盖缩放；普通弹不再经 Lua 逐项读取原生属性后传回绘制接口。
+LUA_REGISTER_FUNC_DEF(lstg, AndroidRenderObjectSprite) {
+    auto* resource = lua::toResSprite(L, 1);
+    if (!resource) return luaL_error(L, "找不到弹体图像资源");
+    GameObject* object = nullptr;
+    if (!lua::luaval_to_GameObject(L, 2, &object) || !object)
+        return luaL_error(L, "无效的绘制弹体");
+    auto* mode = RenderMode::getByName(luaL_checkstring(L, 3));
+    if (!mode) return luaL_error(L, "找不到弹体混合模式");
+    lua_Number x, y, rotation, hs, vs;
+    LPOOL.androidSpriteTransform(object, x, y, rotation, hs, vs);
+    if (!lua_isnoneornil(L, 8)) hs = luaL_checknumber(L, 8);
+    if (!lua_isnoneornil(L, 9)) vs = luaL_checknumber(L, 9);
+    const float factor = LPOOL.getImageScale();
+    const float sx = hs*factor, sy = vs*factor;
+    const cocos2d::Color4B color(luaL_checkinteger(L, 5), luaL_checkinteger(L, 6),
+        luaL_checkinteger(L, 7), luaL_checkinteger(L, 4));
+    auto quad = resource->getVertex();
+    quad.tl.colors = quad.tr.colors = quad.bl.colors = quad.br.colors = color;
+    auto* renderer = XRenderer::getInstance();
+    renderer->updateRenderMode(mode);
+    renderer->render(resource->getSprite(), &quad, (float)x, (float)y, (float)rotation, sx, sy, 0.5f);
+    return 0;
+}
+
 LUA_REGISTER_FUNC_DEF(lstg, GetSuperPause) { lua_pushinteger(L, androidSuperPause); return 1; }
 LUA_REGISTER_FUNC_DEF(lstg, GetCurrentSuperPause) { lua_pushinteger(L, androidCurrentSuperPause); return 1; }
 LUA_REGISTER_FUNC_DEF(lstg, SetSuperPause) { androidSuperPause = luaL_checkinteger(L, 1); return 0; }

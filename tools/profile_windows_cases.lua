@@ -7,6 +7,11 @@ local function captureAt(clock)
 end
 -- JSON null 代表未指定选项，不能把 cjson.null 当成机体 ID 或关卡编号传给正式入口。
 for key,value in pairs(config) do if value==cjson.null then config[key]=nil end end
+-- 在正式模块捕获原生函数前切换分支；只影响隔离进程，保留原攻击数据与 Lua 回退语义。
+for _,name in ipairs(config.disable_api or {}) do
+    assert(type(lstg[name])=='function','待对照的原生接口不存在：'..name)
+    lstg[name],_G[name]=nil,nil
+end
 local result={case=config.case,frames={},stacks={}}
 local finished,active=false,false
 local watch=lstg.StopWatch()

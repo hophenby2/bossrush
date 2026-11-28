@@ -427,15 +427,17 @@ local function loadTexture(key)
     end
     return name
 end
+local function createSprite(name,key,x,y,w,h,cx,cy)
+    local tex=loadTexture(key)
+    globalResource(function()
+        LoadImage(name,tex,x,y,w,h)
+        SetImageCenter(name,cx,cy)
+    end)
+    R.assets[name]=true
+end
 function R.sprite(name,key,x,y,w,h,cx,cy)
-    if not R.assets[name] then
-        local tex=loadTexture(key)
-        globalResource(function()
-            LoadImage(name,tex,x,y,w,h)
-            SetImageCenter(name,cx,cy)
-        end)
-        R.assets[name]=true
-    end
+    -- 资源创建闭包只留在冷路径；缓存命中不再经过 LuaJIT 不支持的 UCLO 指令。
+    if not R.assets[name] then createSprite(name,key,x,y,w,h,cx,cy) end
     return name
 end
 local function profile(p,index)
@@ -489,15 +491,18 @@ local function texture(s)
     end
     return R.sprite(name,key,x,y,p[3],p[4],p[5],p[6]),tex,x,y,p
 end
+local function spriteResource(s,img)
+    local owner=s.controller.resources or s.controller
+    local sprites=owner.drawSprites
+    if not sprites then sprites={};owner.drawSprites=sprites end
+    local resource=sprites[img]
+    if not resource then resource=assert(FindResSprite(img));sprites[img]=resource end
+    return resource
+end
 local function drawSprite(s,img,x,y,rot,hs,vs,blend,a,r,g,b)
     if lstg.AndroidRenderSprite and FindResSprite then
         -- 直接提交本次顶点色，沿用引擎有序批处理，不创建 Color 或改写共享图像状态。
-        local owner=s.controller.resources or s.controller
-        local sprites=owner.drawSprites
-        if not sprites then sprites={};owner.drawSprites=sprites end
-        local resource=sprites[img]
-        if not resource then resource=assert(FindResSprite(img));sprites[img]=resource end
-        lstg.AndroidRenderSprite(resource,blend,x,y,rot,hs,vs,a,r,g,b)
+        lstg.AndroidRenderSprite(spriteResource(s,img),blend,x,y,rot,hs,vs,a,r,g,b)
     else
         SetImageState(img,blend,a,r,g,b)
         Render(img,x,y,rot,hs,vs)
@@ -704,12 +709,18 @@ R.classes.projectile=Class(bullet,{
         local s=b.mhj
         if s.Mist and s.age<=15 then
             local img,_,_,_,_,hs,vs=birthTexture(s)
-            drawSprite(s,img,b.x,b.y,b.rot,hs,vs,b._blend,b._a,b._r,b._g,b._b)
+            if lstg.AndroidRenderObjectSprite and FindResSprite then
+                lstg.AndroidRenderObjectSprite(spriteResource(s,img),b,b._blend,b._a,b._r,b._g,b._b,hs,vs)
+            else
+                drawSprite(s,img,b.x,b.y,b.rot,hs,vs,b._blend,b._a,b._r,b._g,b._b)
+            end
             return
         end
         local img=texture(s)
         if s.renderImage~=img then b.img=img;s.renderImage=img end
-        if RenderSourceObjectImage then RenderSourceObjectImage(img,b,b._blend,b._a,b._r,b._g,b._b)
+        if lstg.AndroidRenderObjectSprite and FindResSprite then
+            lstg.AndroidRenderObjectSprite(spriteResource(s,img),b,b._blend,b._a,b._r,b._g,b._b)
+        elseif RenderSourceObjectImage then RenderSourceObjectImage(img,b,b._blend,b._a,b._r,b._g,b._b)
         else
             drawSprite(s,img,b.x,b.y,b.rot,b.hscale,b.vscale,b._blend,b._a,b._r,b._g,b._b)
         end
@@ -1335,6 +1346,10 @@ local function backgroundVisible(s,p,x,y,rot,hs,vs,w,scale)
     local hx,hy=(abs(ca*hs)*p[3]+abs(sa*vs)*p[4])/2,(abs(sa*hs)*p[3]+abs(ca*vs)*p[4])/2
     return cx+hx>=w.l-.01 and cx-hx<=w.r+.01 and cy+hy>=w.b-.01 and cy-hy<=w.t+.01
 end
+local function maskVertex(px,py,x,y,u,v,shape,hs,vs,ca,sa,color)
+    local dx,dy=(px-shape[5])*hs,(shape[6]-py)*vs
+    return {x+dx*ca-dy*sa,y+dx*sa+dy*ca,.5,u+px,v+py,color}
+end
 function R.drawBackground(c,opacity,dx,dy)
     local list=c.drawList
     -- 运动与透明度不改变这里的排序键，只在成员或排序键变化时重排。
@@ -1375,11 +1390,8 @@ function R.drawBackground(c,opacity,dx,dy)
         for i=#list,count+1,-1 do list[i]=nil end
         c.drawDirty=false;c.drawOrder=c.pattern.order
     end
-    local function project(x,y)
-        local px,py=projectBullet(x,y)
-        return px+(dx or 0),py+(dy or 0)
-    end
-    local masks=Mask.layers(c,project)
+    -- 投影和遮罩顶点不再逐帧创建闭包，使无遮罩的粒子绘制循环可以由 JIT 编译。
+    local masks=Mask.layers(c,projectBullet,dx,dy)
     local world=lstg.world
     local offset=lstg.worldoffset
     if offset then
@@ -1396,7 +1408,8 @@ function R.drawBackground(c,opacity,dx,dy)
             local light=rgb[4] or 1
             local a,r,g,b=min(255,alpha*255),s.colorR or 255,s.colorG or 255,s.colorB or 255
             r,g,b=min(255,r*rgb[1]*light/255),min(255,g*rgb[2]*light/255),min(255,b*rgb[3]*light/255)
-            local x,y=project(s.fx,s.fy)
+            local x,y=projectBullet(s.fx,s.fy)
+            x,y=x+(dx or 0),y+(dy or 0)
             local rot=-((s.Withspeedd and math.deg(math.atan2(s.my or 0,s.mx or 0)) or s.head or 0)+90)
             local hs,vs=s.wscale*SCALE,s.hscale*SCALE
             local img,tex,u,v,shape
@@ -1412,11 +1425,11 @@ function R.drawBackground(c,opacity,dx,dy)
                     local color=Color(a,r,g,b)
                     local ca,sa=cos(rot),sin(rot)
                     local w,h=shape[3],shape[4]
-                    local function vertex(px,py)
-                        local dx,dy=(px-shape[5])*hs,(shape[6]-py)*vs
-                        return {x+dx*ca-dy*sa,y+dx*sa+dy*ca,.5,u+px,v+py,color}
-                    end
-                    Mask.draw(layerMasks,tex,blend,{vertex(0,0),vertex(w,0),vertex(w,h),vertex(0,h)})
+                    Mask.draw(layerMasks,tex,blend,{
+                        maskVertex(0,0,x,y,u,v,shape,hs,vs,ca,sa,color),
+                        maskVertex(w,0,x,y,u,v,shape,hs,vs,ca,sa,color),
+                        maskVertex(w,h,x,y,u,v,shape,hs,vs,ca,sa,color),
+                        maskVertex(0,h,x,y,u,v,shape,hs,vs,ca,sa,color)})
                 else
                     drawSprite(s,img,x,y,rot,hs,vs,blend,a,r,g,b)
                 end

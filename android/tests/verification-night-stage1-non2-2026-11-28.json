@@ -1,0 +1,339 @@
+{
+  "date": "2026-11-28",
+  "device": {
+    "model": "PKR110",
+    "soc": "SM8750",
+    "android": "16",
+    "abi": "arm64-v8a",
+    "emulator": false
+  },
+  "installed_version": "2026.11.28.4",
+  "release_source_commit": "29b4a103d80a583a713a9003a3b5cdf4269ac720",
+  "local_fix": "THlib/ext/ext_other.lua私有控制台；诊断APK保存在隔离目录，未覆盖正式交付包",
+  "scenario": {
+    "level": 37,
+    "card": 39005,
+    "name": "幕华祭永夜篇一面关底二非",
+    "machine": "original:reimu",
+    "shoot": true,
+    "hold_boss_hp": true,
+    "cheat": false,
+    "player_protect": 120,
+    "normal_jit_options_unchanged": true
+  },
+  "rounds": {
+    "baseline-long1b": {
+      "frames": 1800,
+      "warm_window": [
+        181,
+        1800
+      ],
+      "logic_mean_ms": 9.9689,
+      "logic_p95_ms": 14.6458,
+      "render_mean_ms": 3.8727,
+      "legacy_console_mean_ms": 1.6979,
+      "peak_bullets": 2137,
+      "peak_lua_kb": 397781.65722656,
+      "cheat": false,
+      "pool": {
+        "reused": 104531,
+        "returned": 104761,
+        "bodyCreated": 6918,
+        "bodyReused": 104447,
+        "created": 3126,
+        "available": 1041,
+        "bodyAvailable": 205,
+        "peakPending": 4,
+        "pending": 3
+      },
+      "overflow": 0,
+      "jit_mcode": {
+        "os_failures": 0,
+        "outside_range": 0,
+        "failures": 0,
+        "last_hint": 533032083456,
+        "last_address": 533032083456,
+        "last_errno": 0,
+        "mcode_reason": 27,
+        "target": 533491446424,
+        "regions": 2,
+        "cache_limit_hits": 1,
+        "attempts": 2
+      },
+      "lua_line_sampling": false,
+      "raw_profile": "E:\\workspace\\.bossrush-validation\\phone-night1-non2-20261128\\baseline-long1b-lua-profile.json"
+    },
+    "fixed-long1b": {
+      "frames": 1800,
+      "warm_window": [
+        181,
+        1800
+      ],
+      "logic_mean_ms": 8.5471,
+      "logic_p95_ms": 13.068,
+      "render_mean_ms": 4.1695,
+      "legacy_console_mean_ms": 0,
+      "peak_bullets": 2141,
+      "peak_lua_kb": 401296.35546875,
+      "cheat": false,
+      "pool": {
+        "reused": 104521,
+        "pending": 3,
+        "bodyCreated": 6913,
+        "bodyReused": 104452,
+        "created": 3126,
+        "peakPending": 4,
+        "available": 1022,
+        "bodyAvailable": 181,
+        "returned": 104742
+      },
+      "overflow": 0,
+      "jit_mcode": {
+        "target": 533459919512,
+        "last_address": 533022654464,
+        "attempts": 2,
+        "os_failures": 0,
+        "outside_range": 0,
+        "failures": 0,
+        "last_hint": 533022654464,
+        "regions": 2,
+        "last_errno": 0,
+        "mcode_reason": 27,
+        "cache_limit_hits": 1
+      },
+      "lua_line_sampling": false,
+      "raw_profile": "E:\\workspace\\.bossrush-validation\\phone-night1-non2-20261128\\fixed-long1b-lua-profile.json"
+    },
+    "baseline-long2b": {
+      "frames": 1800,
+      "warm_window": [
+        181,
+        1800
+      ],
+      "logic_mean_ms": 10.1271,
+      "logic_p95_ms": 15.0344,
+      "render_mean_ms": 3.9018,
+      "legacy_console_mean_ms": 1.7151,
+      "peak_bullets": 2130,
+      "peak_lua_kb": 397672.02539062,
+      "cheat": false,
+      "pool": {
+        "peakPending": 4,
+        "reused": 104526,
+        "pending": 3,
+        "bodyCreated": 6906,
+        "bodyReused": 104459,
+        "created": 3115,
+        "returned": 104793,
+        "available": 1062,
+        "bodyAvailable": 225
+      },
+      "overflow": 0,
+      "jit_mcode": {
+        "failures": 0,
+        "last_hint": 532988043264,
+        "last_address": 532988043264,
+        "last_errno": 0,
+        "mcode_reason": 27,
+        "target": 533521117848,
+        "regions": 2,
+        "cache_limit_hits": 1,
+        "attempts": 2,
+        "os_failures": 0,
+        "outside_range": 0
+      },
+      "lua_line_sampling": false,
+      "raw_profile": "E:\\workspace\\.bossrush-validation\\phone-night1-non2-20261128\\baseline-long2b-lua-profile.json"
+    },
+    "fixed-long2b": {
+      "frames": 1800,
+      "warm_window": [
+        181,
+        1800
+      ],
+      "logic_mean_ms": 8.7615,
+      "logic_p95_ms": 13.3257,
+      "render_mean_ms": 4.0372,
+      "legacy_console_mean_ms": 0,
+      "peak_bullets": 2196,
+      "peak_lua_kb": 402362.06152344,
+      "cheat": false,
+      "pool": {
+        "created": 3184,
+        "reused": 104459,
+        "returned": 104769,
+        "bodyCreated": 6972,
+        "bodyReused": 104393,
+        "pending": 3,
+        "available": 1107,
+        "bodyAvailable": 267,
+        "peakPending": 4
+      },
+      "overflow": 0,
+      "jit_mcode": {
+        "target": 533541847704,
+        "os_failures": 0,
+        "outside_range": 0,
+        "regions": 2,
+        "last_hint": 533129105408,
+        "last_address": 533129105408,
+        "last_errno": 0,
+        "mcode_reason": 27,
+        "cache_limit_hits": 1,
+        "attempts": 2,
+        "failures": 0
+      },
+      "lua_line_sampling": false,
+      "raw_profile": "E:\\workspace\\.bossrush-validation\\phone-night1-non2-20261128\\fixed-long2b-lua-profile.json"
+    },
+    "baseline-seeded": {
+      "frames": 1800,
+      "warm_window": [
+        181,
+        1800
+      ],
+      "logic_mean_ms": 10.0773,
+      "logic_p95_ms": 13.9902,
+      "render_mean_ms": 4.0817,
+      "legacy_console_mean_ms": 1.7138,
+      "peak_bullets": 2174,
+      "peak_lua_kb": 402298.79394531,
+      "cheat": false,
+      "pool": {
+        "reused": 104484,
+        "returned": 104794,
+        "bodyCreated": 6954,
+        "bodyReused": 104411,
+        "available": 1109,
+        "bodyAvailable": 274,
+        "created": 3161,
+        "peakPending": 4,
+        "pending": 3
+      },
+      "overflow": 0,
+      "jit_mcode": {
+        "cache_limit_hits": 1,
+        "target": 533445771928,
+        "regions": 2,
+        "attempts": 2,
+        "os_failures": 0,
+        "outside_range": 0,
+        "failures": 0,
+        "last_hint": 533000642560,
+        "last_address": 533000642560,
+        "last_errno": 0,
+        "mcode_reason": 27
+      },
+      "lua_line_sampling": false,
+      "raw_profile": "E:\\workspace\\.bossrush-validation\\phone-night1-non2-20261128\\baseline-seeded-lua-profile.json",
+      "wall_seconds": 32.621,
+      "display_fps_mean": 56.754
+    },
+    "fixed-seeded": {
+      "frames": 1800,
+      "warm_window": [
+        181,
+        1800
+      ],
+      "logic_mean_ms": 8.312,
+      "logic_p95_ms": 13.1223,
+      "render_mean_ms": 4.5218,
+      "legacy_console_mean_ms": 0,
+      "peak_bullets": 2174,
+      "peak_lua_kb": 399617.55761719,
+      "cheat": false,
+      "pool": {
+        "peakPending": 4,
+        "available": 1109,
+        "bodyAvailable": 274,
+        "created": 3161,
+        "pending": 3,
+        "reused": 104484,
+        "returned": 104794,
+        "bodyCreated": 6954,
+        "bodyReused": 104411
+      },
+      "overflow": 0,
+      "jit_mcode": {
+        "regions": 2,
+        "attempts": 2,
+        "target": 533506261656,
+        "os_failures": 0,
+        "outside_range": 0,
+        "failures": 0,
+        "last_hint": 533069848576,
+        "last_address": 533069848576,
+        "last_errno": 0,
+        "mcode_reason": 27,
+        "cache_limit_hits": 1
+      },
+      "lua_line_sampling": false,
+      "raw_profile": "E:\\workspace\\.bossrush-validation\\phone-night1-non2-20261128\\fixed-seeded-lua-profile.json",
+      "wall_seconds": 32.154,
+      "display_fps_mean": 57.633
+    }
+  },
+  "seeded_comparison": {
+    "recording_seed": 20261128,
+    "per_frame_bullet_counts_equal": true,
+    "trajectory_checkpoints_equal": true,
+    "checkpoint_count": 30,
+    "note": "在PracticeStart之后固定ran_seed；最初四轮用于长窗口观察，不作为相同轨迹的严格对照"
+  },
+  "retry_check": {
+    "after": {
+      "bullets": 41,
+      "card": 39005,
+      "timer": 120
+    },
+    "command_step": 1,
+    "reset": {
+      "bullets": 0,
+      "timer": 0
+    },
+    "before": {
+      "bullets": 2079,
+      "timer": 1800
+    },
+    "reason": "鍚屽崱璁℃椂鍙婂脊骞曞凡閲嶇疆",
+    "ok": true
+  },
+  "final_phone_state": {
+    "bullets": 41,
+    "stage": "Spell Practice@Spell Practice",
+    "cheat": false,
+    "card": 39005,
+    "paused": true,
+    "jit_enabled": true,
+    "machine": "original:reimu",
+    "player_name": "reimu_player",
+    "pool": {
+      "peakPending": 7,
+      "available": 3160,
+      "bodyAvailable": 0,
+      "created": 3161,
+      "pending": 0,
+      "reused": 104725,
+      "returned": 107086,
+      "bodyCreated": 7489,
+      "bodyReused": 104412
+    },
+    "timer": 121
+  },
+  "console_checks": "路径、追加执行一次、半行保护、截断、历史命令、无文件正常启动均通过",
+  "native_sampling": {
+    "paused": "FileUtils_isFileExist→isDirectoryExist→AAssetManager_openDir→ZipAssetsProvider::ForEachFile",
+    "long_line_sampling_failure": "LuaJIT行级采样出现忙循环，原生采样集中于lj_dispatch_profile/lj_dispatch_update/lj_profile_interpreter；已停止该诊断运行，不作为游戏本身死循环或最终性能数据",
+    "raw_folder": "E:\\workspace\\.bossrush-validation\\phone-night1-non2-20261128"
+  },
+  "limitations": [
+    "每轮30秒逻辑时间，结论仅覆盖这张卡及该机体；不外推长局内存行为。",
+    "修正减少文件检查开销，剩余主要为逐弹更新与绘制；帧率仍有波动。",
+    "推把测试直接走确认后的正式命令链，未遍历所有触屏确认分支。"
+  ],
+  "source_sha256": {
+    "THlib/ext/ext_other.lua": "eb9502b0832b8b30c71df6ddc04579c7b46d147c3fd198a3a2a9dfd79863693c",
+    "tools/run_android_lua.py": "95cad8f942e8d7e59192544cdffa5b273cc9ef0c2242112d764e7738318a53a4",
+    "tools/check_debug_lua_console.lua": "42f4cde3b38084b26ffe8258c8234de6c384062d684e8bc488527447ce9902e6"
+  }
+}
