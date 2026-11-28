@@ -7,6 +7,13 @@ TH31、TH32、TH33、TH34、TH35 分别对应永夜抄、红魔乡、文花帖�
 
 ## 当前接入
 
+2026-11-28：TH06/07/08/095/10 的弹幕 ANM 共用 `ports/object_pool.lua` 状态缓存，
+仅在动画脱离对象且经过 `AfterFrame` 后归还，跨作品重用时清空脚本、变量、中断和插值状态。
+TH08 出生弹雾与主弹 VM 分开持有；死亡消散播放完再归还。引擎实例仍使用原生对象池，
+各作的原始弹数上限、槽位次序和出屏规则不变。直线弹关闭穿墙/反弹时不再逐帧创建参数表与闭包。
+Windows 定点对照和覆盖范围见 `tools/th3x-tests/verification-shared-bullet-pool-2026-11-28.json`；
+该记录不能代替 Android ARM64 的 JIT 或 GPU 实测。
+
 - `THlib/anm/original.lua` 播放原作 ANM 时间轴，包括精灵切换、旋转、缩放、颜色、
   透明度、UV 滚动、跳转和中断。旧作使用原始编号映射，不能直接当作数组下标。
 - `THlib/anm/stage_visual.lua` 按作品选择 Boss、使魔、附属动画和符卡背景。

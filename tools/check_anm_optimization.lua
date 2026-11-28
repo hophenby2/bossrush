@@ -1,12 +1,20 @@
 -- 将修改前源码路径作为参数，逐帧比较实际ANM状态和绘制参数；不读写玩家数据，不替代GPU验收。
 local reference=assert(arg[1],'需要修改前ANM源码路径')
 local bothNative=arg[2]=='--both-native'
+local pooled,retainedOnly=false,false
+for _,option in ipairs(arg) do
+    if option=='--pool' then pooled=true elseif option=='--retained-only' then retainedOnly=true end
+end
 local function engine(path,fast)
     local env=setmetatable({},{__index=_G})
     env._G=env
     local state={images={},textures={},draws={},colors=0,native=0,capture=true,seed=12345}
     env.stage={current_stage={timer=0}}
     env.lstg={SetTextureSamplerState=function() end}
+    env.AfterFrame=function() end
+    env.dofile=function(path)
+        local chunk=assert(loadfile(path));setfenv(chunk,env);return chunk()
+    end
     env.ran={Float=function(_,a,b)
         state.seed=state.seed*16807%2147483647
         return a+(b-a)*state.seed/2147483647
@@ -41,6 +49,7 @@ local function engine(path,fast)
 end
 local old,oldState=engine(reference,bothNative)
 local new,newState,newEnv=engine('THlib/anm/original.lua',true)
+if pooled then new.new=new.new_pooled end
 local checks=0
 local function equal(a,b,label)
     if type(a)=='table' then
@@ -57,12 +66,13 @@ local function compare(a,b)
     assert(#a.children==#b.children)
     for i,child in ipairs(a.children) do compare(child,b.children[i]) end
 end
-for _,source in ipairs({{6,'etama3'},{6,'etama4'},{7,'etama'},{8,'etama'},{95,'bullet'},{10,'bullet'},
-    {10,'enemy'},{11,'bullet'},{11,'enemy'}}) do
+local sources={{6,'etama3'},{6,'etama4'},{7,'etama'},{8,'etama'},{95,'bullet'},{10,'bullet'},{10,'enemy'}}
+if not retainedOnly then sources[#sources+1]={11,'bullet'};sources[#sources+1]={11,'enemy'} end
+for _,source in ipairs(sources) do
     local game,archive=unpack(source)
     local data=old.load(game,archive)
     for id in pairs(data.scripts) do
-        for _,interrupt in ipairs(game>=95 and {0,7,8,9} or {0}) do
+        for _,interrupt in ipairs((game==95 or game==10) and {0,7,8,9} or {0}) do
             oldState.seed,newState.seed=1000+id,1000+id
             local a,b=old.new(game,archive,id),new.new(game,archive,id)
             if interrupt~=0 then old.interrupt(a,interrupt);new.interrupt(b,interrupt) end
@@ -78,10 +88,24 @@ for _,source in ipairs({{6,'etama3'},{6,'etama4'},{7,'etama'},{8,'etama'},{95,'b
                 old.step(a,dt);new.step(b,dt)
                 checks=checks+1
             end
+            if pooled then new.release(b);newEnv.AfterFrame() end
         end
     end
 end
+if pooled then
+    local a=new.new(6,'etama3',0)
+    local sprite=a.sprite
+    new.release(a);new.release(a)
+    local b=new.new(8,'etama',0)
+    assert(a~=b and a.sprite==sprite,'AfterFrame 前不能清空或复用退役动画')
+    newEnv.AfterFrame()
+    local c=new.new(10,'bullet',0)
+    assert(c==a,'五作应跨作品共用退役动画记录')
+    new.release(b);new.release(c);newEnv.AfterFrame()
+    assert(new.pool_stats().reused>1000 and new.pool_stats().pending==0,'共用动画池没有完成复用/归还')
+end
 -- 连续指令接管尚未完成的插值，含Bezier转直线和零时长；检查控制点及当前值来源。
+if not retainedOnly then
 for _,A in ipairs({old,new}) do
     local script={
         {0,0,20,0,3,4,op='scale_time'},{0,0,0,20,op='fade'},
@@ -98,6 +122,7 @@ for frame=1,80 do
     compare(a,b)
     local dt=({1,.5,1.25,0,2})[frame%5+1]
     old.step(a,dt);new.step(b,dt);checks=checks+1
+end
 end
 -- 资源池重建后必须重新取得当前句柄；旧元数据不能持有已经释放的图像。
 local v=new.new(7,'etama',21)

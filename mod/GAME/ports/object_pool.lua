@@ -17,15 +17,16 @@ do
 end
 local ok,newTable=pcall(require,'table.new')
 if not ok then newTable=function() return {} end end
-function M.new(limit,reserve)
+function M.new(limit,reserve,options)
+    options=options or {}
     local free,pending,bodies,bodyPending={},{},{},{}
     local bodyFrame
     local entries=setmetatable({},{__mode='k'})
     local stats={created=0,reused=0,returned=0,pending=0,bodyCreated=0,bodyReused=0}
     local P={}
     local function create()
-        local s=newTable(0,128)
-        entries[s]={refs=0,scratch={changes={},limits={},shadows={},vars={}}}
+        local s=newTable(0,options.hashSize or 128)
+        entries[s]={refs=0,scratch=options.scratch and options.scratch() or {changes={},limits={},shadows={},vars={}}}
         stats.created=stats.created+1
         return s
     end
@@ -59,7 +60,9 @@ function M.new(limit,reserve)
             if e.refs==0 then
                 if P.onRecycle then P.onRecycle(s) end
                 setmetatable(s,nil);clear(s)
-                for _,v in pairs(e.scratch) do clear(v) end
+                if options.clearScratch then
+                    for _,key in ipairs(options.clearScratch) do clear(e.scratch[key]) end
+                else for _,v in pairs(e.scratch) do clear(v) end end
                 stats.returned=stats.returned+1;stats.pending=stats.pending-1
                 if #free<limit then free[#free+1]=s else entries[s]=nil end
             else n=n+1;pending[n]=s end

@@ -60,6 +60,10 @@ function A.load(game, archive)
     return data
 end
 local function vector(...) return {...} end
+local function set_vector(v,key,a,b,c)
+    local t=v[key]
+    t[1],t[2],t[3]=a,b,c
+end
 local function interp(v,key,duration,mode,...)
     if duration<=0 then v.interps[key]=nil;return end
     local source=v[key]
@@ -127,16 +131,16 @@ local function execute(v)
             return
         elseif op=='return' then jump(v,v.return_pc,v.return_time)
         elseif op=='visible' then v.visible=a~=0
-        elseif op=='position' then v.position=vector(a,b,d)
-        elseif op=='rotation' then v.rotation=vector(a,b,d)
-        elseif op=='omega' then v.omega=vector(a,b,d)
-        elseif op=='growth' then v.growth=vector(a,b)
-        elseif op=='scale' then v.scale=vector(a,b)
-        elseif op=='alpha' then v.alpha=vector(a%256)
-        elseif op=='color' then v.color=vector(a%256,b%256,d%256)
-        elseif op=='packed_color' then v.color=vector(floor(a/65536)%256,floor(a/256)%256,a%256)
-        elseif op=='alpha2' then v.alpha2=vector(a%256)
-        elseif op=='color2' then v.color2=vector(a%256,b%256,d%256)
+        elseif op=='position' then set_vector(v,'position',a,b,d)
+        elseif op=='rotation' then set_vector(v,'rotation',a,b,d)
+        elseif op=='omega' then set_vector(v,'omega',a,b,d)
+        elseif op=='growth' then set_vector(v,'growth',a,b)
+        elseif op=='scale' then set_vector(v,'scale',a,b)
+        elseif op=='alpha' then set_vector(v,'alpha',a%256)
+        elseif op=='color' then set_vector(v,'color',a%256,b%256,d%256)
+        elseif op=='packed_color' then set_vector(v,'color',floor(a/65536)%256,floor(a/256)%256,a%256)
+        elseif op=='alpha2' then set_vector(v,'alpha2',a%256)
+        elseif op=='color2' then set_vector(v,'color2',a%256,b%256,d%256)
         elseif op=='flipx' then v.scale[1]=-v.scale[1]
         elseif op=='flipy' then v.scale[2]=-v.scale[2]
         elseif op=='blend' or op=='additive_value' then v.blend=a~=0 and 'mul+add' or ''
@@ -251,19 +255,55 @@ function A.step(v,dt)
     if v.vs~=0 or v.v<0 or v.v>=1 then v.v=(v.v+v.vs*dt)%1 end
     if not v.stopped and not v.wait then v.time=v.time+dt end
 end
-function A.new(game,archive,id,dt,sprite_resolver,random,original_spirit)
+local vmPool
+local function vm_scratch()
+    return {vars={},interps={},children={},position=vector(0,0,0),rotation=vector(0,0,0),omega=vector(0,0,0),
+        scale=vector(1,1),growth=vector(0,0),color=vector(255,255,255),alpha=vector(255),
+        color2=vector(255,255,255),alpha2=vector(255)}
+end
+local function init_vm(v,scratch,game,archive,id,dt,sprite_resolver,random,original_spirit)
     local data=A.load(game,archive)
     local script=data.scripts[id]
     if not script then error('原作ANM脚本缺失：'..data.key..'/'..id) end
-    local v={data=data,id=id,script=script,original_spirit=original_spirit,pc=1,time=0,vars={},interps={},visible=false,
-        sprite_base=data.sprite_bases and data.sprite_bases[id] or 0,sprite_resolver=sprite_resolver,random=random,
-        position=vector(0,0,0),rotation=vector(0,0,0),omega=vector(0,0,0),scale=vector(1,1),
-        growth=vector(0,0),color=vector(255,255,255),alpha=vector(255),color2=vector(255,255,255),
-        alpha2=vector(255),blend='',u=0,v=0,us=0,vs=0,children={}}
+    v.data,v.id,v.script,v.original_spirit,v.pc,v.time=data,id,script,original_spirit,1,0
+    v.sprite_base=data.sprite_bases and data.sprite_bases[id] or 0
+    v.sprite_resolver,v.random,v.visible=sprite_resolver,random,false
+    local storage=scratch or vm_scratch()
+    v.vars,v.interps,v.children=storage.vars,storage.interps,storage.children
+    v.position,v.rotation,v.omega=storage.position,storage.rotation,storage.omega
+    v.scale,v.growth,v.color,v.alpha=storage.scale,storage.growth,storage.color,storage.alpha
+    v.color2,v.alpha2=storage.color2,storage.alpha2
+    if scratch then
+        set_vector(v,'position',0,0,0);set_vector(v,'rotation',0,0,0);set_vector(v,'omega',0,0,0)
+        set_vector(v,'scale',1,1);set_vector(v,'growth',0,0)
+        set_vector(v,'color',255,255,255);set_vector(v,'alpha',255)
+        set_vector(v,'color2',255,255,255);set_vector(v,'alpha2',255)
+    end
+    v.blend,v.u,v.v,v.us,v.vs='',0,0,0,0
     if game==11 or original_spirit then draw_sequence=draw_sequence+1;v.draw_sequence=draw_sequence end
     A.step(v,dt)
     return v
 end
+function A.new(game,archive,id,dt,sprite_resolver,random,original_spirit)
+    return init_vm({},nil,game,archive,id,dt,sprite_resolver,random,original_spirit)
+end
+-- 五作共用动画状态缓存，不复用外部仍可能持有的引擎实例，也不改变各作弹数上限。
+-- 退役状态到 AfterFrame 后才清空，防止同帧换图和消弹读到下一颗弹的动画。
+function A.new_pooled(game,archive,id,dt,sprite_resolver,random,original_spirit)
+    if A.use_pool==false then return A.new(game,archive,id,dt,sprite_resolver,random,original_spirit) end
+    if not vmPool then
+        vmPool=dofile('mod/GAME/ports/object_pool.lua').new(8192,0,{hashSize=64,scratch=vm_scratch,
+            clearScratch={'vars','interps','children'}})
+        local afterFrame=AfterFrame
+        AfterFrame=function(...) afterFrame(...);vmPool.advance() end
+    end
+    local v,scratch=vmPool.take()
+    return init_vm(v,scratch,game,archive,id,dt,sprite_resolver,random,original_spirit)
+end
+function A.release(v)
+    if vmPool and vmPool.owns(v) then vmPool.retire(v) end
+end
+function A.pool_stats() return vmPool and vmPool.stats() end
 function A.sprite_resource(v)
     local s=v.data.sprites[v.sprite]
     if not s then error('原作ANM精灵缺失：'..v.data.key..'/'..v.sprite) end

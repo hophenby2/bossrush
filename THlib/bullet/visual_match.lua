@@ -24,6 +24,17 @@ local function effect_color(v,o)
     local h,col=o.imgclass.native_profile.h,o._native_color
     v.sprite=v.sprite+(h<=16 and small_colors[col] or h<=32 and medium_colors[col] or col)
 end
+local function release_anm(o,keep)
+    local v,body=o._native_anm,o._native_body_anm
+    if v~=keep then A.release(v) end
+    if body~=v and body~=keep then A.release(body) end
+    o._native_anm,o._native_body_anm,o._native_animation_vm=nil,nil,nil
+end
+local function replace_anm(o,v)
+    local old=o._native_anm
+    o._native_anm=v
+    if old~=v and old~=o._native_body_anm then A.release(old) end
+end
 local function despawn_vm(o)
     local game,kind=o.imgclass.native_game,o.imgclass.native_type
     if game==95 or game==10 then
@@ -34,7 +45,7 @@ local function despawn_vm(o)
     local archive,id
     if game==6 then archive=kind==9 and 'etama4' or 'etama3';id=kind==9 and 1 or kind==0 and 11 or kind<6 and 12 or 13
     else archive='etama';id=kind==10 and 26 or kind==0 and 15 or o.imgclass.native_profile.h<=16 and 16 or 17 end
-    local v=A.new(game,archive,id)
+    local v=A.new_pooled(game,archive,id)
     effect_color(v,o)
     return v
 end
@@ -47,7 +58,9 @@ local native_despawn=Class(object,{
         -- 立即关判定即可实现无害消散，分组在下个对象更新时再切换。
         o.bound,o.colli=false,false
         o._native_despawn_group_pending=true
-        o.vm=despawn_vm(source)
+        local vm=despawn_vm(source)
+        release_anm(source,vm)
+        o.vm=vm
         local vx,vy=source.vx or 0,source.vy or 0
         if source.ex_vx then vx,vy=source.ex_vx,source.ex_vy
         elseif source.tb then vx,vy=source.tb.vx,-source.tb.vy
@@ -61,7 +74,8 @@ local native_despawn=Class(object,{
         if o._native_despawn_group_pending then
             o.group=GROUP.GHOST;o._native_despawn_group_pending=nil
         end
-        A.step(o.vm,animation_rate(o));if o.vm.finished then object.RawDel(o) end
+        A.step(o.vm,animation_rate(o))
+        if o.vm.finished then A.release(o.vm);o.vm=nil;object.RawDel(o) end
     end,
     render=function(o) A.draw(o.vm,o.x,o.y,o.angle,nil,nil,nil,nil,nil,o.vm.follow and o.angle or nil) end,
 },true)
@@ -74,7 +88,7 @@ function V.emit_despawn(o,drop)
         task.Clear(o)
         o.class=native_despawn
         native_despawn.init(o,o)
-    end
+    else release_anm(o) end
     if drop then New(item.obj.faith_minor,o.x,o.y) end
     return true
 end
@@ -98,13 +112,14 @@ local function body_vm(game,kind,color)
     local id=game==6 and (kind==9 and 0 or kind) or game==7 and (kind==10 and 25 or kind) or game==8 and body8[kind]
         or game==95 and body95[kind]+color or game==10 and body10[kind]+color
     assert(id,'原作弹型缺失')
-    local v=A.new(game,archive,id)
+    local v=A.new_pooled(game,archive,id)
     if game==6 or game==7 or game==8 then
         if not (game==6 and kind==7) then v.sprite=v.sprite+color end
     else A.interrupt(v,2);A.step(v) end
     return v
 end
 function V.reset_anm(o,game,kind,index)
+    release_anm(o)
     OriginalCollision.bullet(o,game,kind)
     o._native_color=(index or 1)-1
     o._native_anm=body_vm(game,kind,o._native_color)
@@ -123,7 +138,7 @@ function V.transform_sprite(o,style,index)
         -- etSprite只InitializeVm，未设置interrupt2；要保留新脚本自身的显现阶段。
         -- 这两作的运动钩子在bullet.frame之后，本帧末的ExecuteScript在此补上。
         local bases=game==95 and body95 or body10
-        o._native_anm=A.new(game,'bullet',bases[style.native_type]+o._native_color)
+        replace_anm(o,A.new_pooled(game,'bullet',bases[style.native_type]+o._native_color))
         o._native_animation_vm=o._native_anm
         A.step(o._native_anm)
     end
@@ -146,14 +161,14 @@ end
 -- TH095 ExIns2/3/4重开普通/偏移脚本；ExIns4还在ECL内立即执行一次VM。
 function V.photo_phase(o,shifted,immediate)
     local old=o._native_anm
-    local v=A.new(95,'bullet',body95[o.imgclass.native_type]+o._native_color+(shifted and 16 or 0))
+    local v=A.new_pooled(95,'bullet',body95[o.imgclass.native_type]+o._native_color+(shifted and 16 or 0))
     A.interrupt(v,2)
     if shifted then v.rotation[3]=old.rotation[3];v.follow=false end
     if immediate then
         A.step(v)
         v.interps.alpha={time=0,duration=1,mode=0,from={255},target={64}}
     end
-    o._native_anm,o._native_animation_vm=v,v
+    replace_anm(o,v);o._native_animation_vm=v
     o._native_spawn_started=(o.th095_spawn_left or 0)>0
     o.th095_phase_animation=true
 end
@@ -211,14 +226,14 @@ function V.sync_spawn(o)
     local left=spawn_left(o,c.native_game)
     if (o.ex_despawn or 0)>0 then
         if not o._native_despawn_started then
-            o._native_anm=despawn_vm(o);o._native_despawn_started=true
+            replace_anm(o,despawn_vm(o));o._native_despawn_started=true
         end
     elseif left>0 and not o._native_spawn_started then
         o._native_spawn_started=true
         if c.native_game==95 or c.native_game==10 then
             local phase=left<=8 and 7 or left<=15 and 8 or 9
-            v=A.new(c.native_game,'bullet',(c.native_game==95 and body95 or body10)[c.native_type]+o._native_color)
-            A.interrupt(v,phase);o._native_anm=v
+            v=A.new_pooled(c.native_game,'bullet',(c.native_game==95 and body95 or body10)[c.native_type]+o._native_color)
+            A.interrupt(v,phase);replace_anm(o,v)
         else
             local kind=c.native_type
             local id
@@ -230,9 +245,9 @@ function V.sync_spawn(o)
                 if kind==0 then id=left<=10 and 18 or left<=16 and 19 or 20 end
                 if c.native_game==8 and kind>=14 and (kind==14 or kind==15 or kind>=18) then id=24 end
             end
-            v=A.new(c.native_game,v.data.archive,id)
+            v=A.new_pooled(c.native_game,v.data.archive,id)
             effect_color(v,o)
-            o._native_anm=v
+            replace_anm(o,v)
         end
     elseif left==0 and o._native_spawn_started then
         o._native_spawn_started=false
@@ -241,7 +256,7 @@ function V.sync_spawn(o)
         elseif c.native_game==95 or c.native_game==10 then A.interrupt(v,2)
         else
             v=c.native_game==8 and o._native_body_anm or body_vm(c.native_game,c.native_type,o._native_color)
-            o._native_anm=v
+            replace_anm(o,v)
         end
     end
     -- 保存当前动画身份；绘制前的惰性初始化不能代替逻辑帧的 ExecuteScript。
@@ -298,6 +313,7 @@ end
 local native_styles = {}
 function V.retire(o)
     o._original_silent_remove=true
+    release_anm(o)
     object.RawDel(o)
 end
 function V.native_style(game, kind, style)

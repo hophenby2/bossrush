@@ -20,6 +20,7 @@ local nativeGeometry=lstg.SyncSourceBulletGeometry
 local Pool=dofile('mod/GAME/ports/object_pool.lua')
 local bulletPool=Pool.new(6000,256)
 local takeChange,returnChange=Pool.records(60000)
+local takeShadow,returnShadow=Pool.records(12000)
 local deepMaps=setmetatable({},{__mode='k'})
 R.statePoolStats=bulletPool.stats
 local audio=dofile('mod/GAME/ports/mhj/source_audio.lua').new(37)
@@ -288,6 +289,12 @@ local function clean(b)
         deepMaps[s]=nil
     end
     s.object=nil
+    if s.shadows then
+        for i=#s.shadows,1,-1 do
+            if R.useShadowPool~=false then returnShadow(s.shadows[i]) end
+            s.shadows[i]=nil
+        end
+    end
     R.objects[b]=nil
     if bulletPool.owns(s) then
         b.mhj=nil
@@ -359,10 +366,15 @@ local function updateShadows(s)
     for i=#s.shadows,1,-1 do
         local shadow=s.shadows[i]
         shadow.alpha=shadow.alpha-.02
-        if shadow.alpha<=0 then table.remove(s.shadows,i) end
+        if shadow.alpha<=0 then
+            if R.useShadowPool~=false then returnShadow(shadow) end
+            table.remove(s.shadows,i)
+        end
     end
     if s.Afterimage and s.age<=(s.Mist and 15 or 0)+s.life then
-        s.shadows[#s.shadows+1]={x=s.fx,y=s.fy,head=s.head,alpha=.4*s.alpha/100-.02}
+        local shadow=R.useShadowPool~=false and takeShadow() or {}
+        shadow.x,shadow.y,shadow.head,shadow.alpha=s.fx,s.fy,s.head,.4*s.alpha/100-.02
+        s.shadows[#s.shadows+1]=shadow
     end
 end
 local function projectileOutside(s)

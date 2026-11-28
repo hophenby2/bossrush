@@ -2,6 +2,7 @@
 arg[1] = 'bullet-visuals'
 local f = assert(io.open('tools/check_stage.lua', 'rb')); local setup = f:read('*a'); f:close()
 assert(loadstring(setup:sub(1, assert(setup:find('if path == "--all" then', 1, true)) - 1)))()
+AfterFrame=function() end
 -- 原作音效现为按需载入；本组检查只验证逻辑/绘制。
 LoadSound=function() end
 local resources, textures, calls = {}, {}, {}
@@ -137,4 +138,38 @@ check(lstg.var.timeslow==3 and existing.own_gray and existing.vx==vx and existin
     '普通缓时换白，不重复缩小原有速度')
 C.th07_restore_speed(owner)
 check(lstg.var.timeslow==4 and not existing.own_gray,'缓时结束恢复之前的时间倍率和箭头颜色')
-print('铃仙停弹/淡入朝向、妖梦缓时及一念无量劫白箭头检查通过：'..checks)
+-- 出生弹雾与主弹分开保存，退役动画只能在宿主帧结束后供其他作品使用。
+local pooled=NewSimpleBullet(visual.native_style(8,6,arrow_big_c),3,0,0,2,37,false,0,false)
+local body=pooled._native_body_anm
+pooled.ex_spawn=10;visual.sync_spawn(pooled)
+local mist=pooled._native_anm
+check(mist~=body and pooled._native_body_anm==body,'永夜抄出生动画不得回收仍在使用的主弹VM')
+AfterFrame()
+check(body.data~=nil and mist.data~=nil,'活跃的主弹与弹雾不能被归还')
+pooled.ex_spawn=0;visual.sync_spawn(pooled)
+check(pooled._native_anm==body,'出生结束恢复原主弹VM')
+AfterFrame()
+check(mist.data==nil and body.data~=nil,'只回收脱离对象的弹雾')
+visual.retire(pooled);AfterFrame()
+check(body.data==nil and pooled._native_anm==nil and pooled._native_body_anm==nil,'静默退役解除所有动画引用')
+local replacement=NewSimpleBullet(visual.native_style(10,1,arrow_small),2,0,0,2,0,false,0,false)
+local oldVM=replacement._native_anm
+replacement._original_global_cancel=true
+visual.emit_despawn(replacement,false);AfterFrame()
+check(oldVM.data==nil and replacement._native_anm==nil,'全屏消弹不遗留动画状态')
+for _,game in ipairs({6,7,8,95,10}) do
+    local dying=NewSimpleBullet(visual.native_style(game,1,arrow_small),2,0,0,2,0,false,0,false)
+    local previous=dying._native_anm
+    visual.emit_despawn(dying,false)
+    local effect=dying.vm
+    check(effect~=nil and dying._native_anm==nil,'退场动画接管后解除主弹引用：'..game)
+    AfterFrame()
+    check(effect.data~=nil,'退场动画仍在播放时不能回收：'..game)
+    if effect~=previous then check(previous.data==nil,'新退场VM接管后归还旧主弹：'..game) end
+    for tick=1,60 do
+        if not IsValid(dying) then break end
+        dying.class.frame(dying);AfterFrame()
+    end
+    check(not IsValid(dying) and effect.data==nil,'退场结束后归还动画：'..game)
+end
+print('铃仙停弹/淡入、妖梦缓时、白箭头与跨作品动画池检查通过：'..checks)

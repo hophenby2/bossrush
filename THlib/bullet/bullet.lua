@@ -40,7 +40,10 @@ local bullet = Class(object)
 _G.bullet = bullet
 function bullet:frame()
     if self._native_anm then OriginalBulletVisual.step_anm(self) end
-    self._motion_rot=motion_angle(self) or self._motion_rot
+    -- 这些原作后端已有独立逻辑角，绘制不会使用通用运动朝向。
+    if not (self._native_anm and (self.tb or self.th06_angle or self.ex_angle or self.th07_cull_managed)) then
+        self._motion_rot=motion_angle(self) or self._motion_rot
+    end
     task.Do(self)
     -- 原作弹的换色/消弹由自己的 ECL/ANM 决定；通用 gray 会把八色精灵索引换到消散图上。
     if self._native_anm then return end
@@ -276,6 +279,9 @@ Include("THlib\\bullet\\bulletStyle.lua")
 Include("THlib\\bullet\\visual_match.lua")
 Include("THlib\\bullet\\clearbullet.lua")
 
+local shuttleBounds,reboundBounds={"l","r"},{"l","r","t"}
+local function finishShuttle(o) o.through=nil end
+local function finishRebound(o) o._495=nil end
 local straight_bullet = Class(bullet, {
     init = function(self, imgclass, index, x, y, v, angle, aim, omiga, stay, destroyable, _495, through, frame, render)
         bullet.init(self, imgclass, index, stay, destroyable)
@@ -295,12 +301,9 @@ local straight_bullet = Class(bullet, {
     end,
     frame = function(self)
         bullet.frame(self)
-        bullet.Shuttle(self, { "l", "r" }, nil, self.through, function(o)
-            o.through = nil
-        end)
-        bullet.ReBound(self, { "l", "r", "t" }, nil, self._495, function(o)
-            o._495 = nil
-        end)
+        -- 未开启时不调用空操作，也不逐粒逐帧创建参数表和闭包。
+        if self.through then bullet.Shuttle(self,shuttleBounds,nil,self.through,finishShuttle) end
+        if self._495 then bullet.ReBound(self,reboundBounds,nil,self._495,finishRebound) end
         if self.frame_other then
             self.frame_other(self)
         end

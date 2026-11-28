@@ -38,6 +38,7 @@ local function check(runtime,key,frames)
     local snapshots={}
     for _,enabled in ipairs({false,true})do
         runtime.useStatePool=enabled
+        runtime.useShadowPool=enabled
         local objects,births={},{}
         local originalAPI=lstg.AndroidNewSourceObjectFromTable
         local function record(o)
@@ -76,6 +77,9 @@ local function check(runtime,key,frames)
                     if s and (s.is_projectile or s.kind=='bullet')then
                         states[#states+1]=table.concat({s.serial or 0,s.age,s.type or s.shape,s.fx or s.x,s.fy or s.y,
                             s.sonspeed or s.speed,s.sonspeedd or s.direction,s.alpha,s.wscale or s.scaleX,s.hscale or s.scaleY,tostring(s.dis)},',')
+                        for i,shadow in ipairs(s.shadows or {}) do
+                            states[#states+1]=table.concat({'shadow',s.serial,i,shadow.x,shadow.y,shadow.head,shadow.alpha},',')
+                        end
                         if o.class.render then o.class.render(o)end
                     end
                 end end
@@ -103,5 +107,6 @@ local function check(runtime,key,frames)
 end
 Render4V=function()end
 check(Spring,'366',1500)
+check(Spring,'585',1800)
 check(Snow,'L/stage1/boss1/2',900)
 check(Snow,'L/stage1/boss2/1',900)

@@ -1,5 +1,27 @@
 # TH38：东方雪莲华原生对象接入初版
 
+## 2026-11-28：一面道中第一非的中玉材质与层序
+
+38001（`L/stage1/boss1/1`）的 `danmaku2.txt` 初始使用高光材质，在子弹出生后第60tick
+将事件目标15赋为0。发行版 `Bulletmove.FixedUpdate` 的 case 15 直接从
+`Sincos.gaoguang` 切到 `Sincos.morencaizhi`，没有透明度或尺寸渐变。
+前者为 `Legacy Shaders/Particles/Additive (Soft)`，后者为 `Sprites/Default`。
+已对照发行版DXBC和Blend设置：高光先预乘Alpha，再以One/OneMinusSrcColor混合；
+普通材质为预乘Alpha后以One/OneMinusSrcAlpha混合。当前画面路径的两种混合公式相符。
+
+发行版中玉切片与当前 `Resources/th38/bullet.png` 的对应RGBA完全一致，
+2026.11.28.3的500MB包也将这张核心图无损编码为WebP。
+本次未添加淡变，也未改变原作的第60tick切换、发弹、速度、透明度或大小。
+
+已修正的实际差异是层序：`Basic`/`Basic_zi` 使用 `a4_14` 选择 `danmu1/2/3`，
+其中中玉为−1（danmu1），蓝绿弹为0（danmu2）。此前后端忽略此字段，使中玉有机会盖住
+应在前面的弹幕，切出黑边时遮挡关系也会改变。现在保留各弹的原始层，并保留同层激光的
+sortingOrder=−10；该修正也经过安卓批量投影路径。
+
+`luajit tools/th38-tests/check_midboss_material.lua` 覆盖本卡480tick的实际发射、
+59/60tick的材质切换、原始透明度/大小、层序及对象池复用，并模拟安卓批量投影接口。
+这是LuaJIT逻辑与绘制参数检查，未进行本次原作和安卓画面的逐帧对照。
+
 ## 2026-11-27：双Boss逐阶段出生位置
 
 `export_visuals.py`分别导出主副体的`Boss_in.chushix/chushiy`和

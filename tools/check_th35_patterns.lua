@@ -5,6 +5,7 @@ arg[1] = 'th35-patterns'
 local f = assert(io.open('tools/check_stage.lua', 'rb'))
 local setup = f:read('*a'); f:close()
 assert(loadstring(setup:sub(1, assert(setup:find('if path == "--all" then', 1, true)) - 1)))()
+lstg.PlaySound=function() end -- 音频参数由专项工具检查，此处只运行弹幕运动。
 -- 只补资源入口；运动、出膛、协程和光柱判定均加载游戏本身的代码。
 EnumRes2 = function() return {} end
 CopyImage = function() end

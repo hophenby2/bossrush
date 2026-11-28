@@ -28,6 +28,10 @@ local function trunc(x) return x<0 and math.ceil(x) or floor(x) end
 local function angle(x,y,tx,ty) return math.deg(math.atan2(ty-y,tx-x)) end
 local function project(x,y) return (x-4.5)*48,(y+4.8)*48 end
 R.project=project
+-- Basic/Basic_zi 用 a4_14 选择 danmu1/2/3；同层激光的 sortingOrder 为 -10。
+local function danmakuLayer(s,order)
+    return LAYER.ENEMY_BULLET+s.drawLayer*.1+order*.001
+end
 function R.player() return valid(player) and player.x/48+4.5 or 4.5,valid(player) and player.y/48-4.8 or -8.5 end
 local function aim(s,x) if x==-99999 then local px,py=R.player();return angle(s.x,s.y,px,py) end;return x end
 local function copy(d,c)
@@ -155,7 +159,7 @@ end
 R.classes.projectile=Class(bullet,{
     init=function(b,s)
         R.loadAssets();b.asl=s;s.native=b;R.objects[b]=true;b.bound=false
-        b.group=GROUP.ENEMY_BULLET;b.layer=LAYER.ENEMY_BULLET;b.vx,b.vy=0,0;sync(b,s)
+        b.group=GROUP.ENEMY_BULLET;b.layer=danmakuLayer(s,0);b.vx,b.vy=0,0;sync(b,s)
     end,
     frame=function(b) if not b.asl.alive or b.asl.c.closed then clean(b) end end,
     render=function(b)
@@ -207,7 +211,7 @@ R.classes.forceField=Class(object,{
 R.classes.curve=Class(object,{
     init=function(b,s)
         b.x,b.y=project(s.x,s.y)
-        b.group,b.layer,b.bound,b.colli=GROUP.LASER,LAYER.ENEMY_BULLET,false,false
+        b.group,b.layer,b.bound,b.colli=GROUP.LASER,danmakuLayer(s,-10),false,false
         b.IsLaser,b.IsBentLaser=true,true
         b.asl=s;s.native=b;s.path={};R.objects[b]=true;b.vx,b.vy=0,0
     end,
@@ -307,6 +311,7 @@ R.classes.beam=Class(laser,{
         local x,y=project(s.x,s.y)
         laser.init(b,({2,4,6,10,12,14,16,8})[floor(s.color/2)%8+1],x,y,s.direction,0,max(1,s.length*48),0,max(1,s.width*4.8),0,0)
         b._source_laser_no_contact_cut=true -- 原作激光不使用宿主的无敌接触切割。
+        b.layer=danmakuLayer(s,-10)
         b.asl=s;s.native=b;R.objects[b]=true;b.bound=false;b.vx,b.vy=0,0;sync(b,s)
     end,
     frame=function(b)
@@ -456,6 +461,7 @@ local function spawn(e,x,y,direction,speed)
     s.x,s.y,s.speed,s.direction,s.rotation=x,y,speed,direction,direction+e.a8_7
     s.accel,s.accelDirection,s.djX,s.djY=e.a8_3+rnd(e.a8_4),e.a8_5+rnd(e.a8_6),0,0
     s.life,s.shape,s.color=e.a6_6,e.a6_4,e.a6_5
+    s.drawLayer=e.a4_14
     s.scaleX,s.scaleY=e.a6_9==1 and e.a6_8 or e.a6_7,e.a6_8
     s.customOn,s.custom,s.customRadius=e.a6_1,e.custom,e.a6_3
     s.red,s.green,s.blue,s.alpha=e.a7_1+rnd(e.a7_2),e.a7_3+rnd(e.a7_4),e.a7_5+rnd(e.a7_6),e.a7_7+rnd(e.a7_8)

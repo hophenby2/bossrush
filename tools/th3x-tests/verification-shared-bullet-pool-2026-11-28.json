@@ -1,0 +1,390 @@
+{
+  "日期": "2026-11-28",
+  "任务": "神德、春雪五面三非的 JIT / 弹槽 / Lua分配对照",
+  "基线提交": "3de78b905d2ab1e3f22824f5bde48b51b4a94654",
+  "运行条件": {
+    "平台": "Windows 原生 LuaSTG Sub，不是 Android ARM64 实测",
+    "入口": "正式符卡练习，level33/card3600 与 level35/card37048",
+    "帧率上限": 600,
+    "shoot": false,
+    "cheat": false,
+    "player.protect": 120,
+    "音量": "BGM/SE=0，发音逻辑仍执行",
+    "采样": "jit.profile li1、阶段计时，神德附带 trace 记录",
+    "分配探针": "第600帧后完整GC并暂停回收40帧，第640帧后恢复；包含诊断工具分配，不等于GC暂停时间"
+  },
+  "运行": {
+    "神德_JIT开启": {
+      "隔离输出目录": "E:\\workspace\\.bossrush-validation\\perf-th35-shintoku-20261128-dense-on",
+      "帧数": 1800,
+      "统计窗口": [
+        300,
+        1800
+      ],
+      "逻辑平均ms": 5.6381,
+      "逻辑P95ms": 7.953,
+      "绘制平均ms": 2.5867,
+      "对象峰值": 1576,
+      "JIT开启": true,
+      "作弊": false,
+      "Lua源码快照": {
+        "files": 3278,
+        "sha256": "76a193617e014599857ecf210270a38315efe1b2d97f9ba49e076e6801344b08"
+      },
+      "引擎": {
+        "repository": "https://github.com/Legacy-LuaSTG-Engine/LuaSTG-Sub.git",
+        "ref": "master",
+        "commit": "8728b3f9e91e6cd577665a7f5777c6c7c23b5f31",
+        "version": "0.21.129",
+        "patch": "native/source_model_mesh.hpp",
+        "frame_rate_controller_patch": "build_source_mesh.py",
+        "presentation_patch": "build_source_mesh.py",
+        "main_thread_affinity_patch": "build_source_mesh.py"
+      },
+      "pool_probe": {
+        "installed": true,
+        "scanned": 6730,
+        "failed": 0,
+        "max_scan": 1,
+        "seconds": 0.0032359999999692,
+        "anm_births": 14165,
+        "calls": 6730
+      },
+      "统计窗口编译总ms": 33.3183,
+      "flush帧": [
+        300
+      ]
+    },
+    "神德_JIT关闭": {
+      "隔离输出目录": "E:\\workspace\\.bossrush-validation\\perf-th35-shintoku-20261128-dense-off",
+      "帧数": 1800,
+      "统计窗口": [
+        300,
+        1800
+      ],
+      "逻辑平均ms": 6.4614,
+      "逻辑P95ms": 9.1165,
+      "绘制平均ms": 3.3124,
+      "对象峰值": 1576,
+      "JIT开启": false,
+      "作弊": false,
+      "Lua源码快照": {
+        "files": 3278,
+        "sha256": "76a193617e014599857ecf210270a38315efe1b2d97f9ba49e076e6801344b08"
+      },
+      "引擎": {
+        "repository": "https://github.com/Legacy-LuaSTG-Engine/LuaSTG-Sub.git",
+        "ref": "master",
+        "commit": "8728b3f9e91e6cd577665a7f5777c6c7c23b5f31",
+        "version": "0.21.129",
+        "patch": "native/source_model_mesh.hpp",
+        "frame_rate_controller_patch": "build_source_mesh.py",
+        "presentation_patch": "build_source_mesh.py",
+        "main_thread_affinity_patch": "build_source_mesh.py"
+      },
+      "pool_probe": {
+        "anm_births": 14165,
+        "calls": 6730,
+        "installed": true,
+        "scanned": 6730,
+        "failed": 0,
+        "max_scan": 1,
+        "seconds": 0.0043505000000579
+      },
+      "统计窗口编译总ms": 0,
+      "flush帧": [
+        300
+      ]
+    },
+    "神德_原版分配": {
+      "隔离输出目录": "E:\\workspace\\.bossrush-validation\\perf-th35-shintoku-20261128-original-gc",
+      "帧数": 1800,
+      "统计窗口": [
+        300,
+        1800
+      ],
+      "逻辑平均ms": 5.7531,
+      "逻辑P95ms": 7.8738,
+      "绘制平均ms": 2.6511,
+      "对象峰值": 1576,
+      "JIT开启": true,
+      "作弊": false,
+      "Lua源码快照": {
+        "files": 3278,
+        "sha256": "d98860f4d23e8633b520c9bb996ab3538cd0b7b221b2b4f9ce0fc221cc142739"
+      },
+      "引擎": {
+        "repository": "https://github.com/Legacy-LuaSTG-Engine/LuaSTG-Sub.git",
+        "ref": "master",
+        "commit": "8728b3f9e91e6cd577665a7f5777c6c7c23b5f31",
+        "version": "0.21.129",
+        "patch": "native/source_model_mesh.hpp",
+        "frame_rate_controller_patch": "build_source_mesh.py",
+        "presentation_patch": "build_source_mesh.py",
+        "main_thread_affinity_patch": "build_source_mesh.py"
+      },
+      "40帧累计分配KiB": {
+        "first_frame": 601,
+        "before_kb": 144129.109375,
+        "last_frame": 640,
+        "kb": 19220.9609375
+      },
+      "pool_probe": {
+        "calls": 6730,
+        "installed": true,
+        "scanned": 6730,
+        "failed": 0,
+        "max_scan": 1,
+        "seconds": 0.003648700000177,
+        "anm_births": 14165
+      },
+      "统计窗口编译总ms": 59.0664,
+      "flush帧": [
+        300
+      ]
+    },
+    "神德_修正后": {
+      "隔离输出目录": "E:\\workspace\\.bossrush-validation\\perf-th35-shintoku-20261128-final",
+      "帧数": 1800,
+      "统计窗口": [
+        300,
+        1800
+      ],
+      "逻辑平均ms": 5.1156,
+      "逻辑P95ms": 6.3163,
+      "绘制平均ms": 2.6116,
+      "对象峰值": 1576,
+      "JIT开启": true,
+      "作弊": false,
+      "Lua源码快照": {
+        "files": 3278,
+        "sha256": "63ab6f005b4d7227a5723727936744689a4201a2700f97e6f87dfdd089052728"
+      },
+      "引擎": {
+        "repository": "https://github.com/Legacy-LuaSTG-Engine/LuaSTG-Sub.git",
+        "ref": "master",
+        "commit": "8728b3f9e91e6cd577665a7f5777c6c7c23b5f31",
+        "version": "0.21.129",
+        "patch": "native/source_model_mesh.hpp",
+        "frame_rate_controller_patch": "build_source_mesh.py",
+        "presentation_patch": "build_source_mesh.py",
+        "main_thread_affinity_patch": "build_source_mesh.py"
+      },
+      "40帧累计分配KiB": {
+        "first_frame": 601,
+        "before_kb": 145861.59765625,
+        "last_frame": 640,
+        "kb": 5133.37890625
+      },
+      "pool_probe": {
+        "anm_births": 705,
+        "calls": 6730,
+        "installed": true,
+        "scanned": 6730,
+        "failed": 0,
+        "max_scan": 1,
+        "seconds": 0.0033806000000354
+      },
+      "anm_pool": {
+        "bodyPending": 0,
+        "reused": 11968,
+        "returned": 12006,
+        "bodyCreated": 0,
+        "bodyReused": 0,
+        "created": 1492,
+        "pending": 0,
+        "available": 38,
+        "bodyAvailable": 0
+      },
+      "统计窗口编译总ms": 58.3623,
+      "flush帧": [
+        300
+      ]
+    },
+    "神德_修正后关闭动画缓存": {
+      "隔离输出目录": "E:\\workspace\\.bossrush-validation\\perf-th35-shintoku-20261128-final-pool-off",
+      "帧数": 1800,
+      "统计窗口": [
+        300,
+        1800
+      ],
+      "逻辑平均ms": 5.2823,
+      "逻辑P95ms": 6.6905,
+      "绘制平均ms": 2.8063,
+      "对象峰值": 1576,
+      "JIT开启": true,
+      "作弊": false,
+      "Lua源码快照": {
+        "files": 3278,
+        "sha256": "dab90f62bcfc97d05437cb2a33ccd7eb283f6e36db7fe7bd8716f541f8b02353"
+      },
+      "引擎": {
+        "repository": "https://github.com/Legacy-LuaSTG-Engine/LuaSTG-Sub.git",
+        "ref": "master",
+        "commit": "8728b3f9e91e6cd577665a7f5777c6c7c23b5f31",
+        "version": "0.21.129",
+        "patch": "native/source_model_mesh.hpp",
+        "frame_rate_controller_patch": "build_source_mesh.py",
+        "presentation_patch": "build_source_mesh.py",
+        "main_thread_affinity_patch": "build_source_mesh.py"
+      },
+      "40帧累计分配KiB": {
+        "before_kb": 143175.50195312,
+        "last_frame": 640,
+        "kb": 6023.31640625,
+        "first_frame": 601
+      },
+      "pool_probe": {
+        "anm_births": 14165,
+        "calls": 6730,
+        "installed": true,
+        "scanned": 6730,
+        "failed": 0,
+        "max_scan": 1,
+        "seconds": 0.0039154999998878
+      },
+      "统计窗口编译总ms": 41.9249,
+      "flush帧": [
+        300
+      ]
+    },
+    "春雪五面三非_原版": {
+      "隔离输出目录": "E:\\workspace\\.bossrush-validation\\perf-th37-37048-20261128-original-gc",
+      "帧数": 1800,
+      "统计窗口": [
+        300,
+        1800
+      ],
+      "逻辑平均ms": 2.99,
+      "逻辑P95ms": 4.5965,
+      "绘制平均ms": 1.4163,
+      "对象峰值": 1929,
+      "JIT开启": true,
+      "作弊": false,
+      "Lua源码快照": {
+        "files": 3278,
+        "sha256": "69d7198dcb8a0ee27157d4de925623a56ee8b2bff7d9ff9c8563e100b64eb514"
+      },
+      "引擎": {
+        "repository": "https://github.com/Legacy-LuaSTG-Engine/LuaSTG-Sub.git",
+        "ref": "master",
+        "commit": "8728b3f9e91e6cd577665a7f5777c6c7c23b5f31",
+        "version": "0.21.129",
+        "patch": "native/source_model_mesh.hpp",
+        "frame_rate_controller_patch": "build_source_mesh.py",
+        "presentation_patch": "build_source_mesh.py",
+        "main_thread_affinity_patch": "build_source_mesh.py"
+      },
+      "40帧累计分配KiB": {
+        "before_kb": 134705.7421875,
+        "last_frame": 640,
+        "kb": 6340.62890625,
+        "first_frame": 601
+      },
+      "pool_probe": {
+        "scanned": 0,
+        "failed": 0,
+        "max_scan": 0,
+        "seconds": 0,
+        "calls": 0,
+        "anm_births": 0,
+        "installed": true
+      },
+      "state_pool": {
+        "bodyPending": 0,
+        "reused": 21041,
+        "returned": 22175,
+        "bodyCreated": 22963,
+        "bodyReused": 0,
+        "pending": 6,
+        "created": 1922,
+        "available": 1134,
+        "bodyAvailable": 0
+      }
+    },
+    "春雪五面三非_修正后": {
+      "隔离输出目录": "E:\\workspace\\.bossrush-validation\\perf-th37-37048-20261128-final-gc",
+      "帧数": 1800,
+      "统计窗口": [
+        300,
+        1800
+      ],
+      "逻辑平均ms": 2.9351,
+      "逻辑P95ms": 4.619,
+      "绘制平均ms": 1.4182,
+      "对象峰值": 1929,
+      "JIT开启": true,
+      "作弊": false,
+      "Lua源码快照": {
+        "files": 3278,
+        "sha256": "63ab6f005b4d7227a5723727936744689a4201a2700f97e6f87dfdd089052728"
+      },
+      "引擎": {
+        "repository": "https://github.com/Legacy-LuaSTG-Engine/LuaSTG-Sub.git",
+        "ref": "master",
+        "commit": "8728b3f9e91e6cd577665a7f5777c6c7c23b5f31",
+        "version": "0.21.129",
+        "patch": "native/source_model_mesh.hpp",
+        "frame_rate_controller_patch": "build_source_mesh.py",
+        "presentation_patch": "build_source_mesh.py",
+        "main_thread_affinity_patch": "build_source_mesh.py"
+      },
+      "40帧累计分配KiB": {
+        "before_kb": 135000.25683594,
+        "last_frame": 640,
+        "kb": 6376.11328125,
+        "first_frame": 601
+      },
+      "pool_probe": {
+        "anm_births": 0,
+        "calls": 0,
+        "installed": true,
+        "scanned": 0,
+        "failed": 0,
+        "max_scan": 0,
+        "seconds": 0
+      },
+      "state_pool": {
+        "bodyAvailable": 0,
+        "bodyPending": 0,
+        "pending": 6,
+        "reused": 21041,
+        "returned": 22175,
+        "bodyCreated": 22963,
+        "bodyReused": 0,
+        "created": 1922,
+        "available": 1134
+      }
+    }
+  },
+  "检查": {
+    "动画状态及绘制参数逐帧对照": 86350,
+    "出生/退场/跨作缓存与铃仙妖梦专项": 58,
+    "神奈子原版光圈": 222,
+    "春雪585": {
+      "frames": 1800,
+      "普通Lua模拟": "通过",
+      "AndroidNewSourceObjectFromTable桩": "通过",
+      "对照": "状态池及拖影池开关，出生/运动/事件/透明度/拖影/绘制，清场pending=0"
+    },
+    "既有朝向脚本": "check_original_bullet_orientation.lua 第61行对TH08绘制回写rotation的断言在基线也失败，未列为通过；本次以原版/修正后动画逐帧对照及TH08专项覆盖实际契约",
+    "Windows逐帧对象数和卡号对照": "神德原版/修正后、JIT开/关、春雪585原版/修正后，300..1800帧完全一致"
+  },
+  "结论": [
+    "神德6730次分配均扫描1槽，失败0次，未触及2000弹上限。",
+    "春雪585状态缓存创建1922个，远低于6000缓存保留量；缓存满也不限制新分配。",
+    "Windows的JIT开启有效，采样开始时frame300有一次flush，之后无持续flush；不能据此排除ARM64专有问题。",
+    "直线弹每帧无效参数表/闭包和冗余朝向查询已移除；五作共用ANM状态缓存，春雪拖影记录复用。",
+    "Windows逻辑耗时改善有限且存在运行间波动；动画池主要降低分配，不能宣称安卓掉帧已经完全解决。",
+    "春雪585此窗口拖影池没有可测的分配收益，其耗时主要仍在逐弹运动、事件和绘制，未修改原作攻击参数。"
+  ],
+  "当前源码SHA256": {
+    "THlib/anm/original.lua": "a0b30ea44823eb3d992ff2b73ebd80e88586ac4e854b90a535c11ceee3741a53",
+    "THlib/bullet/bullet.lua": "2b38b4b8eb9d9964fe7ce4ee660c00f5297a34a9cc8685632b0af259868e7c52",
+    "THlib/bullet/visual_match.lua": "2894f91fbedd35c20b336f2f588a3bd2b06f283426a5380607963effe4beef46",
+    "mod/GAME/ports/object_pool.lua": "c168a30a59765e519c95f1473d59e5de39a6376e457963f31c54074d52b9f44e",
+    "mod/GAME/th37/runtime.lua": "ff28ad34db9b31dd151d45d4141707585a204e91c3be471e78d66b6b2e5c2b13",
+    "tools/profile_windows_cases.lua": "470fe25bade442031f22e4223eeff8ab23cf2639db974e3018c5e1ceb4720b14",
+    "tools/profile_windows_cases.py": "9fad80c2cfc058eb1539ad525762b24f160c470c6e769392c4cd8b9dfd625e04"
+  }
+}

@@ -369,6 +369,7 @@ function GameInit()
             end,'trace')
         end
         initialize()
+        if config.jit_off then jit.off();jit.flush() end
         setting.mod='Boss Rush HD';cur_setting=DeSerialize(Serialize(setting))
         Include('mod/root.lua');InitAllClass();InitGameSaveData();stage.next_stage=stage.stages.init
         local frame,render=FrameFunc,RenderFunc
@@ -377,6 +378,26 @@ function GameInit()
             local phases,hookRuntime,profileStarted,lanternHooked,practiceEntered
             local shootingKeys={shoot=true}
             local heldHp=setmetatable({},{__mode='k'})
+            local poolProbe={calls=0,scanned=0,failed=0,max_scan=0,seconds=0,anm_births=0}
+            local function installPoolProbe()
+                if not config.pool_probe or poolProbe.installed then return end
+                local cls=_editor_class.TH35
+                if not cls or not cls.t10_free_bullet_slot then return end
+                poolProbe.installed=true
+                local free=cls.t10_free_bullet_slot
+                cls.t10_free_bullet_slot=function()
+                    local cursor=cls.t10_bullet_cursor
+                    local begin=watch:GetElapsed();local slot=free()
+                    local scanned=slot and (slot-cursor)%2000+1 or 2000
+                    poolProbe.calls=poolProbe.calls+1;poolProbe.scanned=poolProbe.scanned+scanned
+                    poolProbe.failed=poolProbe.failed+(slot and 0 or 1)
+                    poolProbe.max_scan=math.max(poolProbe.max_scan,scanned)
+                    poolProbe.seconds=poolProbe.seconds+watch:GetElapsed()-begin
+                    return slot
+                end
+                local new=OriginalANM.new
+                OriginalANM.new=function(...) poolProbe.anm_births=poolProbe.anm_births+1;return new(...) end
+            end
             local function keepHp(b)
                 if not b or not IsValid(b) or type(b.hp)~='number' or b.hp<=0 then return end
                 local phase=b.current_card or b.portPhase
@@ -424,8 +445,14 @@ function GameInit()
                 if finished then return true end
                 flushRow()
                 local good,quit=xpcall(function()
+                    installPoolProbe()
                     if player and IsValid(player) then
+                        cheat=false;lstg.var.cheat=false
                         player.protect=120
+                        if config.hp_fraction and _boss and IsValid(_boss) and _boss.maxhp and _boss.maxhp>0 then
+                            assert(config.hp_fraction>0 and config.hp_fraction<=1,'诊断血量比例必须在(0,1]')
+                            _boss.hp=_boss.maxhp*config.hp_fraction
+                        end
                         if config.shield and clock==600 then
                             -- 原 Protect 将计时设为 90；隔离夹具只固定触发时刻，不改消弹算法。
                             player.mhj_source.lantern.protectTime=90
@@ -463,6 +490,19 @@ function GameInit()
                         end
                     end
                     if hookRuntime then hookRuntime() end
+                    OriginalANM.use_pool=not config.no_anm_pool
+                    if config.no_state_pool then
+                        if TH37 and TH37.runtime then TH37.runtime.useStatePool=false end
+                        if TH38 and TH38.runtime then TH38.runtime.useStatePool=false end
+                    end
+                    if config.gc_probe and active and clock==600 then
+                        collectgarbage('collect');collectgarbage('stop')
+                        result.allocation_probe={first_frame=clock+1,before_kb=collectgarbage('count')}
+                    elseif config.gc_probe and active and clock==640 then
+                        result.allocation_probe.last_frame=clock
+                        result.allocation_probe.kb=collectgarbage('count')-result.allocation_probe.before_kb
+                        collectgarbage('restart')
+                    end
                     phases=config.frame_detail and {} or nil
                     local begin=watch:GetElapsed();local stop=frame();local elapsed=(watch:GetElapsed()-begin)*1000
                     local current=stage.current_stage
@@ -517,6 +557,13 @@ function GameInit()
                             native_machine=lstg.var.native_player_id,sequence_machine=lstg.var.sequence_player,
                             sequence_resources=SequenceResources.enabled(),heap_kb=collectgarbage('count')}
                         currentRow.phases=phases
+                        currentRow.jit_enabled=jit.status();currentRow.cheat=not not cheat
+                        if config.pool_probe then
+                            currentRow.pool_probe={};for k,v in pairs(poolProbe) do currentRow.pool_probe[k]=v end
+                            currentRow.anm_pool=OriginalANM.pool_stats and OriginalANM.pool_stats()
+                            if targetLevel==35 and TH37 and TH37.runtime then currentRow.state_pool=TH37.runtime.statePoolStats() end
+                            if targetLevel==36 and TH38 and TH38.runtime then currentRow.state_pool=TH38.runtime.statePoolStats() end
+                        end
                         currentRow.player_shoot=player and IsValid(player) and
                             (player._playersys and player._playersys.keyState.shoot or KeyState.shoot) or false
                         local lantern=player and IsValid(player) and player.mhj_source and player.mhj_source.lantern
