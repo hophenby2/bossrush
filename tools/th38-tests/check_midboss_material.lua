@@ -9,7 +9,8 @@ Render=function() draws=(draws or 0)+1 end
 for _,native in ipairs({false,true}) do
     local projected=0
     lstg.AndroidProjectBullet=native and function(b,img,x,y,rot,sx,sy,a,bb,layer,group,colli)
-        b.img,b.x,b.y,b.rot,b.hscale,b.vscale=img,x,y,rot,sx,sy
+        if img~=nil then b.img=img end
+        b.x,b.y,b.rot,b.hscale,b.vscale=x,y,rot,sx,sy
         b.a,b.b,b.layer,b.group,b.colli=a,bb,layer,group,colli
         projected=projected+1
     end or nil

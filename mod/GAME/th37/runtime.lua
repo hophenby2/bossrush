@@ -253,7 +253,9 @@ local function projected(b)
     local group=(s.controller.effectLayer or s.dis) and GROUP.GHOST or (s.Invincible and GROUP.INDES or GROUP.ENEMY_BULLET)
     local collidable=not s.controller.effectLayer and not s.dis and s.age>(s.Mist and 15 or 0) and s.type>0 and (s.alpha or 100)>95 and s.wscale>0 and s.hscale>0
     if lstg.AndroidProjectBullet then
-        lstg.AndroidProjectBullet(b,img,x,y,rot,s.wscale,s.hscale,a,c,layer,group,collidable)
+        -- 贴图未变时传 nil，才能进入对象接口的 FFI 几何路径。
+        lstg.AndroidProjectBullet(b,s.renderImage~=img and img or nil,x,y,rot,s.wscale,s.hscale,a,c,layer,group,collidable)
+        s.renderImage=img
     else
         if s.renderImage~=img then b.img=img;s.renderImage=img end
         if nativeGeometry then nativeGeometry(b,x,y,a,c,rot,s.wscale,s.hscale)
@@ -404,6 +406,7 @@ R.classes.projectile=Class(bullet,{
         s.is_projectile=true;s.kind='projectile';b.mhj=s;b.bound=false;b.group=GROUP.ENEMY_BULLET;b.layer=LAYER.ENEMY_BULLET;b.vx,b.vy=0,0
         s.fx,s.fy=f32(s.fx),f32(s.fy)
         b._a,b._r,b._g,b._b=255,255,255,255;b._blend='';s.age=0;s.changes=s.changes or {};s.limits=s.limits or {};s.object=nil
+        s.renderImage=nil
         s.shadows=s.shadows or {};s.previousX,s.previousY=s.fx,s.fy
         s.sourceSpeedd=0
         if s.Withspeedd then s.head=s.sonspeedd end
@@ -480,8 +483,11 @@ R.classes.projectile=Class(bullet,{
             return
         end
         if not s.dis or s.type>228 or profile[3]>=48 then
-            if RenderSourceObjectImage then RenderSourceObjectImage(image,b,b._blend,b._a,b._r,b._g,b._b)
-            else drawSprite(b,image,b.x,b.y,b.rot,b.hscale,b.vscale,b._a) end
+            -- 只替换本体提交；弹雾、拖影和消弹图保留各自的几何与缩放。
+            if not (lstg.AndroidRenderAttachedSprite and lstg.AndroidRenderAttachedSprite(b,b._blend,b._a,b._r,b._g,b._b)) then
+                if RenderSourceObjectImage then RenderSourceObjectImage(image,b,b._blend,b._a,b._r,b._g,b._b)
+                else drawSprite(b,image,b.x,b.y,b.rot,b.hscale,b.vscale,b._a) end
+            end
         end
         if s.Afterimage then
             for _,shadow in ipairs(s.shadows) do

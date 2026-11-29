@@ -120,9 +120,12 @@ local function sync(b,s)
         local x,y=project(s.x,s.y)
         local r=s.customOn==1 and s.customRadius*.01 or (radius[s.shape+1] or .05)
         local collidable=s.collision and s.alpha>75 and r>0 and s.scaleX~=0 and s.scaleY~=0
-        lstg.AndroidProjectBullet(b,image(s),x,y,s.rotation-90,s.scaleX*.48,s.scaleY*.48,
+        local img=image(s)
+        -- 保留首次绑定和动画换图；同图逐 tick 投影无需退回 Lua C 入口。
+        lstg.AndroidProjectBullet(b,s.projectImage~=img and img or nil,x,y,s.rotation-90,s.scaleX*.48,s.scaleY*.48,
             max(0,r*48*abs(s.scaleX)),max(0,r*48*abs(s.scaleY)),b.layer,
             s.invincible==1 and GROUP.INDES or GROUP.ENEMY_BULLET,collidable)
+        s.projectImage=img
         return
     end
     b.x,b.y=project(s.x,s.y);b.vx,b.vy=0,0
@@ -159,6 +162,7 @@ end
 R.classes.projectile=Class(bullet,{
     init=function(b,s)
         R.loadAssets();b.asl=s;s.native=b;R.objects[b]=true;b.bound=false
+        s.projectImage=nil
         b.group=GROUP.ENEMY_BULLET;b.layer=danmakuLayer(s,0);b.vx,b.vy=0,0;sync(b,s)
     end,
     frame=function(b) if not b.asl.alive or b.asl.c.closed then clean(b) end end,

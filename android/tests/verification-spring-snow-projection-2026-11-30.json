@@ -1,0 +1,136 @@
+{
+  "date": "2026-11-30",
+  "base_commit": "7ed0a1f0e9380f1a6dda5d316af0d7de250999a6",
+  "scope": "当前作品入口核查；春雪/雪莲华正式脚本的Lua逻辑、绘制参数和接口分流；不使用ADB，无Android帧率或像素实测",
+  "spring_original": {
+    "file": "src/THMHJ/THMHJ/CrazyStorm.cs",
+    "draw_lines": [
+      792,
+      872
+    ],
+    "normalized_utf8_lf_sha256": "09be0ef39ff4090532799233f109b49e5e4e92cfa6e639163550d00993ecf8dc",
+    "manifest_match": true,
+    "read_only": true,
+    "finding": "普通弹按源层及混合组绘制；现有单控制器投影已保留该分组，没有永夜那次遗漏"
+  },
+  "other_entry_review": [
+    {
+      "game": "夏夜祭",
+      "file": "mod/GAME/th40/native.lua",
+      "finding": "普通/加色弹与特效有独立层次，保留draw_layer前后层；未发现同类全弹混画"
+    },
+    {
+      "game": "雪莲华",
+      "file": "mod/GAME/th38/runtime.lua",
+      "finding": "保留Unity源图层和激光sortingOrder，不能按混合方式任意重排"
+    },
+    {
+      "game": "祈华梦/栖霞园",
+      "files": [
+        "mod/GAME/ports/theis/EISlib/bullet/bullet2.lua",
+        "mod/GAME/th43/source/EISlib/bullet/bullet2.lua"
+      ],
+      "finding": "当前Lua脚本保留弹型、颜色、效果等原层次"
+    },
+    {
+      "game": "Like Dreamer",
+      "file": "mod/GAME/ports/dreamer/LikeDreamer/projectile.lua",
+      "finding": "有独立弹体前后层及特效层"
+    },
+    {
+      "game": "TH31–TH35及文花帖",
+      "files": [
+        "THlib/bullet/bullet.lua",
+        "THlib/bullet/visual_match.lua",
+        "THlib/anm/original.lua"
+      ],
+      "finding": "弹型/颜色层次及ANM绘制入口；没有使用此次永夜控制器分组逻辑"
+    }
+  ],
+  "confirmed_issue": "春雪/雪莲华逐次传入图像名，绕过仅接受image=nil的FFI几何路径；同图时虽不重建精灵，仍进入普通Lua C入口",
+  "fixes": [
+    "缓存已投影图像，只在首次绑定/换图时传图像名；每次弹体init清缓存",
+    "春雪普通弹本体接入已有AndroidRenderAttachedSprite；弹雾、拖影、消弹、旧接口回退不变"
+  ],
+  "spring_fixture": {
+    "pattern": "585",
+    "level": 35,
+    "card": 37048,
+    "frames": 1800,
+    "backend": "Lua属性存储桩；没有实际原生绘制/碰撞、自机射击或Android帧率",
+    "runs": [
+      {
+        "FRAMES": 1800,
+        "PEAK": 1847,
+        "PROJECT": 1745635,
+        "IMAGE": 1745635,
+        "GEOMETRY": 0,
+        "mode": "before",
+        "trajectory_sha256": "6e15c16f4f9e1db9ac8f414e197bdcbaed4e455d282fe040f1398822897680b6"
+      },
+      {
+        "FRAMES": 1800,
+        "PEAK": 1847,
+        "PROJECT": 1745635,
+        "IMAGE": 23060,
+        "GEOMETRY": 1722575,
+        "mode": "after",
+        "trajectory_sha256": "6e15c16f4f9e1db9ac8f414e197bdcbaed4e455d282fe040f1398822897680b6"
+      }
+    ],
+    "object_counts_and_trajectory_images_collision_equal": true,
+    "elapsed_time_claim": false
+  },
+  "snow_fixture": {
+    "pattern": "L/stage1/boss1/1",
+    "ticks": 480,
+    "project_calls_including_reuse_init": 101620,
+    "image_calls": 686,
+    "geometry_only_calls": 100934,
+    "compare": "原有逐属性路径与安卓投影参数桩",
+    "image_motion_collision_layer_equal": true
+  },
+  "checks": [
+    {
+      "tool": "tools/th37-tests/check_native_fastpath.lua",
+      "result": "通过",
+      "coverage": "图像切换、复制旧缓存后初始化、FFI绘制及失败回退、弹雾/拖影/消弹参数"
+    },
+    {
+      "tool": "tools/th38-tests/check_projection_cache.lua",
+      "result": "通过",
+      "coverage": "实际480tick图像/位置/旋转/缩放/判定/层次及新对象缓存重置"
+    },
+    {
+      "tool": "tools/th38-tests/check_midboss_material.lua",
+      "result": "通过",
+      "coverage": "59/60tick材质切换、原大小/透明度、图层和安卓投影"
+    },
+    {
+      "tool": "tools/th37-tests/check_collision_culling.lua",
+      "result": "通过",
+      "coverage": "581/583/585的命中、擦弹、消弹恢复、高速跨越、缩放和死亡特效"
+    }
+  ],
+  "limits": [
+    "入口核查不等于逐卡完整原作对照",
+    "Lua参数统计不能等同实际FFI调用计数或Android毫秒数",
+    "未使用ADB，未进行Android帧率或像素实测",
+    "未改其他作品排序、发弹数、运动或时钟"
+  ],
+  "delivery": {
+    "native_changes": false,
+    "existing_native_interfaces_from": "2026.11.29.3",
+    "packaged": false,
+    "committed": false,
+    "pushed": false
+  },
+  "sha256": {
+    "mod/GAME/th37/runtime.lua": "3b10afa8218913332714b249589a032fb90c1ba1bca747e341418b74c621911b",
+    "mod/GAME/th38/runtime.lua": "c428afb722ce216cc8ac6312032c8729c3fcb7d0e87b22fb48d1e4d42168f847",
+    "tools/th37-tests/check_native_fastpath.lua": "5841f5fb8520ba3c0c1c922d8c85a07c672766715230a317a420432f7fcb9a1d",
+    "tools/th37-tests/profile_projection_cache.lua": "31f8f2b5c84e9b6a7f51ff9e215ca19ede5216f16549878774a1b826ed5afa40",
+    "tools/th38-tests/check_projection_cache.lua": "884177c946260fcb6cf36b36013a181c52d1870ea7e7fed8173ddfa9479daa62",
+    "tools/th38-tests/check_midboss_material.lua": "7fd4e6907f1549688d213c4cbda4bcc5ee10b7163bbce9b88be4ff02a336471e"
+  }
+}
