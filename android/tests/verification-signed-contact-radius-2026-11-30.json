@@ -1,0 +1,85 @@
+{
+  "date": "2026-11-30",
+  "base_commit": "150fd31af4e12a6ebb88a7d66937c937b9597d95",
+  "error": "THlib/enemy/enemy.lua:66 invalid negative value for property b: -0.48; native_actor_collision.apply / begin",
+  "origin": {
+    "work": "雪莲华",
+    "runtime": "mod/GAME/th38/runtime.lua",
+    "source_field": "a51_1",
+    "conversion": "a51_1 * .48",
+    "negative_source_values": [
+      -1,
+      -10
+    ],
+    "source_data_changed": false,
+    "affected_phase_keys": [
+      "EXA/boss1/3",
+      "EXA/boss2/19",
+      "EXA/boss2/8",
+      "L/stage4/bossA/2",
+      "L/stage4/bossA/7",
+      "L/stage4/bossB/2",
+      "L/stage4/bossB/3",
+      "L/stage4/bossB/7",
+      "L/stage5/boss2/9"
+    ],
+    "negative_bodies": 13,
+    "damage_field": "a51_2，保持原值"
+  },
+  "fix": "为原始负圆体术半径建立非负宿主粗筛形状；精确C.contact继续保留有符号参数，受弹形状不变；重绑和followSize清除旧外框",
+  "reasoning": {
+    "contact_formula": "体术源半径+自机半径，和为正时执行原椭圆测试",
+    "examples": [
+      {
+        "source_radius": -0.48,
+        "player_radius": 0.48,
+        "effective_radius": 0
+      },
+      {
+        "source_radius": -0.48,
+        "player_radius": 0.72,
+        "effective_radius": 0.24
+      }
+    ],
+    "native_source": "android/.cache/LuaSTG-x/frameworks/LSTG/Component/ComponentManager.cpp:285 collisionCheck",
+    "native_rule": "圆形粗筛用双方col_r之和；零半径身体与正半径自机仍可产生候选，精确C.contact剔除多余候选"
+  },
+  "checks": [
+    {
+      "tool": "tools/th38-tests/check_signed_contact_radius.lua",
+      "backend": "LuaJIT5.1，真实阶段数据及拒绝负a/b的属性桩",
+      "before": "重现b=-0.48，调用栈apply -> begin",
+      "after": "通过",
+      "phases": 9,
+      "boss_bodies": 14,
+      "negative_bodies": 13,
+      "contact_boundaries": 126,
+      "extra": "体术/受弹阶段切换、同宿主正阶段重绑、followSize缓存失效"
+    },
+    {
+      "tool": "tools/native-player-tests/check_actor_collision.lua",
+      "result": "通过",
+      "coverage": "点/矩形、椭圆、贴图覆写、受弹恢复、免伤、跟随尺寸与旋转"
+    }
+  ],
+  "limitations": [
+    "未使用ADB",
+    "未进行Android原生运行或像素对照",
+    "未打包、提交或推送此修复",
+    "未修改原作数值或引擎原生库"
+  ],
+  "sha256": {
+    "THlib/native_actor_collision.lua": "38b734f83549b59a447446fb852cc419d76c2a4372d543a0a1873934591a10a1",
+    "tools/th38-tests/check_signed_contact_radius.lua": "d1ec27d1621bcc3e0929de5df014b17121e15b8896e6c6e40b672c04e3c142f2",
+    "tools/th38-tests/README.zh-CN.md": "b78ed224a851d63fd8780c217746b01507ce9fbdbaa8745f7dc90e1b52256ee4",
+    "mod/GAME/th38/patterns/EXA_boss1_3.lua": "a53d639b2ba08a8f890c52c92047c64ba3c5bec3d16ff41e6256b7f95fd889df",
+    "mod/GAME/th38/patterns/EXA_boss2_19.lua": "227978180f8204385210899f7cb52dfa70ffca460e68f8942afa4b950d7959f7",
+    "mod/GAME/th38/patterns/EXA_boss2_8.lua": "cf9b037e3741cdf0631d3a725e70c1e86effdcb41b9ae60e39d21a3ed8ab2734",
+    "mod/GAME/th38/patterns/L_stage4_bossA_2.lua": "1e12e28df108e7ebc25a43b685b0f4e3a40f8c537c3f3f53f39c8c381b38778c",
+    "mod/GAME/th38/patterns/L_stage4_bossA_7.lua": "ae1d69e3aaa9b25a09db1de2c1b456c7240f24c98cc887bd4780eb4c49288604",
+    "mod/GAME/th38/patterns/L_stage4_bossB_2.lua": "fbaaa69c730f1948f0286c7173c397430e9a99e77898e2b0103ef66362f9d38a",
+    "mod/GAME/th38/patterns/L_stage4_bossB_3.lua": "214483097de32329df658011a5d666d7c9a81b8b4e339fab75855305dc3b3715",
+    "mod/GAME/th38/patterns/L_stage4_bossB_7.lua": "ad2d668d4fdc3275a23ba1ec9bd0409490b35f8f7dd90b4645db79dc7d4b8953",
+    "mod/GAME/th38/patterns/L_stage5_boss2_9.lua": "b7ac601eb73157f63def8a587435d6f63feb647d1dfb978ee242c2a36ffcc188"
+  }
+}

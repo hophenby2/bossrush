@@ -14,12 +14,18 @@ function C.bind(o,a,b,shape,ca,cb,contact,point)
     p.damage=p.damage or {};p.contact=p.contact or {}
     p.damage[1],p.damage[2],p.damage[3]=a,b,shape
     p.contact[1],p.contact[2],p.contact[3]=ca or a,cb or b,contact or shape;p.point=point
+    -- 雪莲华有符号圆半径要先加自机半径再判定，不能取绝对值或直接禁用体术。
+    -- 宿主要求尺寸非负，仅用零半径圆粗筛；C.contact 仍使用上面的原始参数。
+    if p.contact[3]=='ellipse' and p.contact[1]==p.contact[2] and p.contact[1]<0 then
+        p.contactBounds={0,0,'ellipse'}
+    else p.contactBounds=nil end
     o.a,o.b,o.rect=a,b,rect(shape,a,b)
     if lstg and lstg.SetSourceActorDamageShape then lstg.SetSourceActorDamageShape(o,p,a,b) end
     return p
 end
 local function apply(o,s,p)
-    o.a,o.b,o.rect=s[1],s[2],rect(s[3],s[1],s[2]);if not p.keepRotation then o.rot=0 end
+    local bounds=s==p.contact and p.contactBounds or s
+    o.a,o.b,o.rect=bounds[1],bounds[2],rect(bounds[3],bounds[1],bounds[2]);if not p.keepRotation then o.rot=0 end
 end
 function C.begin()
     for i=#active,1,-1 do active[i]=nil end
@@ -29,6 +35,7 @@ function C.begin()
                 local s=shape(o)
                 p.damage[1],p.damage[2],p.damage[3]=o.a,o.b,s
                 p.contact[1],p.contact[2],p.contact[3]=o.a,o.b,s
+                p.contactBounds=nil
                 if lstg and lstg.SetSourceActorDamageShape then lstg.SetSourceActorDamageShape(o,p,o.a,o.b) end
             end
             active[#active+1]={o,p,o.rot};apply(o,p.contact,p)
