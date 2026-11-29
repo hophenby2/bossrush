@@ -1,5 +1,6 @@
 // 这里不调用 Lua API，也不保存弹体地址；每次按稳定的 luaID 找到当前物理槽。
 // 供 LuaJIT FFI 编译对象属性访问，仍使用引擎原 setter 和单精度存储。
+namespace bossrush { SourceDrawOrder sourceDrawOrders[LGOBJ_MAXCNT];uint64_t sourceDrawGroupSerial=0; }
 namespace {
 double androidReadObjectNumber(void* context, uint32_t luaID, int property)
 {
@@ -63,6 +64,37 @@ int androidProjectObject(void* context, uint32_t luaID,
     androidProjectBullet(*manager, object, x, y, rotation, sx, sy, a, b, layer, group, collidable != 0);
     return 1;
 }
+int androidRenderAttachedSprite(void* context, uint32_t luaID, int blend, int a, int r, int g, int b)
+{
+    auto& manager=*static_cast<lstg::GameObjectManager*>(context);
+    auto* object=manager.androidObjectPool().atLua(luaID);
+    if (!object || object->status==lstg::STATUS_FREE || !object->res
+            || object->res->getType()!=ResourceType::Sprite || (blend!=0 && blend!=1)) return 0;
+    auto* mode=RenderMode::getByName(blend==0 ? "" : "mul+add");
+    if (!mode) return 0;
+    lua_Number x,y,rotation,hs,vs;
+    manager.androidSpriteTransform(object,x,y,rotation,hs,vs);
+    const cocos2d::Color4B color(r,g,b,a);
+    androidSubmitObjectSprite(manager,static_cast<ResSprite*>(object->res),mode,x,y,rotation,hs,vs,color);
+    return 1;
+}
+}
+LUA_REGISTER_FUNC_DEF(lstg, SetSourceDrawOrder) {
+    GameObject* object=nullptr;
+    if(!lua::luaval_to_GameObject(L,1,&object) || !object)return luaL_error(L,"无效的原作绘制对象");
+    const double anchor=luaL_checknumber(L,2),group=luaL_checknumber(L,3),serial=luaL_checknumber(L,6);
+    luaL_argcheck(L,anchor>=1 && anchor<=9007199254740991.0 && anchor==std::floor(anchor),2,"绘制锚点无效");
+    luaL_argcheck(L,group>=1 && group<=9007199254740991.0 && group==std::floor(group),3,"绘制组无效");
+    luaL_argcheck(L,serial>=0 && serial<=9007199254740991.0 && serial==std::floor(serial),6,"绘制序号无效");
+    const auto layer=luaL_checkinteger(L,4),blend=luaL_checkinteger(L,5);
+    luaL_argcheck(L,layer>=INT32_MIN && layer<=INT32_MAX,4,"原作图层无效");
+    luaL_argcheck(L,blend==0 || blend==1,5,"混合次序无效");
+    LPOOL.androidSetSourceDrawOrder(object,(uint64_t)anchor,(uint64_t)group,(int)layer,(int)blend,(int64_t)serial,lua_toboolean(L,7)!=0);
+    return 0;
+}
+LUA_REGISTER_FUNC_DEF(lstg, CreateSourceDrawGroup) {
+    lua_pushnumber(L,LPOOL.androidSourceDrawAnchor());
+    lua_pushnumber(L,++bossrush::sourceDrawGroupSerial);return 2;
 }
 LUA_REGISTER_FUNC_DEF(lstg, AndroidObjectAccess) {
     LPOOL.GetObjectTable(L);
@@ -71,5 +103,6 @@ LUA_REGISTER_FUNC_DEF(lstg, AndroidObjectAccess) {
     lua_pushlightuserdata(L, reinterpret_cast<void*>(&androidWriteObjectNumber));
     lua_pushlightuserdata(L, reinterpret_cast<void*>(&androidProjectObject));
     lua_pushinteger(L, LPOOL.androidObjectPool().capacity());
-    return 6;
+    lua_pushlightuserdata(L, reinterpret_cast<void*>(&androidRenderAttachedSprite));
+    return 7;
 }

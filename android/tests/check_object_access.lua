@@ -48,6 +48,41 @@ end
 assert(not pcall(fast.AndroidProjectBullet,replacement,nil,0,0,0,1,1,-1,1,0,1,true),'负判定半径错误被吞掉')
 native.SetScale(-1)
 assert(not pcall(fast.AndroidProjectBullet,replacement,nil,0,0,0,1,1,1,1,0,1,true),'缩放后的负判定半径错误被吞掉')
+-- 对照发布版本的完整 C 绘制入口，不通过新提交内核生成参考结果。
+assert(fast.AndroidRenderAttachedSprite,'缺少绑定精灵绘制入口')
+local colors={{255,255,255,255},{127.8,13.9,2.2,49.9},{-3,300,-17,511}}
+local function sameDraw(expected)
+    local actual=native.LastDraw();assert(#actual==#expected)
+    for i,v in ipairs(expected) do same(actual[i],v) end
+end
+for _,image in ipairs({'fixture-first','fixture-second'}) do
+    replacement.img=image;local resource=native.FindSprite(image)
+    for _,scale in ipairs({-1,.5,1,1.25}) do
+        native.SetImageScale(scale)
+        for i=1,30 do
+            replacement.x,replacement.y,replacement.rot=i/7,-i/11,i*17.3
+            replacement.hscale,replacement.vscale=-i/31,i/23
+            for _,blend in ipairs({'','mul+add'}) do for _,c in ipairs(colors) do
+                native.AndroidRenderObjectSprite(resource,replacement,blend,unpack(c));local expected=native.LastDraw()
+                assert(fast.AndroidRenderAttachedSprite(replacement,blend,unpack(c)))
+                sameDraw(expected)
+            end end
+        end
+    end
+end
+assert(not fast.AndroidRenderAttachedSprite(replacement,'invalid',255,255,255,255))
+assert(not fast.AndroidRenderAttachedSprite(replacement,'',255,{},255,255))
+local unbound=native.MakeObject(2)
+assert(not fast.AndroidRenderAttachedSprite(unbound,'',255,255,255,255),'未绑定图片应回退')
+local moving=native.MakeObject(3);moving.img='fixture-moved'
+moving.x,moving.y,moving.rot,moving.hscale,moving.vscale=13.25,-27.75,71,-.75,1.25
+native.AndroidRenderObjectSprite(native.FindSprite(moving.img),moving,'mul+add',127,200,250,35)
+local movedDraw=native.LastDraw()
+native.Retire(unbound)
+assert(fast.AndroidRenderAttachedSprite(moving,'mul+add',127,200,250,35));sameDraw(movedDraw)
+native.Retire(moving)
+assert(not fast.AndroidRenderAttachedSprite(moving,'mul+add',127,200,250,35),'空闲槽仍被绘制')
+native.SetImageScale(1)
 native.Retire(replacement);native.Retire(moved);native.SetScale(1)
 local api=mode=='ffi' and fast or native
 objects.mt.__index,objects.mt.__newindex=api.GetAttr,api.SetAttr
@@ -79,6 +114,16 @@ local function projection()
     end
 end
 before=os.clock();projection();local projectTime=(os.clock()-before)*1000
+local resource=native.FindSprite('fixture-benchmark')
+for i=1,#bullets do bullets[i].img='fixture-benchmark' end
+local draw=mode=='ffi' and fast.AndroidRenderAttachedSprite or function(b,blend,a,r,g,bb)
+    native.AndroidRenderObjectSprite(resource,b,blend,a,r,g,bb)
+end
+local function rendering()
+    for frame=1,1200 do for i=1,#bullets do draw(bullets[i],'',127,254,200,33) end end
+end
+local count=native.DrawCount();before=os.clock();rendering();local drawTime=(os.clock()-before)*1000
+assert(native.DrawCount()-count==1200*#bullets,'绘制调用被丢弃')
 jit.attach(trace)
-print(('MODE=%s MOTION_MS=%.3f PROJECT_MS=%.3f CHECKSUM=%.17g ABORTS=%d STOPS=%d'):format(mode,motionTime,projectTime,sum,aborted,stopped))
+print(('MODE=%s MOTION_MS=%.3f PROJECT_MS=%.3f DRAW_MS=%.3f CHECKSUM=%.17g ABORTS=%d STOPS=%d'):format(mode,motionTime,projectTime,drawTime,sum,aborted,stopped))
 for reason,count in pairs(reasons) do print('ABORT_REASON '..reason..' '..count) end

@@ -1,0 +1,276 @@
+{
+  "date": "2026-11-29",
+  "base_commit": "be80cddc28aa68d6a0292e81176ef22cf64b4095",
+  "scope": "幕华祭永夜一面关底二非：level37/card39005/CrazyStorm144；本地源码、C/FFI夹具及Windows正式入口；没有Android帧率实测",
+  "original": {
+    "manifest": "mod/GAME/th39/sources.json",
+    "relative_file": "src/THMHJ/THMHJ/CrazyStorm.cs",
+    "draw_lines": [
+      1223,
+      1378
+    ],
+    "normalized_utf8_lf_sha256": "0ec36d01beb89b46afb68eb7d96d1a3ff84b3efb2eb923703c4c2db873fb66a2",
+    "read_only": true,
+    "order": "源图层，再普通/叠加混合，再出生序或逆序；本次只接入普通精灵弹与出生弹雾"
+  },
+  "finding": "普通弹原先按宿主全局层次及出生UID交错提交，遗漏源图层和混合分组；Android模式切换使ProgramState/纹理状态失效并打断批次",
+  "renderer_evidence": {
+    "file": "frameworks/LSTG/Renderer.cpp",
+    "functions": [
+      "XRenderer::updateRenderMode",
+      "XRenderer::setProgramStateDirty",
+      "XRenderer::setXTCommand",
+      "XRenderer::addXTCommand"
+    ]
+  },
+  "fixes": [
+    "共享原生渲染比较器与独立排序键，控制器创建时获取锚点和组号，不消耗对象或UID",
+    "更新排序键前移出渲染集合再重插；对象分配清空旧键，按UID识别当前对象；更新和碰撞集合不变",
+    "普通弹通过有类型FFI入口读取当前绑定精灵及原生几何；沿用提交内核与旧入口回退，未缓存裸资源地址"
+  ],
+  "fixture": {
+    "platform": "Windows x64，锁定Android上游LuaJIT双数值模式，真实C元方法/FFI内核；无GPU，非Android整帧",
+    "frames_per_case": 1800,
+    "matrix": [
+      {
+        "order": "legacy",
+        "draw": "old",
+        "y": -180,
+        "peak": 2004,
+        "draws": 1937110,
+        "blend_changes": 175509,
+        "trajectory": "78a77c8925d7d07af5b5402f272611fc85ba4e0f4c93d411f4f7ffcf9c76701d"
+      },
+      {
+        "order": "source",
+        "draw": "old",
+        "y": -180,
+        "peak": 2004,
+        "draws": 1937110,
+        "blend_changes": 3171,
+        "trajectory": "78a77c8925d7d07af5b5402f272611fc85ba4e0f4c93d411f4f7ffcf9c76701d"
+      },
+      {
+        "order": "source",
+        "draw": "attached",
+        "y": -180,
+        "peak": 2004,
+        "draws": 1937110,
+        "blend_changes": 3171,
+        "trajectory": "78a77c8925d7d07af5b5402f272611fc85ba4e0f4c93d411f4f7ffcf9c76701d"
+      },
+      {
+        "order": "legacy",
+        "draw": "old",
+        "y": 40,
+        "peak": 2002,
+        "draws": 1936758,
+        "blend_changes": 175509,
+        "trajectory": "82ba2eec561babe38960b8228e097c85428b655416d327b420cd20dc136aebce"
+      },
+      {
+        "order": "source",
+        "draw": "old",
+        "y": 40,
+        "peak": 2002,
+        "draws": 1936758,
+        "blend_changes": 3171,
+        "trajectory": "82ba2eec561babe38960b8228e097c85428b655416d327b420cd20dc136aebce"
+      },
+      {
+        "order": "source",
+        "draw": "attached",
+        "y": 40,
+        "peak": 2002,
+        "draws": 1936758,
+        "blend_changes": 3171,
+        "trajectory": "82ba2eec561babe38960b8228e097c85428b655416d327b420cd20dc136aebce"
+      }
+    ],
+    "trajectories_equal_within_each_position": true,
+    "timing_used_for_conclusion": false,
+    "timing_exclusion": "部分运行与编译或原生检查重叠，时间数据不用于提速结论",
+    "blend_change_reduction_percent": 98.19325504674974,
+    "counter_meaning": "精灵提交序列的混合模式切换；不是实际GPU draw call数"
+  },
+  "checks": [
+    {
+      "tool": "android/tests/check_source_draw_order.lua",
+      "result": "通过",
+      "coverage": "UID零值、控制器创建序、同锚点反序出弹、普通对象穿插、宿主全局层、180次动态改键、槽位复用、非法参数及完整回收"
+    },
+    {
+      "tool": "tools/th39-tests/check_source_draw_sync.lua",
+      "result": "通过",
+      "coverage": "正式弹体同步、缓存不重复重排、动态混合/源层/逆序、状态复用及旧引擎回退"
+    },
+    {
+      "tool": "tools/th39-tests/check_native_fastpath.lua",
+      "result": "通过",
+      "coverage": "正式普通弹、弹雾、背景绘制参数、附着精灵入口与失败回退、资源重建"
+    },
+    {
+      "tool": "android/tests/check_object_access.lua",
+      "result": "通过",
+      "reference_render_commit": "be80cddc28aa68d6a0292e81176ef22cf64b4095",
+      "draw_parameter_cases": 1440,
+      "coverage": "两张精灵、普通/叠加混合、四种全局图像缩放、旋转、负缩放、整数/小数/越界颜色通道；物理槽迁移、回收、未绑定贴图"
+    },
+    {
+      "tool": "android/patch_engine.py",
+      "result": "重复应用后对象管理头文件和实现SHA-256不变"
+    },
+    {
+      "tool": "git diff --check",
+      "result": "通过，使用core.whitespace=cr-at-eol"
+    }
+  ],
+  "native_builds": {
+    "android": {
+      "target": "arm64-v8a/libcocos2dlua.so",
+      "result": "编译链接通过",
+      "sha256": "870126e27399ac3158e4f6df1bd25d3d194e6e15861c505d1e61ca03ac497a66"
+    },
+    "windows": {
+      "target": "LuaSTGSub.exe",
+      "result": "编译链接通过，官方源码保持干净",
+      "sha256": "edc2c30b2abacec83de35cb6d5e04ddeaa09004db162bfd0959e704eebbf9929"
+    }
+  },
+  "windows_formal_runs": {
+    "scope": "关闭cheat、原作灵梦、持续射击，诊断固定Boss血量及保护时间；各1200帧，未启用Lua采样；单次运行不作为Android收益比例",
+    "runs": [
+      {
+        "case": "night-order-win-before-20261129",
+        "input": {
+          "frames": 1200,
+          "player_y": 40.0,
+          "shoot": true,
+          "sample": false,
+          "disable_api": [
+            "SetSourceDrawOrder",
+            "CreateSourceDrawGroup"
+          ],
+          "fps": 1000
+        },
+        "window": [
+          181,
+          1200
+        ],
+        "statistics": {
+          "logic_ms": {
+            "mean": 5.928103039215677,
+            "samples": 1020
+          },
+          "render_ms": {
+            "mean": 2.347934936211956,
+            "samples": 1019
+          },
+          "engine_render_ms": {
+            "mean": 2.376796666666667,
+            "samples": 1020
+          },
+          "engine_total_ms": {
+            "mean": 8.65419568627451,
+            "samples": 1020
+          },
+          "objects": {
+            "mean": 1329.7833333333333,
+            "samples": 1020
+          },
+          "graze_particles": {
+            "mean": 9.895098039215686,
+            "samples": 1020
+          }
+        },
+        "runtime_sha256": "e462ef2d083e8d430ea319a78e2eb2f883ec9ec346ddbca8f35a54c565a8c619",
+        "engine_sha256": "edc2c30b2abacec83de35cb6d5e04ddeaa09004db162bfd0959e704eebbf9929"
+      },
+      {
+        "case": "night-order-win-after-20261129",
+        "input": {
+          "frames": 1200,
+          "player_y": 40.0,
+          "shoot": true,
+          "sample": false,
+          "disable_api": [],
+          "fps": 1000
+        },
+        "window": [
+          181,
+          1200
+        ],
+        "statistics": {
+          "logic_ms": {
+            "mean": 5.346982156862647,
+            "samples": 1020
+          },
+          "render_ms": {
+            "mean": 2.183192541707548,
+            "samples": 1019
+          },
+          "engine_render_ms": {
+            "mean": 2.228013529411765,
+            "samples": 1020
+          },
+          "engine_total_ms": {
+            "mean": 8.043948333333333,
+            "samples": 1020
+          },
+          "objects": {
+            "mean": 1329.7833333333333,
+            "samples": 1020
+          },
+          "graze_particles": {
+            "mean": 9.895098039215686,
+            "samples": 1020
+          }
+        },
+        "runtime_sha256": "9daae63359b93a40f550eca7cf32a264652526bf71188fe51e73a9a3fb355a3b",
+        "engine_sha256": "edc2c30b2abacec83de35cb6d5e04ddeaa09004db162bfd0959e704eebbf9929"
+      }
+    ],
+    "screenshot": "night-order-win-after-20261129/snapshot/frame900.png",
+    "visual_scope": "Windows截图可见普通弹、光束及界面，不是Android像素对照"
+  },
+  "excluded_investigations": [
+    {
+      "item": "高速弹穿越检测的包围盒过滤",
+      "result": "未显示稳定耗时收益，候选改动已撤回"
+    },
+    {
+      "item": "Windows高位jit.profile采样",
+      "result": "运行停在第222帧后结束，未作为游戏性能证据；随后关闭采样完成正式运行"
+    }
+  ],
+  "limitations": [
+    "没有ADB操作或Android帧率/像素实测",
+    "未调整使魔与激光各自绘制路径",
+    "Windows单次耗时和夹具切换数不能等同手机帧率",
+    "原生改动需要新APK生效"
+  ],
+  "delivery": {
+    "committed": false,
+    "pushed": false,
+    "packaged": false,
+    "version_unchanged": "2026.11.29.2"
+  },
+  "sha256": {
+    "android/native/source_draw_order.h": "8c2895c1d140fd5427aec8b535ab64ef4a7ce2fc6613992bc6e38bf2f37e6979",
+    "android/native/source_order_methods.inc": "bc4009876f1770cb12e232bdd1ea994e91c3ec55c2a13e5b849008ebc81d787e",
+    "android/native/compat.cpp": "4ffd14d1ce2dccf0ad389d4a39040ac716fc6af2299f3f28349c8a7e2959da0e",
+    "android/native/object_access.inc": "acff11c2c96d331781c8965b534bae47a8763cde397ca9feb41893838e8e5b25",
+    "android/lua/object_access.lua": "f2d66f7076ab065e9348cf46a41be3cb7626b1e9a3dadb9435a76995c2d0d059",
+    "android/patch_engine.py": "b068772cc97fb3513bb56289edd5d624350070b499e0d8fdfe48988096dc06ee",
+    "mod/GAME/th39/runtime.lua": "9daae63359b93a40f550eca7cf32a264652526bf71188fe51e73a9a3fb355a3b",
+    "windows/native/source_model_mesh.hpp": "ee880d071a38140a28b3d5d8732942a694729630fb154ad0eb671544aac59762",
+    "windows/build_source_mesh.py": "13aacd2e0de78204134e54c071dd2a821cca79e7ee464cb7d31fcafd3e745279",
+    "android/tests/check_object_access.lua": "a4ba3589342655c39ccdccc0d6bee366c0b623807729b2e68ae940b3eb88a00a",
+    "android/tests/check_object_access.py": "360b34acc0abcc11f95424f73762fcc4d70482120bb1e0c96f415334e776b892",
+    "android/tests/object_access_fixture.cpp": "dd25f599ee37ccc39cf836d7cd297084913c5d86917410f30f0ec096419a62e1",
+    "android/tests/check_source_draw_order.lua": "c1d8ff96c33daeb8e880eeb04ad8e873f9fd71293a98a93d5ea9f69f2d07b0cf",
+    "tools/th39-tests/check_source_draw_sync.lua": "07eee16cdd892fad669eebb66e6089304e49564e7e9473a3bdc085aed262bfaa",
+    "tools/th39-tests/check_native_fastpath.lua": "824c1ea88069b1546ff1ffaa2afebc1f85745d97de24330fc31688f98435e56f",
+    "tools/th39-tests/profile_object_access.lua": "40c5fe259897c1bf02a784b781b348e4dbb735206f82f6f7266151b1a996c8de"
+  }
+}

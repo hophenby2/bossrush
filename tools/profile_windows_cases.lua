@@ -454,6 +454,7 @@ function GameInit()
                     if player and IsValid(player) then
                         cheat=false;lstg.var.cheat=false
                         player.protect=120
+                        if active and config.player_y then player.y=config.player_y end
                         if config.hp_fraction and _boss and IsValid(_boss) and _boss.maxhp and _boss.maxhp>0 then
                             assert(config.hp_fraction>0 and config.hp_fraction<=1,'诊断血量比例必须在(0,1]')
                             _boss.hp=_boss.maxhp*config.hp_fraction
@@ -571,6 +572,8 @@ function GameInit()
                         end
                         currentRow.player_shoot=player and IsValid(player) and
                             (player._playersys and player._playersys.keyState.shoot or KeyState.shoot) or false
+                        currentRow.player_y=player and IsValid(player) and player.y or nil
+                        currentRow.graze_particles=player and player.grazer and player.grazer.gp and #player.grazer.gp or 0
                         local lantern=player and IsValid(player) and player.mhj_source and player.mhj_source.lantern
                         if lantern then
                             currentRow.lantern_status,currentRow.lantern_power,currentRow.lantern_energy=lantern.Status,lantern.Power,lantern.Energy

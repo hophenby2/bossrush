@@ -260,7 +260,6 @@ LUA_REGISTER_FUNC_DEF(lstg, AndroidProjectBullet) {
     androidProjectBullet(LPOOL,object,x,y,rotation,sx,sy,a,b,layer,group,lua_toboolean(L,12)!=0);
     return 0;
 }
-#include "object_access.inc"
 LUA_REGISTER_FUNC_DEF(lstg, AndroidDrawCounts) {
     auto* renderer=cocos2d::Director::getInstance()->getRenderer();
     lua_pushinteger(L,renderer->getDrawnBatches());lua_pushinteger(L,renderer->getDrawnVertices());return 2;
@@ -413,6 +412,18 @@ LUA_REGISTER_FUNC_DEF(lstg, AndroidRenderSprite) {
     return 0;
 }
 
+// 两种对象绘制入口共用提交内核；保留原浮点转换、顶点色和引擎绘制顺序。
+static void androidSubmitObjectSprite(lstg::GameObjectManager& manager, ResSprite* resource,
+    RenderMode* mode, lua_Number x, lua_Number y, lua_Number rotation, lua_Number hs, lua_Number vs,
+    const cocos2d::Color4B& color) {
+    const float factor=manager.getImageScale();
+    const float sx=hs*factor,sy=vs*factor;
+    auto quad=resource->getVertex();
+    quad.tl.colors=quad.tr.colors=quad.bl.colors=quad.br.colors=color;
+    auto* renderer=XRenderer::getInstance();
+    renderer->updateRenderMode(mode);
+    renderer->render(resource->getSprite(),&quad,(float)x,(float)y,(float)rotation,sx,sy,0.5f);
+}
 // 保持 AndroidRenderSprite 的精度转换、顶点色与提交顺序，直接从对象池读取几何。
 // 弹雾可以覆盖缩放；普通弹不再经 Lua 逐项读取原生属性后传回绘制接口。
 LUA_REGISTER_FUNC_DEF(lstg, AndroidRenderObjectSprite) {
@@ -427,17 +438,12 @@ LUA_REGISTER_FUNC_DEF(lstg, AndroidRenderObjectSprite) {
     LPOOL.androidSpriteTransform(object, x, y, rotation, hs, vs);
     if (!lua_isnoneornil(L, 8)) hs = luaL_checknumber(L, 8);
     if (!lua_isnoneornil(L, 9)) vs = luaL_checknumber(L, 9);
-    const float factor = LPOOL.getImageScale();
-    const float sx = hs*factor, sy = vs*factor;
     const cocos2d::Color4B color(luaL_checkinteger(L, 5), luaL_checkinteger(L, 6),
         luaL_checkinteger(L, 7), luaL_checkinteger(L, 4));
-    auto quad = resource->getVertex();
-    quad.tl.colors = quad.tr.colors = quad.bl.colors = quad.br.colors = color;
-    auto* renderer = XRenderer::getInstance();
-    renderer->updateRenderMode(mode);
-    renderer->render(resource->getSprite(), &quad, (float)x, (float)y, (float)rotation, sx, sy, 0.5f);
+    androidSubmitObjectSprite(LPOOL,resource,mode,x,y,rotation,hs,vs,color);
     return 0;
 }
+#include "object_access.inc"
 
 LUA_REGISTER_FUNC_DEF(lstg, GetSuperPause) { lua_pushinteger(L, androidSuperPause); return 1; }
 LUA_REGISTER_FUNC_DEF(lstg, GetCurrentSuperPause) { lua_pushinteger(L, androidCurrentSuperPause); return 1; }

@@ -545,6 +545,19 @@ replace('frameworks/LSTG/Object/GameObject.h', 'bool hide = false;',
 replace('frameworks/LSTG/Object/GameObject.cpp', 'hide = false;\n\ttimer = 0;',
         'hide = false;\n\tandroidWorld = 15; androidNoPause = false; androidFrozen = false;\n\ttimer = 0;')
 manager = 'frameworks/LSTG/Object/GameObjectManager.cpp'
+replace('frameworks/LSTG/Object/GameObjectManager.h', '#include "GameObjectPool.h"',
+        '#include "GameObjectPool.h"\n#include "source_draw_order.h"')
+replace('frameworks/LSTG/Object/GameObjectManager.h',
+        '\t\t\treturn (p1->layer < p2->layer) || ((p1->layer == p2->layer) && (p1->uid < p2->uid));',
+        '\t\t\tif(p1->layer!=p2->layer)return p1->layer<p2->layer;\n'
+        '\t\t\treturn bossrush::sourceDrawBefore(p1->luaID,p1->uid,p2->luaID,p2->uid);')
+replace(manager, '\tp->uid = _iUid++;', '\tp->uid = _iUid++;\n\tbossrush::sourceDrawOrders[p->luaID]={};')
+_order_cpp=engine/manager
+_order_source=_order_cpp.read_text(encoding='utf-8-sig')
+_order_source=re.sub(r'\n// BossRushSourceOrderBegin\n.*?// BossRushSourceOrderEnd\n?', '\n',_order_source,flags=re.S)
+_order_source=_order_source.rstrip()+'\n\n'+(root/'native/source_order_methods.inc').read_text(encoding='utf-8')+'\n'
+if _order_source!=_order_cpp.read_text(encoding='utf-8-sig'):
+    _order_cpp.write_text(_order_source,encoding='utf-8')
 # LuaJIT 在 Android 上用外部展开传播 Lua 错误；Lua 回调跨越 noexcept 会直接终止进程。
 for relative in ['frameworks/LSTG/Object/GameObjectManager.cpp', 'frameworks/LSTG/Object/GameObjectManager.h']:
     target = engine / relative
@@ -624,10 +637,13 @@ replace(pool, '''\tfor (auto i = begin; i < end; ++i)
 # 两处补丁曾共用同一插入锚点，交错追加后会失去幂等性；合并声明并迁移旧构建缓存。
 manager_header=engine/'frameworks/LSTG/Object/GameObjectManager.h'
 header=manager_header.read_text(encoding='utf-8-sig')
+header=re.sub(r'^[ \t]*(?:void|uint64_t) androidSetSourceDrawOrder\([^\n]*\);[ \t]*\n','',header,flags=re.M)
 extensions=(
     'const std::set<GameObject*, less_obj>& androidCollisionGroup(size_t group) const { return colliList[group]; }',
     'void androidZeroVelocity(GameObject* p) { pool.vx[p->id]=0;pool.vy[p->id]=0; }',
     'GameObjectPool& androidObjectPool() { return pool; }',
+    'void androidSetSourceDrawOrder(GameObject* p,uint64_t anchor,uint64_t group,int layer,int blend,int64_t serial,bool reverse);',
+    'uint64_t androidSourceDrawAnchor() const { return _iUid+1; }',
     'void androidSpriteTransform(GameObject* p, lua_Number& x, lua_Number& y, lua_Number& rotation, lua_Number& sx, lua_Number& sy) const { const auto i=p->id;x=pool.x[i];y=pool.y[i];rotation=pool.rot[i]*LRAD2DEGREE_D;sx=pool.hscale[i];sy=pool.vscale[i]; }',
 )
 for declaration in extensions:

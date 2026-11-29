@@ -47,6 +47,40 @@ def main():
     header=ROOT/'windows/native/source_model_mesh.hpp'
     output=ROOT/'windows/build/source_mesh'
     output.mkdir(parents=True,exist_ok=True)
+    # 所有补丁翻译单元使用同一份头文件镜像，避免相对 include 绕过对象池接口补丁。
+    game_headers=engine/'LuaSTG/LuaSTG'
+    for path in game_headers.rglob('*'):
+        if path.is_file() and path.suffix.lower() in {'.h','.hpp','.inl'}:
+            target=output/'include'/path.relative_to(game_headers)
+            target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(path,target)
+    order_header=ROOT/'android/native/source_draw_order.h'
+    shutil.copy2(order_header,output/'include/GameObject/SourceDrawOrder.hpp')
+    pool_header=output/'include/GameObject/GameObjectPool.h'
+    pool_text=pool_header.read_text(encoding='utf-8-sig')
+    compare='\t\t\treturn left->unique_id < right->unique_id;'
+    assert pool_text.count(compare)==1,'Sub 渲染比较器入口变化'
+    pool_text=pool_text.replace('#include "GameObject/GameObject.hpp"',
+        '#include "GameObject/GameObject.hpp"\n#include "GameObject/SourceDrawOrder.hpp"',1)
+    pool_text=pool_text.replace(compare,'\t\t\treturn bossrush::sourceDrawBefore(left->id,left->unique_id,right->id,right->unique_id);',1)
+    declaration='\t\tvoid setLayer(GameObject* object, double layer);'
+    assert pool_text.count(declaration)==1
+    pool_text=pool_text.replace(declaration,declaration+'\n\t\tvoid setSourceDrawOrder(GameObject* object,uint64_t anchor,uint64_t group,int layer,int blend,int64_t serial,bool reverse);'
+        '\n\t\tuint64_t sourceDrawAnchor() const { return m_iUid%GameObject::max_unique_id+1; }',1)
+    pool_header.write_text(pool_text,encoding='utf-8')
+    pool_source=(game_headers/'GameObject/GameObjectPool.cpp').read_text(encoding='utf-8-sig')
+    uid_line='\t\tp->unique_id = m_iUid % GameObject::max_unique_id; // GameObject::max_unique_id is reserved'
+    assert pool_source.count(uid_line)==2,'Sub 对象分配与重置入口变化'
+    pool_source=pool_source.replace(uid_line,uid_line+'\n\t\tbossrush::sourceDrawOrders[p->id]={};')
+    pool_source+='''
+void luastg::GameObjectPool::setSourceDrawOrder(GameObject* p,uint64_t anchor,uint64_t group,int layer,int blend,int64_t serial,bool reverse) {
+    const bossrush::SourceDrawOrder next{p->unique_id,anchor,group,reverse?-serial:serial,layer,blend};
+    auto& current=bossrush::sourceDrawOrders[p->id];
+    if(!bossrush::sameSourceDrawOrder(current,next)) {
+        m_render_list.erase(p);current=next;m_render_list.insert(p);
+    }
+}
+'''
+    patched_pool=output/'GameObjectPool.cpp';patched_pool.write_text(pool_source,encoding='utf-8')
     source=original.read_text(encoding='utf-8-sig')
     anchor='namespace luastg {'
     register='\tstatic luaL_Reg const lib_compat[] = {'
@@ -57,6 +91,8 @@ def main():
     source=source.replace(register,register+'\n'
         '\t\t{ "CopySourceTable", &source_mesh::copyTable },\n'
         '\t\t{ "SyncSourceBulletGeometry", &source_mesh::syncBulletGeometry },\n'
+        '\t\t{ "SetSourceDrawOrder", &source_mesh::setSourceDrawOrder },\n'
+        '\t\t{ "CreateSourceDrawGroup", &source_mesh::createSourceDrawGroup },\n'
         '\t\t{ "FindSourceTargetInList", &source_mesh::findTargetInList },\n'
         '\t\t{ "SetSourceActorDamageShape", &source_mesh::setActorDamageShape },\n'
         '\t\t{ "CreateSourceTargetView", &source_mesh::createTargetView },\n'
@@ -166,9 +202,10 @@ def main():
     objects=sorted(object_dir.rglob('*.obj'))
     old_renderer=[p for p in objects if p.name=='LW_Renderer.obj']
     old_app=[p for p in objects if p.name=='AppFrame.obj']
-    if len(old_renderer)!=1 or len(old_app)!=1 or len(objects)<20:
+    old_pool=[p for p in objects if p.name=='GameObjectPool.obj']
+    if len(old_renderer)!=1 or len(old_app)!=1 or len(old_pool)!=1 or len(objects)<20:
         raise RuntimeError('缺少完整的 Sub x64 Release 构建，请先在上游完成正常构建')
-    objects=[p for p in objects if p not in old_renderer+old_app]
+    objects=[p for p in objects if p not in old_renderer+old_app+old_pool]
     resources=list(object_dir.rglob('*.res'))
     if not resources: raise RuntimeError('缺少 Sub 已编译的程序资源')
     tree=ET.parse(project);root=tree.getroot()
@@ -200,7 +237,7 @@ def main():
         elif name in {'ProgramDataBaseFile','ImportLibrary'} and item.text:
             item.text=str(output/Path(item.text.replace('\\','/')).name)
     group=ET.SubElement(root,tag('ItemGroup'))
-    for source_file in (patched,patched_pacer,patched_app,patched_swap,patched_application,patched_texture):
+    for source_file in (patched,patched_pacer,patched_app,patched_swap,patched_application,patched_texture,patched_pool):
         item=ET.SubElement(group,tag('ClCompile'),{'Include':str(source_file)})
         ET.SubElement(item,tag('PrecompiledHeader')).text='NotUsing'
         ET.SubElement(item,tag('ForcedIncludeFiles')).text=str(project.parent/'CMakeFiles/LuaSTG.dir/Release/cmake_pch.hxx')
@@ -238,6 +275,8 @@ def main():
     record['sound_volume']='独立音效资源音量；不改动全局音效混音器'
     record['sound_header_sha256']=hashlib.sha256(audio_header.read_bytes()).hexdigest()
     record['sound_patch_sha256']=hashlib.sha256(audio_include.read_bytes()).hexdigest()
+    record['source_draw_order_sha256']=hashlib.sha256(order_header.read_bytes()).hexdigest()
+    record['source_render_pool_sha256']=hashlib.sha256(patched_pool.read_bytes()).hexdigest()
     (output/'build.json').write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     if not args.no_install:
         target=ROOT/'LuaSTGSub.exe';backup=output/'LuaSTGSub.before.exe'

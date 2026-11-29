@@ -43,7 +43,7 @@ def main():
     parser.add_argument('--jit-off', action='store_true', help='仅隔离诊断：关闭JIT，与同卡同密度场景对照')
     parser.add_argument('--disable-api', action='append', default=[], choices=[
         'CopySourceTable','SyncSourceBulletGeometry','FindSourceTargetInList','CreateSourceTargetView',
-        'RenderSourceObjectImage'], help='仅隔离诊断：移除指定原生捷径，测量同一引擎上的 Lua 回退成本')
+        'RenderSourceObjectImage','SetSourceDrawOrder','CreateSourceDrawGroup'], help='仅隔离诊断：移除指定原生捷径，测量同一引擎上的 Lua 回退成本')
     parser.add_argument('--hp-fraction', type=float, help='仅隔离诊断：固定Boss血量比例，覆盖神德后段等低血量分支')
     parser.add_argument('--pool-probe', action='store_true', help='记录风神录弹槽扫描和各后端对象池计数')
     parser.add_argument('--no-state-pool', action='store_true', help='仅隔离诊断：关闭春雪/雪莲华状态表复用')
@@ -59,6 +59,7 @@ def main():
     parser.add_argument('--override-dir', type=Path, help='仅在隔离目录用指定目录内的 Lua 源码作前后对照')
     parser.add_argument('--lantern', action='store_true', help='正式练习中按原作输入开启灯笼，核对消弹路径')
     parser.add_argument('--shoot', action='store_true', help='正式练习持续射击；采样夹具恢复 Boss 血量以覆盖完整集中发弹阶段')
+    parser.add_argument('--player-y', type=float, help='仅在隔离练习采样中固定自机纵坐标，比较站位相关热点')
     parser.add_argument('--shield', action='store_true', help='覆盖闭灯保护消弹分支及其 61/60 帧边界')
     parser.add_argument('--fps', type=int, default=60)
     args = parser.parse_args()

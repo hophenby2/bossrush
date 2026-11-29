@@ -40,6 +40,12 @@ lookup=','.join('{"'+k+'",GameObjectProperty::'+v+'}' for k,v in properties.item
 compat=(ROOT/'android/native/compat.cpp').read_text(encoding='utf-8')
 kernel=compat[compat.index('static void androidProjectBullet('):compat.index('// 移植弹体一次提交最终')]
 (out/'project_kernel.inc').write_text(kernel,encoding='utf-8')
+render=compat[compat.index('static void androidSubmitObjectSprite('):compat.index('// 保持 AndroidRenderSprite 的精度')]
+(out/'render_kernel.inc').write_text(render,encoding='utf-8')
+reference_commit='be80cddc28aa68d6a0292e81176ef22cf64b4095'
+old_compat=subprocess.check_output(['git','show',reference_commit+':android/native/compat.cpp']).decode('utf-8')
+entry=old_compat[old_compat.index('LUA_REGISTER_FUNC_DEF(lstg, AndroidRenderObjectSprite)'):old_compat.index('LUA_REGISTER_FUNC_DEF(lstg, GetSuperPause)')]
+(out/'old_render_entry.inc').write_text(entry,encoding='utf-8')
 headers=ROOT/'android/.cache/LuaJIT-c4b1e2f73a2e10fbcc637fcec474f639c38daafe/src'
 exports=out/'exports.txt'
 cmd=out/'exports.cmd'
@@ -57,6 +63,11 @@ cmd.write_text('@echo off\ncall "'+str(a.vcvars)+'" >nul\n'
     '/link "'+str(out/'lua51.lib')+'" /OUT:"'+str(out/'android_object_fixture.dll')+'" /IMPLIB:"'+str(out/'fixture.lib')+'"\n',encoding='utf-8')
 with (out/'build.log').open('wb') as log:
     subprocess.run(['cmd','/d','/c',str(cmd)],stdout=log,stderr=subprocess.STDOUT,check=True)
+order_check=subprocess.run([str(a.luajit),'android/tests/check_source_draw_order.lua',str(out)],cwd=ROOT,
+    stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=60)
+(out/'source-draw-order.log').write_bytes(order_check.stdout)
+if order_check.returncode:raise RuntimeError(order_check.stdout.decode('utf-8','replace'))
+print(order_check.stdout.decode('utf-8','replace').strip(),flush=True)
 kernel32=ctypes.WinDLL('kernel32',use_last_error=True)
 kernel32.SetProcessAffinityMask.argtypes=[ctypes.c_void_p,ctypes.c_size_t]
 kernel32.SetProcessAffinityMask.restype=ctypes.c_int
@@ -88,6 +99,7 @@ for i,mode in enumerate(['old','ffi','ffi','old']):
     print(match[0],flush=True)
 assert (out/'objects-old-trajectory.txt').read_bytes()==(out/'objects-ffi-trajectory.txt').read_bytes(),'真实弹幕脚本的弹数或轨迹改变'
 result={'scope':'本机 x64 实际 Lua C 元方法与正式 FFI 内核；组件为存储桩，不是 Android 整帧实测',
+    'reference_render_commit':reference_commit,
     'runs':runs,'runtime':runtime,'trajectories_equal':True,'sha256':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in
     [ROOT/'android/lua/object_access.lua',ROOT/'android/native/object_access.inc',ROOT/'android/native/compat.cpp']}}
 (out/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

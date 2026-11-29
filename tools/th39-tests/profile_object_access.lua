@@ -1,5 +1,11 @@
 -- 真实 144 弹幕脚本 + Android C/FFI 对象绑定；没有原生绘制和碰撞，不能代替手机帧率。
-local directory,mode,output,traceMode,bindingOverride=assert(arg[1]),assert(arg[2]),assert(arg[3]),arg[4]=='trace',arg[5]
+local directory,mode,output,traceMode=assert(arg[1]),assert(arg[2]),assert(arg[3]),arg[4]=='trace'
+local bindingOverride=arg[5]~='' and arg[5] or nil
+local protection,playerY,sweepCount=tonumber(arg[6]) or 120,tonumber(arg[7]) or -180,arg[8]=='sweep-count'
+local drawBackend=arg[9]
+local drawEnabled=drawBackend=='old' or drawBackend=='attached'
+local runtimeOverride=arg[10]
+local sourceOrder=arg[11]=='source'
 require('jit.opt').start(3,'maxtrace=8192','maxside=1024','maxmcode=16384')
 local f=assert(io.open('tools/check_stage.lua'));local source=f:read('*a');f:close()
 arg={'th39-object-access'}
@@ -14,6 +20,13 @@ objectTable.mt.__index,objectTable.mt.__newindex=api.GetAttr,api.SetAttr
 GetAttr,SetAttr,IsValid=api.GetAttr,api.SetAttr,api.IsValid
 lstg.AndroidProjectBullet=api.AndroidProjectBullet
 lstg.AndroidObjectAccess=mode=='ffi' and native.AndroidObjectAccess or nil
+if drawEnabled then
+    FindResSprite=native.FindSprite
+    lstg.AndroidRenderObjectSprite=native.AndroidRenderObjectSprite
+    lstg.AndroidRenderAttachedSprite=drawBackend=='attached' and fast.AndroidRenderAttachedSprite or nil
+    lstg.SetSourceDrawOrder=sourceOrder and native.SetSourceDrawOrder or nil
+    lstg.CreateSourceDrawGroup=sourceOrder and native.CreateSourceDrawGroup or nil
+end
 local objects,free,nextID={}, {},0
 local function allocate()
     local id=table.remove(free)
@@ -27,15 +40,23 @@ New=function(class,...)
     return b
 end
 object.RawDel=function(b) b._live=false end
-player=allocate();player.x,player.y,player.protect=0,-180,120;cheat=false
+local hits=0
+player=allocate();player.x,player.y,player.protect=0,playerY,protection;cheat=false
+player.a,player.b,player.colli=.5,.5,true
+player.class={colli=function() hits=hits+1 end} -- 只记录命中，避免诊断过程中死亡改变弹幕输入。
 local host=allocate();host.x,host.y,host.hp=0,100,10000
 local originalDofile=dofile
 if bindingOverride then dofile=function(path)
     if path=='mod/GAME/ports/binding_index.lua' then return originalDofile(bindingOverride) end
     return originalDofile(path)
 end end
-local R=dofile('mod/GAME/th39/runtime.lua');R.sound=function() end
+local R=dofile(runtimeOverride or 'mod/GAME/th39/runtime.lua');R.sound=function() end
 dofile=originalDofile
+local sweepCalls=0
+if sweepCount then
+    local sweep=R.sweptHit
+    R.sweptHit=function(...) sweepCalls=sweepCalls+1;return sweep(...) end
+end
 local c=R.controller(host,'144')
 local aborts={}
 if traceMode then
@@ -52,6 +73,10 @@ for frame=1,1800 do
     R.tick(c)
     local count=#objects
     for i=1,count do local b=objects[i];if b._live and b.class and b.class.frame then b.class.frame(b) end end
+    if drawEnabled then
+        local sorted=native.RenderOrder and native.RenderOrder() or objects
+        for i=1,#sorted do local b=sorted[i];if b._live and not b.hide and b.class and b.class.render then b.class.render(b) end end
+    end
     local n=0
     for i=1,#objects do
         local b=objects[i]
@@ -72,6 +97,8 @@ end
 local f=assert(io.open(output..'/objects-'..mode..'-trajectory.txt','wb'))
 f:write(table.concat(counts,','),'\n',table.concat(checkpoints,'\n'));f:close()
 print(('OBJECT_BACKEND=%s FRAMES=1800 UPDATE_MS=%.6f PEAK=%d JIT=%s'):format(mode,elapsed*1000/1620,peak,tostring(jit.status())))
+print(('PROTECT=%g PLAYER_Y=%g SWEEP_HITS=%d SWEEP_CALLS=%d'):format(protection,playerY,hits,sweepCalls))
+if drawEnabled then print(('DRAW_BACKEND=%s DRAW_CALLS=%d BLEND_CHANGES=%d'):format(drawBackend,native.DrawCount(),native.ModeChanges())) end
 if traceMode then
     local rows={};for key,count in pairs(aborts) do rows[#rows+1]={key,count} end
     table.sort(rows,function(a,b) return a[2]>b[2] end)

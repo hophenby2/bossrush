@@ -17,6 +17,7 @@
 #include <stdexcept>
 #include <unordered_map>
 #include <vector>
+namespace bossrush { SourceDrawOrder sourceDrawOrders[LOBJPOOL_SIZE];uint64_t sourceDrawGroupSerial=0; }
 
 namespace luastg::source_mesh {
 using Microsoft::WRL::ComPtr;
@@ -209,6 +210,22 @@ static int syncBulletGeometry(lua_State* L) {
     object->rect=false;object->UpdateCollisionCircleRadius();
     object->rot=values[4]*L_DEG_TO_RAD;object->hscale=values[5];object->vscale=values[6];
     return 0;
+}
+// 原作按图层与混合状态绘制。键更新由对象池先移出再重插，更新/碰撞链表不变。
+static int setSourceDrawOrder(lua_State* L) {
+    auto* object=binding::GameObject::as(L,1);
+    const double anchor=luaL_checknumber(L,2),group=luaL_checknumber(L,3),serial=luaL_checknumber(L,6);
+    luaL_argcheck(L,anchor>=1 && anchor<=9007199254740991.0 && anchor==std::floor(anchor),2,"绘制锚点无效");
+    luaL_argcheck(L,group>=1 && group<=9007199254740991.0 && group==std::floor(group),3,"绘制组无效");
+    luaL_argcheck(L,serial>=0 && serial<=9007199254740991.0 && serial==std::floor(serial),6,"绘制序号无效");
+    const auto layer=luaL_checkinteger(L,4),blend=luaL_checkinteger(L,5);
+    luaL_argcheck(L,layer>=INT32_MIN && layer<=INT32_MAX,4,"原作图层无效");
+    luaL_argcheck(L,blend==0 || blend==1,5,"混合次序无效");
+    LPOOL.setSourceDrawOrder(object,(uint64_t)anchor,(uint64_t)group,(int)layer,(int)blend,(int64_t)serial,lua_toboolean(L,7)!=0);
+    return 0;
+}
+static int createSourceDrawGroup(lua_State* L) {
+    lua_pushnumber(L,LPOOL.sourceDrawAnchor());lua_pushnumber(L,++bossrush::sourceDrawGroupSerial);return 2;
 }
 // 保留原目标列表顺序和实时字段，仅把逐目标的 Lua/引擎跨界合并为一次只读查询。
 // 不建立空间近似，不缓存位置，也不负责伤害、删除或弹幕更新。

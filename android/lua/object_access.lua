@@ -3,7 +3,7 @@
 return function(native, expose)
     if not native.AndroidObjectAccess then return false end
     local ffi=require('ffi')
-    local objects,context,readPointer,writePointer,projectPointer,capacity=native.AndroidObjectAccess()
+    local objects,context,readPointer,writePointer,projectPointer,capacity,renderPointer=native.AndroidObjectAccess()
     context=ffi.cast('void*',context)
     local read=ffi.cast('double (*)(void*, uint32_t, int)',readPointer)
     local write=ffi.cast('void (*)(void*, uint32_t, int, double)',writePointer)
@@ -61,5 +61,18 @@ return function(native, expose)
         end
         return native.AndroidProjectBullet(o,image,x,y,rot,hs,vs,a,b,layer,group,collidable)
     end)
+    if renderPointer then
+        local draw=ffi.cast('int (*)(void*, uint32_t, int, int, int, int, int)',renderPointer)
+        expose('AndroidRenderAttachedSprite',function(o,blend,a,r,g,b)
+            local id=idOf(o)
+            if id and (blend=='' or blend=='mul+add') and type(a)=='number' and type(r)=='number'
+                and type(g)=='number' and type(b)=='number' and a>=-2147483648 and a<=2147483647
+                and r>=-2147483648 and r<=2147483647 and g>=-2147483648 and g<=2147483647
+                and b>=-2147483648 and b<=2147483647 then
+                return draw(context,id,blend=='' and 0 or 1,a,r,g,b)~=0
+            end
+            return false -- 调用方继续走完整的原资源绘制入口。
+        end)
+    end
     return true
 end

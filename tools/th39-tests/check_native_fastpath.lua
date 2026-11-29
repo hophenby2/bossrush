@@ -5,11 +5,11 @@ assert(loadstring(source:sub(1,assert(source:find('if path == "--all" then',1,tr
 dofile('THlib/lib/Ltask.lua')
 local original={Render=Render,SetImageState=SetImageState,FindResSprite=FindResSprite,
     CheckRes=CheckRes,LoadImage=LoadImage,project=lstg.AndroidProjectBullet,draw=lstg.AndroidRenderSprite,
-    objectDraw=lstg.AndroidRenderObjectSprite,generation=lstg.ResourceGeneration}
+    objectDraw=lstg.AndroidRenderObjectSprite,attachedDraw=lstg.AndroidRenderAttachedSprite,generation=lstg.ResourceGeneration}
 local function clone(t) local out={};for k,v in pairs(t) do out[k]=v end;return out end
 local function run(fast)
     local rows,draws,colors={}, {},{}
-    local projects,states,finds,objectDraws=0,0,0,0
+    local projects,states,finds,objectDraws,attachedDraws=0,0,0,0,0
     lstg.ResourceGeneration=0
     SetImageState=function(img,blend,a,r,g,b) states=states+1;colors[img]={blend,a,r,g,b} end
     Render=function(img,x,y,rot,hs,vs)
@@ -23,9 +23,16 @@ local function run(fast)
         assert(resource.generation==(images[resource.img] or 0),'绘制使用了已释放的资源')
         draws[#draws+1]={resource.img,x,y,rot,hs,vs,blend,a,r,g,b}
     end or nil
-    lstg.AndroidRenderObjectSprite=fast=='object' and function(resource,obj,blend,a,r,g,b,hs,vs)
+    lstg.AndroidRenderObjectSprite=(fast=='object' or fast=='attached' or fast=='attached-fallback') and function(resource,obj,blend,a,r,g,b,hs,vs)
         objectDraws=objectDraws+1
         lstg.AndroidRenderSprite(resource,blend,obj.x,obj.y,obj.rot,hs or obj.hscale,vs or obj.vscale,a,r,g,b)
+    end or nil
+    lstg.AndroidRenderAttachedSprite=(fast=='attached' or fast=='attached-fallback') and function(obj,blend,a,r,g,b)
+        if fast=='attached-fallback' then return false end
+        assert(obj.img,'普通弹绘制前没有绑定图像')
+        attachedDraws=attachedDraws+1
+        draws[#draws+1]={obj.img,obj.x,obj.y,obj.rot,obj.hscale,obj.vscale,blend,a,r,g,b}
+        return true
     end or nil
     lstg.AndroidProjectBullet=fast and function(b,img,x,y,rot,hs,vs,a,bb,layer,group,colli)
         assert(img==nil,'属性投影意外更换图像')
@@ -52,6 +59,8 @@ local function run(fast)
     end
     if fast then assert(projects==81 and states==0,'未合并属性/顶点色提交') end
     if fast=='object' then assert(objectDraws==#draws and objectDraws>15,'弹雾或普通弹仍逐项读取原生属性') end
+    if fast=='attached' then assert(objectDraws>0 and attachedDraws>15 and objectDraws+attachedDraws==#draws,'普通弹或弹雾绘制入口错误') end
+    if fast=='attached-fallback' then assert(objectDraws==#draws and attachedDraws==0,'不支持的绑定精灵未回退') end
 
     -- 同一场景资源可复用句柄；退出后重新创建同名图片必须取得新句柄。
     local present={}
@@ -79,18 +88,24 @@ end
 local slow,slowDraw=run(false)
 local fast,fastDraw=run(true)
 local objects,objectDraw=run('object')
+local attached,attachedDraw=run('attached')
+local fallback,fallbackDraw=run('attached-fallback')
 for i,row in ipairs(slow) do for key,value in pairs(row) do
     assert(fast[i][key]==value,'投影属性不一致：'..i..'/'..key)
     assert(objects[i][key]==value,'对象绘制路径改变了投影属性：'..i..'/'..key)
+    assert(attached[i][key]==value and fallback[i][key]==value,'绑定精灵绘制改变了投影属性：'..i..'/'..key)
 end end
 assert(#slowDraw==#fastDraw,'绘制数量不一致')
 assert(#slowDraw==#objectDraw,'对象绘制数量不一致')
+assert(#slowDraw==#attachedDraw and #slowDraw==#fallbackDraw,'绑定精灵绘制数量不一致')
 for i,row in ipairs(slowDraw) do for k,value in ipairs(row) do
     assert(fastDraw[i][k]==value,'绘制参数不一致：'..i..'/'..k)
     assert(objectDraw[i][k]==value,'对象绘制参数不一致：'..i..'/'..k)
+    assert(attachedDraw[i][k]==value and fallbackDraw[i][k]==value,'绑定精灵绘制参数不一致：'..i..'/'..k)
 end end
 Render,SetImageState,FindResSprite=original.Render,original.SetImageState,original.FindResSprite
 CheckRes,LoadImage=original.CheckRes,original.LoadImage
 lstg.AndroidProjectBullet,lstg.AndroidRenderSprite=original.project,original.draw
 lstg.AndroidRenderObjectSprite,lstg.ResourceGeneration=original.objectDraw,original.generation
+lstg.AndroidRenderAttachedSprite=original.attachedDraw
 print('PASS 永夜批量属性投影、原生对象/普通弹/弹雾/背景绘制参数、颜色隔离与资源重建')

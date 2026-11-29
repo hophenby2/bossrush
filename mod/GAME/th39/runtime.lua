@@ -75,6 +75,8 @@ local function copyPlan(s)
 end
 local nativeCopy=lstg.CopySourceTable
 local nativeGeometry=lstg.SyncSourceBulletGeometry
+local nativeSourceOrder=lstg.SetSourceDrawOrder
+local createSourceDrawGroup=lstg.CreateSourceDrawGroup
 local nativeTableNew=lstg.AndroidNewSourceObjectFromTable
 local nativeTables,nativeRetiredAt={},{}
 local stateReserve={}
@@ -549,7 +551,9 @@ local function projected(b)
     local born=s.Mist and min(1,s.age/15) or 1
     b._a=max(0,min(255,(s.alpha or 100)*2.55*born*(s.controller.friendlyAlpha or 1)));b._r,b._g,b._b=s.colorR or 255,s.colorG or 255,s.colorB or 255
     b._blend=s.Blend and 'mul+add' or ''
-    local layer=(s.controller.effectLayer or s.controller.drawLayer or LAYER.ENEMY_BULLET)+(s.controller.pattern.order==1 and .1 or 0)
+    local ordered=nativeSourceOrder and s.controller.sourceDrawAnchor
+    -- 原作的逆序发生在同层、同混合组内，不应把整个控制器抬高一个宿主图层。
+    local layer=(s.controller.effectLayer or s.controller.drawLayer or LAYER.ENEMY_BULLET)+(not ordered and s.controller.pattern.order==1 and .1 or 0)
     -- 消弹回调只关闭判定；下一次逻辑更新再退出弹组，保留原对象的30帧淡出。
     local group=(s.controller.effectLayer or s.dis) and GROUP.GHOST or (s.Invincible or p and p.invincible) and GROUP.INDES or GROUP.ENEMY_BULLET
     local collidable=not s.controller.effectLayer and not s.dis and s.age>(s.Mist and 15 or 0) and s.type>1 and r>0 and (s.alpha or 100)>99 and s.wscale~=0 and s.hscale~=0
@@ -565,6 +569,14 @@ local function projected(b)
         if b.layer~=layer then b.layer=layer end
         if b.group~=group then b.group=group end
         b.colli=collidable
+    end
+    if ordered then
+        local sourceLayer,blend,reverse=s.layerid or 0,s.Blend and 1 or 0,s.controller.pattern.order==1
+        if s.sourceDrawLayer~=sourceLayer or s.sourceDrawBlend~=blend or s.sourceDrawReverse~=reverse then
+            local c=s.controller
+            nativeSourceOrder(b,c.sourceDrawAnchor,c.sourceDrawGroup,sourceLayer,blend,s.serial or 0,reverse)
+            s.sourceDrawLayer,s.sourceDrawBlend,s.sourceDrawReverse=sourceLayer,blend,reverse
+        end
     end
 end
 local function clean(b)
@@ -680,6 +692,7 @@ R.classes.projectile=Class(bullet,{
         s.is_projectile=true;b.mhj=s;b.bound=false
         b._sourcePoolBody=nativeTableNew and R.useStatePool~=false and not s.controller.friendly or false
         s.age=0;clearChanges(s);s.limits=s.limits or {};s.object=nil;s.renderImage=nil;s.renderFrame,s.renderType,s.renderProfile=nil,nil,nil
+        s.sourceDrawLayer,s.sourceDrawBlend,s.sourceDrawReverse=nil,nil,nil
         R.objects[b]=true;s.controller.bullets[b]=s;projected(b)
     end,
     frame=function(b)
@@ -718,7 +731,10 @@ R.classes.projectile=Class(bullet,{
         end
         local img=texture(s)
         if s.renderImage~=img then b.img=img;s.renderImage=img end
-        if lstg.AndroidRenderObjectSprite and FindResSprite then
+        -- 普通弹已绑定本次图像，直接绘制对象持有的精灵；不另缓存裸资源指针。
+        if lstg.AndroidRenderAttachedSprite and lstg.AndroidRenderAttachedSprite(b,b._blend,b._a,b._r,b._g,b._b) then
+            return
+        elseif lstg.AndroidRenderObjectSprite and FindResSprite then
             lstg.AndroidRenderObjectSprite(spriteResource(s,img),b,b._blend,b._a,b._r,b._g,b._b)
         elseif RenderSourceObjectImage then RenderSourceObjectImage(img,b,b._blend,b._a,b._r,b._g,b._b)
         else
@@ -1162,6 +1178,7 @@ function R.controller(host,id,road,configs)
     local p=R.loadPattern(id)
     prepareStates()
     local c={host=host,pattern=p,road=road,time=0,offsetx=0,offsety=0,bullets=setmetatable(allocateTable(0,road and 128 or SOURCE_BULLET_CAP),{__mode='k'}),jumps={},eventLimits={},serial=0,status=0,statusFrame=0,configs=configs or {},familiars={},deadFamiliars={},parents={}}
+    if createSourceDrawGroup then c.sourceDrawAnchor,c.sourceDrawGroup=createSourceDrawGroup() end
     c.usekira,c.banSound,c.banLaser,c.laserSound=p.audio and p.audio.useKira,p.audio and p.audio.banSound,p.audio and p.audio.banLaser,p.audio and p.audio.laserSound
     reset(c);R.controllers[c]=true;return c
 end
