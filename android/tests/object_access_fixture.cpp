@@ -7,6 +7,7 @@
 #include <memory>
 #include <set>
 #include <cmath>
+#include <cstdio>
 #include "source_draw_order.h"
 extern "C" {
 #include "lua.h"
@@ -39,11 +40,18 @@ struct RenderMode { int id=0;static RenderMode* getByName(const char* s){
     static RenderMode normal{0},add{1};return !strcmp(s,"")?&normal:!strcmp(s,"mul+add")?&add:nullptr;} };
 struct XRenderer {
     std::array<float,20> last{};size_t calls=0,modeChanges=0;int mode=-1;
+    size_t visibleCalls=0,emptyCalls=0;bool capture=false;uint64_t visibleHash=14695981039346656037ull;
+    void hashBytes(const void* data,size_t size){const auto* p=static_cast<const uint8_t*>(data);
+        for(size_t i=0;i<size;++i){visibleHash^=p[i];visibleHash*=1099511628211ull;}}
     static XRenderer* getInstance(){static XRenderer instance;return &instance;}
     void updateRenderMode(RenderMode* m){if(mode!=m->id){++modeChanges;mode=m->id;}}
     void render(ResSprite* s,const cocos2d::V3F_C4B_T2F_Quad* q,float x,float y,float rot,float hs,float vs,float z){
         ++calls;last={(float)s->id,(float)mode,x,y,rot,hs,vs,z,(float)q->tl.colors.a,(float)q->tl.colors.r,
             (float)q->tl.colors.g,(float)q->tl.colors.b,q->tl.u,q->tl.v,q->tr.u,q->tr.v,q->bl.u,q->bl.v,q->br.u,q->br.v};
+        if(hs==0||vs==0||(q->tl.colors.a==0&&q->tr.colors.a==0&&q->bl.colors.a==0&&q->br.colors.a==0)){++emptyCalls;return;}
+        ++visibleCalls;
+        // 只比较可见提交；资源创建顺序产生的夹具编号不属于实际绘制参数。
+        if(capture){hashBytes(s->name.c_str(),s->name.size()+1);hashBytes(last.data()+1,(last.size()-1)*sizeof(float));}
     }
 };
 struct GameObjectPool;
@@ -163,6 +171,10 @@ static int lastDraw(lua_State* L){const auto& values=XRenderer::getInstance()->l
     for(int i=0;i<(int)values.size();++i){lua_pushnumber(L,values[i]);lua_rawseti(L,-2,i+1);}return 1;}
 static int drawCount(lua_State* L){lua_pushinteger(L,XRenderer::getInstance()->calls);return 1;}
 static int modeChanges(lua_State* L){lua_pushinteger(L,XRenderer::getInstance()->modeChanges);return 1;}
+static int captureDraws(lua_State* L){XRenderer::getInstance()->capture=lua_toboolean(L,1)!=0;return 0;}
+static int drawSummary(lua_State* L){const auto* r=XRenderer::getInstance();char hash[17];
+    std::snprintf(hash,sizeof(hash),"%016llx",static_cast<unsigned long long>(r->visibleHash));
+    lua_pushinteger(L,r->visibleCalls);lua_pushinteger(L,r->emptyCalls);lua_pushstring(L,hash);return 3;}
 static int renderOrder(lua_State* L){manager.GetObjectTable(L);const auto source=lua_gettop(L);lua_createtable(L,(int)manager.renderList.size(),0);
     int index=1;for(auto* o:manager.renderList){lua_rawgeti(L,source,(int)o->luaID+1);lua_rawseti(L,-2,index++);}return 1;}
 extern "C" __declspec(dllexport) int luaopen_android_object_fixture(lua_State* L){
@@ -178,6 +190,7 @@ extern "C" __declspec(dllexport) int luaopen_android_object_fixture(lua_State* L
     REGISTER("DrawCount",drawCount);REGISTER("AndroidRenderObjectSprite",native_AndroidRenderObjectSprite);
     REGISTER("SetSourceDrawOrder",native_SetSourceDrawOrder);REGISTER("RenderOrder",renderOrder);REGISTER("ModeChanges",modeChanges);
     REGISTER("CreateSourceDrawGroup",native_CreateSourceDrawGroup);
+    REGISTER("CaptureDraws",captureDraws);REGISTER("DrawSummary",drawSummary);
 #undef REGISTER
     const auto api=lua_gettop(L);manager.GetObjectTable(L);lua_getfield(L,-1,"mt");
     lua_getfield(L,api,"GetAttr");lua_setfield(L,-2,"__index");

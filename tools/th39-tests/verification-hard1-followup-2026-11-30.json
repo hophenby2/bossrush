@@ -1,0 +1,146 @@
+{
+  "date": "2026-11-30",
+  "baseline_commit": "934cbdf101a7500c661ad67509041c70d07dbfdb",
+  "scope": {
+    "level": 37,
+    "card": 39050,
+    "patterns": [
+      "647",
+      "649"
+    ],
+    "frames": 2400,
+    "adb_used": false
+  },
+  "source_sha256": {
+    "mod/GAME/th39/runtime.lua": "4b23aa18b5cbd65aadbd3144ae45aac873f77007db310b7e9efdab3b54ae913c",
+    "tools/th39-tests/profile_object_access.lua": "2837b1212a2fd31942e40508923d53286d51dd0904bd3dbc088b96389b4d18c3",
+    "android/tests/object_access_fixture.cpp": "c276b64a6678fbbca0a8487483ec417847dbf38bd23d3625fd2605d9d5a15292",
+    "tools/th39-tests/check_hidden_projectiles.lua": "f9a2679ec0779944594675a4fd108e0e5c035ddec61c95a498517d286012e2c0",
+    "tools/th39-tests/check_cover_query.lua": "e7ca3d754600e1a71f3eaa3e0299a9efd8f0d145de4264ad251f9745d0710043"
+  },
+  "fixes": [
+    "透明及出生雾结束后的零面积弹体跳过引擎绘制回调，保留完整逻辑与显隐恢复",
+    "覆盖范围查询共享函数，移除逐帧捕获闭包分配"
+  ],
+  "fixture_corrections": [
+    "647/649使用两个独立Boss宿主",
+    "调用正式Boss动画步进，正确结束蓄力特效",
+    "Windows墙钟与线程CPU时间分开记录，采样仅在CLI启用"
+  ],
+  "fixture_comparison": [
+    {
+      "label": "before-callbacks",
+      "metrics": {
+        "OBJECT_BACKEND": "ffi",
+        "FRAMES": "2400",
+        "UPDATE_MS": "4.178378",
+        "PEAK": "2890",
+        "JIT": "true",
+        "PROTECT": "0",
+        "PLAYER_Y": "-180",
+        "SWEEP_HITS": "0",
+        "SWEEP_CALLS": "0",
+        "DRAW_BACKEND": "attached",
+        "DRAW_CALLS": "2666962",
+        "BLEND_CHANGES": "12471",
+        "RENDER_CALLBACKS": "3337078",
+        "VISIBLE_DRAWS": "2597873",
+        "EMPTY_DRAWS": "69089",
+        "VISIBLE_HASH": "d92f1143b43237d8",
+        "CAPTURE": "true",
+        "THREAD_CPU_MS": "4.075169",
+        "_MS": "9.000000",
+        "UPDATE_MAX_MS": "14.000000"
+      },
+      "trajectory_sha256": "1b5179f11496993ebaff9d6e006c8cc785708c8d257b5cb0ce39f5fd49f23115"
+    },
+    {
+      "label": "after-callbacks",
+      "metrics": {
+        "OBJECT_BACKEND": "ffi",
+        "FRAMES": "2400",
+        "UPDATE_MS": "4.065315",
+        "PEAK": "2890",
+        "JIT": "true",
+        "PROTECT": "0",
+        "PLAYER_Y": "-180",
+        "SWEEP_HITS": "0",
+        "SWEEP_CALLS": "0",
+        "DRAW_BACKEND": "attached",
+        "DRAW_CALLS": "2601473",
+        "BLEND_CHANGES": "12471",
+        "RENDER_CALLBACKS": "3010368",
+        "VISIBLE_DRAWS": "2597873",
+        "EMPTY_DRAWS": "3600",
+        "VISIBLE_HASH": "d92f1143b43237d8",
+        "CAPTURE": "true",
+        "THREAD_CPU_MS": "3.927365",
+        "_MS": "8.000000",
+        "UPDATE_MAX_MS": "19.000000"
+      },
+      "trajectory_sha256": "1b5179f11496993ebaff9d6e006c8cc785708c8d257b5cb0ce39f5fd49f23115"
+    }
+  ],
+  "deterministic_results": {
+    "render_callbacks_before": 3337078,
+    "render_callbacks_after": 3010368,
+    "callbacks_removed": 326710,
+    "callbacks_reduction_fraction": 0.09790301575210408,
+    "native_draws_before": 2666962,
+    "native_draws_after": 2601473,
+    "empty_draws_removed": 65489,
+    "visible_draws": 2597873,
+    "visible_draw_hash": "d92f1143b43237d8",
+    "trajectory_sha256": "1b5179f11496993ebaff9d6e006c8cc785708c8d257b5cb0ce39f5fd49f23115",
+    "peak_objects": 2890
+  },
+  "windows_native": {
+    "before": {
+      "error": null,
+      "frames": 2400,
+      "cheat_values": [
+        false
+      ],
+      "max_objects": 2779,
+      "runtime_sha256": "c73bc8bd4bd610514e1374737a1f8f79a6fb7cbef01bb207cefebe5f2f414eaa",
+      "engine_sha256": "edc2c30b2abacec83de35cb6d5e04ddeaa09004db162bfd0959e704eebbf9929",
+      "means_ms": {
+        "engine_update_ms": 8.768621981981982,
+        "engine_render_ms": 2.353927702702703,
+        "engine_total_ms": 11.578841261261262
+      }
+    },
+    "after": {
+      "error": null,
+      "frames": 2400,
+      "cheat_values": [
+        false
+      ],
+      "max_objects": 2779,
+      "runtime_sha256": "4b23aa18b5cbd65aadbd3144ae45aac873f77007db310b7e9efdab3b54ae913c",
+      "engine_sha256": "edc2c30b2abacec83de35cb6d5e04ddeaa09004db162bfd0959e704eebbf9929",
+      "means_ms": {
+        "engine_update_ms": 9.141910810810812,
+        "engine_render_ms": 2.219039864864865,
+        "engine_total_ms": 11.862357342342342
+      }
+    },
+    "conditions": "正式练习，original:reimu，持续射击，恢复Boss血量覆盖后段；独立User/replay；前180帧不计入均值"
+  },
+  "checks_passed": [
+    "check_hidden_projectiles.lua",
+    "check_cover_query.lua（24组，旧版及修复版均通过）",
+    "check_native_fastpath.lua",
+    "check_body_pool.lua",
+    "2400帧C/FFI数量/轨迹/可见绘制参数对照",
+    "Windows正式练习2400帧无报错且cheat=false"
+  ],
+  "limitations": [
+    "未使用ADB，未实测Android或Mac帧率",
+    "C/FFI夹具替代组件存储及GPU，保留正式访问和绘制内核；哈希覆盖原生精灵提交，不覆盖整幅画面",
+    "绘制回调计数为确定性工作量减少，不等同于整帧提速9.8%",
+    "墙钟/CPU重复运行波动明显；Windows单轮整帧均值没有下降，不宣称主掉帧已解决",
+    "反弹检测与插值更新仍是采样热点，本轮未改攻击参数、生命周期、原作数据或JIT选项",
+    "此前缺少蓄力动画步进的夹具不能证明游戏存在e136粒子泄漏"
+  ]
+}

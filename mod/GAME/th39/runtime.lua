@@ -572,6 +572,10 @@ local function projected(b)
     local born=s.Mist and min(1,s.age/15) or 1
     b._a=max(0,min(255,(s.alpha or 100)*2.55*born*(s.controller.friendlyAlpha or 1)));b._r,b._g,b._b=s.colorR or 255,s.colorG or 255,s.colorB or 255
     b._blend=s.Blend and 'mul+add' or ''
+    -- 零面积/全透明的辅助弹仍推进运动、事件和绑定，但不再进入引擎的Lua绘制回调。
+    -- 出生弹雾有独立缩放，源弹缩放为0时也可能可见，必须等雾化结束后再判断面积。
+    local hidden=b._a<=0 or (not s.Mist or s.age>15) and (hscale==0 or vscale==0)
+    if s.renderHidden~=hidden then b.hide=hidden;s.renderHidden=hidden end
     local ordered=nativeSourceOrder and s.controller.sourceDrawAnchor
     -- 原作的逆序发生在同层、同混合组内，不应把整个控制器抬高一个宿主图层。
     local layer=(s.controller.effectLayer or s.controller.drawLayer or LAYER.ENEMY_BULLET)+(not ordered and s.controller.pattern.order==1 and .1 or 0)
@@ -712,7 +716,7 @@ R.classes.projectile=Class(bullet,{
         -- projected 会一次写入完整位置、分组、层次和颜色，避免出生时先写默认值再重复改写。
         s.is_projectile=true;b.mhj=s;b.bound=false
         b._sourcePoolBody=nativeTableNew and R.useStatePool~=false and not s.controller.friendly or false
-        s.age=0;clearChanges(s);s.limits=s.limits or {};s.object=nil;s.renderImage=nil;s.renderFrame,s.renderType,s.renderProfile=nil,nil,nil
+        s.age=0;s.renderHidden=false;clearChanges(s);s.limits=s.limits or {};s.object=nil;s.renderImage=nil;s.renderFrame,s.renderType,s.renderProfile=nil,nil,nil
         s.sourceDrawLayer,s.sourceDrawBlend,s.sourceDrawReverse=nil,nil,nil
         R.objects[b]=true;s.controller.bullets[b]=s;projected(b)
     end,
@@ -1105,6 +1109,14 @@ local function area(o,s,c,center)
     if o.Circle then return dx*dx/max(1,o.halfw^2)+dy*dy/max(1,o.halfh^2)<=1 end
     return abs(dx)<=o.halfw and abs(dy)<=o.halfh
 end
+-- 覆盖器每帧都会查询范围；共享函数避免为每个覆盖器重新创建捕获闭包，阻断热循环编译。
+local function coverContains(o,s,c,sources)
+    if not sources then return (not o.bindid or o.bindid<0) and area(o,s,c) end
+    for b,center in pairs(sources.members) do
+        if s~=center and live(c,b) and (not center.Mist or center.age>=15) and area(o,s,c,center) then return true end
+    end
+    return false
+end
 local function field(o,c,t)
     if o.unselected then return end
     if o.kind=='cover' then
@@ -1114,16 +1126,9 @@ local function field(o,c,t)
         local targetBucket=o.type==1 and layer and layer[o.controlid-1]
         local targets=targetBucket and targetBucket.members or c.bullets
         if o.type==1 and (not layer or not layer[o.controlid-1]) then return end
-        local function contains(s)
-            if not sources then return (not o.bindid or o.bindid<0) and area(o,s,c) end
-            for b,center in pairs(sources.members) do
-                if s~=center and live(c,b) and (not center.Mist or center.age>=15) and area(o,s,c,center) then return true end
-            end
-            return false
-        end
         for b,s in pairs(targets) do
             if live(c,b) and s.Cover and (not s.Mist or s.age>15) and s.layerid==o.parentid then
-                if s.kind~='laser' and contains(s) then
+                if s.kind~='laser' and coverContains(o,s,c,sources) then
                     if not s.covers then s.covers,s.coverOrder={},{} end
                     local enter=s.covers[o]==nil
                     s.covers[o]=o.Sonevents
