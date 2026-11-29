@@ -627,6 +627,7 @@ header=manager_header.read_text(encoding='utf-8-sig')
 extensions=(
     'const std::set<GameObject*, less_obj>& androidCollisionGroup(size_t group) const { return colliList[group]; }',
     'void androidZeroVelocity(GameObject* p) { pool.vx[p->id]=0;pool.vy[p->id]=0; }',
+    'GameObjectPool& androidObjectPool() { return pool; }',
     'void androidSpriteTransform(GameObject* p, lua_Number& x, lua_Number& y, lua_Number& rotation, lua_Number& sx, lua_Number& sy) const { const auto i=p->id;x=pool.x[i];y=pool.y[i];rotation=pool.rot[i]*LRAD2DEGREE_D;sx=pool.hscale[i];sy=pool.vscale[i]; }',
 )
 for declaration in extensions:

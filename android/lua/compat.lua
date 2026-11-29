@@ -8,6 +8,9 @@ local function empty() end
 
 -- 在 Lapi 缓存 lstg 数学函数前安装 Sub 的 Lua 实现；Mac 共用此兼容入口。
 assert(loadstring(fu:getStringFromFile('game/android/sub_math.lua'), '@game/android/sub_math.lua'))()(expose)
+if assert(loadstring(fu:getStringFromFile('game/android/object_access.lua'), '@game/android/object_access.lua'))()(native,expose) then
+    native.SystemLog('BOSSRUSH_OBJECT_ACCESS: ffi')
+end
 
 -- x 的 Sign 用 uint32 做 0*2-1，负号在64位Lua整数中变成4294967295。
 -- Int(0,1)消耗相同的一次随机数，先转为Lua有符号数再计算，所有Rand实例共用修正。

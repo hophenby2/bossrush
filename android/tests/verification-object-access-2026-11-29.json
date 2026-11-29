@@ -1,0 +1,165 @@
+{
+  "scope": "Windows x64 同一锁定上游LuaJIT双数值模式，串行定核；正式C/FFI内核，组件为存储桩；不是Android帧率",
+  "runs": [
+    {
+      "mode": "old",
+      "MOTION_MS": 1317.0,
+      "PROJECT_MS": 216.0,
+      "CHECKSUM": 560674.8080138273,
+      "ABORTS": 0.0,
+      "STOPS": 6.0
+    },
+    {
+      "mode": "ffi",
+      "MOTION_MS": 61.0,
+      "PROJECT_MS": 40.0,
+      "CHECKSUM": 560674.8080138273,
+      "ABORTS": 0.0,
+      "STOPS": 5.0
+    },
+    {
+      "mode": "ffi",
+      "MOTION_MS": 69.0,
+      "PROJECT_MS": 50.0,
+      "CHECKSUM": 560674.8080138273,
+      "ABORTS": 0.0,
+      "STOPS": 5.0
+    },
+    {
+      "mode": "old",
+      "MOTION_MS": 1531.0,
+      "PROJECT_MS": 203.0,
+      "CHECKSUM": 560674.8080138273,
+      "ABORTS": 0.0,
+      "STOPS": 6.0
+    },
+    {
+      "mode": "old",
+      "MOTION_MS": 1453.0,
+      "PROJECT_MS": 206.0,
+      "CHECKSUM": 560674.8080138273,
+      "ABORTS": 0.0,
+      "STOPS": 6.0
+    },
+    {
+      "mode": "ffi",
+      "MOTION_MS": 58.0,
+      "PROJECT_MS": 50.0,
+      "CHECKSUM": 560674.8080138273,
+      "ABORTS": 0.0,
+      "STOPS": 5.0
+    }
+  ],
+  "runtime": [
+    {
+      "mode": "old",
+      "update_ms": 1.351852,
+      "peak": 2004
+    },
+    {
+      "mode": "ffi",
+      "update_ms": 0.983333,
+      "peak": 2004
+    },
+    {
+      "mode": "ffi",
+      "update_ms": 1.075309,
+      "peak": 2004
+    },
+    {
+      "mode": "old",
+      "update_ms": 1.126543,
+      "peak": 2004
+    },
+    {
+      "mode": "old",
+      "update_ms": 1.046914,
+      "peak": 2004
+    },
+    {
+      "mode": "ffi",
+      "update_ms": 0.875926,
+      "peak": 2004
+    }
+  ],
+  "trajectories_equal": true,
+  "medians": {
+    "old": {
+      "motion_ms": 1453.0,
+      "project_ms": 206.0,
+      "update_ms": 1.126543
+    },
+    "ffi": {
+      "motion_ms": 61.0,
+      "project_ms": 50.0,
+      "update_ms": 0.983333
+    }
+  },
+  "date": "2026-11-29",
+  "base_commit": "ad678a41aeecd1709202efc31e517c46dbe9cb8d",
+  "adb_used": false,
+  "android_runtime_tested": false,
+  "android_arm64_native_compile": true,
+  "apk_built": false,
+  "checks": [
+    "实际引擎属性分支与FFI数值/布尔/只读/错误参数对照",
+    "对象退休后的物理槽交换、Lua表身份及槽复用",
+    "批量几何的缩放与角度转换",
+    "144脚本1800帧弹数和轨迹一致",
+    "绑定快照顺序、同轮发弹、删除、压缩及缓存命中无UCLO",
+    "桌面仍保留原快照函数",
+    "LuaJIT 5.1加载",
+    "Android原生补丁重复应用"
+  ],
+  "binding_trace": {
+    "baseline_uclo_aborts": 102,
+    "final_rebuild_uclo_aborts": 24,
+    "cached_path_has_uclo": false,
+    "scope": "不同编译轨迹布局的诊断次数，不是帧耗时；最终冷重建仍用原函数"
+  },
+  "discarded_candidate": {
+    "description": "全平台上移排序闭包",
+    "reason": "Windows正式入口未显示稳定收益，最终保留桌面原函数",
+    "windows_comparison": [
+      {
+        "label": "before",
+        "frames": 1620,
+        "mean_ms": {
+          "logic_ms": 7.302019320987684,
+          "engine_total_ms": 11.326154938271605,
+          "engine_update_ms": 7.44052975308642,
+          "engine_render_ms": 3.2811463580246913
+        },
+        "max_objects": 2302,
+        "cheat": false,
+        "binding_sha256": "f784c69023adea321c26465f271d5089c5e5af7f1291b34799b6c77a9743b06a"
+      },
+      {
+        "label": "after",
+        "frames": 1620,
+        "mean_ms": {
+          "logic_ms": 7.7971956790124235,
+          "engine_total_ms": 11.316172592592592,
+          "engine_update_ms": 7.936619197530864,
+          "engine_render_ms": 3.123806790123457
+        },
+        "max_objects": 2302,
+        "cheat": false,
+        "binding_sha256": "ee1637757c50f0f87ab06c3584bdf9b14a017ef9d74720caa985b8ed39c86202"
+      }
+    ]
+  },
+  "sha256": {
+    "android/lua/compat.lua": "fb3ef97b24142cc9460537dd1f04aae32c0bf1399c7ed1e59ba1e4e42a85e2a0",
+    "android/lua/object_access.lua": "7197a8b2cd9dd0191cd5e5f3da417ceafcdb0ba3e7b8b9360d963e17357124f6",
+    "android/native/compat.cpp": "5b517cfabbe2ec9551891c8df847af56da5ce214bc1d6ef1b8b9b7f2139052de",
+    "android/native/object_access.inc": "e71181a4c9417d77c98e042fd95e78ac771b9fb84d7615362f1d88f2ad77f9ff",
+    "android/patch_engine.py": "87354ea3c1b3c3e1fb1eb8c4ad426e30d57b9a08beb6f30e43b81658dc3ddee5",
+    "mod/GAME/ports/binding_index.lua": "46bd5c14ed0f1ee2e2851578b23d4179b02675731fd064b5d167dbf283533e57",
+    "android/tests/check_object_access.lua": "c222104ee2ae193aa283b4594e7e1b1375795b2b5cb2df2115ce192a74fb4c99",
+    "android/tests/check_object_access.py": "374d8cf679b05da695f659e6d510b57ae81d8568459ec79d6da78d67652fc4e3",
+    "android/tests/object_access_fixture.cpp": "2d9fcb391256eda1b19b307d88ab3cfeaa1d6ba186ec73f940e408e968aa14b7",
+    "tools/th39-tests/check_binding_index.lua": "50f27807d5bf947560574012394dffaaad8ad173a03cc583b8e2eb549c079873",
+    "tools/th39-tests/profile_object_access.lua": "1017281ab65c0a24e435ef5640a65a110c469be57f10daf04c945f9e9dbac8e9"
+  }
+}

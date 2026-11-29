@@ -55,4 +55,14 @@ function B.snapshot(bucket)
     end
     return bucket.snapshot
 end
+-- 原函数含排序闭包，缓存命中也带 UCLO。只给 FFI 对象入口绕开这条热路径；
+-- 首次查询及失效重建仍调用原函数，Windows 保留原有的 JIT 拆分行为。
+if lstg and lstg.AndroidObjectAccess then
+    local rebuild=B.snapshot
+    B.snapshot=function(bucket)
+        if not bucket then return empty end
+        if bucket.entries and bucket.snapshot then return bucket.snapshot end
+        return rebuild(bucket)
+    end
+end
 return B
