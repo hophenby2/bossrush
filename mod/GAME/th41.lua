@@ -143,8 +143,10 @@ env.system={
     getBonus=function() local s=resources();return s and s.pointrate or 0 end,
     getBossCardScore=function(mode,t1,_,t3,t,base,maximum)
         local s=resources()
-        if not s or mode=='normal' then return 0 end
-        local chain=s.stageChain
+        if mode=='normal' then return 0 end
+        -- 挑战/混沌不启用原作道具系统，但符卡分仍承载原作的收卡资格。
+        -- 没有道具状态时按零连杀计算基础分，不能在开卡时直接判为失败。
+        local chain=s and s.stageChain or 0
         local score=10000000+100000*chain
         if base and maximum and base>=0 and maximum>=0 then
             if base~=maximum then score=maximum*.01*chain end
@@ -442,6 +444,17 @@ env.item.DropItem=function(x,y,items)
 end
 load('EISlib/bullet/bullet.lua')
 load('EISlib/boss/boss.lua')
+-- 宿主机体不走原作player.colli/spell，按宿主Boss相同的死亡/雷状态传递失败资格。
+-- 开卡前已经生效的雷仍遵守原作sc_pro保护，原作机体继续使用自身的ClearBonus入口。
+local updateScore=env.BossSystem.UpdateScore
+env.BossSystem.UpdateScore=function(sys)
+    local b=sys.boss
+    if not resources() and b.sc_bonus and player
+            and ((player.death or 0)>0 or (b.sc_pro or 0)<=0 and (player.nextspell or 0)>0) then
+        b.sc_bonus=0
+    end
+    return updateScore(sys)
+end
 if P then
     local adapter=P.adapters[W.level]
     adapter.clearBonus=function() env.boss.ClearBonus(true,true) end

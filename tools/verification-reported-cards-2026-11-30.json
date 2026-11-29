@@ -1,0 +1,280 @@
+{
+  "date": "2026-11-30",
+  "base_commit": "f64bd6f408c259752e32bf3dbd1f6a0370924a2c",
+  "状态": "源码及逻辑检查记录；没有安卓运行实测，交付情况以版本构建记录为准",
+  "修复": {
+    "难题三": {
+      "卡号": 39054,
+      "弹幕": [
+        "648",
+        "6481"
+      ],
+      "原因": "积分速度尚未初始化时，出生朝向误用atan2(0,0)",
+      "出生数": 2084,
+      "雾化弹帧": 4540,
+      "运动弹帧": 287370
+    },
+    "少女文乐": {
+      "卡号": 4431,
+      "原作": "TH07 ecldata3.ecl Sub29",
+      "指令": [
+        "0x3dfc 随机突进角",
+        "0x3e44 MOVE_DIR_TIME",
+        "0x3ee8 角度取反",
+        "0x3f10 激光",
+        "0x3f7c 散弹"
+      ],
+      "修正": "只修正plaser的宿主角度入参，人形突进与原作一致",
+      "种子": [
+        29,
+        4431,
+        20261130
+      ],
+      "各次人形数": 16
+    },
+    "使魔音效": {
+      "原作": "THMHJ Familiar.cs Die",
+      "音效": "enep00",
+      "条件": "HP击破才播放；自然到期与切卡不播放",
+      "实际兔子弹幕": "341"
+    },
+    "不明夜光珠": {
+      "卡号": 70407,
+      "原因": "宿主机体没有祈华梦道具状态时，桥接分支将符卡分直接设成0",
+      "覆盖": [
+        "击破",
+        "原作清分",
+        "宿主miss",
+        "宿主扔雷",
+        "开卡前的雷",
+        "超时"
+      ]
+    },
+    "对象表回收": {
+      "原因": "同帧退役表压在栈顶，阻塞此前已安全可用的表",
+      "修正": "可用表与等待AfterFrame的表分离",
+      "旧逻辑对照": "复现阻塞后才作修复",
+      "回归": [
+        "不额外分配",
+        "不提前复用",
+        "AfterFrame边界",
+        "切卡清理"
+      ]
+    }
+  },
+  "难题一": {
+    "卡号": 39050,
+    "弹幕": [
+      "647",
+      "649"
+    ],
+    "状态": "修复同帧回收阻塞，但主要掉帧原因尚未确认",
+    "Windows正式练习": {
+      "工具": "tools/profile_windows_cases.py",
+      "帧数": 2400,
+      "机体": "original:reimu",
+      "输入": "持续射击；cheat=false；诊断保护与固定Boss血量",
+      "引擎SHA256": "edc2c30b2abacec83de35cb6d5e04ddeaa09004db162bfd0959e704eebbf9929",
+      "采样": {
+        "logic_ms": {
+          "mean": 8.723533648648607,
+          "max": 38.411800000002
+        },
+        "render_ms": {
+          "mean": 2.3494316809374167,
+          "max": 9.1345000000018
+        },
+        "engine_total_ms": {
+          "mean": 11.64277873873874,
+          "max": 45.1161
+        },
+        "objects": {
+          "mean": 1635.4765765765767,
+          "max": 2779
+        },
+        "bullets": {
+          "mean": 1466.4135135135134,
+          "max": 2556
+        },
+        "heap_kb": {
+          "mean": 266017.6969471428,
+          "max": 387490.953125
+        },
+        "phases_ms": {
+          "ObjFrame": 7.861061801801701,
+          "th39.tick": 2.2328016666673722,
+          "native.player": 1.2756255405405754,
+          "th39.background": 0.23137265765795476,
+          "CollisionCheck": 0.08307914414420087
+        }
+      }
+    },
+    "补齐对象表复用后的夹具": [
+      {
+        "mode": "before",
+        "trajectory_sha256": "69bf6a1857b709660f85453537657d8a9d145e8e2fa90f5f104de10492a71c3a",
+        "UPDATE_MS": 9.769369,
+        "PEAK": 2734.0,
+        "UPDATE_P95_MS": 22.0,
+        "UPDATE_P99_MS": 40.0,
+        "UPDATE_MAX_MS": 73.0,
+        "pool": {
+          "created": 3841,
+          "reused": 308845,
+          "returned": 311302,
+          "pending": 159,
+          "peakPending": 198,
+          "bodyCreated": 2702,
+          "bodyReused": 309577,
+          "bodyAvailable": 1667,
+          "available": 2457
+        }
+      },
+      {
+        "mode": "after",
+        "trajectory_sha256": "69bf6a1857b709660f85453537657d8a9d145e8e2fa90f5f104de10492a71c3a",
+        "UPDATE_MS": 8.00045,
+        "PEAK": 2734.0,
+        "UPDATE_P95_MS": 17.0,
+        "UPDATE_P99_MS": 32.0,
+        "UPDATE_MAX_MS": 82.0,
+        "pool": {
+          "created": 3841,
+          "reused": 308845,
+          "returned": 311302,
+          "available": 2457,
+          "peakPending": 198,
+          "bodyCreated": 2702,
+          "bodyReused": 309577,
+          "bodyAvailable": 1522,
+          "bodyPending": 145,
+          "pending": 159
+        }
+      }
+    ],
+    "结论限制": [
+      "此卡夹具前后弹数、位置检查点与创建/复用次数一致；未在此排布中复现同帧阻塞",
+      "时钟粒度为毫秒，且耗时有明显进程间波动，不据此宣称提速百分比",
+      "不含真实碰撞、GPU开销或ARM执行",
+      "状态池仍有空闲，不能归因于池满"
+    ],
+    "撤回的原生C复制试验": {
+      "对象表复用": "未补齐，不能与后续夹具直接比较",
+      "采样": [
+        {
+          "mode": "before",
+          "trajectory_sha256": "69bf6a1857b709660f85453537657d8a9d145e8e2fa90f5f104de10492a71c3a",
+          "UPDATE_MS": 3.893243,
+          "PEAK": 2734.0,
+          "UPDATE_P95_MS": 6.0,
+          "UPDATE_P99_MS": 10.0,
+          "UPDATE_MAX_MS": 33.0,
+          "pool": {
+            "available": 2457,
+            "bodyReused": 0,
+            "bodyAvailable": 0,
+            "bodyCreated": 312279,
+            "created": 3841,
+            "reused": 308845,
+            "returned": 311302,
+            "pending": 159,
+            "peakPending": 198
+          }
+        },
+        {
+          "mode": "after",
+          "trajectory_sha256": "69bf6a1857b709660f85453537657d8a9d145e8e2fa90f5f104de10492a71c3a",
+          "UPDATE_MS": 4.091441,
+          "PEAK": 2734.0,
+          "UPDATE_P95_MS": 7.0,
+          "UPDATE_P99_MS": 9.0,
+          "UPDATE_MAX_MS": 22.0,
+          "pool": {
+            "returned": 311302,
+            "pending": 159,
+            "peakPending": 198,
+            "bodyCreated": 312279,
+            "bodyReused": 0,
+            "available": 2457,
+            "bodyAvailable": 0,
+            "created": 3841,
+            "reused": 308845
+          }
+        },
+        {
+          "mode": "after",
+          "trajectory_sha256": "69bf6a1857b709660f85453537657d8a9d145e8e2fa90f5f104de10492a71c3a",
+          "UPDATE_MS": 4.147297,
+          "PEAK": 2734.0,
+          "UPDATE_P95_MS": 7.0,
+          "UPDATE_P99_MS": 9.0,
+          "UPDATE_MAX_MS": 20.0,
+          "pool": {
+            "reused": 308845,
+            "returned": 311302,
+            "pending": 159,
+            "peakPending": 198,
+            "bodyCreated": 312279,
+            "bodyReused": 0,
+            "bodyAvailable": 0,
+            "available": 2457,
+            "created": 3841
+          }
+        },
+        {
+          "mode": "before",
+          "trajectory_sha256": "69bf6a1857b709660f85453537657d8a9d145e8e2fa90f5f104de10492a71c3a",
+          "UPDATE_MS": 3.838739,
+          "PEAK": 2734.0,
+          "UPDATE_P95_MS": 7.0,
+          "UPDATE_P99_MS": 9.0,
+          "UPDATE_MAX_MS": 27.0,
+          "pool": {
+            "bodyAvailable": 0,
+            "available": 2457,
+            "reused": 308845,
+            "returned": 311302,
+            "pending": 159,
+            "peakPending": 198,
+            "bodyCreated": 312279,
+            "bodyReused": 0,
+            "created": 3841
+          }
+        }
+      ],
+      "处理": "平均耗时未稳定改善，接口及相关生产改动已撤回，原生库已恢复源码重新编译"
+    },
+    "其他未采用方案": [
+      "Cover闭包外提",
+      "展开赋值改为字段名循环",
+      "批量弹体热点字段实体化",
+      "正弦插值缓存"
+    ]
+  },
+  "检查": [
+    "check_birth_direction_audio.lua（严格实例）",
+    "check_body_pool.lua（严格实例及旧逻辑对照）",
+    "check_doll_direction.lua",
+    "check_theis_bonus.lua",
+    "check_theis_entry.lua",
+    "check_theis_backlight_damage.lua",
+    "check_emission_copy.lua",
+    "git diff --check"
+  ],
+  "未覆盖": [
+    "安卓运行和画面",
+    "Mac运行",
+    "难题一主要性能瓶颈的确认"
+  ],
+  "文件SHA256": {
+    "mod/GAME/th34.lua": "02c74351154ab4253d26508cf44cfa23f1b4c5539af2e7dc22d8b95ea4992696",
+    "mod/GAME/th39/runtime.lua": "c73bc8bd4bd610514e1374737a1f8f79a6fb7cbef01bb207cefebe5f2f414eaa",
+    "mod/GAME/th41.lua": "3d384730d814d09a6da4dff388632445aef80f7c1608ff5d7e6d1b25032e10e6",
+    "android/tests/object_access_fixture.cpp": "318ac31bd515856ee5441ccb82ace2f69390ee10cf6d4dcee92ce6a8ce107033",
+    "tools/th39-tests/profile_object_access.lua": "50778823045d0595c0da41af992cb4fc8b378d79e493f19e9aa21eab354f02a9",
+    "tools/th39-tests/check_body_pool.lua": "856850da39479b78d39179574094f414446e31bb6cca052dc9608c1bf48b9bdf",
+    "tools/th39-tests/check_birth_direction_audio.lua": "96070b00a961ae8d77e906d520da3bf61e7f189876f8d59257f8688d0471b955",
+    "tools/th3x-tests/check_doll_direction.lua": "35865988c95ee6046e55a92ea197e1b1713fe1c5c709894397687cc44fb46512",
+    "tools/check_theis_bonus.lua": "b1aae6180e299acdf073a6a956aca3fa039a739009accc4e9a664606962ca9f3"
+  }
+}

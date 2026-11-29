@@ -1,11 +1,13 @@
--- 真实 144 弹幕脚本 + Android C/FFI 对象绑定；没有原生绘制和碰撞，不能代替手机帧率。
+-- 真实144弹幕及可选难题一647/649 + Android C/FFI绑定；不等同于手机运行实测。
 local directory,mode,output,traceMode=assert(arg[1]),assert(arg[2]),assert(arg[3]),arg[4]=='trace'
 local bindingOverride=arg[5]~='' and arg[5] or nil
 local protection,playerY,sweepCount=tonumber(arg[6]) or 120,tonumber(arg[7]) or -180,arg[8]=='sweep-count'
 local drawBackend=arg[9]
 local drawEnabled=drawBackend=='old' or drawBackend=='attached'
-local runtimeOverride=arg[10]
+local runtimeOverride=arg[10]~='' and arg[10] or nil
 local sourceOrder=arg[11]=='source'
+local hard1=arg[12]=='hard1'
+local frameCount=hard1 and 2400 or 1800
 require('jit.opt').start(3,'maxtrace=8192','maxside=1024','maxmcode=16384')
 local f=assert(io.open('tools/check_stage.lua'));local source=f:read('*a');f:close()
 arg={'th39-object-access'}
@@ -28,10 +30,12 @@ if drawEnabled then
     lstg.CreateSourceDrawGroup=sourceOrder and native.CreateSourceDrawGroup or nil
 end
 local objects,free,nextID={}, {},0
-local function allocate()
+local function allocate(reuse)
     local id=table.remove(free)
     if not id then id=nextID;nextID=nextID+1 end
-    local b=native.MakeObject(id);b._live=true;objects[#objects+1]=b
+    local b=native.MakeObject(id,reuse)
+    if reuse then assert(b==reuse,'夹具不支持复用对象表，请重新构建')end
+    b._live=true;objects[#objects+1]=b
     return b
 end
 New=function(class,...)
@@ -50,6 +54,14 @@ if bindingOverride then dofile=function(path)
     if path=='mod/GAME/ports/binding_index.lua' then return originalDofile(bindingOverride) end
     return originalDofile(path)
 end end
+if hard1 then
+    AfterFrame=function()end
+    lstg.AndroidNewSourceObjectFromTable=function(class,reuse,...)
+        local b=allocate(reuse);b.class=class
+        if class.init then class.init(b,...)end
+        return b
+    end
+end
 local R=dofile(runtimeOverride or 'mod/GAME/th39/runtime.lua');R.sound=function() end
 dofile=originalDofile
 local sweepCalls=0
@@ -57,7 +69,11 @@ if sweepCount then
     local sweep=R.sweptHit
     R.sweptHit=function(...) sweepCalls=sweepCalls+1;return sweep(...) end
 end
-local c=R.controller(host,'144')
+local c,c2
+if hard1 then
+    local configs={[3]={51,1300,90,'false','false',1}}
+    c=R.controller(host,'647',false,configs);c2=R.controller(host,'649',false,configs)
+else c=R.controller(host,'144') end
 local aborts={}
 if traceMode then
     jit.attach(function(event,id,fn,pc,reason,detail)
@@ -68,9 +84,11 @@ if traceMode then
     end,'trace')
 end
 local peak,elapsed,counts,checkpoints=0,0,{},{}
-for frame=1,1800 do
+local timings=hard1 and {}
+for frame=1,frameCount do
     local start=os.clock()
     R.tick(c)
+    if c2 then R.tick(c2) end
     local count=#objects
     for i=1,count do local b=objects[i];if b._live and b.class and b.class.frame then b.class.frame(b) end end
     if drawEnabled then
@@ -84,7 +102,11 @@ for frame=1,1800 do
         else free[#free+1]=rawget(b,2);native.Retire(b) end
     end
     for i=#objects,n+1,-1 do objects[i]=nil end
-    if frame>180 then elapsed=elapsed+(os.clock()-start) end
+    if hard1 then AfterFrame()end
+    if frame>180 then
+        local duration=os.clock()-start;elapsed=elapsed+duration
+        if timings then timings[#timings+1]=duration*1000 end
+    end
     peak=math.max(peak,#objects);counts[frame]=#objects
     if frame%300==0 then
         local rows={}
@@ -96,11 +118,16 @@ for frame=1,1800 do
 end
 local f=assert(io.open(output..'/objects-'..mode..'-trajectory.txt','wb'))
 f:write(table.concat(counts,','),'\n',table.concat(checkpoints,'\n'));f:close()
-print(('OBJECT_BACKEND=%s FRAMES=1800 UPDATE_MS=%.6f PEAK=%d JIT=%s'):format(mode,elapsed*1000/1620,peak,tostring(jit.status())))
+print(('OBJECT_BACKEND=%s FRAMES=%d UPDATE_MS=%.6f PEAK=%d JIT=%s'):format(mode,frameCount,elapsed*1000/(frameCount-180),peak,tostring(jit.status())))
 print(('PROTECT=%g PLAYER_Y=%g SWEEP_HITS=%d SWEEP_CALLS=%d'):format(protection,playerY,hits,sweepCalls))
 if drawEnabled then print(('DRAW_BACKEND=%s DRAW_CALLS=%d BLEND_CHANGES=%d'):format(drawBackend,native.DrawCount(),native.ModeChanges())) end
 if traceMode then
     local rows={};for key,count in pairs(aborts) do rows[#rows+1]={key,count} end
     table.sort(rows,function(a,b) return a[2]>b[2] end)
     for i=1,math.min(15,#rows) do print('ABORT '..rows[i][2]..' '..rows[i][1]) end
+end
+if hard1 then
+    table.sort(timings)
+    print(('UPDATE_P95_MS=%.6f UPDATE_P99_MS=%.6f UPDATE_MAX_MS=%.6f'):format(timings[math.ceil(#timings*.95)],timings[math.ceil(#timings*.99)],timings[#timings]))
+    for key,value in pairs(R.statePoolStats())do print('POOL '..key..' '..value)end
 end

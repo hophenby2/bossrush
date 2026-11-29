@@ -12114,7 +12114,8 @@ local function TH34_add_stage56_boss()
                     NativeVisual.interrupt(o,1)
                     NativeVisual.doll_interaction(o,true,true)
                     shoot6(o, 0, 0, 65, 1, 6, 3, 8, 3, 1.2, -a, 1.5708, nil, true)  -- L 行 SPREAD（t=0）
-                    o.th07_doll_laser=plaser(o.x, o.y, -a, { spr = 4, w = 16, sOff = 0, eOff = 500,
+                    -- Sub29先将源角a取反；plaser接收宿主弧度，坐标翻转后应回到a。
+                    o.th07_doll_laser=plaser(o.x, o.y, a, { spr = 4, w = 16, sOff = 0, eOff = 500,
                                           sLen = 500, tStart = 90, dur = 60, tEnd = 16,
                                           hbStart = 70, hbEnd = 16 })             -- SPAWN_LASER
                     task.Wait(20)                -- t=0 → t=20

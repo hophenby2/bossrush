@@ -78,7 +78,25 @@ local nativeGeometry=lstg.SyncSourceBulletGeometry
 local nativeSourceOrder=lstg.SetSourceDrawOrder
 local createSourceDrawGroup=lstg.CreateSourceDrawGroup
 local nativeTableNew=lstg.AndroidNewSourceObjectFromTable
-local nativeTables,nativeRetiredAt={},{}
+local nativeTables,nativePending={},{}
+local nativeFrame
+local function syncNativeBodies()
+    local frame=SourcePool.epoch()
+    if frame~=nil then
+        if nativeFrame~=nil and frame~=nativeFrame then
+            for i=1,#nativePending do nativeTables[#nativeTables+1]=nativePending[i];nativePending[i]=nil end
+        end
+        nativeFrame=frame
+    else
+        local n=0
+        for i=1,#nativePending do
+            local b=nativePending[i]
+            if not valid(b) then nativeTables[#nativeTables+1]=b
+            else n=n+1;nativePending[n]=b end
+        end
+        for i=#nativePending,n+1,-1 do nativePending[i]=nil end
+    end
+end
 local stateReserve={}
 local reserveReady=false
 local RESERVE_LIMIT,RESERVE_TARGET,RESERVE_REFILL=SOURCE_BULLET_CAP,1024,16
@@ -158,7 +176,8 @@ end
 function R.statePoolStats()
     return {created=poolStats.created,reused=poolStats.reused,returned=poolStats.returned,
         pending=poolStats.pending,peakPending=poolStats.peakPending,available=#stateReserve,
-        bodyCreated=poolStats.bodyCreated,bodyReused=poolStats.bodyReused,bodyAvailable=#nativeTables}
+        bodyCreated=poolStats.bodyCreated,bodyReused=poolStats.bodyReused,
+        bodyAvailable=#nativeTables,bodyPending=#nativePending}
 end
 local function copy(s,projectile)
     -- 对应原作Barrage.Get；所有绑定引用释放后才回池，不能复用仍被子弹读取的父状态。
@@ -546,7 +565,9 @@ local function projected(b)
     if s.controller.friendly then teammateBarrier.sync(b,s,p) end
     local r=p and p[7] or 0
     local a,bb=r*abs(s.wscale)*SCALE,r*abs(s.hscale)*SCALE
-    local rot=-((s.Withspeedd and math.deg(math.atan2(s.my or 0,s.mx or 0)) or s.head or 0)+90)
+    -- 出生雾期间尚未积分速度；原作已用speedd初始化朝向，不能拿(0,0)代替。
+    local heading=s.Withspeedd and (s.mx==nil and (s.sonspeedd or 0) or math.deg(math.atan2(s.my or 0,s.mx))) or s.head or 0
+    local rot=-(heading+90)
     local hscale,vscale=s.wscale*SCALE,s.hscale*SCALE
     local born=s.Mist and min(1,s.age/15) or 1
     b._a=max(0,min(255,(s.alpha or 100)*2.55*born*(s.controller.friendlyAlpha or 1)));b._r,b._g,b._b=s.colorR or 255,s.colorG or 255,s.colorB or 255
@@ -605,10 +626,10 @@ local function clean(b)
     if pooled then b.mhj=nil end
     object.RawDel(b)
     if pooled then retireState(s,b) end
-    if pooledBody and #nativeTables<RESERVE_LIMIT then
-        local index=#nativeTables+1
-        nativeTables[index]=b
-        nativeRetiredAt[index]=SourcePool.epoch()
+    if pooledBody then
+        syncNativeBodies()
+        -- 同帧退役的表等待AfterFrame，不能压住此前已经安全归还的可用表。
+        if #nativeTables+#nativePending<RESERVE_LIMIT then nativePending[#nativePending+1]=b end
     end
 end
 local function fadeScale(value,delta)
@@ -954,6 +975,7 @@ R.classes.familiar=Class(enemy,{
     end,
     render=function(b) fairySprite(b,D.enemyTypes[b.mhj.familiarConfig[1]],b.mhj.age) end,
     del=clean,kill=function(b)
+        if b.hp<=0 then R.sound('enep00',b.mhj.fx-145) end
         R.enemyDeathEffect(b,b.mhj.familiarConfig[1],b.mhj.familiarConfig[3])
         b.mhj.killed=true;clean(b)
     end,
@@ -980,7 +1002,7 @@ local function emit(o,bound)
     -- 原作自机系统持有自己的弹体视图；本池只接管敌方战斗弹。
     local pooled=R.useStatePool~=false and not c.visual and not c.friendly
     local defaults=n>=4 and pooled and burstDefaults(o)
-    local epoch=SourcePool.epoch()
+    if nativeTableNew and pooled then syncNativeBodies() end
     for i=0,n-1 do
         local fan=(i-(n-1)/2)*spread/n
         if not c.visual and R.bulletCount>=SOURCE_BULLET_CAP then R.overflow=R.overflow+1;return end
@@ -1015,10 +1037,8 @@ local function emit(o,bound)
             c.drawDirty=true
         elseif o.kind=='laser' then b=New(s.Ray=='Curve' and R.classes.curve or R.classes.beam,s)
         elseif config then b=New(config.teammate and R.classes.teammate or R.classes.familiar,s,slot,config)
-        elseif nativeTableNew and R.useStatePool~=false and not c.friendly and #nativeTables>0
-            and (epoch~=nil and nativeRetiredAt[#nativeTables]~=epoch
-                or epoch==nil and not valid(nativeTables[#nativeTables])) then
-            local index=#nativeTables;b=nativeTables[index];nativeTables[index],nativeRetiredAt[index]=nil,nil
+        elseif nativeTableNew and R.useStatePool~=false and not c.friendly and #nativeTables>0 then
+            local index=#nativeTables;b=nativeTables[index];nativeTables[index]=nil
             clearTable(b)
             b=nativeTableNew(R.classes.projectile,b,s)
             if RogueEncounter then RogueEncounter.track(b) end
@@ -1322,7 +1342,7 @@ function R.preparePattern(id)
     if preparedPatterns[id] then return end
     prepareStates()
     local pattern=R.loadPattern(id);local context={}
-    for _,name in ipairs({'kira','tan','lazer00','ch02','cat'}) do audio.prepare(name) end
+    for _,name in ipairs({'kira','tan','lazer00','ch02','cat','enep00'}) do audio.prepare(name) end
     if pattern.audio then
         -- 原弹幕表保留 tan00.wav 等未注册的表项，不是音效库中的 cue。
         -- 预加载只收集已注册资源；真正播放仍由 audio.play/prepare 严格检查。
@@ -1480,7 +1500,7 @@ function R.clear(c)
         if valid(b) then clean(b) end
     end
     c.closed=true;c.emitters={};c.parents={}
-    nativeTables,nativeRetiredAt={},{} -- 不跨卡保留旧的Lua对象身份及归属记录。
+    nativeTables,nativePending,nativeFrame={},{},nil -- 不跨卡保留旧的Lua对象身份及归属记录。
 end
 function R.replace(c,host,id,road,configs)
     -- 同一符卡内的时间/血量/使魔阈值只替换弹幕，不解除自机控制或石化。
