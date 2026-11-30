@@ -446,6 +446,11 @@ LUA_REGISTER_FUNC_DEF(lstg, AndroidRenderObjectSprite) {
 }
 #include "object_access.inc"
 
+LUA_REGISTER_FUNC_DEF(lstg, AndroidIndexedObjList) {
+    lua_pushboolean(L,LPOOL.androidSetObjectListIndex(lua_toboolean(L,1)!=0));
+    return 1;
+}
+
 LUA_REGISTER_FUNC_DEF(lstg, GetSuperPause) { lua_pushinteger(L, androidSuperPause); return 1; }
 LUA_REGISTER_FUNC_DEF(lstg, GetCurrentSuperPause) { lua_pushinteger(L, androidCurrentSuperPause); return 1; }
 LUA_REGISTER_FUNC_DEF(lstg, SetSuperPause) { androidSuperPause = luaL_checkinteger(L, 1); return 0; }

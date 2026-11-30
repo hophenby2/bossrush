@@ -678,17 +678,26 @@ end
 local function outOfBounds(s)
     return s.Outdispel and (s.fx<118 or s.fx>844 or s.fy< -51 or s.fy>771)
 end
+R.sweepBoundsVersion=1
+R.useSweepBounds=true
 function R.sweptHit(s,px,py)
     local p=profile(s.pattern,s.type)
     if not p or p[7]<=0 or s.wscale==0 or s.hscale==0 then return false end
     local bx,by=s.previousX or s.fx,s.previousY or s.fy
+    local radius=p[7]+1
+    local reach=radius*max(abs(s.wscale),abs(s.hscale))+.000001
+    if R.useSweepBounds then
+        -- 先排除不可能相交的整段包围盒；只做保守粗筛，后面的原作椭圆判定不变。
+        -- 加宽边缘以容纳大坐标的舍入，不能把擦边判定变成更小的命中区。
+        local bound=reach+.01+reach*1e-12
+        if px<min(bx,s.fx)-bound or px>max(bx,s.fx)+bound
+            or py<min(by,s.fy)-bound or py>max(by,s.fy)+bound then return false end
+    end
     local dx,dy=s.fx-bx,s.fy-by
     local length=dx*dx+dy*dy
     local t=length>0 and ((px-bx)*dx+(py-by)*dy)/length or 1
     if t<0 or t>1 then t=1 end -- 原Judge在线段外回退到当前端点。
     local x,y=px-(bx+t*dx),py-(by+t*dy)
-    local radius=p[7]+1
-    local reach=radius*max(abs(s.wscale),abs(s.hscale))+.000001
     if abs(x)>reach or abs(y)>reach then return false end
     local heading=s.Withspeedd and math.deg(math.atan2(s.my or 0,s.mx or 0))+90 or s.head or 0
     local ca,sa=cos(heading),sin(heading)

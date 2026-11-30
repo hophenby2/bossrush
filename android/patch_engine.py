@@ -547,6 +547,21 @@ replace('frameworks/LSTG/Object/GameObject.cpp', 'hide = false;\n\ttimer = 0;',
 manager = 'frameworks/LSTG/Object/GameObjectManager.cpp'
 replace('frameworks/LSTG/Object/GameObjectManager.h', '#include "GameObjectPool.h"',
         '#include "GameObjectPool.h"\n#include "source_draw_order.h"')
+replace('frameworks/LSTG/Object/GameObjectManager.h', '#include "source_draw_order.h"',
+        '#include "source_draw_order.h"\n#include "object_iteration.h"')
+# ObjList的下一对象查询复用所属集合节点，避免逐弹重新做红黑树find。
+# 所有插入/删除均维护索引；Lua回调前计算next的原有时机及错误检查保持不变。
+replace('frameworks/LSTG/Object/GameObjectManager.h',
+        'std::array<std::set<GameObject*, less_obj>, LGOBJ_GROUPCNT> colliList;',
+        'std::array<std::set<GameObject*, less_obj>, LGOBJ_GROUPCNT> colliList;\n'
+        '        bossrush::ObjectGroupIndex<decltype(colliList), LGOBJ_MAXCNT> androidObjectGroups;')
+replace(manager, 'colliList[p->cm->getDataColli()->group].erase(p);',
+        'androidObjectGroups.erase(colliList,p->cm->getDataColli()->group,p);')
+replace(manager, 'colliList[old].erase(p);', 'androidObjectGroups.erase(colliList,old,p);')
+replace(manager, 'colliList[0].insert(p);', 'androidObjectGroups.insert(colliList,0,p);')
+replace(manager, 'colliList[group].insert(p);', 'androidObjectGroups.insert(colliList,group,p);')
+replace(manager, 'auto it = colliList[groupId].find(p);',
+        'auto it = androidObjectGroups.find(colliList,groupId,p);')
 replace('frameworks/LSTG/Object/GameObjectManager.h',
         '\t\t\treturn (p1->layer < p2->layer) || ((p1->layer == p2->layer) && (p1->uid < p2->uid));',
         '\t\t\tif(p1->layer!=p2->layer)return p1->layer<p2->layer;\n'
@@ -642,6 +657,7 @@ extensions=(
     'const std::set<GameObject*, less_obj>& androidCollisionGroup(size_t group) const { return colliList[group]; }',
     'void androidZeroVelocity(GameObject* p) { pool.vx[p->id]=0;pool.vy[p->id]=0; }',
     'GameObjectPool& androidObjectPool() { return pool; }',
+    'bool androidSetObjectListIndex(bool enabled) { const bool old=androidObjectGroups.enabled;androidObjectGroups.enabled=enabled;return old; }',
     'void androidSetSourceDrawOrder(GameObject* p,uint64_t anchor,uint64_t group,int layer,int blend,int64_t serial,bool reverse);',
     'uint64_t androidSourceDrawAnchor() const { return _iUid+1; }',
     'void androidSpriteTransform(GameObject* p, lua_Number& x, lua_Number& y, lua_Number& rotation, lua_Number& sx, lua_Number& sy) const { const auto i=p->id;x=pool.x[i];y=pool.y[i];rotation=pool.rot[i]*LRAD2DEGREE_D;sx=pool.hscale[i];sy=pool.vscale[i]; }',

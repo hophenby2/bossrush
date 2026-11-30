@@ -37,6 +37,12 @@ def main():
     parser.add_argument('--checksum',action='store_true',help='对照场景记录战斗对象轨迹哈希，避开正常速度采样窗口')
     parser.add_argument('--timeline',action='store_true',help='正常速度复跑时保存逐显示帧时间线')
     parser.add_argument('--challenge',action='store_true',help='额外沿正式38张挑战路线自然通关并持续选择中间强化')
+    parser.add_argument('--seed',type=int,default=20261130)
+    parser.add_argument('--challenge-card',type=int,help='在正式抽卡规则下选择包含此卡的种子，不改路线/卡池')
+    parser.add_argument('--optimization-sequence',choices=['off','on'],nargs='+',help='逐例切换同一诊断包的性能优化，供ABBA对照')
+    parser.add_argument('--require-optimized-runtime',action='store_true',help='拒绝缺少新迭代器/星蝶查询入口的诊断包')
+    parser.add_argument('--native-iteration',choices=['auto','on','off'],default='auto',help='固定原生遍历开关，用于单独对照星蝶索引')
+    parser.add_argument('--include-lua',nargs='*',default=[],help='显式将新增正式Lua模块纳入诊断包')
     parser.add_argument('--prepare-only',action='store_true')
     parser.add_argument('--overlay-source',action='store_true',help='将当前THlib/mod Lua修复覆入私有诊断APK，并逐文件记录哈希')
     parser.add_argument('--reuse-diagnostic',action='store_true',help='复用本输出目录已生成的同一诊断APK')
@@ -44,6 +50,7 @@ def main():
     args=parser.parse_args()
     assert args.speed>=1 and args.batch>=1 and args.bomb_interval>0
     assert 0<=args.normal_window_frames<450 and 0<=args.normal_bomb_frames<450 and args.normal_entry_frames>=0
+    if args.optimization_sequence and args.ids:assert len(args.optimization_sequence)==len(args.ids)
     out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
     adb=[str(Path.home()/'Library/Android/sdk/platform-tools/adb'),'-s',args.serial]
     def call(*words,input=None,check=True):
@@ -83,6 +90,13 @@ def main():
                         data=source.read_text(encoding='utf-8-sig').encode()
                         overlays[relative]=hashlib.sha256(data).hexdigest()
                 dst.writestr(item,data)
+            for relative in args.include_lua:
+                path=Path(relative)
+                assert path.parts[0] in ('mod','THlib') and '..' not in path.parts and path.suffix=='.lua'
+                name='assets/game/'+path.as_posix()
+                assert name not in src.namelist(),'新增Lua已经在包内，应由overlay-source更新'
+                data=(ROOT/path).read_text(encoding='utf-8-sig').encode()
+                dst.writestr(name,data);overlays[path.as_posix()]=hashlib.sha256(data).hexdigest()
         (out/'diagnostic-overlays.json').write_text(json.dumps(overlays,ensure_ascii=False,indent=2)+'\n')
         subprocess.run([str(tools/'zipalign'),'-f','-p','4',str(unsigned),str(aligned)],check=True)
         subprocess.run([*signer,'sign','--ks',str(keystore),'--ks-key-alias',identity['alias'],
@@ -104,6 +118,9 @@ def main():
         'speed':args.speed,'entry':args.entry,'shoot':not args.no_shoot,'results':[],'complete':False}
     report['fast_nil']=not args.disable_fast_nil
     report['requested_range']={'start':args.start,'stop':args.stop,'ids':args.ids}
+    report['optimization_sequence']=args.optimization_sequence
+    report['native_iteration']=args.native_iteration
+    report['seed']=args.seed;report['challenge_card']=args.challenge_card
     snapshot=args.apk.parent/'source-snapshot.json'
     report['base_snapshot']=json.loads(snapshot.read_text()) if snapshot.exists() else None
     report['game_patch_sha256']=json.loads((out/'diagnostic-overlays.json').read_text()) if (out/'diagnostic-overlays.json').exists() else {}
@@ -137,7 +154,10 @@ def main():
                 'game_patch_sha256':report['game_patch_sha256'],'fast_nil':not args.disable_fast_nil,
                 'base_apk_sha256':report['apk_sha256'],'bomb_interval':args.bomb_interval,'checksum':args.checksum,
                 'normal_frames':args.normal_window_frames,'normal_bomb_frames':args.normal_bomb_frames,'normal_entry_frames':args.normal_entry_frames,
-                'timeline':args.timeline,'challenge':args.challenge,'invulnerability':args.invulnerability}
+                'timeline':args.timeline,'challenge':args.challenge,'invulnerability':args.invulnerability,
+                'seed':args.seed,'challenge_card':args.challenge_card,
+                'optimization_sequence':args.optimization_sequence,'require_optimized_runtime':args.require_optimized_runtime,
+                'native_iteration':args.native_iteration}
             config={k:v for k,v in config.items() if v is not None}
             put(PRIVATE+'/User/card-sweep-config.json',json.dumps(config).encode())
             call('shell','run-as',PACKAGE,'rm','-f',PRIVATE+'/User/card-sweep-events.jsonl',PRIVATE+'/User/card-sweep-progress.json')

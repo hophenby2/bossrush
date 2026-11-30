@@ -499,6 +499,7 @@ for number=1,7 do
     end
 end
 W.source=env
+W.markerQueries=dofile('mod/GAME/ports/theis_marker_queries.lua')(env)
 
 -- 光背使用独立碰撞回调，未经过enemybase.colli的强化伤害桥接。
 -- 保留原作转伤、弹体销毁和命中反馈；火力只在输入端乘一次。
@@ -522,6 +523,7 @@ local function clear()
         end
     end
     objects=nil
+    W.markerQueries.clear()
     env._boss=nil
     env.lastHitEnemy=nil
     if player and IsValid(player) then player.dialog=false end

@@ -118,7 +118,9 @@ function T.start(mode)
     end
     local pending={};local buckets={};local serial=0;local previousFrameAt
     local frameWall,lastStallDump=clock(),0
+    local lastProgressAt=clock()
     local function event(value)
+        lastProgressAt=clock()
         value.tag=config.tag
         local f=assert(io.open('User/card-sweep-events.jsonl','ab'));f:write(Serialize(value),'\n');f:close()
         write('User/card-sweep-progress.json',{tag=config.tag,index=index,total=#entries,phase=phase,
@@ -222,7 +224,8 @@ function T.start(mode)
         out.hp_factor=GameHPScale and GameHPScale.factor()
         if lstg.AndroidDrawCounts then out.draws,out.vertices=lstg.AndroidDrawCounts() end
         if lstg.AndroidBatchProfile then out.sprite_batches=lstg.AndroidBatchProfile(config.timeline==true) end
-        if config.checksum and age%900==600 then
+        -- counts按120帧取样；900帧条件会漏掉1500等密集阶段，逐窗口保留轨迹证据。
+        if config.checksum and age%120==0 then
             local rows={}
             for _,group in ipairs({1,2,3,4,5,7,10,12}) do for _,o in ObjList(group) do
                 rows[#rows+1]=('%d,%.9g,%.9g,%.9g,%.9g,%.9g,%.9g,%.9g,%d,%s,%.9g'):format(
@@ -265,6 +268,18 @@ function T.start(mode)
         end
         age,seen,stacks=0,false,{};serial=serial+1
         caseSeed=(config.seed or 20261130)+entry.data.ordinal
+        if config.challenge and config.challenge_card then
+            local found=false
+            for seed=caseSeed,caseSeed+10000 do
+                -- 正式stage.Set在ext_replay.lua中把os.time转换为这个录像种子。
+                local routeSeed=((seed%65536)*877)%65536
+                for _,card in ipairs(RogueTen.drawStages(routeSeed,filters)) do
+                    if card.cardId==config.challenge_card then caseSeed=seed;found=true;break end
+                end
+                if found then break end
+            end
+            assert(found,'正式挑战路线种子搜索未找到目标卡')
+        end
         current={position=index,card=entry.data,probe_version=2,probe_sha256=probeHash,
             started_s=clock(),stats={},windows={},bombs={},accelerated_steps=0,normal_steps=0}
         current.speed=config.speed or 12
@@ -274,6 +289,17 @@ function T.start(mode)
         current.base_apk_sha256=config.base_apk_sha256
         current.game_patch_sha256=config.game_patch_sha256
         current.seed=caseSeed
+        local optimized=not config.optimization_sequence or config.optimization_sequence[index]~='off'
+        local queries=_editor_class.TH41 and _editor_class.TH41.markerQueries
+        if config.require_optimized_runtime then assert(queries and queries.setEnabled and rawNative.AndroidIndexedObjList,'诊断包缺少优化入口') end
+        if queries then queries.setEnabled(optimized) end
+        local nativeIteration=config.native_iteration=='on' or config.native_iteration~='off' and optimized
+        if rawNative.AndroidIndexedObjList then rawNative.AndroidIndexedObjList(nativeIteration) end
+        local sweep=TH39 and TH39.runtime
+        if sweep and sweep.sweepBoundsVersion then sweep.useSweepBounds=optimized end
+        current.performance_optimizations={marker_index=queries and optimized or false,
+            native_iteration=rawNative.AndroidIndexedObjList and nativeIteration or false,
+            sweep_bounds=sweep and sweep.sweepBoundsVersion and optimized or false}
         current.native_submit={frames=0,total_ms=0,maximum_window_p95_ms=0,maximum_window_p99_ms=0}
         if timeline then current.initial_resources=resourceCounts() end
         lstg.AndroidDrawStats()
@@ -310,9 +336,12 @@ function T.start(mode)
                 local run=assert(lstg.var.rogue_run)
                 current.route_seed,current.route_filters=run.seed,run.filters
                 current.challenge_plan={}
+                local targetFound=not config.challenge_card
                 for i,card in ipairs(run.cards) do
                     current.challenge_plan[i]={id=card.cardId,source=card.source,stage=card.stage,spell=card.spell}
+                    if card.cardId==config.challenge_card then targetFound=true end
                 end
+                assert(targetFound,'正式挑战抽卡与诊断种子搜索不一致')
             end
             if IsValid(player) then
                 cheat=current.invulnerability=='cheat'
@@ -376,6 +405,8 @@ function T.start(mode)
                 -- 常速详测可能遇到几百毫秒慢帧，增加心跳频率，避免把仍在推进的场景误判为卡死。
                 if config.timeline or #current.windows%5==0 then event({event='progress',card=entry.data.id,age=age,objects=row.objects,logic_ms=ms}) end
             end
+            -- 极慢路径可能120帧需数分钟，实际仍有推进；墙钟心跳不能依赖采样帧数。
+            if clock()-lastProgressAt>5 then event({event='heartbeat',card=entry.data.id,age=age,logic_ms=ms}) end
         end
         scene=stage.current_stage
         if current and scene and scene.stage_name~=current.entry_mode then
