@@ -5,7 +5,8 @@ function Q.run()
     local mode=options and options:read('*a') or ''
     if options then options:close() end
     local iaCompare=mode:match('input%-assembler%-compare')~=nil
-    local compare=iaCompare or mode:match('batch%-compare')~=nil
+    local uniformCompare=mode:match('uniform%-compare')~=nil
+    local compare=iaCompare or uniformCompare or mode:match('batch%-compare')~=nil
     -- 像素对照中固定FPS文字，避免两张静态画面因帧率数字变化产生伪差异。
     if compare then GetFPS=function() return 60 end;lstg.GetFPS=GetFPS end
     local s = stage.New('android_graphics', true, true)
@@ -29,10 +30,11 @@ function Q.run()
             -- 固定同一画面，对比原上传和集中上传，包含超过16位索引容量的多材质数据。
             local optimized=self.timer>=61
             if iaCompare then lstg.AndroidReuseInputAssemblers(optimized)
+            elseif uniformCompare then lstg.AndroidSharedUniforms(optimized)
             else lstg.AndroidStreamUploads(optimized);lstg.AndroidGroupedUploads(optimized) end
             if self.timer==60 or self.timer==62 then
                 if not plus.DirectoryExists('snapshot') then plus.CreateDirectory('snapshot') end
-                Snapshot('snapshot/android-'..(iaCompare and 'input-assembler-' or 'triangles-')..(optimized and 'grouped' or 'original')..'.png')
+                Snapshot('snapshot/android-'..(iaCompare and 'input-assembler-' or uniformCompare and 'uniforms-' or 'triangles-')..(optimized and 'grouped' or 'original')..'.png')
             end
         elseif self.timer==60 then
             if not plus.DirectoryExists('snapshot') then plus.CreateDirectory('snapshot') end
@@ -83,6 +85,15 @@ function Q.run()
                 SetImageState('white',row%2==0 and '' or 'mul+add',Color(100,70+i%160,90+row%150,210))
                 Render('white',30+(i%64)*5,110+(row%64)*3,0,4,2)
             end
+        end
+        if uniformCompare then
+            -- 同帧改变矩阵、雾参数与混合，防止仅按大小/哈希误共享不同uniform。
+            for i=0,5 do
+                SetFog(0,100,Color(255,30*i,255-30*i,60))
+                SetImageState('white',i%2==0 and 'add+alpha' or 'add+add',Color(140,60,120,200))
+                RenderRect('white',250+44*i,284+44*i,400,430)
+            end
+            SetFog()
         end
         SetViewMode('world')
     end

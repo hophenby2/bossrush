@@ -72,6 +72,20 @@ LUA_REGISTER_FUNC_DEF(lstg, AndroidClearPreparedTextures) {
 static bool androidStreamUploads = true;
 static bool androidGroupedUploads = true;
 static bool androidReuseInputAssemblers = true;
+static bool androidSharedUniforms = true;
+extern "C" bool bossrushAndroidSharedUniforms(){return androidSharedUniforms;}
+extern "C" void bossrushAndroidUniformStats(uint64_t* out,bool enabled);
+LUA_REGISTER_FUNC_DEF(lstg, AndroidSharedUniforms) {
+    if(!lua_isnoneornil(L,1)) androidSharedUniforms=lua_toboolean(L,1);
+    lua_pushboolean(L,androidSharedUniforms);return 1;
+}
+LUA_REGISTER_FUNC_DEF(lstg, AndroidUniformStats) {
+    uint64_t values[6];bossrushAndroidUniformStats(values,lua_toboolean(L,1));
+    lua_newtable(L);
+    const char* keys[]={"lookups","hits","created","own_uploads","peak_entries","peak_bytes"};
+    for(int i=0;i<6;++i){lua_pushnumber(L,values[i]);lua_setfield(L,-2,keys[i]);}
+    return 1;
+}
 static bool androidProfileInputAssemblers = false;
 static uint64_t androidIAHits=0,androidIACreated=0,androidIAPeak=0;
 extern "C" bool bossrushAndroidReuseInputAssemblers() { return androidReuseInputAssemblers; }

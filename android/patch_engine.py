@@ -528,8 +528,9 @@ buffer_h = 'frameworks/cocos2d-x/cocos/renderer/backend/gfx/BufferGFX.h'
 buffer_cpp = 'frameworks/cocos2d-x/cocos/renderer/backend/gfx/BufferGFX.cpp'
 replace(buffer_h, '#include "renderer/backend/Buffer.h"',
         '#include "renderer/backend/Buffer.h"\n#include <vector>')
-replace(buffer_h, 'cc::gfx::Buffer* getHandler() const { return _buffer; }',
-        'cc::gfx::Buffer* getHandler() const { flushAndroidUniforms(); return _buffer; }')
+if 'cc::gfx::Buffer* getHandler() const;' not in (engine / buffer_h).read_text(encoding='utf-8'):
+    replace(buffer_h, 'cc::gfx::Buffer* getHandler() const { return _buffer; }',
+            'cc::gfx::Buffer* getHandler() const { flushAndroidUniforms(); return _buffer; }')
 replace(buffer_h, 'void updateInfo();', '''void updateInfo();
     void flushAndroidUniforms() const;
     mutable std::vector<unsigned char> _androidUniformData;
@@ -557,6 +558,64 @@ replace(buffer_cpp, 'CC_BACKEND_END', '''void BufferGFX::flushAndroidUniforms() 
 }
 
 CC_BACKEND_END''')
+
+# 相同内容的只读UBO跨临时ProgramState共享不可变GPU快照，保留每个所有者的强引用。
+shutil.copy2(root / 'native/uniform_snapshot_cache.h', (engine / buffer_cpp).with_name('AndroidUniformSnapshotCache.h'))
+shutil.copy2(root / 'native/uniform_snapshot_gfx.inc', (engine / buffer_cpp).with_name('AndroidUniformSnapshotGFX.inc'))
+replace(buffer_h, 'cc::gfx::Buffer* getHandler() const { flushAndroidUniforms(); return _buffer; }',
+        'cc::gfx::Buffer* getHandler() const;')
+replace(buffer_h, 'cc::gfx::Buffer* getHandler() const;',
+        'cc::gfx::Buffer* getHandler() const;\n    cc::gfx::Buffer* getReadOnlyUniformHandler() const;')
+replace(buffer_h, 'mutable bool _androidUniformDirty = false;',
+        'mutable bool _androidUniformDirty = false;\n    mutable cc::IntrusivePtr<cc::gfx::Buffer> _androidSharedUniform;')
+replace(buffer_cpp, '#include <cstring>', '''#include <cstring>
+#if defined(__ANDROID__)
+#include "AndroidUniformSnapshotCache.h"
+#include "xxhash/xxhash.h"
+#endif''')
+replace(buffer_cpp, 'BufferGFX::~BufferGFX()', '#include "AndroidUniformSnapshotGFX.inc"\n\nBufferGFX::~BufferGFX()')
+replace('frameworks/cocos2d-x/cocos/renderer/backend/gfx/ProgramGFX.cpp', '''            const auto& block = blocks.at(infoEx.at(name).index);
+            if (buffer && block.set == set)
+            {
+                ds->bindBuffer(it.first, buffer->getHandler(), idx);''', '''            const auto& block = blocks.at(infoEx.at(name).index);
+            if (buffer && block.set == set)
+            {
+#if defined(__ANDROID__)
+                ds->bindBuffer(it.first, buffer->getReadOnlyUniformHandler(), idx);
+#else
+                ds->bindBuffer(it.first, buffer->getHandler(), idx);
+#endif''')
+replace(_gfx_commands, '#include "BufferGFX.h"', '''#include "BufferGFX.h"
+#if defined(__ANDROID__)
+extern "C" void bossrushAndroidBeginUniformFrame();
+extern "C" void bossrushAndroidEndUniformFrame();
+extern "C" void bossrushAndroidClearUniformSnapshots();
+#endif''')
+replace(_gfx_commands, '#include "base/CCEventDispatcher.h"', '#include "base/CCEventDispatcher.h"\n#include "base/CCEventType.h"')
+replace(_gfx_commands, '''    // get the primary command buffer
+    _cb''', '''#if defined(__ANDROID__)
+    bossrushAndroidClearUniformSnapshots();
+    Director::getInstance()->getEventDispatcher()->addCustomEventListener(
+        EVENT_RENDERER_RECREATED, [](EventCustom*) { bossrushAndroidClearUniformSnapshots(); });
+#endif
+    // get the primary command buffer
+    _cb''')
+replace(_gfx_commands, '''CommandBufferGFX::~CommandBufferGFX()
+{''', '''CommandBufferGFX::~CommandBufferGFX()
+{
+#if defined(__ANDROID__)
+    bossrushAndroidClearUniformSnapshots();
+#endif''')
+replace(_gfx_commands, '''    _cb->begin();
+    return true;''', '''    _cb->begin();
+#if defined(__ANDROID__)
+    bossrushAndroidBeginUniformFrame();
+#endif
+    return true;''')
+replace(_gfx_commands, '''    gfx::Device::getInstance()->present();''', '''    gfx::Device::getInstance()->present();
+#if defined(__ANDROID__)
+    bossrushAndroidEndUniformFrame();
+#endif''')
 
 for relative in ['frameworks/LSTG/Resource/ResFont.cpp', 'frameworks/LSTG/Resource/ResFont.h']:
     replace(relative, 'unordered_map<char, GlyphInfo>', 'unordered_map<uint32_t, GlyphInfo>')

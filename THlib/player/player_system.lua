@@ -272,7 +272,8 @@ local defaultFrameEvent = {
             self.death = self.death - 1
         end
     end },
-    ["frame.updateSupport"] = { 94, function(self)
+    -- 子机坐标依赖updateVar更新后的跟随坐标；同优先级的非稳定排序会交换先后。
+    ["frame.updateSupport"] = { 93.5, function(self)
         if self.splock then
             self._support_radius = self._support_radius - self._support_radius * 0.1
         else

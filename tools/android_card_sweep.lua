@@ -189,6 +189,14 @@ function T.start(mode)
     local function counts()
         samplingPaused=true
         local out={objects=0,groups={},lua_kb=collectgarbage('count')}
+        if lstg.AndroidUniformStats then
+            local stats=lstg.AndroidUniformStats(true);out.uniforms=stats
+            if current then
+                local total=current.uniforms
+                for _,key in ipairs({'lookups','hits','created','own_uploads'}) do total[key]=total[key]+stats[key] end
+                for _,key in ipairs({'peak_entries','peak_bytes'}) do total[key]=math.max(total[key],stats[key]) end
+            end
+        end
         if lstg.AndroidInputAssemblerStats then
             local hits,created,peak=lstg.AndroidInputAssemblerStats(true)
             out.input_assemblers={hits=hits,created=created,peak=peak}
@@ -329,6 +337,14 @@ function T.start(mode)
         end
         current.performance_optimizations.input_assembler=reuseIA
         current.input_assemblers={hits=0,created=0,peak=0}
+        local sharing=config.shared_uniforms or {'on'}
+        local shareUniforms=(sharing[index] or sharing[1])=='on'
+        if config.require_optimized_runtime then assert(lstg.AndroidSharedUniforms,'诊断包缺少UBO快照共享入口') end
+        if lstg.AndroidSharedUniforms then
+            lstg.AndroidSharedUniforms(shareUniforms);lstg.AndroidUniformStats(true)
+        end
+        current.performance_optimizations.shared_uniforms=shareUniforms
+        current.uniforms={lookups=0,hits=0,created=0,own_uploads=0,peak_entries=0,peak_bytes=0}
         if timeline then current.initial_resources=resourceCounts() end
         lstg.AndroidDrawStats()
         lstg.var.player_name,lstg.var.rep_player='reimu_player','Reimu'
