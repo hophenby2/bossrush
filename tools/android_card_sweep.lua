@@ -189,6 +189,21 @@ function T.start(mode)
     local function counts()
         samplingPaused=true
         local out={objects=0,groups={},lua_kb=collectgarbage('count')}
+        if config.text_profile and lstg.AndroidTextProfile then
+            local lookup,setup,glyph,calls=lstg.AndroidTextProfile(true)
+            out.text_time={lookup_ms=lookup*1000,setup_ms=setup*1000,glyph_ms=glyph*1000,calls=calls}
+            if current then
+                for k,v in pairs(out.text_time) do current.text_time[k]=current.text_time[k]+v end
+            end
+        end
+        if lstg.AndroidTextLayoutStats then
+            local requests,rebuilds=lstg.AndroidTextLayoutStats(true)
+            out.text_layout={requests=requests,rebuilds=rebuilds}
+            if current then
+                current.text_layout.requests=current.text_layout.requests+requests
+                current.text_layout.rebuilds=current.text_layout.rebuilds+rebuilds
+            end
+        end
         if lstg.AndroidUniformStats then
             local stats=lstg.AndroidUniformStats(true);out.uniforms=stats
             if current then
@@ -345,6 +360,15 @@ function T.start(mode)
         end
         current.performance_optimizations.shared_uniforms=shareUniforms
         current.uniforms={lookups=0,hits=0,created=0,own_uploads=0,peak_entries=0,peak_bytes=0}
+        local textLayout=config.stable_text_layout or {'on'}
+        local stableText=(textLayout[index] or textLayout[1])=='on'
+        if lstg.AndroidStableTextLayout then
+            lstg.AndroidStableTextLayout(stableText);lstg.AndroidTextLayoutStats(true)
+        elseif config.stable_text_layout then error('诊断包缺少文字对齐同步入口') end
+        current.performance_optimizations.stable_text_layout=stableText
+        current.text_layout={requests=0,rebuilds=0}
+        current.text_time={lookup_ms=0,setup_ms=0,glyph_ms=0,calls=0}
+        if lstg.AndroidTextProfile then lstg.AndroidTextProfile(config.text_profile==true) end
         if timeline then current.initial_resources=resourceCounts() end
         lstg.AndroidDrawStats()
         lstg.var.player_name,lstg.var.rep_player='reimu_player','Reimu'

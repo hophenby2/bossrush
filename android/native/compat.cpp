@@ -236,6 +236,9 @@ int androidWorldFlag = 15;
 bool androidProfileText = false;
 double androidTextTime[3] = {};
 unsigned androidTextCalls = 0;
+bool androidStableTextLayout = true;
+bool androidProfileTextLayout = false;
+uint64_t androidTextLayoutRequests = 0, androidTextLayoutRebuilds = 0;
 double androidNow() {
     return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
 }
@@ -332,6 +335,19 @@ LUA_REGISTER_FUNC_DEF(lstg, AndroidTextProfile) {
     for (double& t : androidTextTime) { lua_pushnumber(L, t); t = 0; }
     lua_pushinteger(L, androidTextCalls); androidTextCalls = 0;
     return 4;
+}
+LUA_REGISTER_FUNC_DEF(lstg, AndroidStableTextLayout) {
+    const auto previous = androidStableTextLayout;
+    if (lua_gettop(L)) androidStableTextLayout = lua_toboolean(L, 1);
+    lua_pushboolean(L, previous);
+    return 1;
+}
+LUA_REGISTER_FUNC_DEF(lstg, AndroidTextLayoutStats) {
+    if (lua_gettop(L)) androidProfileTextLayout = lua_toboolean(L, 1);
+    lua_pushnumber(L, androidTextLayoutRequests);
+    lua_pushnumber(L, androidTextLayoutRebuilds);
+    androidTextLayoutRequests = androidTextLayoutRebuilds = 0;
+    return 2;
 }
 #ifdef CC_USE_GFX
 LUA_REGISTER_FUNC_DEF(lstg, AndroidVerifyGraphics) {

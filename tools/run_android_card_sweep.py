@@ -47,6 +47,8 @@ def main():
     parser.add_argument('--batch-removal',choices=['auto','on','off'],default='auto',help='固定夏夜祭相邻失效项清理开关')
     parser.add_argument('--input-assembler',choices=['on','off'],nargs='+',default=['on'],help='逐例切换输入装配器绑定复用，其余优化保持原设置')
     parser.add_argument('--shared-uniforms',choices=['on','off'],nargs='+',default=['on'],help='逐例切换相同内容UBO快照共享')
+    parser.add_argument('--stable-text-layout',choices=['on','off'],nargs='+',default=['on'],help='逐例切换文字池的最终对齐同步')
+    parser.add_argument('--text-profile',action='store_true',help='单独记录文字接口的查找、设置和字形提交耗时')
     parser.add_argument('--include-lua',nargs='*',default=[],help='显式将新增正式Lua模块纳入诊断包')
     parser.add_argument('--prepare-only',action='store_true')
     parser.add_argument('--overlay-source',action='store_true',help='将当前THlib/mod Lua修复覆入私有诊断APK，并逐文件记录哈希')
@@ -59,6 +61,7 @@ def main():
     if args.optimization_sequence and args.ids:assert len(args.optimization_sequence)==len(args.ids)
     if args.ids:assert len(args.input_assembler) in (1,len(args.ids))
     if args.ids:assert len(args.shared_uniforms) in (1,len(args.ids))
+    if args.ids:assert len(args.stable_text_layout) in (1,len(args.ids))
     out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
     adb=[str(Path.home()/'Library/Android/sdk/platform-tools/adb'),'-s',args.serial]
     def call(*words,input=None,check=True):
@@ -131,6 +134,8 @@ def main():
     report['fast_obj_list']=args.fast_obj_list;report['batch_removal']=args.batch_removal
     report['input_assembler']=args.input_assembler
     report['shared_uniforms']=args.shared_uniforms
+    report['stable_text_layout']=args.stable_text_layout
+    report['text_profile']=args.text_profile
     report['sampling_mode']=sampling_mode
     report['seed']=args.seed;report['challenge_card']=args.challenge_card
     snapshot=args.apk.parent/'source-snapshot.json'
@@ -170,7 +175,8 @@ def main():
                 'seed':args.seed,'challenge_card':args.challenge_card,
                 'optimization_sequence':args.optimization_sequence,'require_optimized_runtime':args.require_optimized_runtime,
                 'native_iteration':args.native_iteration,'fast_obj_list':args.fast_obj_list,'batch_removal':args.batch_removal,
-                'input_assembler':args.input_assembler,'shared_uniforms':args.shared_uniforms}
+                'input_assembler':args.input_assembler,'shared_uniforms':args.shared_uniforms,'stable_text_layout':args.stable_text_layout,
+                'text_profile':args.text_profile}
             config={k:v for k,v in config.items() if v is not None}
             put(PRIVATE+'/User/card-sweep-config.json',json.dumps(config).encode())
             call('shell','run-as',PACKAGE,'rm','-f',PRIVATE+'/User/card-sweep-events.jsonl',PRIVATE+'/User/card-sweep-progress.json')

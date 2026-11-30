@@ -13,5 +13,8 @@ extern int androidWorldFlag;
 extern bool androidProfileText;
 extern double androidTextTime[3];
 extern unsigned androidTextCalls;
+extern bool androidStableTextLayout;
+extern bool androidProfileTextLayout;
+extern uint64_t androidTextLayoutRequests, androidTextLayoutRebuilds;
 double androidNow();
 void androidApplySwapInterval();

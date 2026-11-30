@@ -30,12 +30,49 @@ def replace(path, before, after):
 _renderer = engine / 'frameworks/LSTG/Renderer.cpp'
 _renderer_text = _renderer.read_text(encoding='utf-8-sig')
 
+# 升级已有字形快路径；下方完整替换串也使用同一段，重复施加不改变产物。
+_glyph_layout_before = '        const auto& batches = label->androidGlyphBatches();'
+_glyph_layout_after = '''        if (androidProfileTextLayout) {
+            ++androidTextLayoutRequests;
+            if (label->androidGlyphLayoutDirty()) ++androidTextLayoutRebuilds;
+        }
+        const auto& batches = label->androidGlyphBatches();'''
+if _glyph_layout_after not in _renderer_text:
+    _renderer_text = _renderer_text.replace(_glyph_layout_before, _glyph_layout_after)
+_glyph_profile_before = '    if (glyphBatch) {\n        auto* mode = p->getRenderMode();'
+_glyph_profile_after = '''    if (glyphBatch) {
+        const auto textT2 = androidProfileText ? androidNow() : 0.;
+        auto* mode = p->getRenderMode();'''
+if _glyph_profile_after not in _renderer_text:
+    _renderer_text = _renderer_text.replace(_glyph_profile_before, _glyph_profile_after)
+_glyph_finish_before = '''        return true;
+    }
+    //label->visit(pRenderer, Mat4::IDENTITY, 0);'''
+_glyph_finish_after = '''        if (androidProfileText) {
+            androidTextTime[0] += textT1-textT0;
+            androidTextTime[1] += textT2-textT1;
+            androidTextTime[2] += androidNow()-textT2;
+            ++androidTextCalls;
+        }
+        return true;
+    }
+    //label->visit(pRenderer, Mat4::IDENTITY, 0);'''
+if _glyph_finish_after not in _renderer_text:
+    _renderer_text = _renderer_text.replace(_glyph_finish_before, _glyph_finish_after)
+
 _renderer_text = _renderer_text.replace('    const bool glyphBatch = p->getLabelType() == ResFont::LabelType::TTF &&', '    const bool glyphBatch = (p->getLabelType() == ResFont::LabelType::TTF || p->getLabelType() == ResFont::LabelType::BMFONT) &&')
 
 _renderer_text = _renderer_text.replace('        const auto key = std::string("android:glyph:")+p->getRenderMode()->getName();\n        auto* mode = RenderMode::getByName(key);\n        if (!mode) {\n            mode = p->getRenderMode()->clone(key);\n            mode->setProgram(backend::Program::getBuiltinProgram(backend::ProgramType::LABEL_NORMAL));\n            mode->setColor("u_textColor", Color4B::WHITE);\n        }\n        updateRenderMode(mode);', '        auto* mode = p->getRenderMode();\n        if (p->getLabelType() == ResFont::LabelType::TTF) {\n            const auto key = std::string("android:glyph:")+mode->getName();\n            auto* glyphMode = RenderMode::getByName(key);\n            if (!glyphMode) {\n                glyphMode = mode->clone(key);\n                glyphMode->setProgram(backend::Program::getBuiltinProgram(backend::ProgramType::LABEL_NORMAL));\n                glyphMode->setColor("u_textColor", Color4B::WHITE);\n            }\n            mode = glyphMode;\n        }\n        updateRenderMode(mode);')
 
 if _renderer_text != _renderer.read_text(encoding='utf-8-sig'):
     _renderer.write_text(_renderer_text, encoding='utf-8')
+
+_label_header = engine / 'frameworks/cocos2d-x/cocos/2d/CCLabel.h'
+_label_text = _label_header.read_text(encoding='utf-8-sig')
+if 'bool androidGlyphLayoutDirty() const' not in _label_text:
+    _label_header.write_text(_label_text.replace('    const Vector<SpriteBatchNode*>& androidGlyphBatches() {',
+        '''    bool androidGlyphLayoutDirty() const { return _systemFontDirty || _contentDirty; }
+    const Vector<SpriteBatchNode*>& androidGlyphBatches() {'''), encoding='utf-8')
 
 replace('CMakeLists.txt', 'set(CC_USE_GFX LSTGX_USE_GFX)', 'set(CC_USE_GFX ${LSTGX_USE_GFX})')
 _luajit_cmake = engine / 'frameworks/cocos2d-x/external/lua/luajit/CMakeLists.txt'
@@ -237,6 +274,15 @@ replace('frameworks/Classes/LabelPool.cpp', '''			auto ret = it->second.back();
                 if (candidate->getString() == str) { ret = candidate; break; }
             }
             it->second.eraseObject(ret);''')
+# HUD文字从池中取出后立刻按ResFont当前请求对齐。原来先恢复字体模板的
+# 默认对齐、随后又改回来，令稳定的居中/右对齐文字每帧重新生成字形布局。
+# 只消除中间状态；字符串、尺寸、效果及其余字体设置仍逐次同步。
+replace('frameworks/LSTG/Resource/ResFont.cpp', '#include "LabelPool.h"',
+        '#include "LabelPool.h"\n#include "compat.h"')
+replace('frameworks/LSTG/Resource/ResFont.cpp',
+        '\ttarget->setAlignment(src->getHorizontalAlignment(), src->getVerticalAlignment());',
+        '''    target->setAlignment(androidStableTextLayout ? getHAlign() : src->getHorizontalAlignment(),
+        androidStableTextLayout ? getVAlign() : src->getVerticalAlignment());''')
 replace('frameworks/LSTG/Renderer.cpp', '#include "Renderer.h"', '#include "Renderer.h"\n#include "compat.h"')
 replace('frameworks/LSTG/RenderMode.cpp',
         'desc.destinationAlphaBlendFactor = backend::BlendFactor::ONE_MINUS_SRC_ALPHA;',
@@ -280,6 +326,7 @@ replace('frameworks/LSTG/Renderer.cpp', '''	label->setBlendFunc(func);
 # 普通 TTF 直接提交字库中的四边形，避免每一行文字独立 visit 和更新 GPU buffer。
 # 描边、阴影、发光、系统字体等继续由 Cocos Label 绘制。
 replace('frameworks/cocos2d-x/cocos/2d/CCLabel.h', 'virtual void updateContent();', '''virtual void updateContent();
+    bool androidGlyphLayoutDirty() const { return _systemFontDirty || _contentDirty; }
     const Vector<SpriteBatchNode*>& androidGlyphBatches() {
         if (_systemFontDirty || _contentDirty) updateContent();
         return _batchNodes;
@@ -481,6 +528,7 @@ replace('frameworks/LSTG/Renderer.cpp', '''	flushTriangles();
 
     // use temprary label''')
 replace('frameworks/LSTG/Renderer.cpp', '''	//label->visit(pRenderer, Mat4::IDENTITY, 0);''', '''    if (glyphBatch) {
+        const auto textT2 = androidProfileText ? androidNow() : 0.;
         auto* mode = p->getRenderMode();
         if (p->getLabelType() == ResFont::LabelType::TTF) {
             const auto key = std::string("android:glyph:")+mode->getName();
@@ -493,6 +541,10 @@ replace('frameworks/LSTG/Renderer.cpp', '''	//label->visit(pRenderer, Mat4::IDEN
             mode = glyphMode;
         }
         updateRenderMode(mode);
+        if (androidProfileTextLayout) {
+            ++androidTextLayoutRequests;
+            if (label->androidGlyphLayoutDirty()) ++androidTextLayoutRebuilds;
+        }
         const auto& batches = label->androidGlyphBatches();
         const auto transform = label->getNodeToParentTransform();
         const auto color = p->getColor();
@@ -510,6 +562,12 @@ replace('frameworks/LSTG/Renderer.cpp', '''	//label->visit(pRenderer, Mat4::IDEN
                 }
                 renderTexture(atlas->getTexture(), quad);
             }
+        }
+        if (androidProfileText) {
+            androidTextTime[0] += textT1-textT0;
+            androidTextTime[1] += textT2-textT1;
+            androidTextTime[2] += androidNow()-textT2;
+            ++androidTextCalls;
         }
         return true;
     }

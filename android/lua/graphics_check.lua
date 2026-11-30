@@ -6,7 +6,8 @@ function Q.run()
     if options then options:close() end
     local iaCompare=mode:match('input%-assembler%-compare')~=nil
     local uniformCompare=mode:match('uniform%-compare')~=nil
-    local compare=iaCompare or uniformCompare or mode:match('batch%-compare')~=nil
+    local textCompare=mode:match('text%-compare')~=nil
+    local compare=textCompare or iaCompare or uniformCompare or mode:match('batch%-compare')~=nil
     -- 像素对照中固定FPS文字，避免两张静态画面因帧率数字变化产生伪差异。
     if compare then GetFPS=function() return 60 end;lstg.GetFPS=GetFPS end
     local s = stage.New('android_graphics', true, true)
@@ -29,12 +30,18 @@ function Q.run()
         if compare then
             -- 固定同一画面，对比原上传和集中上传，包含超过16位索引容量的多材质数据。
             local optimized=self.timer>=61
+            if textCompare then optimized=self.timer>=100 and self.timer<220 end
             if iaCompare then lstg.AndroidReuseInputAssemblers(optimized)
             elseif uniformCompare then lstg.AndroidSharedUniforms(optimized)
+            elseif textCompare then lstg.AndroidStableTextLayout(optimized)
             else lstg.AndroidStreamUploads(optimized);lstg.AndroidGroupedUploads(optimized) end
-            if self.timer==60 or self.timer==62 then
+            if self.timer==60 or self.timer==(textCompare and 150 or 62) then
                 if not plus.DirectoryExists('snapshot') then plus.CreateDirectory('snapshot') end
-                Snapshot('snapshot/android-'..(iaCompare and 'input-assembler-' or uniformCompare and 'uniforms-' or 'triangles-')..(optimized and 'grouped' or 'original')..'.png')
+                Snapshot('snapshot/android-'..(textCompare and 'text-' or iaCompare and 'input-assembler-' or uniformCompare and 'uniforms-' or 'triangles-')..(optimized and 'grouped' or 'original')..'.png')
+            end
+            -- 截图异步读回；截图前后都保留稳定画面和同一开关，避免跨组。
+            if textCompare and (self.timer==210 or self.timer==250) then
+                Snapshot('snapshot/android-text-changed-'..(optimized and 'grouped' or 'original')..'.png')
             end
         elseif self.timer==60 then
             if not plus.DirectoryExists('snapshot') then plus.CreateDirectory('snapshot') end
@@ -79,12 +86,25 @@ function Q.run()
         Render4V('white',-2,2,0,2,2,0,2,-2,0,-2,-2,0)
         SetViewMode('ui')
         RenderTTF('title','Android 2D / RT / NPOT / 3D',480,520,white,'centerpoint')
-        if compare and self.timer>=58 and self.timer<=64 then
+        if compare and not textCompare and self.timer>=58 and self.timer<=64 then
             for i=0,20479 do
                 local row=math.floor(i/64)
                 SetImageState('white',row%2==0 and '' or 'mul+add',Color(100,70+i%160,90+row%150,210))
                 Render('white',30+(i%64)*5,110+(row%64)*3,0,4,2)
             end
+        end
+        if textCompare then
+            -- 同字串的多个实例、三种对齐、多行、变色与缩放，覆盖HUD的五重描边。
+            local changed=self.timer>=180
+            for i,align in ipairs(changed and {'right','left','center'} or {'left','center','right'}) do
+                local x=300+i*100
+                ui:RenderText('title',changed and '挑战倍率 ×123.4' or '雪莲华 HUD 0123456789',x,460-i*50,changed and .65 or .5,
+                    Color(180+i*20,60*i,250-40*i,220),align,'vcenter')
+                RenderTTF2('title','多行文字\nAlignment',x,250-i*50,.6,white,align,'bottom')
+                SetFontState('Score','',Color(160+i*25,70*i,230,140))
+                RenderText('Score','0123456789',x,90-i*20,.8,align)
+            end
+            lstg.RenderTTF('title','矩形内换行文字 wrap 0123456789',270,changed and 490 or 650,530,590,16,white,.7)
         end
         if uniformCompare then
             -- 同帧改变矩阵、雾参数与混合，防止仅按大小/哈希误共享不同uniform。
