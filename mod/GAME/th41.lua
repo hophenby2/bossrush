@@ -484,6 +484,8 @@ end
 for number=1,7 do
     load('EISlib/background/stage'..number..'bg.lua')
     env['stage'..number..'_background'].rogue_stage_background=39
+    local roadBackground=env['stage'..number..'_background_road']
+    if roadBackground then roadBackground.rogue_stage_background=39 end
     env.EISlib.stage.loadStage(number)
     local controller=env['s'..number..'_boss']
     local main=controller.main

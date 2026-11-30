@@ -3,11 +3,23 @@
 return function(native, expose)
     if not native.AndroidObjectAccess then return false end
     local ffi=require('ffi')
-    local objects,context,readPointer,writePointer,projectPointer,capacity,renderPointer=native.AndroidObjectAccess()
+    local objects,context,readPointer,writePointer,projectPointer,capacity,renderPointer,propertyPointer=native.AndroidObjectAccess()
     context=ffi.cast('void*',context)
     local read=ffi.cast('double (*)(void*, uint32_t, int)',readPointer)
     local write=ffi.cast('void (*)(void*, uint32_t, int, double)',writePointer)
     local project=ffi.cast('int (*)(void*, uint32_t, double, double, double, double, double, double, double, double, int, int)',projectPointer)
+    local property=propertyPointer and ffi.cast('int (*)(const char*)',propertyPointer)
+    local properties,propertyCount={},0
+    local function nativeProperty(key)
+        local value=properties[key]
+        if value==nil then
+            value=property(key)~=0
+            -- 动态字段名不能让诊断/长局的名称缓存无界增长。
+            if propertyCount>=4096 then properties,propertyCount={},0 end
+            properties[key]=value;propertyCount=propertyCount+1
+        end
+        return value
+    end
     local indices={x=1,y=2,vx=3,vy=4,ax=5,ay=6,rot=7,omiga=8,hscale=9,vscale=10,
         dx=11,dy=12,timer=13,ani=14,hide=15,bound=16,navi=17,colli=18}
     local function idOf(o)
@@ -24,6 +36,13 @@ return function(native, expose)
                 if property>=15 then return value~=0 end
                 return value
             end
+        end
+        -- 原生GetAttr对非内建字段只返回nil。普通对象索引已先查过Lua表；
+        -- 显式GetAttr也必须保持原来的nil，不能改成读取自定义字段。
+        -- 仅对当前有效对象走捷径，旧引用/错误参数继续交给原生入口报错。
+        if propertyPointer and type(key)=='string' and not nativeProperty(key) then
+            local id=idOf(o)
+            if id and rawget(objects,id+1)==o then return nil end
         end
         return native.GetAttr(o,key)
     end

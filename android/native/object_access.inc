@@ -2,6 +2,13 @@
 // 供 LuaJIT FFI 编译对象属性访问，仍使用引擎原 setter 和单精度存储。
 namespace bossrush { SourceDrawOrder sourceDrawOrders[LGOBJ_MAXCNT];uint64_t sourceDrawGroupSerial=0; }
 namespace {
+int androidObjectProperty(const char* key)
+{
+    // 与GetAttr的快捷分支及原有属性判定相同，包括内嵌NUL的前缀语义。
+    if ((key[0]=='x' || key[0]=='y') && key[1]=='\0') return 1;
+    if (!strcmp(key,"world") || !strcmp(key,"nopause")) return 1;
+    return lstg::GameObjectPropertyHash(key)!=lstg::GameObjectProperty::_KEY_NOT_FOUND;
+}
 double androidReadObjectNumber(void* context, uint32_t luaID, int property)
 {
     auto& pool = static_cast<lstg::GameObjectManager*>(context)->androidObjectPool();
@@ -104,5 +111,6 @@ LUA_REGISTER_FUNC_DEF(lstg, AndroidObjectAccess) {
     lua_pushlightuserdata(L, reinterpret_cast<void*>(&androidProjectObject));
     lua_pushinteger(L, LPOOL.androidObjectPool().capacity());
     lua_pushlightuserdata(L, reinterpret_cast<void*>(&androidRenderAttachedSprite));
-    return 7;
+    lua_pushlightuserdata(L, reinterpret_cast<void*>(&androidObjectProperty));
+    return 8;
 }

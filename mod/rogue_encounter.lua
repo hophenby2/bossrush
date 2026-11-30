@@ -122,6 +122,10 @@ local function protectBackground(o,scope)
         del=finish(class.del or class[2]),
         kill=finish(class.kill or class[6]),
     },true)
+    -- 宿主Class只复制六种回调；源脚本仍会经bg.class调用变色等自定义方法。
+    setmetatable(proxy,{__index=class})
+    -- 栖霞园EX的变色调用没有类型检查；首个背景属于其他关卡时保留其原有表现。
+    if not class.changeToRed then proxy.changeToRed=function() end end
     if AndroidRegisterClass then AndroidRegisterClass(proxy) end
     backgroundClasses[class]=proxy
     o.class=proxy
@@ -374,7 +378,9 @@ local function new(class,...)
     if skip then class=object end
     local constructing=M.constructingBackground
     if M.backgroundActive then M.constructingBackground=true end
-    local o=rawNew(class,...)
+    -- 被跳过的构造器可带布尔/表参数，不能传给object.init当作坐标、组或图层。
+    local o
+    if skip then o=rawNew(class) else o=rawNew(class,...) end
     M.constructingBackground=constructing
     if skip then o.group,o.bound,o.colli,o.hide=GROUP.GHOST,false,false,true end
     -- 宿主自机弹、Bomb与手动控制的选项文字/遮罩使用宿主资源，跨卡保留各自寿命。

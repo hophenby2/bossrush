@@ -148,6 +148,7 @@ function enemybase:take_damage(dmg)
 end
 --
 function enemybase:colli(other)
+    if NativeActorCollision and not NativeActorCollision.acceptShot(self,other) then return end
     if SequenceResources and SequenceResources.enabled() and SequenceResources.shotHit(self,other) then return end
     if other.dmg then
         if other.native_th43 then NativePlayers.adapters[41].shotHit(other.dmg) end

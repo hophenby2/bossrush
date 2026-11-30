@@ -35,6 +35,14 @@ actor.a,actor.b=24,24;C.begin();assert(actor.a==24 and actor.b==24);C.finish()
 AndroidPlatform={}
 C.bind(actor,5,8,'ellipse');assert(actor.rect=='ellipse','LuaSTG-x 不能用 false 表示非等比椭圆')
 actor.rect=2;C.preserve(actor);C.begin();assert(actor.rect=='ellipse');C.finish()
+actor.native_actor_collision.followSize=false
+C.bind(actor,-.48,-.48,'ellipse',-.48,-.48,'ellipse')
+assert(actor.a==.48 and actor.b==.48 and actor.native_actor_collision.damage[1]==-.48)
+C.begin();assert(actor.a==0 and actor.b==0);C.shots();assert(actor.a==.48);C.finish()
+shot.x,shot.y,shot.a,shot.b=.5,0,1,1
+assert(C.acceptShot(actor,shot));shot.x=.53;assert(not C.acceptShot(actor,shot))
+shot.a,shot.b=.2,.2;shot.x=.27;assert(C.acceptShot(actor,shot))
+shot.x=.29;assert(not C.acceptShot(actor,shot),'原作先加半径再平方，不能把负半径取绝对值')
 local hit=dofile('mod/GAME/th40/collision.lua')
 local summer={age=8,x=0,y=0,region=4,width=1,height=1,follow=false,angle=0}
 local target={x=0,y=0,A=1}

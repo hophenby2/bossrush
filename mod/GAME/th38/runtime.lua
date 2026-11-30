@@ -212,11 +212,15 @@ R.classes.forceField=Class(object,{
     render=function(b) if b.asl.alive then ForceField.draw(b.asl,1) end end,
     del=function(b) clean(b) end,kill=function(b) clean(b) end,
 })
+local function sourceLaserCircle(b,x,y,r,force)
+    R.clearLaserCircle(b,x,y,r,false,force)
+end
 R.classes.curve=Class(object,{
     init=function(b,s)
         b.x,b.y=project(s.x,s.y)
         b.group,b.layer,b.bound,b.colli=GROUP.LASER,danmakuLayer(s,-10),false,false
         b.IsLaser,b.IsBentLaser=true,true
+        b._source_laser_circle=sourceLaserCircle
         b.asl=s;s.native=b;s.path={};R.objects[b]=true;b.vx,b.vy=0,0
     end,
     frame=function(b)
@@ -315,6 +319,7 @@ R.classes.beam=Class(laser,{
         local x,y=project(s.x,s.y)
         laser.init(b,({2,4,6,10,12,14,16,8})[floor(s.color/2)%8+1],x,y,s.direction,0,max(1,s.length*48),0,max(1,s.width*4.8),0,0)
         b._source_laser_no_contact_cut=true -- 原作激光不使用宿主的无敌接触切割。
+        b._source_laser_circle=sourceLaserCircle
         b.layer=danmakuLayer(s,-10)
         b.asl=s;s.native=b;R.objects[b]=true;b.bound=false;b.vx,b.vy=0,0;sync(b,s)
     end,
@@ -882,6 +887,35 @@ function R.clear(c)
     bulletPool.clearBodies()
 end
 function R.clearAll() for c in pairs(R.controllers) do R.clear(c) end;R.bulletCount=0;Mist.reset() end
+-- 原作移动/固定激光缩短纵轴，曲线逐历史点消除；宿主圆形消弹也必须走同一入口。
+function R.clearLaserCircle(b,x,y,r,outside,force)
+    local s=b.asl
+    if not valid(b) or not s or not s.alive or s.invincible==1 and not force then return end
+    if s.kind=='beam' then
+        if s.beamMode==1 then
+            if s.lineActive then
+                local distance=FixedLaser.distance(s,x,y,outside)
+                while (outside and distance>r+s.lineRadius*48 or not outside and distance<r+s.lineRadius*48) and FixedLaser.shrink(s) do
+                    sync(b,s);distance=FixedLaser.distance(s,x,y,outside)
+                end
+            end
+        else
+            local direction=MovingLaser.direction(s)
+            local co,si=cos(direction),sin(direction)
+            local function distance()
+                local dx,dy=x-b.x,y-b.y;local along=math.max(0,math.min(b.l2,-dx*co-dy*si))
+                return math.sqrt((dx+along*co)^2+(dy+along*si)^2)
+            end
+            while (outside and distance()>r or not outside and distance()<r+(b.w or 0)/2) and MovingLaser.shrink(s) do
+                sync(b,s)
+            end
+        end
+    elseif s.kind=='curve' then
+        for _,n in ipairs(s.path) do
+            if outside and Dist(x,y,n.x,n.y)>r or not outside and Dist(x,y,n.x,n.y)<r then n.dead=true end
+        end
+    end
+end
 function R.deathClear(x,y,r,outside,dropKind)
     for b in pairs(R.objects) do
         local s=b.asl
@@ -894,31 +928,8 @@ function R.deathClear(x,y,r,outside,dropKind)
                     elseif s.c.linked then Damage(b,40)
                     elseif valid(s.c.host) then Damage(s.c.host,40) end
                 end
-            elseif s.kind=='beam' and s.invincible~=1 then
-                if s.beamMode==1 then
-                    -- 原固定激光仅在判定已开启时响应自机消弹；缩短实际纵轴。
-                    if s.lineActive then
-                        local distance=FixedLaser.distance(s,x,y,outside)
-                        while (outside and distance>r+s.lineRadius*48 or not outside and distance<r+s.lineRadius*48) and FixedLaser.shrink(s) do
-                            sync(b,s);distance=FixedLaser.distance(s,x,y,outside)
-                        end
-                    end
-                else
-                    -- 与自然收束、出屏共用真实纵轴，不能只改目标长度后按age重算。
-                    local direction=MovingLaser.direction(s)
-                    local co,si=cos(direction),sin(direction)
-                    local function distance()
-                        local dx,dy=x-b.x,y-b.y;local along=math.max(0,math.min(b.l2,-dx*co-dy*si))
-                        return math.sqrt((dx+along*co)^2+(dy+along*si)^2)
-                    end
-                    while (outside and distance()>r or not outside and distance()<r+(b.w or 0)/2) and MovingLaser.shrink(s) do
-                        sync(b,s)
-                    end
-                end
-            elseif s.kind=='curve' then
-                if s.invincible~=1 then
-                    for _,n in ipairs(s.path) do if outside and Dist(x,y,n.x,n.y)>r or not outside and Dist(x,y,n.x,n.y)<r then n.dead=true end end
-                end
+            elseif s.kind=='beam' or s.kind=='curve' then
+                R.clearLaserCircle(b,x,y,r,outside)
             elseif s.invincible~=1 and (outside and Dist(x,y,b.x,b.y)>r or not outside and Dist(x,y,b.x,b.y)<r) then
                 if dropKind then NativePlayers.pickup(b.x,b.y,dropKind,1) end
                 Del(b)

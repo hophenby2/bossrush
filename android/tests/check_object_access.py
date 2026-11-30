@@ -31,9 +31,9 @@ def cases(text):
     return '\n'.join(rows)
 (out/'old_get_cases.inc').write_text(cases(read),encoding='utf-8')
 (out/'old_set_cases.inc').write_text(cases(write),encoding='utf-8')
-enums=','.join(properties.values())
-lookup=','.join('{"'+k+'",GameObjectProperty::'+v+'}' for k,v in properties.items())
-(out/'selected_properties.inc').write_text('enum class GameObjectProperty {'+enums+',UNKNOWN};\n'
+enums=','.join(properties.values())+',LAYER,IMG,_KEY_NOT_FOUND=-1,UNKNOWN=_KEY_NOT_FOUND'
+lookup=','.join('{"'+k+'",GameObjectProperty::'+v+'}' for k,v in {**properties,'layer':'LAYER','img':'IMG'}.items())
+(out/'selected_properties.inc').write_text('enum class GameObjectProperty {'+enums+'};\n'
     'static std::unordered_map<std::string,GameObjectProperty> propertyMap={'+lookup+'};\n'
     'static GameObjectProperty GameObjectPropertyHash(const char* s){auto it=propertyMap.find(s);'
     'return it==propertyMap.end()?GameObjectProperty::UNKNOWN:it->second;}\n',encoding='utf-8')

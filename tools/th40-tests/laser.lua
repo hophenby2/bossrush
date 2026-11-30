@@ -84,4 +84,43 @@ for _,list in ipairs({run.enemies,run.bullets,run.effects}) do
     for _,o in ipairs(list) do assert(o~=stale,'原生删除对象未从更新列表摘除') end
 end
 N.stop(owner)
+-- 跑真实共用Bomb范围消弹，不能切出不受N.run管理的THlib残段。
+local file=assert(io.open('THlib/bullet/visual_match.lua','rb'));local text=file:read('*a');file:close()
+local start=assert(text:find('function V.laser_protected(',1,true))
+OriginalBulletVisual=assert(loadstring("local V={is_cancelling=dofile('THlib/bullet/cancel_state.lua')};"..text:sub(start)))()
+dofile('THlib/bullet/clearbullet.lua')
+local oldCut=laser.CutOnRadius
+laser.CutOnRadius=function() error('夏夜祭原作激光被切成THlib无寿命残段') end
+local testLasers={}
+ObjList=function(group) return ipairs(group==GROUP.LASER and testLasers or {}) end
+object.LaserDo=function(fn) for _,o in ObjList(GROUP.LASER) do fn(o) end end
+local owner={x=0,y=100,hp=1};local run=N.new(owner,{hp=1})
+local line=N.spawn(run,{mode='laser',head=true,type=0,p={},cx=320,cy=240,alpha=255,life=0,width=1,height=.2,length=40,speed=1,direction=90},false)
+for _=1,65 do N.step(run) end
+testLasers={line};local drops=0
+cutLasersByCircle(line.x,line.y,500,function() drops=drops+1 end,false)
+assert(line.th38_removed and not IsValid(line),'Bomb未移除原作整条直线激光')
+assert(drops==5,'未按40个原历史点每8点掉落一次')
+for _=1,100 do cutLasersByCircle(0,0,500,function() drops=drops+1 end,false) end
+assert(drops==5,'重复消弹生成多次掉落')
+local ray=N.spawn(run,{mode='ray',type=0,p={},cx=320,cy=240,alpha=255,life=0,width=1,height=.2,speed=0,direction=90},false)
+for _=1,65 do N.step(run) end
+testLasers={ray};cutLasersByCircle(ray.x,ray.y,500,nil,false)
+assert(IsValid(ray) and not ray.th38_removed,'原作UnRemoveable射线被普通Bomb消除')
+cutLasersByCircle(ray.x,ray.y,500,nil,true)
+assert(ray.th38_removed and not IsValid(ray),'强制清场未移除原作射线')
+local curve=N.spawn(run,{mode='bend',type=0,p={},cx=320,cy=240,alpha=255,life=0,width=1,height=.2,length=40,speed=1,direction=90},false)
+N.classes.curve.del(curve)
+assert(IsValid(curve) and not curve.th38_removed,'原作不可消曲线被普通消弹移除')
+N.tween(curve,curve,'invincible',0,0,1,1);N.step(run)
+N.classes.curve.del(curve)
+assert(curve.th38_removed and not IsValid(curve),'子事件取消不可消状态后仍无法清除曲线')
+local forced=N.spawn(run,{mode='bend',type=0,p={},cx=320,cy=240,alpha=255,life=0,width=1,height=.2,length=40,speed=1,direction=90},false)
+OriginalBulletVisual.cancel_laser(forced,false,true)
+assert(forced.th38_removed and not IsValid(forced),'曲线激光误进入THlib死亡动画')
+local point=N.spawn(run,{mode='bullet',type=0,p={},cx=320,cy=240,life=0,invincible=true},false)
+assert(point.group==GROUP.INDES)
+N.tween(point,point,'invincible',0,0,1,1);N.step(run)
+assert(point.group==GROUP.ENEMY_BULLET,'原作子事件取消不可消后，点弹仍滞留INDES组')
+laser.CutOnRadius=oldCut;N.stop(owner)
 print('激光颜色、朝向、光点、透明度、生效帧和回收检查通过；含白夜永昼之光450帧')

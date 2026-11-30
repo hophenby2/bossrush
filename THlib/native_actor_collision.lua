@@ -17,14 +17,21 @@ function C.bind(o,a,b,shape,ca,cb,contact,point)
     -- 雪莲华有符号圆半径要先加自机半径再判定，不能取绝对值或直接禁用体术。
     -- 宿主要求尺寸非负，仅用零半径圆粗筛；C.contact 仍使用上面的原始参数。
     if p.contact[3]=='ellipse' and p.contact[1]==p.contact[2] and p.contact[1]<0 then
-        p.contactBounds={0,0,'ellipse'}
+        p.contactBounds=p.contactBounds or {0,0,'ellipse'}
     else p.contactBounds=nil end
-    o.a,o.b,o.rect=a,b,rect(shape,a,b)
+    -- Enemymove.sdbj也允许负值；Damage1先加弹半径再平方，不能改写来源值。
+    -- 宿主粗筛用外接正圆，命中回调再按有符号半径过滤。
+    if shape=='ellipse' and a==b and a<0 then
+        p.damageBounds=p.damageBounds or {}
+        p.damageBounds[1],p.damageBounds[2],p.damageBounds[3]=-a,-b,shape
+    else p.damageBounds=nil end
+    local bounds=p.damageBounds or p.damage
+    o.a,o.b,o.rect=bounds[1],bounds[2],rect(bounds[3],bounds[1],bounds[2])
     if lstg and lstg.SetSourceActorDamageShape then lstg.SetSourceActorDamageShape(o,p,a,b) end
     return p
 end
 local function apply(o,s,p)
-    local bounds=s==p.contact and p.contactBounds or s
+    local bounds=s==p.contact and (p.contactBounds or s) or (p.damageBounds or s)
     o.a,o.b,o.rect=bounds[1],bounds[2],rect(bounds[3],bounds[1],bounds[2]);if not p.keepRotation then o.rot=0 end
 end
 function C.begin()
@@ -36,6 +43,7 @@ function C.begin()
                 p.damage[1],p.damage[2],p.damage[3]=o.a,o.b,s
                 p.contact[1],p.contact[2],p.contact[3]=o.a,o.b,s
                 p.contactBounds=nil
+                p.damageBounds=nil
                 if lstg and lstg.SetSourceActorDamageShape then lstg.SetSourceActorDamageShape(o,p,o.a,o.b) end
             end
             active[#active+1]={o,p,o.rot};apply(o,p.contact,p)
@@ -69,6 +77,15 @@ function C.finish()
         end
         shots[i]=nil
     end
+end
+function C.acceptShot(o,shot)
+    local p=o.native_actor_collision
+    if not p or not p.damageBounds then return true end
+    -- 项目自机弹以a/b的外接圆半径对接原作Damage1的damage_r；
+    -- 原作机体自己的Damage脚本直接读取p.damage，仍使用各自的完整形状算法。
+    local r=p.damage[1]+math.max(math.abs(shot.a),math.abs(shot.b))
+    local dx,dy=shot.x-o.x,shot.y-o.y
+    return dx*dx+dy*dy<r*r
 end
 function C.contact(player,o)
     local p=o.native_actor_collision;if not p then return true end

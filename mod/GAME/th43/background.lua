@@ -48,12 +48,16 @@ for n=1,7 do
     class.render=function(o)
         if not setting.displayBG then return end
         local previous=lstg.view3d
+        local previousBG=lstg.tmpvar.bg
+        -- 原组件从tmpvar.bg取雾参数；过场/菜单可能已经换成了宿主背景。
+        lstg.tmpvar.bg=o
         lstg.view3d={}
         SetViewMode('world')
         drawing=true
         render(o)
         drawing=false
         lstg.view3d=previous
+        lstg.tmpvar.bg=previousBG
         SetViewMode('world')
     end
 end

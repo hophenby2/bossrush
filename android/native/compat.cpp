@@ -32,6 +32,7 @@
 #endif
 #include "LSTG/ResourceMgr.h"
 #include "LSTG/Object/GameObjectManager.h"
+#include "LSTG/Object/GameObjectPropertyHash.h"
 
 // 文件由主线程资源管理器读取；工作线程只解码像素，GPU 上传仍由 LoadTexture 在渲染线程执行。
 struct AndroidPreparedImage {

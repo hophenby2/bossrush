@@ -3196,7 +3196,7 @@ end
 local function advance_phase(mask)
     for i = 1, #pool do
         local b = pool[i]
-        if IsValid(b) and flag_hit(b.lw208_flags, mask) then
+        if IsValid(b) and not OriginalBulletVisual.is_cancelling(b,true) and flag_hit(b.lw208_flags, mask) then
             if b.lw208_type == 1 then
                 ---type1 → type0：换 +16 号精灵、附加混合、
                 ---alpha 归 0、关判定、速度 = 沿当前朝向的 lf1
@@ -37227,11 +37227,13 @@ end
 ---    是观感）；本卡每轮固定「t=140 冻 → t=240 解」、两个标记各一次，严格成对 ⇒
 ---    与原作的二分支等价。`dir_th08` 只在冻结那一支用到（解冻支沿用弹自己的角度）。
 local function reisen_ex12(marker, dir_th08)
+    -- 已转换成消散特效的对象仍可能留在EX.pool，但不再是原作的有效弹槽。
+    -- 不能再切换其已释放的主弹VM，也不能重新开启特效的碰撞。
     local a = -dir_th08                       -- TH08 角 → 我们角（见文件头）
     local vx, vy = math.cos(a), math.sin(a)
     for i = #EX.pool, 1, -1 do
         local b = EX.pool[i]
-        if IsValid(b) and has_bit(b.ex_flags, marker) then
+        if IsValid(b) and not OriginalBulletVisual.is_cancelling(b,true) and has_bit(b.ex_flags, marker) then
             if b.ex_phase ~= 1 then
                 OriginalBulletVisual.reisen_phase(b,1)
                 b.colli = true
@@ -38034,7 +38036,7 @@ local function reisen_ex12(marker, dir_th08)
     local ux, uy = math.cos(a), math.sin(a)
     for i = #EX.pool, 1, -1 do
         local b = EX.pool[i]
-        if IsValid(b) and has_bit(b.ex_flags, marker) then
+        if IsValid(b) and not OriginalBulletVisual.is_cancelling(b,true) and has_bit(b.ex_flags, marker) then
             if b.ex_phase ~= 1 then
                 OriginalBulletVisual.reisen_phase(b,1)
                 b.colli = true
@@ -39036,7 +39038,7 @@ local function reisen_ex12(marker)
     local ux, uy = math.cos(a), math.sin(a)
     for i = #EX.pool, 1, -1 do
         local b = EX.pool[i]
-        if IsValid(b) and has_bit(b.ex_flags, marker) then
+        if IsValid(b) and not OriginalBulletVisual.is_cancelling(b,true) and has_bit(b.ex_flags, marker) then
             if b.ex_phase ~= 1 then
                 OriginalBulletVisual.reisen_phase(b,1)
                 b.colli = true
@@ -39575,7 +39577,7 @@ end
 local function reisen_ex14(marker, slow)
     for i = #EX.pool, 1, -1 do
         local b = EX.pool[i]
-        if IsValid(b) and has_bit(b.ex_flags, marker) then
+        if IsValid(b) and not OriginalBulletVisual.is_cancelling(b,true) and has_bit(b.ex_flags, marker) then
             local ph = b.ex_phase
             if ph == 1 then
                 OriginalBulletVisual.reisen_phase(b,0,0)
@@ -40095,7 +40097,7 @@ local function reisen_ex12(marker, dir_th08, speed)
     local ux, uy = math.cos(a), math.sin(a)
     for i = #EX.pool, 1, -1 do
         local b = EX.pool[i]
-        if IsValid(b) and has_bit(b.ex_flags, marker) then
+        if IsValid(b) and not OriginalBulletVisual.is_cancelling(b,true) and has_bit(b.ex_flags, marker) then
             if b.ex_phase ~= 1 then
                 OriginalBulletVisual.reisen_phase(b,1)
                 b.colli = true

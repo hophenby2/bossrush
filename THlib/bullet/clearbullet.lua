@@ -12,7 +12,12 @@ local function cutLasersByCircle(x1, y1, r, drop, force, targets)
         end
     end
     object.LaserDo(function(self)
-        if (not targets or targets[self]) and not OriginalBulletVisual.is_cancelling(self) and not self.IsBentLaser then
+        if (not targets or targets[self]) and not OriginalBulletVisual.is_cancelling(self) then
+            if self._source_laser_circle then
+                self._source_laser_circle(self,x1,y1,r,force)
+                return
+            end
+            if self.IsBentLaser then return end
             local native=self._native_laser_game or self._native_laser_managed or self.th06_width
             if (native or (self.colli and self.alpha > 0.999)) and self.protect == 0 then
                 --用尽毕生所学
@@ -142,7 +147,7 @@ function bullet_cleaner:frame()
         end
     end)
     object.LaserDo(function(o)
-        if (not targets or targets[o]) and not OriginalBulletVisual.is_cancelling(o) and Dist(self, o) < self.a then
+        if (not targets or targets[o]) and not o._source_laser_circle and not OriginalBulletVisual.is_cancelling(o) and Dist(self, o) < self.a then
             if self.indes or not (o.Isradial or o.Isgrowing) then
                 if o._native_laser_game or o._native_laser_managed or o.th06_width then
                     OriginalBulletVisual.cancel_laser(o,self.into=='Kill',self.indes)
@@ -189,7 +194,7 @@ function bomb_bullet_killer:frame()
         end
     end)
     object.LaserDo(function(o)
-        if not OriginalBulletVisual.is_cancelling(o) and Dist(self, o) < self.a then
+        if not o._source_laser_circle and not OriginalBulletVisual.is_cancelling(o) and Dist(self, o) < self.a then
             if self.kill_indes or not (o.Isradial or o.Isgrowing) then
                 if o._native_laser_game or o._native_laser_managed or o.th06_width then
                     OriginalBulletVisual.cancel_laser(o,true,self.kill_indes)

@@ -340,9 +340,13 @@ function N.despawn(o)
     end
 end
 local pool,stamp,scene,used={},nil,nil,0
+-- 消弹特效仍是有效宿主对象，但主弹VM已释放，不再接受ECL弹体回调。
+local function active(o)
+    return IsValid(o) and not OriginalBulletVisual.is_cancelling(o,true)
+end
 function N.reset_owned(tag)
     for _,o in ipairs(pool) do
-        if IsValid(o) and o.status~='del' and o.status~='kill' and o.sg_tag==tag then
+        if active(o) and o.sg_tag==tag then
             -- ExIns21只清运动程序，保留当前角度和ANM，再以4.5速直飞。
             o.th095_motion_reset=true
             o.th095_angle,o.th095_speed=o.rot,4.5
@@ -388,7 +392,7 @@ end
 function N.for_bullets(fn)
     for slot=1,1600 do
         local o=N.bullet_slots and N.bullet_slots[slot]
-        if o and IsValid(o) and o.status~='del' and o.status~='kill' then fn(o) end
+        if o and active(o) then fn(o) end
     end
 end
 local function bit(v,n) return math.floor(v/n)%2==1 end
@@ -440,7 +444,7 @@ end
 -- 回调只改velocity，不改逻辑angle/speed；ExIns3要用后两者恢复运动。
 function N.capture_tag(mode,tag,angle,speed)
     for _,o in ipairs(pool) do
-        if IsValid(o) and o.status~='del' and o.status~='kill' and o.sg_tag==tag then
+        if active(o) and o.sg_tag==tag then
             local a=mode==2 and angle or angle+o.th095_angle
             local v=speed>-999 and speed or o.th095_speed
             o.vx,o.vy=v*cos(a),v*sin(a)
@@ -456,14 +460,14 @@ function N.capture_tag(mode,tag,angle,speed)
 end
 function N.fade_tag(tag)
     for _,o in ipairs(pool) do
-        if IsValid(o) and o.status~='del' and o.status~='kill' and o.sg_tag==tag and o.th095_capture_disabled then
+        if active(o) and o.sg_tag==tag and o.th095_capture_disabled then
             o._native_anm.interps.alpha={time=0,duration=30,mode=0,from={64},target={255}}
         end
     end
 end
 function N.restore_motion()
     for _,o in ipairs(pool) do
-        if IsValid(o) and o.status~='del' and o.status~='kill' then
+        if active(o) then
             o.vx,o.vy=o.th095_speed*cos(o.th095_angle),o.th095_speed*sin(o.th095_angle)
             o.th095_capture_disabled=false
             o.colli=not (o.th095_despawn_age or o._original_despawning)

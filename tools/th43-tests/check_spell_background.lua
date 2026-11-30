@@ -51,3 +51,23 @@ assert(math.abs(bg.center_x+4.8)<1e-10 and math.abs(bg.center_y-139.2)<1e-10)
 class.del(second);assert(not IsValid(bg))
 R.clear()
 print('PASS 栖霞园Eliphia背景：Boss实例传入、60帧原始跟随、退出删除与重试重新绑定')
+-- 转场已切换宿主tmpvar.bg时，源场景组件仍须读取自己的雾与透视参数。
+local renderer=R.env.stage2_background.render
+local slot,sourceRender
+for i=1,100 do
+    local name,value=debug.getupvalue(renderer,i)
+    if not name then break end
+    if name=='render' then slot,sourceRender=i,value;break end
+end
+assert(slot,'没有使用正式场景绘制桥接')
+local sourceBG={fog={0,10,255,30,40,50}}
+local menuBG={};local camera={}
+lstg.tmpvar.bg,lstg.view3d=menuBG,camera
+setting={displayBG=true}
+debug.setupvalue(renderer,slot,function(o)
+    assert(o==sourceBG and lstg.tmpvar.bg==sourceBG and lstg.tmpvar.bg.fog,'源组件误读了宿主菜单背景的雾参数')
+end)
+renderer(sourceBG)
+assert(lstg.tmpvar.bg==menuBG and lstg.view3d==camera,'场景绘制后未还原宿主背景/相机')
+debug.setupvalue(renderer,slot,sourceRender)
+print('PASS 栖霞园场景绘制上下文：组件使用自身雾参数，转场后还原宿主背景与相机')

@@ -201,16 +201,34 @@ end,kill=function(o)
     erase(o)
 end,del=function(o) erase(o) end})
 local laserColors={1,3,5,7,9,13,14,15}
+local function laserDrops(o,drop)
+    -- Straight/BendLaser.GiveItems按原历史点每8点掉落一次；射线沿用本体位置。
+    if o.mode=='ray' then drop(o.cx-320,240-o.cy);return end
+    for i=1,#o.history,8 do local p=o.history[i];drop(p[1],p[2]) end
+end
+local function manageLaser(o)
+    -- 原BaseSpell命中后移除整条光束，不能切出脱离run且没有原作寿命的THlib残段。
+    o._native_laser_managed=40
+    o._source_laser_cancel=erase;o._source_laser_drops=laserDrops
+    if o.invincible==nil and (o.mode=='ray' or o.mode=='bend') then o.invincible=true end
+    o._source_laser_unremovable=o.invincible==true
+end
 local Line=Class(laser,{init=function(o,run,data)
     laser.init(o,laserColors[(data.type or 0)+1] or 1,0,0,0,0,32,0,16,0,0);o.run=run;for k,v in pairs(data) do o[k]=v end;defaults(o);o.bound=false;o.colli=true;sync(o)
     -- 原作光束由本后端管理；自机无敌接触不触发宿主CutOnUnit拆分和换组。
     o._source_laser_no_contact_cut=true
+    manageLaser(o)
     o.history={};if o.mode~='ray' then for i=1,max(1,o.length or 30) do o.history[i]={o.x,o.y} end end
-end,frame=function() end})
+end,frame=function() end,
+kill=function(o) OriginalBulletVisual.cancel_laser(o,true) end,
+del=function(o) OriginalBulletVisual.cancel_laser(o,false) end})
 local Curve=Class(bent_laser,{init=function(o,run,data)
     bent_laser.init(o,laserColors[(data.type or 0)+1] or 1,0,0,max(2,data.length or 30),16,4,0);o.run=run;for k,v in pairs(data) do o[k]=v end;defaults(o);o.bound=false;o.colli=true;o.sample=4;sync(o)
+    manageLaser(o)
     o.history={};for i=1,max(1,o.length or 30) do o.history[i]={o.x,o.y} end
-end,frame=function() end})
+end,frame=function() end,
+kill=function(o) OriginalBulletVisual.cancel_laser(o,true) end,
+del=function(o) OriginalBulletVisual.cancel_laser(o,false) end})
 Line.render=function(o)
     local color=assert(laserColors[(o.type or 0)+1],'未登记的夏夜祭激光颜色')
     local img=N.images['Laser0_'..color]
@@ -267,7 +285,11 @@ local function bulletRegion(o)
         o.region_type,o.type_dirty,o.region_initialized=o.type,false,true
     end
     o.a,o.b=abs(o.region*o.width),abs(o.region*o.height);o.colli=o.region>=0 and o.age>=9
-    if o.invincible then o.group=GROUP.INDES end
+    local invincible=o.invincible==true
+    if o._source_group_invincible~=invincible then
+        o.group=invincible and GROUP.INDES or GROUP.ENEMY_BULLET
+        o._source_group_invincible=invincible
+    end
 end
 local function spawn(run,data,emitter)
     local d=copy(data);d.p=copy(data.p);d.emitter=emitter
@@ -337,7 +359,8 @@ function N.emit(o)
             local data=copy(o.p);data.p={};data.cx,data.cy=x,y;data.mode=o.mode;data.id,data.layer=o.id,o.layer;data.speed=speed-j*(o.delta_v or 0);data.direction=direction;data.accel,data.accel_angle=acceleration,acc_angle;data.controller=o.controller
             if o.mode=='enemy' then data.life=0 end
             if o.mode=='laser' then data.head=o.head;data.angle=-90
-            elseif o.mode=='ray' then data.angle=90 end
+            elseif o.mode=='ray' then data.angle=90;data.invincible=true
+            elseif o.mode=='bend' then data.invincible=true end -- BaseEmitter_CS在克隆后强制不可消，子事件仍可改写。
             data.angle=(data.angle or 0)+((o.mode=='bullet' or o.mode=='effect') and r(o,'p.angle') or 0)
             data.region_override=o.p.region
             local b=spawn(run,data,false);b.events=o.p.events
@@ -407,6 +430,7 @@ update=function(o)
         end
         sync(o)
     elseif o.mode=='laser' or o.mode=='ray' then
+        o._source_laser_unremovable=o.invincible==true
         local p,dx,dy,length
         if o.mode=='ray' then
             if o.age>=60 then o.height=min(o.max_height or 1,o.height+.1) end
@@ -422,6 +446,7 @@ update=function(o)
         -- 原作透明度不控制激光生效；LuaSTG的alpha门限仅用于其自身预警系统。
         local alpha=o.alpha;o.alpha=1;laser.frame(o);o.alpha=alpha
     elseif o.mode=='bend' then
+        o._source_laser_unremovable=o.invincible==true
         table.insert(o.history,1,{o.x,o.y});if #o.history>max(1,o.length or 30) then table.remove(o.history) end
         local alpha=o.alpha;o.w=2*o.height;o.colli=o.age>=9;o.alpha=1;bent_laser.frame(o);o.alpha=alpha
     else bulletRegion(o) end

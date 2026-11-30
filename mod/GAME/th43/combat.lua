@@ -174,7 +174,11 @@ function Card.createFullCard(name,kind,times,hp,drop,prepare,practice,main,finis
     end
     function card:del()
         self.spell_timeout=self.timeout
+        -- 原作结束回调用数值0判断失去收取奖励；宿主用nil标记失败。
+        local bonus=self.sc_bonus
+        if bonus==nil then self.sc_bonus=0 end
         finish(self)
+        if bonus==nil and self.sc_bonus==0 then self.sc_bonus=nil end
         if card.is_combat and NativePlayers.enabled(nil,41) then
             local cleared=(self.hp<=0 and not self.timeout) or t1==t3
             if cleared and drop and not self.no_drop_item then

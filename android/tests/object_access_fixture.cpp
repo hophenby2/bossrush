@@ -114,6 +114,7 @@ static GameObjectManager manager;
 #define LUA_REGISTER_FUNC_DEF(ns,name) static int native_##name(lua_State* L)
 #define LGOBJ_MAXCNT capacity
 #include "selected_properties.inc"
+namespace lstg { using ::GameObjectProperty;using ::GameObjectPropertyHash; }
 #include "project_kernel.inc"
 #include "render_kernel.inc"
 #include "source_order_methods.inc"
@@ -158,8 +159,9 @@ static int oldProject(lua_State* L){auto* o=getObject(L,1);if(!o||o->status==STA
     androidProjectBullet(manager,o,x,y,rot,hs,vs,a,b,layer,group,lua_toboolean(L,12)!=0);return 0;}
 static int makeObject(lua_State* L){const auto id=(int)luaL_checkinteger(L,1);auto* o=manager.pool.atLua(id);
     if(!o||o->status!=STATUS_FREE)return luaL_error(L,"invalid fixture allocation");manager.pool.make(id);manager.renderList.insert(o);
+    const bool provided=lua_istable(L,2);
     manager.GetObjectTable(L);const auto table=lua_gettop(L);
-    if(lua_istable(L,2))lua_pushvalue(L,2);else lua_newtable(L);
+    if(provided)lua_pushvalue(L,2);else lua_newtable(L);
     lua_pushinteger(L,id);lua_rawseti(L,-2,2);
     lua_getfield(L,table,"mt");lua_setmetatable(L,-2);lua_pushvalue(L,-1);lua_rawseti(L,table,id+1);return 1;}
 static int retireObject(lua_State* L){auto* o=getObject(L,1);if(!o||o->status==STATUS_FREE)return luaL_error(L,"invalid retirement");

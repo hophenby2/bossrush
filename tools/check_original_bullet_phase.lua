@@ -172,4 +172,68 @@ for _,game in ipairs({6,7,8,95,10}) do
     end
     check(not IsValid(dying) and effect.data==nil,'退场结束后归还动画：'..game)
 end
+-- 运行五处真实铃仙EX指令，覆盖消弹接管后仍有效的特效引用。
+-- 原作EclExIns.cpp:611/677跳过UNUSED；移植特效的IsValid不等于仍占用逻辑弹槽。
+local phaseSource=assert(io.open('mod/GAME/th31.lua','rb'))
+local phaseText=phaseSource:read('*a');phaseSource:close()
+local markerCommands=0
+for command in phaseText:gmatch('(local function reisen_ex1[24]%b().-\nend)') do
+    markerCommands=markerCommands+1
+    local name=assert(command:match('local function ([%w_]+)'))
+    local active=NewSimpleBullet(visual.native_style(8,6,arrow_big_c),3,0,0,2,37,false,0,false)
+    local fading=NewSimpleBullet(visual.native_style(8,6,arrow_big_c),3,0,0,2,37,false,0,false)
+    active.ex_flags,active.ex_angle,active.ex_speed=1,math.rad(37),2
+    fading.ex_flags,fading.ex_angle,fading.ex_speed=1,math.rad(37),2
+    visual.emit_despawn(fading,false);AfterFrame()
+    check(IsValid(fading) and fading._native_body_anm==nil and fading.colli==false,
+        '回收主弹VM后特效仍有效，复现铃仙旧池引用：'..markerCommands)
+    local env=setmetatable({EX={pool={active,fading},fm=1},FREEZE_SPEED=.6,FREEZE_DIR_TH08=0,
+        OriginalBulletVisual=visual,has_bit=function(v,m) return math.floor(v/m)%2==1 end},{__index=_G})
+    local chunk=assert(loadstring(command..'\nreturn '..name));setfenv(chunk,env)
+    local run=chunk();run(1,0,.6)
+    check(active.ex_phase==0 and active.colli==false,'仍在逻辑弹池的子弹正常冻结：'..markerCommands)
+    check(fading._native_body_anm==nil and fading.colli==false and fading.ex_phase==1,
+        '铃仙不再修改已退场特效或恢复其碰撞：'..markerCommands)
+    -- 原生DESPAWNING仍保留主弹VM，区别于已经转换为独立特效的对象。
+    active.ex_despawn=12;run(1,0,.6)
+    check(active._native_body_anm~=nil and active.ex_phase~=0,
+        '保留原作仍占槽消散态的相位更新：'..markerCommands)
+end
+check(markerCommands==5,'铃仙五处全池相位指令均执行回收回归场景')
+local lwCommand=assert(phaseText:match('(local function advance_phase%b().-\nend)'))
+local lwLive=NewSimpleBullet(visual.native_style(8,6,arrow_big_c),3,0,0,2,0,false,0,false)
+local lwDead=NewSimpleBullet(visual.native_style(8,6,arrow_big_c),3,0,0,2,0,false,0,false)
+for _,o in ipairs({lwLive,lwDead}) do o.lw208_flags,o.lw208_type,o.lw208_angle,o.lw208_speed=1,1,0,2 end
+visual.emit_despawn(lwDead,false);AfterFrame()
+local lwEnv=setmetatable({pool={lwLive,lwDead},GHOST_BLEND='mul+add',HIDDEN_SPEED=.6,
+    flag_hit=function(a,b) return math.floor(a/b)%2==1 end},{__index=_G})
+local lwChunk=assert(loadstring(lwCommand..'\nreturn advance_phase'));setfenv(lwChunk,lwEnv)
+local lwRun=lwChunk();lwRun(1);check(lwLive.lw208_type==0,'疯狂红眼的实体仍进入隐身相位')
+lwRun(1);check(lwLive.lw208_type==2,'疯狂红眼的实体仍进入淡入相位')
+lwRun(1);check(lwLive.lw208_type==1 and lwLive.colli,'疯狂红眼的实体仍恢复碰撞')
+check(lwDead._native_anm==nil and lwDead.lw208_type==1 and lwDead.colli==false,
+    '疯狂红眼三段相位不再访问已回收特效或恢复其碰撞')
+local photoFile=assert(io.open('mod/GAME/th33_native.lua','rb'))
+local photoText=photoFile:read('*a');photoFile:close()
+local photoStart=assert(photoText:find('local pool,stamp,scene,used=',1,true))
+local photoPool=assert(loadstring('local N={};'..photoText:sub(photoStart)))()
+local photoLive=NewSimpleBullet(visual.native_style(95,1,arrow_small),2,0,0,2,37,false,0,false)
+local photoDead=NewSimpleBullet(visual.native_style(95,1,arrow_small),2,0,0,2,37,false,0,false)
+for i,o in ipairs({photoLive,photoDead}) do
+    photoPool.bullet_slots=photoPool.bullet_slots or {};photoPool.bullet_pending=photoPool.bullet_pending or {}
+    photoPool.begin(o,0,nil,i);o.sg_tag=7
+end
+visual.emit_despawn(photoDead,false);AfterFrame()
+local tail,tailVX=photoDead.vm,photoDead.vx
+for _,mode in ipairs({2,4}) do
+    photoPool.capture_tag(mode,7,90,3);photoPool.fade_tag(7);photoPool.restore_motion();photoPool.reset_owned(7)
+end
+local visited=0;photoPool.for_bullets(function(o) visited=visited+1;assert(o==photoLive) end)
+check(visited==1 and photoLive._native_anm~=nil,'文花帖实体仍执行拍摄、恢复与运动回调')
+check(photoDead.vm==tail and photoDead._native_anm==nil and not photoDead.colli and photoDead.vx==tailVX,
+    '文花帖所有全池回调均跳过已转入消弹特效的引用')
+photoLive.th095_despawn_age=3
+photoPool.capture_tag(2,7,90,3);photoPool.fade_tag(7);photoPool.restore_motion()
+check(photoLive._native_anm~=nil and not photoLive.colli,
+    '文花帖原生拍摄退场仍持有主弹VM，照常接受回调但不恢复碰撞')
 print('铃仙停弹/淡入、妖梦缓时、白箭头与跨作品动画池检查通过：'..checks)

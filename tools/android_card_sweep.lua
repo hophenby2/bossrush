@@ -1,0 +1,464 @@
+-- 私有全卡诊断APK载入；正常发行包不安装。保留原作结束条件，不锁血、不跳计时。
+local T={}
+local clock=lstg.AndroidClock
+local ffi=require('ffi')
+pcall(ffi.cdef,'int clock_gettime(int clockid, void *tp);')
+local cpuTime=ffi.new('int64_t[2]')
+local function cpuClock()
+    assert(ffi.C.clock_gettime(3,cpuTime)==0)
+    return tonumber(cpuTime[0])+tonumber(cpuTime[1])*1e-9
+end
+local function read(path)
+    local f=assert(io.open(path,'rb'));local value=DeSerialize(f:read('*a'));f:close();return value
+end
+local function write(path,value)
+    local f=assert(io.open(path,'wb'));f:write(Serialize(value));f:close()
+end
+local function stat() return {n=0,total=0,max=0,hist={}} end
+local function add(s,n)
+    s.n=s.n+1;s.total=s.total+n;s.max=math.max(s.max,n)
+    local k=math.min(10000,math.floor(n*10+.5));s.hist[k]=(s.hist[k] or 0)+1
+end
+local function summary(s)
+    local out={count=s.n,mean_ms=s.total/math.max(1,s.n),max_ms=s.max}
+    local keys={};for k in pairs(s.hist) do keys[#keys+1]=k end;table.sort(keys)
+    for _,q in ipairs({50,95,99}) do
+        local n=0;for _,k in ipairs(keys) do n=n+s.hist[k];if n>=s.n*q/100 then out['p'..q..'_ms']=k/10;break end end
+    end
+    return out
+end
+function T.start(mode)
+    local config=read('User/card-sweep-config.json')
+    local sourceFile=assert(io.open('User/card-sweep.lua','rb'))
+    local probeHash=SaveCodec.sha256(sourceFile:read('*a'));sourceFile:close()
+    -- 在同一引擎二进制上只切换缺省字段捷径，便于真实战斗做新旧对照。
+    local rawNative
+    for i=1,30 do
+        local name,value=debug.getupvalue(lstg.GetAttr,i)
+        if not name then break end
+        if name=='native' then rawNative=value;break end
+    end
+    assert(rawNative,'缺少原生属性对照入口')
+    local _,_,_,_,_,_,_,propertyPointer=rawNative.AndroidObjectAccess()
+    if config.fast_nil==false and propertyPointer then
+        local native={};for k,v in pairs(rawNative) do native[k]=v end
+        native.AndroidObjectAccess=function()
+            local a,b,c,d,e,f,g=rawNative.AndroidObjectAccess();return a,b,c,d,e,f,g
+        end
+        local objects=rawNative.AndroidObjectAccess()
+        objects.mt.__index,objects.mt.__newindex=rawNative.GetAttr,rawNative.SetAttr
+        dofile('android/object_access.lua')(native,function(k,v) lstg[k]=v;_G[k]=v end)
+    end
+    local contract=New(object);contract.hide=true;contract.custom=true
+    for _,key in ipairs({'class','status','layer','group','a','b','rect','img','world','nopause',
+        '_a','custom','_native_absent','_original_despawning','x\0suffix','world\0suffix'}) do
+        assert(rawNative.GetAttr(contract,key)==lstg.GetAttr(contract,key),'原生缺省属性口径不同：'..key)
+    end
+    object.RawDel(contract)
+    local sourceTime=os.time
+    local caseSeed=config.seed or 20261130
+    os.time=function(value) return value and sourceTime(value) or caseSeed end
+    scoredata.PlayerBrand='安卓全卡采样';scoredata.version=ui.version
+    local manifest,entries={},{}
+    local practice=dofile('mod/original_practice.lua')
+    local filters=RogueTen.defaultFilters()
+    for _,s in ipairs(RogueTen.sources) do filters.stages[s.code]=true end
+    filters.difficulties.extra=true;filters.encounters.road=true;filters.cards.survival=true
+    filters.rules.enhanced=config.enhanced~=false
+    local random={}
+    for _,bucket in ipairs(RogueTen.buildPool(filters)) do for _,entry in ipairs(bucket.cards) do random[entry.cardId]=entry end end
+    for _,source in ipairs(practice.stages) do
+        for _,row in ipairs(practice.cards(source.level)) do
+            local c=row.unit.sc_group[1].card
+            local data={ordinal=#manifest+1,level=source.level,source=source.code,index=row.index,id=c.card_id,
+                title=row.unit.CardName or c.name or '',spell=c.is_sc==true,parts=#row.unit.sc_group,
+                nominal_frames=c.t3,kind=c.phase_kind,entry_mode=random[c.card_id] and 'rogue' or 'practice'}
+            manifest[#manifest+1]=data;entries[#entries+1]={data=data,random=random[c.card_id]}
+        end
+    end
+    if type(config.ids)=='table' then
+        local selected={};for _,id in ipairs(config.ids) do
+            local found
+            for _,entry in ipairs(entries) do if entry.data.id==id then found=entry;break end end
+            selected[#selected+1]=assert(found,'全卡诊断找不到卡：'..id)
+        end
+        entries=selected
+    end
+    if config.challenge then
+        entries={{data={ordinal=1,id=0,source='CHALLENGE',title='挑战模式38张完整路线／持续中间强化',parts=38}}}
+    end
+    write('User/card-sweep-manifest.json',manifest)
+    local index=(config.start or 1)-1
+    local current,entry,phase,age,seen,done,displayMode=nil,nil,'menu',0,false,false,'accelerated'
+    local steps=0;local startedAt=clock();local frame,render=FrameFunc,RenderFunc
+    local timeline=config.timeline and assert(io.open('User/card-sweep-timeline.jsonl','wb'))
+    if timeline then timeline:setvbuf('full',262144) end
+    local timelineRow,latestLogic,latestLogicCPU,latestLogicPhases,latestFrameOverhead
+    local postRenderCPU,postRenderWall
+    local frameLogicTotal=0
+    if timeline and lstg.AndroidBatchProfile then lstg.AndroidBatchProfile(true) end
+    local function flushTimeline()
+        if not timelineRow then return end
+        local d,v,ms,p95,p99,n=lstg.AndroidDrawStats()
+        timelineRow.draws,timelineRow.vertices,timelineRow.submit_ms,timelineRow.submit_frames=d,v,ms,n
+        timeline:write(Serialize(timelineRow),'\n');timelineRow=nil
+    end
+    local keys={};local draw=RogueTen.draw;local stacks={};local sampler;local samplingPaused=false
+    if config.challenge then
+        local apply=GameDrops.apply
+        GameDrops.apply=function(slot,option)
+            local row=assert(lstg.var.upgrades.active)
+            assert(row.picks[slot]==2 and row.options[2]==option,'挑战巡检没有接触中间强化')
+            apply(slot,option)
+            if current then
+                current.upgrades=current.upgrades or {}
+                current.upgrades[#current.upgrades+1]={age=age,choice=2,option=option,power=GameDrops.power(player)}
+            end
+        end
+    end
+    local pending={};local buckets={};local serial=0;local previousFrameAt
+    local frameWall,lastStallDump=clock(),0
+    local function event(value)
+        value.tag=config.tag
+        local f=assert(io.open('User/card-sweep-events.jsonl','ab'));f:write(Serialize(value),'\n');f:close()
+        write('User/card-sweep-progress.json',{tag=config.tag,index=index,total=#entries,phase=phase,
+            card=entry and entry.data,age=age,steps=steps,elapsed_s=clock()-startedAt,complete=done})
+    end
+    local function wrap(key)
+        local fn=_G[key];if not fn then return end
+        local function finish(at,cpu,...)
+            local ms=(clock()-at)*1000;buckets[key]=(buckets[key] or 0)+ms
+            local ck=key..'.thread_cpu';buckets[ck]=(buckets[ck] or 0)+(cpuClock()-cpu)*1000
+            return ...
+        end
+        _G[key]=function(...) return finish(clock(),cpuClock(),fn(...)) end
+    end
+    for _,key in ipairs({'ObjFrame','UpdateXY','BoundCheck','CollisionCheck','AfterFrame','ObjRender'}) do wrap(key) end
+    if timeline then
+        -- 只在正常速度详测启用细分计时；不包装逐弹入口。
+        for _,key in ipairs({'begin','shots','secondary','finish'}) do
+            local fn=OriginalCollision[key]
+            OriginalCollision[key]=function(...)
+                local at=clock();fn(...)
+                local name='collision.'..key;buckets[name]=(buckets[name] or 0)+(clock()-at)*1000
+            end
+        end
+        local active={}
+        AndroidProfiler={
+            begin=function(name)
+                local row=active[name]
+                if not row then row={depth=0};active[name]=row end
+                if row.depth==0 then row.at=clock() end
+                row.depth=row.depth+1
+            end,
+            finish=function(name)
+                local row=assert(active[name]);row.depth=row.depth-1
+                assert(row.depth>=0,'巡检计时未配对：'..name)
+                if row.depth==0 then buckets[name]=(buckets[name] or 0)+(clock()-row.at)*1000 end
+            end,
+        }
+    end
+    if config.sampling~=false then
+        local ok,p=pcall(require,'jit.profile')
+        if ok then
+            sampler=p
+            local cb=function(thread,n,state)
+                local now=clock()
+                if current and now-frameWall>3 and now-lastStallDump>3 then
+                    lastStallDump=now
+                    local out=assert(io.open('User/card-sweep-events.jsonl','ab'))
+                    out:write(Serialize({event='stall_stack',tag=config.tag,position=index,card=entry.data.id,age=age,
+                        display_call_s=now-frameWall,stack=p.dumpstack(thread,'pl;',20)}),'\n');out:close()
+                end
+                if not current or samplingPaused then return end
+                local key=state..' '..p.dumpstack(thread,'pl;',5)
+                stacks[key]=(stacks[key] or 0)+n
+            end
+            jit.off(cb,true);p.start('li20',cb)
+        end
+    end
+    local function selectedInput(key) return keys[key]==true end
+    GetKeyState,lstg.GetKeyState=selectedInput,selectedInput
+    GetLastKey,lstg.GetLastKey=function() return 0 end,function() return 0 end
+    FocusLoseFunc,FocusGainFunc=function() end,function() end
+    ext.Debugging=function() end
+    local function counts()
+        samplingPaused=true
+        local out={objects=0,groups={},lua_kb=collectgarbage('count')}
+        out.bomb_killers=0
+        local activeRun=lstg.var.rogue_run
+        local source=activeRun and activeRun.encounter and activeRun.encounter.source or entry and entry.data.source
+        local summer=source=='TH40' and _editor_class.TH40.native
+        local snow=source=='TH38' and TH38 and TH38.runtime
+        local tracked
+        if summer then
+            tracked={};out.orphan_lasers=0;out.source_lasers=0;out.stale_indestructible=0
+            for run in pairs(summer.runs) do for _,o in ipairs(run.bullets) do if IsValid(o) then tracked[o]=true end end end
+        elseif snow then
+            tracked=snow.objects;out.orphan_lasers=0;out.source_lasers=0
+        end
+        for group=0,15 do
+            local n=0
+            for _,o in ObjList(group) do
+                n=n+1;if o.class==bomb_bullet_killer then out.bomb_killers=out.bomb_killers+1 end
+                if tracked and group==GROUP.LASER then
+                    local key=tracked[o] and 'source_lasers' or 'orphan_lasers';out[key]=out[key]+1
+                end
+                if summer and group==GROUP.INDES and o.mode=='bullet' and o.invincible==false then
+                    out.stale_indestructible=out.stale_indestructible+1
+                end
+            end
+            out.groups[tostring(group)]=n;out.objects=out.objects+n
+        end
+        local status=io.open('/proc/self/status','rb')
+        if status then local text=status:read('*a');status:close();out.rss_kb=tonumber(text:match('VmRSS:%s*(%d+)')) end
+        local b=_boss and IsValid(_boss) and _boss
+        out.hp=b and b.hp;out.boss_timer=b and b.timer;out.t3=b and b.t3
+        local d=GameDrops and GameDrops.bombState(player);out.bombs=d
+        local run=lstg.var.rogue_run
+        out.run_card=run and run.encounter and run.encounter.cardId
+        out.completed=run and run.completed
+        out.power=IsValid(player) and GameDrops.power(player) or nil
+        out.hp_factor=GameHPScale and GameHPScale.factor()
+        if lstg.AndroidDrawCounts then out.draws,out.vertices=lstg.AndroidDrawCounts() end
+        if lstg.AndroidBatchProfile then out.sprite_batches=lstg.AndroidBatchProfile(config.timeline==true) end
+        if config.checksum and age%900==600 then
+            local rows={}
+            for _,group in ipairs({1,2,3,4,5,7,10,12}) do for _,o in ObjList(group) do
+                rows[#rows+1]=('%d,%.9g,%.9g,%.9g,%.9g,%.9g,%.9g,%.9g,%d,%s,%.9g'):format(
+                    group,o.x,o.y,o.vx,o.vy,o.rot,o.a,o.b,o.timer,tostring(o.colli),type(o.hp)=='number' and o.hp or 0)
+            end end
+            table.sort(rows);out.state_sha256=SaveCodec.sha256(table.concat(rows,'\n'))
+        end
+        samplingPaused=false
+        return out
+    end
+    local function resourceCounts()
+        local out={global={},stage={},global_total=0,stage_total=0}
+        for kind=1,9 do
+            local global,stage=lstg.EnumRes(kind)
+            local a,b=#(global or {}),#(stage or {})
+            out.global[tostring(kind)],out.stage[tostring(kind)]=a,b
+            out.global_total,out.stage_total=out.global_total+a,out.stage_total+b
+        end
+        return out
+    end
+    local function complete(status,trace)
+        if not current then return end
+        if timeline then timeline:flush() end
+        current.status=status;current.trace=trace;current.logic_frames=age;current.elapsed_s=clock()-current.started_s
+        current.started_s=nil;current.metrics={}
+        for k,v in pairs(current.stats) do current.metrics[k]=summary(v) end;current.stats=nil
+        local top={};for k,n in pairs(stacks) do top[#top+1]={stack=k,samples=n} end
+        table.sort(top,function(a,b) return a.samples>b.samples end);while #top>35 do top[#top]=nil end
+        current.stacks=top;current.final_counts=counts()
+        if timeline then current.final_resources=resourceCounts() end
+        if lstg.AndroidJitMcodeStats then current.jit_mcode=lstg.AndroidJitMcodeStats() end
+        event({event='result',result=current});current=nil;phase='return'
+        ext.pop_pause_menu=false;ext.pause_menu:init()
+        stage.group.ReturnToTitle(false,0)
+    end
+    local function start()
+        index=index+1;entry=entries[index]
+        if not entry or index>(config.stop or #entries) then
+            done=true;phase='done';event({event='complete',total=#entries,index=index-1});return
+        end
+        age,seen,stacks=0,false,{};serial=serial+1
+        caseSeed=(config.seed or 20261130)+entry.data.ordinal
+        current={position=index,card=entry.data,probe_version=2,probe_sha256=probeHash,
+            started_s=clock(),stats={},windows={},bombs={},accelerated_steps=0,normal_steps=0}
+        current.speed=config.speed or 12
+        current.normal_window_policy={regular=config.normal_frames or 36,bomb=config.normal_bomb_frames or 18,entry=config.normal_entry_frames or 24}
+        current.invulnerability=(config.invulnerability~='protect' or entry.data.id==3440) and 'cheat' or 'protect'
+        current.fast_nil=propertyPointer~=nil and config.fast_nil~=false
+        current.base_apk_sha256=config.base_apk_sha256
+        current.game_patch_sha256=config.game_patch_sha256
+        current.seed=caseSeed
+        current.native_submit={frames=0,total_ms=0,maximum_window_p95_ms=0,maximum_window_p99_ms=0}
+        if timeline then current.initial_resources=resourceCounts() end
+        lstg.AndroidDrawStats()
+        lstg.var.player_name,lstg.var.rep_player='reimu_player','Reimu'
+        lstg.var.current_system='';lstg.var.timeslow=1
+        local useRogue=config.challenge or entry.random and config.entry~='practice'
+        if config.challenge then
+            RogueTen.draw=draw
+            assert(RogueTen.start('staged',filters))
+        elseif useRogue then
+            RogueTen.draw=function() return {entry.random} end
+            assert(RogueTen.start('single',filters))
+        else
+            RogueTen.draw=draw
+            lstg.var.sc_group={entry.data.level,entry.data.index}
+            assert(stage.group.PracticeStart('Spell Practice@Spell Practice',true,'project:reimu_player')~=false)
+        end
+        current.entry_mode=config.challenge and 'RogueTwo@RogueTwo' or useRogue and 'RogueTen@RogueTen' or 'Spell Practice@Spell Practice'
+        phase='battle';event({event='begin',card=entry.data,entry_mode=current.entry_mode})
+    end
+    local function take(name,value)
+        if not current then return end
+        local key=name..'.'..displayMode
+        local s=current.stats[key];if not s then s=stat();current.stats[key]=s end;add(s,value)
+    end
+    local function step()
+        steps=steps+1;keys={}
+        local scene=stage.current_stage
+        if AndroidFocus then AndroidFocus=function() end end
+        if AndroidInput then AndroidInput.keys={};AndroidInput.toggles={} end
+        if current and scene and scene.stage_name==current.entry_mode then
+            age=age+1
+            if config.challenge and not current.challenge_plan then
+                local run=assert(lstg.var.rogue_run)
+                current.route_seed,current.route_filters=run.seed,run.filters
+                current.challenge_plan={}
+                for i,card in ipairs(run.cards) do
+                    current.challenge_plan[i]={id=card.cardId,source=card.source,stage=card.stage,spell=card.spell}
+                end
+            end
+            if IsValid(player) then
+                cheat=current.invulnerability=='cheat'
+                lstg.var.cheat=cheat -- 正式stage.group.frame每帧从此处恢复调试开关。
+                if not cheat then player.protect=600 end
+                if config.challenge then
+                    local state=lstg.var.upgrades
+                    local reward=state and state.active
+                    if reward and not reward.picks[1] then player.x=0;player.y=GameDrops.rowY(reward)
+                    else player.x,player.y=0,-176 end
+                end
+                keys[setting.keys.shoot]=config.shoot~=false
+                keys[setting.keys.slow]=age%480<240
+                -- 库存、恢复和释放条件沿用实际系统，不注入雷。
+                if age% (config.bomb_interval or 900)==0 then
+                    local before=GameDrops.bombState(player)
+                    local fired=GameDrops.bombInput(player,{spell=true},{spell=false})
+                    if fired then current.last_bomb_age=age end
+                    current.bombs[#current.bombs+1]={age=age,before=before,fired=fired}
+                end
+            end
+            local b=_boss and IsValid(_boss) and _boss
+            if b and b.current_card then seen=true end
+            if age>(config.watchdog_frames or (config.challenge and 60*3600 or 60*600)) then complete('watchdog','超过诊断逻辑时限，未按固定帧数强杀');return end
+            if current.entry_mode=='RogueTen@RogueTen' or current.entry_mode=='RogueTwo@RogueTwo' then
+                local run=lstg.var.rogue_run
+                if run and run.completed>=(config.challenge and 38 or 1) then complete('completed');return end
+            elseif seen and (ext.pop_pause_menu or not ext.pause_menu:IsKilled())
+                and not (_boss and IsValid(_boss)) then complete('completed');return end
+        end
+        local at,cpu=clock(),cpuClock();buckets={};local quit=frame();local ms=(clock()-at)*1000
+        latestLogic,latestLogicCPU=ms,(cpuClock()-cpu)*1000
+        frameLogicTotal=frameLogicTotal+ms
+        latestLogicPhases=buckets
+        take('logic.thread_cpu',latestLogicCPU)
+        take('logic',ms);for k,v in pairs(buckets) do take(k,v) end
+        if current then
+            local run=lstg.var.rogue_run
+            if timeline and config.challenge and run and run.current and run.encounter and not run.preparing and current.last_resource_card~=run.current then
+                current.last_resource_card=run.current
+                current.resource_history=current.resource_history or {}
+                current.resource_history[#current.resource_history+1]={age=age,index=run.current,
+                    card=run.encounter and run.encounter.cardId,resources=resourceCounts(),state=counts()}
+            end
+            local combat=seen and not (run and run.preparing)
+            take(combat and 'logic.combat' or 'logic.entry',ms)
+            if combat then take(current.last_bomb_age and age-current.last_bomb_age<360 and 'logic.bomb' or 'logic.no_bomb',ms) end
+        end
+        if current then
+            current[displayMode=='normal' and 'normal_steps' or 'accelerated_steps']=current[displayMode=='normal' and 'normal_steps' or 'accelerated_steps']+1
+            if age>0 and age%120==0 then
+                local row=counts();row.age=age;row.logic_ms=ms;row.mode=displayMode
+                local draws,vertices,submit,p95,p99,n=lstg.AndroidDrawStats()
+                row.draws,row.vertices=draws,vertices
+                row.submit_ms,row.submit_p95_ms,row.submit_p99_ms,row.submit_frames=submit,p95,p99,n
+                local g=current.native_submit
+                g.frames=g.frames+n;g.total_ms=g.total_ms+submit*n
+                g.maximum_window_p95_ms=math.max(g.maximum_window_p95_ms,p95)
+                g.maximum_window_p99_ms=math.max(g.maximum_window_p99_ms,p99)
+                current.windows[#current.windows+1]=row
+                -- 常速详测可能遇到几百毫秒慢帧，增加心跳频率，避免把仍在推进的场景误判为卡死。
+                if config.timeline or #current.windows%5==0 then event({event='progress',card=entry.data.id,age=age,objects=row.objects,logic_ms=ms}) end
+            end
+        end
+        scene=stage.current_stage
+        if current and scene and scene.stage_name~=current.entry_mode then
+            local run=lstg.var.rogue_run
+            if run and run.finished and not run.won then
+                complete('unexpected_gameover','诊断路线进入失败结算：'..tostring(scene.stage_name));return false
+            end
+        end
+        if scene and scene.stage_name=='menu' and scene.timer>=20 and (phase=='menu' or phase=='return') then start() end
+        return quit
+    end
+    local function normalAge()
+        return not current or config.speed==1 or age<(config.normal_entry_frames or 24)
+            or (age+450)%900<(config.normal_frames or 36) or age%900<(config.normal_bomb_frames or 18)
+    end
+    FrameFunc=function()
+        local frameStarted=clock();frameWall=frameStarted;frameLogicTotal=0
+        if timelineRow and postRenderCPU then
+            timelineRow.post_render_cpu_ms=(cpuClock()-postRenderCPU)*1000
+            timelineRow.post_render_wall_ms=(frameStarted-postRenderWall)*1000
+        end
+        if timeline then flushTimeline() end
+        if done then if timeline then timeline:close();timeline=nil end;return true end
+        -- 常规窗口与900帧扔雷周期错开，另保留18帧雷窗，防止所有正常速度样本都采到雷。
+        displayMode=normalAge() and 'normal' or 'accelerated'
+        local count=displayMode=='normal' and 1 or config.speed or 12
+        local ok,result=xpcall(function()
+            for _=1,count do
+                if step() or done then return true end
+                if displayMode=='accelerated' and normalAge() then break end
+            end
+            return false
+        end,debug.traceback)
+        if not ok then
+            if current then complete('error',result) else event({event='fatal',trace=result});done=true end
+        end
+        if done and timeline then flushTimeline();timeline:close();timeline=nil end
+        latestFrameOverhead=math.max(0,(clock()-frameStarted)*1000-frameLogicTotal)
+        return done or result
+    end
+    RenderFunc=function()
+        if done then return end
+        local at,cpu=clock(),cpuClock();buckets={}
+        local ok,err=xpcall(render,debug.traceback)
+        local now=clock();take('render',1000*(now-at))
+        local renderCPU=(cpuClock()-cpu)*1000
+        take('render.thread_cpu',renderCPU)
+        if timeline and current then
+            local run=lstg.var.rogue_run
+            local boss=_boss and IsValid(_boss) and _boss
+            local bomb=IsValid(player) and player._original_bomb
+            timelineRow={position=index,card=entry.data.id,age=age,mode=displayMode,
+                logic_ms=latestLogic,logic_cpu_ms=latestLogicCPU,render_ms=1000*(now-at),render_cpu_ms=renderCPU,
+                logic_phases=latestLogicPhases,render_phases=buckets,
+                probe_and_input_overhead_ms=latestFrameOverhead,
+                interval_ms=previousFrameAt and (now-previousFrameAt)*1000,
+                bomb_age=current.last_bomb_age and age-current.last_bomb_age,wall_s=now-startedAt,
+                run_card=run and run.encounter and run.encounter.cardId,run_index=run and run.current,completed=run and run.completed,
+                power=IsValid(player) and GameDrops.power(player) or nil,
+                preparing=run and run.preparing==true,combat=seen and not (run and run.preparing),
+                boss_hp=boss and boss.hp,boss_timer=boss and boss.timer,
+                bomb_active=bomb and IsValid(bomb) and bomb.colli~=false or false}
+        end
+        if current and seen then take(current.last_bomb_age and age-current.last_bomb_age<360 and 'render.bomb' or 'render.no_bomb',1000*(now-at)) end
+        if previousFrameAt and pending.previousMode==displayMode then take('display_interval',1000*(now-previousFrameAt)) end
+        previousFrameAt=now;pending.previousMode=displayMode
+        for k,v in pairs(buckets) do take(k,v) end
+        if not ok then if current then complete('render_error',err) else event({event='fatal',trace=err});done=true end end
+        if timelineRow then postRenderCPU,postRenderWall=cpuClock(),clock() end
+    end
+    write('User/card-sweep-progress.json',{tag=config.tag,total=#entries,index=index,phase=phase})
+    event({event='ready',total=#entries,version=ui.version,gpu=lstg.AndroidRendererInfo(),configuration=config,
+        probe_version=2,probe_sha256=probeHash,normal_windows={regular=config.normal_frames or 36,bomb=config.normal_bomb_frames or 18,entry=config.normal_entry_frames or 24}})
+end
+function T.install(mode)
+    local frame=FrameFunc
+    FrameFunc=function()
+        local quit=frame()
+        local scene=stage.current_stage
+        if scene and scene.stage_name=='menu' and scene.timer>=45 then
+            FrameFunc=frame;T.start(mode)
+        end
+        return quit
+    end
+end
+return T
