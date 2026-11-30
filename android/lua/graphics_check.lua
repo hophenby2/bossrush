@@ -4,7 +4,10 @@ function Q.run()
     local options=io.open('User/android-diagnostics','rb')
     local mode=options and options:read('*a') or ''
     if options then options:close() end
-    local compare=mode:match('batch%-compare')~=nil
+    local iaCompare=mode:match('input%-assembler%-compare')~=nil
+    local compare=iaCompare or mode:match('batch%-compare')~=nil
+    -- 像素对照中固定FPS文字，避免两张静态画面因帧率数字变化产生伪差异。
+    if compare then GetFPS=function() return 60 end;lstg.GetFPS=GetFPS end
     local s = stage.New('android_graphics', true, true)
     function s:init()
         LoadTexture('android:checker', 'android/test-sampler.png')
@@ -25,10 +28,11 @@ function Q.run()
         if compare then
             -- 固定同一画面，对比原上传和集中上传，包含超过16位索引容量的多材质数据。
             local optimized=self.timer>=61
-            lstg.AndroidStreamUploads(optimized);lstg.AndroidGroupedUploads(optimized)
+            if iaCompare then lstg.AndroidReuseInputAssemblers(optimized)
+            else lstg.AndroidStreamUploads(optimized);lstg.AndroidGroupedUploads(optimized) end
             if self.timer==60 or self.timer==62 then
                 if not plus.DirectoryExists('snapshot') then plus.CreateDirectory('snapshot') end
-                Snapshot('snapshot/android-triangles-'..(optimized and 'grouped' or 'original')..'.png')
+                Snapshot('snapshot/android-'..(iaCompare and 'input-assembler-' or 'triangles-')..(optimized and 'grouped' or 'original')..'.png')
             end
         elseif self.timer==60 then
             if not plus.DirectoryExists('snapshot') then plus.CreateDirectory('snapshot') end

@@ -399,6 +399,44 @@ replace('frameworks/LSTG/RenderMode.cpp',
         if (fragUniformBuffer) std::memset(fragUniformBuffer, 0, fragUniformBufferSize);
         if (vertUniformBuffer) std::memset(vertUniformBuffer, 0, vertUniformBufferSize);
     }''')
+# IA只缓存布局与缓冲，数量和偏移仍逐次交给draw(info)，不拆分等价的GPU绑定。
+_gfx_commands='frameworks/cocos2d-x/cocos/renderer/backend/gfx/CommandBufferGFX.cpp'
+_gfx_commands_h='frameworks/cocos2d-x/cocos/renderer/backend/gfx/CommandBufferGFX.h'
+shutil.copy2(root / 'native/input_assembler_key.h', (engine / _gfx_commands).with_name('AndroidInputAssemblerKey.h'))
+replace(_gfx_commands,'#include <algorithm>','''#include <algorithm>
+#include "AndroidInputAssemblerKey.h"
+#if defined(__ANDROID__)
+extern "C" bool bossrushAndroidReuseInputAssemblers();
+extern "C" void bossrushAndroidRecordInputAssembler(bool hit);
+extern "C" void bossrushAndroidRecordInputAssemblerCache(size_t size);
+#endif''')
+replace(_gfx_commands_h,'cc::RefMap<uint32_t, cc::gfx::InputAssembler*>',
+        'cc::RefMap<uint64_t, cc::gfx::InputAssembler*>')
+replace(_gfx_commands_h,'std::unordered_map<uint32_t, cc::RefVector<cc::gfx::Buffer*>>',
+        'std::unordered_map<uint64_t, cc::RefVector<cc::gfx::Buffer*>>')
+replace(_gfx_commands,'''    const auto iaKey = XXH32(_inputAssemblerHash.data(), sizeof(void*) * (useIndex ? 3 : 2), 0) +
+                       XXH32(&drawInfo, sizeof(drawInfo), 0);''','''    const auto bindingHash=XXH32(_inputAssemblerHash.data(), sizeof(void*) * (useIndex ? 3 : 2), 0);
+#if defined(__ANDROID__)
+    const bool reuseBindings=bossrushAndroidReuseInputAssemblers();
+#else
+    const bool reuseBindings=false;
+#endif
+    const auto iaKey=bossrush::inputAssemblerKey(bindingHash,
+        reuseBindings ? 0 : XXH32(&drawInfo, sizeof(drawInfo), 0),reuseBindings);''')
+replace(_gfx_commands,'''        _cb->bindInputAssembler(it->second);
+        _usedInputAssemblers.insert(iaKey, it->second);''','''        _cb->bindInputAssembler(it->second);
+        _usedInputAssemblers.insert(iaKey, it->second);
+#if defined(__ANDROID__)
+        bossrushAndroidRecordInputAssembler(true);
+#endif''')
+replace(_gfx_commands,'''        _inputAssemblers.insert(iaKey, inputAssembler);''','''        _inputAssemblers.insert(iaKey, inputAssembler);
+#if defined(__ANDROID__)
+        bossrushAndroidRecordInputAssembler(false);
+#endif''')
+replace(_gfx_commands,'''    _inputAssemblers     = _usedInputAssemblers;''','''    _inputAssemblers     = _usedInputAssemblers;
+#if defined(__ANDROID__)
+    bossrushAndroidRecordInputAssemblerCache(_inputAssemblers.size());
+#endif''')
 # 普通精灵已在入队前变换顶点。合批不能再次乘对象池中可能残留的模型矩阵。
 replace('frameworks/LSTG/Renderer.cpp',
         'xtc->getMV()->transformPoint(&(_verts.back().vertices));',

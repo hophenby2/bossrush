@@ -189,6 +189,14 @@ function T.start(mode)
     local function counts()
         samplingPaused=true
         local out={objects=0,groups={},lua_kb=collectgarbage('count')}
+        if lstg.AndroidInputAssemblerStats then
+            local hits,created,peak=lstg.AndroidInputAssemblerStats(true)
+            out.input_assemblers={hits=hits,created=created,peak=peak}
+            if current then
+                local total=current.input_assemblers
+                total.hits=total.hits+hits;total.created=total.created+created;total.peak=math.max(total.peak,peak)
+            end
+        end
         out.bomb_killers=0
         local activeRun=lstg.var.rogue_run
         local source=activeRun and activeRun.encounter and activeRun.encounter.source or entry and entry.data.source
@@ -313,6 +321,14 @@ function T.start(mode)
             sweep_bounds=sweep and sweep.sweepBoundsVersion and optimized or false,
             fast_obj_list=lstg.AndroidFastObjList and fastList or false,batch_removal=summer and batchRemoval or false}
         current.native_submit={frames=0,total_ms=0,maximum_window_p95_ms=0,maximum_window_p99_ms=0}
+        local ia=config.input_assembler or {'on'}
+        local reuseIA=(ia[index] or ia[1])=='on'
+        if config.require_optimized_runtime then assert(lstg.AndroidReuseInputAssemblers,'诊断包缺少输入装配器复用入口') end
+        if lstg.AndroidReuseInputAssemblers then
+            lstg.AndroidReuseInputAssemblers(reuseIA);lstg.AndroidInputAssemblerStats(true)
+        end
+        current.performance_optimizations.input_assembler=reuseIA
+        current.input_assemblers={hits=0,created=0,peak=0}
         if timeline then current.initial_resources=resourceCounts() end
         lstg.AndroidDrawStats()
         lstg.var.player_name,lstg.var.rep_player='reimu_player','Reimu'

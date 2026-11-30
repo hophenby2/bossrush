@@ -71,6 +71,25 @@ LUA_REGISTER_FUNC_DEF(lstg, AndroidClearPreparedTextures) {
 // 保留原上传路径供同进程诊断对照；正式运行使用无映射的有序缓冲更新。
 static bool androidStreamUploads = true;
 static bool androidGroupedUploads = true;
+static bool androidReuseInputAssemblers = true;
+static bool androidProfileInputAssemblers = false;
+static uint64_t androidIAHits=0,androidIACreated=0,androidIAPeak=0;
+extern "C" bool bossrushAndroidReuseInputAssemblers() { return androidReuseInputAssemblers; }
+extern "C" void bossrushAndroidRecordInputAssembler(bool hit) {
+    if (androidProfileInputAssemblers) { if(hit)++androidIAHits;else ++androidIACreated; }
+}
+extern "C" void bossrushAndroidRecordInputAssemblerCache(size_t size) {
+    if (androidProfileInputAssemblers) androidIAPeak=std::max(androidIAPeak,uint64_t(size));
+}
+LUA_REGISTER_FUNC_DEF(lstg, AndroidReuseInputAssemblers) {
+    if (!lua_isnoneornil(L,1)) androidReuseInputAssemblers=lua_toboolean(L,1);
+    lua_pushboolean(L,androidReuseInputAssemblers);return 1;
+}
+LUA_REGISTER_FUNC_DEF(lstg, AndroidInputAssemblerStats) {
+    lua_pushnumber(L,androidIAHits);lua_pushnumber(L,androidIACreated);lua_pushnumber(L,androidIAPeak);
+    androidIAHits=androidIACreated=androidIAPeak=0;
+    androidProfileInputAssemblers=lua_toboolean(L,1);return 3;
+}
 static bool androidUniformSubData = true;
 extern "C" bool bossrushAndroidStreamUploads() { return androidStreamUploads; }
 extern "C" bool bossrushAndroidGroupedUploads() { return androidGroupedUploads; }
