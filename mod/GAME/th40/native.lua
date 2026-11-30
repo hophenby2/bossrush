@@ -549,7 +549,10 @@ function N.deathDamage(x,y,r,damage)
         end
     end
 end
+local eachBatch=dofile('mod/GAME/ports/reverse_list.lua')(valid,update)
+N.useBatchRemoval=true
 local function each(list)
+    if N.useBatchRemoval then return eachBatch(list) end
     for i=#list,1,-1 do if valid(list[i]) then update(list[i]) else table.remove(list,i) end end
 end
 function N.step(run,hostUpdate)

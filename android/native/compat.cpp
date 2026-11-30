@@ -445,6 +445,7 @@ LUA_REGISTER_FUNC_DEF(lstg, AndroidRenderObjectSprite) {
     return 0;
 }
 #include "object_access.inc"
+#include "object_iteration_access.inc"
 
 LUA_REGISTER_FUNC_DEF(lstg, AndroidIndexedObjList) {
     lua_pushboolean(L,LPOOL.androidSetObjectListIndex(lua_toboolean(L,1)!=0));

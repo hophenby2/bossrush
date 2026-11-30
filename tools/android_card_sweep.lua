@@ -160,7 +160,7 @@ function T.start(mode)
             end,
         }
     end
-    if config.sampling~=false then
+    if config.sampling==true then
         local ok,p=pcall(require,'jit.profile')
         if ok then
             sampler=p
@@ -176,7 +176,9 @@ function T.start(mode)
                 local key=state..' '..p.dumpstack(thread,'pl;',5)
                 stacks[key]=(stacks[key] or 0)+n
             end
-            jit.off(cb,true);p.start('li20',cb)
+            jit.off(cb,true)
+            -- 行采样会在更多位置插入IR_PROF并刷新JIT代码，只在明确定位时启用。
+            p.start(config.sampling_mode=='function' and 'fi20' or 'li20',cb)
         end
     end
     local function selectedInput(key) return keys[key]==true end
@@ -283,6 +285,7 @@ function T.start(mode)
         current={position=index,card=entry.data,probe_version=2,probe_sha256=probeHash,
             started_s=clock(),stats={},windows={},bombs={},accelerated_steps=0,normal_steps=0}
         current.speed=config.speed or 12
+        current.sampling_mode=config.sampling==true and (config.sampling_mode or 'line') or 'off'
         current.normal_window_policy={regular=config.normal_frames or 36,bomb=config.normal_bomb_frames or 18,entry=config.normal_entry_frames or 24}
         current.invulnerability=(config.invulnerability~='protect' or entry.data.id==3440) and 'cheat' or 'protect'
         current.fast_nil=propertyPointer~=nil and config.fast_nil~=false
@@ -295,11 +298,20 @@ function T.start(mode)
         if queries then queries.setEnabled(optimized) end
         local nativeIteration=config.native_iteration=='on' or config.native_iteration~='off' and optimized
         if rawNative.AndroidIndexedObjList then rawNative.AndroidIndexedObjList(nativeIteration) end
+        local fastList=config.fast_obj_list=='on' or config.fast_obj_list~='off' and optimized
+        local batchRemoval=config.batch_removal=='on' or config.batch_removal~='off' and optimized
+        if lstg.AndroidFastObjList then lstg.AndroidFastObjList(fastList) end
+        local summer=_editor_class.TH40 and _editor_class.TH40.native
+        if config.require_optimized_runtime then
+            assert(lstg.AndroidFastObjList and summer and summer.useBatchRemoval~=nil,'诊断包缺少本轮FFI遍历/夏夜祭清理入口')
+        end
+        if summer then summer.useBatchRemoval=batchRemoval end
         local sweep=TH39 and TH39.runtime
         if sweep and sweep.sweepBoundsVersion then sweep.useSweepBounds=optimized end
         current.performance_optimizations={marker_index=queries and optimized or false,
             native_iteration=rawNative.AndroidIndexedObjList and nativeIteration or false,
-            sweep_bounds=sweep and sweep.sweepBoundsVersion and optimized or false}
+            sweep_bounds=sweep and sweep.sweepBoundsVersion and optimized or false,
+            fast_obj_list=lstg.AndroidFastObjList and fastList or false,batch_removal=summer and batchRemoval or false}
         current.native_submit={frames=0,total_ms=0,maximum_window_p95_ms=0,maximum_window_p99_ms=0}
         if timeline then current.initial_resources=resourceCounts() end
         lstg.AndroidDrawStats()

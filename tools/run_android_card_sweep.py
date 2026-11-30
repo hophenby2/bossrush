@@ -28,6 +28,7 @@ def main():
     parser.add_argument('--entry',choices=['auto','practice'],default='auto')
     parser.add_argument('--no-shoot',action='store_true')
     parser.add_argument('--no-sampling',action='store_true')
+    parser.add_argument('--sampling-mode',choices=['off','function','line'],default='off',help='默认关闭；采样会改变JIT代码，仅用于定位，不与常规耗时混比')
     parser.add_argument('--disable-fast-nil',action='store_true',help='同一新引擎对照旧缺省字段路径，不改攻击/数值')
     parser.add_argument('--bomb-interval',type=int,default=900)
     parser.add_argument('--normal-window-frames',type=int,default=36,help='加速筛查每900次逻辑推进保留的普通速度帧数')
@@ -42,12 +43,15 @@ def main():
     parser.add_argument('--optimization-sequence',choices=['off','on'],nargs='+',help='逐例切换同一诊断包的性能优化，供ABBA对照')
     parser.add_argument('--require-optimized-runtime',action='store_true',help='拒绝缺少新迭代器/星蝶查询入口的诊断包')
     parser.add_argument('--native-iteration',choices=['auto','on','off'],default='auto',help='固定原生遍历开关，用于单独对照星蝶索引')
+    parser.add_argument('--fast-obj-list',choices=['auto','on','off'],default='auto',help='固定FFI迭代器开关')
+    parser.add_argument('--batch-removal',choices=['auto','on','off'],default='auto',help='固定夏夜祭相邻失效项清理开关')
     parser.add_argument('--include-lua',nargs='*',default=[],help='显式将新增正式Lua模块纳入诊断包')
     parser.add_argument('--prepare-only',action='store_true')
     parser.add_argument('--overlay-source',action='store_true',help='将当前THlib/mod Lua修复覆入私有诊断APK，并逐文件记录哈希')
     parser.add_argument('--reuse-diagnostic',action='store_true',help='复用本输出目录已生成的同一诊断APK')
     parser.add_argument('--skip-restore',action='store_true',help='仅调试连续试跑时使用')
     args=parser.parse_args()
+    sampling_mode='off' if args.no_sampling else args.sampling_mode
     assert args.speed>=1 and args.batch>=1 and args.bomb_interval>0
     assert 0<=args.normal_window_frames<450 and 0<=args.normal_bomb_frames<450 and args.normal_entry_frames>=0
     if args.optimization_sequence and args.ids:assert len(args.optimization_sequence)==len(args.ids)
@@ -120,6 +124,8 @@ def main():
     report['requested_range']={'start':args.start,'stop':args.stop,'ids':args.ids}
     report['optimization_sequence']=args.optimization_sequence
     report['native_iteration']=args.native_iteration
+    report['fast_obj_list']=args.fast_obj_list;report['batch_removal']=args.batch_removal
+    report['sampling_mode']=sampling_mode
     report['seed']=args.seed;report['challenge_card']=args.challenge_card
     snapshot=args.apk.parent/'source-snapshot.json'
     report['base_snapshot']=json.loads(snapshot.read_text()) if snapshot.exists() else None
@@ -150,14 +156,14 @@ def main():
             if total is not None: stop=min(stop,total)
             tag=f'{time.time_ns()}-{first}'
             config={'tag':tag,'start':first,'stop':stop,'speed':args.speed,'ids':args.ids,
-                'entry':args.entry,'shoot':not args.no_shoot,'sampling':not args.no_sampling,
+                'entry':args.entry,'shoot':not args.no_shoot,'sampling':sampling_mode!='off','sampling_mode':sampling_mode,
                 'game_patch_sha256':report['game_patch_sha256'],'fast_nil':not args.disable_fast_nil,
                 'base_apk_sha256':report['apk_sha256'],'bomb_interval':args.bomb_interval,'checksum':args.checksum,
                 'normal_frames':args.normal_window_frames,'normal_bomb_frames':args.normal_bomb_frames,'normal_entry_frames':args.normal_entry_frames,
                 'timeline':args.timeline,'challenge':args.challenge,'invulnerability':args.invulnerability,
                 'seed':args.seed,'challenge_card':args.challenge_card,
                 'optimization_sequence':args.optimization_sequence,'require_optimized_runtime':args.require_optimized_runtime,
-                'native_iteration':args.native_iteration}
+                'native_iteration':args.native_iteration,'fast_obj_list':args.fast_obj_list,'batch_removal':args.batch_removal}
             config={k:v for k,v in config.items() if v is not None}
             put(PRIVATE+'/User/card-sweep-config.json',json.dumps(config).encode())
             call('shell','run-as',PACKAGE,'rm','-f',PRIVATE+'/User/card-sweep-events.jsonl',PRIVATE+'/User/card-sweep-progress.json')
