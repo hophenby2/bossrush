@@ -29,6 +29,8 @@ function T.sourceX(age,row)
 end
 function T.layout(s,terms,colors)
     local rows={};local scale=math.min(1.8,(screen.width-48)/400)
+    -- 横屏的底框、文字和行距统一缩至75%，竖屏沿用原尺寸。
+    if screen.width>screen.height then scale=scale*.75 end
     for i,id in ipairs(s.rows)do
         local slot=i-1;local age=s.age-slot*30;local term=terms[id]
         -- 原绘制0x40cdcd/0x40ce22；原场地上沿偏移20，文字比底框中心低5像素。
