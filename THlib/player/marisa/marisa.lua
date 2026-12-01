@@ -147,7 +147,6 @@ function marisa_player:render()
     for i = 1, 4 do
         Render('marisa_support', self.sp[i][1], self.sp[i][2], 0, 1.2 + 0.1 * sin(self.timer * 0.2))
     end
-    local affixLaser=RogueAffixes and RogueAffixes.beginPlayerLaser()
     SetImageState('bright', "mul+add", 255, 135, 206, 235)
     if self.fire == 1 and self.nextshoot <= 0 then
         local timer = self.timer * 16
@@ -166,7 +165,6 @@ function marisa_player:render()
         SetImageState('bright', "mul+add", b.alpha, 135, 206, 235)
         Render('bright', b.x, b.y, 0, 0.05)
     end
-    if affixLaser then RogueAffixes.endPlayerLaser(affixLaser) end
     player_class.render(self)
 end
 

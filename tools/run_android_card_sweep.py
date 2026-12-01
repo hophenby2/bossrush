@@ -42,6 +42,7 @@ def main():
     parser.add_argument('--challenge-variant',choices=['staged','affixed'],default='staged',help='选择挑战或挑战模式2的正式入口')
     parser.add_argument('--challenge-limit',type=int,default=38,help='只观测正式挑战路线的前N张，不修改路线或卡片结束条件')
     parser.add_argument('--affix-scenarios',action='store_true',help='仅私有诊断：前四卡使用固定词条验证画面/输入，不用于证明随机分布')
+    parser.add_argument('--affix-revisions',action='store_true',help='仅私有诊断：覆盖大玉、黑化排除、扣残和漏油组合')
     parser.add_argument('--challenge-calamities',action='store_true',help='搜索真实种子，让挑战模式2六面覆盖两种灾厄')
     parser.add_argument('--seed',type=int,default=20261130)
     parser.add_argument('--challenge-card',type=int,help='在正式抽卡规则下选择包含此卡的种子，不改路线/卡池')
@@ -65,6 +66,7 @@ def main():
     assert args.speed>=1 and args.batch>=1 and args.bomb_interval>0
     if args.challenge_calamities:assert args.challenge and args.challenge_variant=='affixed' and not args.challenge_card
     assert 1<=args.challenge_limit<=38
+    if args.affix_revisions:assert args.affix_scenarios
     if args.affix_scenarios:assert args.challenge and args.challenge_variant=='affixed' and args.challenge_limit==4 and not args.challenge_calamities
     assert 0<=args.normal_window_frames<450 and 0<=args.normal_bomb_frames<450 and args.normal_entry_frames>=0
     if args.optimization_sequence and args.ids:assert len(args.optimization_sequence)==len(args.ids)
@@ -152,7 +154,7 @@ def main():
     report['seed']=args.seed;report['challenge_card']=args.challenge_card
     report['challenge_variant']=args.challenge_variant
     report['challenge_limit']=args.challenge_limit
-    report['affix_scenarios']=args.affix_scenarios
+    report['affix_scenarios']=args.affix_scenarios;report['affix_revisions']=args.affix_revisions
     snapshot=args.apk.parent/'source-snapshot.json'
     report['base_snapshot']=json.loads(snapshot.read_text()) if snapshot.exists() else None
     report['game_patch_sha256']=json.loads((out/'diagnostic-overlays.json').read_text()) if (out/'diagnostic-overlays.json').exists() else {}
@@ -190,7 +192,7 @@ def main():
                 'seed':args.seed,'challenge_card':args.challenge_card,
                 'challenge_variant':args.challenge_variant,
                 'challenge_limit':args.challenge_limit,
-                'affix_scenarios':args.affix_scenarios,
+                'affix_scenarios':args.affix_scenarios,'affix_revisions':args.affix_revisions,
                 'challenge_calamities':args.challenge_calamities,
                 'optimization_sequence':args.optimization_sequence,'require_optimized_runtime':args.require_optimized_runtime,
                 'native_iteration':args.native_iteration,'fast_obj_list':args.fast_obj_list,'batch_removal':args.batch_removal,

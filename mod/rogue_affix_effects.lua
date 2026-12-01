@@ -1,6 +1,6 @@
 -- 词条专用对象与画面；临时对象不进入原作关卡的所有权集合。
 return function(A)
-local V={objects={},fences={},shifted={},targets={}}
+local V={objects={},fences={},shifted={},targets={},giants={},hidden={}}
 local Titles=dofile('mod/rogue_titles.lua')
 local scene,ink,fx='rogue_affix_scene','rogue_affix_ink','rogue_affix_effect'
 local ready=false
@@ -11,9 +11,15 @@ local function resources()
     SetResourceStatus(pool);ready=true
 end
 local function keep(o) V.objects[o]=true;return o end
+local function restoreGiants()
+    for _,p in ipairs(V.hidden)do if IsValid(p[1])then p[1].hide=p[2]end end
+    V.hidden={}
+    for _,o in pairs(V.giants)do o.hide=true;o.bullets={} end
+end
 function V.clear()
+    restoreGiants()
     for o in pairs(V.objects)do if IsValid(o)then o.hide=true;object.RawDel(o)end end
-    V.objects,V.fences,V.blind,V.shifted={}, {},nil,{}
+    V.objects,V.fences,V.blind,V.shifted,V.giants={}, {},nil,{},{}
 end
 function V.barrierStep(b,w,age)
     local limit=math.min(w.r-w.l,w.t-w.b)
@@ -72,21 +78,6 @@ function V.beginWorld()
     if not A.barrier then return end
     resources();PushRenderTarget(scene);RenderClear(Color(255,0,0,0));return A.barrier
 end
--- 魔理沙的连续激光由自机render直接绘制，不在独立弹体图层中。
-function V.beginPlayerLaser()
-    if not A.black_bullets then return end
-    resources()
-    local target=ink..'_player_laser'
-    if not V.targets.playerLaser then
-        local pool=GetResourceStatus();SetResourceStatus('global');CreateRenderTarget(target);SetResourceStatus(pool)
-        V.targets.playerLaser=true
-    end
-    PushRenderTarget(target);RenderClear(Color(0,0,0,0));return target
-end
-function V.endPlayerLaser(target)
-    PopRenderTarget(target)
-    Titles.canvas(function()PostEffect(fx,target,6,'',{{0,0,0,0},{2,0,0,0}},{})end)
-end
 function V.endWorld(b)
     PopRenderTarget(scene)
     local w,offset=lstg.world,lstg.worldoffset or {}
@@ -107,12 +98,55 @@ function V.endWorld(b)
     RenderRect('white',l-1,l+1,bb,t);RenderRect('white',r-1,r+1,bb,t)
 end
 function V.isBullet(o)
-    if o.asl then return o.asl.kind=='bullet' or o.asl.kind=='beam' or o.asl.kind=='curve' end
-    if o.mhj then return o.mhj.is_projectile and o.mhj.kind~='enemy' and o.mhj.kind~='decoration' end
-    if o.mode=='bullet' or o.mode=='laser' or o.mode=='ray' or o.mode=='bend' then return not o.emitter end
+    if o._affix_giant then return true end
+    if o.group==GROUP.PLAYER_BULLET or A.isLaser(o) or A.isBoss(o) or o.emitter or o.img=='img_void' then return false end
+    local controller=o.controller or o.mhj and o.mhj.controller or o.asl and o.asl.c
+    if controller and (controller.friendly or controller.visual or controller.effectLayer) then return false end
+    if o.asl then return o.asl.kind=='bullet' end
+    if o.mhj then return o.mhj.is_projectile and not (o.mhj.type and o.mhj.type<=0)
+        and o.mhj.kind~='enemy' and o.mhj.kind~='decoration' end
+    if o.mode=='bullet' then return not o.emitter end
     if o.emitter or o.mode=='enemy' or o.mode=='effect' then return false end
-    return o.group==GROUP.ENEMY_BULLET or o.group==GROUP.ENEMY_BULLET2 or o.group==GROUP.PLAYER_BULLET
-        or o.group==GROUP.LASER or o.group==GROUP.INDES and not A.isBoss(o)
+    return o.group==GROUP.ENEMY_BULLET or o.group==GROUP.ENEMY_BULLET2 or o.group==GROUP.INDES
+end
+local giantClass
+function V.drawGiant(o)
+    local s=o.asl
+    local alpha,r,g,b=o._a or o.alpha or 255,o._r or o.red or 255,o._g or o.green or 255,o._b or o.blue or 255
+    if s then alpha,r,g,b=s.alpha*2.55,s.red*2.55,s.green*2.55,s.blue*2.55 end
+    if o.fogtime and o.class==o.imgclass and o.fogtime>0 then alpha=alpha*math.min(1,o.timer/o.fogtime) end
+    local index=math.max(1,math.min(16,math.floor(o._index or o.real_index or 16)))
+    local image='ball_huge'..index
+    SetImageState(image,'mul+add',alpha,r,g,b)
+    -- 只画原生64像素大玉；不绑定img，也不改a/b、rect、rot或任何原作状态。
+    Render(image,o.x,o.y,0,1,1)
+end
+function V.beforeGiants()
+    if not A.giant_bullets then return end
+    if not giantClass then
+        giantClass=Class(object,{
+            init=function(o,layer)
+                o.group,o.layer,o.bound,o.colli=GROUP.GHOST,layer,false,false
+                o._rogue_host_overlay,o._affix_giant=true,true;o.bullets={}
+            end,
+            render=function(o)
+                local previous=lstg.viewmode;SetViewMode('world')
+                for _,b in ipairs(o.bullets)do if IsValid(b)then V.drawGiant(b)end end
+                if previous then SetViewMode(previous)end
+            end,
+        },true)
+    end
+    local bullets={}
+    for group=0,15 do for _,o in ObjList(group)do
+        if not o.hide and not o._affix_giant and V.isBullet(o)then bullets[#bullets+1]=o end
+    end end
+    -- 每个实际图层只增加一个绘制对象；原弹仅在ObjRender期间隐藏，碰撞与更新完全照旧。
+    for _,b in ipairs(bullets)do
+        local o=V.giants[b.layer]
+        if not o or not IsValid(o)then o=keep(New(giantClass,b.layer));V.giants[b.layer]=o end
+        o.hide=false;o.bullets[#o.bullets+1]=b
+        V.hidden[#V.hidden+1]={b,b.hide};b.hide=true
+    end
 end
 local fenceClass
 local function pair(index)
@@ -143,6 +177,7 @@ local function pair(index)
     return V.fences[index]
 end
 function V.beforeDraw()
+    V.beforeGiants()
     if not A.black_bullets then return end
     resources()
     local bullets,other,levels={}, {},{}
@@ -182,6 +217,7 @@ function V.afterDraw()
     for _,p in ipairs(V.shifted)do if IsValid(p[1])then p[1].layer=p[2]end end
     V.shifted={}
     for _,p in ipairs(V.fences)do p[1].hide,p[2].hide=true,true end
+    restoreGiants()
 end
 return V
 end

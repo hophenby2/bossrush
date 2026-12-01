@@ -1,0 +1,116 @@
+-- 黑化范围、大玉纯绘制、实际Miss扣残和持续扣雷条；不访问玩家数据。
+local f=assert(io.open('tools/check_rogue_affixes.lua','rb'));local setup=f:read('*a');f:close()
+setup=setup:sub(1,assert(setup:find('for _,test in ipairs',1,true))-1)
+local checks=[=[
+GROUP.GHOST,GROUP.PLAYER_BULLET=0,3
+object={RawDel=function(o)o.deleted=true end}
+local function phase(rows)
+    A.begin(run,6);run.affixes.rows=rows;A.activate(run)
+end
+check(A.terms.extend.kind=='positive','extend为正面词条')
+local foundExtend,seen=false,{}
+for seed=1,2000 do
+    for _,id in ipairs(A.draw(seed,1,1))do
+        check(A.terms[id].kind=='positive','一面只出现正面词条')
+        if id=='extend' then foundExtend=true end
+    end
+    local levels=0
+    for _,id in ipairs(A.draw(seed*104729,40,7))do
+        seen[id]=true
+        if id:match('^high_fire_')then levels=levels+1 end
+    end
+    check(levels<=1,'高火力等级互斥')
+end
+check(foundExtend,'extend可以在一面抽出')
+for _,id in ipairs({'high_fire_1','high_fire_2','high_fire_3','high_fire_4','oil_leak','giant_bullets'})do
+    check(seen[id],'新增词条可抽取：'..id)
+end
+-- 调用实际item.PlayerMiss，附加扣残不篡改Miss统计。
+int,max=math.floor,math.max
+dofile('THlib/item/item_func.lua')
+local p={name='Reimu',x=0,y=0,death=0};player=p
+local rf=assert(io.open('mod/roguelike.lua','rb'));local rs=rf:read('*a');rf:close()
+local R={MISS_LIMIT=10}
+assert(loadstring('return function(R) '..assert(rs:match('function R.missLimit%(run%).-\nend'))..' end'))()(R)
+for level=1,4 do
+    run.extra_lives,run.affix_life_penalty=0,0;lstg.var.dead,lstg.var.man=0,0
+    stage.current_stage.AllowMissCount=9;phase({'high_fire_'..level})
+    item.PlayerMiss(p)
+    check(lstg.var.dead==1,'高火力不伪造多次Miss')
+    check(stage.current_stage.AllowMissCount-lstg.var.dead==9-(level+1),'lv'..level..'扣'..(level+1)..'残')
+    check(R.missLimit(run)==stage.current_stage.AllowMissCount+1,'结算阈值与HUD扣残一致')
+    local remaining=stage.current_stage.AllowMissCount-lstg.var.dead
+    A.clear(run);check(stage.current_stage.AllowMissCount-lstg.var.dead==remaining,'切卡不会退还已扣残机')
+    A.addLife(run);check(stage.current_stage.AllowMissCount-lstg.var.dead==remaining+1,'奖励残机可以抵补额外消耗')
+end
+run.extra_lives,run.affix_life_penalty=0,0;lstg.var.dead=7;phase({'high_fire_1'})
+item.PlayerMiss(p)
+check(lstg.var.dead<R.missLimit(run) and stage.current_stage.AllowMissCount-lstg.var.dead==0,'扣到0残仍可继续')
+item.PlayerMiss(p);check(lstg.var.dead>=R.missLimit(run),'0残再Miss才结算')
+phase({'extend'});check(A.lifeRewards(run)==1,'正面extend保留NMNB奖励')
+item.PlayerMiss(p);check(A.lifeRewards(run)==0,'实际Miss使extend失败')
+-- 漏油先恢复后扣条，0雷0条不出现负数，也不计为使用Bomb。
+run.affix_life_penalty,run.extra_lives=0,0;D.reset();phase({'oil_leak','extend'})
+local unit=D.BOMB_FRAMES*10000;local stock=lstg.var.upgrades.players[1]
+stock.bombs,stock.bomb_fraction=3,unit/2
+for _=1,300 do D.playerStep(p)end
+check(near(stock.bomb_fraction,unit/2+300*10000-300*unit/1000),'漏油持续缓慢净扣雷条')
+check(stock.bombs==3 and A.lifeRewards(run)==1,'漏油不误算为主动用雷')
+stock.bomb_fraction=0;D.playerStep(p)
+check(stock.bombs==2 and stock.bomb_fraction==unit*.99,'条空拆一雷并填至99%')
+stock.bombs,stock.bomb_fraction=0,0
+for _=1,4000 do D.playerStep(p)end
+check(stock.bombs==0 and stock.bomb_fraction==0,'漏油至0雷0条为止')
+A.clear(run);D.playerStep(p);check(stock.bomb_fraction==10000,'切卡后恢复正常填充')
+-- 大玉替身只在渲染期间隐藏原弹，不改图片绑定或任意判定字段。
+GetResourceStatus=function()return 'global'end;SetResourceStatus=function()end
+CreateRenderTarget=function()end;LoadFX=function()end;Color=function(...)return {...}end
+SetViewMode=function(mode)lstg.viewmode=mode end;SetRenderRect=function()end
+local stack,posts={},0
+PushRenderTarget=function(name)stack[#stack+1]=name end
+PopRenderTarget=function(name)check(stack[#stack]==name,'黑化合成栈配对');stack[#stack]=nil end
+RenderClear=function()end
+PostEffect=function()posts=posts+1 end
+SetImageState=function()end
+local rendered={}
+Render=function(image,x,y,rot,h,v)
+    check(image:match('^ball_huge%d+$') and rot==0 and h==1 and v==1,'统一原生64像素大玉')
+    rendered[#rendered+1]={image,x,y,black=#stack>0}
+end
+for _,black in ipairs({false,true})do
+    phase(black and {'giant_bullets','black_bullets'} or {'giant_bullets'})
+    local a={group=GROUP.ENEMY_BULLET,layer=-200,x=5,y=6,a=1,b=2,rect=true,rot=35,img='needle',hscale=.2,vscale=.3,hide=false,_index=4}
+    local own={group=GROUP.PLAYER_BULLET,layer=-660,x=0,y=0,hide=false}
+    local beam={group=GROUP.LASER,layer=-200,x=0,y=0,hide=false}
+    local curve={group=GROUP.ENEMY_BULLET,layer=-200,asl={kind='curve'},hide=false}
+    local friendly={group=GROUP.ENEMY_BULLET,layer=-200,mhj={is_projectile=true,controller={friendly=true}},hide=false}
+    local b={group=GROUP.INDES,layer=-200,x=8,y=9,a=3,b=4,hide=false,asl={kind='bullet',alpha=100,red=100,green=100,blue=100}}
+    local c={group=GROUP.ENEMY_BULLET,layer=-200,x=10,y=11,a=5,b=6,hide=false,mhj={is_projectile=true,controller={}}}
+    local e={group=GROUP.ENEMY_BULLET,layer=-200,x=12,y=13,a=7,b=8,hide=false,mode='bullet'}
+    local emitter={group=GROUP.ENEMY_BULLET,layer=-200,mode='bullet',emitter=true,hide=false}
+    local invisible={group=GROUP.ENEMY_BULLET,layer=-200,mhj={is_projectile=true,type=0,controller={}},hide=false}
+    local blank={group=GROUP.ENEMY_BULLET,layer=-200,img='img_void',hide=false}
+    local decor={group=GROUP.ENEMY_BULLET,layer=-200,mhj={is_projectile=true,controller={effectLayer=true}},hide=false}
+    objects={a,own,beam,curve,friendly,b,c,e,emitter,invisible,blank,decor};rendered={};posts=0
+    A.beforeDraw()
+    check(a.hide and b.hide and c.hide and e.hide,'各作品普通弹交给同层大玉绘制对象')
+    check(not own.hide and not beam.hide and not curve.hide and not friendly.hide and not emitter.hide,'双方激光、自机弹和发射器不替换')
+    check(not invisible.hide and not blank.hide and not decor.hide,'透明逻辑弹和纯背景装饰不会变成可见大玉')
+    local order={};for _,o in ipairs(objects)do if not o.hide then order[#order+1]=o end end
+    table.sort(order,function(x,y)return x.layer<y.layer end)
+    for _,o in ipairs(order)do
+        if o._affix_fence or o._affix_giant then o.class.render(o)
+        else check(#stack==0,'自机弹及激光不进入黑化目标')end
+    end
+    check(#rendered==4 and rendered[1].black==black,'大玉之灾与黑化可独立或同时生效')
+    A.afterDraw()
+    check(not a.hide and not b.hide and not c.hide and not e.hide,'绘制结束立即还原hide')
+    check(a.img=='needle' and a.a==1 and a.b==2 and a.rect and a.rot==35 and a.hscale==.2 and a.vscale==.3,'图片绑定、判定形状与缩放完全不动')
+    check(b.a==3 and b.b==4 and c.a==5 and c.b==6 and e.a==7 and e.b==8,'各移植后端判定不变')
+    check(#stack==0 and posts==(black and 1 or 0),'同层替身只合成一次')
+    for _,proxy in pairs(A.effects.giants)do check(proxy.hide and #proxy.bullets==0,'绘制后替身不残留引用')end
+end
+A.clear(run);check(not A.giant_bullets and not A.oil_leak and A.missCost==1,'切卡清理全部新增状态')
+print('词条修订检查通过：'..n..'项')
+]=]
+assert(loadstring(setup..checks))()

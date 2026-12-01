@@ -14,22 +14,29 @@ A.terms={
     poor_visibility={text='视野不良',kind='negative'},
     gravity={text='高重力',kind='negative',axis='gravity',field='gravityRate',rate=-.15},
     antigravity={text='反重力',kind='negative',axis='gravity',field='gravityRate',rate=.1},
-    extend={text='extend',kind='negative'},
+    extend={text='extend',kind='positive'},
     bomb_seal={text='bomb封印',kind='negative'},
     delay_barrier={text='延迟结界',kind='negative'},
     black_bullets={text='黑化病',kind='negative'},
     fast_only={text='速度限制【高速】',kind='negative',axis='focus',field='focus',rate=false},
     slow_only={text='速度限制【低速】',kind='negative',axis='focus',field='focus',rate=true},
+    high_fire_1={text='高火力 lv1',kind='negative',axis='missCost',field='missCost',rate=2},
+    high_fire_2={text='高火力 lv2',kind='negative',axis='missCost',field='missCost',rate=3},
+    high_fire_3={text='高火力 lv3',kind='negative',axis='missCost',field='missCost',rate=4},
+    high_fire_4={text='高火力 lv4',kind='negative',axis='missCost',field='missCost',rate=5},
+    oil_leak={text='漏油',kind='negative'},
     slippery={text='注意打滑',kind='calamity'},
     immortal={text='不死',kind='calamity'},
     reverse_x={text='左右反转',kind='calamity',axis='reverse',field='reverse',rate='x'},
     reverse_y={text='上下反转',kind='calamity',axis='reverse',field='reverse',rate='y'},
     reverse_xy={text='完全反转',kind='calamity',axis='reverse',field='reverse',rate='xy'},
+    giant_bullets={text='大玉之灾',kind='calamity'},
 }
-local positive={'bullet_slow','player_fast','hp_less','power_more'}
+local positive={'bullet_slow','player_fast','hp_less','power_more','extend'}
 local negative={'bullet_fast','player_slow','hp_more','power_less','laser_array','poor_visibility',
-    'gravity','antigravity','extend','bomb_seal','delay_barrier','black_bullets','fast_only','slow_only'}
-local calamities={'slippery','immortal','reverse_x','reverse_y','reverse_xy'}
+    'gravity','antigravity','bomb_seal','delay_barrier','black_bullets','fast_only','slow_only',
+    'high_fire_1','high_fire_2','high_fire_3','high_fire_4','oil_leak'}
+local calamities={'slippery','immortal','reverse_x','reverse_y','reverse_xy','giant_bullets'}
 local Effects=dofile('mod/rogue_affix_effects.lua')(A)
 A.effects=Effects
 local naturalBlind={[352]=true,[466]=true,[467]=true,[468]=true,[469]=true}
@@ -74,6 +81,7 @@ function A.reset()
     A.slippery,A.immortal=false,false
     A.laser_array,A.poor_visibility,A.extend,A.bomb_seal,A.delay_barrier,A.black_bullets=false,false,false,false,false,false
     A.gravityRate,A.reverse,A.focus,A.barrier=0,nil,nil,nil
+    A.giant_bullets,A.oil_leak,A.missCost=false,false,1
     A.enginePositions=nil
 end
 function A.begin(run,number)
@@ -97,10 +105,14 @@ function A.begin(run,number)
     run.affixes.duration=(#rows-1)*A.INTERVAL+A.FADE_IN+A.HOLD+A.FADE_OUT
     return run.affixes.duration
 end
+function A.syncLives(run)
+    stage.current_stage.AllowMissCount=9+(run.extra_lives or 0)-(run.affix_life_penalty or 0)
+end
 function A.activate(run)
     A.reset()
     local s=run and run.affixes
     if not A.enabled(run) or not s then return end
+    A.syncLives(run)
     s.active=true
     for _,id in ipairs(s.rows) do
         local t=A.terms[id]
@@ -169,7 +181,9 @@ end
 function A.invulnerable(o) return A.immortal and A.isBoss(o) end
 function A.isLaser(o)
     return o and (o.IsLaser or o.group==GROUP.LASER or o.kind=='laser'
-        or o.kind=='beam' or o.kind=='curve' or o.mode=='laser' or o.mode=='ray' or o.mode=='bend')
+        or o.kind=='beam' or o.kind=='curve' or o.mode=='laser' or o.mode=='ray' or o.mode=='bend'
+        or o.asl and (o.asl.kind=='beam' or o.asl.kind=='curve')
+        or o.mhj and (o.mhj.kind=='laser' or o.mhj.kind=='beam' or o.mhj.kind=='curve'))
 end
 function A.motionRate(o,x,y,isLaser)
     local friendly=o and (o.group==GROUP.PLAYER_BULLET or o.controller and o.controller.friendly)
@@ -209,10 +223,17 @@ function A.afterObjects()
     end
 end
 local lifeItem
+function A.onMiss()
+    local run=lstg.var.rogue_run
+    if not A.enabled(run) or not (run.affixes and run.affixes.active) or A.missCost==1 then return end
+    -- Miss统计仍只加一次；额外残机消耗独立累计，决死成功不会经过这里。
+    run.affix_life_penalty=(run.affix_life_penalty or 0)+A.missCost-1
+    A.syncLives(run)
+end
 function A.addLife(run)
     if not A.enabled(run) then return end
     run.extra_lives=(run.extra_lives or 0)+1
-    stage.current_stage.AllowMissCount=9+run.extra_lives
+    A.syncLives(run)
 end
 function A.awardLife(run,x)
     if not lifeItem then
@@ -233,8 +254,6 @@ function A.beginWorld() return Effects.beginWorld() end
 function A.endWorld(s) Effects.endWorld(s) end
 function A.beforeDraw() Effects.beforeDraw() end
 function A.afterDraw() Effects.afterDraw() end
-function A.beginPlayerLaser() return Effects.beginPlayerLaser() end
-function A.endPlayerLaser(target) Effects.endPlayerLaser(target) end
 function A.layout(s)
     local rows={};local gap=58
     local fade=math.max(0,math.min(1,(s.duration-s.age)/A.FADE_OUT))

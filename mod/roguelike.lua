@@ -11,7 +11,10 @@ R.modes={single={name=R.NAME,battle=R.BATTLE,result=R.RESULT,title='混沌模式
     chain={name='RogueChain',battle='RogueChain@RogueChain',result='RogueChainResult@RogueChain',title='接续模式',width=1,record='rogue_chain10',chain=true}}
 local function misses() return lstg.var.dead end
 local function mode(run) return R.modes[run and run.mode or 'single'] or R.modes.single end
-function R.missLimit(run) return R.MISS_LIMIT+((run or lstg.var.rogue_run or {}).extra_lives or 0) end
+function R.missLimit(run)
+    run=run or lstg.var.rogue_run or {}
+    return R.MISS_LIMIT+(run.extra_lives or 0)-(run.affix_life_penalty or 0)
+end
 function R.usesTitleOverlay()
     local run=lstg.var.rogue_run
     return run and not run.finished and stage.current_stage and stage.current_stage.stage_name==mode(run).battle
@@ -351,7 +354,7 @@ local function register(variant,config)
             cleared=false,extend_unlocked=lstg.var.rogue_extend_unlocked==true,
             endless=endless,cycle=1,cardIndex=0}
         affixes.clear()
-        if config.affixes then lstg.var.rogue_run.extra_lives=0;self.AllowMissCount=R.MISS_LIMIT-1 end
+        if config.affixes then lstg.var.rogue_run.extra_lives=0;lstg.var.rogue_run.affix_life_penalty=0;self.AllowMissCount=R.MISS_LIMIT-1 end
         if GameHPScale then GameHPScale.init(lstg.var.rogue_run) end
         -- 曲库取本模式四作的全部原有配乐，不因只选某一Boss而退化成单曲循环。
         local musicFilters=R.defaultFilters();musicFilters.cards.survival=true;musicFilters.encounters.road=true

@@ -6,11 +6,13 @@ GROUP.GHOST,GROUP.PLAYER_BULLET=0,3
 object={RawDel=function(o)o.deleted=true end}
 local seen={}
 for seed=1,1500 do
-    for _,id in ipairs(A.draw(seed,19,7))do seen[id]=true end
+    for _,id in ipairs(A.draw(seed*104729,19,7))do seen[id]=true end
+    for _,id in ipairs(A.draw(seed*104729,1,1))do seen[id]=true end
     for _,id in ipairs(A.draw(seed,6,3,{level=29,cardId=468}))do check(id~='poor_visibility','原生夜盲卡不抽视野不良')end
 end
 for _,id in ipairs({'laser_array','poor_visibility','gravity','antigravity','extend','bomb_seal',
-    'delay_barrier','black_bullets','fast_only','slow_only','reverse_x','reverse_y','reverse_xy'})do
+    'delay_barrier','black_bullets','fast_only','slow_only','reverse_x','reverse_y','reverse_xy',
+    'high_fire_1','high_fire_2','high_fire_3','high_fire_4','oil_leak','giant_bullets'})do
     check(seen[id],'新增词条均可抽取：'..id)
 end
 for _,id in ipairs({352,466,467,468,469})do check(A.hasNightblind{level=29,cardId=id},'核对原生夜盲来源')end
@@ -83,11 +85,13 @@ PostEffect=function(name,target,sampler,blend,constants)posts[#posts+1]={mode=co
 RenderRect=function()end;SetImageState=function()end
 phase({'black_bullets'})
 local own={group=GROUP.PLAYER_BULLET,layer=-660}
+local enemyLow={group=GROUP.ENEMY_BULLET,layer=-700}
+local enemyLaser={group=GROUP.ENEMY_BULLET,layer=-690,IsLaser=true}
 local bossBody={group=GROUP.ENEMY,layer=-600}
 local body={group=4,layer=-400}
 local enemyShot={group=GROUP.ENEMY_BULLET,layer=-200}
 local otherEffect={group=0,layer=-200}
-objects={own,bossBody,body,enemyShot,otherEffect}
+objects={own,enemyLow,enemyLaser,bossBody,body,enemyShot,otherEffect}
 A.beforeDraw();local order={};for _,o in ipairs(objects)do order[#order+1]=o end
 table.sort(order,function(a,b)return a.layer<b.layer end)
 for _,o in ipairs(order)do
@@ -117,23 +121,23 @@ check(#stack==0 and #posts==1 and posts[1].mode==1,'完整场景只合成一次�
 local c=posts[1].constants[1]
 check(near(c[1],(100+(10-30-(5-480/2+3/1.2))/480*400)/960),'反色横坐标与世界相机一致')
 check(near(c[2],(50+(20-30-(-7-(448/1.2)/2+4/.8))/(448/1.2)*450)/540),'反色纵坐标与世界相机一致')
--- 魔理沙连续激光与子机、本体同在自机render内；只捕获激光段。
+-- 黑化病不再捕获魔理沙的连续激光、本体或子机。
 local mf=assert(io.open('THlib/player/marisa/marisa.lua','rb'));local ms=mf:read('*a');mf:close()
 local mstart=assert(ms:find('function marisa_player:render()',1,true))
 local mfinish=assert(ms:find('local bullets = {}',mstart,true))
 local beams=0;marisa_player={CreateLaser=function()
-    check(stack[#stack]=='rogue_affix_ink_player_laser','魔理沙连续激光进入单独黑化目标');beams=beams+1
+    check(#stack==0,'魔理沙连续激光保留原色');beams=beams+1
 end}
 player_class={render=function()check(#stack==0,'魔理沙本体保持原色')end}
 Render=function(name)
     if name=='marisa_support' then check(#stack==0,'魔理沙子机保持原色')
-    else check(stack[#stack]=='rogue_affix_ink_player_laser','激光光效随激光黑化')end
+    else check(#stack==0,'激光光效保留原色')end
 end
 local drops=GameDrops;GameDrops={bulletScale=function()return 1 end}
 assert(loadstring(ms:sub(mstart,mfinish-1)))()
 used={};posts={};phase({'black_bullets'})
 marisa_player.render{sp={{0,0},{0,0},{0,0},{0,0}},timer=1,fire=1,nextshoot=0,hitting={},offset={100,100,100,100},bright={}}
-check(beams==4 and #stack==0 and #posts==1 and posts[1].mode==2,'四束激光只合成一次，无栈残留')
+check(beams==4 and #stack==0 and #posts==0,'四束我方激光不进入黑化目标')
 GameDrops=drops
 A.clear(run);check(not A.bomb_seal and A.focus==nil and not A.barrier and not A.black_bullets and A.reverse==nil and A.gravityRate==0,'切卡恢复全部新增效果')
 print('扩展词条检查通过：'..n..'项')

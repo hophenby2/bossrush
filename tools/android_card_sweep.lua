@@ -109,6 +109,12 @@ function T.start(mode)
                 {'extend','antigravity','fast_only','reverse_y'},
                 {'player_fast'},
             }
+            if config.affix_revisions then plans={
+                {'black_bullets','giant_bullets','laser_array'},
+                {'oil_leak','high_fire_4','bomb_seal'},
+                {'extend','giant_bullets','fast_only'},
+                {'player_fast'},
+            }end
             local draw=RogueAffixes.draw
             RogueAffixes.draw=function(seed,index,number,entry)
                 return plans[index] and {unpack(plans[index])} or draw(seed,index,number,entry)
@@ -520,7 +526,12 @@ function T.start(mode)
                 local t=run.affixes.combatAge
                 if t==20 or t==40 or t==90 or t==100 or t==110 then
                     current.motion_trace=current.motion_trace or {}
-                    current.motion_trace[#current.motion_trace+1]={index=run.current,t=t,x=player.x,y=player.y,slow=player.slow}
+                    current.motion_trace[#current.motion_trace+1]={index=run.current,t=t,x=player.x,y=player.y,slow=player.slow,
+                        misses=lstg.var.dead,penalty=run.affix_life_penalty,bombs={GameDrops.bombState(player)}}
+                end
+                if config.affix_revisions and run.current==2 and t==90 then
+                    -- 私有场景显式触发一次完整决死窗口，封雷后应提交lv4的五残消耗。
+                    player.death=98;player.__deathbomb_pending=true
                 end
                 if t==180 then
                     if not plus.DirectoryExists('snapshot')then plus.CreateDirectory('snapshot')end
