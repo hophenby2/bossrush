@@ -27,6 +27,7 @@ def main():
     parser.add_argument('--ids',type=int,nargs='+')
     parser.add_argument('--entry',choices=['auto','practice'],default='auto')
     parser.add_argument('--player',choices=['reimu','marisa'],default='reimu',help='使用项目原生灵梦或魔理沙')
+    parser.add_argument('--display-layout',choices=['preserve','portrait','landscape'],default='preserve',help='只在私有诊断存档中切换横竖屏')
     parser.add_argument('--no-shoot',action='store_true')
     parser.add_argument('--no-sampling',action='store_true')
     parser.add_argument('--sampling-mode',choices=['off','function','line'],default='off',help='默认关闭；采样会改变JIT代码，仅用于定位，不与常规耗时混比')
@@ -140,7 +141,7 @@ def main():
         'apk':str(args.apk.resolve()),'apk_sha256':hashlib.file_digest(args.apk.open('rb'),'sha256').hexdigest(),
         'probe_sha256':probe_sha256,
         'diagnostic_apk_sha256':hashlib.file_digest(diagnostic.open('rb'),'sha256').hexdigest(),
-        'speed':args.speed,'entry':args.entry,'shoot':not args.no_shoot,'player':args.player,'results':[],'complete':False}
+        'speed':args.speed,'entry':args.entry,'shoot':not args.no_shoot,'player':args.player,'display_layout':args.display_layout,'results':[],'complete':False}
     report['fast_nil']=not args.disable_fast_nil
     report['requested_range']={'start':args.start,'stop':args.stop,'ids':args.ids}
     report['optimization_sequence']=args.optimization_sequence
@@ -184,7 +185,7 @@ def main():
             if total is not None: stop=min(stop,total)
             tag=f'{time.time_ns()}-{first}'
             config={'tag':tag,'start':first,'stop':stop,'speed':args.speed,'ids':args.ids,
-                'entry':args.entry,'shoot':not args.no_shoot,'player':args.player,'sampling':sampling_mode!='off','sampling_mode':sampling_mode,
+                'entry':args.entry,'shoot':not args.no_shoot,'player':args.player,'display_layout':args.display_layout,'sampling':sampling_mode!='off','sampling_mode':sampling_mode,
                 'game_patch_sha256':report['game_patch_sha256'],'fast_nil':not args.disable_fast_nil,
                 'base_apk_sha256':report['apk_sha256'],'bomb_interval':args.bomb_interval,'checksum':args.checksum,
                 'normal_frames':args.normal_window_frames,'normal_bomb_frames':args.normal_bomb_frames,'normal_entry_frames':args.normal_entry_frames,

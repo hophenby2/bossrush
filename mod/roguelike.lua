@@ -335,6 +335,7 @@ local function register(variant,config)
     local battle=stage.group.AddStage(config.name,config.battle,false)
     battle.displayname=config.title
     function battle:prepareResources()
+        if config.affixes then affixes.prepare() end
         encounter.warmup(self)
         self.rogue_resources_ready=true
     end

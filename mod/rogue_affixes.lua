@@ -1,6 +1,6 @@
 -- 挑战模式2：词条使用独立随机源，每张卡重新抽取，状态随本局保存。
-local Titles=dofile('mod/rogue_titles.lua')
-local A={INTERVAL=30,FADE_IN=12,HOLD=60,FADE_OUT=24,bulletRate=1,playerRate=1,powerRate=1,hpRate=1}
+local Tags=dofile('mod/rogue_tag_le04.lua')
+local A={INTERVAL=Tags.INTERVAL,bulletRate=1,playerRate=1,powerRate=1,hpRate=1}
 A.terms={
     bullet_slow={text='子弹减速',kind='positive',axis='bullet',field='bulletRate',rate=.8},
     player_fast={text='自机加速',kind='positive',axis='player',field='playerRate',rate=1.2},
@@ -97,12 +97,12 @@ function A.begin(run,number)
         end
     end end
     local rows=A.draw(run.seed,run.current,number,run.encounter)
-    run.affixes={rows=rows,age=0,active=false,calamity=false,combatAge=0,
+    run.affixes={rows=rows,age=0,active=false,calamity=false,combatAge=0,tag_sound_index=0,
         startMisses=lstg.var.dead or 0,startBombs=run.affix_bombs or 0}
     for _,id in ipairs(rows) do
         if A.terms[id].kind=='calamity' then run.affixes.calamity=true end
     end
-    run.affixes.duration=(#rows-1)*A.INTERVAL+A.FADE_IN+A.HOLD+A.FADE_OUT
+    run.affixes.duration=Tags.DURATION
     return run.affixes.duration
 end
 function A.syncLives(run)
@@ -131,6 +131,7 @@ function A.frame(run)
     local s=run.affixes
     if s and not s.active then
         s.age=s.age+1
+        Tags.frame(s)
         if player and IsValid(player) then player.protect=math.max(player.protect or 0,120) end
     elseif s then
         -- 续玩恢复后重新绑定本阶段倍率，模块本身不保存跨局状态。
@@ -254,26 +255,12 @@ function A.beginWorld() return Effects.beginWorld() end
 function A.endWorld(s) Effects.endWorld(s) end
 function A.beforeDraw() Effects.beforeDraw() end
 function A.afterDraw() Effects.afterDraw() end
-function A.layout(s)
-    local rows={};local gap=58
-    local fade=math.max(0,math.min(1,(s.duration-s.age)/A.FADE_OUT))
-    for i,id in ipairs(s.rows) do
-        local t=A.terms[id]
-        local alpha=255*math.min(fade,math.max(0,math.min(1,(s.age-(i-1)*A.INTERVAL)/A.FADE_IN)))
-        rows[#rows+1]={text=t.text,color=colors[t.kind],alpha=alpha,x=screen.width/2,
-            y=screen.height/2+(#s.rows+1-2*i)*gap/2,
-            size=math.min(1.8,(screen.width-48)/math.max(1,Titles.textWidth(t.text)))}
-    end
-    return rows
-end
+function A.prepare() Tags.prepare() end
+function A.layout(s) return Tags.layout(s,A.terms,colors) end
 function A.render(run)
     local s=A.enabled(run) and run.affixes
     if not s or s.active then return end
-    Titles.canvas(function()
-        for _,r in ipairs(A.layout(s)) do
-            ui:RenderText('title',r.text,r.x,r.y,r.size,Color(r.alpha,unpack(r.color)),'centerpoint')
-        end
-    end)
+    Tags.render(s,A.terms,colors)
 end
 RogueAffixes=A
 return A

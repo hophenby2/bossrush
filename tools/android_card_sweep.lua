@@ -29,6 +29,9 @@ local function summary(s)
 end
 function T.start(mode)
     local config=read('User/card-sweep-config.json')
+    if config.display_layout and config.display_layout~='preserve' then
+        setting.androidPortrait=config.display_layout=='portrait';AndroidPortrait.configure(setting)
+    end
     local sourceFile=assert(io.open('User/card-sweep.lua','rb'))
     local probeHash=SaveCodec.sha256(sourceFile:read('*a'));sourceFile:close()
     -- 在同一引擎二进制上只切换缺省字段捷径，便于真实战斗做新旧对照。
@@ -95,6 +98,18 @@ function T.start(mode)
     write('User/card-sweep-manifest.json',manifest)
     local index=(config.start or 1)-1
     local current,entry,phase,age,seen,done,displayMode=nil,nil,'menu',0,false,false,'accelerated'
+    if config.challenge_variant=='affixed' then
+        local sound=PlaySound
+        PlaySound=function(name,...)
+            if current and type(name)=='string' and name:match('^rogue_tag_le04_note_') then
+                local run=lstg.var.rogue_run
+                local state=run and run.affixes
+                current.tag_sounds=current.tag_sounds or {}
+                current.tag_sounds[#current.tag_sounds+1]={name=name,card=run and run.current,age=state and state.age}
+            end
+            return sound(name,...)
+        end
+    end
     if config.challenge_variant=='affixed' then
         local immune=RogueAffixes.invulnerable
         RogueAffixes.invulnerable=function(o)
@@ -540,7 +555,12 @@ function T.start(mode)
             end
             if run and run.mode=='affixed' and run.affixes and not run.affixes.active then
                 local a=run.affixes
-                if a.age==(#a.rows-1)*30+15 then
+                if config.affix_scenarios and (run.current==1 or run.current==3)
+                    and (a.age==40 or a.age==80 or a.age==141 or a.age==162 or a.age==270 or a.age==306)then
+                    if not plus.DirectoryExists('snapshot')then plus.CreateDirectory('snapshot')end
+                    Snapshot(('snapshot/tag-%d-%d.png'):format(run.current,a.age))
+                end
+                if a.age==(#a.rows-1)*30+60 then
                     local kind=a.calamity and 'calamity' or #a.rows>1 and 'negative' or 'positive'
                     current.affix_snapshots=current.affix_snapshots or {}
                     if not current.affix_snapshots[kind] then

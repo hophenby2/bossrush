@@ -54,21 +54,20 @@ for seed=1,100 do for number=1,7 do
     end
 end end
 for count=1,4 do
-    local s={rows={'bullet_slow','player_fast','hp_less','immortal'},age=0}
+    local s={rows={'bullet_slow','player_fast','hp_less','immortal'},age=0,duration=307}
     for i=4,count+1,-1 do s.rows[i]=nil end
-    s.duration=(count-1)*30+12+60+24
-    local rows=A.layout(s);check(rows[1].alpha==0,'入场从透明开始')
+    local rows=A.layout(s);check(rows[1].alpha==0,'原作裁切入场时完全隐藏')
     for i=1,count do
-        s.age=(i-1)*30;rows=A.layout(s);check(rows[i].alpha==0,'每0.5秒开始下一词条')
-        s.age=s.age+12;rows=A.layout(s);check(rows[i].alpha==255,'词条渐显完成')
+        s.age=(i-1)*30+36;rows=A.layout(s);check(rows[i].alpha==0,'逐行延迟30帧后开始擦入')
+        s.age=s.age+1;rows=A.layout(s);check(rows[i].alpha==255 and rows[i].clip<25,'先局部擦入')
+        s.age=(i-1)*30+50;rows=A.layout(s);check(rows[i].clip==25,'50帧完整入场')
+        s.age=306-(i-1)*10;check(A.layout(s)[i].alpha==0,'原作裁切从末行向首行擦除')
     end
-    s.age=(count-1)*30+12+60;rows=A.layout(s)
-    for _,r in ipairs(rows) do check(r.alpha==255,'全部入场后完整停留一秒') end
-    s.age=s.duration-12;rows=A.layout(s)
-    for _,r in ipairs(rows) do check(near(r.alpha,127.5),'所有词条同步渐隐') end
-    s.age=s.duration;check(A.layout(s)[1].alpha==0,'最后全透明')
-    screen.width,screen.height=540,1200
-    rows=A.layout(s);check(rows[1].x==270 and rows[1].y>0 and rows[#rows].y<1200,'竖屏使用屏幕中央')
+    s.age=162;rows=A.layout(s)
+    for _,r in ipairs(rows)do check(near(r.x,480),'逐行错位后收敛到同一横坐标')end
+    s.age=s.duration;check(A.layout(s)[1].alpha==0,'擦除完成才开始战斗')
+    screen.width,screen.height=540,1200;s.age=162
+    rows=A.layout(s);check(near(rows[1].x,270) and rows[1].y>0 and rows[#rows].y<1200,'竖屏仍在屏幕中部')
     screen.width,screen.height=960,540
 end
 A.begin(run,1);check(not run.affixes.active and A.bulletRate==1,'演出期间不提前生效')

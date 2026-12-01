@@ -1,0 +1,69 @@
+-- Le04 1.20f副事件框：逐行30帧错位、50帧减速滑入、上下裁切。
+-- 词条始终使用实时文本，素材与音效来源见Resources/UI/le04_tags/sources.json。
+local T={DURATION=307,INTERVAL=30}
+local Titles=dofile('mod/rogue_titles.lua')
+local path='Resources/UI/le04_tags/'
+local fx,target='rogue_tag_le04_clip','rogue_tag_le04_layer'
+local materials={positive=2,negative=1,calamity=0}
+local ready=false
+function T.prepare()
+    if ready then return end
+    local previous=GetResourceStatus();SetResourceStatus('global')
+    for i=0,2 do LoadTexture('rogue_tag_le04_frame_'..i,path..('sub_event_waku_%02d.png'):format(i)) end
+    for i=0,3 do LoadSound('rogue_tag_le04_note_'..i,path..('sub_event_%02d.wav'):format(i)) end
+    CreateRenderTarget(target);LoadFX(fx,'shader/le04_tag_clip.hlsl')
+    SetResourceStatus(previous);ready=true
+end
+function T.frame(s)
+    local row=(s.age-51)/30
+    if row>=0 and row==math.floor(row) and row<#s.rows and row+1>(s.tag_sound_index or 0) then
+        PlaySound('rogue_tag_le04_note_'..row,1,0)
+        s.tag_sound_index=row+1
+    end
+end
+function T.sourceX(age,row)
+    -- 原程序0x4174a5与0x41801f：速度5起步，50帧内每帧减0.096，再以0.2缓移。
+    local t=math.max(0,age-row*30);local n=math.min(50,t)
+    local exit=math.max(0,age-350)
+    return 50+row*6+5*n-.096*n*(n+1)/2+math.max(0,t-50)*.2+.16*exit*(exit+1)/2
+end
+function T.layout(s,terms,colors)
+    local rows={};local scale=math.min(1.8,(screen.width-48)/400)
+    for i,id in ipairs(s.rows)do
+        local slot=i-1;local age=s.age-slot*30;local term=terms[id]
+        -- 原绘制0x40cdcd/0x40ce22；原场地上沿偏移20，文字比底框中心低5像素。
+        local clip=math.min(25,age<100 and 4*age-170 or 25,
+            s.age>=250 and (346-s.age)*5-225-slot*50 or 25)
+        rows[i]={text=term.text,color=colors[term.kind],material=materials[term.kind],slot=slot,
+            x=screen.width/2+(T.sourceX(s.age,slot)-200)*scale,
+            y=screen.height/2+((#s.rows-1)*25-slot*50)*scale,
+            size=scale*math.min(1,280/math.max(1,Titles.textWidth(term.text))),
+            scale=scale,clip=clip,alpha=clip>-25 and 255 or 0}
+    end
+    return rows
+end
+function T.render(s,terms,colors)
+    T.prepare()
+    local rows=T.layout(s,terms,colors)
+    Titles.canvas(function()
+        PushRenderTarget(target);RenderClear(Color(0,0,0,0))
+        local bounds={}
+        for i=1,4 do bounds[i]={1,1,0,0} end
+        for i,r in ipairs(rows)do if r.alpha>0 then
+            local l,rr,t,b=r.x-150*r.scale,r.x+150*r.scale,r.y+25*r.scale,r.y-25*r.scale
+            local v=r.slot*50;local white=Color(255,255,255,255)
+            RenderTexture('rogue_tag_le04_frame_'..r.material,'',
+                {l,t,.5,0,v,white},{rr,t,.5,300,v,white},
+                {rr,b,.5,300,v+50,white},{l,b,.5,0,v+50,white})
+            local width=Titles.textWidth(r.text)*r.size+16*r.scale
+            SetImageState('white','',Color(255,0,0,0))
+            RenderRect('white',r.x-width/2,r.x+width/2,r.y-21*r.scale,r.y+11*r.scale)
+            ui:RenderText('title',r.text,r.x,r.y-5*r.scale,r.size,Color(255,unpack(r.color)),'centerpoint')
+            bounds[i]={l/screen.width,(r.y-r.clip*r.scale)/screen.height,rr/screen.width,t/screen.height}
+        end end
+        PopRenderTarget(target)
+        -- 每帧仅合成一次；四行共用裁切shader，文字无需烘焙成图片。
+        PostEffect(fx,target,6,'',bounds,{})
+    end)
+end
+return T
