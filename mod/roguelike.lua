@@ -330,6 +330,7 @@ local function runCards(self)
     R.finish(self,true)
 end
 local panel=Class(object)
+local tagPanel=Class(object)
 local function register(variant,config)
     local group=stage.group.New('menu',{},config.name,false)
     local battle=stage.group.AddStage(config.name,config.battle,false)
@@ -364,6 +365,7 @@ local function register(variant,config)
         self.level=29
         task.New(self,function() runCards(self) end)
         New(panel)
+        if config.affixes then New(tagPanel) end
         if lstg.SystemLog then
             local keys={};for _,e in ipairs(lstg.var.rogue_run.cards) do keys[#keys+1]=e.key end
             lstg.SystemLog('BOSSRUSH_ROGUE: start seed='..lstg.var.ran_seed..' cards='..table.concat(keys,','))
@@ -436,13 +438,19 @@ local function register(variant,config)
         end
     end
 end
+-- 词条独立于进度HUD绘制，位于Boss UI与屏幕HUD下方。
+function tagPanel:init() self.group=GROUP.GHOST;self.layer=LAYER.TOP-1 end
+function tagPanel:render()
+    local run=lstg.var.rogue_run
+    if run then affixes.render(run) end
+end
 -- 战斗和结算共用数字排版，避免阶段号在不同场景采用不同口径。
 function panel:init() self.group=GROUP.GHOST;self.layer=LAYER.TOP+90 end
 function panel:render()
     local run=lstg.var.rogue_run
     if not run then return end
     if AndroidPortrait and AndroidPortrait.enabled() then
-        AndroidPortrait.roguePanel(run);staged.render(run);titles.render(run);affixes.render(run);return
+        AndroidPortrait.roguePanel(run);staged.render(run);titles.render(run);return
     end
     local previous=lstg.viewmode
     SetViewMode('ui')
@@ -454,7 +462,6 @@ function panel:render()
     if GameHPScale then GameHPScale.render(lstg.world.scrl/2,165) end
     staged.render(run)
     titles.render(run)
-    affixes.render(run)
     if previous then SetViewMode(previous) end
 end
 register('single',R.modes.single)

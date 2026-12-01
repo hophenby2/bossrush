@@ -54,5 +54,5 @@
 - 原始输入：用户指定的Le04 1.20f CN目录；仅只读访问Le04.exe、dat.led与text_img/cell_eff/sub_event_waku_00..02.png。游戏运行不依赖本机原作目录。
 - tools/export_le04_tags.py导出三张300×200原版底框（每张四行、每行300×50）及四段44.1kHz/16bit立体声PCM WAV，不改像素与采样。Resources/UI/le04_tags/sources.json记录来源及哈希；不存在任何词条文字图片。
 - tools/trace_le04_tags.py使用隔离的x86指令模拟读取原exe的运动函数0x414f30，导出tools/le04_tags/native_reference.json。该取证工具依赖unicorn，游戏运行及常规检查不依赖它。原程序位置0x413630负责错行创建，0x4173f6负责运动/音效，0x40cdcd与0x40ce22负责擦入/擦除裁切。
-- mod/rogue_tag_le04.lua实时绘制原版底框与带黑色描边的彩色文本，不给文字额外铺黑底；通过单个文字层和四个裁切矩形保留原作擦入/退场，每显示帧只合成一次。所有纹理与声音带独立前缀，在进战斗的资源准备阶段加载。
+- mod/rogue_tag_le04.lua实时绘制原版底框与带黑色描边的彩色文本，不给文字额外铺黑底；通过单个文字层和四个裁切矩形保留原作擦入/退场，每显示帧只合成一次。词条由独立对象在LAYER.TOP-1绘制，横竖屏均位于Boss UI、进度及库存HUD下方。所有纹理与声音带独立前缀，在进战斗的资源准备阶段加载。
 - tools/check_le04_tag_assets.py核对7份素材哈希、原声音格式、1600个原程序采样位置及无损分类；tools/check_le04_tags.lua覆盖实时文本、布局、裁切矩形、资源复用与声音时序。
