@@ -55,9 +55,7 @@ function T.render(s,terms,colors)
             RenderTexture('rogue_tag_le04_frame_'..r.material,'',
                 {l,t,.5,0,v,white},{rr,t,.5,300,v,white},
                 {rr,b,.5,300,v+50,white},{l,b,.5,0,v+50,white})
-            local width=Titles.textWidth(r.text)*r.size+16*r.scale
-            SetImageState('white','',Color(255,0,0,0))
-            RenderRect('white',r.x-width/2,r.x+width/2,r.y-21*r.scale,r.y+11*r.scale)
+            -- 沿用ui:RenderText的黑色描边，不给词条文字额外铺黑底。
             ui:RenderText('title',r.text,r.x,r.y-5*r.scale,r.size,Color(255,unpack(r.color)),'centerpoint')
             bounds[i]={l/screen.width,(r.y-r.clip*r.scale)/screen.height,rr/screen.width,t/screen.height}
         end end
