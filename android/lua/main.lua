@@ -95,7 +95,8 @@ local function start()
         RogueEntryProfile=load('game/macos/rogue_entry_profile.lua')
         RogueEntryProfile.boot()
     end
-    if not desktop then AndroidPortrait=load('game/android/portrait.lua') end
+    AndroidPortrait=load('game/android/portrait.lua')
+    if desktop then DesktopPortrait=load('game/THlib/UI/desktop_portrait.lua')(AndroidPortrait) end
     args = {}; start_game = true; cjson = cjson or json
     lstg.DoFile('launch.lua')
     local originalLoadConfigure = loadConfigure

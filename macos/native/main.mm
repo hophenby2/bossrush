@@ -1,7 +1,8 @@
 #import <Cocoa/Cocoa.h>
 #include "LSTG/AppFrame.h"
 #include "platform/CCFileUtils.h"
-#include "platform/desktop/CCGLViewImpl-desktop.h"
+#include "read_texture.h"
+#include "glfw3.h"
 #include <cstdlib>
 #include <vector>
 #include <string>
@@ -11,8 +12,7 @@
 @end
 @implementation BossRushMenuActions
 - (void)requestQuit:(id)sender {
-    auto* view=static_cast<cocos2d::GLViewImpl*>(cocos2d::Director::getInstance()->getOpenGLView());
-    if(view) glfwSetWindowShouldClose(view->getWindow(),GLFW_TRUE);
+    if(auto* window=bossrushMacGetWindow()) glfwSetWindowShouldClose(window,GLFW_TRUE);
 }
 @end
 

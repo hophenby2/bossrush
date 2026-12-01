@@ -1,7 +1,7 @@
 -- 实时文本、三种原版底框、逐行音序以及单次合成；不访问玩家存档。
 local n=0
 local function check(v,label)assert(v,label);n=n+1 end
-screen={width=960,height=540};lstg={viewmode='world'}
+screen={width=960,height=540};lstg={viewmode='world',world={scrl=288,scrr=672,scrb=46,scrt=494}}
 local T=dofile('mod/rogue_tag_le04.lua')
 local sounds={};PlaySound=function(name) sounds[#sounds+1]=name end
 local s={rows={'a','b','c','d'},age=0}
@@ -29,6 +29,9 @@ ui={RenderText=function(self,font,text,x,y,size,color)texts[#texts+1]={text=text
 s.age=162;T.render(s,terms,colors)
 check(#loaded==7,'三底框和四声音各加载一次')
 check(#draws==4 and #texts==4 and #posts==1 and #stack==0,'四行文字与底框只合成一次')
+for _,b in ipairs(posts[1])do
+    check(b[1]>=288/960 and b[3]<=672/960 and b[2]>=46/540 and b[4]<=494/540,'词条合成不能覆盖战斗区外框')
+end
 for i=1,4 do check(texts[i].text==terms[s.rows[i]].text,'词条名称来自实时文本')end
 check(draws[1][1]=='rogue_tag_le04_frame_2' and draws[2][1]=='rogue_tag_le04_frame_1' and draws[3][1]=='rogue_tag_le04_frame_0','正负灾厄分别使用紫/黄/红底框')
 terms.a.text='修改后的实时词条';T.render(s,terms,colors)

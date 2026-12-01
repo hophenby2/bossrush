@@ -7,7 +7,7 @@ ui.RenderStatusRow=dofile('THlib/UI/status_row.lua')
 ui.NativeHUD=dofile('THlib/UI/native/hud.lua')
 ui.RunHUD=dofile('THlib/UI/run_hud.lua')
 ui.OriginalHUD=dofile('THlib/UI/original_hud.lua')
-ui.version = "2026.12.01.1"
+ui.version = "2026.12.01.3"
 local LoadImage = LoadImage
 LoadTexture("hint", "THlib\\UI\\hint.png", true)
 LoadImage("hint.bonusfail", "hint", 0, 64, 256, 64)
@@ -381,7 +381,7 @@ function lstg_ui:reloadUI()
     SetResourceStatus(pool)
 end
 function lstg_ui:init()
-    if setting.resx > setting.resy or AndroidPortrait then
+    if setting.resx > setting.resy or AndroidPlatform or AndroidPortrait and AndroidPortrait.enabled() then
         self.type = 1
     else
         self.type = 2

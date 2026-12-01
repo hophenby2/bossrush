@@ -59,7 +59,10 @@ function T.render(s,terms,colors)
                 {rr,b,.5,300,v+50,white},{l,b,.5,0,v+50,white})
             -- 沿用ui:RenderText的黑色描边，不给词条文字额外铺黑底。
             ui:RenderText('title',r.text,r.x,r.y-5*r.scale,r.size,Color(255,unpack(r.color)),'centerpoint')
-            bounds[i]={l/screen.width,(r.y-r.clip*r.scale)/screen.height,rr/screen.width,t/screen.height}
+            -- 外框先于ObjRender绘制；合成时裁到战斗视口，避免词条跨到外框上。
+            local w=lstg.world
+            bounds[i]={math.max(l,w.scrl)/screen.width,math.max(r.y-r.clip*r.scale,w.scrb)/screen.height,
+                math.min(rr,w.scrr)/screen.width,math.min(t,w.scrt)/screen.height}
         end end
         PopRenderTarget(target)
         -- 每帧仅合成一次；四行共用裁切shader，文字无需烘焙成图片。

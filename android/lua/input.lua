@@ -328,7 +328,8 @@ function I.endFrame()
     I.last = nil; I.wheel = 0; I.mouseTap = math.max(0, I.mouseTap-1)
 end
 lstg.GetKeyState = function(key)
-    if AndroidPortrait and AndroidPortrait.enabled() and not I.menuMode() and key==binding('spell',88) then
+    if AndroidPortrait and AndroidPortrait.enabled() and (not BossRushDesktop or I.preview)
+        and not I.menuMode() and key==binding('spell',88) then
         return I.pulses[key]~=nil
     end
     return I.keys[key] or I.pulses[key] ~= nil or (toX[key] and rawKey(toX[key])) or false

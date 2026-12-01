@@ -1,10 +1,11 @@
 -- Mac 键盘事件桥接回归，不创建窗口，不读写玩家数据。
 local root=assert(arg[1]);local n=0
+local mouseX,mouseY=20,30
 local function check(value,message) assert(value,message);n=n+1 end
 local function source(path) local f=assert(io.open(root..'/'..path,'rb'));local s=f:read('*a');f:close();return s end
 package.preload.keycode=function() return assert(loadstring(source('macos/.cache/LuaSTG-x/src/keycode.lua')))() end
 lstg={SystemLog=function() end,GetKeyState=function() return false end,GetLastKey=function() return 0 end,
-    GetMousePosition=function() return 20,30 end,GetMouseState=function(button) return button==2 end,
+    GetMousePosition=function() return mouseX,mouseY end,GetMouseState=function(button) return button==2 end,
     world={l=-192,r=192,b=-224,t=224,pl=-192,pr=192,pb=-224,pt=224,scrl=288,scrr=672,scrb=46,scrt=494}}
 player={x=0,y=-100,hspeed=4,lspeed=2};stage={current_stage={}}
 local menu=false
@@ -37,11 +38,13 @@ frame();k[1](72);k[2](72);I.beginFrame();check(GetLastKey()==188,'逗号音乐�
 frame();k[1](54);k[2](54);I.beginFrame();check(I.preview and I.toggles.shoot and I.toggles.slow,'F8 单击进入触屏预览并开启默认开关')
 frame();check(I.preview,'F8 事件只切换一次')
 local m=listeners.mouse.handlers
-local function point(x,y,button) return {getLocation=function() return {x=x,y=y} end,getMouseButton=function() return button or 0 end} end
+local function point(x,y,button) mouseX,mouseY=x,y;return {getLocation=function() return {x=x,y=y} end,getMouseButton=function() return button or 0 end} end
 m[3](point(800,600));check(I.movementId=='mac-mouse','战斗区鼠标进入拖拽')
 m[4](point(864,648));local state={};I.readMovement(state)
 check(state.touch_x==32 and state.touch_y==-76,'Retina 坐标转为世界中的相对拖拽终点')
 m[5](point(864,648));I.readMovement(state);check(state.touch_x==nil and I.movementId==nil,'抬手清除移动目标')
 check(GetMouseState(0)==false and not I.mouse.down,'拖拽不转成菜单点击')
 I.preview=false;check(GetMouseState(2),'桌面右键转换为 Sub 的第三个鼠标键')
+BossRushDesktop=true;AndroidPortrait={enabled=function()return true end};I.keys[88]=true
+check(GetKeyState(88),'桌面竖屏的物理X键仍能施放Bomb')
 print('Mac 输入桥接回归通过：'..n..' 项')

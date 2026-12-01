@@ -8,7 +8,7 @@ SetViewMode=noop;GameDrops={bombsEnabled=function()return false end,enabled=func
 local P={elementPosition=function(id)return 20,id=='life' and 100 or 70 end,score=noop}
 local shown
 P.drawInventory=function(id,x,y,value)if id=='life' then shown=value end end
-local f=assert(io.open('android/lua/portrait.lua'));local source=f:read('*a');f:close()
+local f=assert(io.open('THlib/UI/portrait.lua'));local source=f:read('*a');f:close()
 local a=assert(source:find('function P.hud(alpha)',1,true));local b=assert(source:find('function P.drawInventory(',a,true))
 assert(loadstring('return function(P) '..source:sub(a,b-1)..' end'))()(P)
 -- 截取实际frame回调，仅替换与结算边界无关的资源和表现依赖。

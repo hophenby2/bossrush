@@ -336,6 +336,7 @@ local mask_fader = mask_fader
 local ui_drawing = ui_drawing
 local setting = setting
 function FrameFunc()
+    if DesktopPortrait then DesktopPortrait.beginFrame() end
     if GameNet then GameNet.poll();GameNet.controls() end
     if SaveSync then SaveSync.frame() end
     if SaveSync and SaveSync.visible and not SaveProfiles.pending then
@@ -426,6 +427,7 @@ function FrameFunc()
 end
 
 function RenderFunc()
+    if DesktopPortrait then DesktopPortrait.beginRender() end
     if SaveResume and SaveResume.recovering then return SaveResume.renderRecovery() end
     if SaveSync and SaveSync.visible then return end
     if ui.ResourceLoading and ui.ResourceLoading.state then
@@ -488,6 +490,7 @@ function RenderFunc()
 
     mask_fader:frame()
     ext.AfterRender()
+    if DesktopPortrait then DesktopPortrait.endRender() end
     SetViewMode("ui")
     ext.saveScreenAfter()
 

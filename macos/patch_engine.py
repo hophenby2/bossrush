@@ -125,6 +125,24 @@ if mark not in s:
  s+='\n'+mark+'\ntarget_sources(${APP_NAME} PRIVATE "'+str(root/'native/read_texture.mm')+'")\n'
  s+='target_include_directories(${APP_NAME} PRIVATE "'+str(root/'native')+'")\n';p.write_text(s)
 replace('frameworks/cocos2d-x/cocos/platform/mac/CCGLViewImpl-mac.mm','#import <Cocoa/Cocoa.h>','#import <Cocoa/Cocoa.h>\n#define GLFW_EXPOSE_NATIVE_COCOA\n#include "glfw3native.h"')
+replace('frameworks/cocos2d-x/cocos/platform/mac/CCGLViewImpl-mac.mm','''        int frameWidth  = width / _frameZoomFactor;
+        int frameHeight = height / _frameZoomFactor;
+        setFrameSize(frameWidth, frameHeight);''','''        // 通知参数是窗口点坐标；游戏使用Retina像素。这里只更新映射，不能再次调整窗口。
+        int frameWidth,frameHeight;
+        glfwGetFramebufferSize(_mainWindow,&frameWidth,&frameHeight);
+        GLView::setFrameSize(frameWidth,frameHeight);''')
+replace('frameworks/cocos2d-x/cocos/platform/mac/CCGLViewImpl-mac.mm','NS_CC_END  // end of namespace axmol;','''NS_CC_END  // end of namespace axmol;
+
+// 在实际Mac GLView实现内访问窗口，避免桌面兼容头文件的成员布局差异。
+GLFWwindow* bossrushMacGetWindow() {
+    auto* view=static_cast<cocos2d::GLViewImpl*>(cocos2d::Director::getInstance()->getOpenGLView());
+    return view->getWindow();
+}
+void bossrushMacSyncDisplay(int& width,int& height) {
+    auto* view=static_cast<cocos2d::GLViewImpl*>(cocos2d::Director::getInstance()->getOpenGLView());
+    glfwGetFramebufferSize(view->getWindow(),&width,&height);
+    view->enableRetina(true);view->setFrameSize(width,height);
+}''')
 replace('frameworks/cocos2d-x/cocos/platform/mac/CCGLViewImpl-mac.mm','NS_CC_END  // end of namespace axmol;','''id GLViewImpl::getCocoaWindow() { return glfwGetCocoaWindow(_mainWindow); }
 id GLViewImpl::getNSGLContext() { return nil; }
 GLFWmonitor* GLViewImpl::getMonitor() const {
