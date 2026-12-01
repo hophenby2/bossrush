@@ -215,6 +215,12 @@ function stage_menu:init()
             menu.FadeIn(menu_player_system_select)
             menu.FadeOut(menu_title)
         end, "Challenge" },
+        { "挑战模式2", function()
+            menu_player_system_select:fresh('rogue_affixed')
+            menu_player_system_select.state = "stage"
+            menu.FadeIn(menu_player_system_select)
+            menu.FadeOut(menu_title)
+        end, "Challenge 2" },
         { "混沌模式", function()
             menu_player_system_select:fresh('roguelike')
             menu_player_system_select.state = "stage"

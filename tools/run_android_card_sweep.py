@@ -26,6 +26,7 @@ def main():
     parser.add_argument('--stop',type=int)
     parser.add_argument('--ids',type=int,nargs='+')
     parser.add_argument('--entry',choices=['auto','practice'],default='auto')
+    parser.add_argument('--player',choices=['reimu','marisa'],default='reimu',help='使用项目原生灵梦或魔理沙')
     parser.add_argument('--no-shoot',action='store_true')
     parser.add_argument('--no-sampling',action='store_true')
     parser.add_argument('--sampling-mode',choices=['off','function','line'],default='off',help='默认关闭；采样会改变JIT代码，仅用于定位，不与常规耗时混比')
@@ -38,6 +39,10 @@ def main():
     parser.add_argument('--checksum',action='store_true',help='对照场景记录战斗对象轨迹哈希，避开正常速度采样窗口')
     parser.add_argument('--timeline',action='store_true',help='正常速度复跑时保存逐显示帧时间线')
     parser.add_argument('--challenge',action='store_true',help='额外沿正式38张挑战路线自然通关并持续选择中间强化')
+    parser.add_argument('--challenge-variant',choices=['staged','affixed'],default='staged',help='选择挑战或挑战模式2的正式入口')
+    parser.add_argument('--challenge-limit',type=int,default=38,help='只观测正式挑战路线的前N张，不修改路线或卡片结束条件')
+    parser.add_argument('--affix-scenarios',action='store_true',help='仅私有诊断：前四卡使用固定词条验证画面/输入，不用于证明随机分布')
+    parser.add_argument('--challenge-calamities',action='store_true',help='搜索真实种子，让挑战模式2六面覆盖两种灾厄')
     parser.add_argument('--seed',type=int,default=20261130)
     parser.add_argument('--challenge-card',type=int,help='在正式抽卡规则下选择包含此卡的种子，不改路线/卡池')
     parser.add_argument('--optimization-sequence',choices=['off','on'],nargs='+',help='逐例切换同一诊断包的性能优化，供ABBA对照')
@@ -53,10 +58,14 @@ def main():
     parser.add_argument('--prepare-only',action='store_true')
     parser.add_argument('--overlay-source',action='store_true',help='将当前THlib/mod Lua修复覆入私有诊断APK，并逐文件记录哈希')
     parser.add_argument('--reuse-diagnostic',action='store_true',help='复用本输出目录已生成的同一诊断APK')
+    parser.add_argument('--startup-timeout',type=float,default=600,help='首次进入卡片前的等待秒数；开始采样后仍为180秒无进展超时')
     parser.add_argument('--skip-restore',action='store_true',help='仅调试连续试跑时使用')
     args=parser.parse_args()
     sampling_mode='off' if args.no_sampling else args.sampling_mode
     assert args.speed>=1 and args.batch>=1 and args.bomb_interval>0
+    if args.challenge_calamities:assert args.challenge and args.challenge_variant=='affixed' and not args.challenge_card
+    assert 1<=args.challenge_limit<=38
+    if args.affix_scenarios:assert args.challenge and args.challenge_variant=='affixed' and args.challenge_limit==4 and not args.challenge_calamities
     assert 0<=args.normal_window_frames<450 and 0<=args.normal_bomb_frames<450 and args.normal_entry_frames>=0
     if args.optimization_sequence and args.ids:assert len(args.optimization_sequence)==len(args.ids)
     if args.ids:assert len(args.input_assembler) in (1,len(args.ids))
@@ -65,7 +74,10 @@ def main():
     out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
     adb=[str(Path.home()/'Library/Android/sdk/platform-tools/adb'),'-s',args.serial]
     def call(*words,input=None,check=True):
-        return subprocess.run([*adb,*map(str,words)],input=input,capture_output=True,check=check)
+        result=subprocess.run([*adb,*map(str,words)],input=input,capture_output=True)
+        if check and result.returncode:
+            raise RuntimeError('adb '+str(words[0])+': '+(result.stdout+result.stderr).decode(errors='replace').strip())
+        return result
     def get(path,offset=None):
         command=['cat',path] if offset is None else ['tail','-c','+'+str(offset+1),path]
         result=call('exec-out','run-as',PACKAGE,*command,check=False)
@@ -126,7 +138,7 @@ def main():
         'apk':str(args.apk.resolve()),'apk_sha256':hashlib.file_digest(args.apk.open('rb'),'sha256').hexdigest(),
         'probe_sha256':probe_sha256,
         'diagnostic_apk_sha256':hashlib.file_digest(diagnostic.open('rb'),'sha256').hexdigest(),
-        'speed':args.speed,'entry':args.entry,'shoot':not args.no_shoot,'results':[],'complete':False}
+        'speed':args.speed,'entry':args.entry,'shoot':not args.no_shoot,'player':args.player,'results':[],'complete':False}
     report['fast_nil']=not args.disable_fast_nil
     report['requested_range']={'start':args.start,'stop':args.stop,'ids':args.ids}
     report['optimization_sequence']=args.optimization_sequence
@@ -138,6 +150,9 @@ def main():
     report['text_profile']=args.text_profile
     report['sampling_mode']=sampling_mode
     report['seed']=args.seed;report['challenge_card']=args.challenge_card
+    report['challenge_variant']=args.challenge_variant
+    report['challenge_limit']=args.challenge_limit
+    report['affix_scenarios']=args.affix_scenarios
     snapshot=args.apk.parent/'source-snapshot.json'
     report['base_snapshot']=json.loads(snapshot.read_text()) if snapshot.exists() else None
     report['game_patch_sha256']=json.loads((out/'diagnostic-overlays.json').read_text()) if (out/'diagnostic-overlays.json').exists() else {}
@@ -167,12 +182,16 @@ def main():
             if total is not None: stop=min(stop,total)
             tag=f'{time.time_ns()}-{first}'
             config={'tag':tag,'start':first,'stop':stop,'speed':args.speed,'ids':args.ids,
-                'entry':args.entry,'shoot':not args.no_shoot,'sampling':sampling_mode!='off','sampling_mode':sampling_mode,
+                'entry':args.entry,'shoot':not args.no_shoot,'player':args.player,'sampling':sampling_mode!='off','sampling_mode':sampling_mode,
                 'game_patch_sha256':report['game_patch_sha256'],'fast_nil':not args.disable_fast_nil,
                 'base_apk_sha256':report['apk_sha256'],'bomb_interval':args.bomb_interval,'checksum':args.checksum,
                 'normal_frames':args.normal_window_frames,'normal_bomb_frames':args.normal_bomb_frames,'normal_entry_frames':args.normal_entry_frames,
                 'timeline':args.timeline,'challenge':args.challenge,'invulnerability':args.invulnerability,
                 'seed':args.seed,'challenge_card':args.challenge_card,
+                'challenge_variant':args.challenge_variant,
+                'challenge_limit':args.challenge_limit,
+                'affix_scenarios':args.affix_scenarios,
+                'challenge_calamities':args.challenge_calamities,
                 'optimization_sequence':args.optimization_sequence,'require_optimized_runtime':args.require_optimized_runtime,
                 'native_iteration':args.native_iteration,'fast_obj_list':args.fast_obj_list,'batch_removal':args.batch_removal,
                 'input_assembler':args.input_assembler,'shared_uniforms':args.shared_uniforms,'stable_text_layout':args.stable_text_layout,
@@ -228,7 +247,8 @@ def main():
                 if batch_complete: break
                 log=get('files/lstg_log.txt')
                 alive=call('shell','pidof',PACKAGE,check=False).stdout.strip()
-                if not alive or b'BOSSRUSH_ERROR:' in log or b'BOSSRUSH_BOOT_ERROR:' in log or time.monotonic()-last_change>180:
+                stall_limit=180 if progress else args.startup_timeout
+                if not alive or b'BOSSRUSH_ERROR:' in log or b'BOSSRUSH_BOOT_ERROR:' in log or time.monotonic()-last_change>stall_limit:
                     (out/f'batch-{first:04d}-runtime.log').write_bytes(log)
                     completed=max([first-1,*[r['position'] for r in report['results']]])
                     p=json.loads(progress) if progress else {}

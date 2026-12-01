@@ -2,6 +2,7 @@
 local U={}
 local options={}
 local stagedOptions={}
+local affixedOptions={}
 local works={{'TH31','永夜抄'},{'TH32','红魔乡'},{'TH34','妖妖梦'},{'TH35','风神录'},
     {'TH37','幕华祭春雪'},{'TH38','雪莲华'},{'TH39','幕华祭永夜'},{'TH40','夏夜祭'},
     {'TH41','祈华梦'},{'TH42','Like Dreamer'},{'TH43','栖霞园'}}
@@ -30,7 +31,16 @@ stagedOptions[#stagedOptions+1]={group='rules',key='enhanced',text='强化模式
 stagedOptions[#stagedOptions+1]={group='cards',key='survival',text='时符（耐久卡）',x=720,y=130}
 U.options=options
 U.stagedOptions=stagedOptions
-local function entries(o) return o.pool_variant=='staged' and stagedOptions or options end
+for _,entry in ipairs(stagedOptions) do
+    if entry.group~='rules' then affixedOptions[#affixedOptions+1]=entry end
+end
+U.affixedOptions=affixedOptions
+local function progression(o) return o.pool_variant=='staged' or o.pool_variant=='affixed' end
+local function entries(o)
+    if o.pool_variant=='affixed' then return affixedOptions end
+    return o.pool_variant=='staged' and stagedOptions or options
+end
+U.entries=entries
 local function over(mouse,entry)
     return sp.math.PointBoundCheck(mouse.x,mouse.y,entry.x,entry.x+(entry.width or 200),entry.y-14,entry.y+14)
 end
@@ -43,8 +53,8 @@ function U.fresh(o,mode)
     o.pool_options=nil;o.pool_status=nil;o.pool_notice=nil;o.pool_notice_time=0
     o.pool_focus=0;o.pool_expanded=false
     o.pool_mouse_down=ext.mouse:isPress(1)
-    o.pool_variant=mode=='roguelike2' and 'staged' or 'single'
-    if mode=='roguelike' or mode=='roguelike2' then
+    o.pool_variant=mode=='rogue_affixed' and 'affixed' or mode=='roguelike2' and 'staged' or 'single'
+    if mode=='roguelike' or mode=='roguelike2' or mode=='rogue_affixed' then
         o.pool_options=RogueTen.savedFilters(o.pool_variant)
         o.simple_title=RogueTen.modes[o.pool_variant].title..' · 准备';refresh(o)
     end
@@ -56,8 +66,9 @@ function U.toggle(o,index)
     local entry=entries(o)[index];if not entry then return end
     local group=o.pool_options[entry.group]
     group[entry.key]=not group[entry.key]
-    if o.pool_variant=='staged' and entry.group=='cards' and entry.key=='survival' then scoredata.rogue2_survival_configured=true end
-    if o.pool_variant=='staged' then scoredata.rogue2_filters=RogueTen.copyFilters(o.pool_options,'staged')
+    local key=o.pool_variant=='affixed' and 'rogue_affixed' or 'rogue2'
+    if progression(o) and entry.group=='cards' and entry.key=='survival' then scoredata[key..'_survival_configured']=true end
+    if progression(o) then scoredata[key..'_filters']=RogueTen.copyFilters(o.pool_options,o.pool_variant)
     else
         scoredata.rogue10_filters=RogueTen.copyFilters(o.pool_options)
     end
@@ -125,7 +136,7 @@ function U.render(o)
     RenderRect('white',505,920,423,457)
     ui:RenderText('title',(o.pool_expanded and '− ' or '+ ')..'高级选项',715,440,.9,white,'centerpoint')
     if o.pool_expanded then
-        local headings=o.pool_variant=='staged' and {{'作品',402}} or {{'作品',402},{'难度（NM = Nightmare）',260},{'战斗',207},{'卡片类型',154}}
+        local headings=progression(o) and {{'作品',402}} or {{'作品',402},{'难度（NM = Nightmare）',260},{'战斗',207},{'卡片类型',154}}
         for _,heading in ipairs(headings) do
             ui:RenderText('title',heading[1],505,heading[2],.65,muted,'left','vcenter')
         end

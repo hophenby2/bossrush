@@ -62,7 +62,7 @@ function F.contains(s,p)
 end
 local function consume(s,p)
     local scene=stage and stage.current_stage;local group=scene and scene.group
-    if group and (group._name=='RogueTen' or group._name=='RogueTwo') and GameDrops and GameDrops.enabled() then
+    if group and (group._name=='RogueTen' or group._name=='RogueTwo' or group._name=='RogueAffixed') and GameDrops and GameDrops.enabled() then
         GameDrops.drainBombGauge(p,D.drain,D.shield_unit)
         return
     end

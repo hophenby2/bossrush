@@ -3,12 +3,15 @@
 local R={COUNT=10,MISS_LIMIT=10,NAME='RogueTen',BATTLE='RogueTen@RogueTen',RESULT='RogueResult@RogueTen',
     CHAIN_HP=0.15,CHAIN_TIME_FRAMES=3*60}
 local titles=dofile('mod/rogue_titles.lua')
+local affixes=dofile('mod/rogue_affixes.lua')
 R.modes={single={name=R.NAME,battle=R.BATTLE,result=R.RESULT,title='混沌模式',width=1,record='rogue10'},
     staged={name='RogueTwo',battle='RogueTwo@RogueTwo',result='RogueTwoResult@RogueTwo',title='挑战模式',width=1,record='rogue2',count=38,progression=true},
+    affixed={name='RogueAffixed',battle='RogueAffixed@RogueAffixed',result='RogueAffixedResult@RogueAffixed',title='挑战模式2',width=1,record='rogue_affixed',count=38,progression=true,affixes=true},
     dual={name='RogueDuo',battle='RogueDuo@RogueDuo',result='RogueDuoResult@RogueDuo',title='双Boss随机十战',width=2,record='rogue_dual10'},
     chain={name='RogueChain',battle='RogueChain@RogueChain',result='RogueChainResult@RogueChain',title='接续模式',width=1,record='rogue_chain10',chain=true}}
 local function misses() return lstg.var.dead end
 local function mode(run) return R.modes[run and run.mode or 'single'] or R.modes.single end
+function R.missLimit(run) return R.MISS_LIMIT+((run or lstg.var.rogue_run or {}).extra_lives or 0) end
 function R.usesTitleOverlay()
     local run=lstg.var.rogue_run
     return run and not run.finished and stage.current_stage and stage.current_stage.stage_name==mode(run).battle
@@ -66,17 +69,18 @@ R.defaultFilters=poolSource.defaults
 R.copyFilters=poolSource.copy
 R.buildPool=poolSource.build
 function R.savedFilters(variant)
-    if variant=='staged' then
-        local options=R.copyFilters(scoredata.rogue2_filters,'staged')
+    if variant=='staged' or variant=='affixed' then
+        local key=variant=='affixed' and 'rogue_affixed' or 'rogue2'
+        local options=R.copyFilters(scoredata[key..'_filters'],variant)
         -- 过去固定包含耐久卡，保存的true不是用户勾选过的新选项。
-        if not scoredata.rogue2_survival_configured then options.cards.survival=false end
+        if not scoredata[key..'_survival_configured'] then options.cards.survival=false end
         return options
     end
     return R.copyFilters(scoredata.rogue10_filters)
 end
 -- 单人无限模式只需一个候选；双 Boss 与接续模式校验完整十战所需卡数。
 function R.poolStatus(filters,width,variant)
-    if variant=='staged' then return poolSource.stageStatus(filters) end
+    if variant=='staged' or variant=='affixed' then return poolSource.stageStatus(filters) end
     return poolSource.status(filters,width and R.COUNT*width or 1)
 end
 R.STAGE_COUNTS=poolSource.STAGE_COUNTS
@@ -88,7 +92,7 @@ end
 R.progressAlpha=staged.alpha
 function R.afterLogic(scene)
     local run=lstg.var.rogue_run
-    if scene and scene.stage_name==R.modes.staged.battle and run and not run.finished then staged.choiceFrame(run) end
+    if scene and run and mode(run).progression and scene.stage_name==mode(run).battle and not run.finished then staged.choiceFrame(run) end
 end
 
 R.buildStagePool=poolSource.buildStages
@@ -133,8 +137,8 @@ function R.start(variant,filters)
     lstg.var.rogue_run=nil
     if variant=='single' then scoredata.rogue10_filters=R.copyFilters(options) end
     if config.progression then
-        scoredata.rogue2_filters=R.copyFilters(options,variant)
-        scoredata.rogue2_survival_configured=true
+        scoredata[config.record..'_filters']=R.copyFilters(options,variant)
+        scoredata[config.record..'_survival_configured']=true
     end
     StopMusic('SCORE')
     lstg.var.current_system=''
@@ -146,10 +150,11 @@ function R.finish(self,won)
     self.rogue_finished=true
     local run=lstg.var.rogue_run
     staged.clearChoice(run)
+    affixes.clear(run)
     run.stage_banner,run.banner_queue,run.card_title=nil,{},nil
     encounter.stop(self)
     -- 六面已经通关后，无尽挑战耗尽生命仍按胜利结算。
-    run.won=run.cleared==true or (not run.endless and won and misses()<R.MISS_LIMIT)
+    run.won=run.cleared==true or (not run.endless and won and misses()<R.missLimit(run))
     run.finished=true
     rogueMusic.stop(self)
     if GameNet and GameNet.host() then GameNet.finish(run.won) end
@@ -181,7 +186,7 @@ local function runCards(self)
         self.level=entry.level
         if port then encounter.prepare(self,entry,unit) end
         -- 首张卡的真实关卡背景整局保留；这里只切换音乐及当前符卡背景。
-        if run.mode=='staged' then
+        if config.progression then
             -- 模式2整局连续轮播；换卡只更新攻击和符卡背景，不重启歌曲。
             self.rogue_scene_ready=true
             if not rogueMusic.start(self,class.bgm) then rogueMusic.resume(self) end
@@ -199,7 +204,7 @@ local function runCards(self)
                 if not rogueMusic.resume(self) then PlayMusic(class.bgm) end
             end
         end
-        if config.progression then staged.announce(run) end
+        if config.progression and not config.affixes then staged.announce(run) end
         player.protect=math.max(player.protect or 0,90)
         return unit
     end
@@ -222,7 +227,7 @@ local function runCards(self)
     if config.chain then
         local previous
         for index=1,R.COUNT do
-            if misses()>=R.MISS_LIMIT then R.finish(self,false);return end
+            if misses()>=R.missLimit(run) then R.finish(self,false);return end
             run.current=index
             local entry=run.cards[index]
             local unit=prepare(entry)
@@ -239,7 +244,7 @@ local function runCards(self)
                 if done then break end
                 task.Wait()
             end
-            if misses()>=R.MISS_LIMIT then R.finish(self,false);return end
+            if misses()>=R.missLimit(run) then R.finish(self,false);return end
             run.completed=index
             if lstg.SystemLog then lstg.SystemLog('BOSSRUSH_CHAIN: advance '..index..'/'..R.COUNT..' '..entry.key) end
             if index==R.COUNT then R.finish(self,true);return end
@@ -250,7 +255,7 @@ local function runCards(self)
     local index=0
     while run.endless or run.overtime or index<count do
         index=index+1
-        if misses()>=R.MISS_LIMIT then R.finish(self,false);return end
+        if misses()>=R.missLimit(run) then R.finish(self,false);return end
         run.current=index
         if run.endless then
             run.cardIndex=run.cardIndex+1
@@ -270,8 +275,14 @@ local function runCards(self)
         local entry
         if run.overtime then entry=staged.nextEndless(run) else entry=run.cards[first] end
         local unit=prepare(entry)
+        if config.affixes then
+            local number=run.overtime and 7 or staged.position(index)
+            task.Wait(affixes.begin(run,number))
+            affixes.activate(run)
+            staged.announce(run)
+        end
         -- 单 Boss 只保留首战入场；后续战在上一位死亡后立即创建。双 Boss 节奏不变。
-        if index==1 or config.width==2 then task.Wait(45) end
+        if index==1 and not config.affixes or config.width==2 then task.Wait(45) end
         local active,owners={},{}
         if config.width==2 then
             for side=1,2 do
@@ -297,10 +308,13 @@ local function runCards(self)
         run.card_title=nil
         local cleared=config.progression and not run.overtime and index==count
         if cleared then run.cleared=true;run.completed=index end
-        if misses()>=R.MISS_LIMIT then R.finish(self,false);return end
+        if misses()>=R.missLimit(run) then R.finish(self,false);return end
         run.completed=index
         if lstg.SystemLog then lstg.SystemLog('BOSSRUSH_ROGUE: cleared '..index..((run.endless or run.overtime) and '' or '/'..count)..' '..entry.key) end
+        local lifeRewards=config.affixes and affixes.lifeRewards(run) or 0
+        if config.affixes then affixes.clear(run) end
         encounter.stop(self)
+        for reward=1,lifeRewards do affixes.awardLife(run,(reward-(lifeRewards+1)/2)*32) end
         if cleared then
             staged.beginChoice(run)
             local choice=run.endless_choice
@@ -333,9 +347,11 @@ local function register(variant,config)
         if config.progression then cards=R.drawStages(lstg.var.ran_seed,filters)
         else cards=R.draw(lstg.var.ran_seed,config.width,filters,endless) end
         lstg.var.rogue_run={mode=variant,seed=lstg.var.ran_seed,filters=filters,total=config.count or R.COUNT,
-            cards=cards,current=0,completed=0,enhanced=filters.rules.enhanced,
+            cards=cards,current=0,completed=0,enhanced=not config.affixes and filters.rules.enhanced,
             cleared=false,extend_unlocked=lstg.var.rogue_extend_unlocked==true,
             endless=endless,cycle=1,cardIndex=0}
+        affixes.clear()
+        if config.affixes then lstg.var.rogue_run.extra_lives=0;self.AllowMissCount=R.MISS_LIMIT-1 end
         if GameHPScale then GameHPScale.init(lstg.var.rogue_run) end
         -- 曲库取本模式四作的全部原有配乐，不因只选某一Boss而退化成单曲循环。
         local musicFilters=R.defaultFilters();musicFilters.cards.survival=true;musicFilters.encounters.road=true
@@ -352,11 +368,12 @@ local function register(variant,config)
     function battle:frame()
         encounter.frame(self.timer)
         staged.frame(lstg.var.rogue_run)
+        affixes.frame(lstg.var.rogue_run)
         titles.frame(lstg.var.rogue_run)
         if GameHPScale then GameHPScale.frame() end
         releaseChainGhosts(self)
         if self.rogue_finished then stage.group.frame(self);return end
-        if misses()>=R.MISS_LIMIT then R.finish(self,false);return end
+        if misses()>=R.missLimit() then R.finish(self,false);return end
         stage.group.frame(self)
     end
     function battle:render()
@@ -364,6 +381,7 @@ local function register(variant,config)
     end
     function battle:del()
         staged.clearChoice(lstg.var.rogue_run)
+        affixes.clear(lstg.var.rogue_run)
         encounter.stop(self)
         encounter.release()
         rogueMusic.stop(self)
@@ -420,7 +438,7 @@ function panel:render()
     local run=lstg.var.rogue_run
     if not run then return end
     if AndroidPortrait and AndroidPortrait.enabled() then
-        AndroidPortrait.roguePanel(run);staged.render(run);titles.render(run);return
+        AndroidPortrait.roguePanel(run);staged.render(run);titles.render(run);affixes.render(run);return
     end
     local previous=lstg.viewmode
     SetViewMode('ui')
@@ -432,10 +450,12 @@ function panel:render()
     if GameHPScale then GameHPScale.render(lstg.world.scrl/2,165) end
     staged.render(run)
     titles.render(run)
+    affixes.render(run)
     if previous then SetViewMode(previous) end
 end
 register('single',R.modes.single)
 register('staged',R.modes.staged)
+register('affixed',R.modes.affixed)
 register('dual',R.modes.dual)
 register('chain',R.modes.chain)
 RogueTen=R

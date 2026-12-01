@@ -1,0 +1,122 @@
+-- 词条抽取、演出边界和真实HP/伤害入口；不访问玩家数据。
+local n=0
+local function check(v,label) assert(v,label);n=n+1 end
+local function near(a,b) return math.abs(a-b)<1e-6 end
+local function roll(value) return {Int=function(_,a,b) assert(value>=a and value<=b);return value end} end
+Rand=function()
+    local g={x=1}
+    function g:Seed(x) self.x=x%2147483646+1 end
+    function g:Int(a,b) self.x=self.x*48271%2147483647;return a+math.floor(self.x/2147483647*(b-a+1)) end
+    return g
+end
+lstg={var={__hp_scale_version=1,__drops_version=9},tmpvar={}}
+stage={current_stage={stage_name='RogueAffixed@RogueAffixed',group={_name='RogueAffixed'},AllowMissCount=9}}
+screen={width=960,height=540}
+GROUP={ENEMY=2,NONTJT=6,ENEMY_BULLET=5,ENEMY_BULLET2=12,INDES=7,LASER=10}
+IsValid=function(o) return o and not o.deleted end
+Class=function(base,methods,sort)
+    local c=setmetatable(methods or {},{__index=base})
+    if sort then for i,key in ipairs({'init','del','frame','render','colli','kill'})do c[i]=c[key] end end
+    return c
+end
+local objects={}
+New=function(class,...)
+    local o=setmetatable({group=2,class=class},{__index=class});if class.init then class.init(o,...) end
+    objects[#objects+1]=o;return o
+end
+ObjList=function(group)
+    local i=0
+    return function() repeat i=i+1 until not objects[i] or objects[i].group==group
+        if objects[i] then return i,objects[i] end end
+end
+item={init=function(o,x,y,style) o.x,o.y,o.style,o.group=x,y,style,4 end}
+PlaySound=function() end
+GameQuiz={clearSelection=function() end}
+local H=dofile('THlib/rogue_hp.lua')
+local A=dofile('mod/rogue_affixes.lua')
+local D=dofile('THlib/drops.lua')
+local run={mode='affixed',seed=513,current=1,enhanced=false,extra_lives=0}
+lstg.var.rogue_run=run;D.reset();H.init(run)
+for _,test in ipairs({{1,1,1,0,false},{2,1,1,1,false},{2,2,1,0,false},{3,1,1,1,false},
+    {4,1,1,2,false},{4,2,1,1,false},{5,1,1,2,false},{6,1,0,2,true},{6,10,0,2,false},
+    {7,1,0,3,true},{7,4,0,3,false}}) do
+    local p,m,c=A.counts(test[1],roll(test[2]))
+    check(p==test[3] and m==test[4] and c==test[5],'各Stage数量及概率分支')
+end
+for seed=1,100 do for number=1,7 do
+    local a=A.draw(seed,19,number);local b=A.draw(seed,19,number)
+    check(table.concat(a,',')==table.concat(b,','),'词条同种子可重建')
+    check(#a>=1 and #a<=4,'每阶段最多四个词条')
+    local seen={}
+    for _,id in ipairs(a) do
+        local key=A.terms[id].axis or id
+        check(not seen[key],'没有重复或相反词条');seen[key]=true
+    end
+end end
+for count=1,4 do
+    local s={rows={'bullet_slow','player_fast','hp_less','immortal'},age=0}
+    for i=4,count+1,-1 do s.rows[i]=nil end
+    s.duration=(count-1)*30+12+60+24
+    local rows=A.layout(s);check(rows[1].alpha==0,'入场从透明开始')
+    for i=1,count do
+        s.age=(i-1)*30;rows=A.layout(s);check(rows[i].alpha==0,'每0.5秒开始下一词条')
+        s.age=s.age+12;rows=A.layout(s);check(rows[i].alpha==255,'词条渐显完成')
+    end
+    s.age=(count-1)*30+12+60;rows=A.layout(s)
+    for _,r in ipairs(rows) do check(r.alpha==255,'全部入场后完整停留一秒') end
+    s.age=s.duration-12;rows=A.layout(s)
+    for _,r in ipairs(rows) do check(near(r.alpha,127.5),'所有词条同步渐隐') end
+    s.age=s.duration;check(A.layout(s)[1].alpha==0,'最后全透明')
+    screen.width,screen.height=540,1200
+    rows=A.layout(s);check(rows[1].x==270 and rows[1].y>0 and rows[#rows].y<1200,'竖屏使用屏幕中央')
+    screen.width,screen.height=960,540
+end
+A.begin(run,1);check(not run.affixes.active and A.bulletRate==1,'演出期间不提前生效')
+run.affixes.rows={'bullet_fast','player_slow','hp_more','power_less'};A.activate(run)
+check(A.bulletRate==1.2 and A.playerRate==.8 and A.hpRate==1.2 and A.powerRate==.8,'倍率均为阶段最终值')
+H.enter(1);H.enter(38);check(H.factor()==1,'本模式不累计敌方强化')
+check(near(H.targetFactor(),1.2) and D.bombPower()==1,'血量词条独立于Bomb伤害倍率')
+check(near(D.power(player),.8) and near(D.damage(10),8),'普通火力词条应用一次')
+check(not D.award({is_combat=true,current_card={}}),'不掉落常规强化')
+local target=New({init=function(o) o.hp,o.maxhp=100,100 end})
+check(near(target.hp,120),'宿主敌机HP倍率应用一次')
+H.verify(target);check(near(target.hp,120),'每帧验证不再次乘血')
+run.source_hp,run.source_damage=true,1
+local sourceClass={take_damage=function(o,dmg) o.hp=o.hp-dmg end,init=function(o) o.hp,o.maxhp=100,100 end}
+local b=New(sourceClass);b.IsBoss=true
+sourceClass.take_damage(b,12);check(near(b.hp,90),'原作单位HP以逆伤害等效缩放')
+run.affixes.rows={'immortal'};A.activate(run)
+sourceClass.take_damage(b,20);check(near(b.hp,90),'不死Boss不受伤')
+local minion=New(sourceClass);sourceClass.take_damage(minion,20)
+check(near(minion.hp,80),'不死阶段使魔仍受伤')
+run.source_hp=false
+local p={death=0};run.affixes.rows={'player_fast'};A.activate(run)
+local dx,dy=A.playerMotion(p,4,0);check(near(dx,4.8) and dy==0,'键盘移动最终乘一次')
+p._touch_movement_used=true;dx=A.playerMotion(p,4.8,0);check(near(dx,4.8),'触控目标不重复缩放')
+p._touch_movement_used=nil;run.affixes.rows={'slippery'};A.activate(run)
+for _=1,10 do dx=A.playerMotion(p,4,0) end
+local before=dx;dx=A.playerMotion(p,0,0);check(dx>0 and dx<before,'松开方向仍保留衰减惯性')
+p.lock=true;A.playerMotion(p,0,0);check(not p._affix_slide,'锁定清除惯性')
+objects={};run.affixes.rows={'bullet_fast'};A.activate(run)
+local o={group=5,x=0,y=0,vx=2,vy=-3,ax=0,ay=0};objects[1]=o
+A.beforeObjects();o.x,o.y=2,-3
+local newborn={group=5,x=12,y=0,vx=2,vy=0,ax=0,ay=0};objects[2]=newborn
+A.afterObjects()
+check(near(o.x,2.4) and near(o.y,-3.6) and o.vx==2,'引擎最终位移乘1.2，不累计速度字段')
+check(near(newborn.x,12.4),'同帧出生弹也应用倍率')
+A.beforeObjects();local x,y=o.x,o.y;A.afterObjects();check(o.x==x and o.y==y,'冻结且未积分的旧弹保持原地')
+A.addLife(run);check(run.extra_lives==1 and stage.current_stage.AllowMissCount==10,'多一残机而不篡改死亡次数')
+A.awardLife(run);local drop=objects[#objects]
+check(drop.class[1]==drop.class.init,'运行中创建的奖励类立即登记引擎初始化回调')
+check(drop.style==7,'使用残机道具贴图');drop:collect();drop:collect()
+check(run.extra_lives==2,'实际拾取只增加一次残机')
+A.clear(run);check(not run.affixes and A.bulletRate==1 and A.hpRate==1 and A.powerRate==1 and not A.immortal,'清卡恢复全部效果')
+GROUP.GHOST=0;hinter={};kill_timer={};hinter_bonus={};kill_timer2={};card_percent={}
+object={RawDel=function(o)o.deleted=true end}
+local bonus={class=hinter,group=0,img='hint.bonusfail'}
+local clock={class=kill_timer,group=0};local background={class={},group=0}
+local lifeHint={class=hinter,group=0,img='hint.extend'}
+objects={bonus,clock,background,lifeHint};A.begin(run,2)
+check(bonus.deleted and clock.deleted and bonus.hide,'词条演出清除重叠的上卡结算提示')
+check(not background.deleted and not lifeHint.deleted,'不清除背景或其他提示')
+print('词条模式检查通过：'..n..'项')

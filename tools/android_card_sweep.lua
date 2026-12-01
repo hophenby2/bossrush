@@ -86,10 +86,36 @@ function T.start(mode)
     end
     if config.challenge then
         entries={{data={ordinal=1,id=0,source='CHALLENGE',title='挑战模式38张完整路线／持续中间强化',parts=38}}}
+        if config.challenge_variant=='affixed' then entries[1].data.title='挑战模式2完整路线／阶段词条' end
+        if (config.challenge_limit or 38)<38 then
+            entries[1].data.parts=config.challenge_limit
+            entries[1].data.title=(config.challenge_variant=='affixed' and '挑战模式2' or '挑战模式')..'正式路线前'..config.challenge_limit..'张'
+        end
     end
     write('User/card-sweep-manifest.json',manifest)
     local index=(config.start or 1)-1
     local current,entry,phase,age,seen,done,displayMode=nil,nil,'menu',0,false,false,'accelerated'
+    if config.challenge_variant=='affixed' then
+        local immune=RogueAffixes.invulnerable
+        RogueAffixes.invulnerable=function(o)
+            local result=immune(o)
+            if result and current then current.immortal_blocks=(current.immortal_blocks or 0)+1 end
+            return result
+        end
+        if config.affix_scenarios then
+            local plans={
+                {'black_bullets','delay_barrier','laser_array','reverse_x'},
+                {'poor_visibility','bomb_seal','gravity','slow_only'},
+                {'extend','antigravity','fast_only','reverse_y'},
+                {'player_fast'},
+            }
+            local draw=RogueAffixes.draw
+            RogueAffixes.draw=function(seed,index,number,entry)
+                return plans[index] and {unpack(plans[index])} or draw(seed,index,number,entry)
+            end
+            entries[1].data.title='挑战模式2四个固定效果场景（不验证随机分布）'
+        end
+    end
     local steps=0;local startedAt=clock();local frame,render=FrameFunc,RenderFunc
     local timeline=config.timeline and assert(io.open('User/card-sweep-timeline.jsonl','wb'))
     if timeline then timeline:setvbuf('full',262144) end
@@ -255,6 +281,14 @@ function T.start(mode)
         out.completed=run and run.completed
         out.power=IsValid(player) and GameDrops.power(player) or nil
         out.hp_factor=GameHPScale and GameHPScale.factor()
+        if run and run.mode=='affixed' then
+            out.extra_lives=run.extra_lives
+            local a=run.affixes
+            if a then out.affixes={rows={unpack(a.rows)},age=a.age,active=a.active,calamity=a.calamity,
+                bullet=RogueAffixes.bulletRate,player=RogueAffixes.playerRate,power=RogueAffixes.powerRate,hp=RogueAffixes.hpRate,
+                gravity=RogueAffixes.gravityRate,focus=RogueAffixes.focus,reverse=RogueAffixes.reverse,bomb_seal=RogueAffixes.bomb_seal,
+                barrier=a.barrier and {x=a.barrier.x,y=a.barrier.y,half=a.barrier.half}} end
+        end
         if lstg.AndroidDrawCounts then out.draws,out.vertices=lstg.AndroidDrawCounts() end
         if lstg.AndroidBatchProfile then out.sprite_batches=lstg.AndroidBatchProfile(config.timeline==true) end
         -- counts按120帧取样；900帧条件会漏掉1500等密集阶段，逐窗口保留轨迹证据。
@@ -312,6 +346,16 @@ function T.start(mode)
                 if found then break end
             end
             assert(found,'正式挑战路线种子搜索未找到目标卡')
+        end
+        if config.challenge_calamities then
+            local found=false
+            for candidate=caseSeed,caseSeed+1000 do
+                local routeSeed=((candidate%65536)*877)%65536
+                local kinds={}
+                for i=30,38 do for _,id in ipairs(RogueAffixes.draw(routeSeed,i,6)) do kinds[id]=true end end
+                if kinds.slippery and kinds.immortal then caseSeed=candidate;found=true;break end
+            end
+            assert(found,'未找到同时包含两种灾厄的正式路线种子')
         end
         current={position=index,card=entry.data,probe_version=2,probe_sha256=probeHash,
             started_s=clock(),stats={},windows={},bombs={},accelerated_steps=0,normal_steps=0}
@@ -371,12 +415,13 @@ function T.start(mode)
         if lstg.AndroidTextProfile then lstg.AndroidTextProfile(config.text_profile==true) end
         if timeline then current.initial_resources=resourceCounts() end
         lstg.AndroidDrawStats()
-        lstg.var.player_name,lstg.var.rep_player='reimu_player','Reimu'
+        local marisa=config.player=='marisa'
+        lstg.var.player_name,lstg.var.rep_player=marisa and 'marisa_player' or 'reimu_player',marisa and 'Marisa' or 'Reimu'
         lstg.var.current_system='';lstg.var.timeslow=1
         local useRogue=config.challenge or entry.random and config.entry~='practice'
         if config.challenge then
             RogueTen.draw=draw
-            assert(RogueTen.start('staged',filters))
+            assert(RogueTen.start(config.challenge_variant or 'staged',filters))
         elseif useRogue then
             RogueTen.draw=function() return {entry.random} end
             assert(RogueTen.start('single',filters))
@@ -385,7 +430,7 @@ function T.start(mode)
             lstg.var.sc_group={entry.data.level,entry.data.index}
             assert(stage.group.PracticeStart('Spell Practice@Spell Practice',true,'project:reimu_player')~=false)
         end
-        current.entry_mode=config.challenge and 'RogueTwo@RogueTwo' or useRogue and 'RogueTen@RogueTen' or 'Spell Practice@Spell Practice'
+        current.entry_mode=config.challenge and RogueTen.modes[config.challenge_variant or 'staged'].battle or useRogue and 'RogueTen@RogueTen' or 'Spell Practice@Spell Practice'
         phase='battle';event({event='begin',card=entry.data,entry_mode=current.entry_mode})
     end
     local function take(name,value)
@@ -416,15 +461,31 @@ function T.start(mode)
                 lstg.var.cheat=cheat -- 正式stage.group.frame每帧从此处恢复调试开关。
                 if not cheat then player.protect=600 end
                 if config.challenge then
+                    local run=lstg.var.rogue_run
                     local state=lstg.var.upgrades
                     local reward=state and state.active
                     if reward and not reward.picks[1] then player.x=0;player.y=GameDrops.rowY(reward)
-                    else player.x,player.y=0,-176 end
+                    elseif not (run and run.mode=='affixed' and (RogueAffixes.slippery or config.affix_scenarios
+                        and (RogueAffixes.reverse or RogueAffixes.gravityRate~=0))) then player.x,player.y=0,-176 end
+                end
+                keys[setting.keys.right]=nil
+                if current.slip_start and RogueAffixes.slippery then
+                    local elapsed=age-current.slip_start
+                    keys[setting.keys.right]=elapsed>=60 and elapsed<90 or nil
+                end
+                if config.affix_scenarios and RogueAffixes.reverse=='x' and current.motion_start then
+                    local elapsed=age-current.motion_start;keys[setting.keys.right]=elapsed>=60 and elapsed<90 or nil
+                end
+                if config.affix_scenarios then
+                    local run=lstg.var.rogue_run
+                    if run.current>=2 and run.affixes and (run.affixes.combatAge or 0)>180 then player.x,player.y=0,-176 end
                 end
                 keys[setting.keys.shoot]=config.shoot~=false
                 keys[setting.keys.slow]=age%480<240
                 -- 库存、恢复和释放条件沿用实际系统，不注入雷。
-                if age% (config.bomb_interval or 900)==0 then
+                local run=lstg.var.rogue_run
+                local bombAttempt=config.affix_scenarios and run.current==2 and run.affixes and run.affixes.combatAge==90
+                if bombAttempt or not config.affix_scenarios and age%(config.bomb_interval or 900)==0 then
                     local before=GameDrops.bombState(player)
                     local fired=GameDrops.bombInput(player,{spell=true},{spell=false})
                     if fired then current.last_bomb_age=age end
@@ -434,9 +495,9 @@ function T.start(mode)
             local b=_boss and IsValid(_boss) and _boss
             if b and b.current_card then seen=true end
             if age>(config.watchdog_frames or (config.challenge and 60*3600 or 60*600)) then complete('watchdog','超过诊断逻辑时限，未按固定帧数强杀');return end
-            if current.entry_mode=='RogueTen@RogueTen' or current.entry_mode=='RogueTwo@RogueTwo' then
+            if current.entry_mode=='RogueTen@RogueTen' or current.entry_mode=='RogueTwo@RogueTwo' or current.entry_mode=='RogueAffixed@RogueAffixed' then
                 local run=lstg.var.rogue_run
-                if run and run.completed>=(config.challenge and 38 or 1) then complete('completed');return end
+                if run and run.completed>=(config.challenge and (config.challenge_limit or 38) or 1) then complete('completed');return end
             elseif seen and (ext.pop_pause_menu or not ext.pause_menu:IsKilled())
                 and not (_boss and IsValid(_boss)) then complete('completed');return end
         end
@@ -448,6 +509,43 @@ function T.start(mode)
         take('logic',ms);for k,v in pairs(buckets) do take(k,v) end
         if current then
             local run=lstg.var.rogue_run
+            if run and run.mode=='affixed' and run.affixes and run.affixes.active and current.last_affix~=run.current then
+                current.last_affix=run.current;current.affix_history=current.affix_history or {}
+                current.affix_history[#current.affix_history+1]={index=run.current,age=age,rows={unpack(run.affixes.rows)},
+                    calamity=run.affixes.calamity,state=counts()}
+                current.slip_start=RogueAffixes.slippery and age or nil
+                current.motion_start=age
+            end
+            if config.affix_scenarios and run and run.affixes and run.affixes.active then
+                local t=run.affixes.combatAge
+                if t==20 or t==40 or t==90 or t==100 or t==110 then
+                    current.motion_trace=current.motion_trace or {}
+                    current.motion_trace[#current.motion_trace+1]={index=run.current,t=t,x=player.x,y=player.y,slow=player.slow}
+                end
+                if t==180 then
+                    if not plus.DirectoryExists('snapshot')then plus.CreateDirectory('snapshot')end
+                    Snapshot('snapshot/affix-effect-'..run.current..'.png')
+                end
+            end
+            if run and run.mode=='affixed' and run.affixes and not run.affixes.active then
+                local a=run.affixes
+                if a.age==(#a.rows-1)*30+15 then
+                    local kind=a.calamity and 'calamity' or #a.rows>1 and 'negative' or 'positive'
+                    current.affix_snapshots=current.affix_snapshots or {}
+                    if not current.affix_snapshots[kind] then
+                        current.affix_snapshots[kind]=true
+                        if not plus.DirectoryExists('snapshot') then plus.CreateDirectory('snapshot') end
+                        Snapshot('snapshot/affixes-'..kind..'.png')
+                    end
+                end
+            end
+            if current.slip_start then
+                local elapsed=age-current.slip_start
+                if elapsed==90 or elapsed==100 or elapsed==110 then
+                    current.slip_trace=current.slip_trace or {}
+                    current.slip_trace[#current.slip_trace+1]={index=run.current,elapsed=elapsed,x=player.x,y=player.y}
+                end
+            end
             if timeline and config.challenge and run and run.current and run.encounter and not run.preparing and current.last_resource_card~=run.current then
                 current.last_resource_card=run.current
                 current.resource_history=current.resource_history or {}
@@ -487,6 +585,8 @@ function T.start(mode)
         return quit
     end
     local function normalAge()
+        local run=lstg.var.rogue_run
+        if config.challenge_variant=='affixed' and run and run.affixes and not run.affixes.active then return true end
         return not current or config.speed==1 or age<(config.normal_entry_frames or 24)
             or (age+450)%900<(config.normal_frames or 36) or age%900<(config.normal_bomb_frames or 18)
     end

@@ -31,9 +31,10 @@ function H.wrapSourceClass(class)
         local fn=class[key]
         if fn and wrapped[class][key]~=fn then
             local wrapper=function(o,dmg,...)
+                if RogueAffixes and RogueAffixes.invulnerable(o) then return end
                 if not o._hp_growth_source or damageDepth>0 or not H.enabled() then return fn(o,dmg,...) end
                 damageDepth=damageDepth+1
-                local ok,result=pcall(fn,o,dmg*(o._hp_growth_source_rate or 1)/H.factor(o),...)
+                local ok,result=pcall(fn,o,dmg*(o._hp_growth_source_rate or 1)/H.targetFactor(o),...)
                 damageDepth=damageDepth-1
                 if not ok then error(result,0) end
                 return result
@@ -49,6 +50,9 @@ end
 function H.factor(o)
     local s=state()
     return s and (o and o._hp_growth_factor or s.total) or 1
+end
+function H.targetFactor(o)
+    return H.factor(o)*(RogueAffixes and RogueAffixes.hpRate or 1)
 end
 function H.enter(index)
     -- 只停止累乘；保留基础倍率1的状态，供新作伤害单位换算和共享血槽使用。
@@ -143,7 +147,8 @@ function H.health(o,maxhp,hp)
     end
     local card=o.current_card
     if card and (card.is_combat==false or card.t1==card.t3) then return maxhp,hp end
-    local factor=H.factor(o);o._hp_growth_factor=factor
+    o._hp_growth_factor=H.factor(o)
+    local factor=H.targetFactor(o)
     o._hp_growth_last=maxhp*factor
     return maxhp*factor,hp*factor
 end

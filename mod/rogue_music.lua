@@ -9,8 +9,8 @@ function M.ownsPlayback()
     local s=state()
     local run=lstg.var.rogue_run
     local scene=stage.current_stage
-    return s and s.active and run.mode=='staged' and not run.finished
-        and scene and scene.stage_name=='RogueTwo@RogueTwo' and not scene.rogue_finished
+    return s and s.active and (run.mode=='staged' or run.mode=='affixed') and not run.finished
+        and scene and (scene.stage_name=='RogueTwo@RogueTwo' or scene.stage_name=='RogueAffixed@RogueAffixed') and not scene.rogue_finished
 end
 function M.keepTrack(id)
     return M.ownsPlayback() and state().current==id
@@ -48,7 +48,7 @@ function M.start(scene,id)
     for i,track in ipairs(s.remaining) do
         if track==id then table.remove(s.remaining,i);play(scene,s,id);return true end
     end
-    if lstg.var.rogue_run.mode=='staged' and musicList[id] and musicList[id][1]>0 then
+    if (lstg.var.rogue_run.mode=='staged' or lstg.var.rogue_run.mode=='affixed') and musicList[id] and musicList[id][1]>0 then
         -- 首战可以来自新作；播过的首曲同样加入后续曲袋，且本轮不重复抽到。
         s.tracks[#s.tracks+1]=id
         play(scene,s,id)

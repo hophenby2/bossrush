@@ -184,7 +184,10 @@ function I.touch(id, x, y, event)
             I.pauseTap = old
         end
         I.touches[id] = nil
-        if I.movementId == id then I.movementId = nil end
+        if I.movementId == id then
+            I.movementId = nil
+            if RogueAffixes and RogueAffixes.slippery then I.targetX,I.targetY=nil,nil end
+        end
     else
         local t = I.touches[id]
         if not t then
@@ -255,10 +258,13 @@ function I.touch(id, x, y, event)
             local sx = (w.r-w.l)/(w.scrr-w.scrl)/(offset.hscale or 1)
             local sy = (w.t-w.b)/(w.scrt-w.scrb)/(offset.vscale or 1)
             local rate=TouchInputTimeScale and TouchInputTimeScale(player) or 1
+            local mx,my=(x-t.x)*sx,(y-t.y)*sy
+            if RogueAffixes and RogueAffixes.touchDelta then mx,my=RogueAffixes.touchDelta(mx,my)
+            else local gain=RogueAffixes and RogueAffixes.playerRate or 1;mx,my=mx*gain,my*gain end
             if rate==0 then t.targetX,t.targetY=player.x,player.y
             else
-                t.targetX = math.max(w.pl+8, math.min(w.pr-8, t.targetX+(x-t.x)*sx*rate))
-                t.targetY = math.max(w.pb+16, math.min(w.pt-32, t.targetY+(y-t.y)*sy*rate))
+                t.targetX = math.max(w.pl+8, math.min(w.pr-8, t.targetX+mx*rate))
+                t.targetY = math.max(w.pb+16, math.min(w.pt-32, t.targetY+my*rate))
             end
         elseif not t.button and not t.drag and not t.ignored then
             if not t.spellMenu or math.abs(x-t.startX)<=math.abs(y-t.startY)*1.3 then
@@ -362,6 +368,8 @@ function I.render()
     for _, b in ipairs(activeButtons(menuMode)) do
         local active
         if b.cheat then active=cheat==true else active=GetKeyState(buttonKey(b)) end
+        if b.action=='slow' and RogueAffixes and RogueAffixes.focus~=nil then active=RogueAffixes.focus end
+        if b.action=='spell' and RogueAffixes and RogueAffixes.bomb_seal then active=false end
         local stateful=b.cheat or b.action=='slow'
         if b==portraitSlow or b==portraitBomb then
             AndroidPortrait.drawSlowButton(b,active)

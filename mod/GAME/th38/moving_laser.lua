@@ -29,7 +29,7 @@ function M.shrink(s)
     return true
 end
 function M.step(s)
-    local speed=s.speed*.01
+    local speed=s.speed*.01*(RogueAffixes and RogueAffixes.bulletRate or 1)
     shift(s,speed)
     s.rotation=M.direction(s)
     s.lineWidth=s.width*.5

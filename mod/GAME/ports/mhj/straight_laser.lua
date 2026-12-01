@@ -9,6 +9,7 @@ return function(R,interpolate,options)
                f32(f32(f32(s.yscale or 1)*f32(speed))*f32(math.sin(a)))
     end
     return function(s)
+        local rate=RogueAffixes and RogueAffixes.bulletRate or 1
         local alive=s.age<=s.life and not s.dis
         local ray=s.Ray==true or s.Ray=='Ray'
         if alive then
@@ -20,7 +21,7 @@ return function(R,interpolate,options)
                 local mx,my=s.mx,s.my
                 if mx==nil or s.sonmotion_dirty then mx,my=velocity(s,s.sonspeed,s.sonspeedd) end
                 s.head=my~=0 and f32(f32(f32(pi/2)-f32(math.atan(f32(mx/my)))+(my<0 and pi or 0))*degrees) or (mx<0 and 180 or 0)
-                if s.rlongs<s.longs and not s.alreadyLong then s.rlongs=f32(s.rlongs+s.sonspeed) end
+                if s.rlongs<s.longs and not s.alreadyLong then s.rlongs=f32(s.rlongs+s.sonspeed*rate) end
                 if s.rlongs>=s.longs then s.alreadyLong=true end
             end
             if ray or s.alreadyLong then
@@ -29,15 +30,15 @@ return function(R,interpolate,options)
                 if s.ax==nil or s.sonaccel_dirty then s.ax,s.ay=velocity(s,s.sonaspeed,s.sonaspeedd);s.sonaccel_dirty=false end
                 local scale=f32(s.controller.slow or 1)
                 s.mx=f32(s.mx+f32(s.ax*scale));s.my=f32(s.my+f32(s.ay*scale))
-                s.fx=f32(s.fx+f32(s.mx*scale));s.fy=f32(s.fy+f32(s.my*scale))
+                s.fx=f32(s.fx+f32(s.mx*scale)*rate);s.fy=f32(s.fy+f32(s.my*scale)*rate)
             end
         else
             if not ray then
                 if s.mx==nil then s.mx,s.my=velocity(s,s.sonspeed,s.sonspeedd) end
                 if s.ax==nil then s.ax,s.ay=velocity(s,s.sonaspeed,s.sonaspeedd) end
                 s.mx=f32(s.mx+s.ax);s.my=f32(s.my+s.ay)
-                s.fx=f32(s.fx+s.mx);s.fy=f32(s.fy+s.my)
-                s.rlongs=math.max(0,f32(s.rlongs-s.sonspeed))
+                s.fx=f32(s.fx+s.mx*rate);s.fy=f32(s.fy+s.my*rate)
+                s.rlongs=math.max(0,f32(s.rlongs-s.sonspeed*rate))
             else s.head=s.sonspeedd end
             if options.fadeEventsFirst then interpolate(s) end
             s.wscale=math.max(0,f32(s.wscale-f32(f32(.1)*(s.rwscale or s.wscale))))

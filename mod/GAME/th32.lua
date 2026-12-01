@@ -775,7 +775,7 @@ class["原作直线激光"] = Class(laser, {
         if l.th06_owner.time_stopped then return end
         local t,state=l.th06_timer,l.th06_state
         local entered,remove_after=state,false
-        l.th06_endoff=l.th06_endoff+l.th06_speed
+        l.th06_endoff=l.th06_endoff+l.th06_speed*(RogueAffixes and RogueAffixes.bulletRate or 1)
         if l.th06_length<l.th06_endoff-l.th06_startoff then l.th06_startoff=l.th06_endoff-l.th06_length end
         l.th06_startoff=max(0,l.th06_startoff)
         local len=max(0,l.th06_endoff-l.th06_startoff)

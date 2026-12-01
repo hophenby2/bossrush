@@ -433,7 +433,9 @@ local function sonMotion(o,scale)
         o.sonaccel_dirty=false
     end
     o.mx=o.mx+o.ax*scale;o.my=o.my+o.ay*scale
-    return o.mx*scale,o.my*scale
+    local rate=RogueAffixes and RogueAffixes.bulletRate or 1
+    if RogueAffixes and RogueAffixes.barrier then rate=RogueAffixes.motionRate(o,(o.fx-481)*SCALE,(360-o.fy)*SCALE,o.kind=='laser') end
+    return o.mx*scale*rate,o.my*scale*rate
 end
 -- Lua模块缓存跨练习重试保留；动态切出的精灵也必须放全局池，避免关卡池清除后留下假缓存。
 local function globalResource(fn)

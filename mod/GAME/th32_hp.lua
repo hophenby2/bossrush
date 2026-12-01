@@ -13,7 +13,7 @@ function M.raw(o)
     return value
 end
 function M.unit(o,raw,spell)
-    local scale=factor(raw,spell)*(GameHPScale and GameHPScale.factor(o) or 1)
+    local scale=factor(raw,spell)*(GameHPScale and GameHPScale.targetFactor(o) or 1)
     o._th06_hp_scale,o._th06_hp_spell=scale,spell
     o.hp,o.maxhp=raw*scale,raw*scale
     if GameHPScale then GameHPScale.mark(o) end
@@ -21,7 +21,7 @@ end
 function M.main(o,entry,raw)
     local hp=entry and entry.hp or raw
     if SequenceResources and SequenceResources.enabled() then hp=entry and entry.raw or raw end
-    hp=hp*(GameHPScale and GameHPScale.factor(o) or 1)
+    hp=hp*(GameHPScale and GameHPScale.targetFactor(o) or 1)
     o._th06_hp_scale=raw>0 and hp/raw or 1
     o._th06_hp_spell=entry and entry.spell or false
     o.hp,o.maxhp=hp,hp
@@ -36,7 +36,7 @@ function M.spell(state,spell)
             -- 先还原剩余life，再按原始最大life选比例；切状态不能给残血单位回血。
             local raw=M.raw(o)
             local maximum=o.maxhp/(o._th06_hp_scale or 1)
-            local scale=factor(maximum,spell)*(GameHPScale and GameHPScale.factor(o) or 1)
+            local scale=factor(maximum,spell)*(GameHPScale and GameHPScale.targetFactor(o) or 1)
             o._th06_hp_scale,o._th06_hp_spell=scale,spell
             o.hp,o.maxhp=raw*scale,maximum*scale
             if GameHPScale then GameHPScale.mark(o) end

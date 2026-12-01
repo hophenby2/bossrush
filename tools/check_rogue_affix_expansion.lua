@@ -1,0 +1,141 @@
+-- 扩展词条：移动/输入、NMNB奖励、局部减速及效果对象的真实接口。
+local f=assert(io.open('tools/check_rogue_affixes.lua','rb'));local setup=f:read('*a');f:close()
+setup=setup:sub(1,assert(setup:find('for _,test in ipairs',1,true))-1)
+local checks=[=[
+GROUP.GHOST,GROUP.PLAYER_BULLET=0,3
+object={RawDel=function(o)o.deleted=true end}
+local seen={}
+for seed=1,1500 do
+    for _,id in ipairs(A.draw(seed,19,7))do seen[id]=true end
+    for _,id in ipairs(A.draw(seed,6,3,{level=29,cardId=468}))do check(id~='poor_visibility','原生夜盲卡不抽视野不良')end
+end
+for _,id in ipairs({'laser_array','poor_visibility','gravity','antigravity','extend','bomb_seal',
+    'delay_barrier','black_bullets','fast_only','slow_only','reverse_x','reverse_y','reverse_xy'})do
+    check(seen[id],'新增词条均可抽取：'..id)
+end
+for _,id in ipairs({352,466,467,468,469})do check(A.hasNightblind{level=29,cardId=id},'核对原生夜盲来源')end
+check(not A.hasNightblind{level=29,cardId=464},'不通过卡名中的黑暗字样误判夜盲')
+local function phase(rows)
+    A.begin(run,6);run.affixes.rows=rows;A.activate(run)
+end
+local p={x=0,y=0,death=0};player=p
+for _,test in ipairs({{'reverse_x',-4,3},{'reverse_y',4,-3},{'reverse_xy',-4,-3}})do
+    phase({test[1]});local x,y=A.playerMotion(p,4,3)
+    check(near(x,test[2])and near(y,test[3]),'键盘方向反转')
+    x,y=A.touchDelta(4,3);check(near(x,test[2])and near(y,test[3]),'拖动目标按同一轴反转')
+    p._touch_movement_used=true;x,y=A.playerMotion(p,x,y)
+    check(near(x,test[2])and near(y,test[3]),'拖动反转不重复应用');p._touch_movement_used=nil
+end
+phase({'gravity'});local _,y=A.playerMotion(p,0,0);check(near(y,-.15),'无输入也下移0.15')
+phase({'antigravity'});_,y=A.playerMotion(p,0,0);check(near(y,.1),'无输入也上移0.1')
+phase({'gravity','reverse_y'});_,y=A.playerMotion(p,0,4);check(near(y,-4.15),'反转输入不反转重力')
+p.lock=true;_,y=A.playerMotion(p,0,0);check(y==0,'控制锁期间不推离原位');p.lock=nil
+phase({'fast_only'});check(A.inputKey('slow',true)==false,'高速锁不能切低速')
+phase({'slow_only'});check(A.inputKey('slow',false)==true,'低速锁不能切高速')
+-- 执行正式按键事件入口，不能只检查查询函数。
+local input=assert(io.open('THlib/player/player_system.lua','rb'));local source=input:read('*a');input:close()
+local start=assert(source:find('function system:updateKeyState()',1,true))
+local finish=assert(source:find('function system:doKeyEvent',start,true))
+local System={};assert(loadstring('return function(system) '..source:sub(start,finish-1)..' end'))()(System)
+local inputState={player={key={slow=false,spell=true}},_keys={slow=true,spell=true},_keys_remove={},keyState={},keyStatePre={},doKeyEvent=function()end}
+System.updateKeyState(inputState);check(inputState.keyState.slow==true,'正式按键系统收到强制低速')
+phase({'fast_only','bomb_seal'});System.updateKeyState(inputState)
+check(not inputState.keyState.slow and not inputState.keyState.spell,'正式事件入口封印慢速和Bomb')
+local casts=0;lstg.system={castCharge4=function()casts=casts+1 end};D.reset()
+local before=D.bombState(p)
+check(not D.bombInput(p,{spell=true},{spell=false}) and D.bombState(p)==before and casts==0,'Bomb封印不消耗库存也不施放')
+phase({'extend'});check(A.lifeRewards(run)==1,'本卡NMNB奖励一残机')
+check(D.bombInput(p,{spell=true},{spell=false})and casts==1,'正常词条下Bomb仍可使用')
+check(A.lifeRewards(run)==0,'成功使用Bomb使extend失败')
+phase({'extend'});lstg.var.dead=1;check(A.lifeRewards(run)==0,'Miss使extend失败');lstg.var.dead=0
+phase({'extend','immortal'});run.affixes.calamity=true
+check(A.lifeRewards(run)==2,'灾厄奖励与NMNB奖励叠加')
+p.__deathbomb_pending=true;check(A.lifeRewards(run)==1,'待决死的命中不提前发NM奖励');p.__deathbomb_pending=nil
+phase({'delay_barrier','bullet_fast'});run.affixes.barrier={x=0,y=0,half=40};A.activate(run)
+local bullet={x=0,y=0,group=GROUP.ENEMY_BULLET}
+check(near(A.motionRate(bullet),.6),'结界内敌弹0.5与全局1.2相乘')
+check(near(A.motionRate(bullet,60,0),1.2),'离开结界立即恢复速度')
+check(near(A.motionRate({x=0,y=0,IsLaser=true,group=GROUP.ENEMY_BULLET}),1.2),'曲激光不受局部半速影响')
+check(near(A.motionRate({x=0,y=0,group=GROUP.PLAYER_BULLET}),.5),'自机弹也受局部半速影响，但不套敌弹加速')
+local b={x=190,y=220,vx=1,vy=1,half=50};local w={l=-192,r=192,b=-224,t=224}
+for age=1,2000 do A.effects.barrierStep(b,w,age)
+    check(b.x-b.half>=w.l-1e-6 and b.x+b.half<=w.r+1e-6 and b.y-b.half>=w.b-1e-6 and b.y+b.half<=w.t+1e-6,'结界缩放与反弹均留在场地')
+end
+-- 激光实际帧回调：60帧预警、12帧展开，150帧回收。
+laser={init=function(o,index,x,y,rot,l1,l2,l3,width)o.x,o.y,o.rot,o.w0,o.group,o.IsLaser=x,y,rot,width,GROUP.LASER,true end,frame=function()end}
+cos=function(x)return math.cos(math.rad(x))end;sin=function(x)return math.sin(math.rad(x))end
+lstg.world=w;w.scrl,w.scrr,w.scrb,w.scrt=100,500,50,500
+objects={};phase({'laser_array'});run.affixes.combatAge=1;A.effects.spawnLaser(run,run.affixes)
+local l=objects[#objects];check(l._affix_laser and l.class[1] and l.class[3],'运行中创建的激光回调立即可用')
+for t=0,149 do l.timer=t;l.class.frame(l)
+    check(l.colli==(t>=72 and t<135),'预警和退场阶段不能碰撞')
+end
+l.timer=150;l.class.frame(l);check(l.deleted,'激光不会无限累积')
+-- 用正式捕获边界执行图层序列，验证黑化只捕获弹体、不覆盖Boss/自机/UI。
+GetResourceStatus=function()return 'global'end;SetResourceStatus=function()end
+CreateRenderTarget=function()end;LoadFX=function()end;Color=function(...)return {...}end
+SetViewMode=function(mode)lstg.viewmode=mode end;SetRenderRect=function()end
+local stack,posts,used={}, {},{}
+PushRenderTarget=function(name)check(not used[name],'同一帧不重复使用同一目标');used[name]=true;stack[#stack+1]=name end
+PopRenderTarget=function(name)check(stack[#stack]==name,'画面目标栈顺序正确');stack[#stack]=nil end
+RenderClear=function()end
+PostEffect=function(name,target,sampler,blend,constants)posts[#posts+1]={mode=constants[2][1],constants=constants}end
+RenderRect=function()end;SetImageState=function()end
+phase({'black_bullets'})
+local own={group=GROUP.PLAYER_BULLET,layer=-660}
+local bossBody={group=GROUP.ENEMY,layer=-600}
+local body={group=4,layer=-400}
+local enemyShot={group=GROUP.ENEMY_BULLET,layer=-200}
+local otherEffect={group=0,layer=-200}
+objects={own,bossBody,body,enemyShot,otherEffect}
+A.beforeDraw();local order={};for _,o in ipairs(objects)do order[#order+1]=o end
+table.sort(order,function(a,b)return a.layer<b.layer end)
+for _,o in ipairs(order)do
+    if o._affix_fence then o.class.render(o)
+    else check((#stack>0)==not not A.effects.isBullet(o),'保持对象图层顺序，仅弹体进入黑化目标')end
+end
+A.afterDraw();check(#stack==0 and #posts==2,'两个分离弹层分别合成且无栈残留')
+check(enemyShot.layer==-200 and bossBody.layer==-600,'绘制后还原临时图层，逻辑层不变')
+for _,p in ipairs(A.effects.fences)do check(p[1].hide and p[2].hide,'捕获边界仅在当前绘制中启用')end
+phase({'black_bullets'})
+objects={
+    {group=GROUP.ENEMY_BULLET,layer=-100.00002},
+    {group=0,layer=-100.00001},
+    {group=GROUP.ENEMY_BULLET,layer=-100},
+}
+used={};posts={};A.beforeDraw();order={};for _,o in ipairs(objects)do order[#order+1]=o end
+table.sort(order,function(a,b)return a.layer<b.layer end)
+for _,o in ipairs(order)do
+    if o._affix_fence then o.class.render(o)
+    else check((#stack>0)==not not A.effects.isBullet(o),'弹雾微小图层间距不造成捕获区间交错')end
+end
+A.afterDraw();check(#stack==0 and #posts==2,'微小图层场景正确合成并出栈')
+phase({'delay_barrier'});run.affixes.barrier={x=10,y=20,half=30};A.activate(run)
+lstg.worldoffset={centerx=5,centery=-7,hscale=1.2,vscale=.8,dx=3,dy=4}
+posts={};local region=A.beginWorld();A.endWorld(region)
+check(#stack==0 and #posts==1 and posts[1].mode==1,'完整场景只合成一次，避免RT顶点复用导致移位')
+local c=posts[1].constants[1]
+check(near(c[1],(100+(10-30-(5-480/2+3/1.2))/480*400)/960),'反色横坐标与世界相机一致')
+check(near(c[2],(50+(20-30-(-7-(448/1.2)/2+4/.8))/(448/1.2)*450)/540),'反色纵坐标与世界相机一致')
+-- 魔理沙连续激光与子机、本体同在自机render内；只捕获激光段。
+local mf=assert(io.open('THlib/player/marisa/marisa.lua','rb'));local ms=mf:read('*a');mf:close()
+local mstart=assert(ms:find('function marisa_player:render()',1,true))
+local mfinish=assert(ms:find('local bullets = {}',mstart,true))
+local beams=0;marisa_player={CreateLaser=function()
+    check(stack[#stack]=='rogue_affix_ink_player_laser','魔理沙连续激光进入单独黑化目标');beams=beams+1
+end}
+player_class={render=function()check(#stack==0,'魔理沙本体保持原色')end}
+Render=function(name)
+    if name=='marisa_support' then check(#stack==0,'魔理沙子机保持原色')
+    else check(stack[#stack]=='rogue_affix_ink_player_laser','激光光效随激光黑化')end
+end
+local drops=GameDrops;GameDrops={bulletScale=function()return 1 end}
+assert(loadstring(ms:sub(mstart,mfinish-1)))()
+used={};posts={};phase({'black_bullets'})
+marisa_player.render{sp={{0,0},{0,0},{0,0},{0,0}},timer=1,fire=1,nextshoot=0,hitting={},offset={100,100,100,100},bright={}}
+check(beams==4 and #stack==0 and #posts==1 and posts[1].mode==2,'四束激光只合成一次，无栈残留')
+GameDrops=drops
+A.clear(run);check(not A.bomb_seal and A.focus==nil and not A.barrier and not A.black_bullets and A.reverse==nil and A.gravityRate==0,'切卡恢复全部新增效果')
+print('扩展词条检查通过：'..n..'项')
+]=]
+assert(loadstring(setup..checks))()

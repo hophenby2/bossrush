@@ -158,6 +158,7 @@ local defaultFrameEvent = {
             if self.slowlock then
                 self.slow = 1
             end
+            if RogueAffixes and RogueAffixes.focus~=nil then self.slow=RogueAffixes.focus and 1 or 0 end
             if self.slow == 1 then
                 v = self.lspeed
             end
@@ -196,6 +197,7 @@ local defaultFrameEvent = {
                 if tx then dx,dy,rate=tx,ty,1 end
             end
             dx,dy=dx*rate,dy*rate
+            if RogueAffixes then dx,dy=RogueAffixes.playerMotion(self,dx,dy) end
             local w = lstg.world
             self.x = Forbid(self.x + dx, w.pl + 8, w.pr - 8)
             self.y = Forbid(self.y + dy, w.pb + 16, w.pt - 32)
@@ -494,6 +496,7 @@ function system:updateKeyState()
         --更新已注册按键状态并执行事件组
         self.keyStatePre[key] = self.keyState[key]
         self.keyState[key] = keyState[key] or false
+        if RogueAffixes then self.keyState[key]=RogueAffixes.inputKey(key,self.keyState[key]) end
         if self.keyState[key] then
             if self.keyStatePre[key] then
                 Do(self, key, "hold") --保持按住

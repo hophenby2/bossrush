@@ -241,7 +241,7 @@ function stg.Start(group,loadout,practice)
     -- 移动模式随关卡初态保存，录像与续玩不依赖之后的本机设置。
     lstg.var.__touch_unlimited=AndroidInput~=nil and setting.touchUnlimited==true
     lstg.var.__touch_always=AndroidInput~=nil and not BossRushDesktop
-    lstg.var.__hp_scale_version=(group._name=='RogueTen' or group._name=='RogueTwo' or group._name=='RogueDuo' or group._name=='RogueChain') and 1 or nil
+    lstg.var.__hp_scale_version=(group._name=='RogueTen' or group._name=='RogueTwo' or group._name=='RogueAffixed' or group._name=='RogueDuo' or group._name=='RogueChain') and 1 or nil
     lstg.var.__rogue_music_version=lstg.var.__hp_scale_version and 1 or nil
     lstg.var.__sequence_version=group.sequence_key and 1 or nil
     lstg.var.__sequence_system_version=group.sequence_key and not group.sequence_native and not projectPractice and SequenceResources and SequenceResources.VERSION or nil

@@ -111,7 +111,11 @@ local function motion(o)
         if d>abs(o.speed) then o.direction=math.deg(pi+atan2(-dy,-dx));o.drag=-o.speed*o.speed/(2*d);if o.speed<0 then o.speed=0 end
         else o.drag=0;o.speed=0 end
     end
-    o.cx=o.cx+o.speed*cos(o.direction*R)*o.scale_x;o.cy=o.cy+o.speed*sin(o.direction*R)*o.scale_y
+    local rate=not o.emitter and o.mode~='enemy' and o.mode~='effect' and (RogueAffixes and RogueAffixes.bulletRate or 1) or 1
+    if not o.emitter and o.mode=='bullet' and RogueAffixes and RogueAffixes.barrier then
+        rate=RogueAffixes.motionRate(o,o.cx-320,240-o.cy,o.mode~='bullet')
+    end
+    o.cx=o.cx+o.speed*cos(o.direction*R)*o.scale_x*rate;o.cy=o.cy+o.speed*sin(o.direction*R)*o.scale_y*rate
     local reference=o.parent
     local parent=reference and (reference.th38_binding_final or valid(reference) and reference)
     if parent then

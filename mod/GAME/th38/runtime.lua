@@ -684,6 +684,9 @@ local function move(s,deferBulletProjection)
             s.rotation=s.djX==0 and s.djY==0 and s.direction or math.deg(math.atan2(dy,dx))
         end
     end
+    local rate=RogueAffixes and RogueAffixes.bulletRate or 1
+    if RogueAffixes and RogueAffixes.barrier then rate=RogueAffixes.motionRate(s,(s.x-4.5)*48,(s.y+4.8)*48,s.kind~='bullet') end
+    if s.kind=='bullet' or s.kind=='curve' then dx,dy=dx*rate,dy*rate end
     s.x,s.y=s.x+dx,s.y+dy
     if s.kind=='field' then ForceField.step(s) end
     if s.kind=='curve' and s.path then

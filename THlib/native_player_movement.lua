@@ -30,6 +30,7 @@ function M.step(p,s,adapter)
         local tx,ty=TouchInputMovement(p,p.key or KeyState,p.slow==1 and slow or fast)
         if tx then dx,dy=tx,ty end
     end
+    if RogueAffixes then dx,dy=RogueAffixes.playerMotion(p,dx,dy) end
     local w=lstg.world
     local box=adapter and adapter.bounds and adapter.bounds(p,s) or profile or {w.pl+8,w.pr-8,w.pb+16,w.pt-32}
     p.x=math.max(box[1],math.min(box[2],p.x+dx))

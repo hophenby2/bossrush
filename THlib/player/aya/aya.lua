@@ -71,6 +71,7 @@ local defaultFrameEvent = {
         local dx, dy, v = 0, 0, self.hspeed
         local left, right, up, down
         if not (self.lock or self.camera.photoing) then
+            if RogueAffixes and RogueAffixes.focus~=nil then self.slow=RogueAffixes.focus and 1 or 0 end
             if self.slow == 1 then
                 v = self.lspeed
             end
@@ -112,6 +113,7 @@ local defaultFrameEvent = {
                 local tx,ty=TouchInputMovement(self,self.key or KeyState,speed)
                 if tx then dx,dy=tx,ty end
             end
+            if RogueAffixes then dx,dy=RogueAffixes.playerMotion(self,dx,dy) end
             self.x = self.x + dx
             self.y = self.y + dy
             self.x = math.max(math.min(self.x, lstg.world.pr - 8), lstg.world.pl + 8)

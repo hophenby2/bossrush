@@ -85,7 +85,8 @@ function H.lives()
     local native=SequenceResources and SequenceResources.state()
     if native then return math.max(0,native.lives+1),9 end
     local s=stage.current_stage
-    local limit=lstg.var.rogue_run and RogueTen.MISS_LIMIT or s.AllowMissCount or 10
+    local limit=s.AllowMissCount or 10
+    if s.stage_name=='RogueAffixed@RogueAffixed' and lstg.var.rogue_run then limit=RogueTen.missLimit() end
     local misses=lstg.var.dead or 0
     return math.max(0,limit-misses),limit
 end
@@ -94,7 +95,7 @@ function H.spareLives()
     local native=SequenceResources and SequenceResources.state()
     if native then return math.max(0,native.lives),8 end
     local s=stage.current_stage
-    local limit=lstg.var.rogue_run and (RogueTen.MISS_LIMIT-1) or s.AllowMissCount or 9
+    local limit=s.AllowMissCount or 9
     return math.max(0,limit-(lstg.var.dead or 0)),limit
 end
 function H.growth(x,y,alpha,preview)

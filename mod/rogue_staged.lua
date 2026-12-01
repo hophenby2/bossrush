@@ -117,7 +117,7 @@ end
 local titles=dofile('mod/rogue_titles.lua')
 local DURATION=titles.STAGE_DURATION
 function M.announce(run)
-    if run.mode~='staged' or run.overtime then return end
+    if (run.mode~='staged' and run.mode~='affixed') or run.overtime then return end
     local number,index,count=M.position(run.current)
     local text=index==1 and ('Stage '..number) or index==count and 'Final Spell !'
     if not text then return end

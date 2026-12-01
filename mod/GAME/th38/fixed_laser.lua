@@ -31,14 +31,15 @@ end
 
 function F.step(s)
     local advance=0
+    local rate=RogueAffixes and RogueAffixes.bulletRate or 1
     if s.lineGrowing then
-        advance=.28
-        s.lineLength=s.lineLength+.07
-        s.lineGenerated=s.lineGenerated+.07
+        advance=.28*rate
+        s.lineLength=s.lineLength+.07*rate
+        s.lineGenerated=s.lineGenerated+.07*rate
         if s.lineGenerated>=s.length then s.lineGrowing=false end
     elseif s.lineLength<s.lineGenerated then
         -- 被自机消弹缩短后，原作每 tick 补回 .01 的纵向缩放。
-        advance=.04;s.lineLength=s.lineLength+.01
+        advance=.04*rate;s.lineLength=s.lineLength+.01*rate
     end
     local a=direction(s)
     s.x,s.y=s.x+advance*cos(a),s.y+advance*sin(a)

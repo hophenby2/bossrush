@@ -239,6 +239,7 @@ function enemy:render()
 end
 
 function enemy:take_damage(dmg)
+    if RogueAffixes and RogueAffixes.invulnerable(self) then return end
     enemybase.take_damage(self, dmg)
     if self.dmgmaxt then
         self.dmgt = self.dmgmaxt

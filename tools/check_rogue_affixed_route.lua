@@ -1,0 +1,121 @@
+-- 复用正式注册与关卡协程，验证38张路线、演出先后和独立菜单状态。
+local f=assert(io.open('tools/check_roguelike.lua','rb'));local setup=f:read('*a');f:close()
+setup=setup:sub(1,assert(setup:find('local bossFilters=R.defaultFilters',1,true))-1)
+setup=setup:gsub('New=function%(class,cards%)','New=function(class,cards,...)')
+setup=setup:gsub('if cards then','if type(cards)=="table" and cards[1] then')
+setup=setup:gsub('elseif class.init then class.init%(obj%);','elseif class.init then class.init(obj,cards,...);')
+local checks=[=[
+local A=RogueAffixes
+A.effects.frame=function()end -- 路线夹具不执行弹幕和画面，效果由专项及原生场景验证。
+RogueBossHUD.updateHeaders=function() end -- 此夹具没有原生字体对象；画面另作实际运行检查。
+GameDrops.clearPending=function() end
+GameQuiz={TIME=120,clearSelection=function() end}
+item={init=function(o,x,y,style) o.group,o.x,o.y,o.style=4,x,y,style end}
+item.DropsEnabled=function()return false end;GROUP.ITEM,GROUP.ITEM2=4,11
+ObjList=function()return function()end end -- 此夹具只跟踪Boss寿命，道具与提示枚举由独立检查覆盖。
+local itemFile=assert(io.open('THlib/item/item.lua','rb'));local itemSource=itemFile:read('*a');itemFile:close()
+local gate=itemSource:sub((assert(itemSource:find('local discarded_pickup = Class',1,true))))
+gate=gate:sub(1,assert(gate:find('\nInclude(',1,true))-1)
+assert(loadstring(gate))() -- 使用正式New拦截器，普通实物掉落在随机模式中默认关闭。
+local filters=R.defaultFilters('affixed')
+check(not filters.rules.enhanced and not filters.stages.TH42,'默认无强化且排除Like Dreamer')
+local function keys(cards) local t={};for _,c in ipairs(cards)do t[#t+1]=c.key end;return table.concat(t,',') end
+for seed=1,25 do
+    check(keys(R.drawStages(seed,filters))==keys(R.drawStages(seed,R.copyFilters(filters,'staged'))),'与挑战模式抽卡完全一致')
+end
+local menu=dofile('THlib/UI/rogue_pool.lua');ext.mouse={isPress=function()return false end}
+local view={};menu.fresh(view,'rogue_affixed')
+check(view.pool_variant=='affixed' and view.pool_status.valid,'菜单新模式可进入')
+for _,entry in ipairs(menu.entries(view)) do check(entry.group~='rules' and entry.key~='TH42','新模式高级选项没有强化与Like Dreamer') end
+menu.toggle(view,1)
+check(not R.savedFilters('affixed').stages.TH31 and R.savedFilters('staged').stages.TH31,'筛选与原挑战模式独立')
+filters.stages={TH31=true}
+local seed
+for candidate=1,100 do
+    for i=30,38 do for _,id in ipairs(A.draw(candidate,i,6)) do
+        if A.terms[id].kind=='calamity' then seed=candidate;break end
+    end;if seed then break end end
+    if seed then break end
+end
+lstg.var={ran_seed=assert(seed)-1,player_name='reimu_player'};lstg.tmpvar={}
+local phases,lifeDrops={},{}
+local create=New
+New=function(class,...)
+    local cards=...
+    local run=lstg.var.rogue_run
+    if type(cards)=='table' and cards[1] then
+        check(run.affixes and run.affixes.active,'Boss只在词条演出结束后创建')
+        check(run.affixes.age>=run.affixes.duration-1,'完整等待词条入场、停留和退场')
+        phases[run.current]=phases[run.current] or {rows=run.affixes.rows,calamity=run.affixes.calamity}
+    end
+    local o=create(class,...)
+    if o.style==7 then
+        check(IsValid(o) and o.native_pickup,'灾厄残机不被普通道具禁用开关删除')
+        lifeDrops[#lifeDrops+1]=o
+    end
+    return o
+end
+check(R.start('affixed',filters),'可以开始挑战模式2')
+local scene=stage.next_stage;stage.next_stage=nil;stage.current_stage=scene;scene.timer=0;scene:init()
+local run=lstg.var.rogue_run
+check(run.mode=='affixed' and not run.enhanced and run.extra_lives==0,'独立模式状态且关闭成长')
+ui={}
+for _=1,16000 do
+    if not RogueEncounter.preloadFrame() then
+        task.Do(scene);scene:frame();scene.timer=scene.timer+1
+    end
+    for _,row in ipairs(spawned)do if row.obj._live then
+        row.obj.life=row.obj.life-1;if row.obj.life<=0 then row.obj._live=false end
+    end end
+    if run.endless_choice then run.endless_choice.answer=2 end
+    if stage.next_stage then break end
+end
+check(run.completed==38 and run.won and run.finished,'真实协程完成38张并正常结算')
+local disasters,perfectRewards=0,0
+for i=1,38 do
+    local p=assert(phases[i]);if p.calamity then disasters=disasters+1 end
+    for _,id in ipairs(p.rows)do if id=='extend' then perfectRewards=perfectRewards+1 end end
+    local good,bad,calamity=0,0,0
+    for _,id in ipairs(p.rows)do local kind=A.terms[id].kind
+        if kind=='positive' then good=good+1 elseif kind=='negative' then bad=bad+1 else calamity=calamity+1 end
+    end
+    if i<=4 then check(good==1 and bad==0,'一面固定一个正面') end
+    if i>=30 then check(good==0 and bad==2 and calamity<=1,'六面两个负面与可选灾厄') end
+end
+check(disasters>0 and #lifeDrops==disasters+perfectRewards,'灾厄与NMNB奖励分别掉落，能够叠加')
+check(G.factor()==1 and A.bulletRate==1 and A.powerRate==1 and not A.immortal,'结算清理阶段倍率且没有成长累计')
+stage.current_stage=stage.next_stage;stage.next_stage=nil;stage.current_stage:init()
+check(scoredata.rogue_affixed.played==1 and scoredata.rogue_affixed.cleared==1 and not scoredata.rogue2,'结算记录独立保存')
+for _,answer in ipairs({1,3})do
+    stage.current_stage=stage.stages.menu;lstg.var={ran_seed=seed-1,player_name='reimu_player'};lstg.tmpvar={}
+    check(R.start('affixed',filters),'通关后可再开本模式')
+    scene=stage.next_stage;stage.next_stage=nil;stage.current_stage=scene;scene.timer=0;task.Clear(scene);scene:init()
+    run=lstg.var.rogue_run
+    check(run.extend_unlocked,'本模式通关记录解锁extend选择')
+    local observed
+    for _=1,18000 do
+        if not RogueEncounter.preloadFrame() then task.Do(scene);scene:frame();scene.timer=scene.timer+1 end
+        for _,row in ipairs(spawned)do if row.obj._live then row.obj.life=row.obj.life-1;if row.obj.life<=0 then row.obj._live=false end end end
+        if run.endless_choice then run.endless_choice.answer=answer end
+        if run.current>=42 and run.affixes and run.affixes.active then
+            observed=true
+            local good,bad,calamity=0,0,0
+            for _,id in ipairs(run.affixes.rows)do
+                local kind=A.terms[id].kind
+                if kind=='positive' then good=good+1 elseif kind=='negative' then bad=bad+1 else calamity=calamity+1 end
+            end
+            check(good==0 and bad==3 and calamity<=1,'真实无尽路线使用三个负面与可选灾厄')
+            for _,entry in ipairs(run.overtime_cards)do
+                check(entry.spell and (entry.stage==6 or answer==3 and entry.difficulty=='extra'),'无尽仅六面符卡，extend可包含EX/PH')
+            end
+            check(R.progressLabel(run)==(answer==3 and '∞+#4' or '∞#4'),'无尽显示与原挑战模式一致')
+            check(G.factor()==1 and not run.enhanced,'无尽也不自然强化')
+            lstg.var.dead=R.missLimit(run);scene:frame();break
+        end
+    end
+    check(observed and run.finished and run.won,'通关后无尽死亡仍按胜利结算')
+    check(A.bulletRate==1 and A.hpRate==1 and not A.slippery and not A.immortal,'无尽结算清理全部词条')
+end
+print('挑战模式2路线检查通过：'..total..'项；38阶段，灾厄奖励'..disasters..'个')
+]=]
+assert(loadstring(setup..checks))()

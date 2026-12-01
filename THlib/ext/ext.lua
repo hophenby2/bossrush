@@ -230,7 +230,9 @@ local function DoFrame()
         stage.current_stage.timer = stage.current_stage.timer + 1
         if perf then perf.finish('logic.stage') end
     end
+    if RogueAffixes then RogueAffixes.beforeObjects() end
     ObjFrame()
+    if RogueAffixes then RogueAffixes.afterObjects() end
     if SequenceResources and SequenceResources.enabled() then
         SequenceResources.resolveShotHits()
         SequenceResources.flushDamage()
@@ -457,6 +459,7 @@ function RenderFunc()
 
         local perf=AndroidProfiler
         if perf then perf.begin('render.ui.before') end
+        local affixEffect=RogueAffixes and RogueAffixes.beginWorld()
         ui_drawing:Beforerender()
         if perf then perf.finish('render.ui.before');perf.begin('render.stage') end
         local visual=TH38 and NativePlayers.enabled(nil,36) and TH38.visual
@@ -464,10 +467,13 @@ function RenderFunc()
         stage.current_stage:render()
         if perf then perf.finish('render.stage') end
         ext.CameraBefore()
+        if RogueAffixes then RogueAffixes.beforeDraw() end
         ObjRender()
+        if RogueAffixes then RogueAffixes.afterDraw() end
         if GameDrops then GameDrops.render() end
         ext.CameraAfter()
         if deathEffect then visual.endWorld(deathEffect) end
+        if affixEffect then RogueAffixes.endWorld(affixEffect) end
         if perf then perf.begin('render.ui.after') end
         ui_drawing:Afterrender()
         if SequenceResources and SequenceResources.renderContinue then SequenceResources.renderContinue(stage.current_stage) end

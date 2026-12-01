@@ -52,3 +52,21 @@ player.key={right=true};player.__right_flag=true
 player_lib.defaultFrameEvent['frame.move'][2](player)
 near(player.x,10+4/3)
 print('触控停时、三类缓时、恢复无积压及死亡补偿检查通过')
+-- 词条灵敏度只在触点到目标的换算时乘一次；引擎移动不得再次放大。
+local A=dofile('mod/rogue_affixes.lua')
+player.death,player.th08_move_time_scale,player.__right_flag=0,nil,false
+for _,rate in ipairs({1.2,.8}) do
+    A.playerRate=rate;start();move(330,280)
+    near(player.x,30*rate);near(player.y,30*rate)
+end
+A.playerRate=1.2;start();player.key={right=true};player.__right_flag=true;player._touch_movement_used=nil
+player_lib.defaultFrameEvent['frame.move'][2](player);near(player.x,4.8)
+A.playerRate,A.slippery=1,true;player.__right_flag=false;player._affix_slide=nil
+start();move(330,250);local before=player.x
+I.touch(1,330,250,'ended');player.key={};I.readMovement(player.key)
+assert(not player.key.touch_x,'打滑松手后不能继续拉回旧触点目标')
+player._touch_movement_used=nil
+player_lib.defaultFrameEvent['frame.move'][2](player)
+assert(player.x>before,'拖动松手后应有惯性位移')
+A.reset()
+print('词条键盘速度、安卓灵敏度单次缩放及松手惯性通过')

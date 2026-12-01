@@ -199,7 +199,14 @@ local function motion(o,son,scale)
             if o.Withspeedd then o.head=heading end
         end
     end
-    if son then return f32(o.mx*f32(scale)),f32(o.my*f32(scale)) end
+    if son then
+        local rate=RogueAffixes and RogueAffixes.bulletRate or 1
+        if RogueAffixes and RogueAffixes.barrier then
+            local c=o.controller
+            rate=RogueAffixes.motionRate(o,o.fx+(c.positionx or 0)-317,227-o.fy-(c.positiony or 0),o.kind=='laser')
+        end
+        return f32(o.mx*f32(scale))*rate,f32(o.my*f32(scale))*rate
+    end
     return o.mx*scale,o.my*scale
 end
 -- Lua模块缓存跨练习重试保留；动态切出的精灵也必须放全局池，避免关卡池清除后留下假缓存。

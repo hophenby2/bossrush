@@ -60,6 +60,7 @@ end
 
 ---是否按下
 function KeyIsDown(key)
+    if RogueAffixes then return RogueAffixes.inputKey(key,KeyState[key]) end
     return KeyState[key]
 end
 
@@ -113,6 +114,7 @@ function ApplyPendingTouchMovement(p)
     local speed=p.slow==2 and p.llspeed or p.slow==1 and p.lspeed or p.hspeed
     local dx,dy=TouchInputMovement(p,key,speed or 4)
     if not dx then return end
+    if RogueAffixes then dx,dy=RogueAffixes.playerMotion(p,dx,dy) end
     local w=lstg.world
     local x,y=p.x,p.y
     p.x=math.max(w.pl+8,math.min(w.pr-8,x+dx))

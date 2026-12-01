@@ -31,13 +31,13 @@ for code,source in pairs(catalog) do
 end
 local fields={stages={'TH31','TH32','TH34','TH35','TH37','TH38','TH39','TH40','TH41','TH42','TH43'},difficulties={'lunatic','extra'},encounters={'boss','road'},cards={'nonspell','spell','survival'},rules={'enhanced'}}
 function P.defaults(variant)
-    local single=not variant or variant=='single' or variant=='staged'
+    local single=not variant or variant=='single' or variant=='staged' or variant=='affixed'
     local stages={TH31=true,TH32=single,TH34=true,TH35=true}
     for _,source in ipairs(ports.sources) do stages[source.code]=single end
-    if variant=='staged' then stages.TH42=false end
+    if variant=='staged' or variant=='affixed' then stages.TH42=false end
     return {stages=stages,
         difficulties={lunatic=true,extra=false},encounters={boss=true,road=false},
-        cards={nonspell=true,spell=true,survival=false},rules={enhanced=true}}
+        cards={nonspell=true,spell=true,survival=false},rules={enhanced=variant~='affixed'}}
 end
 function P.copy(filters,variant)
     local defaults=P.defaults(variant)
@@ -52,11 +52,12 @@ function P.copy(filters,variant)
             out[group][key]=value==true
         end
     end
-    if variant=='staged' then
+    if variant=='staged' or variant=='affixed' then
         out.stages.TH42=false
         out.difficulties={lunatic=true,extra=false}
         out.encounters={boss=true,road=false}
         out.cards={nonspell=true,spell=true,survival=out.cards.survival}
+        if variant=='affixed' then out.rules.enhanced=false end
     end
     return out
 end

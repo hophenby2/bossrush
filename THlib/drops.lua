@@ -18,6 +18,7 @@ local function allowDrops(scene)
     scene=scene or (stage and stage.current_stage)
     local run=lstg.var.rogue_run
     local group=scene and scene.group
+    if run and run.mode=='affixed' then return false end
     if group and (group._name=='RogueTen' or group._name=='RogueTwo') and run and run.enhanced==false then return false end
     return lstg.var.__sequence_version~=1 and not (scene and scene.group and scene.group._name=='RogueChain')
 end
@@ -76,7 +77,10 @@ function D.laserInset(p,angle)
     -- 旧直线激光直接比较自机中心到光轴的距离；扣除缩小量，100%时沿用原阈值。
     return math.max(0,radius(box.baseA,box.baseB)-radius(box.A,box.B))
 end
-function D.power(o) local red=D.values(o);return D.enabled() and red/100 or 1 end
+function D.power(o)
+    local red=D.values(o)
+    return (D.enabled() and red/100 or 1)*(RogueAffixes and RogueAffixes.powerRate or 1)
+end
 function D.bombPower() return D.enabled() and GameHPScale and GameHPScale.factor() or 1 end
 -- 只限制绘制倍率，不改判定；Bomb和普通射击使用各自的强化来源。
 function D.bulletScale(o) return math.min(5,o and o._drop_bomb and D.bombPower() or D.power(o)) end
@@ -130,6 +134,7 @@ function D.playerStep(p)
     c.bombs=c.bombs+restored;c.bomb_fraction=c.bomb_fraction-restored*unit
 end
 function D.bombInput(p,key,previous)
+    if RogueAffixes and RogueAffixes.bomb_seal then return false end
     if not D.enabled() or not key.spell or previous.spell then return false end
     local death=p.death or 0
     -- death<50已恢复操作，protect只是无敌计时；不能把复活后的可操作阶段当作死亡演出。
@@ -138,6 +143,7 @@ function D.bombInput(p,key,previous)
     if c.bombs<1 then return false end
     c.bombs=c.bombs-1
     lstg.system:castCharge4(p)
+    if RogueAffixes then RogueAffixes.bombUsed() end
     return true
 end
 function D.beginCard(b,card)
