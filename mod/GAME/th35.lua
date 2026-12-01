@@ -1,94 +1,42 @@
 OriginalBalance=OriginalBalance or dofile('mod/GAME/original/low_speed_hp.lua')
----=====================================
----TH35  东方风神录（TH10）六面 BOSS 八坂神奈子 —— 最后一张符卡
----  原作 = `[th10] 东方风神录/data/stage06.ecl`（本机在 thtkGUI-th20tr 包里）。
----  子程序链：BossCard5（主循环）→ BossCard5_atN / BossCard5_at2（枪）
----  → BossCirR2/G2/B2/R4/G4/B4（6 颗装饰卫星）→ BossDead（击破演出）。
+---TH35：东方风神录（TH10），内部level=33；含stage01..06与Extra的道中、非符和符卡。
+---入口与阶段顺序见mod/content.lua、original/stage_order.lua及本文件卡表；不是只实现神德。
+---各攻击直接使用Lua函数、协程和pattern/transform状态，不在运行时解释ECL字节码。
+---来源为stage01..07.ecl的thecl反汇编及TH10复原源码，子程序名保留用于绑定原生资料。
 ---
----数据从哪来（本文件每个数字的出处）
----  · thtk 的 ECL 解释器 thecl，**带上 TH10 的名字表**：
----        thecl -d 10 -m "MAP/th10.eclm" stage06.ecl out.txt
----    不带 -m 时 thecl 只输出 `ins_NNN` 编号；带上 eclmap 就直接给出 `moveCircle` /
----    `moveCircleRel` / `moveAdd` / `wait` / `etEx` / `spell` 这些真名 —— 本文件按真名读。
----    eclmap 同时给出全局量表（-9985 I0、-9984 I1、-9983 I2、-9982 I3、-9981 F0、
----    -9979 F2、-9978 F3、-9963 BOSS_X、-9998 RANDRAD…），原文里的 `$I0` / `%F0`
----    就是它们，下面按 `I0` / `F0` 引用。
----  · 运动学按 TH10 1.00a 复原源码核对：
----      `src/EnemyEclDispatcher.cpp` 0x118~0x12B（位置/速度/圆）、0x199（etEx 参数顺序）、
----      `src/Enemy.cpp` 的 EnemyRuntimeUpdate（每帧先解两路 motion、再跑 ECL）、
----      `src/BulletTransform.cpp` + `src/BulletManager.hpp`（etEx 的 kind 表）。
----  · 变量语义同样按复原源码核对：`$I0~$I3` / `%F0~%F3` 是**每敌机**的 8 个变量
----    （`src/Enemy.hpp` 的 EnemyEclVariableView，Enemy+0x1138/0x1148）；
----    `enmCreate` 造子机时把创建者这 8 个变量整块拷给子机（`src/Enemy.cpp` EnemySpawn 的
----    memcpy(request->eclVariables)），之后子机各持副本 ⇒ 5 把枪的 `$I2` 互不影响，
----    本文件「每把枪各自一个 wait 计数」才是对的（不是全波共用一个 $I2）。
----    ★ 关键（整张卡的位置模型都靠它）：进圆运动时引擎把**当前 position 存进 velocity
----      字段当圆心**（`if ((selectedMotion->flags & 1) == 0) selectedMotion->velocity =
----      selectedMotion->position;`），之后每帧 `半径 += 半径速度；角 += 角速度`，
----      `pos = 圆心 + 半径·(cos角, sin角)`；`moveAdd` / `moveAddRel` 改的就是这个**圆心**。
----      两路 motion（offset + base）**位置相加**才是世界坐标。
----    ⇒ 原文的 `moveCircle`(偏移圆) / `moveCircleRel`(基准圆) 都是「以某点为圆心画圆」，
----      不是「绕着出生点转」；写成后者整张卡的位置就全错。
+---坐标与运动：内部原作x以场地中轴为0，y向下；写入引擎时x不变、y=224−y原、角度取反。
+---长度1:1，内部三角函数用弧度；base与offset两路相加得到世界位置。
+---m_circle首次进入圆运动时将当前位置存入vx/vy作为圆心；m_add改的是这两个字段。
+---私有敌机管理器先ecs_step、再检查出屏、再跑主/异步线程，最后递增__t10frames。
+---spawn_pod出生当场跑一次更新；callAsync新线程等下一次载体更新才运行，已有异步线程后建先跑。
+---同一敌机的线程共享pattern及I/F；子敌机创建时复制I0..I3/F0..F3，此后各自持有副本。
+---连续阶段按th10_motion.key继承ECS、活动框、pattern与寄存器；独立练习使用入口表和局部补值。
 ---
----这张卡在干什么（自然语言版）
----  · 开场 90 帧：BOSS 从上一张卡的高度降到本卡高度（原作 movePosTime(90, 4, 0, 160)）。
----    t=90 亮符卡（setChapter(47) + spell(93,…)），t=150 开始出弹；本文件 init 从原作
----    t=0 起算，移动、无敌窗口、发弹和9000帧时限共用同一个起点。
----  · t=150：生成 6 颗**装饰卫星**。每颗 = 两路圆运动叠加（偏移圆 + 基准圆），两个圆心
----    都跟着 BOSS（卫星线程每帧 `moveAdd(BOSS_X, BOSS_Y)` 把偏移圆的圆心钉在 BOSS 上），
----    半径从 0 每帧 +2（4 号那三颗 +1），角速度 0.0052359877 / 0.05235988 弧度/帧
----    （4 号那三颗取负）。第 62 帧把两路半径速度清零（半径冻结、角继续转），挂到卡结束。
----  · 主循环（原作 BossCard5_1408 … 末尾 JUMP 回来）每轮两拍，每拍：
----        5 把 atN 枪（彼此隔 72°）→ 停 60 帧
----        → 5 把 at2 枪（%F0 先 +π）→ 停 40 帧
----        → 5 把 at2 枪（F2 ×= 1.397、%F0 再 +π）→ 停 40 帧 → 再停 $B 帧
----      每拍收尾：%F0 = 随机角、%F3 取反、I3 += 2（< 25 才加）。
----      第 1 拍色号 2 / 4 / 6，第 2 拍 9 / 10 / 8（原作 $I0 = 2,4,6 / 9,10,8）。
----  · 枪 = 圆上的一个点：圆心在 BOSS 外（atN 48 px；at2 0.809×F2），圆半径就是出弹半径
----    （atN 48；at2 0.588×F2）。每帧在圆上打 1 发，方向 = 圆角（每帧 +圆角速度×5/8）
----    再 −π（原文 `%D -= π`）⇒ 朝圆心方向打；atN 每第 4 发再多转 3 倍角速度。
----    发数：atN 60 发、at2 40 发，挂起帧数都是 160 起、每发 −1。
----  · 弹：出膛 0.001（几乎不动），先挂 I2 帧，挂满后按 etEx kind=0x20（ACCELERATE_POLAR）
----    每帧 +F 持续 120 帧（F = 难度基值 + I3×0.00023，Lunatic：atN 0.017 / at2 0.019，
----    I3 从 12 每拍 +2、到 26 封顶）。⇒ 画面上是「一圈几乎不动的弹，等两秒多一起射出去」。
+---点弹共用2000槽，槽内最多18条变换记录；创建失败后停止本枪剩余弹，不继续抽逐弹随机数。
+---c2>1时第j层速度=s1−(s1−s2)j/c2，j=0..c2−1；末层不到s2，c2=1只用s1。
+---出生flags与变换kind分开：FAST/NORMAL/SLOW为8/15/25帧半速过渡，末帧再走完整ACTIVE步。
+---T10_STYLE经native_style绑定原生弹型；t10_color将色号截断后加1，旧T10_C*表不参与换算。
+---敌机外形/姿态/声音由OriginalStageVisual来源绑定接入，独立ANM与Maple由th35_fx处理。
+---受弹、扣血、接触、隐藏和出屏标志由th35_interaction等接口分别处理；不能只看colli初值。
+---未设置hp的ecs_pod不进入interaction.frame的受弹/体术分支；道中fairy保留enemybase伤害入口。
+---有限卡实际HP优先取OriginalBalance.cards[10]；卡表原始HP与life/阈值说明不是最终战斗HP。
+---道中击破先尝试SequenceResources.dropOriginalEnemy，未接管时才使用本段兼容掉落表。
 ---
----坐标（两边场地都是 384×448，长度 1:1 不缩放）
----  原作 ECL 的敌机坐标：x 以场地中心为 0（±192 = 左右边）、y 从上边往下量（0..448）；
----  我们原点在中心、y 朝上（lstg.world.l/r/b/t = −192/192/−224/224）：
----        x_我们 = x_原作            y_我们 = 224 − y_原作          角度取反（θ → −θ）
----  本文件内部一律用**原作弧度**（y 朝下）记账；只有写进引擎时才换算：
----  位置 `m.y − r·sin θ`，方向 `−θ × RAD`（引擎的 rot / SetV 是角度制、y 朝上）。
----
----与原作的不同（代码里按「差异 N」引用）
----  1  BOSS 入场用 task.MoveTo + VALUE_SET.DECEL 实现原作 movePosTime(90, 4, 0, 160)：
----     th10/src/AnmManager.cpp 的 CalculateAnmInterpolation(mode=4) 为1-(1-u)^2，
----     与 Ltask.lua 的 DECEL（2u-u²）相同；不再把它记为未知曲线的代理。
----     起点 = 上一张卡把 BOSS 留在的高度（原作 y=144 ⇒ 我们 80），终点 = 原作 y=160 ⇒ 我们 64。
----  2  弹样式用本仓库最接近的原生贴图代理：原作 `etSprite(0, 6, $I0)` 的 type 6
----     对应 `square`。轮廓与颜色组对齐，但不是逐像素相同（见 `T10_STYLE`）。
----  3  全关共用原作的2000个点弹槽（BulletManager.cpp:SpawnSingleBullet）；
----     从游标环形找空槽，满槽即停止当前波，不能靠无限发弹改变原作图案。
----  4  出生过渡按bullet.anm的8/15/25帧半速推进，结束当帧再走完整ACTIVE步；
----     原作初始化认领变换与出生后逐帧更新分开，不能沿用框架11帧雾化。
----  5  etNew 默认 flags=0x203，先播8帧快速出生，再推进 WAIT/ACCELERATE_POLAR。
----     kind=2 在变换执行器里为空操作；出生模式由枪的 flags 决定，不能由记录号推断。
----  6  卫星使用原版 stgenm06.anm 的 15/16/17 号红绿蓝圆环；
----     沿同名 ECL 在出生第 2 帧显示，保持原尺寸、混合与颜色，无碰撞判定。
----  7  BossDead 的演出（gameSpeed 0.5 → 0.25、etClearAll、贴图切换、之后 40 帧 flagSet(16)）
----     由本仓库的击破/换卡流程接管；这里只补一次震屏。原作 setScreenShake(30, 12, 0)，
----     幅度 12 的原作单位与本仓库 misc.ShakeScreen 的 size 不是一套 ⇒ 取 1.5。
----  8  道具掉落（原作 t=0 的 dropClear / dropExtra(1,46) / dropExtra(2,20) /
----     dropArea(48,48) / dropItems）不建模，沿用引擎默认。
----  9  符卡计时：t1 = t2 = 2.5 s = 原作 150 帧的无敌窗口（setInvuln(90) + setInvuln(60)）；
----     t3 = 150 s；移动、发弹与符卡计时从同一个init起点开始。
----     前90帧下降，再等待60帧；第150帧生成卫星和第一组枪。
---- 10  难度：原作用 spell / spell3（难度掩码 !EN / !HL）把 E/N/H/L 四行串在同一个子程序里
----     （F = 0.007/0.013/0.014/0.017 与 0.007/0.014/0.016/0.019；$B = 140/120/100/50；
----     I3 = 0/4/8/12；Easy 另有分支（只在 at2：$G 减半、每发多等 1 帧、$I2 每发多减 1、
----     且 $G%2==1 时 %D += %E×31，而非非 Easy 的 $G%4==3 时 %D += %E×3）。
----     第 1 拍收尾 $B>60 判据不分难度；第 2 拍收尾 Easy/Normal 用 >60、Hard/Lunatic 用 >10）。
----     本仓库没有难度系统（th32.lua / th34.lua 同一约定）⇒ **固定取 Lunatic 行**。
----=====================================
+---神德（3600 / stage06:BossCard5）：以下T以本卡init开始计，包含移动与9000帧时限。
+---T0设置90帧缓出移动到原坐标(0,160)，T90播放独立ANM，再等60帧；T150生成卫星和首组枪。
+---每拍在相对T0/60/100创建5把N/2/2枪，色号首拍2/4/6、次拍9/10/8；每拍等待140+b帧。
+---b从50开始，仅第二拍收尾减10，最低10；两拍一轮依次380/360/340/320/300帧，之后固定300。
+---每拍末重新抽f0∈[−π,π]、f3取反，i3从12每拍加2至26；枪口角间隔用字面量1.256637rad。
+---N枪圆心偏移−48(cos f0,sin f0)、半径48；2枪偏移−0.809f2、半径0.588f2。
+---两次2枪的f2依次96和96×(0.809+0.588)，实际计算在各步按f32舍入。
+---枪先Wait(1)再逐帧发弹，N共60发、2共40发；每枪自己的i2从160逐发减1。
+---令av为圆角速度、turn=av×5/8，发弹角psi从theta−π开始；每发先加turn，
+---当(count−k)%4==3时再加3turn。N和2都执行该条件，即第1/5/9…发有额外转角。
+---因此psi与圆周位置角并不始终相差π，不能将所有弹向描述为“始终朝圆心”。
+---初速0.001，经过出生过渡与各自WAIT后加速120帧；
+---加速度为N:0.017+i3×0.00023、2:0.019+i3×0.00023，各弹的WAIT逐发递减。
+---6颗卫星使用s6.sat的ECS路径，参数见SATS；旧th35_sat类是兼容载体，不据其frame推断当前时序。
+---卡尾由t10_boss_end保存接续状态并清理本卡载体，card.del另调用ShakeScreen(30,1.5)。
 
 _editor_class["TH35"] = {}
 local class = _editor_class["TH35"]
@@ -128,7 +76,7 @@ local T10_STYLE = {
 }
 
 for kind,style in pairs(T10_STYLE) do T10_STYLE[kind]=OriginalBulletVisual.native_style(10,kind,style) end
----本项目贴图统一是 16 行；这三张表把原作各色组的色号换成本项目行号。
+-- 旧兼容调色表保留在此；当前t10_color不查这些表，只按T10_COLOR_COUNT截断后加1。
 local T10_C16 = { 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 11, 13, 16 }
 local T10_C8  = { 16, 1, 3, 5, 7, 9, 11, 15 }
 local T10_C4  = { 2, 3, 10, 12 } -- type17 原图：红、紫、绿、黄
@@ -159,13 +107,10 @@ end
 
 ---===== 原作常量（stage06.ecl BossCard5，Lunatic 行）=====
 local CARD_NAME = "「風神様の神徳」"
-local LEVEL = 33                    -- = core.lua 的 STAGE_COUNT + 1，见文件末尾的注册清单
----符卡历史槽位（spell_card_data 的键，也是符卡练习的解锁 id），跨关卡唯一。
----选址实测（`luajit tools/check_stage.lua --all`）：th34 占 3400..3407、th31 占
----3409/3410（它的 id 写在 LIST 表第 3 项里，光扫 `boss.card.add` 末参会漏掉），
----3408/3411/3480 都已被占 —— 本关取 3600。改这个数一定要重跑 --all。
+local LEVEL = 33                    -- 固定内部level=33；与文件编号TH35及原作TH10不是同一种编号。
+---符卡登记ID，参与练习解锁与存档；当前固定3600，不按历史“空号”统计重新分配。
 local CARD_ID = 3600
-local MAX_LIFE = 8200               -- 原作 lifeSet(8200)（差异 9）
+local MAX_LIFE = 8200               -- 原作lifeSet(8200)的登记/回退值；实际HP优先取TH35_REIMU_HP[3600]。
 
 --- 有限血量卡按“原作各机体低速形态的活跃 TTK 中位数 × 移植版灵梦 DPS(115.5)”重算；
 --- 全免和 1/9 减伤由 OriginalBalance.factor 独立执行，不重复扣进 HP。耐久卡不在此表。
@@ -235,10 +180,9 @@ local function gun_wave(boss, kind, color, f0, f3, i1, i2, i3, f2)
     return f0
 end
 
--- 装饰卫星的ANM载体；原生路径由s6.sat接入ECS，显示沿同名ECL选择原版圆环。
----  两路圆运动叠加，圆心都在 BOSS 身上（原作每条都挂着 BossCirR2_cir_cpos 线程：
----  每帧 moveAdd(BOSS_X, BOSS_Y) 把偏移圆的圆心钉在 BOSS 上）。
----  每帧：两路各自「半径 += 半径速度、角 += 角速度」，第 62 帧把两路半径速度清零。
+--th35_sat为装饰卫星载体；当前s6.sat将t10_update改为共用ECS更新，不运行本类旧frame积分。
+--两路圆运动相加，只有off圆心由异步线程在运动之后复制Boss世界位置；base圆心保留初始化值。
+--创建当拍初始化两路圆，再Wait(62)将两路径速置0；原生ANM按同名ECL来源选择。
 class["th35_sat"] = Class(object, {
     init = function(self, master, theta0, off_av, off_rv, base_av, base_rv, source)
         self.master = master
@@ -273,34 +217,17 @@ class["th35_sat"] = Class(object, {
     render = function(self) OriginalStageVisual.draw(self) end,
 }, true)
 
----=====================================
----关卡注册（第 33 关 = TH35）
----  ① core.lua:54            STAGE_COUNT 32 → 33
----  ② mod/_editor_output.lua:47   StageID 列表加 "35"（顺序决定载入顺序）
----  ③ mod/_editor_output.lua:49   不建自己的 BG 目录（复用 TH10_bg）
----  ④ mod/_editor_output.lua:1213 stage_pic 纹理循环 32 → 33
----  ⑤ THlib/UI/UI.lua:77     difftext 列表按 level 下标加第 33 项 = "风神录"
----  ⑥ THlib/UI/UI.lua:101    sntext 加 TH35 = "风神录"
----  ⑦ mod/main_stage.lua     NewStage("TH35", …) + self:Next(168)
----  ⑧ mod/defachievement.lua DefineAchievement(168, …)
----  ⑨ 素材                   mod/GAME/stage_pic33.png
----     （**占位图**：先拷的 stage_pic10.png；要换成真立绘直接覆盖这个文件即可）
----  ⑩ 符卡槽位 CARD_ID 取 3600（th34 占 3400..3407、th31 占 3409/3410，
----     3408/3411/3480 也已被占）—— 注册完必须跑 `check_stage.lua --all` 确认不撞号。
----  ⚠ 前提是 STAGE_COUNT 一起改：th16AEX 占着 `STAGE_COUNT + 1`、editname 也是 "1a"，
----    只把 "35" 塞进 StageID 而不动 STAGE_COUNT 的话 `_editor_boss["1a33"]` 会被它盖掉。
----=====================================
+---TH35注册：level=33，神奈子使用1a组；其余角色、非符、符卡与道中在后续卡表登记。
+---加载入口见mod/content.lua，练习与连续路线分别见original_practice及original/stage_order。
+---STAGE_COUNT是框架范围上界，不用“STAGE_COUNT+1”推导本文件的固定level或重新编号。
 boss.Define("1a", "八坂神奈子", "TH10_2", TH10_bg, { 0, 80 }, nil, "Kanako", LEVEL)
 
 local card = boss.card.New(CARD_NAME, 2.5, 2.5, 150,
                            TH35_REIMU_HP[CARD_ID] or MAX_LIFE)
 
 function card:before()
-    ---原作 t=0 的 movePosTime(90, 4, 0, 160)：BOSS 从上一张卡留下的高度再降到本卡高度。
-    ---原作 ECL 的 y 从上边往下量：144 → 160；换算到我们坐标系（224 − y）= 80 → 64。
-    ---本仓库 boss.Define 的 y 只是"出生点"（doCard 跑到 before 时 BOSS 在屏幕上方 y=300），
-    ---所以这里先把 BOSS 摆到上一张卡留下的高度 80（原作是"本来就在那儿"，不出现位移），
-    ---再走那 90 帧降到 64。
+    ---同为s6boss宿主时继承上一阶段的世界位置；独立进入时回退到引擎坐标(0,80)。
+    ---90帧下降由init内t10_faith_entry设置，before不额外消耗这90帧。
     local previous = self.th10_motion
     if previous and previous.key == "s6boss" then
         self.x, self.y = previous.ecs.wx, 224 - previous.ecs.wy
@@ -318,7 +245,7 @@ function card:init()
         task.Wait(90)
         class.t10_fx.play(boss_obj,6,0,409)
         ---原作 t=90 → t=150：亮符卡（setChapter(47) + spell(93,…) + anmPlay(0,409)）
-        ---与 setInvuln(60) 由本仓库的符卡流程 / 差异 9 的计时参数接管，这里只等 60 帧。
+        -- 本段只等待60帧；入场保护与实际减伤分别由卡参数及OriginalBalance处理。
         task.Wait(60)
 
         ---6 颗装饰卫星（原作 t=150 连着的 6 条 enmCreate，顺序 R2 G2 B2 R4 G4 B4）
@@ -326,7 +253,7 @@ function card:init()
             class.t10_faith_sat(boss_obj,s)
         end
 
-        ---主循环初值（原作 %F0 = 1.570796、%F3 = 1.0、$I2 = 160、%F2 = 96、$B/$I3 见差异 10）
+        -- 主循环初值f0=1.570796、f3=1、每枪i2=160、f2=96、b=50、i3=12。
         local f0 = f32(F0_INIT)
         local f3 = F3_INIT
         local i3 = I3_INIT
@@ -346,9 +273,9 @@ function card:init()
             f0 = gun_wave(boss_obj, "2", 6, f0, f3, AT2_BULLETS, i2, i3, f2)
             task.Wait(40)
             task.Wait(b)                                         -- 收尾的 $B 帧
-            if b > 60 then b = b - 10 end                        -- 第 1 拍：$B > 60 才减
+            if b > 60 then b = b - 10 end                        -- 首拍只在b>60时减10；本分支b从50起，因此此条件始终不成立。
             f0 = f32(rngrad())                                        -- %F0 = %RANDRAD
-            if i3 < 25 then i3 = i3 + 2 end                      -- unless (I3 < 25) I3 += 2
+            if i3 < 25 then i3 = i3 + 2 end                      -- i3<25时加2：12→14→…→26，26后不再加。
             f3 = -f3                                             -- %F3 *= −1
 
             ---──────────── 第 2 拍 ────────────
@@ -376,8 +303,7 @@ function card:frame() end
 function card:render() end
 
 function card:del()
-    ---差异 7：原作 BossDead 的演出（gameSpeed、etClearAll、贴图切换、震屏、之后 40 帧
-    ---flagSet(16)）大部分由本仓库的击破/换卡流程接管，这里只补一次震屏。
+    ---本del补ShakeScreen(30,1.5)，再由t10_boss_end保存状态、清除效果和本卡载体。
     misc.ShakeScreen(30, 1.5)
     class.t10_boss_end(self)
 end
@@ -475,9 +401,8 @@ local function tp_record(allow, kind, i0, i1, f0, f1)
     return { a = allow, k = kind % 4294967296, i0 = i0, i1 = i1, f0 = f0, f1 = f1 }
 end
 
----把子弹自己的 transform 更新推进一条记录。
----返回 true 表示消化了一条（调用方继续），false 表示停在这里。
----（AdvanceTransformProgram 的语义：kind==0 停；allow==0 且已有激活 transform 时停）
+---一次推进可连续认领多条transform记录；缺记录、kind0或allow0遇到已有激活状态时停止。
+---返回not stopped：只在推进至18条上限且未遇停止条件时为true，不是“只消化一条”的标记。
 local function t10_tp_advance(b)
     local stopped = false
     while b.ti < TP_LIMIT do
@@ -879,9 +804,9 @@ end
 ---
 ---  cfg 字段（缺省即原作的初值）：
 ---    slot   0..7           pattern 槽（默认 0）
----    aim    0..8           瞄准模式（0 自机+扇形、1 固定角+扇形、2/3 圆环、4/5 环、
----                          6 随机角、7/8 随机角+随机速）
----    sprite {精灵号, 色号}  移植版只保留色号
+---    aim 0/1=自机/绝对扇，2/3=自机/绝对环，4/5=偏移半格的自机/绝对环；
+---        6=随机角定层速，7=固定环角随机速，8=随机角且随机速，范围见t10_spawn_one。
+-- sprite {弹型号, 色号}：两者都保留，分别进入t10_style与t10_color。
 ---    count  {c1, c2}       内层发数 / 外层圈数
 ---    angle, astep          基准角（弧度，原作 y 向下） / 角步长
 ---    speed  {s1, s2}       初速 / 末速（c2>1 时按层插值）
@@ -1113,7 +1038,7 @@ local function m_circle(o, w, a, av, r, rv)
 end
 
 ---moveVel / moveVelRel：SET_OFFSET_POLAR / SET_BASE_POLAR —— 只设（角, 速度），
----本帧不动位置，下一帧起按极速度前进（EnemyEclDispatcher.cpp:1713）。
+-- 本帧只设置状态，下一次ecs_step起按极坐标速度前进。
 ---参数 > -999999 才写入，否则保持原值（原作 -999999 表示「不改」）。
 local function m_vel(o, w, ang, spd)
     local ch = M(o, w)
@@ -1406,17 +1331,14 @@ class["th10_ecs_pod"] = Class(object, {
         task.New(self, function() sub(self) end)
     end,
     frame = function(self)
-        ---★ 原作 EnemyRuntimeUpdate 的顺序是「先解两路 motion 得到世界位置，再跑 ECL」
-        ---（Enemy.cpp:779-797 推进 motion → 862 EnemyRunEcl）。所以这里先 ecs_step 再
-        --- task.Do；ECL 里的 etOn 才会用在**本帧已推进**的位置出弹。反过来做会整体
-        --- 差一帧（子机刚 movePos 就出弹、以及 moveRand 的起始位置都会错）。
+        ---私有敌机管理器调用此原始更新函数：先ecs_step，再出屏检查，再t10_run_tasks。
+        ---自动frame已在下方置空，不能将其与管理器更新重复累计；发弹读取本次运动后的世界位置。
         ecs_step(self)
         if not class.t10_enemy_inside(self) then return end
         class.t10_run_tasks(self)
         if not IsValid(self) or self.status=='del' or self.status=='kill' then return end
-        ---%TIME = runtime.updateTimer.current：原作在 EnemyRuntimeUpdate 的**末尾**自增
-        ---（Enemy.cpp:1039），所以本帧 ECL 读到的还是上一帧末的值 ⇒ 计数器在 task.Do
-        ---之后才加。stage07 的祟符「ミシャグジさま」用 %TIME 分阶段，必须照抄。
+        ---__t10frames在本次线程运行后递增；ECL逻辑读取的是递增前的本地年龄。
+        ---它独立于LuaSTG的timer，stage07祟符按该值切换弹幕参数。
         self.__t10frames = (self.__t10frames or 0) + 1
         local visual=self.th10_boss or self
         if not self.t10_ecl_birth and visual._original_source then
@@ -1872,19 +1794,11 @@ end
 ---  组 4b = stage04 中 BOSS 犬走椛（MBoss 非符）
 ---  组 4a = stage04 BOSS    射命丸文（岐符 / 風神 / 無双風神 / 塞符）
 ---
----移植方法：**不用 ECL 字节码 VM**（旧版那种「指令表 + 栈式解释器」整个废弃），跟本文件
----  上面 stage06 的手写卡、以及 mod/GAME/th31.lua / th32「红色的幻想乡」同一套 —— 逐张读
----  thecl 的原始反汇编
----      thecl -d 10 -r -m "MAP/th10.eclm" stage03.ecl out.txt
----      thecl -d 10 -r -m "MAP/th10.eclm" stage04.ecl out.txt
----  ＋ TH10 1.00a 复原源码（src/EclVm.cpp / EnemyEclDispatcher.cpp / Enemy.cpp /
----    BulletManager.cpp / BulletTransform.cpp），把每条指令的语义翻成**原生 LuaSTG 代码**：
----    `task.Wait` 计时、`fire` / `fire_slot` 出一波弹、`spawn_pod` / `spawn_pod_rel` 叫子机、
----    `m_pos` / `m_pos_time` / `m_circle` / `m_rand` 走位、`t10_laser_on` 放光柱。
----  **本段不参考 mod/GAME/th10.lua**（那不是 ECL 实现）。
+---本段把stage03/04的运动、发弹和等待写成直接Lua函数，和共用ECS/pattern接口配合。
+---原生ANM、交互标志与场景表现另由来源绑定推进；源码来源名保留用于逐段核对。
 ---
 ---几条贯穿全段的换算（每张卡都靠它们，改代码前先读）：
----  · 坐标：TH10 场地 384×448、左上原点、y 朝下；我们原点在场地中心、y 朝上。
+-- 坐标：TH10的x以中轴为0、y从上边向下；引擎原点在场地中心、y向上。
 ---    换算是纯平移 + y 翻转、**没有缩放**：x_我们 = x_原作、y_我们 = 224 − y_原作、
 ---    角度整体取负。上面的 ecs 运行时（t10_oy / m_pos / et_*）内部一律用**原作坐标**，
 ---    所以下面所有 movePos / enmCreateA / circlePos 的数字都是**原作坐标**。
@@ -1903,13 +1817,12 @@ end
 ---      所以下面凡是「原作先算 A 再算 B」的地方都写成两条独立语句，不能交换、
 ---      也不要塞进同一个表构造器（Lua 不保证那里的求值顺序）。
 ---  · 弹样式：`etSprite(type, color)` 的第 1 参按 `T10_STYLE` 换成最接近的原生弹型，
----    第 2 参按该 type 的 16/8/4/3/1 色组换成本项目贴图行（见 `t10_color`）。
----  · 子机：`enmCreateA(name,x,y,life,score,item)` 用**绝对**坐标、`enmCreate(name,dx,dy,…)`
+---  · 弹型按T10_STYLE的native_style映射，色号按对应弹型色数截断后加1。
 ---    用相对坐标；两者都把创建者的 $I0..$I3 / %F0..%F3 整块拷给子机
 ---    （EnemyEclDispatcher.cpp:1353-1410）。原生版 = `spawn_pod` / `spawn_pod_rel`，
 ---    子机的协程体直接写成 Lua 函数（`fn(o)`，`o` 就是那只子机）。
----  · 原作 `life` 参数是子机的血量（能被打掉、掉道具），本移植版只把子机当「打不掉的
----    载体」，和上面 stage06 那张卡的处理一致。
+---  · ecs_pod以object驱动协程；无hp时不参与interaction.frame的受弹/体术分支。
+---    道中th10_midfairy/th10_s6fairy另用enemybase处理生命与掉落，不能把所有子机统称可击破。
 ---=====================================
 
 ---C 的 int % int：符号跟被除数（原作 `modi` 的语义，被除数为负时结果也是负的）
@@ -1942,9 +1855,9 @@ local function t10_rand_mod60() return t10_imod(t10_randmod(), 60) end
 ---  主循环从 t=80 起每 140 帧叫一次 at + at2h，并在 +100 帧处 moveRand(40, 4, 4.0)；
 ---  主循环本身是死循环，靠 2700 帧超时（MBossEscape）结束整张卡。
 ---    at   （槽 0）：12 轮，每轮 7 帧（+7: //7）—— 11 发扇形（基准角 −π/2、
----                  角步长 0.17453292、初速 3.0），两波同点、分裂角 ±0.05235988。
+-- 角步长0.17453292、初速3；同点先后发两扇，随后60帧POLAR角速度分别±0.05235988rad/帧。
 ---    at2h （槽 1）：8 轮，每轮 20 帧（+20: //20）—— 20 发环（基准角 %RANDRAD、
----                  角步长 0.19634955、初速 2.0），两侧分裂角各按 %RANDF·π/64 抖动。
+-- 每拍同点发两环，POLAR旋向相反；a/b各自在发完本环后累加±rand(0,π/64)。
 local function s3_MBossCard1_at(o)
     local cnt = 11                     -- diffI([4], …, 11)
     local astep = 0.17453292           -- diffF([8], …, 0.17453292)
@@ -2013,7 +1926,7 @@ local function s3_MBossCard1(o)
 end
 
 ---卡 3602　漂溺「光り輝く水底のトラウマ」
----  原作 BossCard1 / BossCard1AtH / BossCard1AtH2。每轮 462 帧：
+-- 当前主循环440帧：8×40+20+5×20；第一轮从T0立即创建右侧使魔。
 ---    内层 8 轮 × 40 帧 —— t=0（x=+208）和 t=20（x=−208）各放一对使魔、y 每半轮 +32；
 ---    然后 moveRand + t=60..160 的 6 波自机狙扇形（每波 20 帧、9 发），$I0 += 1。
 ---  使魔 AtH / AtH2 只差 $I0 的奇偶：同一位置上一对镜像变换。15 轮 × 20 帧，打完 delete()。
@@ -2048,7 +1961,7 @@ local function s3_BossCard1(o)
     t10_enm_kill_all(o)                        -- enmKillAll()
     o.I0=0 -- 根程序在第一次回跳前显式清零奇偶计数。
     m_pos_time(o, "off", 60, 4, 0.0, 128.0)    -- movePosTime(60, 4, 0, 128)
-    while true do                              -- +160: //2700 → 回 //668（每轮 462 帧）
+    while true do                              -- 循环末不额外等帧；同帧返回下一轮首组创建，一轮440帧。
         local y = rnd() * 32                   -- [0] = %RANDF·32（每轮重置）
         for _ = 1, 8 do                        -- [12] = 8
             o.F0 = PI                          -- %F0 = π
@@ -2135,7 +2048,7 @@ end
 ---    t=120 叫一次 at2（一条常驻线程），之后 t=120 / t=270 各叫一次 at；
 ---    两次 at 之间夹 moveRand(70, 4, 3.0)（t=180 / t=330）。
 ---    at  ：槽 0 与槽 1（etCopy 出来的双胞胎）各 56 发、3 轮 × 10 帧，
----          速度 4.0 → 3.0（每轮 −0.5），基准角 %RANDRAD、分裂角带 %F0（±0.008727）。
+-- 速度4→3，每拍−0.5；随机基角共用，POLAR角速度的符号由F0=±0.008727决定，不增加子弹。
 ---    at2 ：先等 100 帧，然后每 3 帧 1 发（槽 2），角度 %RANDRAD/16、速度 1.0~1.4。
 local function s3_BossCard3L_at(o)
     local ang = rndrad()               -- etAngle(0, %RANDRAD, 0.0)（槽 1 由 etCopy 共享同角）
@@ -2183,8 +2096,7 @@ local function s3_BossCard3L(o)
     local __anm=class.t10_fx.context('stage03:BossCard3L')
     t10_enm_kill_all(o)                        -- enmKillAll()
     m_pos_time(o, "off", 60, 4, 0.0, 128.0)
-    ---原作这一段的指令分两组（t=60 的 anmPlay 组、t=120 的配置组）；
-    ---本仓库每个 task.Wait 都各计一帧，所以照原作的组数拆成两次 wait。
+    ---60帧与120帧分别有ANM及枪槽配置；两次Wait(60)总计120帧，不额外增加帧数。
     task.Wait(60)                              -- +60: //60
     class.t10_fx.fire(o,__anm,0x55ec)
     task.Wait(60)                              -- +60: //120
@@ -2205,12 +2117,10 @@ local function s3_BossCard3L(o)
 end
 
 ---卡 3605　岐符「サルタクロス」（stage04 BOSS 射命丸文）
----  原作 BossCard1 / BossCharge / BossChargeP / BossChargeP2。每 300 帧一轮：
----    t=0   叫一次 BossCharge —— 8 只只转不打的使魔（位置 (−16, +16)，半径 128 / 144，
----          60/2 = 30 次 × 2 帧后自毁）；
----    t=120 之后 48 轮 × 6 波自机狙（每波 1 发）**在同一帧**倾泻（原作这几条指令的
----          时间都是 120），再 wait(180) 等下一轮。
----    ★ 内层 6 波的速度从 1.0 起每波 +1.0，外层 48 轮的基准角每轮 +5.497787/47。
+---当前每300帧一轮：T0创建BossCharge线程，T120同帧发48个绝对方向×6档速度，再等180帧。
+---BossCharge生成8只不发弹的圆运动载体，偏移(−16,16)，初始半径128/144、径速−2/−3，60帧后删除。
+---发弹aim=1，每个方向一组6发、速度1..6；基角从1.963495起逐组加5.497787/47。
+---各弹VECTOR持续帧数为signedRAND%60+120，即61..179；方向π/2+rand(−π,π)/8，模长0.01。
 local function s4_BossChargeP(o)        -- 原作 BossChargeP / BossChargeP2（只转、不出弹）
     local second=(o.F1 or 0)<0
     local cue=class.t10_fx.context(second and 'stage04:BossChargeP2' or 'stage04:BossChargeP')
@@ -2286,11 +2196,10 @@ local function s4_BossCard1(o)
 end
 
 ---卡 3606　風神「二百十日」
----  原作 BossCard2。每轮 220 帧：
----    t=0   叫一次 BossCharge（跟卡 3605 同一套 8 只使魔）；
----    t=120 起 30 轮 × 4 帧 —— 槽 0 / 槽 1 各 16 发、两条反向旋转的自机狙扇形
----          （初速 6.0、分裂角 ±0.025，旋转量随时间线性增大：每轮 +0.00003）；
----    t=184 再叫一次 BossCharge，等 60 + 40 帧。
+---当前先等120帧，随后每220帧发一轮：30拍×4帧发弹，等60帧创建蓄力子机，再等40帧。
+---每拍槽0/1各16发绝对环，初速6；基角开轮各抽rand(−π,π)，一轮共960发（未被弹池截断时）。
+---POLAR持续120帧、速度每帧−0.029166667；角速度为±π/60+rand(−π,π)×t，t每拍+0.00003。
+---首次发弹T120..236，T300创建第二次蓄力线程；线程首拍另遵循callAsync的下一更新规则。
 local function s4_BossCard2(o)
     t10_enm_kill_all(o)                        -- enmKillAll()
     m_pos_time(o, "off", 60, 4, 0.0, 128.0)
@@ -2552,15 +2461,14 @@ end
 ---    t10_laser_on 放光柱。**不参考 mod/GAME/th10.lua**（那不是 ECL 实现）。
 ---
 ---stage07 **没有难度分级**（整关一条 rank != 0xFF 都没有）⇒ 所有指令都按原样执行。
----另外：原作 BOSS 的十张符卡之间各夹一段「非符」（Boss1()..Boss8() 那批 sub），本移植版
----  只做符卡，所以那几段不进表；唯 Boss1() 在开头 +20 帧记下的 `%F0 = %ANGLE_PLAYER`
----  会被后面的開宴「二拝二拍一拝」用到，故在那张卡开头补上（见 s7_BossCard1）。
+---stage07的非符已在后续s7表及卡表接入；同宿主切卡会继承寄存器和运动。
+---開宴的F0继承Boss1在T20的快照；仅独立进入且没有历史寄存器时，取入卡自机角补值。
 ---
 ---几条 ECL 读法（stage07 里反复出现，改代码前先读）：
 ---  · `%B = %RANDF2 * _f(192)` = 局部变量赋值；`$D--` 是 `deci`（**先压旧值再减**），
 ---    放在循环体末尾时等价于 `for _=1,N do … end`（N = 初值）。
 ---  · `jmp(label, T)` 把 ECL 时钟直接设成 T（可以回拨，回拨 = 同一帧继续）；
----    `jmpEq/jmpNeq` 只在栈顶为 0 / 非 0 时跳。⇒ 带 `wait` 的循环就是「每帧一轮」，
+-- jmpEq/jmpNeq按栈顶0/非0决定跳转；循环时长须累加具体wait和时间戳差，不能一概说成每帧一轮。
 ---    而循环体末尾那条「回拨到更早时间」的 jmp 不额外消耗帧。
 ---  · `enmCreateA(name, x, y)` 用**绝对**坐标、`enmCreate(name, dx, dy)` 用相对坐标；
 ---    两者都把创建者的 $I0..$I3 / %F0..%F3 整块拷给子机。
@@ -2586,9 +2494,9 @@ local s7 = {}
 ---=====================================
 
 ---卡 3609　神符「水眼の如き美しき源泉」
----  原作 MBossCard1 / MBossCard_at。主循环从 t=90 起每 220 帧叫一次 at（+160 帧处 moveRand）。
----    at（槽 0）：8 圈 × 1 发（角度自 %RANDRAD 起每轮 +3.883222），每帧一轮、共 160 轮；
----                两发分裂：一发 16 帧后按 0.02 甩出、一发 90 帧后按 −999（不改）。
+---主线程T90创建at，之后每220帧重启一次；该轮+160帧设置60帧随机移动。
+---at连续160拍，每拍8层×1发，速度3.6−3k/8（k=0..7），基角逐拍+3.883222。
+---仅有一条90帧VECTOR记录，加速度0.02、方向沿本弹当前角；没有额外生成两路“分裂弹”。
 function s7.MBossCard_at(o)
     local a = rndrad()
     et_new(o, 0)
@@ -2625,10 +2533,10 @@ end
 
 ---卡 3610　神符「杉で結ぶ古き縁」
 ---  原作 MBossCard2 / _at / _at2 / _at3。t=120 重新入场并换符卡；t=210 起三个线程；
----  主线程每 60 帧把 $I0 从 60 减到 44（做子弹的「等待帧数」）。
+-- I0先置60并在同帧减到58，此后每60帧减2，至44；各枪在使用时读取该值。
 ---    at   （槽 0）：8 速、基准角 π，每帧角在 π ± π/16 内抖；30 发后 wait $I0。
 ---    at2  （槽 1）：同 at 但精灵色 9、角在 0 ± π/16 内抖。
----    at3  （槽 2/3）：8 发扇形（角步长 0.19634955），两侧分裂角 ±0.05235988，每 10 帧一波。
+-- at3使用槽2/3，每10帧各8发扇，角步0.19634955；120帧POLAR角速度分别±0.05235988。
 function s7.MBossCard2_at(o)
     local _a = rndrad()
     et_new(o, 0)
@@ -2780,10 +2688,10 @@ end
 ---=====================================
 
 ---卡 3612　開宴「二拝二拍一拝」
----  原作 BossCard1 / _at / _at2 / _at2b / _at3。主循环 480 帧一轮：两条激光柱斜扫
----  （_at2 / _at2b 各 20 段）、两次自机狙散弹（_at，4 组 D = 4/8/16/32）、一次双臂对扫（_at3）。
----  ★ `%F0` 来自原作上一段 Boss1()：入场 +20 帧记下自机角。这里在卡开头补这一笔
----    （只影响激光柱的基准角，不影响任何弹）。
+---当前从T90开始每480帧一轮，含两段对称的240帧流程；每段创建两条单臂和一条双臂激光线程。
+---每个单臂线程20轮×2根，隔4帧一根，共40根；双臂每轮两次各2根，共80根，均持续160帧。
+---每240帧段调用两次at，每次同帧发4+8+16+32=60弹；一整轮共4次at、240弹。
+---F0只在缺少前一非符寄存器时补取入卡自机角；连续阶段沿用T20保存的角，不重抽。
 function s7.BossCard1_at(o)
     et_new(o, 0)
     local p = o.pat[0]
@@ -2886,8 +2794,8 @@ function s7.BossCard1(o)
 end
 
 ---卡 3613　土着神「手長足長さま」
----  原作 BossCard2 / _at / _at2 / _at3 / _at4。t=90 起四把激光（两把 sin 摆、两把反相 sin
----  同时刻在 0.436332 幅度内扫）、一条 112 发慢速环（每 360 帧一波）、一条 144 发环（每 60 帧一波）。
+---T90创建四条sin摆动激光线程，振幅0.436332rad，两组相位相差π。
+---at3/at4各先等60帧，再分别每360帧发112弹绝对环、每60帧发144弹绝对扇；首发还有异步首拍偏移。
 function s7.BossCard2_at(o, kind, phase)
     et_new(o, 0)
     o.pat[0].ex[0] = tp_record(0, TK_BOUNCE_ALL, 1, -999999, -999.0, -999999.0)
@@ -2977,7 +2885,7 @@ end
 
 ---卡 3614　神具「洩矢の鉄の輪」
 ---  原作 BossCard3 / _at。三把 48 发环（速度 2.5 / 2.0 / 1.5，逐级变慢），
----  每轮 10 波、每波间隔 40 帧后再等 150 帧；每波的弹带自机狙分裂。
+-- 每550帧一轮：10拍×40帧再等150帧；每弹按60帧ABS改向，再执行40帧VECTOR加速。
 function s7.BossCard3_at(o)
     et_new(o, 0)
     local p = o.pat[0]
@@ -3084,7 +2992,7 @@ end
 
 ---卡 3616　蛙狩「蛙は口ゆえ蛇に呑まるる」
 ---  原作 BossCard5 / _at / _at2。840 帧一轮、每 420 帧换一只使魔（相对 0,0）。
----  使魔绕半径 0.8 的圆（半径随每帧 +0.8）慢慢转，同时按「剩余帧数」越接近末段越密地喷弹
+-- 使魔圆运动半径从0开始、每帧+0.8，角速度为±0.05235988rad/帧。
 ---  （起点 480，<440 / <220 / <180 三段闸门；at2 只有后两段）。
 function s7.BossCard5_at(o)
     et_new(o, 0)
@@ -3101,9 +3009,8 @@ function s7.BossCard5_at(o)
     m_circle(o, "off", -0.7853982, 0.05235988, 0.0, 0.8)
     local e = 480
     for _ = 1, 480 do                   -- +1: //1
-        ---★ 原作循环头是 `BossCard5_at_1096: if ($E--) goto ..._548`：**先减后判**。
-        ---  写成「先判后减」会让闸门整整晚一轮（2 帧）——at 的首发和 at2 的 220/180
-        ---  闸门都会跟着错位。
+        -- 当前循环先将e减1再检查各闸门；每次循环末Wait(1)。
+        ---at在局部T40首发，T260/T300增加第二/第三枪；at2从T0首发，同样在T260/T300加枪。
         e = e - 1
         if e < 440 then
             et_angle(o, 0, rndrad(), 0.0)
@@ -3317,8 +3224,8 @@ end
 ---卡 3619　土着神「宝永四年の赤蛙」（t80关闭交互；入场无敌覆盖此前，全程耐久）
 ---  原作 BossCard8 / _at / _at2。t=80 放第一只使魔，+1260 帧后再放第二只（原作 ECL 的
 ---  循环只回到 `wait(2400)` —— 那之后不再生成，本移植版照抄，不擅自改成「循环生成」）。
----  使魔：先绕半径 0→0.8 的圆转，再横移到自机 x、按极速度冲一段、速度衰减到 0，之后
----  每 80 帧重新朝自机冲一次（16.0 → 0 用 60 帧）。
+---使魔出生时m_circle紧接着被m_pos_time关闭，不实际沿该圆盘旋；先60帧移到原y128。
+---T80起沿当时自机方向以8→0缓出100帧；T200起每80帧再以16→0缓出60帧，末尾停20帧。
 function s7.BossCard8_at2(o)
     while true do                        -- +2: //2
         et_angle(o, 0, rndrad(), 0.0)
@@ -3599,10 +3506,8 @@ end
 --七·B、stage07（Extra）中 BOSS / BOSS 的非符（原生 LuaSTG；stage07 不分难度）
 --  原作时间轴逐条对照 thecl 反汇编（thecl -d 10 -r -m "MAP/th10.eclm" stage07.ecl out.txt）。
 --  ★ stage07（Extra）的 ECL 里没有 rank 分支，所以这些相位在唯一一档难度下原样执行。
---  ★ 这些非符与符卡在原作里共用同一只敌机：Boss1() 在 +20 帧记下 `%F0 = %ANGLE_PLAYER`，
---    后被 BossCard1()（開宴）的子程序读走。本移植一张卡一个载体，%F0 从 0 起算
---    ——和本工程既有的 s7.BossCard1 处理一致（见那张卡的注释），这里只保证非符
---    自己的时间轴逐帧对齐。
+--同宿主切卡保留运动、pattern及I/F寄存器；独立练习按入口上下文和局部回退补值。
+--Boss1在T20记录的F0会进入后续開宴；不会在每张卡无条件清零。
 --  ★ HP = 该相 lifeSet − setInterrupt 的收尾阈值，BOSS 链一律 8000；
 --    t3 = setInterrupt 的时限 3600 帧 = 60 s；t1 = t2 = setInvuln 帧数 / 60。
 --=====================================
@@ -3735,8 +3640,8 @@ function s7.Boss2(o)
     end
 end
 
----Boss2_at：32 发环（基准角 %ANGLE_PLAYER、每发 +0.3926991，速 3.0→1.5），
----  带两条分裂与一条加速记录。
+---Boss2_at同帧发32×2=64弹整圈，基角取调用时自机角；两层速度3和2.25，层间偏角0。
+---程序为kind4空操作→除下边界外反弹一次（反弹速度1）→换type6/color2，不是分裂/加速记录。
 function s7.Boss2_at(o)
     et_new(o, 0)
     et_aim(o, 0, 3)
@@ -3882,7 +3787,7 @@ function s7.Boss5(o)
     end
 end
 
----Boss5_at：与 Boss2_at 逐条相同（32 发环 + 两条分裂/加速记录、基准角 %ANGLE_PLAYER）。
+-- Boss5_at复用Boss2_at：32×2弹整圈、一次边界反弹与换色；不会额外生成分裂弹。
 function s7.Boss5_at(o)
     et_new(o, 0)
     et_aim(o, 0, 3)
@@ -4048,16 +3953,13 @@ end
 --  ＋ TH10 1.00a 复原源码，把每条 ECL 指令翻成原生 LuaSTG
 --  （task.Wait 计时 / fire_slot 出弹 / spawn_pod 叫子机 / m_rand 走位）。
 --
---  ★ 原作的非符与符卡共用同一只敌机（Boss() 里 setInterrupt 一路切到 BossCard1()…），
---    %F0/$I0 这些寄存器跨相保留；本移植版一张卡一个载体，所以凡「上一相设置、
---    下一相读取」的寄存器都在读的一方重建（见各卡注释）。
+--同宿主的th10_motion会继承运动、pattern和I/F寄存器；首次独立进入才用入口值或卡内补值。
 --  ★ stage03 的 Boss1/Boss2/Boss3 用 callAsyncId(name, 0) 起线程、killAsync(0) 停它
 --    （EclVm.cpp:726-745：id = 名字后的第 1 个实参，只有 callAsyncId 出来的线程有 id；
 --    主线程 id = −1 ⇒ killAsync(0) 命中的就是它）。这里用 o.t10_tid[id] 存协程，
 --    killAsync 把它从 o.task 摘掉 —— THlib 停任务就是这个做法。
---  ★ 演出/流程指令（timerReset / lifeSet / lifeMarker / setInterrupt / setChapter /
---    stars / playSound / anm* / TIMEOUT 分支的 etClear·etCancel·drop*）在本移植里
---    按无效果处理或交给卡片框架；它们都不占帧，漏掉不影响弹幕时间轴。
+--声音、ANM与交互标志由来源绑定/专属模块处理；阶段跳转由卡片框架承接。
+--局部脚本保留影响运动、发弹和CALL耗时的等待；不能把整类演出/交互指令统称无效果。
 --=====================================
 local s3n = {}
 local s4n = {}
@@ -4087,13 +3989,13 @@ local function t10_kill_id(o, id)
     end
 end
 
----非符 3651　河城荷取（stage03 BOSS 非符一）
----  原作 Boss1：入场 120 帧后进入 120 帧一轮的循环——_368 把时钟拨回 0：
+-- 非符3660 河城荷取（stage03 BOSS非符一）。
+-- ct=120再赋0均不等待；从入卡T0立即创建首条异步枪，每120帧循环。
 ---    t=0   callAsyncId("Boss1_at", 0)（三槽螺旋，本身是死循环）
 ---    t=60  killAsync(0) 停掉 at → moveRand(40,0,2.0) → callAsyncId("Boss1_at2", 0)
 ---    t=120 killAsync(0) 停掉 at2 → 回 t=0
 ---  HP = Boss() 的 lifeSet 8800 − setInterrupt 阈值 2300 = 6500；
----  t1 = t2 = Boss() 的 setInvuln(60)/60 = 1（Boss1 自己不带 setInvuln）。
+-- 原作保护来自宿主入口；本表3660登记t1=t2=0，实际免伤/减伤以OriginalBalance为准。
 function s3n.Boss1(o)
     local ct = 0
     ct = 120                                    -- jmp(Boss1_368, 120)
@@ -4162,9 +4064,9 @@ function s3n.Boss1_at2(o)
     end
 end
 
----非符 3652　河城荷取（stage03 BOSS 非符二）
+-- 非符3661 河城荷取（stage03 BOSS非符二）。
 ---  原作 Boss2：lifeSet(8600) + setInterrupt(0, 2100, 3600, "BossCard2") ⇒ HP = 6500。
----  入场 560 帧（jmp(Boss2_1104, 560)）后进入 440 帧一轮的循环（_1104 把时钟拨回 120）：
+-- 先实际等待120帧；ct=560再回120不额外等440帧，随后循环440帧。
 ---    t=120 %F0 = +0.004134 → callAsyncId("Boss2_at", 0)
 ---    t=280 killAsync(0) → moveRand(40,0,2.0) → callAsyncId("Boss2_at2", 0)
 ---    t=340 killAsync(0) → %F0 = −0.004134 → callAsyncId("Boss2_at", 0)
@@ -4258,7 +4160,7 @@ function s3n.Boss2_at2(o)
     end
 end
 
----非符 3653　河城荷取（stage03 BOSS 非符三）
+-- 非符3662 河城荷取（stage03 BOSS非符三）。
 ---  原作 Boss3：lifeSet(8800) + !L setInterrupt(0, 2300, 3600, "BossCard3L") ⇒ HP = 6500。
 ---  结构与 Boss2 完全一样（共用 Boss2_at / Boss2_at2），只有 %F0 按难度分档：
 ---  !E 0.004909 / !NH 0.008727 / !L 0.006283 —— 而且**两拍都是 +0.006283**
@@ -4293,8 +4195,8 @@ end
 ---    setInterrupt(1, 0, 1800, "MBossDead") 的阈值是 0 ⇒ HP = 10000、时限 1800 帧 = 30 s；
 ---    setInvuln(200) ⇒ t1 = t2 = 200/60。
 ---  主循环（_684 的 deci([4])，[4] 初值 100）每轮真实 240 帧：
----    //60  %F0 = 2.019595 → 同步 call("MBossAt")（占 81 帧）→ moveRand(60, 4, 1.5)
----    //100 %F0 = 1.121997 → 同步 call("MBossAt")（占 81 帧）→ moveRand(60, 4, 1.5)
+-- 原作标签60：同步MBossAt占80帧，返回后设置60帧随机位移。
+-- 原作标签100：同步MBossAt占80帧，返回后设置60帧随机位移。
 ---    //140 回到 deci。deci 的第 0 次（old = 100）在同一帧里就跳到 //60。
 function s4n.MBoss(o)
     local ct = 0
@@ -4308,21 +4210,21 @@ function s4n.MBoss(o)
         if old == 0 then break end
         ct = 60                                 -- jmpNeq(MBoss_460, 60)：时钟拨回 60
         o.F0 = 2.019595                         -- setf(%F0)
-        s4n.MBossAt(o)                          -- call("MBossAt")（同步：占 81 真实帧）
+        s4n.MBossAt(o)                          -- 同步调用阻塞80个真实帧。
         m_rand(o, "off", 60, 4, 1.5)            -- moveRand(60, 4, 1.5)
         ct = s_wait(ct, 100)                    -- +40: //100
         o.F0 = 1.121997                         -- setf(%F0)
-        s4n.MBossAt(o)                          -- call("MBossAt")（同步：占 81 真实帧）
+        s4n.MBossAt(o)                          -- 同步调用阻塞80个真实帧。
         m_rand(o, "off", 60, 4, 1.5)            -- moveRand(60, 4, 1.5)
         ct = s_wait(ct, 140)                    -- +40: //140
     end
 end
 
----MBossAt（**同步子程序**，只由 MBoss 用 call 调用）：绕 BOSS 画螺旋，80 帧各出一排两发。
+-- MBossAt每次阻塞80帧；每拍槽0发5×2颗，槽1发3颗，当前共13颗，不是两颗。
 ---  槽 0：角 [16] 每帧 += 0.15708（validRad），半径 [12] 每帧 += 1.5（从 1.0 起）；
 ---  槽 1：与槽 0 同角、半径取反（原作把 [12] 取负→circlePos→再取负）。
 ---  deci([0]) 从 80 递减：第 0 帧只跑 head（4 条指令的时间戳都是 0），
----  之后每帧「tail(t=1) → deci → head(t=0)」；81 帧后 ret，调用者的 clock 才恢复。
+-- 第80次Wait(1)后完成最后一拍并返回；两次调用加调用方80帧等待构成240帧主循环。
 function s4n.MBossAt(o)
     local a12 = 1.0                             -- setf([12], 1.0)
     local n0 = 80                               -- seti([0], 80)
@@ -4362,9 +4264,9 @@ function s4n.MBossAt(o)
     end
 end
 
----非符 3654　射命丸文（stage04 BOSS 非符一）
+-- 非符3663 射命丸文（stage04 BOSS非符一）。
 ---  原作 Boss1：lifeSet 9500（Boss() 给的）− setInterrupt 阈值 2500 = HP 7000。
----  入场 280 帧（jmp(Boss1_504, 280)）后进入 280 帧一轮的循环（_504 把时钟拨回 0）：
+-- ct=280再回0不消耗帧，T0即创建蓄力线程；随后每280帧循环。
 ---    t=0   callAsync("BossCharge")（8 只只转不打的使魔，偏移 −16）
 ---    t=60  callAsync("Boss1_at2")（8 轮 × 4 组圆环）
 ---    t=80  callAsync("BossChargeL")（与 BossCharge 同构，只有偏移取 +16）
@@ -4461,12 +4363,12 @@ function s4n.Boss1_at3(o)
     end
 end
 
----非符 3655　射命丸文（stage04 BOSS 非符二）
+-- 非符3664 射命丸文（stage04 BOSS非符二）。
 ---  原作 Boss2：lifeSet(9500) + setInterrupt(0, 2500, 3600, "BossCard2") ⇒ HP = 7000。
----  入场 240 帧（jmp(Boss2_932, 240)）后进入 120 帧一轮的循环（_932 把时钟拨回 120）：
+-- 先等120帧进入循环；每轮60+50+60=170帧，不是120帧。
 ---    t=120 callAsync("BossCharge")（此时在本仓库坐标里是 t=0 时间戳的指令）
 ---    t=180 callAsync("Boss2_at2") + callAsync("Boss2_at3") + diffWait(…,50) + moveRand
----    t=240 回 t=120
+-- 相对循环头T110设置随机位移，T170重启；原作标签240不等于本段实际帧数。
 ---  ★ diffWait(80,80,50,50) ⇒ L 时 clock 被减 50，把 //240 的等待从 60 帧拉到 110 帧。
 function s4n.Boss2(o)
     local ct = 0
@@ -4546,10 +4448,10 @@ function s4n.Boss2_at3(o)
     end
 end
 
----非符 3656　射命丸文（stage04 BOSS 非符三）
+-- 非符3665 射命丸文（stage04 BOSS非符三）。
 ---  原作 Boss3：!NHL lifeSet(7000) + !NHL setInterrupt(0, 0, 3600, "BossCard3")
 ---  （阈值 0 ⇒ 整条血打完）⇒ HP = 7000；setInvuln(120) ⇒ t1 = t2 = 2。
----  入场 320 帧（jmp(Boss3_940, 320)）后进入 200 帧一轮的循环（_940 拨回 120）：
+-- 先等120帧，ct=320再回120不额外等待；循环200帧。
 ---    t=120 callAsync("BossCharge")
 ---    t=180 callAsync("Boss3_at2") + callAsync("Boss3_at3")
 ---    t=260 moveRand(40, 0, 4.0)
@@ -4620,36 +4522,29 @@ end
 ---  boss.card.add 会当场按 "<字母><关卡号>" 查 _editor_boss，Define 晚一行就报
 ---  「找不到 boss」（踩过）。组 2 / 3 都是河城荷取，但原作里是**两次出场**
 ---  （中 BOSS 打完跑掉、随后 BOSS 再登场），所以拆成两组。
----BGM：原作 stage03 = 「芥川龍之介の河童 ～ Candid Friend」、stage04 = 「妖怪の山
----  ～ Mysterious Mountain」，本仓库音乐表（mod/music.lua）里都没有 ⇒ 近似沿用
----  TH10_2 / TH10_4。
----出生点 { 0, 80 }：本仓库 BOSS 从这里出现，各卡的 ECL 自己带 movePosTime 入场。
+---此处boss.Define保留TH10_2/TH10_4与TH10_bg回退；原作场景资源和音轨另由场景入口选择。
+---卡内起点由t10_boss_start恢复，不能仅由Define的{0,80}推断实际起点，也不能据回退名判断素材缺失。
 ---=====================================
 boss.Define("2a", "河城荷取（中ボス）", "TH10_2", TH10_bg, { 0, 80 }, nil, "Nitori", LEVEL)
 boss.Define("3a", "河城荷取",           "TH10_2", TH10_bg, { 0, 80 }, nil, "Nitori", LEVEL)
 boss.Define("4a", "射命丸文",           "TH10_4", TH10_bg, { 0, 80 }, nil, "Aya",    LEVEL)
 boss.Define("4b", "犬走椛",             "TH10_4", TH10_bg, { 0, 80 }, nil, "Momizi", LEVEL)
 --- 组 5a = stage07（Extra）BOSS 洩矢諏訪子（開宴 / 土着神 / 神具 / 源符 / 蛙狩 / 祟符）。
---- 原作 stage07 = 「ネイティブフェイス」，本仓库音乐表里没有 ⇒ 沿用 TH10_2。
+-- Extra登记组5a，Define保留TH10_2回退；不据此声称缺少原作曲目素材。
 boss.Define("5a", "洩矢諏訪子",         "TH10_2", TH10_bg, { 0, 80 }, nil, "Suwako", LEVEL)
 
 ---=====================================
----八张符卡：{ 主 ECL 子程序, 卡名（符卡练习菜单）, 组, CARD_ID, t1秒, t2秒, t3秒, HP }
----  t3 / HP 全部取自 ECL 本身：
----    · t3 = spell*(…, 时间, …) 的帧数 / 60（与同一张卡的 setInterrupt 第三个参数一致）
----    · HP = 该卡开始时 BOSS 的 lifeSet：
----        stage03  中 BOSS = MBoss() 的 2200；BOSS = Boss() 8800 → Boss2() 8600 → Boss3() 8800
----        stage04  BOSS      = Boss() 9500 → Boss2() 9500 → Boss3() 7000 → 卡内 lifeSet 2300
----    · t1 / t2 = setInvuln(n) 的 n / 60（t1 = t2 ⇒ 高防一结束就满伤害，和原作一致）
+---stage03/04卡表：含8张符卡、6张关底非符和1张中Boss非符；表中HP为原始登记/回退值。
+---构造时优先使用TH35_REIMU_HP[id]；t1/t2/t3按表登记，实际免伤与减伤另由OriginalBalance.factor处理。
+---不要把上一个非符的原始lifeSet或本表HP直接当作当前可打掉血量。
 ---  例外：「無双風神」原作 setInvuln(1080) 正好覆盖整张卡的 1080 帧（并且带 spellTimeout()）
 ---    ⇒ 是**耐久符卡**，t1 = t2 = t3（boss_system.lua:161 据此判成耐久卡、伤害恒 0）。
 ---  CARD_ID：符卡 3601..3608、非符 3660..3665、中 BOSS 非符 3670（th35 的 3600 是 stage06 那张；跑 check_stage.lua --all 核对）。
 ---=====================================
 local T10_CARDS = {
     { s3_MBossCard1, "光学「ハイドロカモフラージュ」",           "2a", 3601, 80 / 60, 80 / 60, 2700 / 60, 2200 },
-    ---stage03 BOSS 河城荷取（L 行的相序）：非符一 → 漂溺 → 非符二 → 水符 → 非符三 → 河童。
-    ---  非符的 HP = 该相 lifeSet − setInterrupt 阈值（Boss1 8800−2300、Boss2 8600−2100、
-    ---  Boss3 8800−2300，一律 6500）；非符的 t1/t2 = setInvuln/60（Boss1 走 Boss() 的 60 ⇒ 1）。
+    ---stage03关底顺序为一非→漂溺→二非→水符→三非→河童，三张非符的原始阶段差值均6500。
+    ---3660表内t1/t2为0，3661/3662为1；最终HP与防御由OriginalBalance覆盖。
     { s3n.Boss1,     "",                                        "3a", 3660, 0,       0,       3600 / 60, 6500, "stage03 非符一" },
     { s3_BossCard1,  "漂溺「光り輝く水底のトラウマ」",           "3a", 3602, 1,       1,       3600 / 60, 8800 },
     { s3n.Boss2,     "",                                        "3a", 3661, 1,       1,       3600 / 60, 6500, "stage03 非符二" },
@@ -4756,11 +4651,8 @@ end
 --    · 时钟 ct 逐指令显式推进——jmp/jmpNeq(L,T) 把 ct 直接设成 T（可回拨），
 --      wait(n)/diffWait(…,L) 把 ct 减 n，遇到「下一条指令的时间 > ct」才真正等待
 --      （见 s_wait 与文件中部「ECL 时钟语义」的注解）；
---    · 演出/流程指令（anm*/playSound/setChapter/setInvuln/stars/spellEnd/drop*/
---      etCancel/etClear/laserCancel/enmKillAll 之类）在本移植里按无效果处理，
---      但它们占的 wait 边界按 ECL 时间戳原样补齐（漏一条会让整张卡偏移）。
---  HP = 该相 lifeSet − setInterrupt 的收尾阈值；t3 = setInterrupt 时限/60；
---    t1 = t2 = setInvuln/60。原作 Boss() 先 lifeSet(11500) 再 call("Boss1")。
+--ANM、声音、隐藏、接触与受弹标志按来源绑定/interaction接口推进，消弹和enmKillAll按调用点执行。
+--卡表保留原始阶段血量与时间；有限卡构造时优先取TH35_REIMU_HP，实际防御由OriginalBalance处理。
 --  子机是独立敌机：callAsync 出来的枪与本卡主线程共用 $I/%F，故 BOSS 载体登记
 --    t10_bossref 后由 s_pod/spawn_pod_rel 拷给子机。
 --=====================================
@@ -4987,9 +4879,9 @@ function s6.Boss3_at(o)
     end
 end
 
----装饰卫星 BossCirR4/G4/B4：复用 stage06 BossCard5 那套 th35_sat 类（双圆叠加、每帧把圆心
----  钉在 BOSS 上），并登记进 T10_PODS——这样原作的 enmKillAll（清屏）会把上一段留下的
----  卫星收掉，不会随三段循环越积越多。参数见文件顶部的 SATS 表（R4/G4/B4 三条）。
+---s6.sat复用th35_sat载体，但绑定共用ECS更新；SATS提供两路半径速度与角速度。
+---off圆心在运动后复制Boss坐标，base圆心保留；62帧后停扩半径，圆角继续推进。
+---卫星按根卡登记进T10_PODS，受enmKillAll交互筛选和卡尾清理，不依靠旧类frame推进。
 function s6.sat(master,e)
     class.th10_enemy_schedule.ensure()
     local s=New(class.th35_sat,master,e[2],e[3],e[4],e[5],e[6],'stage06:BossCir'..e[1])
@@ -5182,11 +5074,8 @@ end
 ---=====================================
 
 ---符卡 3622　奇祭「目処梃子乱舞」（八坂神奈子）
----  原作 BossCard1（spellEx 80 / 4200 帧）。时间轴：
----    t=0 起手（movePosTime(60,4,0,128)、setInvuln(90)、清 5 个槽的出弹点）；
----    t=90 moveLimit(0,96,280,32)，随后 jmp→490→jmpNeq 把时钟拨回 90：
----    「每 400 帧」跑一次 _772：enmCreate("BossCard1_atH",0,0)（相对坐标、0 只在 !HL）
----    + callAsync("BossCard1_at2") + moveRand(50,0,3.0)（首轮与 t=90 同帧，之后 490、890…）。
+---当前开段设置60帧移动到原(0,128)，T90启用限位并开始每400帧的创建循环。
+---同帧生成相对(0,0)的atH子机、创建at2异步枪，并设置50帧、速度3的随机移动；后续T490/890…重复。
 function s6.BossCard1(o)
     local __anm=class.t10_fx.context('stage06:BossCard1')
     class.t10_fx.fire(o,__anm,0x4188)
@@ -5209,8 +5098,7 @@ function s6.BossCard1(o)
 end
 
 ---BossCard1_at2：单枪（槽 1）8 轮，每轮 etOn 后隔 40 帧（diffWait 的 L 行）。
----  8 弹圆环（etAim(1,3)、etCountD L 行 c1=16）、角步 0、速 4.0→1.4；
----  循环是「先 deci 再打」⇒ 每轮首帧就打、共 8 发。
+---每拍16弹绝对环，速度4，持续8拍×40帧；每次线程合计128弹（弹池足够时）。
 function s6.BossCard1_at2(o)
     local n8 = 8                                    -- pushi(8); seti([8])
     et_new(o, 1); et_aim(o, 1, 3); et_sprite(o, 1, 6, 6)
@@ -5296,7 +5184,7 @@ end
 ---  轮首立刻打槽 0（出弹点 +32,−24）与槽 1（−32,−24），隔 25 帧刷新随机角后打槽 2（0,−48）。
 ---  三把都是 50 弹圆环（etCountD L 行 c1=50）、速 6.4→1.5、角步 0.028049935；
 ---  L 行把槽 1 的色号改成 5、etEx(1,2,…) 的 i1 改成 10，并复制出槽 2（色号 3、i1=6）。
----  ★ 槽 2 的角度 = int(([12]+[16])/2)：原作此处用 divi（整数除法）⇒ 结果被截断成整数。
+-- 槽2角度为trunc(trunc(a12+a16)/2)，trunc均向零截断；不是先除2再取整。
 function s6.BossCard2_at(o)
     et_new(o, 0); et_aim(o, 0, 3); et_sprite(o, 0, 13, 1)
     et_count(o, 0, 50, 1)               -- etCountD(0, 34,50,50,50, 1,1,1,1) 的 L 行
@@ -5328,11 +5216,8 @@ function s6.BossCard2_at(o)
         task.Wait(25)                   -- wait(25)
         a12 = rndrad()                  -- [12] = %RANDRAD（等满 25 帧后才刷新）
         a16 = rndrad()                  -- [16] = %RANDRAD
-        -- 原作 `pushf([12]); pushf([16]); addf(); pushi(2); divi();`：
-        -- divi 是 ECL_VM_DIVIDE_INT ⇒ 两个 float 操作数各按 C 的 (int) **向零截断**
-        -- 取整，随后 int/int 也是**向零截断**的整数除法（不是 Lua 的向负无穷）。
-        -- 负角度时 math.floor 会比原作少 1（实测差 −1.0），必须手动截断；
-        -- 另外 (int)(−0.0)=0 ⇒ 结果要归一成 +0.0，否则日志里出现 −0.000000。
+        --当前实现先将sum=a12+a16整体向零截断，再做向零截断的整数除2。
+        --不是先分别截断a12/a16，也不是对负数取floor；half=0时统一为+0。
         local sum = a12 + a16
         local ti = (sum >= 0) and math.floor(sum) or math.ceil(sum)     -- (int)sum
         local half = (ti >= 0) and math.floor(ti / 2) or math.ceil(ti / 2)  -- ti / 2（整数除法）
@@ -5347,7 +5232,7 @@ end
 ---  原作 BossCard3H（spellEx 88 / 3600 帧 / 沿用 Boss3 的 lifeSet 12900）。
 ---  ★ L 行不走 BossCard3（那条只给 E/N），也不召唤 BossCard3Dummy。
 ---  时间轴：t=80 moveLimit(0,96,64,64) + 三颗 BossCir*2 + callAsync("BossCard3H_at")；
----  之后 _868 的 wait(60) 之后每 180 帧 moveRand(40,0,2.0)（首轮 t=140）。
+-- T80创建异步枪后先等180帧，首个随机移动在T260，之后每180帧设置一次。
 function s6.BossCard3H(o)
     local ct = 0
     t10_kill_async(o)                               -- killAllAsync()
@@ -5668,14 +5553,9 @@ end
 --   `diffWait(a,b,c,d)`（0x170 SUBTRACT_DIFFICULTY_VALUE）取第 4 项 `d`。
 --   道中这段没有 rank 缩放（全是 `!*`），逐条照搬即可。
 --
---   跳过 / 近似（都写在对应位置）
---     · `MapleEnemy`（main 里一只纯观感敌机，无弹幕）——跳过；
---     · `MainSubBoss`（t≈3669 才出场的 BOSS 本体）——本卡不移植 BOSS；
---     · `setHurtbox/setHitbox/setInvuln/unknown361/flagSet/anm*/playSound/
---       drop*/setChapter` —— 判定/演出类指令：能折成物理量的照做（hitbox→A/B、
---       invuln→protect 计时），其余按无效果处理，但占的 wait 边界原样保留；
---     · 妖精贴图一律 `servant`（本仓库没有 TH10 妖精贴图》；原作 anmSetSprite
---       的两个色号只决定敌人外形，弹幕用不到 ⇒ 只保留 etSprite 的**弹**色号）。
+--MainSubBoss不在本段道中创建，Boss阶段由独立卡表承接；Maple由t10_fx.ensure推进。
+--本体/独立ANM、音效、受弹/接触/隐藏/出屏标志分别通过来源绑定、t10_fx和interaction处理。
+--掉落优先走原作资源接口，未接管时才用本段DROP_*兼容表；servant仅为底层回退字段。
 --
 --   ★ 三条关键语义（都照复原源码，改代码前先读）
 --     · 世界位置 = base + offset；`enmCreate`/`enmCreateA` 都把出生点写进
@@ -5697,8 +5577,7 @@ local function s6_mirror(a) return t10_wrap(TH10_PI - a) end
 ---道中锚点（原作 MainSub1..5 共用的那条 ECL 敌机的位置）。
 s6mid.ax, s6mid.ay = 0, 0
 
----击破掉道具（近似：原作 dropMain/dropExtra 是「类型+个数」，本仓库
----`Dropitem_PFP` 用 {信仰, P 个数, 点个数}；这里按原作的大致数量折算）。
+---以下DROP_*是未被SequenceResources.dropOriginalEnemy接管时的兼容掉落表，不表示原作道具未接入。
 s6mid.DROP_CIR = { 0, 0, 1 }        -- Cir 系：dropMain 1/2/3
 s6mid.DROP_G1  = { 0, 4, 3 }        -- Girl01：dropExtra(1,4)+dropExtra(2,3)
 s6mid.DROP_G2  = { 0, 6, 3 }        -- Girl02：dropExtra(4,2)+dropExtra(1,4)+dropExtra(2,3)
@@ -5786,9 +5665,8 @@ function s6mid.W2d(card)                   -- MainSub2d：enmCreateM 落锚点�
     task.New(card, function() s6mid.wave(card, "cir01b", 8, x, y, true) end)
 end
 
----道中妖精：一个普通敌机（能被打掉、掉道具），位置/出弹都走本文件上面的 ecs 运行时。
----本仓库没有 TH10 妖精贴图 ⇒ 占位 `servant`，直接 `enemybase.init`，不用 `enemy`
----的行走图系统，所以自己写 frame/render（对照 th31.lua 的「道中搬运卡」）。
+---道中妖精保留enemybase的生命/伤害入口，运动和发弹由ECS驱动；私有管理器推进行为。
+---servant及hscale/vscale为底层兼容字段；文件末wrap_actor按具体stage06子程序绑定原生ANM和判定来源。
 class["th10_s6fairy"] = Class(enemy, {
     init = function(self, hp, x, y, mirror, drop, sub, src)
         enemybase.init(self, hp, false)         -- 原作普通妖精同时有受弹框和体术框。
@@ -5915,7 +5793,7 @@ s6mid.BEH.girl01 = function(f)
     t10_kill_async(f)                               -- killAllAsync：停掉这只妖精的其它线程
 end
 
----Girl01_at：原地撒 4 只 BGirl00（占位妖精、不出弹），每撒一只 %F0 += π/2。
+-- Girl01_at在同一位置生成4只不发弹的BGirl00，每只创建后F0加π/2；外形按来源绑定。
 s6mid.girl01_at = function(f)
     for k = 1, 4 do
         s6mid.spawn(120, f.ecs.wx, f.ecs.wy, false, s6mid.DROP_G0, "girl00", f)
@@ -5939,7 +5817,7 @@ s6mid.girl01_at2 = function(f, A, B, C)
     end
 end
 
----Girl00 / BGirl00：纯占位妖精（**不出弹**）。
+-- Girl00/BGirl00在此只负责运动、不发弹；ANM和交互标志由同名ECL来源绑定。
 ---moveCircleRel(%F0, %F1, 0, 1.5) 起旋 → +40 半径冻结 → +100 朝自机 → +160 减速到 2。
 s6mid.BEH.girl00 = function(f)
     f.t10_no_oob=true                           -- flagSet(36) 中的位4暂缓出屏回收。
@@ -6090,7 +5968,7 @@ s6mid.sub5 = function(card)
     s6mid.spawn(1500, 0, -24, false, s6mid.DROP_G2, "girl02")  -- enmCreate("Girl02", 0, −24)
 end
 
----main：原作的 MainSubBoss（t≈3669 才登场的 BOSS 本体）不移植。
+-- 本段道中生成器不创建MainSubBoss本体；六面Boss攻击已在独立卡表中登记。
 s6mid.main = function(card)
     task.New(card, function() s6mid.sub1(card) end)
 end
@@ -6128,12 +6006,9 @@ boss.card.add({ { card, "aa" } }, LEVEL, CARD_NAME, CARD_ID)
 end
 --=====================================
 -- 十、stage01 道中（妖精群）—— 原生 LuaSTG「道中搬运卡」
---   把 `stage01.ecl` 的 main 道中段复刻成一张符卡（跳过 MapleEnemy / 中 BOSS 静葉 /
---   Boss 本体 —— 中 BOSS 与 BOSS 已有各自的卡）。走共用的 t10mid 妖精框架。
---   数据：thecl -d 10 -r -x -j -m th10.eclm stage01.ecl 反汇编。
---   只做 Lunatic：`diffI/diffF` 取第 4 项、`!L` 块。
---   妖精贴图一律 servant（本仓库无 TH10 妖精贴图）；弹色号照抄 etSprite 第 2 参。
---   近似：原作 e/n/h 的 etCount/etSpeed 分支不写；drop* 折算成 Dropitem_PFP 表。
+--stage01道中按main及各波次执行；中Boss和关底Boss由各自卡表承接，Maple另由t10_fx处理。
+--只取Lunatic分支；妖精显示/判定按原名绑定，掉落先走SequenceResources，D1/D2为兼容回退。
+--行为协程与直线生成表共用TH10敌机管理器，不用自动frame再次推进。
 --=====================================
 t10mid.s01 = {}
 
@@ -6156,7 +6031,7 @@ t10mid.s01.eclg = function(f)
     while true do task.Wait(60) end
 end
 
----RGirl00_at：固定扇形（aim=0）×1 发，每 4 帧一轮、20 轮。
+-- RGirl00_at为aim0自机向扇，每4帧单发、共20拍；基角还叠加当前自机方向。
 t10mid.s01.ga = function(f)
     et_new(f, 0); et_sprite(f, 0, 2, 6); et_aim(f, 0, 0); et_angle(f, 0, 0.0, 0.19634955)
     et_count(f, 0, 1, 1); et_speed(f, 0, 4.0, 1.0)
@@ -6476,12 +6351,9 @@ boss.card.add({ { t10mid.s01card, "ba" } }, LEVEL, "一道中「初雪之妖精�
 
 --=====================================
 -- 十一、stage02 道中（妖精群）—— 原生 LuaSTG「道中搬运卡」
---   把 `stage02.ecl` 的 main 道中段复刻成一张符卡（跳过 MapleEnemy / MBossDummy /
---   Boss 本体 —— 中 BOSS 与 BOSS 已有各自的卡）。走共用的 t10mid 妖精框架。
---   数据：thecl -d 10 -r -x -j -m th10.eclm stage02.ecl 反汇编。
---   只做 Lunatic：`diffI/diffF` 取第 4 项、`!L` 块；`!HL`（H/L 共有）也照做。
---   近似：妖精贴图一律 servant；dropMain(1/2/3) 折成 D1/D2；anm* 只当纯视觉。
---   `enmCreateF/AF/MF/AMF` = 「无 BOSS 时才创建」；本卡不建 BOSS ⇒ 条件恒真。
+--stage02道中使用t10mid框架，中Boss与关底攻击另有独立卡；Maple/ANM/交互由来源接口接入。
+--当前取Lunatic分支，原生色系包装名参与显示和掉落来源选择；D1/D2只是兼容表。
+--F类创建在本文件通过flow.roadActive门控，不以承载道中的空Boss存在与否作判断。
 --=====================================
 t10mid.s02 = {}
 
@@ -6867,16 +6739,10 @@ boss.card.add({ { t10mid.s02card, "ca" } }, LEVEL, "二道中「人里の妖精�
 
 --=====================================
 -- 十二、stage03 道中（妖精群 + 环状妖精）—— 原生 LuaSTG「道中搬运卡」
---   把 `stage03.ecl` 的 main 道中段复刻成一张符卡（跳过 MapleEnemy / MBossDummy /
---   MBoss / Boss 本体 —— 中 BOSS 与 BOSS 已有各自的卡）。走共用的 t10mid 妖精框架。
---   数据：thecl -d 10 -r -x -j -m th10.eclm stage03.ecl 反汇编。
---   只做 Lunatic：`diffI/diffF` 取第 4 项、`!HL`（H/L 共有，L 也生效）块照做。
---   近似：妖精贴图一律 servant；颜色变体（R/B/G/YGirl00* 之类）只差敌人外形与
---         掉落 ⇒ 行为共用同一子程序；dropMain(1/2/3) 折成 D1/D2；anm* 只当纯视觉。
---   ★ 踩坑（照复原源码 EclVm.cpp:780）：`wait(n)` = 时钟 −n；ECL 的循环写成
---     `wait(…) + jmp(L, 0)`，回跳时把时钟**重置回 0** ⇒ 循环入口那条
---     `wait(%RAND…)` 的效果被丢掉，但 `%RAND/%RANDRAD` 照样被消耗
---     （随机序列要对齐，所以每种都照抄一次消耗）。
+--stage03道中使用t10mid框架；中Boss、关底攻击另有卡表，Maple与原生ANM由来源接口推进。
+--当前取Lunatic分支；R/B/G/Y包装名用于选择外形和掉落来源，同行为可复用函数。
+--随机wait是否生效取决于下一条指令时间与JMP顺序；正等待已在JMP前经过时，不能事后抹掉。
+--随机数即使只用于该等待，也按局部代码保留调用顺序；掉落优先走原作资源接口。
 --   ★ `call("MainSubNN")` 是**同步**子程序（EclVm.cpp:503 StartSubroutine 把父时钟
 --     压栈、子程序时钟归零）⇒ 父时序在子程序跑完前冻结；本文件按同一口径写成
 --     直接函数调用（子程序里的 task.Wait 就是墙钟）。
@@ -7427,7 +7293,7 @@ boss.card.add({ { t10mid.s03card, "da" } }, LEVEL, "三道中「河童の渓谷�
 --   数据：thecl -d 10 -r -x -j -m th10.eclm stage04.ecl 反汇编。
 --   只做 Lunatic：`diffI/diffF` 取第 4 项、`!L`/`!NHL` 块在 L 下生效、`$DIFF`=3。
 --   保留原色系包装名与ANM；同行为共用Lua函数，出生时按实际包装绑定外观。
---         道具类别折成D1/D2；本体/独立ANM、接触框与270的3D生成投影各走原生桥接。
+-- 原作资源模式处理原始掉落；D1/D2为回退。本体/独立ANM、接触框与270的3D生成投影各走专属接口。
 --   ★ 同一条敌机的所有 ECL 线程共用它的 $I/%F（EclVm 的 eclVariables 挂在**敌机**上）
 --     ⇒ main/MainSub1..8 里的寄存器是同一个池子；本文件把需要传给子机的值显式塞进
 --     `src`（spawn 的第 7 参）。子机出生点写进 offsetMotion（原作 EnemySpawn 的口径）。
@@ -7443,7 +7309,7 @@ end
 
 t10mid.s04 = {}
 
----掉落近似（原作 dropMain：R→1、B→2、G→3、Y→0；本仓库 Dropitem_PFP 用 {信仰,P,点}）。
+-- D1/D2为兼容掉落表；原作资源模式优先按绑定来源的dropMain/dropExtra执行。
 t10mid.s04.D1 = { 0, 1, 1 }
 t10mid.s04.D2 = { 0, 3, 3 }
 
@@ -8261,7 +8127,7 @@ boss.card.add({ { t10mid.s04card, "ea" } }, LEVEL, "四道中「妖怪の山」"
 --=====================================
 t10mid.s05 = {}
 
----掉落近似（原作 dropMain：R→1、B→2、G→3、Y→0；Dropitem_PFP 用 {信仰,P,点}）。
+-- D1/D2为兼容掉落表；实际击破先尝试SequenceResources.dropOriginalEnemy。
 t10mid.s05.DROP = {
     R = { 0, 1, 1 },
     B = { 0, 2, 2 },
@@ -8436,8 +8302,8 @@ t10mid.s05.g01 = function(f)
     t10mid.vel_time(f, 40, 4, 1.5707964, 2.0)
 end
 
----Girl02_at：单发自机狙（基准角自机向、速 5.0）；L：每次先等 20~69 帧再发，
----   共 60 发。
+---Girl02_at每拍先取w=signedRAND%50+20∈[−29,69]，仅w>0才等待，故实际等待0..69帧。
+---随后发一颗速度5的自机狙，共60拍；不能把间隔写成20..69帧。
 t10mid.s05.g02_at = function(f)
     et_new(f, 0); et_aim(f, 0, 2); et_sprite(f, 0, 12, 6)
     et_count(f, 0, 1, 1)
@@ -8513,7 +8379,7 @@ t10mid.s05.g03 = function(f)
     t10mid.vel_time(f, 40, 4, 1.5707964, 2.0)
 end
 
----Girl04_at：L：5 发散形自机狙（角步长 π/8、速 3.5）；首发等 60~179 帧，共 60 发。
+-- Girl04_at共60拍，每拍5发自机向扇、速度3.5；每拍w=signedRAND%120+60∈[−59,179]，仅正数等待。
 t10mid.s05.g04_at = function(f)
     et_new(f, 0); et_aim(f, 0, 0); et_sprite(f, 0, 12, 6)
     et_count(f, 0, 5, 1)                        -- etCountD(0, 1,1,3,5, 1,1,1,1) 的 L 行
@@ -8650,7 +8516,7 @@ boss.card.add({ { t10mid.s05card, "fa" } }, LEVEL, "五道中「洩矢の王国�
 --=====================================
 t10mid.s07 = {}
 
----掉落近似（原作 dropMain：R→1、B→2、G→3、Y→0；Dropitem_PFP 用 {信仰,P,点}）。
+-- D1/D2为兼容掉落表；实际击破先尝试SequenceResources.dropOriginalEnemy。
 t10mid.s07.DROP = {
     R = { 0, 1, 1 },
     B = { 0, 2, 2 },
@@ -8823,10 +8689,10 @@ t10mid.s07.go01 = function(f)
     t10mid.vel_time(f, 60, 0, -999999, 2.0)
 end
 
----Girl02 的四条 _at：都是「重算基准角/角步长 → 打一发 → 等 N 帧」的循环
----   （速度每发 = 基值 + %RANDF）。$I0=40 ⇒ 各 40 圈。
----   at：速 3.0+%RANDF、步长 %RANDRAD/14、等 5 帧；at2：速 3.5、步长 /22、等 15 帧；
----   at3：速 4.0、步长 /40、等 30 帧；at4：速 5.0、**基准角固定 0**、步长 π/8+%RANDRAD/32、等 60 帧。
+---Girl02四条枪各设40拍上限；父体T720停火会截断长间隔枪。每拍先抽速度，再抽ab，前三条再抽st。
+---速度分别rand(0,1)+3/3.5/4/5，间隔5/15/30/60帧；ab=π/8+rand(−π,π)/32。
+---前三条基角依次rand(−π,π)/14、/22、/40，第四条固定0；aim=0还叠加出弹时自机角。
+---四条均c1=c2=1，ab仍写入pattern，但不产生第二发，不能把ab当单发的实际瞄准偏角。
 t10mid.s07.go02_at = function(f)
     et_new(f, 0); et_aim(f, 0, 0); et_sprite(f, 0, 1, 2)
     et_count(f, 0, 1, 1)
@@ -8900,7 +8766,7 @@ t10mid.s07.go02_at4 = function(f)
     end
 end
 
----Girl02：朝下速 3.0、120 帧内停下；+120 起四条 _at；+600 停火、转向下、60 帧加速到 2.0。
+-- Girl02局部T120创建四条枪，T720停火并转向下，60帧线性加速至2。
 t10mid.s07.go02 = function(f)
     t10mid.vel(f, 1.5707964, 3.0)
     t10mid.vel_time(f, 120, 0, -999999, 0.0)
@@ -9088,10 +8954,8 @@ boss.card.add({ { t10mid.s07card, "ga" } }, LEVEL, "EX道中「ネイティブ�
 --=====================================
 -- 八、stage01 / stage02 / stage05 符卡（原生 LuaSTG；只做 Lunatic 难度行）
 --   逐张对齐原作 ECL（thecl -d 10 -m th10.eclm -r -x 反汇编）。
---   演出/流程指令（spell*/anm*/playSound/setChapter/flagSet/drop*/bombShield/
---   etClear/etCancel/laser*/dialogWait/…）在本移植里按无效果处理或由符卡框架接管，
---   但它们占的 wait 边界按 ECL 时间戳原样补齐（漏一条会让整张卡偏移一帧）。
---   「下一张卡」不移植：setInterrupt/setTimeout 指向的后续子程序交给本仓库符卡框架。
+--发弹、运动与等待由下方Lua推进；ANM、声音和交互标志由来源绑定/专属模块处理。
+--setInterrupt指向的下一攻击由卡片框架接续；不在本局部函数内再递归执行下一张卡。
 --   ★ 三个命名空间用 table 字段而不是 40 个 local function：主 chunk 的局部早已逼近
 --     LuaJIT 的 200 上限（`do … end` 不顶用，只有表字段不占 local）。
 --=====================================
@@ -9185,12 +9049,11 @@ end
 ---  Lunatic 走 spell3(4) 这条（!HL）——这里只做 L 行。
 ---  主循环 360 帧一轮，分上下两个「四边形枪阵」：
 ---    4448 = 槽 0..3，5788 = 槽 4..7；每半段 180 帧（三个 60 帧的 moveRand+at 段）。
----    每半段开头 %RANDRAD 定基准角、etOn 打一波，然后内层 2 次循环
----      （deci $I4=2 ⇒ 共 3 波：f1 = 1.2 → 1.4 → 1.6，[0]/[8]/[12]/[16] 是四支的基准角），
----      循环结束再补一波 f1 = 1.2 的定角弹。
+---每半段先发一波，再同帧发两波（v参数1.4/1.6）；末尾仅把ex5写回1.2，不额外补发第四波。
+---首半段槽0..3的基角共用该次rand(−π,π)；次半段槽4会被异步at改写，不能统一按每槽38弹估数。
 ---    ★ 第二半段内层的 etEx 写的是 **槽 4..7**、而 etOn 打的是 **槽 0..3**
 ---      —— ECL 原文如此（thecl 反汇编逐条核对过），照抄，不改「逻辑上更顺」的写法。
----    at（槽 4）：10 发一组（aim 2 = 自机狙 + 扇形），每 10 帧一波共 3 波后返回
+-- at使用槽4，aim=2是自机向整圈；每拍10弹、每10帧一拍，共3拍返回。
 ---      （$I0 由 diffI 定：L 行 = 3）。
 function s1.BossCard1_at(o)
     local n = 3                            -- diffI([0], 1,1,1,3) → L = 3
@@ -9212,19 +9075,16 @@ function s1.BossCard1(o)
     local __anm=class.t10_fx.context('stage01:BossCard1')
     t10_kill_async(o)
     m_pos_time(o, "off", 60, 4, 0.0, 128.0)
-    -- ★ 入场必须按 ECL 的**每个时间戳边界**各写一个 task.Wait：探针的 task.Wait(n)
-    --   实际吃掉 n+1 帧，把 //60 / //120 / //150 三个边界并成一条 Wait(150) 会少 2 帧
-    --   （真机引擎里只有总帧数有意义，但探针对拍必须逐边界对齐）。
+    --T60/T120/T150各有独立表现/配置事件，按原时间边界保留；正常Wait(n)总共推进n帧。
+    --旧探针的n+1帧计数不是当前游戏时序的依据。
     task.Wait(60)                          -- //60：anmPlay(0, 409)
     class.t10_fx.fire(o,__anm,0x22ec)
     task.Wait(60)                          -- //120：anmSelectedPlay(0)
     task.Wait(30)                          -- //150：nop
-    -- t=150 入场：8 个槽位整套建好。每槽 c1 = $I24 = 38（L 行）、初速 2.0/2.0、
-    -- 基准角 = 本卡开头的 %RANDRAD（存在 [0]）。7 条 ex 记录逐槽照抄反汇编：
-    --   ex1/ex3 = 一对 ±π/2 的 60 帧延迟分裂（f1 = -999 不改速）
-    --   ex2/ex4 = kind 2 / 6 的 3 帧 × N 次延迟分裂（两种 kind 按槽交替）
-    --   ex5     = 60 帧延迟后按 [0]/[8]/[12]/[16] 定角的「生长环」
-    --   ex6     = 与 ex2 同 kind
+    --T150建立8个槽：各38发绝对环，初速2，基角取一次rand(−π,π)。
+    --ex0的kind4为空操作；ex1/ex3为60帧REL改向±π/2，速度保留，不生成新弹。
+    --ex2/ex4/ex6均为kind16384换图：type3、色号2或6；2/6是色号，不是命令kind。
+    --ex5是60帧REL改向，角参数按各槽SET表，恢复速度初值1.2，后续由主循环改写。
     local base = rndrad()
     local n = 38                           -- diffI([24], 28,38,38,38)
     local SET = {
@@ -9315,9 +9175,9 @@ end
 ---    At1 ：[4] = %RANDRAD（角度），$I0 = 64，$F16 = 2π/64；
 ---          每轮取 %RANDF2·64 当半径、%RANDRAD 当角度做 circlePos 定激光位置，
 ---          再 [4] += 2π/64 —— **一帧内跑完 64 轮**（循环里没有 wait）。
----    At2 ：螺旋枪。$F12 = 1（半径，每轮 +1）、$I0 = 110；两张弹都自机狙（aim 3/4），
+-- At2螺旋枪半径从1逐拍+1，共110拍；aim3为绝对环，aim4为自机向半格环，不能都称自机狙。
 ---          每轮先 [16] -= 0.15708、[20] += 0.15708 各定一条的极坐标位置。
----    At1b：[4] = %RANDRAD，$I0 = 48，$F16 = 2π/48；48 根激光都用同一个 [4]（视觉）。
+-- At1b同一位置一次生成48根激光，方向逐根+2π/48，速度2.5、长180；不是48根都同方向。
 function s1.BossCard2At1(o)
     local ang = rndrad()
     local cnt = 64                         -- diffI([0], 8,32,32,64)
@@ -9601,7 +9461,7 @@ function s1.Boss2(o)
     end
 end
 
----Boss2At1：双槽交错螺旋，109 帧。每帧半径 +1.0：
+-- Boss2At1为双槽交错螺旋，每拍Wait(1)，当前110拍共110帧。
 ---  槽 0 = 角 [16]（每帧 −0.15708、折进 ±π）、精灵 3 色 2；
 ---  槽 1 = 槽 0 的副本、精灵 3 色 1、aim 4，角 [20]（每帧 +0.15708）。
 ---  ★ 原作在槽 1 那里写的是 `validRad([16])`（折的是槽 0 的角、不是 [20]），
@@ -9791,7 +9651,7 @@ end
 ---卡 3634　疵痕「壊されたお守り」（BOSS 鍵山雛 - 1）
 ---  原作 BossCard1 / Boss1CardAtEnemy / Boss1CardAtEnemyAt / BossTrace / BossDummyShadow。
 ---  主循环 360 帧一轮：t=150 一帧内连出 14 只子机（%F0 每只 +0.523599），
----  之后 t=210 / t=310 各 moveRand 一次，t=360 回跳。
+-- T210推进ANM事件，T310设置一次50帧随机移动；T360回到循环头。
 ---  ★ 14 只子机是**同一帧**建出来的（clock 在这一帧被反复拨回 150），每只拿到自己的 %F0。
 function s2.BossCard1(o)
     local __anm=class.t10_fx.context('stage02:BossCard1')
@@ -9826,9 +9686,9 @@ function s2.BossCard1(o)
     end
 end
 
----Boss1CardAtEnemy：子机本体。offset 被 BossTrace 钉在自机身上，
----  base 走圆：t=0 起 半径 0→（60 帧）、角 %F0、角速度 %F1；
----  t=120 换成「起始角 %F0−π、半径 60、半径速度 0」（即停在自机外 60px 处）后自毁。
+-- Boss1CardAtEnemy的offset由BossTrace复制Boss本体世界位置，不是自机位置。
+-- base从半径0起每帧+1，角为F0、角速度F1；当前F1=0，因此沿固定方向外扩。
+-- T120重设base角为F0−π、半径60，紧接delete；不会在该位置继续驻留发弹。
 function s2.Boss1CardAtEnemy(o)
     local ct = 0
     s_async(o, s2.BossTrace)
@@ -9840,9 +9700,9 @@ function s2.Boss1CardAtEnemy(o)
     t10_delete(o)
 end
 
----Boss1CardAtEnemyAt：槽 0 每 10 帧打 5 发（速度 1.1、角 %RANDRAD），共 30 发；
----  每发的记录 3 按 ([0] % 5) 更新（4 个固定分裂角 + 1 个 kind 0 的「停」），
----  出弹角用 %REL_ANGLE（= base 极坐标当前角，Enemy.cpp value1C）。
+---发弹线程每10帧一拍，每拍5弹绝对环，基角取base.ang；循环最多30拍，不是总共30颗。
+---记录3按剩余计数n%5取SKIP或REL改向±π/2、±3π/2；SKIP只跳记录，不会停住子弹。
+---线程实际寿命受父体T120的delete截断，不能按完整300帧循环外推本卡发数。
 function s2.Boss1CardAtEnemyAt(o)
     et_new(o, 0)
     local p = o.pat[0]
@@ -9879,9 +9739,8 @@ end
 
 ---卡 3635　悲運「大鐘婆の火」（BOSS 鍵山雛 - 2）
 ---  原作 BossCard2 / Boss2CardAtEnemy / Boss2CardAtEnemyAt / BossTrace / BossDummyShadow。
----  主循环每轮两批子机（各 8 只，同帧连出）：第一批角速度 %F1 = +0.017453、
----  第二批 −0.017453（%F0 每只 +0.785398）。两批之间与之后各有一条 wait(60)
----  （clock 回到 150，靠下一条指令的绝对时间补满 60 帧）。
+---当前循环420帧：首批8只在T150、第二批8只在T210；每批同帧创建、起始角每只+0.785398。
+---两批角速度为±0.017453；各批后补60帧等待，T370设置随机移动、T420回到循环头。
 function s2.BossCard2(o)
     local __anm=class.t10_fx.context('stage02:BossCard2')
     local ct = 0
@@ -9931,9 +9790,8 @@ function s2.BossCard2(o)
     end
 end
 
----Boss2CardAtEnemy：base 圆运动（角 %F0、角速度 %F1、半径 0→1/帧），t=280 自毁。
----  自己带 BossTrace（offset = 自机）+ 一个打弹线程，弹的第二个参数是 %F1×2（原作
----  `pushf(%F1); pushf(2.0f); mulf()` 的结果被 callAsync 的 [-1.0f] 操作数弹出来）。
+---Boss2CardAtEnemy的base半径每帧+1、角速度F1；offset由BossTrace跟随Boss本体，T280自毁。
+---另起发弹线程，a4快照为F1×2；不跟随自机坐标，也不每拍重新读取父体F1。
 function s2.Boss2CardAtEnemy(o)
     local ct = 0
     s_async(o, s2.BossTrace)
@@ -10563,9 +10421,9 @@ function s5.BossCard2(o)
     end
 end
 
----BossCard2_at：[8] = 64 起（每轮 +1，到 112 封顶）；每轮两次在随机半径（%RANDF×80）
----  的随机角上出 BossCard2_atEt 子机，$I0 = [8]/8（8→14），%F1 = ±0.10472。
----  ★ 开头的 `wait(120)` 把 clock 拨到 −120，下一条指令要等回 0 ⇒ 起手先空转 121 帧。
+---每60帧生成两只atEt，间隔30帧；每只先抽r=rand(0,80)，再抽角rand(−π,π)定相对位置。
+---n8从64起，第一只后无条件+1，第二只后仅n8<112时再+1；112不是永久上限，后续每轮仍加1。
+---I0=floor(n8/8)在每次创建时快照，F1依次±0.10472；线程起手实际Wait120帧，另有callAsync首拍偏移。
 function s5.BossCard2_at(o)
     local n8 = 64                                -- [8]
     local ct = 0
@@ -10591,7 +10449,7 @@ function s5.BossCard2_at(o)
 end
 
 ---BossCard2_atEt：[4] = $I0（从父线程拿），每轮 4 次 etOn（0/2 同帧、1/3 同帧、间隔 1+3 帧）：
----  槽 0 = 主弹（自机狙 + 延迟分裂 0.08），槽 1 = 槽 0 的复制（精灵 25,0），
+-- 槽0为锁定创建时自机角的单发，60帧POLAR加速0.08且角速度0；槽1复制后换type25。
 ---  槽 2/3 = [HL] 三向扇形（精灵 5,6 / 18,0）。
 function s5.BossCard2_atEt(o)
     local n4 = o.I0
@@ -10973,8 +10831,8 @@ function s5.MBossAt2(o) return s5.mboss_at(o, -1) end
 
 ---非符 3648　早苗（BOSS 非符 1）
 ---  Boss1：t=20 取 %F0 = ANGLE_PLAYER 并出 Boss1Dummy / Boss1Dummy2；
----  t=170 起 120 帧一轮：170 叫 at/at2 两个异线程（之后 diffWait(60,60,20,10) ⇒ L 等 10 帧），
----  230 moveRand(40,0,2.0)，290 nop（`killAsync(0)` 是 no-op，见本节开头）。
+-- T170前导段后另等10帧，T180创建两条异步枪；这10帧在循环外，后续周期仍为120帧。
+-- 首轮T240设置随机位移，T300重启；killAsync(0)不命中未登记id的线程。
 function s5.Boss1(o)
     local ct = 0
     ct = s_wait(ct, 20)                           -- //20
@@ -11250,13 +11108,10 @@ boss.Define("7a", "秋穣子", "TH10_2", TH10_bg, { 0, 80 }, nil, "Minoriko", LE
 boss.Define("8a", "鍵山雛", "TH10_2", TH10_bg, { 0, 80 }, nil, "Hina", LEVEL)
 boss.Define("9a", "東風谷早苗", "TH10_2", TH10_bg, { 0, 80 }, nil, "Sanae", LEVEL)
 
----stage01/02/05 十二张：{ 主 ECL 子程序, 卡名, 组, CARD_ID, t1秒, t2秒, t3秒, HP }
----  t3 = spell*(…, 时间, …) 的帧数 / 60（与 setInterrupt 的第三个参数一致）；
----  HP = 该卡开始时 BOSS 的 lifeSet：
----    stage01 中 BOSS 静葉 5850、穣子 8200；
----    stage02 中 BOSS 雛 2300、雛（BOSS）三张 13400（lifeSet(13400)）。
----  t1/t2 取该卡 ECL 里 setInvuln 的值（都是入场 60 帧 → 1/1）。
----  原作「厄符「バッドフォーチュン」」「疵符…」等 E/N 行不移植，只做 Lunatic。
+---stage01/02/05卡表共21项：12张符卡、9张非符；各行分别登记t1/t2/t3与原始HP。
+---有限卡优先用TH35_REIMU_HP[id]，原始HP仅作登记/回退；免伤与减伤按OriginalBalance推进。
+---stage01叶符/秋符/丰作的原始HP为1650/2200/2200，stage02三张关底符卡均为2700，不能写成13400。
+---各行保护时长不同，不统一当作入场60帧；当前仅登记Lunatic对应的攻击和名称。
 local T10_CARDS_S125 = {
     ---stage01：静葉中 BOSS = 非符(4200)→葉符(1650)；穣子 = 非符1(6000)→秋符(2200)→
     ---  非符2(6000)→豊作(2200)。血量一律按原作「进场 life − 收尾阈值」。

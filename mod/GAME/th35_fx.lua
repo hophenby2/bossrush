@@ -1,4 +1,4 @@
--- TH10 263/264/272独立ANM；与259/262管理的本体槽分开，不替换角色行走图。
+-- TH10 263/264/272/273独立ANM；与259/262管理的本体槽分开，不替换角色行走图。
 local H={}
 local entries=dofile('mod/GAME/th35_effect_sources.lua')
 local P=OriginalStageVisual.presentation

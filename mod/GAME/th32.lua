@@ -1,22 +1,12 @@
----=====================================
----TH32 猩红测试：红魔乡 Lunatic / Extra 全部 Boss 战和道中（含中 Boss）。
----原生 ecldata1..7.ecl：47 个不同符卡名；四条帕秋莉路线展开为 54 条符卡、37 段非符。
----证据：th06/src/{EclManager,EnemyEclInstr,BulletManager,EnemyManager}.cpp；数据哈希见下方。
----使用 LuaSTG bullet / laser / enemy / object 和协程。离线展开后只执行直接 Lua 调用，
----运行时不读 ECL，不保存指令数组，也不运行指令解释器。
----原作与本作都是 384×448：x=x原-192，y=224-y原，角度取负，不缩放弹道。
----差异 1：弹图、出场光圈、音效、立绘、背景与 BGM 复用现有资源；小恶魔用大妖精图，
----原作 ANM 的无判定装饰粒子省略，使魔用现成敌机图，芙兰分身使用芙兰行走图。
----差异 2：沿用本测试场的 rank 上限：L=32，Extra=18；原作分别在 10..32 / 14..18 浮动。
----各卡仍执行原作的 rank 数量、速度、周期插值与 ins_131；没有按密度另行调参。
----本文件的原作弹体使用 rank_speed=false；血量按原作四种低速满火力机体的活跃TTK中位数换算。
----差异 3：自机、Bomb、擦弹和伤害结算走本项目系统；弹体使用原作矩形判定尺寸，
----激光包含原作预热/收束阶段「仅中点有判定」的行为。有效血量/阈值与时限取原生ECL，换算方法见th32_hp.lua。
----14 张场外道中载体按原始时间轴分前后半；六面后半是无敌机的入场等待。
----非冻结轴在中 Boss 战期间继续推进；后半整关衔接会扣除中 Boss 的原生攻击帧。
----差异 4：切卡按项目框架清场，框架入场/结算帧不推进原作道中轴；单卡练习从完整段重放。
----原作 P/大P/满P 用信仰道具代理，Bomb 用蓄力道具代理，残机用增失误额度道具代理。
----=====================================
+---TH32：东方红魔乡（TH06）Lunatic / Extra 的 Boss、中 Boss 与道中，内部 level=30。
+---原生 ecldata1..7.ecl 离线展开为直接 Lua 调用；运行期不读取 ECL，也不执行字节码解释器。
+---关卡入口与顺序见文件末卡表和 mod/GAME/original/stage_order.lua；帕秋莉保留各机体路线。
+---坐标 x=x原−192、y=224−y原、角度取反，场地 384×448，不缩放弹道。
+---H.sprite/poses、OriginalStageVisual 和原作 ANM 接管显示；现成图像字段只是兼容回退。
+---rank、发弹数量/速度/周期和特殊指令按 H 的实际处理与各条目的元数据推进。
+---弹池与激光池分别计数；普通弹、生成过渡、激光预热/收束和碰撞不能混作同一种状态。
+---原始 life/阈值仍用于阶段回调；实际 HP 由 th32_hp.lua 换算，原作资源模式保留原始口径。
+---切卡清理、原作道中轴的暂停和单卡重放由框架及阶段入口处理，不从旧性能报告推断寿命。
 _editor_class["TH32"] = {}
 local class = _editor_class["TH32"]
 local TH08 = _editor_class["TH08"] or {}
@@ -1113,7 +1103,7 @@ function H.sprite(b,id)
         b._wisys:SetImageInList("Flandre")
         b.a,b.b,b.rect=a0,b0,rect
     elseif not a.main and b.th06.road and id<128 and b._wisys then
-        -- 原作姿态脚本共用一组妖精图；用现成颜色/体型代理，不按姿态号反复重建。
+        -- 这里更新兼容WISYS姿态；原生ANM已在上方OriginalStageVisual.th06_script按id设置。
         local family=math.floor(id/6)
         local style=({1,2,3,4,10,11,12,13,14,15,16,17,18})[family%13+1]
         if a.road_style~=style and b._wisys.SetImage then
