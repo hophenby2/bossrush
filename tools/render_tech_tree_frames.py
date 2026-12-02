@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""将科技树正式 SVG 源栅格化为透明 PNG；仅支持该素材使用的圆及圆弧。"""
+"""将科技树正式 SVG 源栅格化为透明 PNG；支持圆框和灯泡所用的圆、圆弧、矩形及折线。"""
 import math
 import re
 import xml.etree.ElementTree as ET
@@ -35,6 +35,15 @@ def render(path):
             r += width / 2
             box = tuple(v * SCALE for v in (x-r, y-r, x+r, y+r))
             draw.ellipse(box, fill=color('fill'), outline=color('stroke'), width=max(1, round(width * SCALE)))
+        elif kind == 'rect':
+            x, y, w, h = (float(a[k]) for k in ('x', 'y', 'width', 'height'))
+            box = tuple(v * SCALE for v in (x, y, x+w, y+h))
+            draw.rounded_rectangle(box, radius=float(a.get('rx', 0)) * SCALE,
+                                   fill=color('fill'), outline=color('stroke'), width=max(1, round(width * SCALE)))
+        elif kind == 'polyline':
+            values = list(map(float, re.findall(r'-?\d+(?:\.\d+)?', a['points'])))
+            points = [(values[i] * SCALE, values[i+1] * SCALE) for i in range(0, len(values), 2)]
+            draw.line(points, fill=color('stroke'), width=max(1, round(width * SCALE)), joint='curve')
         elif kind == 'path':
             values = list(map(float, re.findall(r'-?\d+(?:\.\d+)?', a['d'])))
             assert len(values) == 9 and values[2] == values[3] and values[4:7] == [0, 0, 1], path
@@ -52,5 +61,5 @@ def render(path):
 
 
 if __name__ == '__main__':
-    for name in ('frame_small', 'frame_big'):
+    for name in ('frame_small', 'frame_big', 'bulb'):
         render(ROOT / (name + '.svg'))

@@ -2,14 +2,19 @@
 -- 节点圆框按用户附图的多层同心断弧绘制；详情与按钮沿用参考项目。
 local R={}
 local textWidth=dofile('mod/rogue_titles.lua').textWidth
-local sizes={life=256,power=276,recovery=488,start=235,guard=256,bomb=256}
+local sizes={life=32,power=32,bomb=32,bulb=256}
 local ready=false
 function R.prepare()
     if ready then return end
     local pool=GetResourceStatus();SetResourceStatus('global')
-    for _,key in ipairs({'life','power','recovery','start','guard','bomb','frame_small','frame_big','button','background','bar'})do
+    for _,key in ipairs({'bulb','frame_small','frame_big','button','background','bar'})do
         LoadImageFromFile('war_tech_'..key,'Resources/UI/tech_tree/'..key..'.png',true)
     end
+    -- 项目原生P/1up/S道具图标使用独立前缀，避免依赖关卡资源池或其他作品的同名图片。
+    LoadTexture('war_tech_pickups','THlib/item/item.png',true)
+    LoadImage('war_tech_power','war_tech_pickups',32,64,32,32)
+    LoadImage('war_tech_life','war_tech_pickups',0,96,32,32)
+    LoadImage('war_tech_bomb','war_tech_pickups',32,128,32,32)
     SetResourceStatus(pool);ready=true
 end
 function R.rect(l,r,b,t,a,c)

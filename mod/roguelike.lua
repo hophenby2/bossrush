@@ -368,7 +368,6 @@ local function register(variant,config)
             self.AllowMissCount=R.missLimit(run)-1
             -- Option已初始化道具状态；科技只在本局开始时叠加一次。
             for _,p in ipairs(lstg.var.upgrades.players)do
-                p.bombs=p.bombs+(effects.bombs or 0)
                 p.blue=p.blue+math.floor((effects.recovery or 0)*10000+.5)
             end
         end

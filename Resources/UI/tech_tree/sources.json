@@ -5,58 +5,8 @@
     "THlib/UI/menus/attr_select2.lua:26-37 general_buttonRender",
     "用户标注图：整棵树共用起点圆心；节点位于同心圆层，连接仅沿弧向与径向；布局见THlib/UI/tech_tree_layout.lua"
   ],
-  "note": "原道具/菜单素材只读复制；节点圆框根据用户附图制作SVG矢量源，并用tools/render_tech_tree_frames.py以4倍超采样栅格为无损PNG。整图按共同圆心的极坐标圈层定位和连接，主图无文本，详情仅图像/名称/效果，顶部只有闪电点数。",
+  "note": "菜单素材只读复制；节点圆框及灯泡使用SVG矢量源，经tools/render_tech_tree_frames.py超采样生成PNG。火力/残机/雷回复直接截取项目原生Power、爱心和Bomb图标。正式布局按共同圆心定位与连接，主图无文本，详情仅图像/名称/效果，顶部只有闪电点数。",
   "files": [
-    {
-      "file": "life.png",
-      "source": "assets/addition_unit/state4.png",
-      "sha256": "ffe70f1c959b991f8f60fafb229e5bf04f3c8aee68cce9897cc9ea790043b71b"
-    },
-    {
-      "file": "power.png",
-      "source": "assets/addition_unit/state3.png",
-      "sha256": "184d22e43abe4bd61a456964adb766148a6e70c412ca0365f46d1e2ab4f28e91"
-    },
-    {
-      "file": "recovery.png",
-      "source": "assets/addition_unit/state15.png",
-      "sha256": "9185a130042623e9cc96b1b8b0bdf36bd157a1103954de3b020a04f1cd6b1dd7"
-    },
-    {
-      "file": "start.png",
-      "source": "assets/addition_unit/state19.png",
-      "sha256": "4456e954a4ed63045dda81cf49274653de4f9fa79d41ddb3c1e2fc367d45192d"
-    },
-    {
-      "file": "guard.png",
-      "source": "assets/addition_unit/shield.png",
-      "sha256": "d58cae349d72adf37cd0c5aba795e09c41951919b5c95ca4dff2ec8f6b3d2ae5"
-    },
-    {
-      "file": "bomb.png",
-      "source": "assets/addition_unit/resurrection_bird.png",
-      "sha256": "875761f119d89ccec3bb3bffd4674ce335cbbb76720b37fe1a36ea794b02fda3"
-    },
-    {
-      "file": "circle.png",
-      "source": "assets/UI/menus/general_circle.png",
-      "sha256": "eeae7db1ffbd7309858198bdb917405e919df03da5e8c2f91204ebd80dca85c5"
-    },
-    {
-      "file": "glow.png",
-      "source": "assets/UI/menus/bright_circle.png",
-      "sha256": "ab84cbba719898ccf147be8b511718536bcf1d1ef0d584e6f9aeae7b3720263c"
-    },
-    {
-      "file": "node_back.png",
-      "source": "assets/UI/menus/mission_unit_back.png",
-      "sha256": "48d9a3569e9e6b8a8bef76e2cd78af5ffa063b32b2acd546071c22e61e5f4884"
-    },
-    {
-      "file": "node_outline.png",
-      "source": "assets/UI/menus/mission_unit_outline.png",
-      "sha256": "75f977b37808780d9bdcf9a5dc08dc7b83909c28d842ef6edf0815e989f32055"
-    },
     {
       "file": "button.png",
       "source": "assets/UI/menus/general_button.png",
@@ -71,11 +21,6 @@
       "file": "bar.png",
       "source": "assets/UI/menus/top_bar_back.png",
       "sha256": "47be852e51742a573d82c63d2e40a3a353be1be4cb0af939b6cc07b8235d26c6"
-    },
-    {
-      "file": "bright.png",
-      "source": "assets/Special/bright.png",
-      "sha256": "381e24b14e336b036838df245edca379dc30dcace2548dee716cc562274d63b6"
     },
     {
       "file": "frame_small.svg",
@@ -96,6 +41,54 @@
       "file": "frame_big.png",
       "source": "frame_big.svg，经tools/render_tech_tree_frames.py生成",
       "sha256": "1a7d4d65a77a94e21d973e1a9f988bb1a84bca0be985c1d7d050026caec524df"
+    },
+    {
+      "file": "bulb.svg",
+      "source": "科技树灯泡SVG矢量源",
+      "sha256": "f6beedffd5f37ab75a39f955f335a09bc38290dd3167034263709dcd619f1a02"
+    },
+    {
+      "file": "bulb.png",
+      "source": "bulb.svg，经tools/render_tech_tree_frames.py生成",
+      "sha256": "93dd6c3c4d8dc3c713befdc8a99211bc85dd0ddfb29a8f65b321a4d4166e85e9"
+    }
+  ],
+  "regions": [
+    {
+      "resource": "war_tech_power",
+      "source": "THlib/item/item.png",
+      "rect": [
+        32,
+        64,
+        32,
+        32
+      ],
+      "meaning": "item6：红色大P道具图标",
+      "sha256": "bcbed98f9ae92c6f12c6afa8952545d085c3f3881f6216d1f661c6532a74c6b9"
+    },
+    {
+      "resource": "war_tech_life",
+      "source": "THlib/item/item.png",
+      "rect": [
+        0,
+        96,
+        32,
+        32
+      ],
+      "meaning": "item7：粉色1up残机掉落物图标",
+      "sha256": "bcbed98f9ae92c6f12c6afa8952545d085c3f3881f6216d1f661c6532a74c6b9"
+    },
+    {
+      "resource": "war_tech_bomb",
+      "source": "THlib/item/item.png",
+      "rect": [
+        32,
+        128,
+        32,
+        32
+      ],
+      "meaning": "item10：绿色S星Bomb图标",
+      "sha256": "bcbed98f9ae92c6f12c6afa8952545d085c3f3881f6216d1f661c6532a74c6b9"
     }
   ]
 }
