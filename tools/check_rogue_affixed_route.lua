@@ -52,6 +52,7 @@ New=function(class,...)
     if type(cards)=='table' and cards[1] then
         check(run.affixes and run.affixes.active,'Boss只在词条演出结束后创建')
         check(run.affixes.age>=run.affixes.duration-1,'完整等待词条入场、停留和退场')
+        check(run.card_title and run.card_title.preview and run.card_title.age==0,'Boss创建前应已预告卡名，飞行时钟尚未开始')
         phases[run.current]=phases[run.current] or {rows=run.affixes.rows,calamity=run.affixes.calamity}
     end
     local o=create(class,...)
@@ -69,6 +70,9 @@ ui={}
 for _=1,16000 do
     if not RogueEncounter.preloadFrame() then
         task.Do(scene);scene:frame();scene.timer=scene.timer+1
+    end
+    if run.affixes and not run.affixes.active then
+        check(run.card_title and run.card_title.preview and run.card_title.age==0,'词条期间未显示卡名预告或提前飞走')
     end
     for _,row in ipairs(spawned)do if row.obj._live then
         row.obj.life=row.obj.life-1;if row.obj.life<=0 then row.obj._live=false end

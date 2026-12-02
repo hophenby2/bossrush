@@ -101,7 +101,8 @@ function H.updateHeaders(run,advance)
             H.headers[i]={carrier=carrier,name=label,counter=counter,display=display}
         end
     end
-    local rows=H.enabled() and H.current or (lstg.var.rogue_run and collect() or {})
+    -- 词条预告期间尚未创建本卡Boss，不能把上一张仍在退场的Boss接到新卡名上。
+    local rows=title.preview and {} or (H.enabled() and H.current or (lstg.var.rogue_run and collect() or {}))
     local tick=stage.current_stage.timer
     for i,h in ipairs(H.headers) do
         if not h.retired then

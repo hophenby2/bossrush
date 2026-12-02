@@ -24,6 +24,7 @@ function RenderRect()end
 function Render4V()end
 misc={RenderOutLine=function()end}
 ui={RenderText=function()end,ResourceLoading={}}
+ui.RunHUD=dofile('THlib/UI/run_hud.lua')
 GameDrops={renderStar=function()end}
 P.layoutWorld=function()end;P.restoreWorld=function()end
 local E=dofile('android/lua/portrait_layout.lua')(P)

@@ -357,6 +357,8 @@ Boss Rush HD Android 内部测试版
 
 安装包：dist/BossRushHD-Android-<版本>-500MB.apk（其他容量档同理）
 500MB 档按 500 MiB（524,288,000 字节）验收，沿用现有画质与音质参数。
+图片分级只登记 android/core_images.json 中的核心贴图，核心保持逐像素无损；未登记图片（包括新增图片）默认按非核心档位压缩。
+新增需要无损的子弹、自机、敌机、字体、HUD 等图片须先登记核心清单；科技树底图、装饰条与按钮属于非核心，圆框与灯泡图标属于核心。源PNG不改。
 报告和校验：dist/reports/，保留版本前缀；包括压缩报告、构建记录及同名 .apk.sha256。
 dist顶层只保留带版本号的APK，不再生成重复的debug包；签名中间件留在build/。
 系统：Android 9（API 28）及以上，ARM64，OpenGL ES 3.0 及以上。

@@ -56,3 +56,12 @@ assert(h.name.xoffset2==6 and h.name.live,'原生退场没有继续向右移出'
 h.name.timer=61;boss.sc_name.frame(h.name);H.updateHeaders(run,false)
 assert(not h.name.live and not h.carrier.live and #H.retired==0,'退场结束后载体没有回收')
 print('卡名沿用原生退场时序与右移逻辑，结束后回收载体通过')
+-- 预告早于下一位Boss创建；上一卡仍存活/退场不能使新标题提前进入战斗再退场。
+run.card_title={names={'词条期间的预告'},preview=true}
+H.updateHeaders(run,true)
+local preview=H.headers[1]
+assert(not preview.engaged and not preview.carrier.is_combat and preview.display.countdown==0,'预告误接上一卡的战斗状态或倒计时')
+run.card_title.preview=false
+H.updateHeaders(run,true)
+assert(H.headers[1]==preview and preview.engaged and preview.display.countdown==53,'Boss入场未复用预告标题或没有恢复实际倒计时')
+print('词条预告不接上一卡Boss，正式入场复用标题并接回倒计时通过')

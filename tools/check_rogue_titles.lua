@@ -43,4 +43,34 @@ for _,p in ipairs({false,true})do
  local p=T.flightLayout('×1.20',6,130,160,1,nil,.85)
  near(p.size,.85);near(p.x-T.textWidth(p.text,'sc_menu')*p.size/2,screen.width/2);near(p.y,screen.height/2)
 end
-print('PASS：横竖屏/双卡/超长名单行适配、原生卡名交接、阶段提示期间倒计时、倍率同字号居中及画布倍率还原。')
+-- 词条期间只提前渐显卡名；移动、阶段提示及倍率仍以原Boss入场时钟推进。
+local announcements=0
+GameHPScale={announceTitle=function()announcements=announcements+1 end}
+for _,p in ipairs({false,true})do
+ portrait=p;screen.width,screen.height=p and 540 or 960,p and 960 or 540
+ lstg.world.scrl,lstg.world.scrr=p and 45 or 288,p and 495 or 672
+ lstg.world.scrt=p and 820 or 522
+ for count=1,4 do
+  local run={affixes={rows={}}}
+  for i=1,count do run.affixes.rows[i]='tag'end
+  T.preview(run,{title='精神之海'})
+  local a=run.card_title;local previous=announcements
+  for frame=1,307-(4-count)*40 do T.frame(run)end
+  assert(a.age==0 and a.reveal_age>6 and announcements==previous,'词条期间提前推进了移动或倍率')
+  local rows=T.nameLayout(run);local y=rows[1].y
+  assert(rows[1].alpha==255 and y>screen.height/2,'卡名没有在词条上方预告')
+  local tagScale=math.min(1.8,(screen.width-48)/400)*(p and 1 or .75)
+  assert(y-13*rows[1].size/2>screen.height/2+count*25*tagScale,'预告卡名遮住了词条')
+  T.announce(run,{title='精神之海'})
+  assert(run.card_title==a and not a.preview and a.age==0 and announcements==previous+1,'入场重新创建卡名或漏掉倍率报幕')
+  rows=T.nameLayout(run);near(rows[1].y,y)
+  run.stage_banner={};T.frame(run);assert(a.age==0,'阶段提示期间提前飞走')
+  run.stage_banner=nil
+  for i=1,T.NAME_IN+T.NAME_HOLD do T.frame(run)end
+  rows=T.nameLayout(run);near(rows[1].y,y)
+  T.frame(run);rows=T.nameLayout(run);assert(rows[1].y~=y,'原定时点未开始飞行')
+  for i=a.age+1,T.NAME_DURATION do T.frame(run)end
+  rows=T.nameLayout(run);near(rows[1].x,T.headerLayout(1).nameRight);near(rows[1].y,T.headerLayout(1).y)
+ end
+end
+print('PASS：横竖屏/双卡/超长名单行适配、词条预告与原飞行时点、原生卡名交接、阶段提示倒计时、倍率字号与画布还原。')

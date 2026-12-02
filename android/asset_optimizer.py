@@ -1,4 +1,4 @@
-"""安卓入包图片优化：核心像素无损，非核心白名单允许有损，源PNG不改。"""
+"""安卓入包图片优化：已登记核心像素无损，其余允许有损，源PNG不改。"""
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import io
@@ -89,6 +89,8 @@ def optimize_images(sources, cache, game_root=None, lossy_noncore=False, transpa
             record = json.loads(metadata.read_text())
             target = cache/(key+'.'+record['format'])
             if not record['converted'] or target.exists():
+                # 无损模式的缓存可跨分类复用，但报告必须反映当前核心清单。
+                record.update(core=category is None,category=category)
                 return source, target if record['converted'] else None, record
         source_cost = zip_size(raw)
         record = {'converted':False, 'core':not bool(category), 'category':category,

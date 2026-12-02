@@ -150,6 +150,7 @@ local function spellMenu()
 end
 function I.touch(id, x, y, event)
     if I.loading() then return end
+    if I.menuMode() and WarChronicleTree and WarChronicleTree.captureTouch(id,x,y,event) then return end
     if AndroidPortrait and AndroidPortrait.touch(id,x,y,event) then return end
     if event == 'ended' or event == 'cancelled' then
         local old = I.touches[id]
@@ -286,6 +287,7 @@ function I.reset(keepToggles)
     if not keepToggles then I.toggles={} end
     I.pauseTap = nil
     if AndroidPortrait then AndroidPortrait.clearInput() end
+    if WarChronicleTree then WarChronicleTree.resetTouches() end
 end
 -- 以 1/16 世界单位记录目标，触控、录像与联机使用相同的确定性坐标。
 function I.readMovement(out)
@@ -300,6 +302,7 @@ end
 local previousMode, previousStage, previousPlayer
 function I.beginFrame()
     if I.loading() then I.reset(true);return end
+    if WarChronicleTree then WarChronicleTree.dispatchTouches() end
     if AndroidPortrait then AndroidPortrait.dispatch() end
     local mode = I.menuMode()
     -- 暂停/切后台只释放触点并暂时屏蔽开关，回来沿用；回标题才清除开关。

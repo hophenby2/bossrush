@@ -2,7 +2,7 @@
 local Tech=WarChronicleTech or dofile('mod/war_chronicle_tech.lua')
 local Canvas=dofile('mod/rogue_titles.lua').canvas
 local Ref=dofile('THlib/UI/tech_tree_reference.lua')
-local U={}
+local U={touchEvents={},touchCaptures={}}
 local Geometry=dofile('THlib/UI/tech_tree_layout.lua').build(Tech)
 local rect=Ref.rect
 local function wrap(value,width,size)
@@ -32,7 +32,7 @@ local tree=Class(object,{
             local target=n.id==o.selected and 1 or 0
             o.indices[n.id]=(o.indices[n.id]or 0)+(target-(o.indices[n.id]or 0))*.1
         end
-        if o.locked or o.alpha==0 then return end
+        if o.locked or o.alpha==0 then U.clearTouches(o);return end
         menu.Updatekey(o)
         local key=o.key
         if menu.keyNo(o)then PlaySound('cancel00',.3);o.back();return end
@@ -43,7 +43,7 @@ local tree=Class(object,{
         elseif menu.keyDown(o)then U.navigate(o,0,1)end
         if key==KEY.HOME then U.home(o)end
         local portrait=AndroidPortrait and AndroidPortrait.enabled()
-        if not portrait then
+        if not portrait and not next(o.touchPoints or {}) then
             local m=ext.mouse
             if m:isDown(1)then U.press(o,m.x,m.y)end
             if m:isPress(1)and o.drag then U.drag(o,m.x,m.y,'moved')end
@@ -128,6 +128,89 @@ function U.drag(o,x,y,phase)
         o.drag=nil
     end
 end
+function U.clearTouches(o)
+    o.touchPoints,o.pinch,o.drag=nil,nil,nil
+end
+local function beginPinch(o,a,b)
+    local v=U.layout(o);local x,y=(a.x+b.x)/2,(a.y+b.y)/2
+    o.pinch={a=a,b=b,distance=math.sqrt((a.x-b.x)^2+(a.y-b.y)^2),zoom=o.zoom,
+        worldx=o.panx+(x-(v.l+v.r)/2)/o.zoom,worldy=o.pany-(y-(v.b+v.t)/2)/o.zoom}
+    o.drag=nil
+end
+local function movePinch(o)
+    local p=o.pinch;local a,b=p.a,p.b
+    local distance=math.sqrt((a.x-b.x)^2+(a.y-b.y)^2)
+    -- 两指几乎重叠时先重设基准，避免除零或突然放大。
+    if p.distance<8 then beginPinch(o,a,b);return end
+    local v=U.layout(o);local x,y=(a.x+b.x)/2,(a.y+b.y)/2
+    o.zoom=math.max(.12,math.min(1.6,p.zoom*distance/p.distance))
+    o.panx=math.max(-150,math.min(2400,p.worldx-(x-(v.l+v.r)/2)/o.zoom))
+    o.pany=math.max(-600,math.min(1450,p.worldy+(y-(v.b+v.t)/2)/o.zoom))
+end
+function U.touch(o,id,x,y,phase)
+    o.touchPoints=o.touchPoints or {}
+    local points=o.touchPoints
+    if phase=='began' then
+        if points[id] then return end
+        local first=points[next(points)]
+        -- 第三指只消费触点，不改变正在进行的双指手势。
+        if o.pinch then return end
+        local point={x=x,y=y};points[id]=point
+        if first then beginPinch(o,first,point) else U.drag(o,x,y,'began') end
+        return
+    end
+    local point=points[id];if not point then return end
+    point.x,point.y=x,y
+    if o.pinch then
+        movePinch(o)
+        if phase=='ended' or phase=='cancelled' then
+            points[id]=nil;o.pinch=nil
+            local other=points[next(points)]
+            if other then
+                -- 抬起一指后继续单指拖动，不能跳回缩放前的位置或误选节点。
+                U.drag(o,other.x,other.y,'began');o.drag.moved=true
+            end
+        end
+    else
+        U.drag(o,x,y,phase)
+        if phase=='ended' or phase=='cancelled' then points[id]=nil end
+    end
+end
+-- Android横竖屏共用原始触点入口；排队到逻辑帧处理，不借用单点鼠标。
+function U.captureTouch(id,x,y,phase)
+    local captured=U.touchCaptures[id]
+    if phase=='began' then
+        local o=U.touchOwner
+        if not o or not IsValid(o) or o.locked or o.hide or o.alpha==0
+            or U.touchStage~=stage.current_stage then return false end
+        if AndroidPortrait and AndroidPortrait.modal and AndroidPortrait.modal~=o then return false end
+        local v=U.layout(o)
+        if x<v.l or x>v.r or y<v.b or y>v.t then return false end
+        captured={owner=o,stage=stage.current_stage};U.touchCaptures[id]=captured
+    end
+    if not captured then return false end
+    U.touchEvents[#U.touchEvents+1]={owner=captured.owner,stage=captured.stage,id=id,x=x,y=y,phase=phase}
+    if phase=='ended' or phase=='cancelled' then U.touchCaptures[id]=nil end
+    return true
+end
+function U.dispatchTouches()
+    if #U.touchEvents==0 then return end
+    local events=U.touchEvents;U.touchEvents={}
+    for _,e in ipairs(events)do
+        local o=e.owner
+        if IsValid(o)then
+            if e.stage==stage.current_stage and not o.locked and not o.hide and o.alpha>0
+                and (not AndroidPortrait or not AndroidPortrait.modal or AndroidPortrait.modal==o) then
+                U.touch(o,e.id,e.x,e.y,e.phase)
+            else U.clearTouches(o) end
+        end
+    end
+end
+function U.resetTouches()
+    for _,capture in pairs(U.touchCaptures)do if IsValid(capture.owner)then U.clearTouches(capture.owner)end end
+    if U.touchOwner and IsValid(U.touchOwner)then U.clearTouches(U.touchOwner)end
+    U.touchEvents,U.touchCaptures={},{}
+end
 function U.buttons(o)
     local v=U.layout(o);local p=v.panel;local n=Tech.byId[o.selected]
     local buttons={}
@@ -159,6 +242,7 @@ local function describeRows(o,n,width)
     o.descriptionCache={key=key,rows=rows};return rows
 end
 function U.render(o)
+    U.touchOwner,U.touchStage=o,stage.current_stage
     local w,h=screen.width,screen.height;local v=U.layout(o);local d=Tech.data();local A=o.alpha
     rect(0,w,0,h,A*255,{0,0,0})
     SetImageState('war_tech_background','',A*255,70,70,70)

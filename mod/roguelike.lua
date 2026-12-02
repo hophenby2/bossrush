@@ -283,7 +283,9 @@ local function runCards(self)
         local unit=prepare(entry)
         if config.affixes then
             local number=run.overtime and 7 or staged.position(index)
-            task.Wait(affixes.begin(run,number))
+            local duration=affixes.begin(run,number)
+            titles.preview(run,entry)
+            task.Wait(duration)
             affixes.activate(run)
             staged.announce(run)
         end

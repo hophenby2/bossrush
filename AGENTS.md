@@ -108,6 +108,8 @@ python3 android/build.py --lossy-images --compress-audio --optimize-fonts --tran
 
 图片分类、裁剪和压缩策略位于 `android/asset_policy.py`、`android/build.py` 及相关工具中；优化包体不能直接改坏正式源素材。包体预算以本次 APK 的实际字节数计算，不沿用历史版本的大小结论。
 
+图片分级使用 `android/image_policy.py` 与 `android/core_images.json`：只有显式登记的核心贴图保持逐像素无损，未登记的新图默认按非核心压缩。新增需要无损的子弹、自机、敌机、字体或HUD贴图时，须登记核心清单；不要恢复“未知图片默认核心”的旧策略。
+
 Mac 和 Android 均支持 `--game-root` 指定源码快照。用户要求发布时应对应实际提交构建，并区分“本地已打包”“已推送源码”和“已上传 Release”，不要用旧安装包代替新提交的构建。
 
 ## 验证与排查的范围

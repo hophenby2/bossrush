@@ -41,12 +41,24 @@ end
 function T.announce(run,first,second)
     local names={first.title}
     if second then names[2]=second.title end
-    run.card_title={names=names,age=0}
+    local a=run.card_title
+    if a and a.preview and #a.names==#names and a.names[1]==names[1] and a.names[2]==names[2] then
+        -- 只提前显现；原有停留、飞行和倍率的时钟仍从Boss入场开始。
+        a.preview=false
+    else
+        run.card_title={names=names,age=0}
+    end
     if GameHPScale and GameHPScale.announceTitle then GameHPScale.announceTitle(run) end
+end
+function T.preview(run,entry)
+    run.card_title={names={entry.title},age=0,preview=true,reveal_age=0,
+        preview_rows=#run.affixes.rows}
 end
 function T.frame(run)
     local a=run.card_title
-    if a and not run.stage_banner and not run.preparing then a.age=a.age+1 end
+    if a and not run.stage_banner and not run.preparing then
+        if a.preview then a.reveal_age=a.reveal_age+1 else a.age=a.age+1 end
+    end
     if RogueBossHUD then RogueBossHUD.updateHeaders(run,true) end
 end
 function T.headerLayout(slot)
@@ -95,14 +107,21 @@ function T.nameLayout(run)
     local move=p*p*(3-2*p)
     local small=layout.small
     local current=size+(small-size)*move
-    local y=screen.height/2+(count-1)*size*22/2+(#groups-1)*size*5
+    local centerY=screen.height/2
+    if a.preview_rows then
+        -- 词条占据中央区域，卡名置于词条上方；保持同一出发点，结束展示时不跳位。
+        local tagScale=math.min(1.8,(screen.width-48)/400)
+        if screen.width>screen.height then tagScale=tagScale*.75 end
+        centerY=math.min(screen.height-60-size*11,centerY+a.preview_rows*25*tagScale+size*11+16)
+    end
+    local y=centerY+(count-1)*size*22/2+(#groups-1)*size*5
     local rows={}
     for index,group in ipairs(groups) do
         local target=T.headerLayout(index)
         for _,line in ipairs(group) do
             local x=screen.width/2+line.width*size/2
             rows[#rows+1]={text=line.text,x=x+(target.nameRight-x)*move,y=y+(target.y-y)*move,
-                size=current,alpha=255*clamp(a.age/T.NAME_IN),vcenter=true,background=false}
+                size=current,alpha=255*clamp((a.reveal_age or a.age)/T.NAME_IN),vcenter=true,background=false}
             y=y-size*22
         end
         y=y-size*10

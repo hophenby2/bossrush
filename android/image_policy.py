@@ -1,24 +1,22 @@
-"""非核心图片白名单；未明确识别的图片一律按核心资源处理。"""
+"""只登记核心贴图；未登记的新增图片默认允许按非核心策略压缩。"""
 from pathlib import PurePosixPath
 from pathlib import Path
 import json
 import re
 
-DECORATIVE_IMAGES=json.loads(Path(__file__).with_name('decorative_images.json').read_text(encoding='utf-8'))
-# 这些透明背景的 RGB 量化在 GLES 混合后误差会放大一档，保留无损。
-GPU_EXACT_IMAGES={
-    'Resources/th39/scene/bg2-32.png',
-    'Resources/th39/scene/2-19.png',
-    'Resources/th39/scene/4bgs-01.png',
-}
+CORE_IMAGES=frozenset(json.loads(Path(__file__).with_name('core_images.json').read_text(encoding='utf-8')))
+
+
+def is_core_image(path):
+    return str(PurePosixPath(str(path).replace('\\', '/'))) in CORE_IMAGES
 
 def noncore_category(path):
     path = str(path).replace('\\', '/')
-    # 加载页含烘焙文字，不能与纯背景一起降细节或有损编码。
-    if path=='THlib/UI/loading.png' or path in GPU_EXACT_IMAGES:
+    if is_core_image(path):
         return None
-    if path in DECORATIVE_IMAGES:
-        return DECORATIVE_IMAGES[path]
+    # 以下只给压缩报告和细节档位命名，不决定是否为核心。
+    if path.startswith('Resources/th38/actors/'):
+        return '雪莲华背景与立绘'
     if path=='Resources/ports/theis/res/ui/ui_stage_bg_16_9_1.png':
         return '祈华梦场外界面背景'
     if path.startswith('Resources/th43/performer/'):
@@ -28,7 +26,7 @@ def noncore_category(path):
     if path.startswith('Resources/th39/5bg-'):
         return '永夜篇五面场景纹理'
     if path in {'THlib/UI/ui_bg.png', 'THlib/UI/ui_bg2.png', 'THlib/UI/menu_bg.png',
-                'THlib/UI/menu_bg2.png', 'THlib/UI/menu_bg_sub.png', 'THlib/UI/loading.png'}:
+                'THlib/UI/menu_bg2.png', 'THlib/UI/menu_bg_sub.png'} or path.startswith('Resources/UI/tech_tree/'):
         return '菜单与界面背景'
     if path.startswith('Resources/Special/') and path.endswith('_player_tachie.png'):
         return '菜单角色立绘'
@@ -55,4 +53,4 @@ def noncore_category(path):
         return '栖霞园符卡背景'
     if path == 'mod/th16AEX.png':
         return '旧入口预览'
-    return None
+    return '其他非核心贴图'
