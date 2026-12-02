@@ -5,6 +5,7 @@ function T.install()
     local phase,age='boot',0
     local main,tree,orientation
     local report={}
+    local uiOnly=os.getenv('BOSSRUSH_MAC_TEST_UI_ONLY')=='1'
     GameDebug.enabled=false
     local function finish()
         report.passed=true
@@ -32,15 +33,30 @@ function T.install()
             local count=0
             for _,n in ipairs(WarChronicleTech.nodes)do if WarChronicleTech.status(n.id)=='available'then count=count+1 end end
             assert(count==1,'初始不止一个可点节点')
+            local b=WarChronicleTree.buttons(tree)[1]
+            assert(b.purchase and b.cost==1 and not b.enabled,'余额不足时按钮未置灰')
             report.initial=true
         elseif phase=='tree'and age==75 then
             local d=WarChronicleTech.data();d.clears=50
             WarChronicleTree.purchase(tree)
             assert(d.nodes.n01 and WarChronicleTech.points()==9)
-            WarChronicleTree.focus(tree,'n02');WarChronicleTree.purchase(tree)
-            assert(d.nodes.n02 and WarChronicleTech.points()==7)
-            WarChronicleTree.overview(tree)
+            for _,b in ipairs(WarChronicleTree.buttons(tree))do assert(not b.purchase,'已点亮仍显示购买按钮')end
+            WarChronicleTree.focus(tree,'n02')
+            local b=WarChronicleTree.buttons(tree)[1]
+            assert(b.purchase and b.cost==2 and b.enabled,'可购买的大节点按钮错误')
+            if not uiOnly then
+                WarChronicleTree.purchase(tree)
+                assert(d.nodes.n02 and WarChronicleTech.points()==7)
+                WarChronicleTree.overview(tree)
+            end
+            report.conditional_buttons=true
             report.purchase=true
+        elseif phase=='tree'and age==85 and uiOnly then
+            WarChronicleTree.purchase(tree)
+            assert(WarChronicleTech.data().nodes.n02 and WarChronicleTech.points()==7)
+            for _,b in ipairs(WarChronicleTree.buttons(tree))do assert(not b.purchase,'已点亮仍显示购买按钮')end
+        elseif phase=='tree'and age==95 and uiOnly then
+            WarChronicleTree.overview(tree)
         elseif phase=='tree'and age==105 then
             local settings=New(game_setting,function()end);settings.hide=true
             for _,m in ipairs(settings.menus)do for _,item in ipairs(m.setting_item)do if item.name=='desktopPortrait'then orientation=item end end end
@@ -53,10 +69,12 @@ function T.install()
             AndroidPortrait.touch(710,x,y,'began');AndroidPortrait.dispatch()
             AndroidPortrait.touch(710,x+60,y+140,'moved');AndroidPortrait.dispatch()
             AndroidPortrait.touch(710,x+60,y+140,'ended');AndroidPortrait.dispatch()
-            assert(tree.pany~=old,'竖屏拖动没有生效');WarChronicleTree.home(tree)
+            assert(tree.pany~=old,'竖屏拖动没有生效')
+            if uiOnly then WarChronicleTree.overview(tree)else WarChronicleTree.home(tree)end
             report.portrait_drag=true
-        elseif phase=='portrait'and age==70 then
+        elseif phase=='portrait'and age==60 then
             WarChronicleTree.focus(tree,'n11')
+        elseif phase=='portrait'and age==70 then
             local b=WarChronicleTree.buttons(tree)[1];local x,y=(b.x1+b.x2)/2,(b.y1+b.y2)/2
             AndroidPortrait.touch(711,x,y,'began');AndroidPortrait.dispatch()
             AndroidPortrait.touch(711,x,y,'ended');AndroidPortrait.dispatch()
@@ -65,6 +83,7 @@ function T.install()
         elseif phase=='portrait'and age==100 then
             tree.back();cur_setting.desktopPortrait=false;orientation.otherfunction();phase,age='back',0
         elseif phase=='back'and age==45 then
+            if uiOnly then report.ui_only=true;finish();return true end
             -- 开局只持有前三个科技，固定前三项词条，实际跑过五关验证逐关累计。
             RogueAffixes.draw=function()return {'gravity','poor_visibility_3','immortal'}end
             local d=WarChronicleTech.data()
@@ -109,7 +128,9 @@ function T.install()
     function RenderFunc()
         render()
         if phase=='tree'and age==60 then Snapshot('snapshot/tech-initial.png')end
-        if phase=='tree'and age==90 then Snapshot('snapshot/tech-overview.png')end
+        if uiOnly and phase=='tree'and age==84 then Snapshot('snapshot/tech-available.png')end
+        if phase=='tree'and age==90 then Snapshot(uiOnly and 'snapshot/tech-detail.png'or 'snapshot/tech-overview.png')end
+        if uiOnly and phase=='tree'and age==100 then Snapshot('snapshot/tech-overview.png')end
         if phase=='portrait'and age==90 then Snapshot('snapshot/tech-portrait.png')end
         local run=lstg.var.rogue_run;local s=run and run.affixes
         if phase=='battle'and run and run.current==1 and s and s.active and s.combatAge==170 then Snapshot('snapshot/tech-visibility-battle.png')end

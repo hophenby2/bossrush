@@ -1,7 +1,11 @@
 {
   "source": "/Users/happyelements/origin/Touhou Roguelike v1.3.7",
-  "reference": "THlib/UI/menu.lua RenderToolList / RenderToolDescribe",
-  "note": "原图只读复制；沿用道具图标、彩色边框及详情面板的显示风格。树形布局按用户提供的参考图。",
+  "reference": [
+    "THlib/UI/menu.lua:279-412 RenderToolDescribe 图像/标题分栏与内缘渐变",
+    "THlib/UI/menus/attr_select2.lua:26-37 general_buttonRender",
+    "用户标注图：整棵树共用起点圆心；节点位于同心圆层，连接仅沿弧向与径向；布局见THlib/UI/tech_tree_layout.lua"
+  ],
+  "note": "原道具/菜单素材只读复制；节点圆框根据用户附图制作SVG矢量源，并用tools/render_tech_tree_frames.py以4倍超采样栅格为无损PNG。整图按共同圆心的极坐标圈层定位和连接，主图无文本，详情仅图像/名称/效果，顶部只有闪电点数。",
   "files": [
     {
       "file": "life.png",
@@ -42,6 +46,56 @@
       "file": "glow.png",
       "source": "assets/UI/menus/bright_circle.png",
       "sha256": "ab84cbba719898ccf147be8b511718536bcf1d1ef0d584e6f9aeae7b3720263c"
+    },
+    {
+      "file": "node_back.png",
+      "source": "assets/UI/menus/mission_unit_back.png",
+      "sha256": "48d9a3569e9e6b8a8bef76e2cd78af5ffa063b32b2acd546071c22e61e5f4884"
+    },
+    {
+      "file": "node_outline.png",
+      "source": "assets/UI/menus/mission_unit_outline.png",
+      "sha256": "75f977b37808780d9bdcf9a5dc08dc7b83909c28d842ef6edf0815e989f32055"
+    },
+    {
+      "file": "button.png",
+      "source": "assets/UI/menus/general_button.png",
+      "sha256": "018ab1c88c18fbba6a182fead12e16c318abc20cad1165b171d7fe62d9c180ca"
+    },
+    {
+      "file": "background.png",
+      "source": "assets/UI/menus/mission_back.png",
+      "sha256": "8aed02d65c1d9575c003cfb3fdc2e8a46eb65b680ddccd65cf52c446071869f7"
+    },
+    {
+      "file": "bar.png",
+      "source": "assets/UI/menus/top_bar_back.png",
+      "sha256": "47be852e51742a573d82c63d2e40a3a353be1be4cb0af939b6cc07b8235d26c6"
+    },
+    {
+      "file": "bright.png",
+      "source": "assets/Special/bright.png",
+      "sha256": "381e24b14e336b036838df245edca379dc30dcace2548dee716cc562274d63b6"
+    },
+    {
+      "file": "frame_small.svg",
+      "source": "用户参考图的节点圆框；SVG矢量源",
+      "sha256": "69cc6344315ab2d31a3fee7028766dfd3706e751ad65cdb11fd7e6c79fd5810a"
+    },
+    {
+      "file": "frame_small.png",
+      "source": "frame_small.svg，经tools/render_tech_tree_frames.py生成",
+      "sha256": "342e8db1f9e935d0db4c5647ece2c3fadb470c3705680a0e9e64b97eecf38683"
+    },
+    {
+      "file": "frame_big.svg",
+      "source": "用户参考图的节点圆框；SVG矢量源",
+      "sha256": "6638d51c9222d2b679a42642d0b0cb6f7d0c77f61d7e588a77b4d921b8e2a71d"
+    },
+    {
+      "file": "frame_big.png",
+      "source": "frame_big.svg，经tools/render_tech_tree_frames.py生成",
+      "sha256": "1a7d4d65a77a94e21d973e1a9f988bb1a84bca0be985c1d7d050026caec524df"
     }
   ]
 }
