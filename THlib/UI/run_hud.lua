@@ -2,6 +2,7 @@
 -- 所有查询保持只读，渲染不能建立成长状态或改变录像的零帧初态。
 local H={}
 local MHJ=dofile('THlib/UI/mhj_hud.lua')
+local textWidth=dofile('mod/rogue_titles.lua').textWidth
 local ATTRIBUTE_OPACITY=.5
 local colors={red={255,110,120},blue={110,190,255},green={110,235,145}}
 local function color(alpha,rgb) return Color(alpha,rgb[1],rgb[2],rgb[3]) end
@@ -184,5 +185,23 @@ function H.stage(value,x,y,width,maxScale,alpha)
     for _ in label:gmatch('[%z\1-\127\194-\244][\128-\191]*') do length=length+1 end
     local scale=math.min(maxScale or 8,(width-24)/(math.max(1,length)*16))
     text(label,x,y,scale,alpha or 255,{230,241,250},'centerpoint')
+end
+-- 闪电用几何图形绘制，横竖屏与各平台不依赖 emoji 字体。
+function H.lightning(x,y,size,alpha,rgb)
+    SetImageState('white','',color(alpha,rgb))
+    local function triangle(ax,ay,bx,by,cx,cy)
+        Render4V('white',x+ax*size,y+ay*size,.5,x+bx*size,y+by*size,.5,
+            x+cx*size,y+cy*size,.5,x+cx*size,y+cy*size,.5)
+    end
+    triangle(3,10,-6,-1,1,-1);triangle(-1,1,6,1,-3,-10)
+end
+function H.techEarnings(run,x,y)
+    local earned=run.tech_earned or 0
+    if run.mode~='affixed' or earned<=0 then return end
+    local value='+'..earned
+    local scale=1.3;local rgb={255,227,132}
+    local left=x-(textWidth(value)+20)*scale/2
+    H.lightning(left+6*scale,y,scale,255,rgb)
+    text(value,left+20*scale,y,scale,255,rgb,'left','vcenter')
 end
 return H

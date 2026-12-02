@@ -4,14 +4,14 @@ local A={INTERVAL=Tags.INTERVAL,bulletRate=1,playerRate=1,powerRate=1,hpRate=1}
 local Tech=WarChronicleTech or dofile('mod/war_chronicle_tech.lua')
 A.le04=dofile('mod/rogue_le04_effects.lua')
 A.terms={
-    bullet_slow={text='子弹减速',kind='positive',axis='bullet',field='bulletRate',rate=.8},
-    player_fast={text='自机加速',kind='positive',axis='player',field='playerRate',rate=1.2},
-    hp_less={text='敌方血量减少',kind='positive',axis='hp',field='hpRate',rate=.8},
-    power_more={text='自机火力增加',kind='positive',axis='power',field='powerRate',rate=1.2},
-    bullet_fast={text='子弹加速',kind='negative',axis='bullet',field='bulletRate',rate=1.2},
-    player_slow={text='自机减速',kind='negative',axis='player',field='playerRate',rate=.8},
-    hp_more={text='敌方血量增加',kind='negative',axis='hp',field='hpRate',rate=1.2},
-    power_less={text='自机火力减少',kind='negative',axis='power',field='powerRate',rate=.8},
+    bullet_slow={text='慢枪手',kind='positive',axis='bullet',field='bulletRate',rate=.8},
+    player_fast={text='飞毛腿',kind='positive',axis='player',field='playerRate',rate=1.2},
+    hp_less={text='装甲劣化',kind='positive',axis='hp',field='hpRate',rate=.8},
+    power_more={text='精神抖擞',kind='positive',axis='power',field='powerRate',rate=1.2},
+    bullet_fast={text='快枪手',kind='negative',axis='bullet',field='bulletRate',rate=1.2},
+    player_slow={text='减速慢行',kind='negative',axis='player',field='playerRate',rate=.8},
+    hp_more={text='装甲强化',kind='negative',axis='hp',field='hpRate',rate=1.2},
+    power_less={text='精神萎靡',kind='negative',axis='power',field='powerRate',rate=.8},
     laser_array={text='激光阵',kind='negative'},
     poor_visibility={text='视野不良 lv1',kind='negative',axis='visibility',field='poor_visibility',rate=1},
     poor_visibility_2={text='视野不良 lv2',kind='negative',axis='visibility',field='poor_visibility',rate=2},

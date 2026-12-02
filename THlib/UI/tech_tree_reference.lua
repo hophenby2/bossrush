@@ -88,12 +88,7 @@ function R.node(n,x,y,zoom,index,state,a,timer)
 end
 -- 闪电直接画成符号，避免各平台字体缺少 emoji 字形。
 function R.lightning(x,y,size,a,c)
-    SetImageState('white','',a,unpack(c))
-    local function triangle(ax,ay,bx,by,cx,cy)
-        Render4V('white',x+ax*size,y+ay*size,.5,x+bx*size,y+by*size,.5,
-            x+cx*size,y+cy*size,.5,x+cx*size,y+cy*size,.5)
-    end
-    triangle(3,10,-6,-1,1,-1);triangle(-1,1,6,1,-3,-10)
+    ui.RunHUD.lightning(x,y,size,a,c)
 end
 function R.points(points,x,y,a)
     local value='× '..points

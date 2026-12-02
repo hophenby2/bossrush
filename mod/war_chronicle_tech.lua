@@ -15,7 +15,7 @@ local T={nodes={
     {id='n13',x=863,y=526,big=false,name='生存本能4',description='初始残机增加1。',effect='life',value=1,icon='life'},
     {id='n14',x=730,y=684,big=true,name='稳固步伐',description='小心地滑的摩擦增至0.1，加速与速度上限不变。',effect='slide_brake',value=1,icon='bulb'},
     {id='n15',x=512,y=654,big=false,name='雷条回复6',description='雷条回复速率增加1%。',effect='recovery',value=0.01,icon='bomb'},
-    {id='n16',x=617,y=574,big=true,name='逆风前行',description='自机减速的0.8倍调整为0.9倍。',effect='slow_relief',value=1,icon='bulb'},
+    {id='n16',x=617,y=574,big=true,name='逆风前行',description='减速慢行的0.8倍调整为0.9倍。',effect='slow_relief',value=1,icon='bulb'},
     {id='n17',x=394,y=749,big=false,name='生存本能5',description='初始残机增加1。',effect='life',value=1,icon='life'},
     {id='n18',x=650,y=809,big=false,name='火力训练3',description='自机火力增加1%。',effect='power',value=0.01,icon='power'},
     {id='n19',x=566,y=909,big=false,name='雷条回复7',description='雷条回复速率增加1%。',effect='recovery',value=0.01,icon='bomb'},
@@ -28,14 +28,14 @@ local T={nodes={
     {id='n26',x=1120,y=620,big=true,name='不灭之刃',description='面对“不死”的Boss仍可造成50%伤害，使魔照常。',effect='immortal_half',value=1,icon='bulb'},
     {id='n27',x=1278,y=584,big=false,name='雷条回复11',description='雷条回复速率增加1%。',effect='recovery',value=0.01,icon='bomb'},
     {id='n28',x=1416,y=489,big=false,name='雷条回复12',description='雷条回复速率增加1%。',effect='recovery',value=0.01,icon='bomb'},
-    {id='n29',x=1563,y=648,big=true,name='从容应战',description='子弹加速的1.2倍调整为1.1倍。',effect='bullet_relief',value=1,icon='bulb'},
+    {id='n29',x=1563,y=648,big=true,name='从容应战',description='快枪手的1.2倍调整为1.1倍。',effect='bullet_relief',value=1,icon='bulb'},
     {id='n30',x=1658,y=513,big=false,name='火力训练4',description='自机火力增加1%。',effect='power',value=0.01,icon='power'},
     {id='n31',x=1728,y=354,big=false,name='雷条回复13',description='雷条回复速率增加1%。',effect='recovery',value=0.01,icon='bomb'},
     {id='n32',x=1745,y=193,big=false,name='雷条回复14',description='雷条回复速率增加1%。',effect='recovery',value=0.01,icon='bomb'},
     {id='n33',x=1661,y=738,big=false,name='生存本能7',description='初始残机增加1。',effect='life',value=1,icon='life'},
     {id='n34',x=1791,y=582,big=false,name='火力训练5',description='自机火力增加1%。',effect='power',value=0.01,icon='power'},
-    {id='n35',x=1863,y=402,big=true,name='破敌之策',description='敌方血量增加的1.2倍调整为1.1倍。',effect='hp_relief',value=1,icon='bulb'},
-    {id='n36',x=2002,y=430,big=true,name='凝聚火力',description='自机火力减少的0.8倍调整为0.9倍。',effect='power_relief',value=1,icon='bulb'},
+    {id='n35',x=1863,y=402,big=true,name='破敌之策',description='装甲强化的1.2倍调整为1.1倍。',effect='hp_relief',value=1,icon='bulb'},
+    {id='n36',x=2002,y=430,big=true,name='凝聚火力',description='精神萎靡的0.8倍调整为0.9倍。',effect='power_relief',value=1,icon='bulb'},
     {id='n37',x=2133,y=469,big=true,name='结界穿行',description='延迟结界中自机移速由0.5倍提高为0.75倍。',effect='barrier_relief',value=1,icon='bulb'},
     {id='n38',x=2031,y=707,big=false,name='火力训练6',description='自机火力增加1%。',effect='power',value=0.01,icon='power'},
     {id='n39',x=1864,y=939,big=false,name='雷条回复15',description='雷条回复速率增加1%。',effect='recovery',value=0.01,icon='bomb'},
@@ -170,7 +170,10 @@ function T.cleared(run,index)
     local previous=d.runs[id]or 0
     if index<=previous then return 0 end
     local before=T.points(d);d.clears=d.clears+index-previous;d.runs[id]=index
-    SaveScoreData();return T.points(d)-before
+    local earned=T.points(d)-before
+    -- 结算显示实际到账，不能把存量余额或本局已花点数当作本局收益。
+    run.tech_earned=(run.tech_earned or 0)+earned
+    SaveScoreData();return earned
 end
 WarChronicleTech=T
 return T

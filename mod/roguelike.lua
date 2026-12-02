@@ -363,6 +363,7 @@ local function register(variant,config)
         if config.affixes then
             local run=lstg.var.rogue_run
             run.tech=tech.copy(lstg.var.rogue_tech)
+            run.tech_earned=0
             local effects=tech.effects(run)
             run.extra_lives=effects.life or 0;run.affix_life_penalty=0
             self.AllowMissCount=R.missLimit(run)-1
@@ -446,6 +447,7 @@ local function register(variant,config)
         local c=Color(255,225,241,250);local run=self.run
         ui:RenderText('title',run.won and '胜利' or '挑战结束',480,420,1.2,c,'centerpoint')
         ui.RunHUD.stage(R.progressLabel(run),480,270,560)
+        ui.RunHUD.techEarnings(run,480,174)
         for _,b in ipairs({{300,465,'保存录像 ESC'},{495,660,'不保存录像并重新开始 ENTER'}}) do
             SetImageState('white','',Color(255,29,64,85));RenderRect('white',b[1],b[2],85,125)
             ui:RenderText('title',b[3],(b[1]+b[2])/2,105,0.65,c,'centerpoint')
