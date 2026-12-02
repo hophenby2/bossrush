@@ -89,8 +89,13 @@ for i=1,38 do
     for _,id in ipairs(p.rows)do local kind=A.terms[id].kind
         if kind=='positive' then good=good+1 elseif kind=='negative' then bad=bad+1 else calamity=calamity+1 end
     end
-    if i<=4 then check(good==1 and bad==0,'一面固定一个正面') end
-    if i>=30 then check(good==0 and bad==2 and calamity<=1,'六面两个负面与可选灾厄') end
+    local number,left=1,i
+    while left>R.STAGE_COUNTS[number]do left=left-R.STAGE_COUNTS[number];number=number+1 end
+    local limits={{1,2},{2,2},{2,3},{3,3},{3,4},{4,4}}
+    check(#p.rows>=limits[number][1] and #p.rows<=limits[number][2],'各面实际演出数量匹配新规则')
+    local expected=A.draw(run.seed,i,number,run.cards[i])
+    check(table.concat(p.rows,',')==table.concat(expected,','),'实际路线按本面的新概率抽取词条')
+    check(good<=1 and calamity<=(number==6 and 2 or 1),'正面替换及六面双灾厄不超数量')
 end
 check(disasters>0 and #lifeDrops==disasters+perfectRewards,'灾厄与NMNB奖励分别掉落，能够叠加')
 check(G.factor()==1 and A.bulletRate==1 and A.powerRate==1 and not A.immortal,'结算清理阶段倍率且没有成长累计')
@@ -114,7 +119,7 @@ for _,answer in ipairs({1,3})do
                 local kind=A.terms[id].kind
                 if kind=='positive' then good=good+1 elseif kind=='negative' then bad=bad+1 else calamity=calamity+1 end
             end
-            check(good==0 and bad==3 and calamity<=1,'真实无尽路线使用三个负面与可选灾厄')
+            check(good==0 and bad+calamity==4 and calamity<=1,'无尽与extend均为四条，负面替换灾厄不额外增行')
             for _,entry in ipairs(run.overtime_cards)do
                 check(entry.spell and (entry.stage==6 or answer==3 and entry.difficulty=='extra'),'无尽仅六面符卡，extend可包含EX/PH')
             end

@@ -53,17 +53,31 @@ function A.enabled(run)
     return run and run.mode=='affixed' and not run.finished
 end
 function A.counts(number,gen)
-    if number==1 then return 1,0,false end
-    if number==2 then return 1,gen:Int(1,2)==1 and 1 or 0,false end
-    if number==3 then return 1,1,false end
-    if number==4 then return 1,gen:Int(1,2)==1 and 2 or 1,false end
-    if number==5 then return 1,2,false end
-    if number==6 then return 0,2,gen:Int(1,10)==1 end
-    return 0,3,gen:Int(1,4)==1
+    local good,bad,calamity=1,0,0
+    if number==1 then bad=gen:Int(1,2)==1 and 1 or 0
+    elseif number==2 then bad=1
+    elseif number==3 then bad=gen:Int(1,2)==1 and 2 or 1
+    elseif number==4 then bad=2
+    elseif number==5 then bad=gen:Int(1,2)==1 and 3 or 2
+    elseif number==6 then
+        bad=3
+        if gen:Int(1,10)==1 then bad,calamity=bad-1,1 end
+    else
+        good,bad=0,4
+        if gen:Int(1,4)==1 then bad,calamity=bad-1,1 end
+    end
+    -- 每个正面独立判定一次：1%灾厄、25%负面、74%保留，互斥且不增加行数。
+    local positives=good
+    for _=1,positives do
+        local result=gen:Int(1,100)
+        if result==1 then good,calamity=good-1,calamity+1
+        elseif result<=26 then good,bad=good-1,bad+1 end
+    end
+    return good,bad,calamity
 end
 function A.draw(seed,index,number,entry)
     local gen=Rand();gen:Seed((seed+index*524287+7919)%2147483647)
-    local good,bad,disaster=A.counts(number,gen)
+    local good,bad,calamity=A.counts(number,gen)
     local rows,axes={},{}
     local function take(pool,n)
         for _=1,n do
@@ -76,8 +90,7 @@ function A.draw(seed,index,number,entry)
             rows[#rows+1]=id;axes[A.terms[id].axis or id]=true
         end
     end
-    take(positive,good);take(negative,bad)
-    if disaster then take(calamities,1) end
+    take(positive,good);take(negative,bad);take(calamities,calamity)
     return rows
 end
 function A.reset()

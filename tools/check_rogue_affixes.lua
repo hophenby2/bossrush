@@ -2,7 +2,13 @@
 local n=0
 local function check(v,label) assert(v,label);n=n+1 end
 local function near(a,b) return math.abs(a-b)<1e-6 end
-local function roll(value) return {Int=function(_,a,b) assert(value>=a and value<=b);return value end} end
+local function roll(...)
+    local values={...};local index=0
+    return {Int=function(_,a,b)
+        index=index+1;local value=values[index]
+        assert(value and value>=a and value<=b,'随机分支取值越界');return value
+    end}
+end
 Rand=function()
     local g={x=1}
     function g:Seed(x) self.x=x%2147483646+1 end
@@ -37,13 +43,46 @@ local A=dofile('mod/rogue_affixes.lua')
 local D=dofile('THlib/drops.lua')
 local run={mode='affixed',seed=513,current=1,enhanced=false,extra_lives=0}
 lstg.var.rogue_run=run;D.reset();H.init(run)
-for _,test in ipairs({{1,1,1,0,false},{2,1,1,1,false},{2,2,1,0,false},{3,1,1,1,false},
-    {4,1,1,2,false},{4,2,1,1,false},{5,1,1,2,false},{6,1,0,2,true},{6,10,0,2,false},
-    {7,1,0,3,true},{7,4,0,3,false}}) do
-    local p,m,c=A.counts(test[1],roll(test[2]))
+for _,test in ipairs({{1,{1,100},1,1,0},{1,{2,100},1,0,0},{1,{2,1},0,0,1},
+    {1,{2,2},0,1,0},{1,{2,26},0,1,0},{1,{2,27},1,0,0},
+    {2,{100},1,1,0},{2,{1},0,1,1},{2,{26},0,2,0},
+    {3,{1,100},1,2,0},{3,{2,100},1,1,0},
+    {4,{100},1,2,0},{4,{26},0,3,0},
+    {5,{1,100},1,3,0},{5,{2,100},1,2,0},{5,{1,26},0,4,0},{5,{1,1},0,3,1},
+    {6,{1,100},1,2,1},{6,{10,100},1,3,0},{6,{1,1},0,2,2},
+    {6,{10,26},0,4,0},{6,{10,1},0,3,1},{6,{1,26},0,3,1},
+    {7,{1},0,3,1},{7,{4},0,4,0},{8,{1},0,3,1},{8,{4},0,4,0}}) do
+    local p,m,c=A.counts(test[1],roll(unpack(test[2])))
     check(p==test[3] and m==test[4] and c==test[5],'各Stage数量及概率分支')
 end
-for seed=1,100 do for number=1,7 do
+-- 穷举概率骰子的所有等概率结果，核对50%额外负面及25%/1%互斥替换。
+for _,test in ipairs({{1,2,148,150,2},{2,1,74,125,1},{3,2,148,350,2},{4,1,74,225,1},
+    {5,2,148,550,2},{6,10,740,3150,110},{7,4,0,15,1},{8,4,0,15,1}})do
+    local number,outcomes=test[1],test[2];local totals={0,0,0}
+    for base=1,outcomes do for conversion=1,number<=6 and 100 or 1 do
+        local gen
+        if number==2 or number==4 then gen=roll(conversion)
+        elseif number<=6 then gen=roll(base,conversion)else gen=roll(base)end
+        local good,bad,calamity=A.counts(number,gen)
+        totals[1]=totals[1]+good;totals[2]=totals[2]+bad;totals[3]=totals[3]+calamity
+        check(good+bad+calamity<=4,'替换不增加总数且最多四条')
+    end end
+    check(totals[1]==test[3] and totals[2]==test[4] and totals[3]==test[5],'完整概率空间的正面/负面/灾厄数量精确匹配')
+end
+local originalRand=Rand
+Rand=function()
+    local rolls=roll(1,1);local calls=0
+    return {Seed=function()end,Int=function(_,a,b)
+        calls=calls+1;if calls<=2 then return rolls:Int(a,b)end;return a
+    end}
+end
+local twoDisasters=A.draw(1,1,6);Rand=originalRand
+local bad,calamity=0,0
+for _,id in ipairs(twoDisasters)do
+    if A.terms[id].kind=='negative'then bad=bad+1 elseif A.terms[id].kind=='calamity'then calamity=calamity+1 end
+end
+check(#twoDisasters==4 and bad==2 and calamity==2,'两个独立替换来源实际抽出两灾厄且不增行')
+for seed=1,100 do for number=1,8 do
     local a=A.draw(seed,19,number);local b=A.draw(seed,19,number)
     check(table.concat(a,',')==table.concat(b,','),'词条同种子可重建')
     check(#a>=1 and #a<=4,'每阶段最多四个词条')
