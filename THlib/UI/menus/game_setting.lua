@@ -1,3 +1,4 @@
+local settingToggle=dofile('THlib/UI/setting_toggle.lua')
 -------------------------game_setting--------------------------------------
 
 local function other_setting_default()
@@ -206,27 +207,13 @@ function setting_button:render(alpha)
             ui:RenderText("title", "调整", x2-width/12, y1+height/2, .7, Color(alpha*255,r,g,b), "right", "vcenter")
             return
         end
-        SetImageState("white", "", alpha * 255, 0, 0, 0)
-        misc.SectorRender(x2 - width / 12 - height / 3 + 1, y1 + height / 2 - 1, height / 3, height / 2.7, 0, 360, 6)
-        SetImageState("white", "", alpha * 255, r, g, b)
-        misc.SectorRender(x2 - width / 12 - height / 3, y1 + height / 2, height / 3, height / 2.7, 0, 360, 6)
         local flag
         if self.opposite then
             flag = not cur_setting[self.name]
         else
             flag = cur_setting[self.name]
         end
-        if flag then
-            SetImageState("white", "", alpha * 255, 0, 0, 0)
-            misc.SectorRender(x2 - width / 12 - height / 3 + 1, y1 + height / 2 - 1, 0, height / 4, 0, 360, 6)
-            if self.choosing then
-                SetImageState("white", "", alpha * 255, 189, 252, 201)
-            else
-                SetImageState("white", "", alpha * 255, 189 / 2, 252 / 2, 201 / 2)
-            end
-            misc.SectorRender(x2 - width / 12 - height / 3, y1 + height / 2, 0, height / 4, 0, 360, 6)
-
-        end
+        settingToggle(x2-width/12-height/3,y1+height/2,height,flag,alpha,self.choosing,{r,g,b})
     end
 end
 

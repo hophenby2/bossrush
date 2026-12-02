@@ -1,4 +1,5 @@
 -- 击破或超时后的火力、恢复速度、立即获得Bomb三选一。
+local Status=AffixStatus or dofile('THlib/UI/affix_status.lua')
 local D={VERSION=9,UNIT=100,TIME=2*60,MIN=100,MAX=100000,HITBOX_MIN=2500,BOMB_FRAMES=30*60,BOMB_INITIAL=3,HUD_SLOTS=9}
 -- red/green/blue保留为成长逻辑键；条、文字、遮罩和选项中玉共用显示配色。
 D.palette={red={205,145,255,name='紫',bullet=4},green={110,235,145,name='绿',bullet=10},blue={110,190,255,name='蓝',bullet=6}}
@@ -338,6 +339,7 @@ function D.renderInventory(image,stock,x1,x2,y,size,alpha,rgb,fraction)
         local scale=math.min(.7,(x2-overflowX)/math.max(1,#value*11))
         ui:RenderText('title',value,overflowX,y,scale,Color(alpha,unpack(rgb)),'left','vcenter')
     end
+    if image=='star_big10' then Status.inventory(x1,x2,y,size,alpha) end
 end
 function D.renderHUD(scrr,scrt,alpha)
     if not D.enabled() then return end

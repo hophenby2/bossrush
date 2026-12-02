@@ -25,6 +25,7 @@ gate=gate:sub(1,assert(gate:find('\nInclude(',1,true))-1)
 assert(loadstring(gate))() -- 使用正式New拦截器，普通实物掉落在随机模式中默认关闭。
 local filters=R.defaultFilters('affixed')
 check(not filters.rules.enhanced and not filters.stages.TH42,'默认无强化且排除Like Dreamer')
+check(not filters.rules.disable_tech,'科技树强化默认启用')
 local function keys(cards) local t={};for _,c in ipairs(cards)do t[#t+1]=c.key end;return table.concat(t,',') end
 for seed=1,25 do
     check(keys(R.drawStages(seed,filters))==keys(R.drawStages(seed,R.copyFilters(filters,'staged'))),'与挑战模式抽卡完全一致')
@@ -32,7 +33,15 @@ end
 local menu=dofile('THlib/UI/rogue_pool.lua');ext.mouse={isPress=function()return false end}
 local view={};menu.fresh(view,'rogue_affixed')
 check(view.pool_variant=='affixed' and view.pool_status.valid,'菜单新模式可进入')
-for _,entry in ipairs(menu.entries(view)) do check(entry.group~='rules' and entry.key~='TH42','新模式高级选项没有强化与Like Dreamer') end
+local techIndex
+for i,entry in ipairs(menu.entries(view)) do
+    check(entry.key~='enhanced' and entry.key~='TH42','战记高级选项没有常规强化与Like Dreamer')
+    if entry.key=='disable_tech' then techIndex=i end
+end
+menu.toggle(view,assert(techIndex))
+check(R.savedFilters('affixed').rules.disable_tech and not R.savedFilters('staged').rules.disable_tech,'停用科技选项独立保存')
+menu.toggle(view,techIndex)
+check(not R.savedFilters('affixed').rules.disable_tech,'可重新启用科技强化')
 menu.toggle(view,1)
 check(not R.savedFilters('affixed').stages.TH31 and R.savedFilters('staged').stages.TH31,'筛选与原挑战模式独立')
 filters.stages={TH31=true}
@@ -43,7 +52,7 @@ for candidate=1,100 do
     end;if seed then break end end
     if seed then break end
 end
-lstg.var={ran_seed=assert(seed)-1,player_name='reimu_player'};lstg.tmpvar={}
+lstg.var={ran_seed=assert(seed)-1,player_name='marisa_player',rep_player='Marisa'};lstg.tmpvar={}
 local phases,lifeDrops={},{}
 local create=New
 New=function(class,...)
@@ -53,6 +62,7 @@ New=function(class,...)
         check(run.affixes and run.affixes.active,'Boss只在词条演出结束后创建')
         check(run.affixes.age>=run.affixes.duration-1,'完整等待词条入场、停留和退场')
         check(run.card_title and run.card_title.preview and run.card_title.age==0,'Boss创建前应已预告卡名，飞行时钟尚未开始')
+        check(not run.stage_banner and #(run.banner_queue or {})==0,'阶段报幕应在词条期间播完，Boss入场不能再播一次')
         phases[run.current]=phases[run.current] or {rows=run.affixes.rows,calamity=run.affixes.calamity}
     end
     local o=create(class,...)
@@ -63,16 +73,28 @@ New=function(class,...)
     return o
 end
 check(R.start('affixed',filters),'可以开始挑战模式2')
+check(lstg.var.player_name=='reimu_player' and lstg.var.rep_player=='Reimu','战记开局固定项目原生灵梦')
 local scene=stage.next_stage;stage.next_stage=nil;stage.current_stage=scene;scene.timer=0;scene:init()
 local run=lstg.var.rogue_run
 check(run.mode=='affixed' and not run.enhanced and run.extra_lives==0,'独立模式状态且关闭成长')
 ui={}
+local banners={}
 for _=1,16000 do
     if not RogueEncounter.preloadFrame() then
         task.Do(scene);scene:frame();scene.timer=scene.timer+1
     end
     if run.affixes and not run.affixes.active then
         check(run.card_title and run.card_title.preview and run.card_title.age==0,'词条期间未显示卡名预告或提前飞走')
+        if run.affixes.age==1 then
+            local number,left=1,run.current
+            while left>R.STAGE_COUNTS[number] do left=left-R.STAGE_COUNTS[number];number=number+1 end
+            local text=left==1 and 'Stage '..number or left==R.STAGE_COUNTS[number] and 'Final Spell !' or nil
+            check((run.stage_banner and run.stage_banner.text)==text,'首末张报幕必须与词条同时开始，普通张不报幕')
+            if text then
+                check(run.stage_banner.stage==number and run.stage_banner.age==1,'提前报幕后面数或动画时钟错误')
+                banners[#banners+1]=text
+            end
+        end
     end
     for _,row in ipairs(spawned)do if row.obj._live then
         row.obj.life=row.obj.life-1;if row.obj.life<=0 then row.obj._live=false end
@@ -81,6 +103,7 @@ for _=1,16000 do
     if stage.next_stage then break end
 end
 check(run.completed==38 and run.won and run.finished,'真实协程完成38张并正常结算')
+check(#banners==12,'六面首末张都在词条期间报幕')
 local disasters,perfectRewards=0,0
 for i=1,38 do
     local p=assert(phases[i]);if p.calamity then disasters=disasters+1 end

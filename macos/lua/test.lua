@@ -2,6 +2,8 @@
 local T={}
 function T.install()
     local mode=os.getenv('BOSSRUSH_MAC_TEST')
+    if mode=='affix-status' then return dofile('macos/affix_status_test.lua').install() end
+    if mode=='rogue-chaos' then return dofile('macos/rogue_chaos_test.lua').install() end
     if mode=='war-chronicle-tech' then return dofile('macos/war_chronicle_tech_test.lua').install() end
     if mode=='le04-affixes' then return dofile('macos/le04_affixes_test.lua').install() end
     if mode=='desktop-portrait' then return dofile('macos/desktop_portrait_test.lua').install() end

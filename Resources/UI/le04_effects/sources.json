@@ -5,7 +5,8 @@
   "functions": {
     "laser_slices": "0x60fb3b (8列，15×380)",
     "laser_texture": "0x5a352b (默认直线激光b018)",
-    "sound_slots": "0x41f69c / 0x41f6ab (laser_2 / laser_3)"
+    "sound_slots": "0x41f69c / 0x41f6ab (laser_2 / laser_3)",
+    "bomb_seal_texture": "0x408e33 / 0x4130e4 (type82，50×320透明笼子)"
   },
   "files": [
     {
@@ -17,6 +18,11 @@
       "file": "low_visibility.png",
       "source": "dat.led/img/eff/low_visibility.png",
       "sha256": "b6b41e79a218b5cc188eeca0ad8e4c0120f0f956da415eb7b4280e318f3caf4c"
+    },
+    {
+      "file": "bom_seal.png",
+      "source": "dat.led/img/eff/bom_seal.png",
+      "sha256": "f292bf5e60ffd546d5f0c9904f69a8ae5ca03fc1b4a8b95876e4a60e45d65477"
     },
     {
       "file": "support_warning.wav",

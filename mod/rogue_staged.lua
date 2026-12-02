@@ -122,6 +122,7 @@ function M.announce(run)
     local text=index==1 and ('Stage '..number) or index==count and 'Final Spell !'
     if not text then return end
     local event={text=text,stage=number,age=0}
+    if run.mode=='affixed' and run.affixes then event.preview_rows=#run.affixes.rows end
     run.banner_queue=run.banner_queue or {}
     if run.stage_banner then run.banner_queue[#run.banner_queue+1]=event else run.stage_banner=event end
 end

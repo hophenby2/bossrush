@@ -572,6 +572,10 @@ LoadImageFromFile("general_button", "THlib\\UI\\general_button.png")
 local rogue_pool_menu=dofile('THlib/UI/rogue_pool.lua')
 player_system_select = Class(object)
 function player_system_select:fresh(mode)
+    local was_fixed=self.fixed_player
+    self.fixed_player=mode=='rogue_affixed'
+    if self.fixed_player then self.pos1,self.orot=1,0
+    elseif was_fixed then self.pos1,self.orot=scoredata.player_select or 1,0 end
     -- 随机模式和调试练习都只选自机；入口一次设置，避免沿用其他流程的系统与卡池状态。
     self.sequence_mode=mode=='original_sequence'
     self.practice_mode=mode=='practice'
@@ -620,7 +624,7 @@ function player_system_select:init(exit_func)
     function self:yes()
         if not rogue_pool_menu.ready(self) then return end
         if self.unlockplayer[self.pos1] == true then
-            scoredata.player_select = self.pos1
+            if not self.fixed_player then scoredata.player_select = self.pos1 end
             lstg.var.player_name = player_list[self.pos1][2]
             lstg.var.rep_player = player_list[self.pos1][3]
             lstg.var.current_system = ""
@@ -658,6 +662,7 @@ function player_system_select:init(exit_func)
         end
     end
     function self:addpos1(num)
+        if self.fixed_player then return end
         self.pos1 = sp:TweakValue(self.pos1 + num, 4, 1)
         self.orot = self.orot - 90 * num
         self:settri()
@@ -772,6 +777,12 @@ function player_system_select:render()
     SetImageState("bright_line", "mul+add", Alpha * 255, 255, 255, 255)
     Render("bright_line", Alpha * 200 - 100, 446, 0, 0.5, 0.5)
 
+    if self.fixed_player then
+        local c=Color(Alpha*230,255,255,255)
+        RenderTexture('title_pl1','',
+            {mx-r,my+r,.5,0,0,c},{mx+r,my+r,.5,512,0,c},
+            {mx+r,my-r,.5,512,512,c},{mx-r,my-r,.5,0,512,c})
+    else
     SetImageState("white", "", Alpha * 150, 52, 52, 52)
     misc.SectorRender(mx, my, 0, r, 0, 360, 40)
     local rot = self.orot + Alpha * 360 - 360
@@ -799,6 +810,7 @@ function player_system_select:render()
     Render("white", mx, my, rot - 45, r / 8, 3 / 16)
     SetImageState("white", "", Alpha * 200, 200, 200, 200)
     misc.SectorRender(mx, my, r, r + 3, 0, 360, 40)
+    end
     ui:RenderText("title", self.playername[self.pos1], mx, my + r, 1,
             Color(255 * Alpha * self.tri, 189, 252, 201), "center", "bottom")
 
@@ -849,10 +861,12 @@ function player_system_select:render()
 
     local wa = self.wa_index
     if AndroidPortrait and AndroidPortrait.rendering then AndroidPortrait.place(240,250,270,screen.height-300) end
+    if not self.fixed_player then
     SetImageState("weapon_arrow", "", Alpha * (150 + wa[1] * 75), 175 - wa[1] * 75, 175, 175 - wa[1] * 75)
     Render("weapon_arrow", 240 - r - 45, 250, 0, 0.8 + wa[1] * 0.1)
     SetImageState("weapon_arrow", "", Alpha * (150 + wa[2] * 75), 175 - wa[2] * 75, 175, 175 - wa[2] * 75)
     Render("weapon_arrow", 240 + r + 45, 250, 180, 0.8 + wa[2] * 0.1)
+    end
     if not self.simple_mode then
         SetImageState("weapon_arrow", "", Alpha * (150 + wa[3] * 75), 175 - wa[3] * 75, 175, 175 - wa[3] * 75)
         Render("weapon_arrow", 880, 420, 270, 0.8 + wa[3] * 0.1)

@@ -1,13 +1,21 @@
 -- 只移用 Touhou Roguelike v1.3.7 的显示层，不引入其道具、成就或存档逻辑。
 -- 节点圆框按用户附图的多层同心断弧绘制；详情与按钮沿用参考项目。
 local R={}
+local settingToggle=dofile('THlib/UI/setting_toggle.lua')
 local textWidth=dofile('mod/rogue_titles.lua').textWidth
 local sizes={life=32,power=32,bomb=32,bulb=256}
 local ready=false
+function R.prepareButtons()
+    if CheckRes('img','war_tech_button') then return end
+    local pool=GetResourceStatus();SetResourceStatus('global')
+    LoadImageFromFile('war_tech_button','Resources/UI/tech_tree/button.png',true)
+    SetResourceStatus(pool)
+end
 function R.prepare()
     if ready then return end
+    R.prepareButtons()
     local pool=GetResourceStatus();SetResourceStatus('global')
-    for _,key in ipairs({'bulb','frame_small','frame_big','button','background','bar'})do
+    for _,key in ipairs({'bulb','frame_small','frame_big','background','bar'})do
         LoadImageFromFile('war_tech_'..key,'Resources/UI/tech_tree/'..key..'.png',true)
     end
     -- 项目原生P/1up/S道具图标使用独立前缀，避免依赖关卡资源池或其他作品的同名图片。
@@ -116,25 +124,41 @@ function R.button(b,a,index,enabled)
     local k=index or 0;local s=1+k*.01
     local alpha=a*(enabled and 200 or 70)
     local c={200-k*10,200+k*40,200-k*10}
+    if b.checked~=nil then
+        c=b.checked and {189,252,201} or {170,170,170}
+        alpha=a*(enabled and (b.checked and 255 or 170) or 70)
+    end
     SetImageState('war_tech_button','',alpha,200-k*50,200,200-k*50)
     Render('war_tech_button',x,y,0,s*(b.x2-b.x1)/487,s*(b.y2-b.y1)/124)
     if b.kind then controlIcon(b.kind,x,y,alpha,c)
+    elseif b.checked~=nil then
+        local width,height=b.x2-b.x1,b.y2-b.y1
+        R.text(b.label,b.x1+width/12,y+.5,(b.size or .65)+k*.03,c,alpha,'title','left','vcenter')
+        settingToggle(b.x2-width/12-height/3,y,height,b.checked,a*(enabled and 1 or .35),k>0,c)
     elseif b.cost then
         R.text(b.label,x-8,y+.5,.65+k*.03,c,alpha,'title')
         local width=textWidth(b.label)*(.65+k*.03)
         R.lightning(x-8+width/2+11,y,.55,alpha,c)
-    else R.text(b.label,x,y+.5,.65+k*.03,c,alpha,'title')end
+    else R.text(b.label,x,y+.5,(b.size or .65)+k*.03,c,alpha,'title')end
+end
+function R.panel(box,alpha,iconColumn)
+    local x1,x2,y1,y2=box.l,box.r,box.b,box.t
+    local ky=box.header
+    R.rect(x1,x2,y1,y2,alpha*180,{10,10,10})
+    SetImageState('white','',alpha*255,255,255,255)
+    misc.RenderOutLine('white',x1,x2,y2,y1,0,1.3)
+    RenderRect('white',x1,x2,y2-ky-.7,y2-ky+.7)
+    if iconColumn then RenderRect('white',x1+ky-.7,x1+ky+.7,y2-ky,y2) end
+end
+function R.panelGlow(box,alpha,timer,c)
+    brightOutline(box.l,box.r,box.b,box.t,18,alpha*(sin(timer*3)*20+40),c)
 end
 function R.describe(o,n,box,state,rows)
     local x1,x2,y1,y2=box.l,box.r,box.b,box.t
     local ky=box.header;local a1,a2=o.alpha,o.alpha*o.detailAlpha
     local c=R.color(state)
     -- 保留参考面板的图像/标题分栏，正文只显示科技效果。
-    R.rect(x1,x2,y1,y2,a1*180,{10,10,10})
-    SetImageState('white','',a1*255,255,255,255)
-    misc.RenderOutLine('white',x1,x2,y2,y1,0,1.3)
-    RenderRect('white',x1,x2,y2-ky-.7,y2-ky+.7)
-    RenderRect('white',x1+ky-.7,x1+ky+.7,y2-ky,y2)
+    R.panel(box,a1,true)
     SetImageState('war_tech_'..n.icon,'',a2*255,255,255,255)
     Render('war_tech_'..n.icon,x1+ky/2,y2-ky/2,0,(ky-6)/sizes[n.icon])
     R.text(n.name,(x1+ky+x2)/2,y2-ky/2,.40,c,a2*255,'big_text')
@@ -143,6 +167,6 @@ function R.describe(o,n,box,state,rows)
         R.text(row,x1+12,y2-ky-12-(i-1)*20,.725,{230,230,230},a2*230,'title','left','top')
     end
     SetRenderRect(0,screen.width,0,screen.height,0,screen.width,0,screen.height)
-    brightOutline(x1,x2,y1,y2,18,a2*(sin(o.timer*3)*20+40),c)
+    R.panelGlow(box,a2,o.timer,c)
 end
 return R

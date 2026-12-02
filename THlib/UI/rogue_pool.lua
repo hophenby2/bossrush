@@ -1,5 +1,6 @@
 -- 选关界面右侧的高级选项默认折叠；隐藏时不参与键盘焦点和鼠标命中。
 local U={}
+local reference=dofile('THlib/UI/tech_tree_reference.lua')
 local options={}
 local stagedOptions={}
 local affixedOptions={}
@@ -34,6 +35,7 @@ U.stagedOptions=stagedOptions
 for _,entry in ipairs(stagedOptions) do
     if entry.group~='rules' then affixedOptions[#affixedOptions+1]=entry end
 end
+affixedOptions[#affixedOptions+1]={group='rules',key='disable_tech',text='不启用科技树强化',x=505,y=130}
 U.affixedOptions=affixedOptions
 local function progression(o) return o.pool_variant=='staged' or o.pool_variant=='affixed' end
 local function entries(o)
@@ -51,7 +53,7 @@ end
 local function startIndex(o) return o.pool_expanded and #entries(o)+2 or 2 end
 function U.fresh(o,mode)
     o.pool_options=nil;o.pool_status=nil;o.pool_notice=nil;o.pool_notice_time=0
-    o.pool_focus=0;o.pool_expanded=false
+    o.pool_focus=o.fixed_player and 1 or 0;o.pool_expanded=false
     o.pool_mouse_down=ext.mouse:isPress(1)
     o.pool_variant=mode=='rogue_affixed' and 'affixed' or mode=='roguelike2' and 'staged' or 'single'
     if mode=='roguelike' or mode=='roguelike2' or mode=='rogue_affixed' then
@@ -105,13 +107,14 @@ function U.frame(o)
         return
     end
     if menu:keyNo() then if o.pool_expanded then U.expand(o) else o:no() end;return end
-    local focusCount=startIndex(o)+1
-    if menu:keyUp() then o.pool_focus=(o.pool_focus-1)%focusCount;PlaySound('select00') end
-    if menu:keyDown() then o.pool_focus=(o.pool_focus+1)%focusCount;PlaySound('select00') end
-    if menu:keyLeft() then o:addpos1(-1) end
-    if menu:keyRight() then o:addpos1(1) end
+    local firstFocus=o.fixed_player and 1 or 0
+    local focusCount=startIndex(o)+1-firstFocus
+    if menu:keyUp() then o.pool_focus=(o.pool_focus-firstFocus-1)%focusCount+firstFocus;PlaySound('select00') end
+    if menu:keyDown() then o.pool_focus=(o.pool_focus-firstFocus+1)%focusCount+firstFocus;PlaySound('select00') end
+    if not o.fixed_player and menu:keyLeft() then o:addpos1(-1) end
+    if not o.fixed_player and menu:keyRight() then o:addpos1(1) end
     local r=155+sin(o.timer*3)*2
-    if Dist(mouse.x,mouse.y,240,250)<r then
+    if not o.fixed_player and Dist(mouse.x,mouse.y,240,250)<r then
         if mouse._wheel~=0 then o.pool_focus=0;o:addpos1(-sign(mouse._wheel)) end
         if clicked then
             o.pool_focus=0
@@ -121,20 +124,20 @@ function U.frame(o)
     elseif sp.math.PointBoundCheck(mouse.x,mouse.y,420,540,30,60) then
         o.maxcolindex=1
         if clicked then o.pool_focus=startIndex(o);o:yes() end
-    elseif Dist(mouse.x,mouse.y,240+r+45,250)<30 then
+    elseif not o.fixed_player and Dist(mouse.x,mouse.y,240+r+45,250)<30 then
         if clicked then o.pool_focus=0;o:addpos1(1) end
-    elseif Dist(mouse.x,mouse.y,240-r-45,250)<30 then
+    elseif not o.fixed_player and Dist(mouse.x,mouse.y,240-r-45,250)<30 then
         if clicked then o.pool_focus=0;o:addpos1(-1) end
     end
 end
 function U.render(o)
     local alpha=o.alpha
-    local white=Color(alpha*255,225,240,246)
+    reference.prepareButtons()
     local muted=Color(alpha*255,165,188,200)
-    local accent=Color(alpha*255,189,252,201)
-    SetImageState('white','',Color(alpha*(o.pool_focus==1 and 155 or 75),35,74,91))
-    RenderRect('white',505,920,423,457)
-    ui:RenderText('title',(o.pool_expanded and '− ' or '+ ')..'高级选项',715,440,.9,white,'centerpoint')
+    local panel={l=493,r=932,b=72,t=459,header=42}
+    if o.pool_expanded then reference.panel(panel,alpha) end
+    reference.button({x1=505,x2=920,y1=423,y2=457,
+        label=(o.pool_expanded and '− ' or '+ ')..'高级选项',size=.9},alpha,o.pool_focus==1 and 1 or 0,true)
     if o.pool_expanded then
         local headings=progression(o) and {{'作品',402}} or {{'作品',402},{'难度（NM = Nightmare）',260},{'战斗',207},{'卡片类型',154}}
         for _,heading in ipairs(headings) do
@@ -145,12 +148,11 @@ function U.render(o)
             local focused=o.pool_focus==index+1
             local hovered=over(ext.mouse,entry)
             local right=entry.x+(entry.width or 200)
-            SetImageState('white','',Color(alpha*(focused and 155 or hovered and 110 or 75),35,74,91))
-            RenderRect('white',entry.x,right,entry.y-14,entry.y+14)
-            if focused then SetImageState('white','',accent);misc.RenderOutLine('white',entry.x,right,entry.y-14,entry.y+14,0,1) end
-            ui:RenderText('title',checked and '√' or '□',entry.x+14,entry.y,.72,checked and accent or muted,'centerpoint')
-            ui:RenderText('title',entry.text,entry.x+31,entry.y,(entry.width==133 and .58 or .65),checked and white or muted,'left','vcenter')
+            reference.button({x1=entry.x,x2=right,y1=entry.y-14,y2=entry.y+14,
+                label=entry.text,checked=checked,size=entry.width==133 and .58 or .65},
+                alpha,focused and 1 or hovered and .5 or 0,true)
         end
+        reference.panelGlow(panel,alpha,o.timer,{189,252,201})
     end
     -- 筛选可暂时为空，只有点击开始后才显示开局校验结果。
     local message=o.pool_notice_time>0 and o.pool_notice

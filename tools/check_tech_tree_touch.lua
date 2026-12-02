@@ -14,6 +14,7 @@ IsValid=function(o)return o and not o.deleted end
 Color=function(...)return {...}end
 sin=function(value)return math.sin(math.rad(value))end
 GetResourceStatus=function()return 'global'end
+CheckRes=function()return false end
 SetResourceStatus,LoadImageFromFile,LoadTexture,LoadImage=noop,noop,noop,noop
 SetImageState,OriginalSetImageState,Render,Render4V,RenderRect,SetRenderRect=noop,noop,noop,noop,noop,noop
 misc={RenderOutLine=noop,SectorRender=noop};ui={RenderText=noop,ResourceLoading={}}

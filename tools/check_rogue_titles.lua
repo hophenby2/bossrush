@@ -17,6 +17,7 @@ RogueBossHUD={updateHeaders=function()end,renderHeaders=function(run,rows,settle
  if settled then assert(#rows==#run.card_title.names,'落位名称丢失')end
 end}
 local T=dofile('mod/rogue_titles.lua')
+local Tags=dofile('mod/rogue_tag_le04.lua')
 local function near(a,b)assert(math.abs(a-b)<1e-8)end
 for _,p in ipairs({false,true})do
  portrait=p
@@ -43,7 +44,7 @@ for _,p in ipairs({false,true})do
  local p=T.flightLayout('×1.20',6,130,160,1,nil,.85)
  near(p.size,.85);near(p.x-T.textWidth(p.text,'sc_menu')*p.size/2,screen.width/2);near(p.y,screen.height/2)
 end
--- 词条期间只提前渐显卡名；移动、阶段提示及倍率仍以原Boss入场时钟推进。
+-- 阶段提示与词条同时开始，卡名预告同时渐显；移动与倍率等待Boss入场。
 local announcements=0
 GameHPScale={announceTitle=function()announcements=announcements+1 end}
 for _,p in ipairs({false,true})do
@@ -55,12 +56,24 @@ for _,p in ipairs({false,true})do
   for i=1,count do run.affixes.rows[i]='tag'end
   T.preview(run,{title='精神之海'})
   local a=run.card_title;local previous=announcements
+  run.stage_banner={text='Stage 1',stage=1,age=0}
+  for frame=1,T.NAME_IN do T.frame(run) end
+  local preview=T.nameLayout(run)
+  assert(preview and preview[1].alpha==255 and a.age==0,'阶段报幕遮住卡名预告或推进了飞行')
+  run.stage_banner=nil
   for frame=1,307-(4-count)*40 do T.frame(run)end
   assert(a.age==0 and a.reveal_age>6 and announcements==previous,'词条期间提前推进了移动或倍率')
   local rows=T.nameLayout(run);local y=rows[1].y
   assert(rows[1].alpha==255 and y>screen.height/2,'卡名没有在词条上方预告')
-  local tagScale=math.min(1.8,(screen.width-48)/400)*(p and 1 or .75)
-  assert(y-13*rows[1].size/2>screen.height/2+count*25*tagScale,'预告卡名遮住了词条')
+  local placement=T.presentationLayout(count)
+  assert(y-11*rows[1].size>placement.tagTop,'预告卡名遮住了词条')
+  local stage=T.stageLayout{text='Final Spell !',stage=6,age=18,preview_rows=count}
+  assert(stage.y-11*stage.size>y+11*rows[1].size,'阶段报幕遮住卡名')
+  assert(placement.tagY<screen.height/2 and placement.tagBottom>=placement.bottom-1e-8,'词条没有下移或越过下沿')
+  assert(stage.y+11*stage.size<=placement.top+1e-8,'阶段报幕越过上沿')
+  local tagRows=Tags.layout({age=162,rows=run.affixes.rows},{tag={text='精神萎靡',kind='negative'}},{negative={255,225,90}})
+  near(tagRows[1].y+25*tagRows[1].scale,placement.tagTop)
+  for i=2,#tagRows do assert(tagRows[i].y+25*tagRows[i].scale<=tagRows[i-1].y-25*tagRows[i-1].scale+1e-8,'词条行互相重叠')end
   T.announce(run,{title='精神之海'})
   assert(run.card_title==a and not a.preview and a.age==0 and announcements==previous+1,'入场重新创建卡名或漏掉倍率报幕')
   rows=T.nameLayout(run);near(rows[1].y,y)
@@ -73,4 +86,14 @@ for _,p in ipairs({false,true})do
   rows=T.nameLayout(run);near(rows[1].x,T.headerLayout(1).nameRight);near(rows[1].y,T.headerLayout(1).y)
  end
 end
-print('PASS：横竖屏/双卡/超长名单行适配、词条预告与原飞行时点、原生卡名交接、阶段提示倒计时、倍率字号与画布还原。')
+-- 矮横屏与短竖屏也要容纳四行词条和两层报幕，不靠重叠来挤空间。
+for _,size in ipairs({{960,432},{540,720}})do
+ screen.width,screen.height=size[1],size[2]
+ lstg.world.scrb,lstg.world.scrt=24,size[2]-36
+ for count=1,4 do
+  local p=T.presentationLayout(count)
+  assert(p.tagBottom>=p.bottom-1e-8 and p.stageY+11*p.stageSize<=p.top+1e-8,'短画布没有自适应缩放')
+  assert(p.nameY-11*p.nameSize>p.tagTop and p.stageY-11*p.stageSize>p.nameY+11*p.nameSize,'短画布叠字')
+ end
+end
+print('PASS：横竖屏/长名单行适配、阶段/卡名/词条无重叠、预告与飞行时点、原生交接及倍率画布。')

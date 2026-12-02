@@ -725,7 +725,7 @@ R.classes.projectile=Class(bullet,{
     init=function(b,s)
         -- 不经过通用雾化类；CrazyStorm自己有15帧出生与事件时钟。
         -- projected 会一次写入完整位置、分组、层次和颜色，避免出生时先写默认值再重复改写。
-        s.is_projectile=true;b.mhj=s;b.bound=false
+        s.is_projectile=true;b.mhj=s;b.bound=false;b._affix_source_scale=SCALE
         b._sourcePoolBody=nativeTableNew and R.useStatePool~=false and not s.controller.friendly or false
         s.age=0;s.renderHidden=false;clearChanges(s);s.limits=s.limits or {};s.object=nil;s.renderImage=nil;s.renderFrame,s.renderType,s.renderProfile=nil,nil,nil
         s.sourceDrawLayer,s.sourceDrawBlend,s.sourceDrawReverse=nil,nil,nil
@@ -749,7 +749,10 @@ R.classes.projectile=Class(bullet,{
             if p and p[7]>0 and teammateBarrier.intercept(s) then Del(b) end
         end
         projected(b)
-        if not s.controller.visual and not s.controller.friendly then R.checkSweep(b) end
+        if not s.controller.visual and not s.controller.friendly then
+            if RogueAffixes and RogueAffixes.chaos then RogueAffixes.deferChaosSweep(b,R.checkSweep)
+            else R.checkSweep(b) end
+        end
         if s.controller.friendly and R.playerWeaponHit then R.playerWeaponHit(b,s) end
         if outOfBounds(s) then clean(b) end
     end,

@@ -32,10 +32,9 @@ function T.sourceX(age,row)
     return 50+row*6+5*n-.096*n*(n+1)/2+math.max(0,t-50)*.2+.16*exit*(exit+1)/2
 end
 function T.layout(s,terms,colors)
-    local rows={};local scale=math.min(1.8,(screen.width-48)/400)
+    local rows={};local presentation=Titles.presentationLayout(#s.rows)
+    local scale=presentation.tagScale
     local exitAge=s.age+T.DURATION-T.duration(#s.rows)
-    -- 横屏的底框、文字和行距统一缩至75%，竖屏沿用原尺寸。
-    if screen.width>screen.height then scale=scale*.75 end
     for i,id in ipairs(s.rows)do
         local slot=i-1;local age=s.age-slot*30;local term=terms[id]
         -- 原绘制0x40cdcd/0x40ce22；原场地上沿偏移20，文字比底框中心低5像素。
@@ -43,7 +42,7 @@ function T.layout(s,terms,colors)
             exitAge>=250 and (346-exitAge)*5-225-slot*50 or 25)
         rows[i]={text=term.text,color=colors[term.kind],material=materials[term.kind],slot=slot,
             x=screen.width/2+(T.sourceX(s.age,slot)-200)*scale,
-            y=screen.height/2+((#s.rows-1)*25-slot*50)*scale,
+            y=presentation.tagY+((#s.rows-1)*25-slot*50)*scale,
             size=scale*math.min(1,280/math.max(1,Titles.textWidth(term.text))),
             scale=scale,clip=clip,alpha=clip>-25 and 255 or 0}
     end

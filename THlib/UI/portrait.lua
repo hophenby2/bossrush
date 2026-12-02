@@ -1,5 +1,6 @@
 -- 三端竖屏只改变显示和输入映射，世界坐标、弹速、判定与录像输入保持原值。
 -- 菜单复用横屏绘制，只移动和缩放组件；触区使用同一份坐标变换。
+local Status=AffixStatus or dofile('THlib/UI/affix_status.lua')
 local P={controls={},touches={},pending={},TOP_INSET=46,BOSS_BOTTOM_INSET=32,worldViews=setmetatable({},{__mode='k'})}
 local WIDTH=540
 function P.enabled()
@@ -322,6 +323,7 @@ function P.playerSelect(o,pool,render)
     if o.alpha==0 then return end
     return shared(o,render,function()
         P.place(240,250,WIDTH/2,screen.height-300)
+        if not o.fixed_player then
         P.bind(o,15,65,200,300,function() o:addpos1(-1) end)
         P.bind(o,415,465,200,300,function() o:addpos1(1) end)
         -- 轮盘上的四个扇区保持横屏的选择方式。
@@ -332,6 +334,7 @@ function P.playerSelect(o,pool,render)
                 o:addpos1(delta)
             end
         end)
+        end
         if o.pool_options then
             P.place(715,270,WIDTH/2,P.playerOptionsY())
             P.bind(o,505,920,423,457,function() pool.expand(o) end)
@@ -526,6 +529,7 @@ function P.drawInventory(id,x,y,value,alpha,prefix)
     local life=id=='life'
     GameDrops.renderStar(life and 'star_big2' or 'star_big10',x,y,20,1,alpha)
     label((prefix or '')..'x'..value,x+17,y,.85,alpha,life and {255,110,120} or {110,235,145},'left')
+    if not life then Status.inventory(x-14,x+104,y,20,alpha) end
 end
 function P.score(alpha)
     local w=lstg.world

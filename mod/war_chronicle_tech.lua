@@ -160,6 +160,8 @@ function T.copy(snapshot)
     return out
 end
 function T.effects(run)
+    -- 仅关闭本局科技效果；科技快照的流水仍用于正常累计过关收益。
+    if run and run.filters and run.filters.rules and run.filters.rules.disable_tech then return {} end
     return run and run.mode=='affixed'and run.tech and run.tech.effects or {}
 end
 function T.cleared(run,index)

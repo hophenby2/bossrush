@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""只读导出Le04援护激光的原图和预警/发射声音，不改像素、采样或原作目录。"""
+"""只读导出Le04词条效果的原图和声音，不改像素、采样或原作目录。"""
 import argparse
 import hashlib
 import json
@@ -22,6 +22,7 @@ def main():
     records = []
     for origin, name in [('img/bullet/b018.png', 'support_laser.png'),
                          ('img/eff/low_visibility.png', 'low_visibility.png'),
+                         ('img/eff/bom_seal.png', 'bom_seal.png'),
                          ('se/laser_2.wav', 'support_warning.wav'), ('se/laser_3.wav', 'support_fire.wav')]:
         content = archive.read(origin)
         (args.output/name).write_bytes(content)
@@ -30,10 +31,11 @@ def main():
     manifest = {'version': 'Le04 1.20f CN', 'source': str(args.source), 'source_exe_sha256': digest,
                 'functions': {'laser_slices': '0x60fb3b (8列，15×380)',
                               'laser_texture': '0x5a352b (默认直线激光b018)',
-                              'sound_slots': '0x41f69c / 0x41f6ab (laser_2 / laser_3)'},
+                              'sound_slots': '0x41f69c / 0x41f6ab (laser_2 / laser_3)',
+                              'bomb_seal_texture': '0x408e33 / 0x4130e4 (type82，50×320透明笼子)'},
                 'files': records, 'note': '原目录只读；完整原图与原始WAV；不依赖本机原作目录。'}
     (args.output/'sources.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2)+'\n')
-    print('已导出援护激光原图、预警和发射声音')
+    print('已导出援护激光、视野遮罩、Bomb笼子原图与声音')
 
 
 if __name__ == '__main__': main()

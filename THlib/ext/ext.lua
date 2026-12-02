@@ -212,6 +212,7 @@ local function DoFrame()
         if SaveResume then SaveResume.afterLogic() end
         return
     end
+    if RogueAffixes then RogueAffixes.beforeLogic() end
     if GameNet then GameNet.beforeLogic() end
     --stage和object逻辑
     local perf=AndroidProfiler

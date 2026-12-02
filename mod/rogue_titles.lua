@@ -25,11 +25,32 @@ local function canvas(draw)
     if scale then SetImageScale(scale) end
 end
 T.canvas=canvas
+function T.presentationLayout(count)
+    -- 阶段、卡名、词条共用纵向分区；按整组外框和文字高度留白，避免各自居中后叠字。
+    count=math.max(1,math.min(4,count))
+    local tagScale=math.min(1.8,(screen.width-48)/400)
+    if screen.width>screen.height then tagScale=tagScale*.75 end
+    local nameSize,stageSize,gap=3.2,3.2,14
+    local w=lstg.world or {}
+    local width=math.min(screen.width-48,(w.scrr or screen.width)-(w.scrl or 0)-24)
+    local top=math.min(screen.height-48,(w.scrt or screen.height)-42)
+    local bottom=math.max(24,(w.scrb or 0)+12)
+    local full=count*50*tagScale+22*(nameSize+stageSize)+gap*2
+    local fit=math.min(1,math.max(1,top-bottom)/full)
+    tagScale,nameSize,stageSize,gap=tagScale*fit,nameSize*fit,stageSize*fit,gap*fit
+    local half=count*25*tagScale
+    local tagY=math.max(bottom+half,math.min(screen.height/2-64,top-half-22*(nameSize+stageSize)-2*gap))
+    local nameY=tagY+half+gap+11*nameSize
+    local stageY=nameY+11*nameSize+gap+11*stageSize
+    return {tagScale=tagScale,tagY=tagY,tagTop=tagY+half,tagBottom=tagY-half,
+        nameY=nameY,nameSize=nameSize,stageY=stageY,stageSize=stageSize,top=top,bottom=bottom,width=width}
+end
 function T.stageLayout(a)
     a.width=a.width or textWidth(a.text)
-    return {x=screen.width/2,y=screen.height/2,
+    local presentation=a.preview_rows and T.presentationLayout(a.preview_rows)
+    return {x=screen.width/2,y=presentation and presentation.stageY or screen.height/2,
         alpha=255*math.min(clamp(a.age/T.STAGE_IN),clamp((T.STAGE_DURATION-a.age)/T.STAGE_OUT)),
-        size=math.min(3.2,(screen.width-48)/math.max(1,a.width))}
+        size=math.min(presentation and presentation.stageSize or 3.2,(presentation and presentation.width or screen.width-48)/math.max(1,a.width))}
 end
 function T.stage(a)
     local p=T.stageLayout(a)
@@ -56,7 +77,7 @@ function T.preview(run,entry)
 end
 function T.frame(run)
     local a=run.card_title
-    if a and not run.stage_banner and not run.preparing then
+    if a and not run.preparing and (a.preview or not run.stage_banner) then
         if a.preview then a.reveal_age=a.reveal_age+1 else a.age=a.age+1 end
     end
     if RogueBossHUD then RogueBossHUD.updateHeaders(run,true) end
@@ -78,13 +99,14 @@ function T.flightLayout(text,age,x,y,small,widthLimit,initialSize,startY)
         alpha=255*clamp(age/T.NAME_IN),vcenter=true,background=false}
 end
 function T.captionStartY(layout)
-    return screen.height/2-(layout.count-1)*layout.size*11-(#layout.groups-1)*layout.size*5-layout.size*32
+    return (layout.startY or screen.height/2)-(layout.count-1)*layout.size*11-(#layout.groups-1)*layout.size*5-layout.size*32
 end
 function T.nameLayout(run)
     local a=run.card_title
-    if not a or run.stage_banner or run.preparing or run.finished then return end
+    if not a or run.stage_banner and not a.preview or run.preparing or run.finished then return end
     local w=lstg.world
-    local width=screen.width-48
+    local presentation=a.preview_rows and T.presentationLayout(a.preview_rows)
+    local width=presentation and presentation.width or screen.width-48
     local cornerWidth=w.scrr-w.scrl-24
     local header=T.headerLayout()
     cornerWidth=header.nameWidth
@@ -99,6 +121,7 @@ function T.nameLayout(run)
             widest=math.max(widest,length)
         end
         local size=math.min(3.2,width/widest,height/math.max(1,count*22+(#groups-1)*10))
+        if presentation then size=math.min(size,presentation.nameSize) end
         layout={groups=groups,count=count,size=size,small=math.min(1,cornerWidth/widest),
             width=width,height=height,cornerWidth=cornerWidth};a.layout=layout
     end
@@ -107,13 +130,8 @@ function T.nameLayout(run)
     local move=p*p*(3-2*p)
     local small=layout.small
     local current=size+(small-size)*move
-    local centerY=screen.height/2
-    if a.preview_rows then
-        -- 词条占据中央区域，卡名置于词条上方；保持同一出发点，结束展示时不跳位。
-        local tagScale=math.min(1.8,(screen.width-48)/400)
-        if screen.width>screen.height then tagScale=tagScale*.75 end
-        centerY=math.min(screen.height-60-size*11,centerY+a.preview_rows*25*tagScale+size*11+16)
-    end
+    local centerY=presentation and presentation.nameY or screen.height/2
+    layout.startY=centerY
     local y=centerY+(count-1)*size*22/2+(#groups-1)*size*5
     local rows={}
     for index,group in ipairs(groups) do

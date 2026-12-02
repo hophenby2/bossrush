@@ -3,10 +3,12 @@ return function(A)
 local V={objects={},fences={},shifted={},targets={},giants={},hidden={}}
 local Le04=A.le04
 local Titles=dofile('mod/rogue_titles.lua')
+local Status=AffixStatus or dofile('THlib/UI/affix_status.lua')
 local scene,ink,fx='rogue_affix_scene','rogue_affix_ink','rogue_affix_effect'
 local ready=false
 local supportReady=false
 function V.prepare()
+    Status.prepare()
     if supportReady then return end
     local pool=GetResourceStatus();SetResourceStatus('global')
     LoadTexture('rogue_le04_low_visibility','Resources/UI/le04_effects/low_visibility.png')
@@ -133,17 +135,20 @@ function V.endWorld(b)
     -- 同一RT的Sprite顶点会被下一次PostEffect复用；整屏还原和反色必须一次完成。
     Titles.canvas(function()PostEffect(fx,scene,6,'',{bounds,{1,0,0,0}},{})end)
 end
-function V.isBullet(o)
-    if o._affix_giant then return true end
-    if o.group==GROUP.PLAYER_BULLET or A.isLaser(o) or A.isBoss(o) or o.emitter or o.img=='img_void' then return false end
+function V.isBullet(o,includeFriendly)
+    if o._affix_giant then return not includeFriendly end
+    -- 原生弹池的壳体在AfterFrame前仍可能留在弹组，但其逻辑弹体已经退役。
+    if o._sourcePoolBody and not o.mhj then return false end
+    if o.group==GROUP.PLAYER_BULLET and not includeFriendly or A.isLaser(o) or A.isBoss(o) or o.emitter or o.img=='img_void' then return false end
     local controller=o.controller or o.mhj and o.mhj.controller or o.asl and o.asl.c
-    if controller and (controller.friendly or controller.visual or controller.effectLayer) then return false end
+    if controller and (not includeFriendly and controller.friendly or controller.visual or controller.effectLayer) then return false end
     if o.asl then return o.asl.kind=='bullet' end
     if o.mhj then return o.mhj.is_projectile and not (o.mhj.type and o.mhj.type<=0)
         and o.mhj.kind~='enemy' and o.mhj.kind~='decoration' end
     if o.mode=='bullet' then return not o.emitter end
     if o.emitter or o.mode=='enemy' or o.mode=='effect' then return false end
     return o.group==GROUP.ENEMY_BULLET or o.group==GROUP.ENEMY_BULLET2 or o.group==GROUP.INDES
+        or includeFriendly and o.group==GROUP.PLAYER_BULLET
 end
 local giantClass
 function V.drawGiant(o)

@@ -133,6 +133,9 @@ function R.start(variant,filters)
     local endless=variant=='single'
     local status=endless and R.poolStatus(options) or R.poolStatus(options,config.width,variant)
     if not status.valid then return false,status.message end
+    if variant=='affixed' then
+        lstg.var.player_name,lstg.var.rep_player='reimu_player','Reimu'
+    end
     -- stage.group.Start立即序列化录像初态；筛选必须先写入lstg.var，不能只放在菜单对象里。
     lstg.var.rogue_filters=options
     lstg.var.rogue_variant=variant
@@ -285,9 +288,9 @@ local function runCards(self)
             local number=run.overtime and 7 or staged.position(index)
             local duration=affixes.begin(run,number)
             titles.preview(run,entry)
+            staged.announce(run)
             task.Wait(duration)
             affixes.activate(run)
-            staged.announce(run)
         end
         -- 单 Boss 只保留首战入场；后续战在上一位死亡后立即创建。双 Boss 节奏不变。
         if index==1 and not config.affixes or config.width==2 then task.Wait(45) end

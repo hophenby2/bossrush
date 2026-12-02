@@ -35,13 +35,15 @@ A.terms={
     reverse_y={text='上下反转',kind='calamity',axis='reverse',field='reverse',rate='y'},
     reverse_xy={text='完全反转',kind='calamity',axis='reverse',field='reverse',rate='xy'},
     giant_bullets={text='大玉之灾',kind='calamity'},
+    chaos={text='混沌',kind='calamity'},
 }
 local positive={'bullet_slow','player_fast','hp_less','power_more','extend'}
 local negative={'bullet_fast','player_slow','hp_more','power_less','laser_array','poor_visibility','poor_visibility_2','poor_visibility_3',
     'gravity','antigravity','bomb_seal','delay_barrier','black_bullets','fast_only','slow_only',
     'high_fire_1','high_fire_2','high_fire_3','high_fire_4','oil_leak'}
-local calamities={'slippery','immortal','reverse_x','reverse_y','reverse_xy','giant_bullets'}
+local calamities={'slippery','immortal','reverse_x','reverse_y','reverse_xy','giant_bullets','chaos'}
 local Effects=dofile('mod/rogue_affix_effects.lua')(A)
+local Chaos=dofile('mod/rogue_chaos.lua')(A,Effects)
 A.effects=Effects
 local naturalBlind={[352]=true,[466]=true,[467]=true,[468]=true,[469]=true}
 function A.hasNightblind(entry)
@@ -99,10 +101,12 @@ function A.reset()
     A.laser_array,A.poor_visibility,A.extend,A.bomb_seal,A.delay_barrier,A.black_bullets=false,false,false,false,false,false
     A.gravityRate,A.reverse,A.focus,A.barrier=0,nil,nil,nil
     A.giant_bullets,A.oil_leak,A.missCost=false,false,1
+    A.chaos=false
     A.enginePositions=nil
     A.slideFriction=.05;A.oilRate=1;A.immortalDamage=0;A.barrierPlayerRate=.5
 end
 function A.begin(run,number)
+    Chaos.clear()
     Effects.clear()
     A.reset()
     if GameDrops and GameDrops.clearPending then GameDrops.clearPending() end
@@ -153,13 +157,14 @@ function A.activate(run)
     A.barrier=A.delay_barrier and s.barrier or nil
 end
 function A.clear(run)
+    Chaos.clear()
     Effects.clear()
     A.reset()
     if run then run.affixes=nil end
     if player and IsValid(player) then player._affix_slide=nil end
 end
 function A.frame(run)
-    if not A.enabled(run) then Effects.clear();A.reset();return end
+    if not A.enabled(run) then Chaos.clear();Effects.clear();A.reset();return end
     -- 原作0x6548a5使用本局连续时钟驱动结界，换小关不重置四条边的相位。
     run.affix_time=(run.affix_time or 0)+1
     local s=run.affixes
@@ -246,6 +251,10 @@ function A.motionRate(o,x,y,isLaser)
 end
 -- 旧作、祈华梦和栖霞园的普通弹使用引擎速度积分；只补最终位移，
 -- 不改vx/ax和事件参数，后续SetV、反弹、加速度仍使用原始数值。
+function A.beforeLogic() Chaos.restore() end
+function A.deferChaosSweep(o,sweep)
+    o._affix_chaos_sweep,o._affix_chaos_sweep_state=sweep,o.mhj
+end
 function A.beforeObjects()
     if A.bulletRate==1 and not A.barrier then return end
     local rows={};A.enginePositions=rows
@@ -257,19 +266,21 @@ function A.beforeObjects()
 end
 function A.afterObjects()
     local rows=A.enginePositions;A.enginePositions=nil
-    if not rows then return end
-    local paused=GetCurrentSuperPause and GetCurrentSuperPause()>0
-    for _,group in ipairs({GROUP.ENEMY_BULLET,GROUP.ENEMY_BULLET2,GROUP.INDES,GROUP.LASER,GROUP.PLAYER_BULLET}) do
-        if group then for _,o in ObjList(group) do
-            local old=rows[o]
-            -- 同帧出生的弹体也已参与引擎积分；冻结且位置未变的旧弹保持原地。
-            if (o.vx~=0 or o.vy~=0) and not (paused and not o.nopause)
-                and (not old or o.x~=old[1] or o.y~=old[2]) then
-                local extra=A.motionRate(o,old and old[1],old and old[2])-1
-                o.x,o.y=o.x+o.vx*extra,o.y+o.vy*extra
-            end
-        end end
+    if rows then
+        local paused=GetCurrentSuperPause and GetCurrentSuperPause()>0
+        for _,group in ipairs({GROUP.ENEMY_BULLET,GROUP.ENEMY_BULLET2,GROUP.INDES,GROUP.LASER,GROUP.PLAYER_BULLET}) do
+            if group then for _,o in ObjList(group) do
+                local old=rows[o]
+                -- 同帧出生的弹体也已参与引擎积分；冻结且位置未变的旧弹保持原地。
+                if (o.vx~=0 or o.vy~=0) and not (paused and not o.nopause)
+                    and (not old or o.x~=old[1] or o.y~=old[2]) then
+                    local extra=A.motionRate(o,old and old[1],old and old[2])-1
+                    o.x,o.y=o.x+o.vx*extra,o.y+o.vy*extra
+                end
+            end end
+        end
     end
+    Chaos.apply()
 end
 local lifeItem
 function A.onMiss()

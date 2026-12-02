@@ -29,7 +29,7 @@ for code,source in pairs(catalog) do
         end
     end
 end
-local fields={stages={'TH31','TH32','TH34','TH35','TH37','TH38','TH39','TH40','TH41','TH42','TH43'},difficulties={'lunatic','extra'},encounters={'boss','road'},cards={'nonspell','spell','survival'},rules={'enhanced'}}
+local fields={stages={'TH31','TH32','TH34','TH35','TH37','TH38','TH39','TH40','TH41','TH42','TH43'},difficulties={'lunatic','extra'},encounters={'boss','road'},cards={'nonspell','spell','survival'},rules={'enhanced','disable_tech'}}
 function P.defaults(variant)
     local single=not variant or variant=='single' or variant=='staged' or variant=='affixed'
     local stages={TH31=true,TH32=single,TH34=true,TH35=true}
@@ -37,7 +37,7 @@ function P.defaults(variant)
     if variant=='staged' or variant=='affixed' then stages.TH42=false end
     return {stages=stages,
         difficulties={lunatic=true,extra=false},encounters={boss=true,road=false},
-        cards={nonspell=true,spell=true,survival=false},rules={enhanced=variant~='affixed'}}
+        cards={nonspell=true,spell=true,survival=false},rules={enhanced=variant~='affixed',disable_tech=false}}
 end
 function P.copy(filters,variant)
     local defaults=P.defaults(variant)

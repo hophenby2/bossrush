@@ -390,6 +390,10 @@ function I.render()
         local label=b.label..((b.cheat or b.toggle) and (active and ' 开' or ' 关') or '')
         local color=stateful and (active and Color(255,12,50,28) or Color(235,185,200,215)) or Color(230,235,241,247)
         ui:RenderText('title',label,b.x,b.y,b.cheat and .65 or menuMode and .8 or .75,color,'centerpoint')
+        if AffixStatus then
+            if b.action=='spell' then AffixStatus.bombButton(b.x,b.y,b.radius)
+            elseif portrait and b.action=='slow' then AffixStatus.slowButton(b.x,b.y,b.radius) end
+        end
     end
     if portrait then AndroidPortrait.covering=covering;SetViewMode('ui') end
 end

@@ -29,7 +29,11 @@ check(run.tech.effects.life==nil,'局中点亮不改变开局快照')
 local nextRun={mode='affixed',tech=T.snapshot()}
 check(nextRun.tech.effects.life==1 and nextRun.tech.effects.gravity_half==1,'下一局应用科技')
 T.cleared(nextRun,1);check(T.points()==4,'跨局累计39关')
+nextRun.filters={rules={disable_tech=true}}
+check(next(T.effects(nextRun))==nil and nextRun.tech.effects.life==1,'停用科技不破坏已购节点快照')
 T.cleared(nextRun,2);check(T.points()==5,'跨局第40关得点')
+nextRun.filters.rules.disable_tech=false
+check(T.effects(nextRun).life==1 and T.effects(nextRun).gravity_half==1,'取消停用后恢复科技效果')
 replay=true;T.cleared(nextRun,12);check(d.clears==40,'录像不增加科技进度');replay=false
 T.cleared({mode='staged',tech=nextRun.tech},9);check(d.clears==40,'挑战与混沌不加科技点')
 check(next(T.effects{mode='staged',tech=nextRun.tech})==nil,'其他模式无科技效果')
@@ -69,6 +73,10 @@ local minion=New(child);minion.IsBoss=false;child.take_damage(minion,20);check(n
 run.tech.effects.immortal_half=nil;A.activate(run);child.take_damage(b,20);check(near(b.hp,90),'未点科技仍然不死')
 run.affixes.rows={'antigravity','poor_visibility'};A.activate(run)
 check(A.gravityRate==.15 and A.poor_visibility==0,'反重力单独减半且lv1视野解除')
+run.filters={rules={disable_tech=true}}
+run.affixes.rows={'gravity','immortal','poor_visibility_3','slippery'};A.activate(run)
+check(A.powerRate==1 and A.gravityRate==-1 and A.poor_visibility==3,'停用后不应用火力、重力与视野科技')
+child.take_damage(b,20);check(near(b.hp,90),'停用后不死Boss恢复无伤')
 run.mode='staged';A.activate(run);check(A.powerRate==1 and A.gravityRate==0,'不影响挑战模式')
 print('科技真实伤害与词条检查通过：'..n..'项')
 ]=]
