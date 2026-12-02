@@ -103,6 +103,8 @@ function TouchInputMovement(p,key,speed)
     if unlimited==nil then unlimited=lstg.var and lstg.var.__touch_unlimited end
     if unlimited then return dx,dy end
     local distance=math.sqrt(dx*dx+dy*dy)
+    -- 目标增量已在拖动输入处减半；同时限制追赶速度，避免大幅拖动仍以全速追赶。
+    if RogueAffixes and RogueAffixes.barrier then speed=speed*RogueAffixes.playerBarrierRate(p) end
     if distance>speed and distance>0 then dx=dx*speed/distance;dy=dy*speed/distance end
     return dx,dy
 end

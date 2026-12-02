@@ -64,6 +64,7 @@ end
 local enemybase = enemybase
 function boss:take_damage(dmg)
     if RogueAffixes and RogueAffixes.invulnerable(self) then return end
+    if RogueAffixes then dmg=dmg*RogueAffixes.damageRate(self) end
     enemybase.take_damage(self, dmg)
     if self.dmgmaxt then
         self.dmgt = self.dmgmaxt
@@ -77,6 +78,7 @@ function boss:take_damage(dmg)
 end
 function boss:take_damage2(dmg)
     if RogueAffixes and RogueAffixes.invulnerable(self) then return end
+    if RogueAffixes then dmg=dmg*RogueAffixes.damageRate(self) end
     enemybase.take_damage(self, dmg)
     if self.dmgmaxt then
         self.dmgt = self.dmgmaxt

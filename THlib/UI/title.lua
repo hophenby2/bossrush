@@ -6,7 +6,8 @@ function stage_menu:init()
     local menu_title, menu_replay_loader, menu_replay_saver, menu_setting
     local menu_key, menu_music, menu_player_system_select
     local menu_stage_practice,menu_spell_practice,menu_sequence_select
-    local menu_sequence_player
+    local menu_sequence_player,menu_tech_tree
+    local TechTree=dofile('THlib/UI/tech_tree.lua')
     --
     --
     mask_fader:Do("open")
@@ -209,24 +210,18 @@ function stage_menu:init()
     end
     local function titleContent()
         local content={
-        { "挑战模式", function()
-            menu_player_system_select:fresh('roguelike2')
-            menu_player_system_select.state = "stage"
-            menu.FadeIn(menu_player_system_select)
-            menu.FadeOut(menu_title)
-        end, "Challenge" },
-        { "挑战模式2", function()
+        { "战记模式", function()
             menu_player_system_select:fresh('rogue_affixed')
             menu_player_system_select.state = "stage"
             menu.FadeIn(menu_player_system_select)
             menu.FadeOut(menu_title)
-        end, "Challenge 2" },
-        { "混沌模式", function()
-            menu_player_system_select:fresh('roguelike')
-            menu_player_system_select.state = "stage"
-            menu.FadeIn(menu_player_system_select)
-            menu.FadeOut(menu_title)
-        end, "Chaos" },
+        end, "War Chronicle" },
+        { "科技树", function()
+            if not menu_tech_tree then
+                menu_tech_tree=TechTree.new(function()menu_music.hide=false;menu.FadeOut(menu_tech_tree);menu.FadeIn(menu_title)end)
+            end
+            menu_music.hide=true;menu.FadeOut(menu_title);menu.FadeIn(menu_tech_tree)
+        end, "Technology Tree" },
         { "顺序模式", openSequence, "Original Order" },
         { "查看录像", function()
             replay_loader.Refresh(menu_replay_loader)
@@ -245,8 +240,16 @@ function stage_menu:init()
         { "退出游戏", ExitGame, "Quit Game" }
         }
         if GameDebug.enabled then
-            table.insert(content,2,{'关卡练习',function() openPractice('stage_practice') end,'Stage Practice'})
-            table.insert(content,3,{'符卡练习',function() openPractice('spell_practice') end,'Spell Practice'})
+            table.insert(content,2,{'挑战模式',function()
+                menu_player_system_select:fresh('roguelike2');menu_player_system_select.state='stage'
+                menu.FadeIn(menu_player_system_select);menu.FadeOut(menu_title)
+            end,'Challenge'})
+            table.insert(content,3,{'混沌模式',function()
+                menu_player_system_select:fresh('roguelike');menu_player_system_select.state='stage'
+                menu.FadeIn(menu_player_system_select);menu.FadeOut(menu_title)
+            end,'Chaos'})
+            table.insert(content,4,{'关卡练习',function() openPractice('stage_practice') end,'Stage Practice'})
+            table.insert(content,5,{'符卡练习',function() openPractice('spell_practice') end,'Spell Practice'})
         end
         return content
     end

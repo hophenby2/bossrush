@@ -34,7 +34,10 @@ function H.wrapSourceClass(class)
                 if RogueAffixes and RogueAffixes.invulnerable(o) then return end
                 if not o._hp_growth_source or damageDepth>0 or not H.enabled() then return fn(o,dmg,...) end
                 damageDepth=damageDepth+1
-                local ok,result=pcall(fn,o,dmg*(o._hp_growth_source_rate or 1)/H.targetFactor(o),...)
+                local rate=RogueAffixes and RogueAffixes.damageRate(o) or 1
+                local previous=o._affix_damage_scaled;o._affix_damage_scaled=true
+                local ok,result=pcall(fn,o,dmg*rate*(o._hp_growth_source_rate or 1)/H.targetFactor(o),...)
+                o._affix_damage_scaled=previous
                 damageDepth=damageDepth-1
                 if not ok then error(result,0) end
                 return result

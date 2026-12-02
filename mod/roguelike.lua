@@ -4,9 +4,11 @@ local R={COUNT=10,MISS_LIMIT=10,NAME='RogueTen',BATTLE='RogueTen@RogueTen',RESUL
     CHAIN_HP=0.15,CHAIN_TIME_FRAMES=3*60}
 local titles=dofile('mod/rogue_titles.lua')
 local affixes=dofile('mod/rogue_affixes.lua')
+local tech=WarChronicleTech or dofile('mod/war_chronicle_tech.lua')
+R.tech=tech
 R.modes={single={name=R.NAME,battle=R.BATTLE,result=R.RESULT,title='混沌模式',width=1,record='rogue10'},
     staged={name='RogueTwo',battle='RogueTwo@RogueTwo',result='RogueTwoResult@RogueTwo',title='挑战模式',width=1,record='rogue2',count=38,progression=true},
-    affixed={name='RogueAffixed',battle='RogueAffixed@RogueAffixed',result='RogueAffixedResult@RogueAffixed',title='挑战模式2',width=1,record='rogue_affixed',count=38,progression=true,affixes=true},
+    affixed={name='RogueAffixed',battle='RogueAffixed@RogueAffixed',result='RogueAffixedResult@RogueAffixed',title='战记模式',width=1,record='rogue_affixed',count=38,progression=true,affixes=true},
     dual={name='RogueDuo',battle='RogueDuo@RogueDuo',result='RogueDuoResult@RogueDuo',title='双Boss随机十战',width=2,record='rogue_dual10'},
     chain={name='RogueChain',battle='RogueChain@RogueChain',result='RogueChainResult@RogueChain',title='接续模式',width=1,record='rogue_chain10',chain=true}}
 local function misses() return lstg.var.dead end
@@ -134,6 +136,7 @@ function R.start(variant,filters)
     -- stage.group.Start立即序列化录像初态；筛选必须先写入lstg.var，不能只放在菜单对象里。
     lstg.var.rogue_filters=options
     lstg.var.rogue_variant=variant
+    lstg.var.rogue_tech=config.affixes and tech.snapshot() or nil
     local record=scoredata[config.record]
     lstg.var.rogue_extend_unlocked=config.progression and type(record)=='table'
         and type(record.cleared)=='number' and record.cleared>0 or false
@@ -313,6 +316,7 @@ local function runCards(self)
         if cleared then run.cleared=true;run.completed=index end
         if misses()>=R.missLimit(run) then R.finish(self,false);return end
         run.completed=index
+        if config.affixes then tech.cleared(run,index) end
         if lstg.SystemLog then lstg.SystemLog('BOSSRUSH_ROGUE: cleared '..index..((run.endless or run.overtime) and '' or '/'..count)..' '..entry.key) end
         local lifeRewards=config.affixes and affixes.lifeRewards(run) or 0
         if config.affixes then affixes.clear(run) end
@@ -356,7 +360,18 @@ local function register(variant,config)
             cleared=false,extend_unlocked=lstg.var.rogue_extend_unlocked==true,
             endless=endless,cycle=1,cardIndex=0}
         affixes.clear()
-        if config.affixes then lstg.var.rogue_run.extra_lives=0;lstg.var.rogue_run.affix_life_penalty=0;self.AllowMissCount=R.MISS_LIMIT-1 end
+        if config.affixes then
+            local run=lstg.var.rogue_run
+            run.tech=tech.copy(lstg.var.rogue_tech)
+            local effects=tech.effects(run)
+            run.extra_lives=effects.life or 0;run.affix_life_penalty=0
+            self.AllowMissCount=R.missLimit(run)-1
+            -- Option已初始化道具状态；科技只在本局开始时叠加一次。
+            for _,p in ipairs(lstg.var.upgrades.players)do
+                p.bombs=p.bombs+(effects.bombs or 0)
+                p.blue=p.blue+math.floor((effects.recovery or 0)*10000+.5)
+            end
+        end
         if GameHPScale then GameHPScale.init(lstg.var.rogue_run) end
         -- 曲库取本模式四作的全部原有配乐，不因只选某一Boss而退化成单曲循环。
         local musicFilters=R.defaultFilters();musicFilters.cards.survival=true;musicFilters.encounters.road=true

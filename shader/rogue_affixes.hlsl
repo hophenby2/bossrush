@@ -1,4 +1,4 @@
-// 0：完整场景；1：方形区域反色；2：弹层纯黑，亮度保留弹体轮廓和弹雾透明度。
+// 0：完整场景；1：矩形区域反色；2：弹层纯黑，亮度保留弹体轮廓和弹雾透明度。
 SamplerState screen_sampler : register(s4);
 Texture2D screen_texture : register(t4);
 cbuffer engine_data : register(b1) { float4 screen_texture_size; float4 viewport; };

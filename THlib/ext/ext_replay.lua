@@ -337,6 +337,13 @@ end
 
 ---重新开始场景
 function stage.Restart()
+    -- 战记的主动重开是新一局；重放和读档恢复继续使用已记录的科技快照。
+    if not replay.IsReplay() and not ContinueGame and WarChronicleTech
+        and stage.current_stage and stage.current_stage.group
+        and stage.current_stage.group._name=='RogueAffixed' then
+        lstg.var.rogue_tech=WarChronicleTech.snapshot()
+        lstg.var.rogue_run=nil
+    end
     stage.preserve_res = true  -- 保留资源在转场时不清空
     if replay.IsReplay() then
         stage.Set("load", replay.GetReplayFilename(), lstg.var.stage_name)

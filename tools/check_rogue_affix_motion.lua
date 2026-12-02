@@ -10,7 +10,7 @@ local rates={1,.8,1.2,.5,.6}
 local function configure(rate)
     if rate==.5 or rate==.6 then
         local A=dofile('mod/rogue_affixes.lua');A.reset();A.bulletRate=rate*2
-        A.barrier={x=0,y=0,half=10000}
+        A.barrier={l=-10000,r=10000,b=-10000,t=10000}
     else RogueAffixes={bulletRate=rate} end
 end
 local function beamRate(rate)return (rate==.5 or rate==.6)and rate*2 or rate end

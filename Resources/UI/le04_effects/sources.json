@@ -1,0 +1,33 @@
+{
+  "version": "Le04 1.20f CN",
+  "source": "/Users/happyelements/Downloads/Le04 1.20f - CN(1)",
+  "source_exe_sha256": "e128ebee63cc5cf5dde1ccc3193228c5d46642a14a24dff3088bbfdcec4d0e65",
+  "functions": {
+    "laser_slices": "0x60fb3b (8列，15×380)",
+    "laser_texture": "0x5a352b (默认直线激光b018)",
+    "sound_slots": "0x41f69c / 0x41f6ab (laser_2 / laser_3)"
+  },
+  "files": [
+    {
+      "file": "support_laser.png",
+      "source": "dat.led/img/bullet/b018.png",
+      "sha256": "a8b17493bc48ec63d607034f5f1122ae0a4894581a4820073622c4435f416e62"
+    },
+    {
+      "file": "low_visibility.png",
+      "source": "dat.led/img/eff/low_visibility.png",
+      "sha256": "b6b41e79a218b5cc188eeca0ad8e4c0120f0f956da415eb7b4280e318f3caf4c"
+    },
+    {
+      "file": "support_warning.wav",
+      "source": "dat.led/se/laser_2.wav",
+      "sha256": "f1bf71e1e08ac883a99a7368b991f14a60d78abf8b7efc4c820799a89b76ec3c"
+    },
+    {
+      "file": "support_fire.wav",
+      "source": "dat.led/se/laser_3.wav",
+      "sha256": "a5b12d9c9b198438ef0cf086f0fbf8ecbd86eb58d7197adda62beb5bdecb811b"
+    }
+  ],
+  "note": "原目录只读；完整原图与原始WAV；不依赖本机原作目录。"
+}

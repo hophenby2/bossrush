@@ -308,7 +308,7 @@ function T.start(mode)
             if a then out.affixes={rows={unpack(a.rows)},age=a.age,active=a.active,calamity=a.calamity,
                 bullet=RogueAffixes.bulletRate,player=RogueAffixes.playerRate,power=RogueAffixes.powerRate,hp=RogueAffixes.hpRate,
                 gravity=RogueAffixes.gravityRate,focus=RogueAffixes.focus,reverse=RogueAffixes.reverse,bomb_seal=RogueAffixes.bomb_seal,
-                barrier=a.barrier and {x=a.barrier.x,y=a.barrier.y,half=a.barrier.half}} end
+                barrier=a.barrier and {l=a.barrier.l,r=a.barrier.r,b=a.barrier.b,t=a.barrier.t},clock=run.affix_time} end
         end
         if lstg.AndroidDrawCounts then out.draws,out.vertices=lstg.AndroidDrawCounts() end
         if lstg.AndroidBatchProfile then out.sprite_batches=lstg.AndroidBatchProfile(config.timeline==true) end

@@ -1,6 +1,10 @@
 -- Le04 1.20f副事件框：逐行30帧错位、50帧减速滑入、上下裁切。
 -- 词条始终使用实时文本，素材与音效来源见Resources/UI/le04_tags/sources.json。
 local T={DURATION=307,INTERVAL=30}
+function T.duration(count)
+    -- 每少一行，省去30帧入场错位与10帧反向退场错位，末行停留时长不变。
+    return T.DURATION-(4-count)*(T.INTERVAL+10)
+end
 local Titles=dofile('mod/rogue_titles.lua')
 local path='Resources/UI/le04_tags/'
 local fx,target='rogue_tag_le04_clip','rogue_tag_le04_layer'
@@ -29,13 +33,14 @@ function T.sourceX(age,row)
 end
 function T.layout(s,terms,colors)
     local rows={};local scale=math.min(1.8,(screen.width-48)/400)
+    local exitAge=s.age+T.DURATION-T.duration(#s.rows)
     -- 横屏的底框、文字和行距统一缩至75%，竖屏沿用原尺寸。
     if screen.width>screen.height then scale=scale*.75 end
     for i,id in ipairs(s.rows)do
         local slot=i-1;local age=s.age-slot*30;local term=terms[id]
         -- 原绘制0x40cdcd/0x40ce22；原场地上沿偏移20，文字比底框中心低5像素。
         local clip=math.min(25,age<100 and 4*age-170 or 25,
-            s.age>=250 and (346-s.age)*5-225-slot*50 or 25)
+            exitAge>=250 and (346-exitAge)*5-225-slot*50 or 25)
         rows[i]={text=term.text,color=colors[term.kind],material=materials[term.kind],slot=slot,
             x=screen.width/2+(T.sourceX(s.age,slot)-200)*scale,
             y=screen.height/2+((#s.rows-1)*25-slot*50)*scale,

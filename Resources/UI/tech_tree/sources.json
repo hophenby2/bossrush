@@ -1,0 +1,47 @@
+{
+  "source": "/Users/happyelements/origin/Touhou Roguelike v1.3.7",
+  "reference": "THlib/UI/menu.lua RenderToolList / RenderToolDescribe",
+  "note": "原图只读复制；沿用道具图标、彩色边框及详情面板的显示风格。树形布局按用户提供的参考图。",
+  "files": [
+    {
+      "file": "life.png",
+      "source": "assets/addition_unit/state4.png",
+      "sha256": "ffe70f1c959b991f8f60fafb229e5bf04f3c8aee68cce9897cc9ea790043b71b"
+    },
+    {
+      "file": "power.png",
+      "source": "assets/addition_unit/state3.png",
+      "sha256": "184d22e43abe4bd61a456964adb766148a6e70c412ca0365f46d1e2ab4f28e91"
+    },
+    {
+      "file": "recovery.png",
+      "source": "assets/addition_unit/state15.png",
+      "sha256": "9185a130042623e9cc96b1b8b0bdf36bd157a1103954de3b020a04f1cd6b1dd7"
+    },
+    {
+      "file": "start.png",
+      "source": "assets/addition_unit/state19.png",
+      "sha256": "4456e954a4ed63045dda81cf49274653de4f9fa79d41ddb3c1e2fc367d45192d"
+    },
+    {
+      "file": "guard.png",
+      "source": "assets/addition_unit/shield.png",
+      "sha256": "d58cae349d72adf37cd0c5aba795e09c41951919b5c95ca4dff2ec8f6b3d2ae5"
+    },
+    {
+      "file": "bomb.png",
+      "source": "assets/addition_unit/resurrection_bird.png",
+      "sha256": "875761f119d89ccec3bb3bffd4674ce335cbbb76720b37fe1a36ea794b02fda3"
+    },
+    {
+      "file": "circle.png",
+      "source": "assets/UI/menus/general_circle.png",
+      "sha256": "eeae7db1ffbd7309858198bdb917405e919df03da5e8c2f91204ebd80dca85c5"
+    },
+    {
+      "file": "glow.png",
+      "source": "assets/UI/menus/bright_circle.png",
+      "sha256": "ab84cbba719898ccf147be8b511718536bcf1d1ef0d584e6f9aeae7b3720263c"
+    }
+  ]
+}

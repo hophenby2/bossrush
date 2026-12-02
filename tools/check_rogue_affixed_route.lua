@@ -6,6 +6,11 @@ setup=setup:gsub('if cards then','if type(cards)=="table" and cards[1] then')
 setup=setup:gsub('elseif class.init then class.init%(obj%);','elseif class.init then class.init(obj,cards,...);')
 local checks=[=[
 local A=RogueAffixes
+local option=stage.Option
+function stage:Option()
+    option(self)
+    lstg.var.upgrades={players={{bombs=3,blue=10000},{bombs=3,blue=10000}}}
+end
 A.prepare=function()end -- 资源与实际绘制由Le04展示专项覆盖。
 A.effects.frame=function()end -- 路线夹具不执行弹幕和画面，效果由专项及原生场景验证。
 RogueBossHUD.updateHeaders=function() end -- 此夹具没有原生字体对象；画面另作实际运行检查。

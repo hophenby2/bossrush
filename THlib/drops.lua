@@ -133,7 +133,7 @@ function D.playerStep(p)
     local unit=D.BOMB_FRAMES*10000;local restored=math.floor(c.bomb_fraction/unit)
     c.bombs=c.bombs+restored;c.bomb_fraction=c.bomb_fraction-restored*unit
     -- 漏油沿用太阳扣条规则；每逻辑帧扣0.1%，自然恢复仍按原速进行。
-    if RogueAffixes and RogueAffixes.oil_leak then D.drainBombGauge(p,1,1000) end
+    if RogueAffixes and RogueAffixes.oil_leak then D.drainBombGauge(p,RogueAffixes.oilRate or 1,1000) end
 end
 function D.bombInput(p,key,previous)
     if RogueAffixes and RogueAffixes.bomb_seal then return false end

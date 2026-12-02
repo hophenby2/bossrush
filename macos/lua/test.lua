@@ -2,6 +2,8 @@
 local T={}
 function T.install()
     local mode=os.getenv('BOSSRUSH_MAC_TEST')
+    if mode=='war-chronicle-tech' then return dofile('macos/war_chronicle_tech_test.lua').install() end
+    if mode=='le04-affixes' then return dofile('macos/le04_affixes_test.lua').install() end
     if mode=='desktop-portrait' then return dofile('macos/desktop_portrait_test.lua').install() end
     if mode=='th38-force-field' then return dofile('macos/th38_force_field_test.lua').install() end
     if mode=='th07-white-phase' then return dofile('macos/th07_white_phase_test.lua').install() end

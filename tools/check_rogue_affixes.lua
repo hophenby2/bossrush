@@ -9,7 +9,7 @@ Rand=function()
     function g:Int(a,b) self.x=self.x*48271%2147483647;return a+math.floor(self.x/2147483647*(b-a+1)) end
     return g
 end
-lstg={var={__hp_scale_version=1,__drops_version=9},tmpvar={}}
+lstg={world={l=-192,r=192,b=-224,t=224},var={__hp_scale_version=1,__drops_version=9},tmpvar={}}
 stage={current_stage={stage_name='RogueAffixed@RogueAffixed',group={_name='RogueAffixed'},AllowMissCount=9}}
 screen={width=960,height=540}
 GROUP={ENEMY=2,NONTJT=6,ENEMY_BULLET=5,ENEMY_BULLET2=12,INDES=7,LASER=10}
@@ -53,16 +53,26 @@ for seed=1,100 do for number=1,7 do
         check(not seen[key],'没有重复或相反词条');seen[key]=true
     end
 end end
+local draw=A.draw
 for count=1,4 do
-    local s={rows={'bullet_slow','player_fast','hp_less','immortal'},age=0,duration=307}
-    for i=4,count+1,-1 do s.rows[i]=nil end
+    local selected={'bullet_slow','player_fast','hp_less','immortal'}
+    for i=4,count+1,-1 do selected[i]=nil end
+    A.draw=function()return selected end
+    local duration=A.begin(run,1)
+    local s=run.affixes
+    check(duration==({187,227,267,307})[count] and s.duration==duration,'实际战斗等待随词条数量缩短')
     local rows=A.layout(s);check(rows[1].alpha==0,'原作裁切入场时完全隐藏')
     for i=1,count do
         s.age=(i-1)*30+36;rows=A.layout(s);check(rows[i].alpha==0,'逐行延迟30帧后开始擦入')
         s.age=s.age+1;rows=A.layout(s);check(rows[i].alpha==255 and rows[i].clip<25,'先局部擦入')
         s.age=(i-1)*30+50;rows=A.layout(s);check(rows[i].clip==25,'50帧完整入场')
-        s.age=306-(i-1)*10;check(A.layout(s)[i].alpha==0,'原作裁切从末行向首行擦除')
+        s.age=duration-1-(i-1)*10;check(A.layout(s)[i].alpha==0,'裁切仍从末行向首行擦除')
     end
+    local lastEntry=(count-1)*30+49
+    s.age=lastEntry+127;check(A.layout(s)[count].clip==25,'末行入场后的停留间隔相同')
+    s.age=s.age+1;rows=A.layout(s)
+    check(rows[count].clip<25 and rows[count].clip>-25,'停留结束后从末行开始退场')
+    s.age=duration-2;check(A.layout(s)[1].alpha==255,'演出结束前首行仍在擦除')
     s.age=162;rows=A.layout(s)
     for _,r in ipairs(rows)do check(near(r.x,480),'逐行错位后收敛到同一横坐标')end
     s.age=s.duration;check(A.layout(s)[1].alpha==0,'擦除完成才开始战斗')
@@ -70,6 +80,7 @@ for count=1,4 do
     rows=A.layout(s);check(near(rows[1].x,270) and rows[1].y>0 and rows[#rows].y<1200,'竖屏仍在屏幕中部')
     screen.width,screen.height=960,540
 end
+A.draw=draw
 A.begin(run,1);check(not run.affixes.active and A.bulletRate==1,'演出期间不提前生效')
 run.affixes.rows={'bullet_fast','player_slow','hp_more','power_less'};A.activate(run)
 check(A.bulletRate==1.2 and A.playerRate==.8 and A.hpRate==1.2 and A.powerRate==.8,'倍率均为阶段最终值')

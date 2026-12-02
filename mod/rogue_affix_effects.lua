@@ -1,9 +1,20 @@
 -- 词条专用对象与画面；临时对象不进入原作关卡的所有权集合。
 return function(A)
 local V={objects={},fences={},shifted={},targets={},giants={},hidden={}}
+local Le04=A.le04
 local Titles=dofile('mod/rogue_titles.lua')
 local scene,ink,fx='rogue_affix_scene','rogue_affix_ink','rogue_affix_effect'
 local ready=false
+local supportReady=false
+function V.prepare()
+    if supportReady then return end
+    local pool=GetResourceStatus();SetResourceStatus('global')
+    LoadTexture('rogue_le04_low_visibility','Resources/UI/le04_effects/low_visibility.png')
+    LoadTexture('rogue_le04_support_laser','Resources/UI/le04_effects/support_laser.png')
+    LoadSound('rogue_le04_support_warning','Resources/UI/le04_effects/support_warning.wav')
+    LoadSound('rogue_le04_support_fire','Resources/UI/le04_effects/support_fire.wav')
+    SetResourceStatus(pool);supportReady=true
+end
 local function resources()
     if ready then return end
     local pool=GetResourceStatus();SetResourceStatus('global')
@@ -22,55 +33,85 @@ function V.clear()
     V.objects,V.fences,V.blind,V.shifted,V.giants={}, {},nil,{},{}
 end
 function V.barrierStep(b,w,age)
-    local limit=math.min(w.r-w.l,w.t-w.b)
-    b.half=limit*(.16+.065*math.sin(age*math.pi/180))
-    b.x,b.y=b.x+b.vx,b.y+b.vy
-    if b.x-b.half<w.l then b.x=w.l+b.half;b.vx=math.abs(b.vx)
-    elseif b.x+b.half>w.r then b.x=w.r-b.half;b.vx=-math.abs(b.vx)end
-    if b.y-b.half<w.b then b.y=w.b+b.half;b.vy=math.abs(b.vy)
-    elseif b.y+b.half>w.t then b.y=w.t-b.half;b.vy=-math.abs(b.vy)end
+    return Le04.barrierStep(b,w,age)
 end
 local beamClass
 function V.spawnLaser(run,s)
+    V.prepare()
     if not beamClass then
         beamClass=Class(laser,{
-            init=function(o,x,y,angle,length)
-                laser.init(o,4,x,y,angle,12,length-24,12,12,0,0)
+            init=function(o,g)
+                local angle=math.rad(g.rot)
+                laser.init(o,4,g.x-g.length*.5*math.cos(angle),g.y-g.length*.5*math.sin(angle),g.rot,
+                    0,g.length,0,2*.6*g.normalScale,0,0)
+                o._le04_support=g
                 o.bound=false;o._rogue_host_overlay=true;o._affix_laser=true
+                PlaySound('rogue_le04_support_warning',200/255,0)
             end,
             frame=function(o)
                 local t=o.timer
-                if t>=150 then object.RawDel(o);return end
-                if t<60 then o.w,o.alpha,o.colli=1,.3,false
-                elseif t<72 then local a=(t-60)/12;o.w,o.alpha,o.colli=1+11*a,.3+.7*a,false
-                elseif t<135 then o.w,o.alpha,o.colli=12,1,true
-                else local a=(150-t)/15;o.w,o.alpha,o.colli=12*a,a,false end
+                local width,colli,alive=Le04.supportFrame(t)
+                if not alive then object.RawDel(o);return end
+                o._affix_draw_width=width
+                o.w,o.alpha,o.colli=width*.6*o._le04_support.normalScale,1,colli
+                if t==100 then PlaySound('rogue_le04_support_fire',120/255,0) end
                 laser.frame(o)
+            end,
+            render=function(o)
+                local g=o._le04_support;local half=(o._affix_draw_width or 2)*.5
+                local dx,dy=g.dx*1000,g.dy*1000
+                local nx,ny=g.nx*half,g.ny*half
+                local white=Color(255,255,255,255)
+                -- 原作通用援护伤害档30000对应第4列；保留原图、加算混合和仿射缩放。
+                RenderTexture('rogue_le04_support_laser','mul+add',
+                    {g.x-dx-nx,g.y-dy-ny,.5,45,0,white},{g.x-dx+nx,g.y-dy+ny,.5,60,0,white},
+                    {g.x+dx+nx,g.y+dy+ny,.5,60,380,white},{g.x+dx-nx,g.y+dy-ny,.5,45,380,white})
             end,
         },true)
     end
     local gen=Rand();gen:Seed((run.seed+run.current*65537+s.combatAge*97+113)%2147483647)
-    local w=lstg.world;local length=math.sqrt((w.r-w.l)^2+(w.t-w.b)^2)*2
-    local x=w.l+(w.r-w.l)*gen:Int(1500,8500)/10000
-    local y=w.b+(w.t-w.b)*gen:Int(1500,8500)/10000
-    local angle=gen:Int(0,179)
-    keep(New(beamClass,x-length*.5*cos(angle),y-length*.5*sin(angle),angle,length))
+    keep(New(beamClass,Le04.supportGeometry(lstg.world,gen:Int(0,10000)/10000,
+        gen:Int(0,10000)/10000,gen:Int(0,10000)/10000)))
 end
 function V.frame(run,s)
     if A.delay_barrier then
-        s.barrier=s.barrier or {x=0,y=0,vx=.75,vy=.55,half=64}
-        V.barrierStep(s.barrier,lstg.world,s.combatAge)
+        s.barrier=s.barrier or {}
+        V.barrierStep(s.barrier,lstg.world,run.affix_time)
     end
-    if A.laser_array and s.combatAge%120==1 then V.spawnLaser(run,s)end
-    if A.poor_visibility and not (V.blind and IsValid(V.blind))then
-        local N=dofile('mod/GAME/th31_nightblind.lua')
-        V.blindClass=V.blindClass or Class(N.effect,{init=function(o)
-            N.effect.init(o,0,nil,255,96);o._rogue_host_overlay=true
-        end,render=function(o)
-            local previous=lstg.viewmode;SetViewMode('world');N.effect.render(o)
-            if previous then SetViewMode(previous)end
-        end},true)
-        V.blind=keep(New(V.blindClass))
+    if A.laser_array and Le04.supportDue(s.combatAge,run.encounter and run.encounter.difficulty)then V.spawnLaser(run,s)end
+    if A.poor_visibility and A.poor_visibility>0 then
+        V.prepare()
+        if not (V.blind and IsValid(V.blind))then
+            V.blindClass=V.blindClass or Class(object,{
+                init=function(o)
+                    o.group,o.layer,o.bound,o.colli=GROUP.GHOST,LAYER.TOP-1,false,false
+                    o._rogue_host_overlay=true;o.masks={}
+                end,
+                render=function(o)
+                    local previous=lstg.viewmode;SetViewMode('world')
+                    local w=lstg.world;local sx,sy=(w.r-w.l)/400,(w.t-w.b)/460
+                    for _,m in ipairs(o.masks)do
+                        local alpha=Le04.visibilityAlpha(m.age)
+                        local cs,sn=math.cos(m.angle)*m.scale*512,math.sin(m.angle)*m.scale*512
+                        local function vertex(x,y,u,v)
+                            return {m.x+(x*cs-y*sn)*sx,m.y-(x*sn+y*cs)*sy,.5,u,v,Color(alpha,255,255,255)}
+                        end
+                        RenderTexture('rogue_le04_low_visibility','',vertex(-1,-1,0,0),vertex(1,-1,1024,0),
+                            vertex(1,1,1024,1024),vertex(-1,1,0,1024))
+                    end
+                    if previous then SetViewMode(previous)end
+                end,
+            },true)
+            V.blind=keep(New(V.blindClass))
+        end
+        local masks=V.blind.masks
+        for i=#masks,1,-1 do local m=masks[i];m.age=m.age+1;if m.age>=10 then table.remove(masks,i)end end
+        if player and IsValid(player)then
+            -- 独立随机源，遮罩角度不影响原卡发弹随机序列，续玩/录像可重复。
+            local gen=Rand();gen:Seed((run.seed+run.current*65537+s.combatAge*97+131)%2147483647)
+            masks[#masks+1]={age=0,x=player.x,y=player.y,angle=gen:Float(0,Le04.TAU),
+                scale=Le04.visibilityScale(A.poor_visibility,s.combatAge-1)}
+        end
     end
     for o in pairs(V.objects)do if not IsValid(o)then V.objects[o]=nil end end
 end
@@ -88,14 +129,9 @@ function V.endWorld(b)
     local bottom=(offset.centery or 0)-height/2+(offset.dy or 0)/ov
     local function px(x)return (w.scrl+(x-left)/width*(w.scrr-w.scrl))/screen.width end
     local function py(y)return (w.scrb+(y-bottom)/height*(w.scrt-w.scrb))/screen.height end
-    local bounds={px(b.x-b.half),py(b.y-b.half),px(b.x+b.half),py(b.y+b.half)}
+    local bounds={px(b.l),py(b.b),px(b.r),py(b.t)}
     -- 同一RT的Sprite顶点会被下一次PostEffect复用；整屏还原和反色必须一次完成。
     Titles.canvas(function()PostEffect(fx,scene,6,'',{bounds,{1,0,0,0}},{})end)
-    SetViewMode('world')
-    SetImageState('white','',Color(230,130,235,255))
-    local l,r,t,bb=b.x-b.half,b.x+b.half,b.y+b.half,b.y-b.half
-    RenderRect('white',l,r,t-1,t+1);RenderRect('white',l,r,bb-1,bb+1)
-    RenderRect('white',l-1,l+1,bb,t);RenderRect('white',r-1,r+1,bb,t)
 end
 function V.isBullet(o)
     if o._affix_giant then return true end

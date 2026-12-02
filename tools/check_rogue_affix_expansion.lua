@@ -8,9 +8,9 @@ local seen={}
 for seed=1,1500 do
     for _,id in ipairs(A.draw(seed*104729,19,7))do seen[id]=true end
     for _,id in ipairs(A.draw(seed*104729,1,1))do seen[id]=true end
-    for _,id in ipairs(A.draw(seed,6,3,{level=29,cardId=468}))do check(id~='poor_visibility','原生夜盲卡不抽视野不良')end
+    for _,id in ipairs(A.draw(seed,6,3,{level=29,cardId=468}))do check(A.terms[id].axis~='visibility','原生夜盲卡不抽视野不良')end
 end
-for _,id in ipairs({'laser_array','poor_visibility','gravity','antigravity','extend','bomb_seal',
+for _,id in ipairs({'laser_array','poor_visibility','poor_visibility_2','poor_visibility_3','gravity','antigravity','extend','bomb_seal',
     'delay_barrier','black_bullets','fast_only','slow_only','reverse_x','reverse_y','reverse_xy',
     'high_fire_1','high_fire_2','high_fire_3','high_fire_4','oil_leak','giant_bullets'})do
     check(seen[id],'新增词条均可抽取：'..id)
@@ -28,9 +28,10 @@ for _,test in ipairs({{'reverse_x',-4,3},{'reverse_y',4,-3},{'reverse_xy',-4,-3}
     p._touch_movement_used=true;x,y=A.playerMotion(p,x,y)
     check(near(x,test[2])and near(y,test[3]),'拖动反转不重复应用');p._touch_movement_used=nil
 end
-phase({'gravity'});local _,y=A.playerMotion(p,0,0);check(near(y,-.15),'无输入也下移0.15')
-phase({'antigravity'});_,y=A.playerMotion(p,0,0);check(near(y,.1),'无输入也上移0.1')
-phase({'gravity','reverse_y'});_,y=A.playerMotion(p,0,4);check(near(y,-4.15),'反转输入不反转重力')
+lstg.world={l=-192,r=192,b=-224,t=224}
+phase({'gravity'});local _,y=A.playerMotion(p,0,0);check(near(y,-448/460),'重力按460到448换算')
+phase({'antigravity'});_,y=A.playerMotion(p,0,0);check(near(y,.3*448/460),'反重力按460到448换算')
+phase({'gravity','reverse_y'});_,y=A.playerMotion(p,0,4);check(near(y,-4-448/460),'反转输入不反转重力')
 p.lock=true;_,y=A.playerMotion(p,0,0);check(y==0,'控制锁期间不推离原位');p.lock=nil
 phase({'fast_only'});check(A.inputKey('slow',true)==false,'高速锁不能切低速')
 phase({'slow_only'});check(A.inputKey('slow',false)==true,'低速锁不能切高速')
@@ -53,26 +54,47 @@ phase({'extend'});lstg.var.dead=1;check(A.lifeRewards(run)==0,'Miss使extend失�
 phase({'extend','immortal'});run.affixes.calamity=true
 check(A.lifeRewards(run)==2,'灾厄奖励与NMNB奖励叠加')
 p.__deathbomb_pending=true;check(A.lifeRewards(run)==1,'待决死的命中不提前发NM奖励');p.__deathbomb_pending=nil
-phase({'delay_barrier','bullet_fast'});run.affixes.barrier={x=0,y=0,half=40};A.activate(run)
+local w={l=-192,r=192,b=-224,t=224};lstg.world=w
+phase({'delay_barrier','bullet_fast'});run.affixes.barrier={l=-40,r=40,b=-40,t=40};A.activate(run)
 local bullet={x=0,y=0,group=GROUP.ENEMY_BULLET}
 check(near(A.motionRate(bullet),.6),'结界内敌弹0.5与全局1.2相乘')
 check(near(A.motionRate(bullet,60,0),1.2),'离开结界立即恢复速度')
 check(near(A.motionRate({x=0,y=0,IsLaser=true,group=GROUP.ENEMY_BULLET}),1.2),'曲激光不受局部半速影响')
 check(near(A.motionRate({x=0,y=0,group=GROUP.PLAYER_BULLET}),.5),'自机弹也受局部半速影响，但不套敌弹加速')
-local b={x=190,y=220,vx=1,vy=1,half=50};local w={l=-192,r=192,b=-224,t=224}
+local mx,my=A.playerMotion(p,4,2)
+check(near(mx,2)and near(my,1),'结界内键盘移动半速')
+mx,my=A.touchDelta(4,2);p._touch_movement_used=true;mx,my=A.playerMotion(p,mx,my)
+check(near(mx,2)and near(my,1),'结界内触控灵敏度半速且不重复应用');p._touch_movement_used=nil
+local f=assert(io.open('THlib/lib/Linput.lua','rb'));local input=f:read('*a');f:close()
+local first=assert(input:find('function TouchInputMovement(',1,true))
+local last=assert(input:find('function ApplyPendingTouchMovement(',first,true))
+assert(loadstring(input:sub(first,last-1)))();TouchInputTimeScale=function()return 1 end
+mx,my=TouchInputMovement(p,{touch_x=50,touch_y=0,touch_unlimited=false},4)
+check(near(mx,2)and my==0,'限速触控的大幅拖动同样半速追赶')
+mx=TouchInputMovement(p,{touch_x=1,touch_y=0,touch_unlimited=false},4)
+check(near(mx,1),'小幅拖动目标不再次减半')
+mx=TouchInputMovement(p,{touch_x=50,touch_y=0,touch_unlimited=true},4)
+check(near(mx,50),'无限速触控消费已经减半的目标增量');p._touch_movement_used=nil
+check(near(A.motionRate({x=41,y=0,a=2,b=2,group=GROUP.ENEMY_BULLET}),.6),'判定圆碰到结界即减速')
+run.affix_time=100;A.frame(run)
+local clock=run.affix_time;phase({'delay_barrier'});A.frame(run)
+check(run.affix_time==clock+1 and near(run.affixes.barrier.l,A.le04.barrierStep({},lstg.world,clock+1).l),'换卡后结界相位使用本局连续时钟')
+local b={}
 for age=1,2000 do A.effects.barrierStep(b,w,age)
-    check(b.x-b.half>=w.l-1e-6 and b.x+b.half<=w.r+1e-6 and b.y-b.half>=w.b-1e-6 and b.y+b.half<=w.t+1e-6,'结界缩放与反弹均留在场地')
+    check(b.l>=w.l-1e-6 and b.r<=w.r+1e-6 and b.b>=w.b-1e-6 and b.t<=w.t+1e-6,'四条边独立伸缩且留在场地')
 end
--- 激光实际帧回调：60帧预警、12帧展开，150帧回收。
+-- 援护激光实际帧回调：100帧预警、10帧展开伤害、10帧收束，120帧回收。
 laser={init=function(o,index,x,y,rot,l1,l2,l3,width)o.x,o.y,o.rot,o.w0,o.group,o.IsLaser=x,y,rot,width,GROUP.LASER,true end,frame=function()end}
 cos=function(x)return math.cos(math.rad(x))end;sin=function(x)return math.sin(math.rad(x))end
+GetResourceStatus=function()return 'global'end;SetResourceStatus=function()end
+LoadTexture=function()end;LoadSound=function()end
 lstg.world=w;w.scrl,w.scrr,w.scrb,w.scrt=100,500,50,500
 objects={};phase({'laser_array'});run.affixes.combatAge=1;A.effects.spawnLaser(run,run.affixes)
 local l=objects[#objects];check(l._affix_laser and l.class[1] and l.class[3],'运行中创建的激光回调立即可用')
-for t=0,149 do l.timer=t;l.class.frame(l)
-    check(l.colli==(t>=72 and t<135),'预警和退场阶段不能碰撞')
+for t=0,119 do l.timer=t;l.class.frame(l)
+    check(l.colli==(t>=100 and t<110),'预警和收束阶段不能碰撞')
 end
-l.timer=150;l.class.frame(l);check(l.deleted,'激光不会无限累积')
+l.timer=120;l.class.frame(l);check(l.deleted,'激光不会无限累积')
 -- 用正式捕获边界执行图层序列，验证黑化只捕获弹体、不覆盖Boss/自机/UI。
 GetResourceStatus=function()return 'global'end;SetResourceStatus=function()end
 CreateRenderTarget=function()end;LoadFX=function()end;Color=function(...)return {...}end
@@ -114,7 +136,7 @@ for _,o in ipairs(order)do
     else check((#stack>0)==not not A.effects.isBullet(o),'弹雾微小图层间距不造成捕获区间交错')end
 end
 A.afterDraw();check(#stack==0 and #posts==2,'微小图层场景正确合成并出栈')
-phase({'delay_barrier'});run.affixes.barrier={x=10,y=20,half=30};A.activate(run)
+phase({'delay_barrier'});run.affixes.barrier={l=-20,r=40,b=-10,t=50};A.activate(run)
 lstg.worldoffset={centerx=5,centery=-7,hscale=1.2,vscale=.8,dx=3,dy=4}
 posts={};local region=A.beginWorld();A.endWorld(region)
 check(#stack==0 and #posts==1 and posts[1].mode==1,'完整场景只合成一次，避免RT顶点复用导致移位')

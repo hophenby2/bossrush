@@ -1,6 +1,8 @@
 -- 挑战模式2：词条使用独立随机源，每张卡重新抽取，状态随本局保存。
 local Tags=dofile('mod/rogue_tag_le04.lua')
 local A={INTERVAL=Tags.INTERVAL,bulletRate=1,playerRate=1,powerRate=1,hpRate=1}
+local Tech=WarChronicleTech or dofile('mod/war_chronicle_tech.lua')
+A.le04=dofile('mod/rogue_le04_effects.lua')
 A.terms={
     bullet_slow={text='子弹减速',kind='positive',axis='bullet',field='bulletRate',rate=.8},
     player_fast={text='自机加速',kind='positive',axis='player',field='playerRate',rate=1.2},
@@ -11,9 +13,11 @@ A.terms={
     hp_more={text='敌方血量增加',kind='negative',axis='hp',field='hpRate',rate=1.2},
     power_less={text='自机火力减少',kind='negative',axis='power',field='powerRate',rate=.8},
     laser_array={text='激光阵',kind='negative'},
-    poor_visibility={text='视野不良',kind='negative'},
-    gravity={text='高重力',kind='negative',axis='gravity',field='gravityRate',rate=-.15},
-    antigravity={text='反重力',kind='negative',axis='gravity',field='gravityRate',rate=.1},
+    poor_visibility={text='视野不良 lv1',kind='negative',axis='visibility',field='poor_visibility',rate=1},
+    poor_visibility_2={text='视野不良 lv2',kind='negative',axis='visibility',field='poor_visibility',rate=2},
+    poor_visibility_3={text='视野不良 lv3',kind='negative',axis='visibility',field='poor_visibility',rate=3},
+    gravity={text='高重力',kind='negative',axis='gravity',field='gravityRate',rate=-1},
+    antigravity={text='反重力',kind='negative',axis='gravity',field='gravityRate',rate=.3},
     extend={text='extend',kind='positive'},
     bomb_seal={text='bomb封印',kind='negative'},
     delay_barrier={text='延迟结界',kind='negative'},
@@ -25,7 +29,7 @@ A.terms={
     high_fire_3={text='高火力 lv3',kind='negative',axis='missCost',field='missCost',rate=4},
     high_fire_4={text='高火力 lv4',kind='negative',axis='missCost',field='missCost',rate=5},
     oil_leak={text='漏油',kind='negative'},
-    slippery={text='注意打滑',kind='calamity'},
+    slippery={text='小心地滑',kind='calamity'},
     immortal={text='不死',kind='calamity'},
     reverse_x={text='左右反转',kind='calamity',axis='reverse',field='reverse',rate='x'},
     reverse_y={text='上下反转',kind='calamity',axis='reverse',field='reverse',rate='y'},
@@ -33,7 +37,7 @@ A.terms={
     giant_bullets={text='大玉之灾',kind='calamity'},
 }
 local positive={'bullet_slow','player_fast','hp_less','power_more','extend'}
-local negative={'bullet_fast','player_slow','hp_more','power_less','laser_array','poor_visibility',
+local negative={'bullet_fast','player_slow','hp_more','power_less','laser_array','poor_visibility','poor_visibility_2','poor_visibility_3',
     'gravity','antigravity','bomb_seal','delay_barrier','black_bullets','fast_only','slow_only',
     'high_fire_1','high_fire_2','high_fire_3','high_fire_4','oil_leak'}
 local calamities={'slippery','immortal','reverse_x','reverse_y','reverse_xy','giant_bullets'}
@@ -66,7 +70,7 @@ function A.draw(seed,index,number,entry)
             local available={}
             for _,id in ipairs(pool) do
                 local t=A.terms[id]
-                if not axes[t.axis or id] and not (id=='poor_visibility' and A.hasNightblind(entry)) then available[#available+1]=id end
+                if not axes[t.axis or id] and not (t.axis=='visibility' and A.hasNightblind(entry)) then available[#available+1]=id end
             end
             local id=assert(available[gen:Int(1,#available)])
             rows[#rows+1]=id;axes[A.terms[id].axis or id]=true
@@ -83,6 +87,7 @@ function A.reset()
     A.gravityRate,A.reverse,A.focus,A.barrier=0,nil,nil,nil
     A.giant_bullets,A.oil_leak,A.missCost=false,false,1
     A.enginePositions=nil
+    A.slideFriction=.05;A.oilRate=1;A.immortalDamage=0;A.barrierPlayerRate=.5
 end
 function A.begin(run,number)
     Effects.clear()
@@ -102,7 +107,7 @@ function A.begin(run,number)
     for _,id in ipairs(rows) do
         if A.terms[id].kind=='calamity' then run.affixes.calamity=true end
     end
-    run.affixes.duration=Tags.DURATION
+    run.affixes.duration=Tags.duration(#rows)
     return run.affixes.duration
 end
 function A.syncLives(run)
@@ -118,6 +123,20 @@ function A.activate(run)
         local t=A.terms[id]
         if t.field then A[t.field]=t.rate else A[id]=true end
     end
+    local t=Tech.effects(run)
+    A.powerRate=A.powerRate*(1+(t.power or 0))
+    if t.gravity_half and A.gravityRate<0 then A.gravityRate=A.gravityRate*.5 end
+    if t.antigravity_half and A.gravityRate>0 then A.gravityRate=A.gravityRate*.5 end
+    if t.visibility_relief and A.poor_visibility then A.poor_visibility=math.max(0,A.poor_visibility-1)end
+    if t.slide_brake then A.slideFriction=.1 end
+    if t.miss_relief then A.missCost=math.max(1,A.missCost-1)end
+    if t.oil_half then A.oilRate=.5 end
+    if t.immortal_half then A.immortalDamage=.5 end
+    if t.slow_relief and A.playerRate<1 then A.playerRate=.9 end
+    if t.bullet_relief and A.bulletRate>1 then A.bulletRate=1.1 end
+    if t.hp_relief and A.hpRate>1 then A.hpRate=1.1 end
+    if t.power_relief and A.powerRate/(1+(t.power or 0))<1 then A.powerRate=.9*(1+(t.power or 0))end
+    if t.barrier_relief then A.barrierPlayerRate=.75 end
     A.barrier=A.delay_barrier and s.barrier or nil
 end
 function A.clear(run)
@@ -128,6 +147,8 @@ function A.clear(run)
 end
 function A.frame(run)
     if not A.enabled(run) then Effects.clear();A.reset();return end
+    -- 原作0x6548a5使用本局连续时钟驱动结界，换小关不重置四条边的相位。
+    run.affix_time=(run.affix_time or 0)+1
     local s=run.affixes
     if s and not s.active then
         s.age=s.age+1
@@ -156,30 +177,45 @@ function A.lifeRewards(run)
         and (run.affix_bombs or 0)==s.startBombs and not (player and player.__deathbomb_pending)
     return (s.calamity and 1 or 0)+(perfect and 1 or 0)
 end
-function A.touchDelta(dx,dy)
+function A.barrierRate(o,x,y)
+    local radius=o and math.max(o.a or 0,o.b or 0) or 0
+    return A.le04.intersects(A.barrier,x or o and o.x,y or o and o.y,radius) and .5 or 1
+end
+function A.playerBarrierRate(p) return A.barrierRate(p)==.5 and A.barrierPlayerRate or 1 end
+function A.touchDelta(dx,dy,p)
     local x=A.reverse=='x' or A.reverse=='xy'
     local y=A.reverse=='y' or A.reverse=='xy'
-    return dx*A.playerRate*(x and -1 or 1),dy*A.playerRate*(y and -1 or 1)
+    local rate=A.playerRate*A.playerBarrierRate(p or player)
+    return dx*rate*(x and -1 or 1),dy*rate*(y and -1 or 1)
 end
 function A.playerMotion(p,dx,dy)
     -- 触控灵敏度在输入目标生成时已缩放；录像中的目标也已经包含该倍率。
-    if not p._touch_movement_used then dx,dy=A.touchDelta(dx,dy) end
+    if not p._touch_movement_used then dx,dy=A.touchDelta(dx,dy,p) end
     local death=p.death or 0
     local controlled=not p.lock and not p.dialog and not p.hide and (death<50 or death>90) and not p.time_stop
-    local gravity=controlled and (A.gravityRate or 0) or 0
-    if not A.slippery or p.lock or p.dialog or (p.death or 0)>0 then
+    local w=lstg.world
+    local sx,sy=(w.r-w.l)/A.le04.FIELD_WIDTH,(w.t-w.b)/A.le04.FIELD_HEIGHT
+    local gravity=controlled and (A.gravityRate or 0)*sy or 0
+    if not A.slippery or not controlled or death>0 then
         p._affix_slide=nil;return dx,dy+gravity
     end
     local s=p._affix_slide or {x=0,y=0};p._affix_slide=s
-    s.x,s.y=s.x*.8+dx*.2,s.y*.8+dy*.2
-    if math.abs(s.x)<.001 then s.x=0 end
-    if math.abs(s.y)<.001 then s.y=0 end
-    return s.x,s.y+gravity
+    -- 原作惯性上限取高速档；低速/结界只改变输入加速度，不截断已累积的惯性。
+    local cap=p.hspeed or 4
+    if dx~=0 and dy~=0 then cap=cap*math.sqrt(.5) end
+    -- 触摸无移速上限时仍尊重用户的灵敏度，但惯性速度上限取本次拖动量。
+    if p._touch_movement_used then cap=math.max(cap,math.abs(dx),math.abs(dy)) end
+    local x,y=A.le04.slideStep(s,dx/sx,-dy/sy,cap/sx,cap/sy,A.slideFriction)
+    return x*sx,-y*sy+gravity
 end
 function A.isBoss(o)
     return o and (o.IsBoss or o._bosssys or o.asl and o.asl.kind=='boss')
 end
-function A.invulnerable(o) return A.immortal and A.isBoss(o) end
+function A.damageRate(o)
+    if o and o._affix_damage_scaled then return 1 end
+    return A.immortal and A.isBoss(o) and A.immortalDamage or 1
+end
+function A.invulnerable(o) return A.damageRate(o)==0 end
 function A.isLaser(o)
     return o and (o.IsLaser or o.group==GROUP.LASER or o.kind=='laser'
         or o.kind=='beam' or o.kind=='curve' or o.mode=='laser' or o.mode=='ray' or o.mode=='bend'
@@ -191,8 +227,7 @@ function A.motionRate(o,x,y,isLaser)
     local rate=friendly and 1 or A.bulletRate
     local b=A.barrier
     if b and not (isLaser or A.isLaser(o)) then
-        x,y=x or o.x,y or o.y
-        if math.abs(x-b.x)<=b.half and math.abs(y-b.y)<=b.half then rate=rate*.5 end
+        rate=rate*A.barrierRate(o,x,y)
     end
     return rate
 end
@@ -255,7 +290,7 @@ function A.beginWorld() return Effects.beginWorld() end
 function A.endWorld(s) Effects.endWorld(s) end
 function A.beforeDraw() Effects.beforeDraw() end
 function A.afterDraw() Effects.afterDraw() end
-function A.prepare() Tags.prepare() end
+function A.prepare() Tags.prepare();Effects.prepare() end
 function A.layout(s) return Tags.layout(s,A.terms,colors) end
 function A.render(run)
     local s=A.enabled(run) and run.affixes
