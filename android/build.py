@@ -37,7 +37,8 @@ PROFILES = {
             'music_compression':.95,'music_min_bitrate':80000,'sound_compression':.2},
     '750mb': {'max_bytes':750000000,'image_psnr':32,'image_qualities':(40,50,60,70,80,90,95),
               'music_compression':1.0,'music_min_bitrate':56000,'sound_compression':.5},
-    '500mb': {'max_bytes':500000000,'image_psnr':24,'image_qualities':(5,10,20,30,40,50,60,75,85,95),
+    # 500MB 档按 500 MiB 验收，保留现有包名与压缩参数。
+    '500mb': {'max_bytes':500*1024*1024,'image_psnr':24,'image_qualities':(5,10,20,30,40,50,60,75,85,95),
               'music_compression':1.0,'music_min_bitrate':0,'music_sample_rate':11025,'music_mono':True,
               'music_bitrate_kbps':12,
               'sound_compression':1.0},
