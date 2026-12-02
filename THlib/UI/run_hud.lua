@@ -48,7 +48,8 @@ function H.powerTrack(x1,x2,y,value,alpha,decades)
     if decades%step~=0 then tick(decades) end
 end
 function H.attributes(scrr,scrt,alpha,layout)
-    if lstg.var.__sequence_version==1 then return end
+    local run=lstg.var.rogue_run
+    if lstg.var.__sequence_version==1 or run and run.mode=='affixed' then return end
     local D=GameDrops
     if not D or not D.enabled() then return end
     local palette=D.palette or colors
@@ -101,7 +102,8 @@ function H.spareLives()
 end
 function H.growth(x,y,alpha,preview)
     local D=GameDrops
-    if not preview and (not D or not D.enabled()) then return end
+    local run=lstg.var.rogue_run
+    if not preview and (run and run.mode=='affixed' or not D or not D.enabled()) then return end
     local count=not preview and GameNet and GameNet.host() and 2 or 1
     local palette=D and D.palette or colors
     for slot=1,count do
