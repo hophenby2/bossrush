@@ -27028,8 +27028,8 @@ end
 ---      t=260 `ins_4(0, //0)`：JUMP 会把 time **拨回 0**（EclRunLow.inl:239-243）
 ---            ⇒ 每 260 帧一轮，每轮开头重跑一波、轮内 120 帧再放一次 20 只使魔。
 ---  · Sub18（一波）：t=0 抽 lf2 = rndAngle、`exI0 = 32`、Lunatic 的 lf3 = 2.5 / li2 = 14，
----    写下三条 transform 记录，然后**同帧 32 次**：出弹点 = BOSS + 64·(cos,sin)(lf2)、
----    朝 lf2 打一发 count1 = li2 的扇（op97 = FAN）、每次 lf2 += π/16（32 发正好两圈）。
+---    **同帧 32 次**：先按 lf2 设置半径 64 的炮口，按倒计数奇偶记录 ±144° 折向，
+---    再把 lf2 加 π/16 后发 14 路扇；32 个炮口绕一圈，扇心比炮口位置角多走一步。
 ---  · Sub19（使魔）：t=0 `ins_65(lf0, lf1)` —— 用**出生时从父拷来的** lf0/lf1
 ---    定方向与速度（op91 走 SpawnChildAtParentOffset → SpawnEnemy2 会把父的寄存器整块
 ---    拷给子，EnemyManager.cpp:87-104 / EclDependencies.cpp:615-650）；
@@ -27100,7 +27100,7 @@ local WAVE_STEP = 0.2454369217157364    -- op97 的 angleStep（ECL 里是 float
 local WAVE_SPEED, WAVE_SPEED2 = 3.0 + RANK_SPD, 0.8 + RANK_SPD2
 local WAVE_RADIUS = 64                  -- `ins_17(lf0, 64)`
 local WAVE_ANGLE_STEP = PI / 16         -- `ins_15(lf2, 0.1963495)`
-local WAVE_TURN = 2.5132741928100586    -- slot1 REL 的 angle（原作 −2.513274，我们取反）
+local WAVE_TURN = 2.5132741928100586    -- slot1 REL 的角度幅值；倒计数偶数取正、奇数取负
 local WAVE_TURN_SPEED = 2.5             -- Lunatic 那行 lf3
 local WAVE_TURN_INTERVAL = 60           -- slot1 REL 的 intervalFrames
 local WAVE_FLAGS = 0x6242               -- FAST|REL|SPAWN_SND|CULL|SPRITE
@@ -27138,23 +27138,25 @@ local function wave(owner)
     ---（allow = 0 ⇒ 要等折向状态结束才轮到它）。
     EX.clear_records(owner)
     EX.set_record(owner, 0, EX.K.CULL, 0, 120, -1, -1, -1)
-    EX.set_record(owner, 1, EX.K.REL, 1, WAVE_TURN_INTERVAL, 1, WAVE_TURN, WAVE_TURN_SPEED)
     EX.set_record(owner, 2, EX.K.SPRITE, 0, WAVE_SPRITE_TYPE, WAVE_SPRITE_COLOR, -1, -1)
     ---`ins_7(lf2, rndAngle)`：这一波的整体基准角（TH08 口径，[−π, π)）。
     local th = ran:Float(-PI, PI)
-    for _ = 1, WAVE_SHOTS do
+    for remaining = WAVE_SHOTS, 1, -1 do
         ---`ins_110(lf0, lf1)`：出弹点 = BOSS 的 worldPosition + 64·(cos, sin)(lf2)。
         ---★ ECL 在位移之前跑 ⇒ 用的是**上一帧末**的 BOSS 位置（就是这里的 owner.x/y）。
-        EX.shoot(owner,
-                owner.x + math.cos(th) * WAVE_RADIUS,
-                owner.y - math.sin(th) * WAVE_RADIUS, {
+        local x = owner.x + math.cos(th) * WAVE_RADIUS
+        local y = owner.y - math.sin(th) * WAVE_RADIUS
+        ---`exI0 % 2`：第一簇取 +144°，之后逐簇交替；出弹时拷贝各自的记录。
+        local turn = remaining % 2 == 0 and WAVE_TURN or -WAVE_TURN
+        EX.set_record(owner, 1, EX.K.REL, 1, WAVE_TURN_INTERVAL, 1, turn, WAVE_TURN_SPEED)
+        ---先保存炮口，再推进 lf2；SHOOT_FAN 使用加之后的角度。
+        th = (th + WAVE_ANGLE_STEP + PI) % (2 * PI) - PI
+        EX.shoot(owner, x, y, {
             op = 97, type = 2, color = EX.color(2),
             count1 = WAVE_FAN, count2 = 1,
             speed1 = WAVE_SPEED, speed2 = WAVE_SPEED2,
             angle = -th, step = -WAVE_STEP, flags = WAVE_FLAGS,
         })
-        ---`ins_15(lf2, π/16)` + `ins_37`（NORMALIZE_ANGLE）。
-        th = (th + WAVE_ANGLE_STEP + PI) % (2 * PI) - PI
     end
 end
 

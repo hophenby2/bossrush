@@ -167,6 +167,9 @@ class ScalarTrace:
                 self.put(raw[0], value, 15 <= op <= 19 or 25 <= op <= 29)
             elif op in (30, 31):
                 self.put(raw[0], a[0] + (1 if op == 30 else -1))
+            elif op in (32, 33):
+                # 原始炮口坐标也要经过float32写回，不能用发弹角反推偏移。
+                self.put(raw[0], math.sin(a[1]) if op == 32 else math.cos(a[1]), True)
             elif op == 37:
                 value = a[0] % (2 * math.pi)
                 self.put(raw[0], value - (2 * math.pi if value > math.pi else 0), True)
