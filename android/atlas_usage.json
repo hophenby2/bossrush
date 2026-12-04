@@ -9832,12 +9832,12 @@
     }
   ],
   "sources": {
-    "THlib/native_player_death.lua": "d70214281d694ce98ce514a62a50cb1276a278a67c4f870412614b41122722d4",
+    "THlib/native_player_death.lua": "4220da222d2200ff00c97a06165f7e8b9f6789d78142367904c6679facb2660c",
     "THlib/native_player_visual.lua": "6911081f5cf6c0f9dd16f2c5db53d62744aaba674034ddb8b1588eac2bdebf77",
     "THlib/native_player_visual_data.lua": "712dbe9fd8956780cd650c49ba08b8a0d83e79ae4fb75b9a990b3d6a42dcec8c",
     "mod/GAME/th38/actor.lua": "5cf9c756455d9e04db01ac5e06a1442fa1bcb7c84f96fc7fc7066858cba7804a",
     "mod/GAME/th38/actors.lua": "dfe2bc47c4e810377896467aa41499fc4070b60dabae3f2c25bed128ad3759a5",
-    "mod/GAME/th38/bullet_effects.lua": "d5c89ebf297d2ed94586d6c1c1f0303481726494e336c2b705de0bafca34a7e1",
+    "mod/GAME/th38/bullet_effects.lua": "83677c16fd4b0552f42716d91f1434ef241e67b811bbc0e75bf32337a039cbce",
     "mod/GAME/th38/bullet_effects_data.lua": "545956f6ab486c44222e66de6a6393b2d3874a434961d6805254e4c89de8ff8a",
     "mod/GAME/th38/mist.lua": "78dd35f277d476ff49abeb4d6d5c97319a5b482ad9d64bea3753cd474658b8dc",
     "mod/GAME/th38/mist_data.lua": "603595dc4192c912806541ecdefb36c6221f503e1c5b6cff9d1d1cd9fffd9edf",

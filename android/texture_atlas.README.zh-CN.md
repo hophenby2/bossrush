@@ -1,6 +1,8 @@
 # 精灵图集合并
 
-使用 [PyTexturePacker 1.2.0](https://github.com/wo1fsea/PyTexturePacker)，Mac 与 Android 构建默认开启，`--no-texture-atlases` 可关闭。依赖见 `requirements-assets.txt`。只改变入包副本与纹理绑定，源素材、碰撞、动画和游戏时间轴保持原样。
+使用用户指定的 [lyonDan/PyTexturePacker](https://github.com/lyonDan/PyTexturePacker)，发行包名为`pytexturepacker-xxl`，导入名仍为`PyTexturePacker`。固定版本0.1.7及提交`fcbcc7f6242127e1346bf15db5badaf923e3e974`，见`texture_packer.lock.json`与`requirements-assets.txt`。构建会核对安装来源的Git提交，并将身份写入报告；切换提交会使图集缓存失效。旧环境先卸载PyPI的`PyTexturePacker`，再安装新依赖，避免两个发行包共享同一导入目录。
+
+Mac 与 Android 构建默认开启，`--no-texture-atlases` 可关闭。只改变入包副本与纹理绑定，源素材、碰撞、动画和游戏时间轴保持原样。
 
 ```sh
 python3 android/build.py --compression-profile 500mb --package-only
@@ -29,7 +31,7 @@ python3 macos/build.py --update-assets
 
 构建报告 `build/texture-atlases.json` 逐组记录共同依赖、实际邻接次数、物理文件、页数、内存与载荷开销以及采用／拒绝原因。图集缓存以相对路径、输入内容和布局版本计算，移动源码目录不会使缓存失效。
 
-PyTexturePacker 1.2 的 JSON 矩形起点包含挤出边缘，清单坐标加 2 后才对应原始像素。输出 `asset_atlases.lua` 保存逻辑路径、页面、矩形和原尺寸；`asset_index.lua` 保留原枚举，`asset_variants.lua` 指向页面。
+当前版本的 JSON 矩形起点包含挤出边缘，清单坐标加 2 后才对应原始像素。输出 `asset_atlases.lua` 保存逻辑路径、页面、矩形和原尺寸；`asset_index.lua` 保留原枚举，`asset_variants.lua` 指向页面。
 
 `android/lua/atlas_textures.lua` 在同一资源池只上传一次页面，用 `ResTexture:createWithTexture` 建立逻辑别名。`LoadImage`、`LoadAnimation`、`RenderTexture` 只偏移 UV，不重排透明对象。全局／关卡池分别计数；删除最后一个逻辑纹理才回收页面资源，已创建精灵由引擎继续持有引用。因此能减少相邻且渲染状态相同的纹理切换，不能消除着色器、混合方式或绘制顺序造成的批次边界。
 

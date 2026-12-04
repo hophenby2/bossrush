@@ -35,6 +35,8 @@ with tempfile.TemporaryDirectory() as temporary:
     assert selection['excluded_logical']['runtime-special-sampling']==1
     shutil.copytree(destination,backup)
     frames,report=prepare_atlases(destination,paths[:],variants,dimensions,root/'cache',source)
+    locked=json.loads((Path(__file__).resolve().parents[1]/'texture_packer.lock.json').read_text(encoding='utf-8'))
+    assert report['packer']==locked,'图集报告没有记录指定Git来源和固定提交'
     assert report['logical_images']==4 and report['textures_after']<4 and report['pixel_exact']
     assert report['rgba_bytes_after']<=report['rgba_bytes_before']*MAX_RGBA_RATIO
     for name in paths[4:12]:assert (destination/name).is_file(),'无关联资源、激光及特殊采样应保留散图'

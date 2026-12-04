@@ -5,11 +5,25 @@ import json
 import shutil
 import time
 import zlib
+from pathlib import Path
+from importlib.metadata import distribution, PackageNotFoundError
 from PIL import Image, __version__ as pillow_version
 from optimization_cache import write_cache
 
 from atlas_policy import select_groups, MAX_RGBA_RATIO
-POLICY_VERSION = 'atlas-v4-usage-lifecycle-fixed-maxrects-pytexturepacker1.2'
+PACKER_LOCK = json.loads(Path(__file__).with_name('texture_packer.lock.json').read_text(encoding='utf-8'))
+POLICY_VERSION = 'atlas-v5-usage-lifecycle-fixed-maxrects-' + PACKER_LOCK['commit']
+
+
+def packer_identity():
+    try:
+        package = distribution(PACKER_LOCK['distribution'])
+    except PackageNotFoundError as exc:
+        raise RuntimeError('图集构建需要安装requirements-assets.txt固定的lyonDan/PyTexturePacker版本') from exc
+    origin = json.loads(package.read_text('direct_url.json') or '{}')
+    if package.version != PACKER_LOCK['version'] or origin.get('vcs_info',{}).get('commit_id') != PACKER_LOCK['commit']:
+        raise RuntimeError('PyTexturePacker来源提交不符，请按requirements-assets.txt重新安装Git依赖')
+    return dict(PACKER_LOCK)
 
 
 def zip_cost(path):
@@ -58,6 +72,7 @@ def choose_width(physicals,dimensions,references):
 
 
 def prepare_atlases(destination, paths, variants, dimensions, cache, game_root):
+    identity = packer_identity()
     try:
         from PyTexturePacker import Packer
     except ImportError as exc:
@@ -65,7 +80,7 @@ def prepare_atlases(destination, paths, variants, dimensions, cache, game_root):
     started = time.perf_counter()
     plans,selection,references=select_groups(game_root,paths,variants,dimensions)
     frames = {}
-    report = {'groups':[], 'logical_images':0, 'textures_before':0, 'textures_after':0,
+    report = {'packer':identity, 'groups':[], 'logical_images':0, 'textures_before':0, 'textures_after':0,
               'zip_bytes_before':0, 'zip_bytes_after':0, 'pixel_exact':True, 'selection':selection, 'decisions':[], 'rgba_bytes_before':0, 'rgba_bytes_after':0}
     for plan in plans:
         physicals = plan['members']
