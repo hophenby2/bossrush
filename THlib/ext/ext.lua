@@ -491,6 +491,7 @@ function RenderFunc()
 
     mask_fader:frame()
     ext.AfterRender()
+    if RogueTen then RogueTen.renderRoundIntro() end
     if DesktopPortrait then DesktopPortrait.endRender() end
     SetViewMode("ui")
     ext.saveScreenAfter()

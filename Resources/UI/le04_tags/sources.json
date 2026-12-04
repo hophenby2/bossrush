@@ -22,23 +22,35 @@
     {
       "file": "sub_event_00.wav",
       "source": "dat.led/se/sub_event_00.wav",
-      "sha256": "4c20183bc986537b4df1cac99452879d536eac94c38e981d057811274d7043b5"
+      "sha256": "8eab2035a18ca81c80ed9edcd25734d8d5064f2bcb36bb0346067da71c7538ad",
+      "source_sha256": "4c20183bc986537b4df1cac99452879d536eac94c38e981d057811274d7043b5",
+      "gain": 2,
+      "peak_limit": 0.98
     },
     {
       "file": "sub_event_01.wav",
       "source": "dat.led/se/sub_event_01.wav",
-      "sha256": "a8980c83b12b61cb576d3da38941e2a2cc833bfbe6b0093b73e4fc43e785783d"
+      "sha256": "4d51aa5cd38702243ef5bbed70edbce83aedddbc4ba50d1ec5280a15fdbe0692",
+      "source_sha256": "a8980c83b12b61cb576d3da38941e2a2cc833bfbe6b0093b73e4fc43e785783d",
+      "gain": 2,
+      "peak_limit": 0.98
     },
     {
       "file": "sub_event_02.wav",
       "source": "dat.led/se/sub_event_02.wav",
-      "sha256": "6030354b3e591d6e6a72b48343093eb069a9e7d66de3796335cbc2c98b2ef772"
+      "sha256": "404ce9283dc9c7b4e4552e705129bea426e7a01cd8c83ce619a3c71e8a805e42",
+      "source_sha256": "6030354b3e591d6e6a72b48343093eb069a9e7d66de3796335cbc2c98b2ef772",
+      "gain": 2,
+      "peak_limit": 0.98
     },
     {
       "file": "sub_event_03.wav",
       "source": "dat.led/se/sub_event_03.wav",
-      "sha256": "3a202393698957189cb4ac7043e1104f2398e3137a45e5ee11d15c876ef9940c"
+      "sha256": "5734fe4be302e2d28485f9b4b52891077ab69166c65b232bb1f3caaac853d760",
+      "source_sha256": "3a202393698957189cb4ac7043e1104f2398e3137a45e5ee11d15c876ef9940c",
+      "gain": 2,
+      "peak_limit": 0.98
     }
   ],
-  "note": "只复制3张底框与4段原始WAV；不复制词条文字图片。原始目录只读。"
+  "note": "复制3张底框；4段原始WAV增加约6dB增益并限幅至0.98，补偿限幅延迟且保留长度。不复制词条文字图片，原始目录只读。"
 }

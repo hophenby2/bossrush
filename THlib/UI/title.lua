@@ -3,6 +3,7 @@ Include("THlib\\UI\\loading.lua")
 stage_menu = stage.New('menu', false, true)
 
 function stage_menu:init()
+    if RogueTen and RogueTen.interruptedResult() then return end
     local menu_title, menu_replay_loader, menu_replay_saver, menu_setting
     local menu_key, menu_music, menu_player_system_select
     local menu_stage_practice,menu_spell_practice,menu_sequence_select
@@ -210,11 +211,13 @@ function stage_menu:init()
     end
     local function titleContent()
         local content={
-        { "战记模式", function()
-            menu_player_system_select:fresh('rogue_affixed')
-            menu_player_system_select.state = "stage"
-            menu.FadeIn(menu_player_system_select)
-            menu.FadeOut(menu_title)
+        { "开启新游戏", function()
+            RogueTen.requestNewGame(menu_title,function()
+                menu_player_system_select:fresh('rogue_affixed')
+                menu_player_system_select.state = "stage"
+                menu.FadeIn(menu_player_system_select)
+                menu.FadeOut(menu_title)
+            end)
         end, "War Chronicle" },
         { "科技树", function()
             if not menu_tech_tree then
@@ -250,6 +253,12 @@ function stage_menu:init()
             end,'Chaos'})
             table.insert(content,4,{'关卡练习',function() openPractice('stage_practice') end,'Stage Practice'})
             table.insert(content,5,{'符卡练习',function() openPractice('spell_practice') end,'Spell Practice'})
+        end
+        if WarChronicleSave and WarChronicleSave.available() then
+            table.insert(content,1,{'继续游戏',function()
+                local ok,message=RogueTen.continueGame()
+                if not ok then New(SimpleNotice,menu_title,'继续游戏',message) end
+            end,'Continue'})
         end
         return content
     end

@@ -6,11 +6,17 @@ GROUP.GHOST,GROUP.PLAYER_BULLET=0,3
 object={RawDel=function(o)o.deleted=true end}
 local seen={}
 for seed=1,1500 do
-    for _,id in ipairs(A.draw(seed*104729,19,7))do seen[id]=true end
+    local lasers=0
+    for _,id in ipairs(A.draw(seed*104729,19,7))do
+        seen[id]=true
+        if A.terms[id].axis=='laser'then lasers=lasers+1 end
+    end
+    check(lasers<=1,'同卡只抽取一个激光阵等级')
     for _,id in ipairs(A.draw(seed*104729,1,1))do seen[id]=true end
     for _,id in ipairs(A.draw(seed,6,3,{level=29,cardId=468}))do check(A.terms[id].axis~='visibility','原生夜盲卡不抽视野不良')end
 end
-for _,id in ipairs({'laser_array','poor_visibility','poor_visibility_2','poor_visibility_3','gravity','antigravity','extend','bomb_seal',
+for _,id in ipairs({'laser_array','laser_array_2','laser_array_3','laser_array_4',
+    'poor_visibility','poor_visibility_2','poor_visibility_3','gravity','antigravity','extend','bomb_seal',
     'delay_barrier','black_bullets','fast_only','slow_only','reverse_x','reverse_y','reverse_xy',
     'high_fire_1','high_fire_2','high_fire_3','high_fire_4','oil_leak','giant_bullets'})do
     check(seen[id],'新增词条均可抽取：'..id)
@@ -87,6 +93,7 @@ end
 laser={init=function(o,index,x,y,rot,l1,l2,l3,width)o.x,o.y,o.rot,o.w0,o.group,o.IsLaser=x,y,rot,width,GROUP.LASER,true end,frame=function()end}
 cos=function(x)return math.cos(math.rad(x))end;sin=function(x)return math.sin(math.rad(x))end
 GetResourceStatus=function()return 'global'end;SetResourceStatus=function()end
+CheckRes=function()return true end
 LoadTexture=function()end;LoadSound=function()end
 lstg.world=w;w.scrl,w.scrr,w.scrb,w.scrt=100,500,50,500
 objects={};phase({'laser_array'});run.affixes.combatAge=1;A.effects.spawnLaser(run,run.affixes)
@@ -95,6 +102,21 @@ for t=0,119 do l.timer=t;l.class.frame(l)
     check(l.colli==(t>=100 and t<110),'预警和收束阶段不能碰撞')
 end
 l.timer=120;l.class.frame(l);check(l.deleted,'激光不会无限累积')
+-- 四个等级互斥，实际发射频率固定由词条决定，不再跟随抽到的作品/卡片难度。
+local spawn,encounter=A.effects.spawnLaser,run.encounter
+for level,id in ipairs({'laser_array','laser_array_2','laser_array_3','laser_array_4'})do
+    check(A.terms[id].text=='激光阵 lv'..level and A.terms[id].axis=='laser','等级文字与互斥分组')
+    for _,difficulty in ipairs({'lunatic','extra','phantasm','unreal'})do
+        run.encounter={difficulty=difficulty};phase({id})
+        check(A.laser_array==level,'词条激活后保存正确等级')
+        local shots={};A.effects.spawnLaser=function(_,s)shots[#shots+1]=s.combatAge end
+        for age=0,360 do run.affixes.combatAge=age;A.effects.frame(run,run.affixes)end
+        local period=({100,80,60,40})[level];local first=({100,160,120,120})[level]
+        check(shots[1]==first and #shots==math.floor((360-first)/period)+1,'起始保护及实际发射数量')
+        for i=2,#shots do check(shots[i]-shots[i-1]==period,'四档固定发射间隔')end
+    end
+end
+A.effects.spawnLaser,run.encounter=spawn,encounter
 -- 用正式捕获边界执行图层序列，验证黑化只捕获弹体、不覆盖Boss/自机/UI。
 GetResourceStatus=function()return 'global'end;SetResourceStatus=function()end
 CreateRenderTarget=function()end;LoadFX=function()end;Color=function(...)return {...}end

@@ -2,15 +2,38 @@
 """只读导出Le04副事件底框与音效；词条文字在运行时绘制，不导出文字图片。"""
 import argparse
 import hashlib
+import io
 import json
 from pathlib import Path
 import struct
+import subprocess
+import wave
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def louder_wav(data):
+    # 调用音量已是1；离线增益约6dB并使用峰值限幅，保留采样率、声道、长度与起音时点。
+    with wave.open(io.BytesIO(data), 'rb') as source:
+        params = source.getparams()
+        assert params.sampwidth == 2 and params.comptype == 'NONE'
+        pcm = source.readframes(params.nframes)
+    result = subprocess.run([
+        'ffmpeg', '-v', 'error', '-f', 's16le', '-ar', str(params.framerate),
+        '-ac', str(params.nchannels), '-i', 'pipe:0',
+        '-af', 'volume=2,alimiter=limit=0.98:level=0:latency=1',
+        '-f', 's16le', '-c:a', 'pcm_s16le', 'pipe:1',
+    ], input=pcm, capture_output=True, check=True).stdout
+    assert len(result) == len(pcm), '增益处理不能改变音效长度'
+    output = io.BytesIO()
+    with wave.open(output, 'wb') as target:
+        target.setparams(params)
+        target.writeframes(result)
+    return output.getvalue()
 
 
 class Archive:
@@ -77,16 +100,17 @@ def main():
         name = f'sub_event_{i:02d}.wav'
         data = archive.read('se/' + name)
         assert data[:4] == b'RIFF'
-        write(name, data, 'dat.led/se/' + name)
+        write(name, louder_wav(data), 'dat.led/se/' + name,
+              source_sha256=sha(data), gain=2, peak_limit=0.98)
     manifest = {
         'source': str(source), 'version': 'Le04 1.20f CN',
         'exe_sha256': sha((source / 'Le04.exe').read_bytes()),
         'archive_sha256': sha((source / 'dat.led').read_bytes()),
         'files': records,
-        'note': '只复制3张底框与4段原始WAV；不复制词条文字图片。原始目录只读。',
+        'note': '复制3张底框；4段原始WAV增加约6dB增益并限幅至0.98，补偿限幅延迟且保留长度。不复制词条文字图片，原始目录只读。',
     }
     (output / 'sources.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
-    print(f'已导出3种原版底框和4段原始音效：{output}')
+    print(f'已导出3种原版底框和4段增益音效：{output}')
 
 
 if __name__ == '__main__':

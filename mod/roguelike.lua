@@ -5,7 +5,9 @@ local R={COUNT=10,MISS_LIMIT=10,NAME='RogueTen',BATTLE='RogueTen@RogueTen',RESUL
 local titles=dofile('mod/rogue_titles.lua')
 local affixes=dofile('mod/rogue_affixes.lua')
 local tech=WarChronicleTech or dofile('mod/war_chronicle_tech.lua')
+local checkpoint=dofile('mod/war_chronicle_save.lua')
 R.tech=tech
+R.checkpoint=checkpoint
 R.modes={single={name=R.NAME,battle=R.BATTLE,result=R.RESULT,title='混沌模式',width=1,record='rogue10'},
     staged={name='RogueTwo',battle='RogueTwo@RogueTwo',result='RogueTwoResult@RogueTwo',title='挑战模式',width=1,record='rogue2',count=38,progression=true},
     affixed={name='RogueAffixed',battle='RogueAffixed@RogueAffixed',result='RogueAffixedResult@RogueAffixed',title='战记模式',width=1,record='rogue_affixed',count=38,progression=true,affixes=true},
@@ -125,7 +127,7 @@ function R.draw(seed,width,filters,wholePool)
     end
     return cards
 end
-function R.start(variant,filters)
+function R.start(variant,filters,restored)
     variant=variant or 'single'
     local config=assert(R.modes[variant])
     local configurable=variant=='single' or config.progression
@@ -135,7 +137,9 @@ function R.start(variant,filters)
     if not status.valid then return false,status.message end
     if variant=='affixed' then
         lstg.var.player_name,lstg.var.rep_player='reimu_player','Reimu'
+        if not restored then checkpoint.discard() end
     end
+    lstg.var.rogue_restore=restored
     -- stage.group.Start立即序列化录像初态；筛选必须先写入lstg.var，不能只放在菜单对象里。
     lstg.var.rogue_filters=options
     lstg.var.rogue_variant=variant
@@ -154,13 +158,49 @@ function R.start(variant,filters)
     stage.group.Start(stage.groups[config.name])
     return true
 end
-function R.finish(self,won)
+function R.findEntry(key)
+    local filters=R.defaultFilters()
+    filters.stages.TH42=false
+    filters.difficulties.extra=true;filters.encounters.road=true;filters.cards.survival=true
+    for _,bucket in ipairs(R.buildPool(filters))do for _,entry in ipairs(bucket.cards)do
+        if entry.key==key then return entry end
+    end end
+end
+function R.continueGame()
+    if not checkpoint.available() then return false,'续玩点已使用或不存在' end
+    local restored=checkpoint.copy(checkpoint.peek())
+    if not R.findEntry(restored.card.key) then return false,'续玩卡片已不在当前游戏中' end
+    local filters=R.savedFilters('affixed')
+    if not R.poolStatus(filters,1,'affixed').valid then filters=R.defaultFilters('affixed') end
+    return R.start('affixed',filters,restored)
+end
+function R.interruptedResult()
+    local run=checkpoint.interrupted()
+    if not run then return false end
+    lstg.var.rogue_run=run
+    stage.Set('none',R.modes.affixed.result)
+    return true
+end
+function R.requestNewGame(parent,open)
+    if not checkpoint.available()then open();return end
+    local dialog=New(SimpleChoose,parent,function()
+        local run=checkpoint.abandon()
+        if not run then return end
+        lstg.var.rogue_run=run
+        stage.Set('none',R.modes.affixed.result)
+    end,function()end,'开启新游戏','是否放弃当前存档并开启新游戏？')
+    dialog.pos,dialog.yes_text,dialog.no_text=2,'是','否'
+    return dialog
+end
+function R.finish(self,won,reason)
     if self.rogue_finished then return end
     self.rogue_finished=true
     local run=lstg.var.rogue_run
+    run.exit_reason=reason or 'death'
+    run.replay_available=not run.no_replay and ext.replay.IsRecording and ext.replay.IsRecording() or false
     staged.clearChoice(run)
     affixes.clear(run)
-    run.stage_banner,run.banner_queue,run.card_title=nil,{},nil
+    run.stage_banner,run.banner_queue,run.card_title,run.special_intro=nil,{},nil,nil
     encounter.stop(self)
     -- 六面已经通关后，无尽挑战耗尽生命仍按胜利结算。
     run.won=run.cleared==true or (not run.endless and won and misses()<R.missLimit(run))
@@ -179,6 +219,24 @@ function R.finish(self,won)
         -- 结算单独换场景，回收旧卡的子机、弹池和协程；录像只保留战斗部分。
         stage.Set('none',mode(run).result)
     end
+end
+function R.confirmResult(result)
+    if result.confirmed then return end
+    result.confirmed=true
+    local run=result.run
+    local names=stage.stages[result.group.title].save_replay
+    local canSave=not run.no_replay and not ext.replay.IsReplay() and not (GameNet and GameNet.active())
+        and run.replay_available and type(names)=='table' and #names>0
+    local function back() stage.group.ReturnToTitle(false,run.won and 1 or 0) end
+    if canSave then
+        result.replay_saver=New(replay_saver,names,run.won and 1 or 0,back)
+        menu.FadeIn(result.replay_saver,'left')
+    else back() end
+end
+function R.renderRoundIntro()
+    local run=lstg.var.rogue_run
+    if ext.pause_menu and not ext.pause_menu:IsKilled() then return end
+    if run and run.mode=='affixed' and stage.current_stage.stage_name==R.modes.affixed.battle then staged.renderIntro(run) end
 end
 local function runCards(self)
     local run=lstg.var.rogue_run
@@ -261,11 +319,13 @@ local function runCards(self)
         end
         return
     end
-    local index=0
-    while run.endless or run.overtime or index<count do
+    local index=run.resume_current and run.resume_current-1 or 0
+    while run.endless or run.overtime or index<count or config.affixes and run.round==2 and index<count*2 do
         index=index+1
         if misses()>=R.missLimit(run) then R.finish(self,false);return end
         run.current=index
+        local routeIndex=config.affixes and (index-1)%count+1 or index
+        if config.affixes and not run.overtime then run.round_index=routeIndex end
         if run.endless then
             run.cardIndex=run.cardIndex+1
             if run.cardIndex>#run.cards then
@@ -280,15 +340,21 @@ local function runCards(self)
                 run.cardIndex=1
             end
         end
-        local first=run.endless and run.cardIndex or (index-1)*config.width+1
+        local first=run.endless and run.cardIndex or (routeIndex-1)*config.width+1
         local entry
-        if run.overtime then entry=staged.nextEndless(run) else entry=run.cards[first] end
+        local restoring=run.resume_current==index
+        if restoring then
+            entry=assert(R.findEntry(run.restore_card),'续玩卡片已移除')
+            if run.overtime then run.overtime_index=run.overtime_index+1
+            else run.cards[first]=entry end
+        elseif run.overtime then entry=staged.nextEndless(run) else entry=run.cards[first] end
         local unit=prepare(entry)
         if config.affixes then
-            local number=run.overtime and 7 or staged.position(index)
-            local duration=affixes.begin(run,number)
+            local number=run.overtime and 7 or staged.position(routeIndex)
+            local duration=affixes.begin(run,number,restoring and run.restore_tags or nil)
             titles.preview(run,entry)
             staged.announce(run)
+            checkpoint.enter(run,entry)
             task.Wait(duration)
             affixes.activate(run)
         end
@@ -317,11 +383,12 @@ local function runCards(self)
             for _,b in ipairs(active) do while IsValid(b) do task.Wait() end end
         end
         run.card_title=nil
-        local cleared=config.progression and not run.overtime and index==count
+        local cleared=config.progression and not run.overtime and routeIndex==count
         if cleared then run.cleared=true;run.completed=index end
         if misses()>=R.missLimit(run) then R.finish(self,false);return end
         run.completed=index
         if config.affixes then tech.cleared(run,index) end
+        if config.affixes and cleared then checkpoint.cardCleared(run,entry) end
         if lstg.SystemLog then lstg.SystemLog('BOSSRUSH_ROGUE: cleared '..index..((run.endless or run.overtime) and '' or '/'..count)..' '..entry.key) end
         local lifeRewards=config.affixes and affixes.lifeRewards(run) or 0
         if config.affixes then affixes.clear(run) end
@@ -331,8 +398,20 @@ local function runCards(self)
             staged.beginChoice(run)
             local choice=run.endless_choice
             while not choice.answer do task.Wait() end
-            if choice.answer==2 then R.finish(self,true);return end
-            staged.beginEndless(run,choice.answer==3)
+            if config.affixes then
+                if choice.answer==1 then R.finish(self,true,'fin');return end
+                if choice.answer==3 and run.round==1 then
+                    local special=misses()==0 and (run.affix_bombs or 0)==0
+                    staged.beginRound2(run,R.drawStages((run.seed+524287)%2147483647,run.filters),special)
+                    local locked=player.lock
+                    if special then player.lock=true end
+                    while run.special_intro do task.Wait() end
+                    if special then player.lock=locked end
+                else staged.beginEndless(run,true) end
+            else
+                if choice.answer==2 then R.finish(self,true,'fin');return end
+                staged.beginEndless(run,choice.answer==3)
+            end
         end
         if config.width==2 then task.Wait(90) end
     end
@@ -362,6 +441,7 @@ local function register(variant,config)
         else cards=R.draw(lstg.var.ran_seed,config.width,filters,endless) end
         lstg.var.rogue_run={mode=variant,seed=lstg.var.ran_seed,filters=filters,total=config.count or R.COUNT,
             cards=cards,current=0,completed=0,enhanced=not config.affixes and filters.rules.enhanced,
+            round=1,
             cleared=false,extend_unlocked=lstg.var.rogue_extend_unlocked==true,
             endless=endless,cycle=1,cardIndex=0}
         affixes.clear()
@@ -376,6 +456,13 @@ local function register(variant,config)
             for _,p in ipairs(lstg.var.upgrades.players)do
                 p.blue=p.blue+math.floor((effects.recovery or 0)*10000+.5)
             end
+            if lstg.var.rogue_restore then
+                checkpoint.restore(run,lstg.var.rogue_restore)
+                local entry=assert(R.findEntry(run.restore_card),'续玩卡片已移除')
+                run.cards[1]=entry
+                if not run.overtime then run.cards[run.round_index]=entry end
+            end
+            self.AllowMissCount=R.missLimit(run)-1
         end
         if GameHPScale then GameHPScale.init(lstg.var.rogue_run) end
         -- 曲库取本模式四作的全部原有配乐，不因只选某一Boss而退化成单曲循环。
@@ -399,6 +486,13 @@ local function register(variant,config)
         if GameHPScale then GameHPScale.frame() end
         releaseChainGhosts(self)
         if self.rogue_finished then stage.group.frame(self);return end
+        if config.affixes and not ext.replay.IsReplay() then
+            local order=ext.GetPauseMenuOrder()
+            if order=='返回标题菜单' or order=='退出并保存录像' or order=='重新开始' or order=='推把' then
+                ext.pause_menu_order=nil;lstg.var.timeslow=nil
+                R.finish(self,false,'quit');return
+            end
+        end
         if misses()>=R.missLimit() then R.finish(self,false);return end
         stage.group.frame(self)
     end
@@ -424,9 +518,12 @@ local function register(variant,config)
             for _,key in ipairs({'played','cleared','best_score','best_completed'}) do
                 if type(record[key])~='number' or record[key]<0 then record[key]=0 end
             end
-            record.played=record.played+1;record.cleared=record.cleared+(self.run.won and 1 or 0)
-            record.best_score=math.max(record.best_score,self.run.score)
-            record.best_completed=math.max(record.best_completed,self.run.completed)
+            if not self.run.already_settled then
+                record.played=record.played+1;record.cleared=record.cleared+(self.run.won and 1 or 0)
+                record.best_score=math.max(record.best_score,self.run.score)
+                record.best_completed=math.max(record.best_completed,self.run.completed)
+            end
+            checkpoint.settled(self.run)
             scoredata[config.record]=record;SaveScoreData();SaveSpellCardData()
         end
         PlayMusic('SCORE')
@@ -434,13 +531,10 @@ local function register(variant,config)
     end
     local function overButton(x,y,left,right) return x>=left and x<=right and y>=85 and y<=125 end
     function result:frame()
-        if self.timer<self.lockUntil then return end
+        if self.timer<self.lockUntil or self.confirmed then return end
         menu:Updatekey()
         local mouse=ext.mouse
-        local back=menu:keyNo() or (mouse:isDown(1) and overButton(mouse.x,mouse.y,300,465))
-        local again=menu:keyYes() or (mouse:isDown(1) and overButton(mouse.x,mouse.y,495,660))
-        if back then stage.group.ReturnToTitle(true,self.run.won and 1 or 0)
-        elseif again then R.start(self.run.mode,self.run.filters) end
+        if menu:keyNo() or menu:keyYes() or (mouse:isDown(1) and overButton(mouse.x,mouse.y,380,580)) then R.confirmResult(self) end
     end
     -- SCORE 是全局资源，切场景不会卸载它；返回标题、重开和外部切场都须停播。
     function result:del()
@@ -453,9 +547,9 @@ local function register(variant,config)
         ui:RenderText('title',run.won and '胜利' or '挑战结束',480,420,1.2,c,'centerpoint')
         ui.RunHUD.stage(R.progressLabel(run),480,270,560)
         ui.RunHUD.techEarnings(run,480,174)
-        for _,b in ipairs({{300,465,'保存录像 ESC'},{495,660,'不保存录像并重新开始 ENTER'}}) do
-            SetImageState('white','',Color(255,29,64,85));RenderRect('white',b[1],b[2],85,125)
-            ui:RenderText('title',b[3],(b[1]+b[2])/2,105,0.65,c,'centerpoint')
+        if not self.confirmed then
+            SetImageState('white','',Color(255,29,64,85));RenderRect('white',380,580,85,125)
+            ui:RenderText('title','确定',480,105,.8,c,'centerpoint')
         end
     end
 end

@@ -131,14 +131,19 @@ function T.data()
     return scoredata.war_chronicle_tech
 end
 function T.points(d) d=d or T.data();return math.floor(d.clears/5)-d.spent end
+function T.editable()
+    return not (WarChronicleSave and WarChronicleSave.available())
+end
 function T.status(id,d)
     d=d or T.data()
     if d.nodes[id]then return 'unlocked'end
+    if not T.editable()then return 'locked'end
     if id=='n01'then return 'available'end
     for _,other in ipairs(T.neighbors[id])do if d.nodes[other]then return 'available'end end
     return 'locked'
 end
 function T.purchase(id)
+    if not T.editable()then return false,'有续玩存档时不能点亮科技节点'end
     local d,n=T.data(),assert(T.byId[id])
     if T.status(id,d)~='available'then return false,'请先点亮相邻节点'end
     if T.points(d)<n.cost then return false,'科技点不足'end
@@ -169,7 +174,7 @@ function T.cleared(run,index)
     -- 录像无进度收益；续玩重建只重放内存变化，磁盘写入由SaveScoreData统一阻止。
     if ext.replay.IsReplay()and not(SaveResume and SaveResume.recovering)then return 0 end
     local d=T.data();local id=tostring(run.tech.id)
-    local previous=d.runs[id]or 0
+    local previous=d.runs[id]or run.tech_baseline or 0
     if index<=previous then return 0 end
     local before=T.points(d);d.clears=d.clears+index-previous;d.runs[id]=index
     local earned=T.points(d)-before

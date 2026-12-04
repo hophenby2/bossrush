@@ -9,7 +9,7 @@ local A=RogueAffixes
 local option=stage.Option
 function stage:Option()
     option(self)
-    lstg.var.upgrades={players={{bombs=3,blue=10000},{bombs=3,blue=10000}}}
+    lstg.var.upgrades={players={{bombs=3,bomb_fraction=0,blue=10000},{bombs=3,bomb_fraction=0,blue=10000}}}
 end
 A.prepare=function()end -- 资源与实际绘制由Le04展示专项覆盖。
 A.effects.frame=function()end -- 路线夹具不执行弹幕和画面，效果由专项及原生场景验证。
@@ -99,7 +99,7 @@ for _=1,16000 do
     for _,row in ipairs(spawned)do if row.obj._live then
         row.obj.life=row.obj.life-1;if row.obj.life<=0 then row.obj._live=false end
     end end
-    if run.endless_choice then run.endless_choice.answer=2 end
+    if run.endless_choice then run.endless_choice.answer=1 end
     if stage.next_stage then break end
 end
 check(run.completed==38 and run.won and run.finished,'真实协程完成38张并正常结算')
@@ -124,7 +124,7 @@ check(disasters>0 and #lifeDrops==disasters+perfectRewards,'灾厄与NMNB奖励�
 check(G.factor()==1 and A.bulletRate==1 and A.powerRate==1 and not A.immortal,'结算清理阶段倍率且没有成长累计')
 stage.current_stage=stage.next_stage;stage.next_stage=nil;stage.current_stage:init()
 check(scoredata.rogue_affixed.played==1 and scoredata.rogue_affixed.cleared==1 and not scoredata.rogue2,'结算记录独立保存')
-for _,answer in ipairs({1,3})do
+for _,answer in ipairs({2})do
     stage.current_stage=stage.stages.menu;lstg.var={ran_seed=seed-1,player_name='reimu_player'};lstg.tmpvar={}
     check(R.start('affixed',filters),'通关后可再开本模式')
     scene=stage.next_stage;stage.next_stage=nil;stage.current_stage=scene;scene.timer=0;task.Clear(scene);scene:init()
@@ -144,9 +144,9 @@ for _,answer in ipairs({1,3})do
             end
             check(good==0 and bad+calamity==4 and calamity<=1,'无尽与extend均为四条，负面替换灾厄不额外增行')
             for _,entry in ipairs(run.overtime_cards)do
-                check(entry.spell and (entry.stage==6 or answer==3 and entry.difficulty=='extra'),'无尽仅六面符卡，extend可包含EX/PH')
+                check(entry.spell and (entry.stage==6 or entry.difficulty=='extra'),'无尽仅六面符卡，extend可包含EX/PH')
             end
-            check(R.progressLabel(run)==(answer==3 and '∞+#4' or '∞#4'),'无尽显示与原挑战模式一致')
+            check(R.progressLabel(run)=='∞+#4','无尽显示与原挑战模式一致')
             check(G.factor()==1 and not run.enhanced,'无尽也不自然强化')
             lstg.var.dead=R.missLimit(run);scene:frame();break
         end

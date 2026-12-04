@@ -1,10 +1,9 @@
 -- Le04 1.20f CN：数值由原程序逐帧执行核对，见tools/le04_effects/native_reference.json。
 local L={TAU=6.283185307178,FIELD_WIDTH=400,FIELD_HEIGHT=460}
-local difficulties={easy=0,normal=1,hard=2,lunatic=3,extra=4,phantasm=4,unreal=5}
-function L.supportDue(age,difficulty)
-    -- 0x64266c：至少等100帧，再按难度取整点发射；挑战模式2沿用Lunatic/Extra口径。
-    local d=difficulties[difficulty or 'lunatic']
-    local period=d==4 and 60 or d==5 and 10 or (5-d)*20
+local supportPeriods={100,80,60,40}
+function L.supportDue(age,level)
+    -- 沿用0x64266c前四档的整点发射与100帧起始保护，频率固定取词条等级。
+    local period=supportPeriods[level]
     return age>=100 and age%period==0
 end
 function L.supportFrame(age)

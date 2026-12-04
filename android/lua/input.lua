@@ -289,6 +289,15 @@ function I.reset(keepToggles)
     if AndroidPortrait then AndroidPortrait.clearInput() end
     if WarChronicleTree then WarChronicleTree.resetTouches() end
 end
+-- 环境推力随活动触点移动目标，贴边时截断，避免积攒反向拖动的距离。
+function I.offsetMovementTarget(p,dx,dy)
+    local t=I.movementId and I.touches[I.movementId]
+    if not t or not t.drag or t.player~=p then return end
+    local w=lstg.world
+    t.targetX=math.max(w.pl+8,math.min(w.pr-8,t.targetX+dx))
+    t.targetY=math.max(w.pb+16,math.min(w.pt-32,t.targetY+dy))
+    I.targetX,I.targetY=t.targetX,t.targetY
+end
 -- 以 1/16 世界单位记录目标，触控、录像与联机使用相同的确定性坐标。
 function I.readMovement(out)
     out.touch_x, out.touch_y, out.touch_unlimited = nil, nil, nil

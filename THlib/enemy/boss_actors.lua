@@ -16,6 +16,10 @@ return function(b)
         end
     end end
     if b.th07_instruments then for _,o in pairs(b.th07_instruments.roles or {}) do add(o) end end
+    -- 祈华梦的双人组由隐藏主控保存共用HP，slave_boss只有受击身体和占位血量。
+    if b.slave_boss then for _,o in ipairs(b.slave_boss) do
+        if IsValid(o) and o.master_boss==b then add(o) end
+    end end
     if b.th06 and b.th06.actors then for _,a in ipairs(b.th06.actors) do
         if a.clone and not a.dead then add(a.object,true) end
     end end

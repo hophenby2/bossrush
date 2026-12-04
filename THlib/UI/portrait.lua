@@ -599,11 +599,11 @@ function P.result(o)
     label(o.run.won and '胜利' or '挑战结束',WIDTH/2,screen.height/2+120,1.2,255,{225,241,250})
     ui.RunHUD.stage(RogueTen.progressLabel(o.run),WIDTH/2,screen.height/2,WIDTH-48)
     ui.RunHUD.techEarnings(o.run,WIDTH/2,screen.height/2-96)
-    for i,entry in ipairs({{'保存录像 ESC',27},{'不保存录像并重新开始',13}}) do
-        local key=entry[2];local y=170-(i-1)*64
+    if not o.confirmed then
+        local y=150
         rect(160,380,y-20,y+20,255,29,64,85)
-        label(entry[1],WIDTH/2,y,.8,255,{225,241,250})
-        control(o,160,380,y-28,y+28,function() pulse(key) end)
+        label('确定',WIDTH/2,y,.8,255,{225,241,250})
+        control(o,160,380,y-28,y+28,function() pulse(13) end)
     end
 end
 return P

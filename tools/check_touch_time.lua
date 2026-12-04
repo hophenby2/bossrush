@@ -70,3 +70,38 @@ player_lib.defaultFrameEvent['frame.move'][2](player)
 assert(player.x>before,'拖动松手后应有惯性位移')
 A.reset()
 print('词条键盘速度、安卓灵敏度单次缩放及松手惯性通过')
+-- 持有触点时也连续受重力影响；经过实际读入、目标追赶、限速和边界，不只单测位移函数。
+AndroidInput=I
+local function gravityFrame()
+    I.beginFrame();local key={};I.readMovement(key)
+    player.key=key;player._touch_movement_used=nil
+    player_lib.defaultFrameEvent['frame.move'][2](player)
+    return {key=key,x=player.x,y=player.y}
+end
+for _,unlimited in ipairs({false,true}) do for _,rate in ipairs({-1,.3,-.5,.15}) do
+    A.reset();A.gravityRate=rate;lstg.var.__touch_unlimited=unlimited
+    start();local frames={}
+    for i=1,60 do
+        if i==20 then I.touch(1,300,270,'moved') end
+        frames[i]=gravityFrame()
+    end
+    local expected=60*rate*(lstg.world.t-lstg.world.b)/A.le04.FIELD_HEIGHT+20
+    assert(math.abs(player.y-expected)<1/16,'按住/拖动抵消重力或重复施加重力')
+    I.reset();player.x,player.y=0,0
+    for _,frame in ipairs(frames) do
+        player.key=frame.key;player._touch_movement_used=nil
+        player_lib.defaultFrameEvent['frame.move'][2](player)
+        near(player.x,frame.x);near(player.y,frame.y)
+    end
+end end
+A.reset();A.gravityRate=-1;lstg.var.__touch_unlimited=true
+I.reset();I.beginFrame();player.x,player.y=0,lstg.world.pb+16
+I.touch(1,300,250,'began')
+for i=1,90 do gravityFrame() end
+near(player.y,lstg.world.pb+16)
+I.touch(1,300,270,'moved');gravityFrame()
+assert(player.y>lstg.world.pb+16,'贴边后重力目标积压，导致反向拖动失效')
+I.touch(1,300,270,'ended');local y=player.y;gravityFrame()
+assert(player.y<y,'松手后重力失效')
+A.reset()
+print('高/反重力持有与拖动、半强度、两种限速、逐帧录像重放及边界无积压通过')

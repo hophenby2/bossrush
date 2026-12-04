@@ -374,6 +374,11 @@ function stg.FinishGroup()
 end
 
 function stg.ReturnToTitle(save_rep, finish)
+    local run=lstg.var.rogue_run
+    if run and run.mode=='affixed' and not run.finished and RogueTen
+        and stage.current_stage.stage_name==RogueTen.modes.affixed.battle then
+        RogueTen.finish(stage.current_stage,false,'quit');return
+    end
     if GameNet and GameNet.host() then GameNet.finish(finish==1);save_rep=false end
     for _, v in pairs(EnumRes2('bgm')) do
         if GetMusicState(v) == "playing" then

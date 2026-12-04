@@ -55,3 +55,16 @@ info.phaseMode=0;H.frame();draw();assert(#draws==0,'快照后端入场仍绘制�
 stage.current_stage.stage_name='Spell Practice@Spell Practice';H.frame();draw()
 assert(#draws==0 and next(H.rings)==nil,'影响了原作练习UI')
 print('PASS 随机模式独立后端血圈、实际坐标/血量、入场/淡化、宿主去重、跨卡回收')
+-- 荒诞的不死者等双人卡：主控隐藏，两个受击身体借用主控HP，而非自己的占位血量。
+stage.current_stage.stage_name='RogueAffixed@RogueAffixed'
+lstg.var.rogue_run.encounter={level=39}
+sourceBoss.hide=true;sourceBoss.hp=25
+local left={x=-75,y=120,hp=25,maxhp=1145141919,master_boss=sourceBoss}
+local right={x=75,y=100,hp=25,maxhp=1145141919,master_boss=sourceBoss}
+sourceBoss.slave_boss={left,right,{x=0,y=100,hp=25,maxhp=100,master_boss={}}}
+H.frame();draw()
+assert(#draws==180 and #centers==4,'隐藏主控的两个身体没有显示共用血圈，或使用了占位HP')
+assert(centers[1][2]==-75 and centers[1][3]==120 and centers[3][2]==75 and centers[3][3]==100,'双人血圈坐标错误')
+left.invalid=true;H.frame();draw()
+assert(#draws==90 and #centers==2 and centers[1][2]==75,'死亡身体的血圈没有清理')
+print('PASS 祈华梦隐藏主控双人卡的共用血量、独立坐标与身体回收')

@@ -10,8 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 reference = json.loads((ROOT/'tools/le04_effects/native_reference.json').read_text())
 code = r'''
 local L=dofile('mod/rogue_le04_effects.lua')
-for _,difficulty in ipairs({'easy','normal','hard','lunatic','extra','unreal'})do
-    for age=0,360 do if L.supportDue(age,difficulty)then print('shot',difficulty,age)end end
+for level=1,4 do
+    for age=0,360 do if L.supportDue(age,level)then print('shot',level,age)end end
 end
 for age=0,120 do local width,colli,alive=L.supportFrame(age)
     print('laser',age,width,colli and 1 or 0,alive and 1 or 0)
@@ -26,7 +26,7 @@ local g=L.supportGeometry(w,.125,.875,.75)
 print(('geometry %.9f %.9f %.9f %.9f'):format(g.x,460-g.y,g.length,g.rot))
 '''
 result = subprocess.check_output(['luajit', '-e', code], cwd=ROOT, text=True)
-schedules = {name: [] for name in ['easy', 'normal', 'hard', 'lunatic', 'extra', 'unreal']}
+schedules = {str(level): [] for level in range(1, 5)}
 count = 0
 for line in result.splitlines():
     row = line.split()
@@ -53,12 +53,12 @@ for line in result.splitlines():
         assert abs(length-native['length']) < .0001
         assert abs(math.cos(math.radians(angle))-math.cos(native['angle'])) < .0001
         count += 4
-for i, name in enumerate(schedules):
-    assert schedules[name] == reference['support_schedules'][str(i)], (name, schedules[name])
+for level, schedule in schedules.items():
+    assert schedule == reference['support_schedules'][str(int(level)-1)], (level, schedule)
     count += 1
 manifest = json.loads((ROOT/'Resources/UI/le04_effects/sources.json').read_text())
 assert manifest['source_exe_sha256'] == reference['source_exe_sha256']
 for row in manifest['files']:
     assert hashlib.sha256((ROOT/'Resources/UI/le04_effects'/row['file']).read_bytes()).hexdigest() == row['sha256']
     count += 1
-print(f'Le04援护与结界原程序对照通过：{count}项，含1201帧矩形、121帧激光和六档发射时序')
+print(f'Le04援护与结界原程序对照通过：{count}项，含1201帧矩形、121帧激光和lv1–4发射时序')

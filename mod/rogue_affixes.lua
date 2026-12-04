@@ -12,7 +12,10 @@ A.terms={
     player_slow={text='减速慢行',kind='negative',axis='player',field='playerRate',rate=.8},
     hp_more={text='装甲强化',kind='negative',axis='hp',field='hpRate',rate=1.2},
     power_less={text='精神萎靡',kind='negative',axis='power',field='powerRate',rate=.8},
-    laser_array={text='激光阵',kind='negative'},
+    laser_array={text='激光阵 lv1',kind='negative',axis='laser',field='laser_array',rate=1},
+    laser_array_2={text='激光阵 lv2',kind='negative',axis='laser',field='laser_array',rate=2},
+    laser_array_3={text='激光阵 lv3',kind='negative',axis='laser',field='laser_array',rate=3},
+    laser_array_4={text='激光阵 lv4',kind='negative',axis='laser',field='laser_array',rate=4},
     poor_visibility={text='视野不良 lv1',kind='negative',axis='visibility',field='poor_visibility',rate=1},
     poor_visibility_2={text='视野不良 lv2',kind='negative',axis='visibility',field='poor_visibility',rate=2},
     poor_visibility_3={text='视野不良 lv3',kind='negative',axis='visibility',field='poor_visibility',rate=3},
@@ -38,7 +41,8 @@ A.terms={
     chaos={text='混沌',kind='calamity'},
 }
 local positive={'bullet_slow','player_fast','hp_less','power_more','extend'}
-local negative={'bullet_fast','player_slow','hp_more','power_less','laser_array','poor_visibility','poor_visibility_2','poor_visibility_3',
+local negative={'bullet_fast','player_slow','hp_more','power_less','laser_array','laser_array_2','laser_array_3','laser_array_4',
+    'poor_visibility','poor_visibility_2','poor_visibility_3',
     'gravity','antigravity','bomb_seal','delay_barrier','black_bullets','fast_only','slow_only',
     'high_fire_1','high_fire_2','high_fire_3','high_fire_4','oil_leak'}
 local calamities={'slippery','immortal','reverse_x','reverse_y','reverse_xy','giant_bullets','chaos'}
@@ -54,7 +58,12 @@ function A.enabled(run)
     run=run or lstg.var.rogue_run
     return run and run.mode=='affixed' and not run.finished
 end
-function A.counts(number,gen)
+function A.counts(number,gen,context)
+    if context and context.mode=='affixed' and context.round==2 then
+        if context.special_round then return 0,3,1 end
+        local replace=gen:Int(1,2)==1
+        return 0,replace and 3 or 4,replace and 1 or 0
+    end
     local good,bad,calamity=1,0,0
     if number==1 then bad=gen:Int(1,2)==1 and 1 or 0
     elseif number==2 then bad=1
@@ -77,9 +86,9 @@ function A.counts(number,gen)
     end
     return good,bad,calamity
 end
-function A.draw(seed,index,number,entry)
+function A.draw(seed,index,number,entry,context)
     local gen=Rand();gen:Seed((seed+index*524287+7919)%2147483647)
-    local good,bad,calamity=A.counts(number,gen)
+    local good,bad,calamity=A.counts(number,gen,context)
     local rows,axes={},{}
     local function take(pool,n)
         for _=1,n do
@@ -105,7 +114,7 @@ function A.reset()
     A.enginePositions=nil
     A.slideFriction=.05;A.oilRate=1;A.immortalDamage=0;A.barrierPlayerRate=.5
 end
-function A.begin(run,number)
+function A.begin(run,number,restoredRows)
     Chaos.clear()
     Effects.clear()
     A.reset()
@@ -118,7 +127,7 @@ function A.begin(run,number)
             o.hide=true;object.RawDel(o)
         end
     end end
-    local rows=A.draw(run.seed,run.current,number,run.encounter)
+    local rows=restoredRows or A.draw(run.seed,run.current,number,run.encounter,run)
     run.affixes={rows=rows,age=0,active=false,calamity=false,combatAge=0,tag_sound_index=0,
         startMisses=lstg.var.dead or 0,startBombs=run.affix_bombs or 0}
     for _,id in ipairs(rows) do
@@ -181,6 +190,8 @@ function A.frame(run)
     end
 end
 function A.inputKey(key,value)
+    local run=lstg.var.rogue_run
+    if key=='spell' and run and run.special_intro then return false end
     if key=='slow' and A.focus~=nil then return A.focus end
     if key=='spell' and A.bomb_seal then return false end
     return value
@@ -214,6 +225,11 @@ function A.playerMotion(p,dx,dy)
     local w=lstg.world
     local sx,sy=(w.r-w.l)/A.le04.FIELD_WIDTH,(w.t-w.b)/A.le04.FIELD_HEIGHT
     local gravity=controlled and (A.gravityRate or 0)*sy or 0
+    -- 环境位移也移动当前触点的目标，否则下一帧追赶旧目标会抵消上一帧的重力。
+    -- 只改本地持有的触点；录像/远端收到的逐帧目标已经包含这部分位移。
+    if gravity~=0 and p._touch_movement_used and AndroidInput and AndroidInput.offsetMovementTarget then
+        AndroidInput.offsetMovementTarget(p,0,gravity)
+    end
     if not A.slippery or not controlled or death>0 then
         p._affix_slide=nil;return dx,dy+gravity
     end

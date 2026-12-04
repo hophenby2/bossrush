@@ -80,7 +80,7 @@ function V.frame(run,s)
         s.barrier=s.barrier or {}
         V.barrierStep(s.barrier,lstg.world,run.affix_time)
     end
-    if A.laser_array and Le04.supportDue(s.combatAge,run.encounter and run.encounter.difficulty)then V.spawnLaser(run,s)end
+    if A.laser_array and Le04.supportDue(s.combatAge,A.laser_array)then V.spawnLaser(run,s)end
     if A.poor_visibility and A.poor_visibility>0 then
         V.prepare()
         if not (V.blind and IsValid(V.blind))then

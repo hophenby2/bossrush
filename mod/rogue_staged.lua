@@ -12,7 +12,7 @@ function M.label(run)
     if run.overtime then
         return (run.overtime=='extend' and '∞+#' or '∞#')..math.max(1,run.overtime_index or 1)
     end
-    local number,index=M.position(run.current or run.completed)
+    local number,index=M.position(run.round_index or run.current or run.completed)
     return number..'#'..index
 end
 function M.draw(seed,filters)
@@ -66,7 +66,10 @@ local choicePalette={green={80,235,130,bullet=10},red={255,90,100,bullet=2},blue
 function M.beginChoice(run)
     GameDrops.clearPending()
     local choices={{{color='green',text='是',scale=1}},{{color='red',text='否',scale=1}}}
-    if run.extend_unlocked then choices[3]={{color='blue',text='extend?',scale=.9}} end
+    if run.mode=='affixed' then
+        choices={{{color='red',text='fin',scale=1}},{{color='blue',text='infinite',scale=.9}}}
+        if (run.round or 1)==1 then choices[3]={{color='green',text='round2',scale=.9}} end
+    elseif run.extend_unlocked then choices[3]={{color='blue',text='extend?',scale=.9}} end
     run.endless_choice={age=0,duration=GameQuiz.TIME,linear=true,colorMask=true,
         palette=choicePalette,choices=choices}
 end
@@ -79,7 +82,7 @@ function M.choiceFrame(run)
     if p.lock or p.dialog or p.hide or p.realrealreal_lock or (p.death or 0)~=0 then return end
     local previous=q.previous or {x=p.x,y=p.y}
     local oldAge=q.age;q.age=q.age+1
-    GameQuiz.selection('rogue-clear',q,'您已通关，是否进入无尽模式',q.choices)
+    GameQuiz.selection('rogue-clear',q,run.mode=='affixed' and 'continue?' or '您已通关，是否进入无尽模式',q.choices)
     q.answer=GameQuiz.contact(previous,p,oldAge,q.age,#q.choices,q.duration,q.linear,q.colorMask)
     q.previous={x=p.x,y=p.y}
 end
@@ -91,6 +94,16 @@ function M.beginEndless(run,extended)
     M.clearChoice(run)
     run.overtime=extended and 'extend' or 'six'
     run.overtime_index,run.overtime_cycle,run.overtime_card_index=0,0,0
+end
+local specialText='WELCOME TO SPECIAL ROUND'
+M.SPECIAL_INTERVAL=5
+M.SPECIAL_DURATION=#specialText*M.SPECIAL_INTERVAL+18
+function M.beginRound2(run,cards,special)
+    M.clearChoice(run)
+    run.round,run.special_round,run.round_index=2,special==true,0
+    run.cards=cards
+    run.overtime,run.overtime_cards=nil,nil
+    if special then run.special_intro={age=0} end
 end
 function M.nextEndless(run)
     local deck=run.overtime_cards
@@ -118,7 +131,7 @@ local titles=dofile('mod/rogue_titles.lua')
 local DURATION=titles.STAGE_DURATION
 function M.announce(run)
     if (run.mode~='staged' and run.mode~='affixed') or run.overtime then return end
-    local number,index,count=M.position(run.current)
+    local number,index,count=M.position(run.round_index or run.current)
     local text=index==1 and ('Stage '..number) or index==count and 'Final Spell !'
     if not text then return end
     local event={text=text,stage=number,age=0}
@@ -127,10 +140,30 @@ function M.announce(run)
     if run.stage_banner then run.banner_queue[#run.banner_queue+1]=event else run.stage_banner=event end
 end
 function M.frame(run)
+    local intro=run.special_intro
+    if intro then
+        intro.age=intro.age+1
+        if intro.age>=M.SPECIAL_DURATION then run.special_intro=nil end
+    end
     local a=run.stage_banner
     if not a then return end
     a.age=a.age+1
     if a.age>=DURATION then run.stage_banner=table.remove(run.banner_queue,1) end
+end
+function M.renderIntro(run)
+    local intro=run and run.special_intro
+    if not intro then return end
+    titles.canvas(function()
+        SetImageState('white','',Color(255,0,0,0));RenderRect('white',0,screen.width,0,screen.height)
+        local width=titles.textWidth(specialText)
+        local size=math.min(2.4,(screen.width-64)/width)
+        local alpha=255
+        local typed=#specialText*M.SPECIAL_INTERVAL
+        if intro.age>typed then alpha=255*math.abs(math.cos((intro.age-typed)*math.pi/18)) end
+        local text=specialText:sub(1,math.min(#specialText,math.floor(intro.age/M.SPECIAL_INTERVAL)))
+        ui:RenderText('title',text,(screen.width-width*size)/2,screen.height/2,size,
+            Color(alpha,255,40,40),'left','vcenter')
+    end)
 end
 function M.alpha(run)
     return 255

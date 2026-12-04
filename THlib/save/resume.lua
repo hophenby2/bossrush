@@ -241,7 +241,8 @@ function R.prepareStage()
     R.logicClock={ticks=0};R.inLogic=true;simMath:Seed((lstg.var.ran_seed+104729)%2147483647)
     if R.pending then
         R.session={stage=R.pending.stage,run=R.pending.run,start=clone(R.pending.start),frames=0,packets={},size=0}
-    elseif GameFeatures.resume and replayWriter and not replayReader then
+    elseif GameFeatures.resume and replayWriter and not replayReader
+        and not (nextStage.group and nextStage.group._name=='RogueAffixed') then
         R.session={stage=nextStage.stage_name,run=lstg.var.__resume_run,start={var=Serialize(lstg.var),stats=stats(),input=clone(KeyState),context=context()},frames=0,packets={},size=0}
     end
 end

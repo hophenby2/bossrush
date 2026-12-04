@@ -252,9 +252,9 @@ function SimpleChoose:render()
     RenderRect("white", x - w, x + w, y + h, y + h + 2)
     ui:RenderText("big_text", self.title, x, y + h + ph / 2,
             0.7, Color(255, 255, 255, 255), "centerpoint")
-    ui:RenderText("big_text", "确定", x - w / 2, y - h - ph / 2,
+    ui:RenderText("big_text", self.yes_text or "确定", x - w / 2, y - h - ph / 2,
             0.7, Color(255, 255, 255, 255), "centerpoint")
-    ui:RenderText("big_text", "取消", x + w / 2, y - h - ph / 2,
+    ui:RenderText("big_text", self.no_text or "取消", x + w / 2, y - h - ph / 2,
             0.7, Color(255, 255, 255, 255), "centerpoint")
     local ty = Forbid(y + h, 0, scrh)
     local by = Forbid(y - h, 0, scrh)
