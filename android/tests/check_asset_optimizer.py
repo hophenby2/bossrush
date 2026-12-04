@@ -5,6 +5,7 @@ import importlib.util
 import struct
 import sys
 import tempfile
+from unittest.mock import patch
 import numpy as np
 from PIL import Image, PngImagePlugin
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -24,6 +25,17 @@ with tempfile.TemporaryDirectory() as temp:
     assert [c for k,c in m.png_chunks(transparent.read_bytes()) if k!=b'IDAT']==[c for k,c in m.png_chunks(variants[transparent].read_bytes()) if k!=b'IDAT']
     again,other=m.optimize_images([opaque,transparent],root/'cache')
     assert variants==again and records==other
+    copied=root/'another-snapshot/opaque.png';copied.parent.mkdir();copied.write_bytes(opaque.read_bytes())
+    with patch.object(m,'zip_size',side_effect=AssertionError('仅目录改变不应重新编码')):
+        reused,report=m.optimize_images([copied],root/'cache')
+    assert reused[copied]==variants[opaque] and report[copied]==records[opaque]
+    # 多个同内容资源同时请求空缓存，不得读到其他线程尚未写完的JSON或图片。
+    copies=[]
+    for i in range(20):
+        duplicate=root/f'duplicate-{i}.png';duplicate.write_bytes(opaque.read_bytes());copies.append(duplicate)
+    shared,report=m.optimize_images(copies,root/'parallel-cache')
+    assert len(set(shared.values()))==1
+    with Image.open(next(iter(shared.values()))) as packed:assert packed.convert('RGBA').tobytes()==Image.open(opaque).convert('RGBA').tobytes()
     background=root/'mod/BG/TH10/TH10_bg_test.png';background.parent.mkdir(parents=True)
     core=root/'THlib/item/item.png';core.parent.mkdir(parents=True)
     photo=Image.fromarray(np.random.default_rng(17).integers(0,256,(32,32,3),dtype=np.uint8)).resize((256,256),Image.Resampling.BICUBIC).convert('RGBA')

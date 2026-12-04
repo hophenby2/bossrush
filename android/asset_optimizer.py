@@ -1,9 +1,9 @@
 """安卓入包图片优化：已登记核心像素无损，其余允许有损，源PNG不改。"""
 from concurrent.futures import ThreadPoolExecutor
+from optimization_cache import content_key, reuse_path_cache, write_cache
 import hashlib
 import io
 import json
-import shutil
 import struct
 import zlib
 from image_policy import noncore_category
@@ -69,22 +69,16 @@ def optimize_images(sources, cache, game_root=None, lossy_noncore=False, transpa
             version += f'-psnr{lossy_psnr}-q'+','.join(map(str,lossy_qualities))
         if allow_lossy and detail_limit and source not in png_only:
             version += f'-detail-v2-{detail_limit}-{portrait_detail_limit}-alpha{alpha_step}'
-        legacy_version=version
         if allow_lossy:
             version += '-rgb-step6'
-        key = hashlib.sha256(str(source).encode() + raw + version.encode()).hexdigest()
+        policy = version
+        if allow_lossy and detail_limit and source not in png_only:
+            limit = portrait_detail_limit if '立绘' in category else detail_limit
+            policy += '-effective-detail-' + str(limit or detail_limit)
+        key = content_key(raw, policy)
+        if policy == version:
+            reuse_path_cache(cache, key, source, raw, version, game_root)
         metadata = cache/(key+'.json')
-        if allow_lossy and not metadata.exists():
-            legacy_key=hashlib.sha256(str(source).encode()+raw+legacy_version.encode()).hexdigest()
-            legacy_metadata=cache/(legacy_key+'.json')
-            if legacy_metadata.exists():
-                previous=json.loads(legacy_metadata.read_text())
-                previous_target=cache/(legacy_key+'.'+previous['format'])
-                # WebP 与无损候选的质量不变；仅重算旧的 PNG RGB 量化结果。
-                if not previous['codec'].startswith('png-rgb') and (not previous['converted'] or previous_target.exists()):
-                    if previous['converted']:
-                        shutil.copyfile(previous_target,cache/(key+'.'+previous['format']))
-                    metadata.write_text(json.dumps(previous,ensure_ascii=False)+'\n')
         if metadata.exists():
             record = json.loads(metadata.read_text())
             target = cache/(key+'.'+record['format'])
@@ -143,8 +137,8 @@ def optimize_images(sources, cache, game_root=None, lossy_noncore=False, transpa
                                 detail_width=detail_size[0],detail_height=detail_size[1],
                                 alpha_preserved=bool(np.array_equal(reference[:,:,3],values[:,:,3])),
                                 visible_rgb_psnr_db=round(float(10*np.log10(255**2/mse)) if mse else 99,3))
-                            target=cache/(key+'.'+record['format']);target.write_bytes(selected)
-                        metadata.write_text(json.dumps(record,ensure_ascii=False)+'\n')
+                            target=cache/(key+'.'+record['format']);write_cache(target,selected)
+                        write_cache(metadata,(json.dumps(record,ensure_ascii=False)+'\n').encode())
                         return source,target if record['converted'] else None,record
                     candidates = [('png-lossless', 'png', recompress_png(image,raw))]
                     opaque = rgba.getchannel('A').getextrema() == (255,255)
@@ -201,8 +195,8 @@ def optimize_images(sources, cache, game_root=None, lossy_noncore=False, transpa
                     if selected != raw:
                         record.update(converted=True,packed_bytes=len(selected),packed_zip_bytes=cost)
                         target = cache/(key+'.'+record['format'])
-                        target.write_bytes(selected)
-        metadata.write_text(json.dumps(record,ensure_ascii=False)+'\n')
+                        write_cache(target,selected)
+        write_cache(metadata,(json.dumps(record,ensure_ascii=False)+'\n').encode())
         return source, cache/(key+'.'+record['format']) if record['converted'] else None, record
 
     variants, records = {}, {}

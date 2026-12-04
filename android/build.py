@@ -246,7 +246,7 @@ def prepare_assets():
                    if p.suffix.lower() in {'.wav','.flac'} and include_asset(p.relative_to(GAME))]
         profile=PROFILES.get(COMPRESSION_PROFILE,{})
         audio_variants, records = optimize_audio(sources,CACHE/'vorbis-sounds',
-                                                 compression_level=profile.get('sound_compression',.2))
+                                                 compression_level=profile.get('sound_compression',.2),game_root=GAME)
         write_utf8(BUILD/'audio-optimization.json',json.dumps(
             {str(p.relative_to(GAME)):r for p,r in records.items()},ensure_ascii=False,indent=2)+'\n')
         saved = sum(r['wav_zip_bytes']-r['ogg_bytes'] for r in records.values() if r['converted'])
@@ -262,7 +262,7 @@ def prepare_assets():
             options.update(compression_level=profile['music_compression'],minimum_bitrate=profile['music_min_bitrate'],
                            sample_rate=profile.get('music_sample_rate'),mono=profile.get('music_mono',False),
                            bitrate_kbps=profile.get('music_bitrate_kbps'))
-        music_variants, records = optimize_music(music_sources, CACHE/'vorbis-music', **options)
+        music_variants, records = optimize_music(music_sources, CACHE/'vorbis-music', game_root=GAME, **options)
         write_utf8(BUILD/'music-optimization.json', json.dumps(
             {str(p.relative_to(GAME)): r for p, r in records.items()}, ensure_ascii=False, indent=2)+'\n')
         saved = sum(r['source_bytes']-r['packed_bytes'] for r in records.values())

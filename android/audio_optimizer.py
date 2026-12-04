@@ -1,7 +1,7 @@
 """只修改入包音频副本；音效保留解码帧数，BGM按目标采样率保持时长。"""
 from concurrent.futures import ThreadPoolExecutor
+from optimization_cache import content_key, reuse_path_cache, write_cache
 from pathlib import Path
-import hashlib
 import io
 import json
 import shutil
@@ -10,7 +10,7 @@ import wave
 import zlib
 
 
-def optimize_audio(sources, cache, compression_level=.2):
+def optimize_audio(sources, cache, compression_level=.2, game_root=None):
     try:
         import soundfile as sf
     except ImportError as exc:
@@ -22,7 +22,8 @@ def optimize_audio(sources, cache, compression_level=.2):
     def encode(source):
         raw = source.read_bytes()
         codec = f'vorbis-v1-compression-{compression_level}-{sf.__version__}-{sf.__libsndfile_version__}'
-        key = hashlib.sha256(str(source).encode() + raw + codec.encode()).hexdigest()
+        key = content_key(raw, codec + '-wav-' + str(source.suffix.lower()=='.wav'))
+        reuse_path_cache(cache, key, source, raw, codec, game_root)
         metadata, target = cache / (key + '.json'), cache / (key + '.ogg')
         if metadata.exists():
             record = json.loads(metadata.read_text())
@@ -56,9 +57,9 @@ def optimize_audio(sources, cache, compression_level=.2):
             decoded, decoded_rate = sf.read(io.BytesIO(result), dtype='float32', always_2d=True)
             if decoded_rate != rate or decoded.shape != pcm.shape:
                 raise RuntimeError(f'Ogg改变了音效采样率、声道或帧数：{source}')
-            target.write_bytes(result)
+            write_cache(target, result)
             record['converted'] = True
-        metadata.write_text(json.dumps(record, ensure_ascii=False) + '\n')
+        write_cache(metadata, (json.dumps(record, ensure_ascii=False) + '\n').encode())
         return source, target if record['converted'] else None, record
 
     variants, records = {}, {}
@@ -71,7 +72,7 @@ def optimize_audio(sources, cache, compression_level=.2):
 
 
 def optimize_music(sources, cache, compression_level=.5, minimum_bitrate=192000,
-                   sample_rate=None, mono=False, bitrate_kbps=None):
+                   sample_rate=None, mono=False, bitrate_kbps=None, game_root=None):
     import soundfile as sf
     cache.mkdir(parents=True, exist_ok=True)
     oggenc=None
@@ -87,7 +88,8 @@ def optimize_music(sources, cache, compression_level=.5, minimum_bitrate=192000,
             codec += f'-resample-v2-pcm-{sample_rate}-mono{mono}'
         if bitrate_kbps:
             codec += f'-managed-v1-{bitrate_kbps}-{encoder_version}'
-        key = hashlib.sha256(str(source).encode() + raw + codec.encode()).hexdigest()
+        key = content_key(raw, codec)
+        reuse_path_cache(cache, key, source, raw, codec, game_root)
         metadata, target = cache / (key + '.json'), cache / (key + '.ogg')
         if metadata.exists():
             record = json.loads(metadata.read_text())
@@ -151,9 +153,9 @@ def optimize_music(sources, cache, compression_level=.5, minimum_bitrate=192000,
                         raise RuntimeError(f'Ogg改变了音乐采样率、声道或帧数：{source}')
                     record.update(packed_frames=frames,packed_sample_rate=decoded.samplerate,
                                   packed_channels=decoded.channels)
-                target.write_bytes(result)
+                write_cache(target, result)
                 record.update(converted=True, packed_bytes=len(result))
-        metadata.write_text(json.dumps(record, ensure_ascii=False) + '\n')
+        write_cache(metadata, (json.dumps(record, ensure_ascii=False) + '\n').encode())
         return source, target if record['converted'] else None, record
 
     variants, records = {}, {}
