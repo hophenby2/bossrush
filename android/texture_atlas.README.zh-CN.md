@@ -1,29 +1,50 @@
-# 可选的原生精灵图集
+# 精灵图集合并
 
-使用[PyTexturePacker 1.2.0](https://github.com/wo1fsea/PyTexturePacker)，默认开启；通过`--no-texture-atlases`关闭。构建依赖登记在`requirements-assets.txt`。本功能只改变入包资源及纹理绑定，原始PNG、符卡数据和游戏时间轴保持原样。
+使用 [PyTexturePacker 1.2.0](https://github.com/wo1fsea/PyTexturePacker)，Mac 与 Android 构建默认开启，`--no-texture-atlases` 可关闭。依赖见 `requirements-assets.txt`。只改变入包副本与纹理绑定，源素材、碰撞、动画和游戏时间轴保持原样。
 
 ```sh
-python3 android/build.py --compression-profile 500mb --package-only --texture-atlases
-python3 macos/build.py --update-assets --texture-atlases
+python3 android/build.py --compression-profile 500mb --package-only
+python3 macos/build.py --update-assets
 ```
 
-目前只合并`Resources/native_players/source/`中不超过512×512的精灵，按同一原始素材/动画分组。直接使用原生UV的曲激光、重复采样的自机光束、被其他目录共用的物理图片、单组不足4张的图片保留独立文件。背景、字体、3D网格及其他作品贴图尚未纳入；不要直接扩大目录范围。
+## 哪些图片合并
 
-图集最大1024×1024，禁用旋转、裁边和Alpha染色，挤出2像素防止插值串色，并裁掉页面末尾空白。PNG与无损WebP按实际ZIP载荷选择较小者，不再对图集进行有损压缩。只有压缩载荷下降的组才启用。每个输入矩形和编码后的整页均比较RGBA字节，含完全透明像素下的RGB。
+`tools/atlas_usage.lua` 从真实机体、敌机、子弹、动画关键帧与 Prefab 数据提取依赖，并登记已核对的加载器和资源池；`android/atlas_usage.json` 保存结果及来源 SHA-256。当前范围为原生精灵、雪莲华的机体和 Boss 身体动画、弹雾与子弹特效，共 1106 个逻辑图片。其他目录不因文件名相似而自动加入。
 
-PyTexturePacker 1.2的JSON矩形起点包含挤出边缘，清单坐标加2后才对应原始像素。输出`asset_atlases.lua`保存原文件名、页面、矩形及原始尺寸；`asset_index.lua`保留原文件枚举，`asset_variants.lua`指向真实页面。图集缓存按相对文件名、内容及编码版本计算，不随源码工作目录变化而失效。
+`android/atlas_policy.py` 在入包去重后按唯一物理纹理分组：
 
-`atlas_textures.lua`在同一资源池只上传一次页面，用`ResTexture:createWithTexture`创建共享GPU纹理的逻辑资源。`LoadImage`、`LoadAnimation`及`RenderTexture`只增加UV偏移；原尺寸、中心、缩放、旋转、碰撞和动画参数保留。全局/关卡池的同名逻辑资源分开管理；删除最后一个逻辑纹理后移除页面资源，已创建精灵由引擎继续持有纹理引用。整池清除会重置引用计数。
+- 必须是同一资源池、同一种已审核加载方式，尺寸须能放入扣除边距后的 1014×1014 区域。某个物理文件被未经审核的逻辑路径共用时，整张保留散图。
+- 优先合并同一机体、敌机、Prefab 或动画中共同使用的图；共同生命周期的交并比至少为 0.5。
+- 实战记录中的同渲染状态相邻绘制次数作为权重。静态重合度不足时，只有实际相邻且至少 80% 的较少出现场景也是另一张图的出现场景 才可分组。
+- 一个组必须始终保留共同生命周期或共同实战场景，防止一个共享特效把互不相关的角色串成一页。每组至少 4 张物理图片；有实际相邻绘制证据的组合允许 2 张起，带间隔的矩形面积不超过 720 Ki 像素。
+- 重复 UV、曲激光、原生粒子纹理、模型 UV、自定义采样器、越界取样或跨资源池的图片不参与合并。背景、立绘、字体和 3D 网格不在当前审核范围。
 
-专项检查：
+静态清单来源变化后必须重新生成，否则构建保留散图并在报告中记录 `stale-evidence`。运行记录的来源哈希不匹配时，忽略旧邻接权重，仍使用有效的静态依赖。
+
+## 如何布局与验收
+
+最大页面 1024×1024，禁用旋转和裁边，挤出 2 像素、间隔 2 像素。先用矩形模拟多种画布宽度，选取占用面积较小的 MaxRects 布局，再实际读图编码，裁掉页尾空白；单页放不下时允许多页。
+
+每组同时满足以下条件才采用：纹理数减少、实际 ZIP 载荷减少、页面 RGBA 总面积最多增加 200%（合并后不超过原来的 3 倍）。否则保留原散图。PNG 和无损 WebP 按载荷选择较小者，逐图检查裁回后的 RGBA，整页编码后再次比较 RGBA，包括完全透明像素下的 RGB。核心贴图仍遵守 `core_images.json` 的无损规则。
+
+构建报告 `build/texture-atlases.json` 逐组记录共同依赖、实际邻接次数、物理文件、页数、内存与载荷开销以及采用／拒绝原因。图集缓存以相对路径、输入内容和布局版本计算，移动源码目录不会使缓存失效。
+
+PyTexturePacker 1.2 的 JSON 矩形起点包含挤出边缘，清单坐标加 2 后才对应原始像素。输出 `asset_atlases.lua` 保存逻辑路径、页面、矩形和原尺寸；`asset_index.lua` 保留原枚举，`asset_variants.lua` 指向页面。
+
+`android/lua/atlas_textures.lua` 在同一资源池只上传一次页面，用 `ResTexture:createWithTexture` 建立逻辑别名。`LoadImage`、`LoadAnimation`、`RenderTexture` 只偏移 UV，不重排透明对象。全局／关卡池分别计数；删除最后一个逻辑纹理才回收页面资源，已创建精灵由引擎继续持有引用。因此能减少相邻且渲染状态相同的纹理切换，不能消除着色器、混合方式或绘制顺序造成的批次边界。
+
+## 更新依据与实战对照
 
 ```sh
+python3 tools/generate_atlas_usage.py
+python3 macos/build.py --update-assets --no-texture-atlases
+BOSSRUSH_MAC_DATA=/tmp/bossrush-atlas-before BOSSRUSH_MAC_TEST=atlas-usage BOSSRUSH_ATLAS_TRACE=1 'macos/dist/Boss Rush HD.app/Contents/MacOS/BossRushHD'
+python3 tools/generate_atlas_usage.py --trace /tmp/bossrush-atlas-before/bossrush/User/atlas-usage-trace.json
+
 python3 android/tests/check_texture_atlas.py
 luajit tools/check_texture_atlases.lua
 ```
 
-原生对照使用`BOSSRUSH_MAC_TEST=texture-atlas`，通过正式Mac构建流程分别生成关闭/开启图集的客户端，并为两次运行指定独立`BOSSRUSH_MAC_DATA`。每次重建相同803个逻辑纹理、精灵和动画，共测3轮，记录实际解码/上传/创建总耗时、不同GPU纹理数和RGBA显存估算；这不是整局帧率或安卓真机加载测试。
+`atlas-usage` 使用固定种子 27319，在混沌模式跑 30 张跨作品卡的固定窗口，自机持续射击，记录实际 draw call、逻辑／绘制耗时和截图。覆盖可用作品的 1／4／6 面及 Like Dreamer；每卡 600 个逻辑帧后主动切卡。它用于纹理分组与画面对照，不是每张卡全程性能结论。
 
-2026-12-04首批数据：Android 627个逻辑图片的597个物理文件合并为65页，实际APK减少901,520字节（约0.86MiB），3924张核心贴图RGBA一致。Mac批量加载中位数524.54→487.72毫秒，GPU纹理803→165，显存估算增加12.80MiB。旋转、翻转、非居中原点、动画与纹理四边形的对照截图共354像素有1色阶差异，其余像素一致；无几何或裁图差异。雪莲华原作魔理沙B的450帧射击场景通过。默认启用上述已核对范围，保留关闭开关；其他素材仍沿用散图。
-
-同一原生受控场景绘制128个对象和一次清屏：draw call 129→44，顶点计数均为774。两种配置各3轮、63个采样帧均一致；未改变透明对象绘制顺序。
+正式性能 A/B 应关闭 `BOSSRUSH_ATLAS_TRACE`，分别构建开／关图集客户端，并使用独立数据目录。追踪仅在桌面诊断开关开启时安装包装，正常运行没有追踪开销。Mac 数据不能代替 Android 真机帧率结论。

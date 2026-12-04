@@ -92,6 +92,7 @@ local function start()
     if desktop then load('game/macos/compat.lua') end
     load('game/android/atlas_textures.lua')
     load('game/android/lazy_textures.lua')
+    if desktop and os.getenv('BOSSRUSH_ATLAS_TRACE')=='1' then load('game/android/atlas_usage_trace.lua') end
     if desktop and os.getenv('BOSSRUSH_MAC_TEST')=='rogue-entry-profile' then
         RogueEntryProfile=load('game/macos/rogue_entry_profile.lua')
         RogueEntryProfile.boot()
