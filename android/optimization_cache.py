@@ -59,7 +59,12 @@ def reuse_path_cache(cache, key, source, raw, policy, game_root=None):
         old_metadata = cache / (legacy + '.json')
         if not old_metadata.exists():
             continue
-        record = json.loads(old_metadata.read_text())
+        try:
+            text = old_metadata.read_text(encoding='utf-8')
+        except UnicodeDecodeError:
+            # 旧Windows构建曾按系统GBK写缓存；迁移时转成现行UTF-8，素材字节保持不变。
+            text = old_metadata.read_text(encoding='gb18030')
+        record = json.loads(text)
         extension = record.get('format', 'ogg')
         old_target = cache / (legacy + '.' + extension)
         if record['converted']:

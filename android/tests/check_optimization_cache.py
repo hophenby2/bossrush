@@ -17,11 +17,13 @@ with tempfile.TemporaryDirectory() as temporary:
     policy='lossless-test-v1';raw=source.read_bytes()
     old=hashlib.sha256(str(cache.PROJECT_ROOT/'Resources/test.png').encode()+raw+policy.encode()).hexdigest()
     (stored/(old+'.png')).write_bytes(b'compressed-pixels')
-    (stored/(old+'.json')).write_text(json.dumps({'format':'png','converted':True}))
+    (stored/(old+'.json')).write_bytes(json.dumps(
+        {'format':'png','converted':True,'category':'旧版图片缓存'},ensure_ascii=False).encode('gbk'))
     key=cache.content_key(raw,policy)
     cache.reuse_path_cache(stored,key,source,raw,policy,snapshot)
     assert (stored/(key+'.png')).read_bytes()==b'compressed-pixels'
-    assert json.loads((stored/(key+'.json')).read_text())['converted']
+    migrated=json.loads((stored/(key+'.json')).read_text(encoding='utf-8'))
+    assert migrated['converted'] and migrated['category']=='旧版图片缓存'
     other=cache.content_key(raw,policy+'-changed')
     cache.reuse_path_cache(stored,other,source,raw,policy+'-changed',snapshot)
     assert not (stored/(other+'.json')).exists(),'压缩参数变化不能误用旧缓存'
