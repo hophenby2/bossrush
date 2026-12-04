@@ -58,6 +58,40 @@ boss.Define=define
 boss.card.add=add
 local E=W.source
 assert(E._editor_class['stage3Cmid_boss2:Lunatic'].cards[2].name=='哀蝶「世俗之盛，信仰之衰」')
+-- 二面原作BossSystem只写ui.name；模拟原生实例不继承自定义name字段的实际情况。
+local naming=dofile('THlib/enemy/boss_names.lua')
+local newUI=E.New
+E.New=function()return {}end
+for _,key in ipairs({'stage2mid_boss:Lunatic','stage2boss:Lunatic'})do
+    local cls=assert(E._editor_class[key]);local b={class=cls}
+    E.BossSystem.init({},b,cls.name,{},nil,'Lunatic',true)
+    assert(b.name==nil and b.ui.name=='Emitsu','二面Boss显示名的原作存储位置改变')
+    assert(naming.actor(b)[1]=='Emitsu','二面原作HUD姓名未进入共用左上角名单')
+end
+-- 读取双人类的实际init所设ui_names，仅替换附属对象创建，避免练习注册名单另猜一套名字。
+local bossInit,simple=E.boss.init,E.stg.newSimpleBoss
+E.boss.init=function(b,_,_,name)b.ui={name=name}end
+E.stg.newSimpleBoss=function()return {_live=true}end
+local doubles=0
+for key,cls in pairs(E._editor_class)do
+    if key:match('^s3boss[ABC]double%d:Lunatic$')then
+        local b={};cls.init(b,{})
+        local expected=table.concat(b.ui_names,'|')
+        assert(table.concat(naming.actor(b),'|')==expected,'三面原作双人HUD名单缺失')
+        for _,entry in ipairs(entries)do
+            local card=entry.sc_group[1].card
+            if card.port_source.class==key then
+                assert(table.concat(card.boss_names,'|')==expected,'三面双人预告与原作HUD名单不一致')
+                doubles=doubles+1
+            end
+        end
+    end
+end
+assert(doubles>0,'没有覆盖三面双人卡片')
+E.boss.init,E.stg.newSimpleBoss=bossInit,simple
+E.New=newUI
+print('祈华梦二面中Boss/关底Boss：实际BossSystem显示名接入共用左上角名单通过')
+print('祈华梦三面 '..doubles..' 张双人卡：预告名单与实际init设置的ui_names一致')
 local savedDrops=GameDrops
 local hits={}
 GameDrops={enabled=function() return true end,damage=function(dmg,shot) return dmg*shot.power end}

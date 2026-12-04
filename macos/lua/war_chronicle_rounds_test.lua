@@ -1,4 +1,4 @@
--- 隔离用户目录，检查真实菜单、里周目黑屏、录像保存界面及跨进程一次性续玩。
+-- 隔离用户目录，检查真实菜单、里周目黑屏、返回标题及跨进程一次性续玩。
 local T={}
 function T.install()
     local frame,render,create=FrameFunc,RenderFunc,New
@@ -92,13 +92,10 @@ function T.install()
                 assert(bad==3 and calamity==1,'里周目词条分布错误')
                 stage.group.ReturnToTitle(false,0);nextPhase(4)
             end
-        elseif phase==4 and scene.stage_name==RogueTen.modes.affixed.result and scene.timer>60 then
-            assert(run.exit_reason=='quit' and WarChronicleSave.available(),'主动退出没有先结算并保留新点')
-            RogueTen.confirmResult(scene);nextPhase(5)
-        elseif phase==5 and saver and IsValid(saver) and not saver.locked and saver.alpha>=.99 then
-            Snapshot('snapshot/war-replay-save.png');nextPhase(6)
-        elseif phase==6 and age>15 then
-            saver.exitCallback();nextPhase(7)
+        elseif phase==4 and atTitle then
+            assert(run.suspended and not run.finished and WarChronicleSave.available(),'主动退出不应弹结算或损毁新点')
+            assert(not saver and report.savers==0,'普通返回标题误弹录像或结算窗口')
+            nextPhase(7)
         elseif phase==7 and atTitle then
             assert(has(atTitle,'继续游戏')and has(atTitle,'开启新游戏'),'未读续玩点没有出现在最上方菜单')
             assert(atTitle.text[1]=='继续游戏','继续游戏不是第一项')

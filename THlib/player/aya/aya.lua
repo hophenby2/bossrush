@@ -56,7 +56,7 @@ local defaultFrameEvent = {
         end
     end },
     ["frame.control"] = { 97, function(self)
-        if self.lock then
+        if self.lock or PlayerRespawn.locked(self) then
             return
         end
         if self._playersys:keyIsPressed("shoot") and self.photopre > (self.preok - 1) and self.slow == 0 then
@@ -68,6 +68,7 @@ local defaultFrameEvent = {
         end
     end },
     ["frame.move"] = { 96, function(self)
+        if PlayerRespawn.locked(self) then self.__move_dx,self.__move_dy=0,0;return end
         local dx, dy, v = 0, 0, self.hspeed
         local left, right, up, down
         if not (self.lock or self.camera.photoing) then

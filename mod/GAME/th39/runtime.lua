@@ -1647,7 +1647,9 @@ end
 function R.deathDamage(x,y,r,damage)
     for b in pairs(R.objects) do
         local s=b.mhj
-        if valid(b) and s and not s.is_projectile and b.colli and not b.protect and Dist(x,y,b.x,b.y)<r then b.hp=b.hp-damage end
+        if valid(b) and s and not s.is_projectile and b.colli and not b.protect and Dist(x,y,b.x,b.y)<r then
+            b.hp=b.hp-damage*(RogueAffixes and RogueAffixes.damageRate(b) or 1)
+        end
     end
 end
 function R.clearAll()

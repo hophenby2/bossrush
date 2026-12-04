@@ -1,4 +1,5 @@
 local player_lib = player_lib
+PlayerRespawn=PlayerRespawn or dofile('THlib/player/respawn.lua')
 
 local ObjList = ObjList
 local Dist = Dist
@@ -141,6 +142,7 @@ local defaultFrameEvent = {
         end
     end },
     ["frame.control"] = { 98, function(self, system)
+        if PlayerRespawn.locked(self) then return end
         if not self.dialog then
             if self.__shoot_flag and (self.nextshoot <= 0 or (GameDrops and GameDrops.enabled())) then
                 system:shoot()
@@ -151,6 +153,7 @@ local defaultFrameEvent = {
         end
     end },
     ["frame.move"] = { 97, function(self)
+        if PlayerRespawn.locked(self) then self.__move_dx,self.__move_dy=0,0;return end
         local dx, dy, v = 0, 0, self.hspeed
         local left, right, up, down
         local lc, rc, uc, dc = self.__left_counting, self.__right_counting, self.__up_counting, self.__down_counting
@@ -204,6 +207,11 @@ local defaultFrameEvent = {
         end
         self.__move_dx = dx
         self.__move_dy = dy
+    end },
+    ["frame.respawn"] = { 98.5, function(self)
+        if self.__respawn and not self.native_level and not self.original_game and self.death<=50 then
+            PlayerRespawn.enter(self)
+        end
     end },
     ["frame.fire"] = { 96, function(self)
         if self.__shoot_flag and not self.dialog then
@@ -436,6 +444,7 @@ local function cancel_contact_bullet(other)
 end
 function system:colli(other)
     local p = self.player
+    if PlayerRespawn.locked(p) then return end
     local active=p.death==0 or p.protect>0 and (p.death<50 or p.death>90)
     if active and not p.dialog and not lstg.var.ON_astral then
         if p.protect == 0 and not cheat then
@@ -502,6 +511,7 @@ function system:updateKeyState()
         self.keyStatePre[key] = self.keyState[key]
         self.keyState[key] = keyState[key] or false
         if RogueAffixes then self.keyState[key]=RogueAffixes.inputKey(key,self.keyState[key]) end
+        if PlayerRespawn.locked(p) then self.keyState[key]=false end
         if self.keyState[key] then
             if self.keyStatePre[key] then
                 Do(self, key, "hold") --保持按住

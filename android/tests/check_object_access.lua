@@ -61,6 +61,12 @@ assert(not fast.IsValid(o) and fast.IsValid(replacement),'槽复用后旧对象�
 local fields={'x','y','rot','hscale','vscale','vx','vy','colli'}
 for _,scale in ipairs({.5,1,1.5}) do
     native.SetScale(scale)
+    for _,api in ipairs({native,fast})do
+        api.AndroidProjectBullet(replacement,nil,0,0,37,1,1,2,3,0,1,true)
+        assert(native.ColliderShape(replacement)=='ellipse','长轴与短轴不同的子弹被投影成圆形')
+        api.AndroidProjectBullet(replacement,nil,0,0,37,1,1,2,2,0,1,true)
+        assert(native.ColliderShape(replacement)=='circle','等轴子弹失去圆形快路径')
+    end
     for i=1,100 do
         local p={nil,i/7,-i/11,i*11.2,-i/37,i/23,i/17,i/19,i/29,i%13,i%2==0}
         native.AndroidProjectBullet(replacement,unpack(p,1,11))

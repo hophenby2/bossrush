@@ -16,7 +16,7 @@ local function create()
     local o=E.New(class,0,0,100,10,10,10,0,'',lstg.Color(255,255,255,255))
     o.wide=8;return o
 end
-local first=create();first.class[2](first,'outofbound')
+local first=create();assert(first.IsLaser,'原作INDES组预警线没有激光显示标记');first.class[2](first,'outofbound')
 assert(first.turn_off and first.status=='normal' and first.group==GROUP.GHOST and first.d_wide==-.4,
     '引擎删除未沿原作20帧淡出')
 local direct=create();class.del(direct,8)

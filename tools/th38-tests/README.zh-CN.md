@@ -1,5 +1,19 @@
 # TH38：东方雪莲华原生对象接入初版
 
+## 2026-12-05：长光束消弹缩放与安卓椭圆
+
+「神说，让下界充满光」的`guang1/guang2.txt`使用普通弹拉成长光束，横纵缩放分别为
+2.5/12.5和2.25/10。发行版`Basic`把`a6_7`赋给`Bulletmove.y`，消弹调用
+`Ins_endbullet(xiaodan_daxiao*y)`；之前错误乘以纵轴`scaleY`，会把消弹扩大约4至5倍。
+现在乘横轴`scaleX`，保留源参数与动画。来源程序集为本地只读
+`D:/THasl/THasl_Data/Managed/Assembly-CSharp.dll`，对应`bullet_effects_sources.json`的程序集记录。
+
+安卓批量投影内核此前无条件把判定设为Circle，长短轴不等时也只用圆形计算。
+现按等轴/非等轴分别选择Circle/Ellipse；Lua C入口和FFI继续共用同一内核。
+`android/tests/check_object_access.py`提取正式C++内核编译，并覆盖两种入口的判定类型、
+属性与回收后复用；组件是本机存储夹具，不是安卓实机碰撞检查。此原生改动须重建引擎库。
+`tools/check_bullet_cancel_presentation.lua`另跑实际两张五面卡，核对消弹宽度及光束/预警的词条分类。
+
 ## 2026-11-30：负体术半径触发安卓崩溃
 
 截图的 `native_actor_collision.lua:22` / `enemy.lua:66` 写入 `b=-0.48`，来自 Boss 的

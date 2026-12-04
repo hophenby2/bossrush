@@ -240,8 +240,10 @@ function P.hitDamage(dmg,p,target)
         P.cherry(gain,true)
     end
 end
+PlayerRespawn=PlayerRespawn or dofile('THlib/player/respawn.lua')
 function P.miss(p)
     local s=assert(P.state());s.lives=s.lives-1;var().dead=var().dead+1
+    PlayerRespawn.commit(p)
     if s.game==95 then return end
     if s.game~=10 then s.power=s.lives<0 and 0 or max(0,s.power-16) end
     s.bombs=P.data(s.game,P.machine(s.game,s.machine).primary).bombs or 3

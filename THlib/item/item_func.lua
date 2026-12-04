@@ -1,4 +1,5 @@
 local int, max = int, max
+PlayerRespawn=PlayerRespawn or dofile('THlib/player/respawn.lua')
 local SearchStageLevel = SearchStageLevel
 
 function item:PlayerMiss()
@@ -6,6 +7,7 @@ function item:PlayerMiss()
     if SequenceResources and SequenceResources.enabled() then return SequenceResources.miss(self) end
     local var = lstg.var
     var.dead = var.dead + 1
+    PlayerRespawn.commit(self)
     if GameDrops then GameDrops.onMiss(self) end
     if RogueAffixes then RogueAffixes.onMiss() end
     self.protect = 90

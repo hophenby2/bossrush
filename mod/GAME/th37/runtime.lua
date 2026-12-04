@@ -368,6 +368,8 @@ local function cancelProjectile(b)
         s.dis=true;s.Blend=true;s.age=(s.Mist and 15 or 0)+s.life+1
         s.cancelAngle=ran:Float(0,360);s.cancelScale=1.1
     end
+    -- 删除可能发生在本帧投影之后；当帧就要切加色，否则不透明黑底会闪成方块。
+    b._blend='mul+add'
     b.colli=false
     object.Preserve(b)
 end
@@ -1031,7 +1033,7 @@ function R.deathDamage(x,y,r,damage)
         if valid(b) then
             local s=b.mhj
             if s and not s.is_projectile and not b.protect and b.colli and Dist(x,y,b.x,b.y)<r then
-                b.hp=b.hp-damage
+                b.hp=b.hp-damage*(RogueAffixes and RogueAffixes.damageRate(b) or 1)
             end
         else
             R.objects[b]=nil

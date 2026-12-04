@@ -334,6 +334,7 @@ local function options(p)
     return P.updateOptions(p)
 end
 function P.collide(p,other)
+    if PlayerRespawn.locked(p) then return end
     if p.death~=0 or p.dialog then return end
     if p.protect>0 then return end
     local s=P.state()
@@ -482,14 +483,13 @@ class.player=Class(player_class,{
                 p.original_respawn=nil
                 if s.lives>=0 then
                     p.death=0;p.x,p.y=0,-176;p.protect=s.game==10 and 280 or 180
-                    if s.game==10 then p.original_entry=0;p.y=-256 end
+                    PlayerRespawn.enter(p,-176)
                 end
             end
         elseif p.original_entry then
             p.original_entry=p.original_entry+1;p.y=-256+math.floor(p.original_entry*8000/60)/100
             options(p)
-            if p.original_entry>=60 then p.original_entry=nil end
-        elseif not p.lock and not p.dialog then
+        elseif not PlayerRespawn.locked(p) and not p.lock and not p.dialog then
             P.bombInput(p,key,p._playersys.keyStatePre,false)
             if s.game==8 and s.bomb then p.__slow_flag=s.bomb.focus;p.slow=p.__slow_flag and 1 or 0 end
             move(p,key);P.updateShotTargets(p);options(p)
@@ -509,6 +509,13 @@ class.player=Class(player_class,{
         vmStep(p.original_vm)
         P.updateFocusVisual(p)
         if ApplyPendingTouchMovement then ApplyPendingTouchMovement(p) end
+        local entering=p.__respawn and p.__respawn.age~=nil
+        PlayerRespawn.frame(p)
+        if entering then options(p) end
+        if p.original_entry and p.original_entry>=60 then
+            if AndroidInput and AndroidInput.rebaseMovementTarget then AndroidInput.rebaseMovementTarget(p) end
+            p.original_entry=nil
+        end
     end,
     render=function(p)
         P.renderFocusVisual(p)

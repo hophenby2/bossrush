@@ -31,6 +31,19 @@ right.hp,right.maxhp=50,200
 draw();assert(#fills==270,'红魔乡分身未读取各自HP，或把普通敌机画成Boss')
 b.hp=100;draw();assert(#fills==450,'独立分身血槽随本体错误变化')
 b.th06={};draw();assert(#fills==360,'红魔乡入场控制器尚未建立actors时血圈报错')
+b.is_exploding=true;draw();assert(#fills==0 and #centers==0,'单Boss死亡演出仍有血圈')
+b.is_exploding=nil
+b.mhj3_card={actors={{object=b},{object=left},{object=right}}}
+b.is_exploding=true;b.__death_origins={{-90,80},{90,80}}
+draw();assert(#fills==0 and #centers==0,'多身体死亡演出仍有血圈')
+b.is_exploding,b.__death_origins,b.mhj3_card=nil,nil,nil
+b.slave_boss={right};right.dead_flag=true
+draw();assert(#fills==0 and #centers==0,'祈华梦身体死亡演出仍显示血圈')
+b.slave_boss,right.dead_flag=nil,nil
+local dying={is_exploding=true};boss_group={b,dying}
+draw();assert(#fills==0 and #centers==0,'另一名Boss死亡期间仍显示血圈')
+dying.is_exploding=nil;draw();assert(#fills==360,'死亡演出结束后存活Boss血圈没有恢复')
+boss_group=nil
 b.th06={actors={{object=b,main=true},{object=right,clone=true},{object=left}}}
 local f=assert(io.open('THlib/enemy/boss_ui.lua','rb'));local source=f:read('*a');f:close()
 local first=assert(source:find('function boss.ui.renderHPRing',1,true))

@@ -20,6 +20,7 @@ function P.continueRun(scene)
     elseif s.game==10 then s.faith=50000;s.faith_timer=0;s.faith_decay=90 end
     local p=player
     p.original_deathbomb=nil;p.original_respawn=nil;p.original_drop_delay=nil
+    PlayerRespawn.cancel(p)
     p.death=0;p.x,p.y=0,-176;p.protect=180
     scene.sequence_continue=nil;P.sync()
     if scene.sequence_music then ResumeMusic(scene.sequence_music) end

@@ -375,9 +375,9 @@ end
 
 function stg.ReturnToTitle(save_rep, finish)
     local run=lstg.var.rogue_run
-    if run and run.mode=='affixed' and not run.finished and RogueTen
+    if run and run.mode=='affixed' and not run.finished and not run.suspended and RogueTen
         and stage.current_stage.stage_name==RogueTen.modes.affixed.battle then
-        RogueTen.finish(stage.current_stage,false,'quit');return
+        RogueTen.suspend(stage.current_stage,save_rep);return
     end
     if GameNet and GameNet.host() then GameNet.finish(finish==1);save_rep=false end
     for _, v in pairs(EnumRes2('bgm')) do

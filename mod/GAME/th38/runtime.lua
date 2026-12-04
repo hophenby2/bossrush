@@ -11,6 +11,7 @@ local Mist=dofile('mod/GAME/th38/mist.lua')
 local Pool=dofile('mod/GAME/ports/object_pool.lua')
 local bulletPool=Pool.new(1500,256)
 local Effects=dofile('mod/GAME/th38/bullet_effects.lua')
+local affixLaser=dofile('mod/GAME/th38/affix_visuals.lua')
 Effects.bindPool(bulletPool)
 R.effects=Effects
 local hostBindings=setmetatable({},{__mode='k'})
@@ -467,6 +468,7 @@ local function spawn(e,x,y,direction,speed)
     local s,scratch
     if e.a47==0 and R.useStatePool~=false then s,scratch=bulletPool.take() else s={} end
     s.c,s.birth,s.age,s.alive=c,c.time+1,0,true
+    s.affixLaser=affixLaser(e)
     s.x,s.y,s.speed,s.direction,s.rotation=x,y,speed,direction,direction+e.a8_7
     s.accel,s.accelDirection,s.djX,s.djY=e.a8_3+rnd(e.a8_4),e.a8_5+rnd(e.a8_6),0,0
     s.life,s.shape,s.color=e.a6_6,e.a6_4,e.a6_5

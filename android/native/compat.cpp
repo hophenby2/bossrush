@@ -275,7 +275,9 @@ static void androidProjectBullet(lstg::GameObjectManager& manager, GameObject* o
     auto* cm=object->cm;
     cm->setX(x);cm->setY(y);cm->setRot(rotation);cm->setHScale(sx);cm->setVScale(sy);
     auto* collider=cm->getDataColli();
-    collider->a=a;collider->b=b;collider->type=XColliderType::Circle;cm->updateColli();
+    collider->a=a;collider->b=b;
+    // 非等轴弹体沿用原作椭圆，不能只取横轴半径当成圆形。
+    collider->type=a==b ? XColliderType::Circle : XColliderType::Ellipse;cm->updateColli();
     manager.setObjectLayer(object,layer);manager.setObjectGroup(object,group);
     manager.androidZeroVelocity(object);object->colli=collidable;
 }

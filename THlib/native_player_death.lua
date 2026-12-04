@@ -1,5 +1,6 @@
 -- 原作死亡时钟与消弹范围。伤害、无敌弹和激光交给各作后端筛选。
 local D={}
+PlayerRespawn=PlayerRespawn or dofile('THlib/player/respawn.lua')
 local function backend(level)
     local c=({[35]=TH37,[36]=TH38,[37]=TH39,[38]=_editor_class.TH40})[level]
     return c and (c.runtime or c.native)
@@ -75,6 +76,7 @@ function D.defer(p)
     return false
 end
 function D.miss(p)
+    PlayerRespawn.commit(p)
     p.native_death_committed=true;p.native_miss_pending=nil
     if p.native_level==35 or p.native_level==37 then
         p.protect=p.native_level==35 and 281-(p.native_death_clock or 30) or 301-(p.native_death_clock or 60)
@@ -123,17 +125,17 @@ function D.frame(p)
         end
         if level==35 then
             p.native_body_hidden=t<=30
-            if t==31 then p.x,p.y=0,-270 end
+            if t==31 then PlayerRespawn.enter(p,-180,64) end
             if t>31 and t<free then p.y=math.min(-180,p.y+2) end
         else
             local fade=p.hitWindow==60 and 49 or 24
             p.native_tint=t<=60 and {math.max(0,255*(1-(t/fade)^(fade==49 and 4 or 2))),255,0,0} or nil
             p.native_body_hidden=t>fade and t<=60
-            if t==61 and not NativePlayers.state().recover then p.x,p.y=0,(360-740)*scale end
+            if t==61 and not NativePlayers.state().recover then PlayerRespawn.enter(p,-400/3,64) end
             if t>61 and t<free and not NativePlayers.state().recover then p.y=math.min(-400/3,p.y+.8*p.machine.fast-8/15) end
             if NativePlayers.state().recover then
                 p.native_body_hidden=t<240
-                if t==240 then p.x,p.y=0,0 end
+                if t==240 then PlayerRespawn.enter(p,-400/3,60) end
                 p.death=t<300 and 91 or 0
             end
         end
@@ -145,7 +147,7 @@ function D.frame(p)
         if t>=50 and t<90 then D.clear(level,p.native_death_x,p.native_death_y,(t*2-100)*.135*48) end
         p.death=t<100 and 91 or 0
         if t==100 then
-            p.x,p.y=0,(-13.5+201*.025+4.8)*48
+            PlayerRespawn.enter(p,(-13.5+201*.025+4.8)*48)
             p.native_body_hidden,p.native_death_clock,p.native_death_committed=nil,nil,nil
         end
     elseif level==38 then
@@ -154,12 +156,12 @@ function D.frame(p)
             local r=2+t*20;D.clear(level,p.native_death_x,p.native_death_y,r)
             local rtm=backend(level);if rtm and rtm.deathDamage then rtm.deathDamage(p.native_death_x,p.native_death_y,r,20) end
         end
-        if t==1 then p.x,p.y=0,-324 end
+        if t==1 then PlayerRespawn.enter(p,-194,70) end
         if t<=70 then p.y=math.min(-194,p.y+2);p.death=91 else p.death=0 end
         p.native_tint=t<300 and math.floor(t/2)%2==0 and {255,0,0,139} or nil
         if t>=300 then p.native_death_clock=nil;p.native_tint=nil end
     elseif level==39 or level==41 then
-        if t==40 then p.x,p.y=0,level==41 and -288 or -234.8;p.native_body_hidden=nil end
+        if t==40 then PlayerRespawn.enter(p,-176,50);p.native_body_hidden=nil end
         if t>40 and t<90 then
             local left=90-t
             p.y=level==41 and -288+112*sin(90*(1-left/50)) or -176-1.2*left

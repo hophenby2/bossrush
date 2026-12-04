@@ -50,6 +50,7 @@ for _,module in ipairs({
     'boss_middle','boss_late','boss_hud','side_hud','presentation','enemy','enemy_late','background','stages/schedules',
 }) do load('LikeDreamer/'..module..'.lua') end
 L.PlayerClass=load('LikeDreamer/player.lua')
+dofile('mod/GAME/ports/likedreamer_respawn.lua')(env,L)
 load('LikeDreamer/practice.lua')(load('LikeDreamer/practice_entries.lua'))
 env.player=nil
 local P=NativePlayers

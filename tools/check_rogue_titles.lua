@@ -122,3 +122,27 @@ for _,p in ipairs({false,true}) do
  assert(names[1].y>names[2].y,'落位后多Boss名单没有竖排')
 end
 print('PASS 多Boss横排提前报幕、互不遮挡、同步飞行和左上竖排名单交接')
+
+-- 报幕与左上角必须同步同一名单；同人数改名、人数减少、清空和异步入场均需覆盖。
+local entry={level=36,index=1,title='双子符卡'}
+local run={encounter=entry,affixes={rows={}}}
+local liveNames={'博丽灵梦'}
+RogueBossHUD.entry=entry
+RogueBossHUD.names=function()return liveNames end
+local prepared=0
+RogueBossHUD.prepareRender=function()prepared=prepared+1 end
+T.announce(run,entry);T.frame(run)
+assert(T.bossLayout(run)[1].text=='博丽灵梦','相同人数的真实姓名没有替换注册名单')
+liveNames={'甲','乙'};T.frame(run)
+assert(#T.bossLayout(run)==2,'新增Boss名没有同步')
+liveNames={'丙'};T.frame(run)
+assert(#T.bossLayout(run)==1 and T.bossLayout(run)[1].text=='丙','人数减少或同人数换名保留了旧名')
+liveNames={};T.frame(run)
+assert(not T.bossLayout(run) and #run.card_title.boss_names==0,'左上角无名时仍显示报幕姓名')
+liveNames={'新入场的Boss'}
+assert(T.bossLayout(run)[1].text=='新入场的Boss' and prepared>0,'首个绘制帧仍使用旧缓存名单')
+RogueBossHUD.entry={}
+assert(not T.bossLayout(run),'把上一场Boss接到了本场报幕')
+T.preview(run,entry)
+assert(#T.bossLayout(run)==2,'预告错误接入上一卡的实时名单')
+print('PASS Boss报幕与左上角实时名单一致：同数换名、减少、清空、首帧和跨卡隔离')

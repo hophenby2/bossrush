@@ -28,7 +28,7 @@ function bulletStyle:del()
 end
 function bulletStyle:kill()
     bulletStyle.del(self)
-    BulletBreak_Table:New(self.x, self.y, self._index)
+    BulletBreak_Table:New(self.x, self.y, self._index,self)
     New(item.obj.faith_minor, self.x, self.y)
 end
 function bulletStyle:render()
@@ -74,7 +74,7 @@ do
     function other_class.kill(blend)
         return function(self)
             New(bubble2, 'fade_' .. self.img, self.x, self.y, self.dx, self.dy, 11, 1, 0, Color(0xFFFFFFFF), Color(0x00FFFFFF), self.layer, blend)
-            BulletBreak_Table:New(self.x, self.y, self._index)
+            BulletBreak_Table:New(self.x, self.y, self._index,self)
             New(item.obj.faith_minor, self.x, self.y)
         end
     end

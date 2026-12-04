@@ -175,7 +175,10 @@ function R.continueGame()
     return R.start('affixed',filters,restored)
 end
 function R.interruptedResult()
-    local run=checkpoint.interrupted()
+    if not checkpoint.hasPending() then return false end
+    local c=checkpoint.peek()
+    if checkpoint.available() and R.findEntry(c.card.key) then return false end
+    local run=checkpoint.interrupted(true)
     if not run then return false end
     lstg.var.rogue_run=run
     stage.Set('none',R.modes.affixed.result)
@@ -192,11 +195,22 @@ function R.requestNewGame(parent,open)
     dialog.pos,dialog.yes_text,dialog.no_text=2,'是','否'
     return dialog
 end
+function R.suspend(self,saveReplay)
+    if self.rogue_finished then return end
+    if misses()>=R.missLimit(lstg.var.rogue_run) then return R.finish(self,false,'death') end
+    self.rogue_finished=true
+    local run=lstg.var.rogue_run
+    run.suspended=true
+    staged.clearChoice(run);affixes.clear(run)
+    encounter.stop(self);rogueMusic.stop(self)
+    stage.group.ReturnToTitle(saveReplay==true,0)
+end
 function R.finish(self,won,reason)
+    if reason=='quit' then return R.suspend(self,false) end
     if self.rogue_finished then return end
     self.rogue_finished=true
     local run=lstg.var.rogue_run
-    run.exit_reason=reason or 'death'
+    run.exit_reason=reason or (won and 'clear' or 'death')
     run.replay_available=not run.no_replay and ext.replay.IsRecording and ext.replay.IsRecording() or false
     staged.clearChoice(run)
     affixes.clear(run)
@@ -216,6 +230,7 @@ function R.finish(self,won,reason)
         lstg.tmpvar.pause_menu_text={'再放送','返回标题菜单'}
     else
         if SaveResume then SaveResume.clear() end
+        checkpoint.finish(run)
         -- 结算单独换场景，回收旧卡的子机、弹池和协程；录像只保留战斗部分。
         stage.Set('none',mode(run).result)
     end
@@ -491,7 +506,9 @@ local function register(variant,config)
             local order=ext.GetPauseMenuOrder()
             if order=='返回标题菜单' or order=='退出并保存录像' or order=='重新开始' or order=='推把' then
                 ext.pause_menu_order=nil;lstg.var.timeslow=nil
-                R.finish(self,false,'quit');return
+                if order=='重新开始' or order=='推把' then R.finish(self,false,'abandon')
+                else R.suspend(self,order=='退出并保存录像') end
+                return
             end
         end
         if misses()>=R.missLimit() then R.finish(self,false);return end
@@ -523,11 +540,13 @@ local function register(variant,config)
                 if type(record[key])~='number' or record[key]<0 then record[key]=0 end
             end
             if not self.run.already_settled then
+                tech.settle(self.run)
                 record.played=record.played+1;record.cleared=record.cleared+(self.run.won and 1 or 0)
                 record.best_score=math.max(record.best_score,self.run.score)
                 record.best_completed=math.max(record.best_completed,self.run.completed)
             end
             checkpoint.settled(self.run)
+            self.run.already_settled=true
             scoredata[config.record]=record;SaveScoreData();SaveSpellCardData()
         end
         PlayMusic('SCORE')

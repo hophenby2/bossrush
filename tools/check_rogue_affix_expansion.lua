@@ -2,6 +2,7 @@
 local f=assert(io.open('tools/check_rogue_affixes.lua','rb'));local setup=f:read('*a');f:close()
 setup=setup:sub(1,assert(setup:find('for _,test in ipairs',1,true))-1)
 local checks=[=[
+PlayerRespawn=dofile('THlib/player/respawn.lua')
 GROUP.GHOST,GROUP.PLAYER_BULLET=0,3
 object={RawDel=function(o)o.deleted=true end}
 local seen={}

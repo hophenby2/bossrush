@@ -170,17 +170,26 @@ function T.effects(run)
     return run and run.mode=='affixed'and run.tech and run.tech.effects or {}
 end
 function T.cleared(run,index)
+    -- 过卡只更新局内进度，返回标题或闪退后有可恢复存档时不提前兑现收益。
+    if run.mode=='affixed' then run.completed=math.max(run.completed or 0,index) end
+    return 0
+end
+local endings={death=true,clear=true,fin=true,abandon=true,unrecoverable=true}
+function T.settle(run)
+    if not run.finished or not endings[run.exit_reason] or run.already_settled then return 0 end
     if run.mode~='affixed'or not run.tech then return 0 end
     -- 录像无进度收益；续玩重建只重放内存变化，磁盘写入由SaveScoreData统一阻止。
     if ext.replay.IsReplay()and not(SaveResume and SaveResume.recovering)then return 0 end
     local d=T.data();local id=tostring(run.tech.id)
-    local previous=d.runs[id]or run.tech_baseline or 0
+    local index=run.completed or 0
+    local previous=math.max(d.runs[id]or 0,run.tech_baseline or 0)
     if index<=previous then return 0 end
     local before=T.points(d);d.clears=d.clears+index-previous;d.runs[id]=index
     local earned=T.points(d)-before
     -- 结算显示实际到账，不能把存量余额或本局已花点数当作本局收益。
     run.tech_earned=(run.tech_earned or 0)+earned
-    SaveScoreData();return earned
+    -- 由结算界面与续玩点失效标记一起提交，避免闪退把发点和结束状态拆成两次落盘。
+    return earned
 end
 WarChronicleTech=T
 return T

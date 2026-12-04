@@ -1,0 +1,42 @@
+-- 真正扣除残机后锁定输入；入场参考TH10的60帧、从场地下方升回固定位置。
+local R={}
+function R.locked(p)
+    return p and (p.__respawn~=nil or p.original_entry~=nil) or false
+end
+function R.commit(p)
+    p.__respawn={}
+    p.__shoot_flag,p.__spell_flag,p.__special_flag=false,false,false
+    p.__shoot_count=0
+    p.native_shoot_pending,p.native_bomb_pending=nil,nil
+    local keys=p._playersys and p._playersys.keyState
+    if keys then for _,key in ipairs({'up','down','left','right','slow','shoot','spell','special'}) do keys[key]=false end end
+    p.__move_dx,p.__move_dy=0,0
+    p._affix_slide=nil
+end
+function R.enter(p,targetY,duration)
+    local s=p.__respawn
+    if not s or s.age then return end
+    local w=lstg.world
+    s.x=((w.pl or w.l)+(w.pr or w.r))/2
+    s.from=(w.pb or w.b)-32;s.to=targetY or (w.pb or w.b)+48
+    s.duration=duration or 60;s.age=-1
+    p.x,p.y=s.x,s.from
+    p.supportx,p.supporty=p.x,p.y
+    p.vx,p.vy=0,0
+    p.protect=math.max(p.protect or 0,s.duration+1)
+    if AndroidInput and AndroidInput.rebaseMovementTarget then AndroidInput.rebaseMovementTarget(p) end
+end
+function R.frame(p)
+    local s=p.__respawn
+    if not s or not s.age then return end
+    s.age=s.age+1
+    local t=math.min(s.duration,s.age)
+    p.x=s.x;p.y=s.from+math.floor((s.to-s.from)*t*100/s.duration)/100
+    p.vx,p.vy=0,0;p.__move_dx,p.__move_dy=0,0
+    p._affix_slide=nil
+    if t==s.duration then p.y=s.to end
+    if AndroidInput and AndroidInput.rebaseMovementTarget then AndroidInput.rebaseMovementTarget(p) end
+    if t==s.duration then p.__respawn=nil end
+end
+function R.cancel(p) p.__respawn=nil end
+return R

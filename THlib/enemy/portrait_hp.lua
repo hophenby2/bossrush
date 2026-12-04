@@ -1,6 +1,21 @@
 -- 横竖屏共用AEX+的60..64半径白色血弧、两条红色轮廓与阶段节点。
 -- 只读取本阶段血量；进场60帧填充与靠近淡化均留在UI对象，不改变战斗状态。
 local H={}
+local function exploding(b)
+    if b.is_exploding or b.theis_port_object and b.killed then return true end
+    for _,body in ipairs(b.slave_boss or {}) do
+        if IsValid(body) and body.dead_flag then return true end
+    end
+    return false
+end
+function H.deathActive(owner)
+    if owner and exploding(owner) then return true end
+    for _,b in ipairs(boss_group or {}) do if IsValid(b) and exploding(b) then return true end end
+    for _,row in ipairs(RogueBossHUD and RogueBossHUD.current or {}) do
+        if IsValid(row.boss) and exploding(row.boss) then return true end
+    end
+    return false
+end
 local min,max,floor=math.min,math.max,math.floor
 local points={}
 local ringBatch
@@ -32,7 +47,7 @@ function H.frame(self)
 end
 function H.draw(self)
     local b=self.boss
-    if not self.drawhp or not b.is_combat or b.__is_waiting or b.no_hp_render or b.time_sc
+    if H.deathActive(b) or not self.drawhp or not b.is_combat or b.__is_waiting or b.no_hp_render or b.time_sc
         or not b.maxhp or b.maxhp<=0 then return end
     local alpha=255*(1-(self.portrait_hp_fade or 0)/30)
     local ratio=min(1,max(0,b.hp/b.maxhp))*min(1,max(0,b.__hpbar_timer or 0)/60)
@@ -67,22 +82,8 @@ local sharedFields={'hp','maxhp','is_combat','__is_waiting','time_sc','no_hp_ren
 local function synchronizeActors(self,advance)
     local owner=self.actorBoss or self.boss
     local states=self.sharedHPRings or {};self.sharedHPRings=states
-    if not IsValid(owner) then self.sharedHPRings={};return {} end
+    if not IsValid(owner) or H.deathActive(owner) then self.sharedHPRings={};return {} end
     local current,seen={},{}
-    if owner.is_exploding and owner.__death_origins then
-        for i,p in ipairs(owner.__death_origins) do
-            local key='death'..i
-            local ring=states[key] or {boss={}};states[key]=ring
-            ring.drawhp=self.drawhp
-            for _,field in ipairs(sharedFields) do ring.boss[field]=self.boss[field] end
-            ring.boss.x=p[1]+owner.x-(owner.__death_start_x or owner.x)
-            ring.boss.y=p[2]+owner.y-(owner.__death_start_y or owner.y)
-            if advance then H.frame(ring) end
-            current[#current+1]=ring;seen[key]=true
-        end
-        for body in pairs(states) do if not seen[body] then states[body]=nil end end
-        return current
-    end
     local bodies,ownHealth=actors(owner)
     for _,body in ipairs(bodies) do
         local ring=states[body]
@@ -103,7 +104,8 @@ function H.frameActors(self)
 end
 function H.drawActors(self)
     local owner=self.actorBoss or self.boss
-    if visible(owner) and not (owner.is_exploding and owner.__death_origins) then H.draw(self) end
+    if H.deathActive(owner) then self.sharedHPRings={};return end
+    if visible(owner) then H.draw(self) end
     for _,ring in ipairs(synchronizeActors(self,false)) do H.draw(ring) end
 end
 return H

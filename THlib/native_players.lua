@@ -487,7 +487,7 @@ local function tick(p)
     p.__shoot_flag,p.__shoot_count=key.shoot,0
     p.slow=adapter and adapter.updateSlow and adapter.updateSlow(p,key.slow) or (key.slow and 1 or 0)
     if adapter and adapter.frame and not adapter.lateFrame then adapter.frame(p,s) end
-    if p.death==50 and not P.out() and not p.native_death_clock then p.x,p.y=0,respawnY[s.level] end
+    if p.death==50 and not P.out() and not p.native_death_clock then PlayerRespawn.enter(p,respawnY[s.level]) end
     SourceDeath.frame(p)
     local pressed=key.spell and not p.spellHeld
     p.spellHeld=key.spell
@@ -596,12 +596,13 @@ function Player:init()
         if adapter and adapter.lateFrame and adapter.frame then adapter.frame(p,s) end
     end)
     self._playersys:addFrameEvent('frame.move',97,function(p)
-        if not p.hit and not SourceDeath.locked(p) and p.death<50 and not s.recover and not P.out() then
+        if not PlayerRespawn.locked(p) and not p.hit and not SourceDeath.locked(p) and p.death<50 and not s.recover and not P.out() then
             if not (adapter and adapter.move and adapter.move(p,s)) then SourceMovement.step(p,s,adapter) end
         else p.__move_dx,p.__move_dy=0,0 end
     end)
 end
 function Player:colli(other)
+    if PlayerRespawn.locked(self) then return end
     if not ActorCollision.contact(self,other) then return end
     if self.hit or SourceDeath.locked(self) or self.death~=0 or self.dialog or self.lock or cheat or self.protect>0
         or other.IsBoss and not other.is_combat then return end

@@ -80,15 +80,18 @@ function T.preview(run,entry)
     run.card_title={names={entry.title},boss_names=Names.entry(entry),age=0,preview=true,reveal_age=0,
         preview_rows=#run.affixes.rows}
 end
+local function syncBossNames(run,a)
+    if a.preview or not (RogueBossHUD and RogueBossHUD.names) then return end
+    if RogueBossHUD.prepareRender then RogueBossHUD.prepareRender() end
+    -- 与左上角读取同一场、同一份实时名单，换名、减少人数和空名单也必须同步。
+    a.boss_names=run.encounter and RogueBossHUD.entry==run.encounter and RogueBossHUD.names() or {}
+end
 function T.frame(run)
     local a=run.card_title
     if a and not run.preparing and (a.preview or not run.stage_banner) then
         if a.preview then a.reveal_age=a.reveal_age+1 else
             a.age=a.age+1
-            if RogueBossHUD and RogueBossHUD.names then
-                local names=RogueBossHUD.names()
-                if RogueBossHUD.entry==run.encounter and #names>#(a.boss_names or {}) then a.boss_names=names end
-            end
+            syncBossNames(run,a)
         end
     end
     if RogueBossHUD then RogueBossHUD.updateHeaders(run,true) end
@@ -160,6 +163,7 @@ end
 function T.bossLayout(run)
     local a=run.card_title
     if not a or run.preparing or run.finished or run.stage_banner and not a.preview then return end
+    syncBossNames(run,a)
     local names=a.boss_names or {}
     if #names==0 then return end
     local presentation=a.preview_rows and T.presentationLayout(a.preview_rows)

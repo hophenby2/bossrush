@@ -16,7 +16,7 @@ extern "C" {
 constexpr auto LRAD2DEGREE_D=57.295779513082320876;
 constexpr auto LDEGREE2RAD=0.0174532925f;
 constexpr int capacity=4096;
-enum class XColliderType { Circle };
+enum class XColliderType { Circle, Ellipse };
 namespace cocos2d {
 struct Color4B { uint8_t r=0,g=0,b=0,a=255;Color4B()=default;
     Color4B(uint8_t r,uint8_t g,uint8_t b,uint8_t a):r(r),g(g),b(b),a(a){} };
@@ -167,6 +167,8 @@ static int makeObject(lua_State* L){const auto id=(int)luaL_checkinteger(L,1);au
 static int retireObject(lua_State* L){auto* o=getObject(L,1);if(!o||o->status==STATUS_FREE)return luaL_error(L,"invalid retirement");
     manager.GetObjectTable(L);lua_pushnil(L);lua_rawseti(L,-2,(int)o->luaID+1);manager.renderList.erase(o);manager.pool.retire(o->luaID);return 0;}
 static int setScale(lua_State* L){manager.scale=(float)luaL_checknumber(L,1);return 0;}
+static int colliderShape(lua_State* L){auto* o=getObject(L,1);if(!o)return luaL_error(L,"invalid object");
+    lua_pushstring(L,o->cm->getDataColli()->type==XColliderType::Ellipse?"ellipse":"circle");return 1;}
 static int setImageScale(lua_State* L){manager.imageScale=(float)luaL_checknumber(L,1);return 0;}
 static int findSprite(lua_State* L){lua_pushlightuserdata(L,fixtureSprite(luaL_checkstring(L,1)));return 1;}
 static int lastDraw(lua_State* L){const auto& values=XRenderer::getInstance()->last;lua_createtable(L,(int)values.size(),0);
@@ -188,6 +190,7 @@ extern "C" __declspec(dllexport) int luaopen_android_object_fixture(lua_State* L
     REGISTER("GetAttr",oldGet);REGISTER("SetAttr",oldSet);REGISTER("IsValid",oldValid);
     REGISTER("AndroidObjectAccess",native_AndroidObjectAccess);REGISTER("AndroidProjectBullet",oldProject);
     REGISTER("MakeObject",makeObject);REGISTER("Retire",retireObject);REGISTER("SetScale",setScale);
+    REGISTER("ColliderShape",colliderShape);
     REGISTER("SetImageScale",setImageScale);REGISTER("FindSprite",findSprite);REGISTER("LastDraw",lastDraw);
     REGISTER("DrawCount",drawCount);REGISTER("AndroidRenderObjectSprite",native_AndroidRenderObjectSprite);
     REGISTER("SetSourceDrawOrder",native_SetSourceDrawOrder);REGISTER("RenderOrder",renderOrder);REGISTER("ModeChanges",modeChanges);

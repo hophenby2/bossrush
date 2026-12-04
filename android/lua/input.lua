@@ -103,6 +103,7 @@ local function controlBlocked(p)
     local death=p.death or 0
     -- death<50已进入可操作的复活阶段，>90也由自机系统视为正常；无敌protect不锁定移动。
     return p.lock or p.dialog or p.time_stop or p.realrealreal_lock
+        or PlayerRespawn and PlayerRespawn.locked(p)
         or (death>=50 and death<=90 and not p.__deathbomb_pending and not p.original_deathbomb)
 end
 local function tapInterval()
@@ -290,6 +291,12 @@ function I.reset(keepToggles)
     if WarChronicleTree then WarChronicleTree.resetTouches() end
 end
 -- 环境推力随活动触点移动目标，贴边时截断，避免积攒反向拖动的距离。
+function I.rebaseMovementTarget(p)
+    local t=I.movementId and I.touches[I.movementId]
+    if not t or not t.drag or t.player~=p then return end
+    t.targetX,t.targetY=p.x,p.y
+    I.targetX,I.targetY=p.x,p.y
+end
 function I.offsetMovementTarget(p,dx,dy)
     local t=I.movementId and I.touches[I.movementId]
     if not t or not t.drag or t.player~=p then return end

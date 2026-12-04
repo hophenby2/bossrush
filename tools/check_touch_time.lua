@@ -36,7 +36,7 @@ for _,kind in ipairs({'superpause','native'}) do
     I.beginFrame();move(372,322);near(player.x,12);near(player.y,12)
     NativeTime=nil;pause=0;I.beginFrame();move(378,328);near(player.x,18);near(player.y,18)
 end
--- 真实停时还会锁定常规移动，补偿路径仍必须停住；普通死亡期间继续允许拖动。
+-- 停时必须阻断补偿；只有death数字而未提交扣命的临时状态，仍沿用移动端拖动选项。
 start();player.lock=true;player.time_stop=true;move(330,280);near(player.x,0);near(player.y,0)
 player.lock,player.time_stop=nil,nil;player.death=70;move(336,286);near(player.x,6);near(player.y,6)
 -- 常规自机移动也调用正式事件，防止触点缩放后又被TH08倍率乘一次。

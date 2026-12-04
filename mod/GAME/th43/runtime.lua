@@ -107,6 +107,7 @@ function E.New(class,...)
     if not class then error(debug.traceback('栖霞园对象类为空',2),2) end
     compile(class)
     local o=New(class,...)
+    if class.th43_source_laser then o.IsLaser=true end
     if o.group==GROUP.ENEMY or o.group==GROUP.NONTJT then
         (NativeActorCollision or dofile('THlib/native_actor_collision.lua')).preserve(o)
     end
@@ -658,4 +659,7 @@ function R.update()
     end
     E.EISlib.Bullet.Laser.update()
 end
+-- 原作预警线在INDES组，不参与判定；仍属于激光表现，不能被当成普通弹黑化。
+E.EISlib.Bullet.Laser.laser.th43_source_laser=true
+E.EISlib.Bullet.Laser.warning_laser.th43_source_laser=true
 return R

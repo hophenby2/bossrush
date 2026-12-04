@@ -18,7 +18,9 @@ RogueBossHUD.updateHeaders=function()end
 GameDrops.clearPending=function()end
 GameQuiz={TIME=120,clearSelection=function()end}
 ObjList=function()return function()end end
+EnumRes2=function()return {}end
 local recording=true
+stage.stages.menu.init=function()R.interruptedResult()end
 ext.replay.IsRecording=function()return recording end
 local filters=R.defaultFilters('affixed');filters.stages={TH31=true}
 local create=New
@@ -102,8 +104,16 @@ local scene=start();local run=untilCard(scene,7)
 lstg.var.upgrades.players[1].bombs=8;lstg.var.upgrades.players[1].bomb_fraction=12345
 -- 下一张建立的点记录当时的状态。
 run=untilCard(scene,8);local savedPoint=C.copy(assert(C.peek()))
-R.finish(scene,false,'quit');local result=enterScene()
-check(C.available()and not C.interrupted(),'主动退出先结算且保留未读点')
+local clears=scoredata.war_chronicle_tech.clears
+local played=scoredata.rogue_affixed.played
+local getOrder=ext.GetPauseMenuOrder
+ext.GetPauseMenuOrder=function()return '返回标题菜单'end
+scene:frame();ext.GetPauseMenuOrder=getOrder
+local result=enterScene()
+check(result==stage.stages.menu and not stage.next_stage and C.available()and C.hasPending(),
+    '主动返回标题保留未读存档，不弹结算')
+check(scoredata.war_chronicle_tech.clears==clears and scoredata.rogue_affixed.played==played,
+    '返回标题不结算科技点或局数')
 recording=false
 check(R.continueGame(),'继续游戏可进入');scene=enterScene();run=lstg.var.rogue_run
 check(C.available(),'资源尚未准备成功前不提前消耗续玩点')
@@ -111,21 +121,61 @@ run=untilCard(scene,8)
 check(not C.available()and run.encounter.key==savedPoint.card.key
     and table.concat(run.affixes.rows,',')==table.concat(savedPoint.tags,','),'读档重开准确卡片与原词条并消耗点')
 check(lstg.var.upgrades.players[1].bombs==8 and lstg.var.upgrades.players[1].bomb_fraction==12345,'实际关卡恢复雷数与雷槽')
-R.finish(scene,false,'quit');result=enterScene()
-check(not C.available(),'读档后同一卡主动退出不能恢复')
--- 异常退出在标题触发结算，不打开录像；尚未读取的点仍可继续。
+R.finish(scene,false,'quit');enterScene();result=enterScene()
+check(not C.available()and result.run.exit_reason=='unrecoverable','已消费且不能恢复的存档按无法恢复结算')
+-- 有存档的异常退出不结算；沿同一科技流水继续，到无法恢复时才统一发放。
 scene=start();run=untilCard(scene,6)
-check(R.interruptedResult(),'异常退出可从主菜单转入结算');result=enterScene()
-check(result.run.no_replay and C.available()and not C.interrupted(),'异常结算无录像且只弹一次')
-check(R.continueGame(),'异常结算后可读取原点');scene=enterScene();run=untilCard(scene,6)
-check(not C.available(),'读取后点失效')
 local before=scoredata.war_chronicle_tech.clears
+check(not R.interruptedResult()and C.available()and C.hasPending(),'有可读存档的重启不弹结算')
+check(scoredata.war_chronicle_tech.clears==before,'闪退恢复前不得提前发科技点')
+local techId=run.tech.id
+check(R.continueGame(),'异常退出后可直接读取原点');scene=enterScene();run=untilCard(scene,6)
+check(not C.available(),'读取后点失效')
+check(run.tech.id==techId,'续玩必须沿用原局科技流水')
 run=untilCard(scene,7)
 check(C.available()and C.peek().position=='1:R:7','读档后通过下一张重新建立点')
-check(scoredata.war_chronicle_tech.clears==before+1,'读档不会重发此前关卡的科技收益')
+check(scoredata.war_chronicle_tech.clears==before,'续玩过卡仍不提前发科技点')
 check(R.continueGame(),'新点可读');scene=enterScene();run=untilCard(scene,7)
 check(R.interruptedResult(),'已消费点异常退出仍应结算');result=enterScene()
 check(not C.available()and result.run.no_replay,'已消费点异常退出没有第二次恢复机会')
+check(scoredata.war_chronicle_tech.clears==before+6,'无法恢复时一次性结算原局全部六张过卡进度')
+check(not R.interruptedResult(),'已经结算的异常退出不得重复弹出')
+-- 真正结束到界面初始化之间闪退：保留结束原因和最新完成数，结算一次后不再弹。
+scene=start();run=untilCard(scene,7)
+before=scoredata.war_chronicle_tech.clears
+run.completed=7 -- 覆盖已通过本卡、下一张续玩点尚未落盘的窗口。
+R.finish(scene,false,'death')
+check(not C.available()and C.hasPending()and C.peek().ending.completed==7,'结束意图或最新进度未落盘')
+check(scoredata.war_chronicle_tech.clears==before,'界面打开前不提前发点')
+stage.next_stage=nil;stage.current_stage=stage.stages.menu
+check(R.interruptedResult(),'结算界面前闪退不能恢复原局，应继续真正结束的结算')
+result=enterScene()
+check(result.run.exit_reason=='death'and scoredata.war_chronicle_tech.clears==before+7,'结束进度丢失或没有一次性结算')
+local playedAfter=scoredata.rogue_affixed.played
+result:init()
+check(scoredata.rogue_affixed.played==playedAfter and scoredata.war_chronicle_tech.clears==before+7,
+    '重复初始化结算界面重复计局或发点')
+-- 主动重开视为放弃；死亡发生后同帧返回标题仍必须按死亡结算。
+for _,order in ipairs({'重新开始','推把','返回标题菜单'})do
+    scene=start();run=untilCard(scene,6);before=scoredata.war_chronicle_tech.clears
+    if order=='返回标题菜单'then lstg.var.dead=R.missLimit(run)end
+    ext.GetPauseMenuOrder=function()return order end
+    scene:frame();ext.GetPauseMenuOrder=getOrder
+    check(stage.next_stage==stage.stages[R.modes.affixed.result],'主动放弃或死亡必须进入结算')
+    result=enterScene()
+    check(result.run.exit_reason==(order=='返回标题菜单'and 'death'or 'abandon')
+        and scoredata.war_chronicle_tech.clears==before+5,'暂停操作的结算原因或科技进度不正确')
+    check(not C.hasPending()and not R.interruptedResult(),'暂停操作结束后不能再次弹同局结算')
+end
+for _,bad in ipairs({'card','tags'})do
+    scene=start();run=untilCard(scene,6);before=scoredata.war_chronicle_tech.clears
+    if bad=='card'then C.peek().card.key='已经移除的卡片' else C.peek().tags={'已经移除的词条'} end
+    check(R.interruptedResult(),'资源更新后无法恢复的存档应进入结算：'..bad)
+    result=enterScene()
+    check(result.run.exit_reason=='unrecoverable'and scoredata.war_chronicle_tech.clears==before+5,
+        '无法恢复时应结算尚未入账的完整进度')
+    check(not C.hasPending()and not R.interruptedResult(),'无法恢复的记录重复结算')
+end
 -- 录像保存是先弹界面，再无条件回主菜单；中断结算直接回主菜单。
 local returned,savers=0,0
 stage.group.ReturnToTitle=function(save)check(not save,'返回标题不能再次弹录像界面');returned=returned+1 end

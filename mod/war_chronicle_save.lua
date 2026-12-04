@@ -1,6 +1,7 @@
--- 战记的一次性关卡续玩点。只保存位置、卡片/词条、残雷和本局Miss/Bomb计数。
+-- 战记的一次性关卡续玩点，记录局内位置、库存、计数与结算流水。
 -- 放入当前用户的Score.dat，沿用存档的原子提交；不保存对象、随机种子或完整lstg.var。
 local C={KEY='war_chronicle_checkpoint'}
+local endings={death=true,clear=true,fin=true,abandon=true,unrecoverable=true}
 local function live()
     return not ext.replay.IsReplay() and not (GameNet and GameNet.active())
 end
@@ -19,21 +20,32 @@ function C.decodePosition(position)
     local current=(branch=='I' and number*38 or (number-1)*38)+index
     return {round=number,special_round=round=='S2',index=index,infinite=branch=='I',cleared=branch=='C',current=current}
 end
-function C.peek()
+local function resultRecord()
     local c=scoredata[C.KEY]
-    if type(c)~='table' or c.version~=1 or (c.state~='ready' and c.state~='used')
-        or type(c.pending)~='boolean' or not C.decodePosition(c.position) or type(c.card)~='table'
+    if type(c)~='table' or (c.version~=1 and c.version~=2) or (c.state~='ready' and c.state~='used')
+        or type(c.pending)~='boolean' or not C.decodePosition(c.position) then return end
+    for _,key in ipairs({'life','bombs','gauge','misses','bombUses'})do if not integer(c[key])then return end end
+    if c.version==2 and c.tech~=nil and (type(c.tech)~='table' or not integer(c.tech.id) or c.tech.id<1
+        or not integer(c.tech.baseline) or c.tech.baseline>C.decodePosition(c.position).current) then return end
+    if c.ending and (type(c.ending)~='table' or not integer(c.ending.completed) or type(c.ending.won)~='boolean'
+        or not ({death=true,clear=true,fin=true,abandon=true})[c.ending.reason]) then return end
+    return c
+end
+function C.peek()
+    local c=resultRecord()
+    if not c or type(c.card)~='table'
         or type(c.card.key)~='string' or type(c.card.name)~='string' or type(c.tags)~='table'
         or #c.tags<1 or #c.tags>4 then return end
-    for _,key in ipairs({'life','bombs','gauge','misses','bombUses'})do if not integer(c[key])then return end end
     for _,id in ipairs(c.tags)do if type(id)~='string' or not RogueAffixes.terms[id]then return end end
     return c
 end
 function C.copy(c)
     local tags={};for i,id in ipairs(c.tags)do tags[i]=id end
-    return {version=1,state=c.state,pending=c.pending,position=c.position,
+    return {version=c.version,state=c.state,pending=c.pending,position=c.position,
         card={key=c.card.key,name=c.card.name},tags=tags,life=c.life,bombs=c.bombs,gauge=c.gauge,
-        misses=c.misses,bombUses=c.bombUses}
+        misses=c.misses,bombUses=c.bombUses,
+        tech=c.tech and {id=c.tech.id,baseline=c.tech.baseline} or nil,
+        ending=c.ending and {reason=c.ending.reason,completed=c.ending.completed,won=c.ending.won} or nil}
 end
 function C.available() local c=C.peek();return c and c.state=='ready' or false end
 function C.discard()
@@ -43,10 +55,11 @@ end
 local function store(run,entry,position,state)
     local p=assert(lstg.var.upgrades.players[1])
     local tags={};for i,id in ipairs(run.affixes.rows)do tags[i]=id end
-    scoredata[C.KEY]={version=1,state=state or (run.completed>0 and 'ready' or 'used'),pending=true,
+    scoredata[C.KEY]={version=2,state=state or (run.completed>0 and 'ready' or 'used'),pending=true,
         position=position or C.position(run),card={key=entry.key,name=entry.title},tags=tags,
         life=math.max(0,RogueTen.missLimit(run)-1-(lstg.var.dead or 0)),
-        bombs=p.bombs,gauge=p.bomb_fraction,misses=lstg.var.dead or 0,bombUses=run.affix_bombs or 0}
+        bombs=p.bombs,gauge=p.bomb_fraction,misses=lstg.var.dead or 0,bombUses=run.affix_bombs or 0,
+        tech=run.tech and {id=run.tech.id,baseline=run.tech_baseline or 0} or nil}
     SaveScoreData()
 end
 function C.enter(run,entry)
@@ -71,7 +84,9 @@ function C.restore(run,c)
     run.current,run.completed=pos.current-1,pos.current-1
     run.resume_current,run.restore_card,run.restore_tags=pos.current,c.card.key,c.tags
     run.resume_position=c.position
-    run.tech_baseline=pos.current-(pos.cleared and 0 or 1)
+    -- 旧版已逐卡入账；新版沿用整局流水和已结算基线，把此前未兑现的过卡一起结算。
+    run.tech_baseline=c.tech and c.tech.baseline or pos.current-(pos.cleared and 0 or 1)
+    if c.tech and run.tech then run.tech.id=c.tech.id end
     run.cleared=pos.round==2 or pos.infinite or pos.cleared
     run.affix_bombs=c.bombUses
     run.extra_lives=c.life+c.misses-(RogueTen.missLimit({})-1);run.affix_life_penalty=0
@@ -82,20 +97,34 @@ function C.restore(run,c)
     lstg.var.dead=c.misses
     local p=assert(lstg.var.upgrades.players[1]);p.bombs,p.bomb_fraction=c.bombs,c.gauge
 end
+function C.finish(run)
+    if run.mode~='affixed' or not endings[run.exit_reason] or not live() then return end
+    local c=resultRecord();if not c then return end
+    -- 先保存真实结束意图；若结算界面打开前闪退，重启后仍能完成这次结算。
+    c.state='used'
+    if run.tech then c.version=2;c.tech={id=run.tech.id,baseline=run.tech_baseline or 0} end
+    c.ending={reason=run.exit_reason,completed=run.completed,won=run.won==true}
+    SaveScoreData()
+end
 -- 结算与状态标记随同一次Score.dat提交，闪退重启不会重复弹同一份结算。
 function C.settled(run)
-    if run.mode~='affixed' or not live()then return end
-    local c=C.peek();if not c then return end
+    if run.mode~='affixed' or not endings[run.exit_reason] or not live()then return end
+    local c=resultRecord();if not c then return end
     c.pending=false
-    if run.exit_reason~='quit' and not run.interrupted then c.state='used' end
+    c.state='used'
 end
 local function result(c)
     local pos=C.decodePosition(c.position)
+    local completed=c.ending and c.ending.completed or pos.current-(pos.cleared and 0 or 1)
+    local won=pos.round==2 or pos.infinite or pos.cleared
+    if c.ending then won=c.ending.won end
     return {mode='affixed',finished=true,no_replay=true,already_settled=not c.pending,
         round=pos.round,special_round=pos.special_round,round_index=pos.index,
         overtime=pos.infinite and 'extend' or nil,overtime_index=pos.infinite and pos.index or nil,
-        current=pos.current,completed=pos.current-(pos.cleared and 0 or 1),won=pos.round==2 or pos.infinite or pos.cleared,
-        score=0,captures=0,misses=c.misses,affix_bombs=c.bombUses,tech_earned=0}
+        current=pos.current,completed=completed,won=won,
+        score=0,captures=0,misses=c.misses,affix_bombs=c.bombUses,tech_earned=0,
+        tech=c.tech and {id=c.tech.id,effects={}} or nil,
+        tech_baseline=c.tech and c.tech.baseline or pos.current-(pos.cleared and 0 or 1)}
 end
 function C.abandon()
     if not live() or not C.available()then return end
@@ -104,9 +133,11 @@ function C.abandon()
     c.state='used';SaveScoreData()
     return run
 end
-function C.interrupted()
-    local c=C.peek();if not c or not c.pending then return end
-    local run=result(c);run.interrupted=true
+function C.hasPending() local c=resultRecord();return live() and c and c.pending or false end
+function C.interrupted(unrecoverable)
+    if not live() then return end
+    local c=resultRecord();if not c or not c.pending or not unrecoverable and C.available() then return end
+    local run=result(c);run.interrupted=true;run.exit_reason=c.ending and c.ending.reason or 'unrecoverable'
     return run
 end
 WarChronicleSave=C

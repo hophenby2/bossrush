@@ -621,6 +621,8 @@ local placeholderIndex={
     ['stage1mid_boss:Lunatic']=4,['stage2mid_boss:Lunatic']=6,
     ['stage6boss:Lunatic']=22,stage7boss=38,
 }
+-- bossA/B/C_main.lua的create_double在实例上设置ui_names；注册类名只代表其中一人。
+local doubleBossNames={A={'Mokou','Keine'},B={'Reimu','Yukari'},C={'Marisa','Yuyuko'}}
 for _,route in ipairs({'A','B','C'}) do for actor=1,2 do
     placeholderIndex['stage3'..route..'mid_boss'..actor..':Lunatic']=4
 end end
@@ -654,7 +656,7 @@ for number=1,7 do
                         finish(guard)
                     end,{stage=number,class=key,index=index,card=source},source.is_sc)
                     card.hp=source.hp
-                    card.boss_names={class.name}
+                    card.boss_names=doubleBossNames[key:match('^s3boss([ABC])double')] or {class.name}
                     if placeholderIndex[key]==index then card.practice_hidden,card.random_empty=true,true end
                 end
             end

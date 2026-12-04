@@ -58,6 +58,7 @@ function player_class:frame()
     self._playersys:frame()
     self._playersys:doFrameAfterEvent()
     if ApplyPendingTouchMovement then ApplyPendingTouchMovement(self) end
+    PlayerRespawn.frame(self)
     if lstg.var.gray or self.own_gray then
         table.insert(self.graysmear,
                 { x = self.x, y = self.y, rot = self.rot,

@@ -6,6 +6,7 @@ local Titles=dofile('mod/rogue_titles.lua')
 local Status=AffixStatus or dofile('THlib/UI/affix_status.lua')
 local scene,ink,fx='rogue_affix_scene','rogue_affix_ink','rogue_affix_effect'
 local ready=false
+local cancelling=dofile('THlib/bullet/cancel_state.lua')
 local supportReady=false
 function V.prepare()
     Status.prepare()
@@ -135,13 +136,17 @@ function V.endWorld(b)
     -- 同一RT的Sprite顶点会被下一次PostEffect复用；整屏还原和反色必须一次完成。
     Titles.canvas(function()PostEffect(fx,scene,6,'',{bounds,{1,0,0,0}},{})end)
 end
-function V.isBullet(o,includeFriendly)
+function V.isBullet(o,includeFriendly,includeCancelling)
     if o._affix_giant then return not includeFriendly end
     -- 原生弹池的壳体在AfterFrame前仍可能留在弹组，但其逻辑弹体已经退役。
     if o._sourcePoolBody and not o.mhj then return false end
-    if o.group==GROUP.PLAYER_BULLET and not includeFriendly or A.isLaser(o) or A.isBoss(o) or o.emitter or o.img=='img_void' then return false end
+    if o.group==GROUP.PLAYER_BULLET and not includeFriendly or A.isLaser(o) or o.asl and o.asl.affixLaser
+        or A.isBoss(o) or o.emitter or o.img=='img_void' then return false end
     local controller=o.controller or o.mhj and o.mhj.controller or o.asl and o.asl.c
     if controller and (not includeFriendly and controller.friendly or controller.visual or controller.effectLayer) then return false end
+    -- 大玉只替换仍在飞行的弹体；黑化则继续捕获它自己的退场动画。
+    if not includeCancelling and cancelling(o,true) then return false end
+    if o._original_despawning then return includeCancelling and o.imgclass and o.imgclass.native_game~=nil end
     if o.asl then return o.asl.kind=='bullet' end
     if o.mhj then return o.mhj.is_projectile and not (o.mhj.type and o.mhj.type<=0)
         and o.mhj.kind~='enemy' and o.mhj.kind~='decoration' end
@@ -225,7 +230,7 @@ function V.beforeDraw()
     -- 按真实图层分段捕获，Boss、自机、道具及HUD保持原色与原绘制先后。
     for group=0,15 do for _,o in ObjList(group)do
         if not o.hide and not o._affix_fence then
-            if V.isBullet(o) or o._affix_enemy_mist then bullets[#bullets+1]=o else other[o.layer]=true end
+            if V.isBullet(o,false,true) or o._affix_enemy_mist or o._affix_enemy_cancel then bullets[#bullets+1]=o else other[o.layer]=true end
         end
     end end
     for _,o in ipairs(bullets)do

@@ -71,7 +71,7 @@ function bullet:kill()
     local w = lstg.world
     New(item.obj.faith_minor, self.x, self.y)
     if self._index and BoxCheck(self, w.boundl, w.boundr, w.boundb, w.boundt) then
-        BulletBreak_Table:New(self.x, self.y, self._index)
+        BulletBreak_Table:New(self.x, self.y, self._index,self)
     end
     if self.imgclass.size == 2.0 then
         self.imgclass.del(self)
@@ -86,7 +86,7 @@ function bullet:del()
         self.imgclass.del(self)
     end
     if self._index and BoxCheck(self, w.boundl, w.boundr, w.boundb, w.boundt) then
-        BulletBreak_Table:New(self.x, self.y, self._index)
+        BulletBreak_Table:New(self.x, self.y, self._index,self)
     end
 end
 function bullet:render()
@@ -263,15 +263,32 @@ function BulletBreak_Table:frame()
         end
     end
 end
-function BulletBreak_Table:render()
+local function drawBreaks(black)
     local b
-    for i = #self.class.bulletbreak, 1, -1 do
-        b = self.class.bulletbreak[i]
-        Render("etbreak" .. b.index .. int(b.timer / 3) + 1, b.x, b.y, b.rot, b.scale / 2)
+    for i = #BulletBreak_Table.bulletbreak, 1, -1 do
+        b = BulletBreak_Table.bulletbreak[i]
+        if b.black==black then
+            Render("etbreak" .. b.index .. int(b.timer / 3) + 1, b.x, b.y, b.rot, b.scale / 2)
+        end
     end
 end
-function BulletBreak_Table:New(x, y, index)
+function BulletBreak_Table:render() drawBreaks(false) end
+local blackBreakRenderer,blackBreakClass
+function BulletBreak_Table:New(x, y, index,source)
+    local black=source and RogueAffixes and RogueAffixes.black_bullets
+        and RogueAffixes.effects.isBullet(source,false,true) or false
+    if black and (not blackBreakRenderer or not IsValid(blackBreakRenderer)) then
+        blackBreakClass=blackBreakClass or Class(object,{
+            init=function(o)
+                o.group,o.layer,o.bound,o.colli=GROUP.GHOST,LAYER.ENEMY_BULLET-50,false,false
+                o._affix_enemy_cancel=true
+            end,
+            render=function() drawBreaks(true) end,
+        },true)
+        blackBreakRenderer=New(blackBreakClass)
+    end
     table.insert(self.bulletbreak, { x = x, y = y, index = index,
+                                     black=black,
                                      scale = self.float(0.5, 0.75), rot = self.float(0, 360), timer = 0 })
 end
 

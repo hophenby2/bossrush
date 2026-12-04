@@ -18,10 +18,9 @@ local allowed={version=true,state=true,pending=true,position=true,card=true,tags
     life=true,bombs=true,gauge=true,misses=true,bombUses=true}
 for key in pairs(saved)do check(allowed[key],'只保存白名单字段：'..key)end
 check(saved.life==1 and saved.bombs==7 and saved.gauge==12345 and saved.misses==3 and saved.bombUses==2,'保存残雷与计数')
-local interrupted=C.interrupted()
-check(interrupted.no_replay and interrupted.current==5 and interrupted.completed==4,'异常退出只在标题触发无录像结算')
-C.settled(interrupted);SaveScoreData()
-check(not C.interrupted()and C.available(),'异常结算只出现一次，尚未读取的续玩点保留')
+local before=writes
+check(not C.interrupted()and C.available()and C.hasPending(),'有可恢复存档时不产生异常结算，待结算收益保留')
+check(writes==before,'检查可恢复存档不能触发结算写盘')
 lstg.var.dead=0;lstg.var.upgrades.players[1]={bombs=3,bomb_fraction=0,red=10000,blue=10000}
 local resumed={mode='affixed'};C.restore(resumed,saved)
 check(resumed.resume_current==5 and resumed.completed==4 and resumed.tech_baseline==4,'恢复正确卡位且旧进度不重复计科技')
@@ -31,8 +30,11 @@ check(lstg.var.upgrades.players[1].bombs==7 and lstg.var.upgrades.players[1].bom
 resumed.current=5;C.enter(resumed,entry)
 check(not C.available()and C.peek().state=='used','成功进入恢复卡后立即损毁续玩机会')
 check(not pcall(C.enter,resumed,entry),'同一位置不能读取第二次')
-resumed.exit_reason='quit';C.settled(resumed)
-check(not C.available()and not C.interrupted(),'读档后未过下一卡主动退出不能再续玩')
+local interrupted=C.interrupted()
+check(interrupted.no_replay and interrupted.current==5 and interrupted.completed==4
+    and interrupted.exit_reason=='unrecoverable','已消费且无法恢复的点才产生结算')
+C.settled(interrupted)
+check(not C.available()and not C.interrupted(),'无法恢复的存档只结算一次')
 resumed.current,resumed.round_index,resumed.completed=6,6,5
 resumed.affixes={rows={'hp_more'}};C.enter(resumed,entry)
 check(C.available(),'进入下一卡自动建立新续玩点')
@@ -53,7 +55,7 @@ run.current,run.completed,run.round_index=1,0,1;C.enter(run,entry)
 check(not C.available()and C.interrupted(),'未过第一卡仅保留异常结算标记，不提供续玩')
 run.current,run.completed,run.round_index=38,38,38
 C.cardCleared(run,entry)
-check(C.available()and C.peek().position=='1:C:38'and C.interrupted().won,'周目末卡通过也立即存档并保留通关状态')
+check(C.available()and C.peek().position=='1:C:38'and not C.interrupted(),'周目末卡有可恢复存档时也不提前结算')
 local last=C.copy(C.peek());local r={mode='affixed'};C.restore(r,last)
 check(r.resume_current==38 and r.tech_baseline==38 and r.cleared,'末卡仍重开该卡，但不重复计科技')
 r.current=38;C.enter(r,entry);r.completed=38;r.affixes={rows=last.tags};C.cardCleared(r,entry)
@@ -72,6 +74,19 @@ C.settled(abandoned)
 check(not C.interrupted(),'放弃结算后不再触发异常结算')
 scoredata[C.KEY]=C.copy(saved);scoredata[C.KEY].pending=false
 check(C.abandon().already_settled and not C.interrupted(),'已结算的存档放弃时不重发异常结算')
+-- 新版保留尚未结算的整局流水；旧版逐卡已入账的进度不重复领取。
+local modern={mode='affixed',round=1,round_index=7,current=7,completed=6,extra_lives=2,
+    tech={id=77,effects={life=2}},tech_baseline=0,affixes={rows={'hp_more'}}}
+C.enter(modern,entry)
+local point=C.copy(C.peek());local continued={mode='affixed',tech={id=78,effects={life=2}}}
+C.restore(continued,point)
+check(point.version==2 and continued.tech.id==77 and continued.tech_baseline==0,
+    '新版续玩沿用原局流水，保留所有尚未入账的过卡')
+local old=C.copy(saved);old.version=1;old.tech=nil
+local migrated={mode='affixed',tech={id=79,effects={}}};C.restore(migrated,old)
+check(migrated.tech.id==79 and migrated.tech_baseline==4,'旧格式以此前已入账的四卡为基线')
+local prior=writes;C.settled({mode='affixed',exit_reason='quit'})
+check(C.available()and C.hasPending()and writes==prior,'普通返回标题不能消费待结算收益')
 -- 普通二周目只有一次50%替换骰；里二周目固定3负面1灾厄，无额外骰。
 for _,value in ipairs({1,2})do
     local calls=0;local gen={Int=function(_,a,b)calls=calls+1;check(a==1 and b==2,'仅一次二选一');return value end}

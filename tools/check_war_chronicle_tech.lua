@@ -16,11 +16,19 @@ check(available==1,'初始仅一个高亮')
 check(not T.purchase('n02')and not T.purchase('n01'),'不能绕过前置或余额')
 local run={mode='affixed',tech=T.snapshot()}
 for i=1,4 do check(T.cleared(run,i)==0 and T.points()==0,'每五关才得点')end
-check(T.cleared(run,5)==1 and T.points()==1,'第五关得1点')
-check(T.cleared(run,5)==0 and d.clears==5,'同次过关不可重复计点')
+local before=saves
+check(T.cleared(run,5)==0 and T.points()==0 and d.clears==0 and saves==before,'第五关只记局内进度，不提前入账或写盘')
+run.finished,run.exit_reason=true,'death'
+check(T.settle(run)==1 and T.points()==1,'真正结算时第五关得1点')
+check(T.settle(run)==0 and d.clears==5,'同一局重复结算不重发科技')
+check(T.settle({mode='affixed',tech=run.tech,completed=50,finished=true,exit_reason='quit'})==0
+    and d.clears==5,'返回标题不得借用结算入口发点')
 check(T.purchase('n01')and T.points()==0,'消耗1点点亮起点')
 check(T.status('n02')=='available'and T.status('n03')=='locked','只激活相邻节点')
-for i=6,38 do T.cleared(run,i)end
+local second={mode='affixed',tech=T.snapshot()}
+for i=1,33 do T.cleared(second,i)end
+check(d.clears==5 and T.points()==0,'新局未结算进度不进入余额')
+second.finished,second.exit_reason=true,'abandon';T.settle(second)
 check(T.points()==6 and d.clears==38,'38关获得7点，扣已花的1点')
 check(T.purchase('n02')and T.points()==4,'大节点消耗2点')
 check(T.status('n03')=='available'and T.status('n11')=='available'and T.status('n56')=='available','分支解锁')
@@ -31,10 +39,13 @@ check(nextRun.tech.effects.life==1 and nextRun.tech.effects.gravity_half==1,'下
 T.cleared(nextRun,1);check(T.points()==4,'跨局累计39关')
 nextRun.filters={rules={disable_tech=true}}
 check(next(T.effects(nextRun))==nil and nextRun.tech.effects.life==1,'停用科技不破坏已购节点快照')
-T.cleared(nextRun,2);check(T.points()==5,'跨局第40关得点')
+T.cleared(nextRun,2);check(T.points()==4,'跨局第40关仍等到结算才得点')
+nextRun.finished,nextRun.exit_reason=true,'clear'
+check(T.settle(nextRun)==1 and T.points()==5,'跨局累计40关在结算时得到科技点')
 nextRun.filters.rules.disable_tech=false
 check(T.effects(nextRun).life==1 and T.effects(nextRun).gravity_half==1,'取消停用后恢复科技效果')
-replay=true;T.cleared(nextRun,12);check(d.clears==40,'录像不增加科技进度');replay=false
+replay=true;T.settle({mode='affixed',tech=nextRun.tech,completed=12,finished=true,exit_reason='death'})
+check(d.clears==40,'录像不增加科技进度');replay=false
 T.cleared({mode='staged',tech=nextRun.tech},9);check(d.clears==40,'挑战与混沌不加科技点')
 check(next(T.effects{mode='staged',tech=nextRun.tech})==nil,'其他模式无科技效果')
 local copied=T.copy(nextRun.tech);copied.effects.life=100
@@ -71,6 +82,18 @@ local child=setmetatable({init=function(o)o.hp,o.maxhp=100,100;o.IsBoss=true end
 local b=New(child);child.take_damage(b,20);check(near(b.hp,90),'不死Boss半伤且源类与宿主类不会重复减半')
 local minion=New(child);minion.IsBoss=false;child.take_damage(minion,20);check(near(minion.hp,80),'使魔仍全伤')
 run.tech.effects.immortal_half=nil;A.activate(run);child.take_damage(b,20);check(near(b.hp,90),'未点科技仍然不死')
+-- 原作使魔可在自己的伤害回调中递归调用主人的原始受伤函数。
+-- 嵌套期间只跳过伤害单位换算，不能跳过新目标的不死倍率。
+local rawBoss={init=function(o)o.IsBoss=true;o.hp,o.maxhp=100,100 end,
+    take_damage=function(o,dmg)o.hp=o.hp-dmg end}
+local target=New(rawBoss)
+local familiar={init=function(o)o.hp,o.maxhp=100,100 end,
+    take_damage=function(o,dmg)o.hp=o.hp-dmg;rawBoss.take_damage(target,dmg*.5)end}
+local f=New(familiar);familiar.take_damage(f,20)
+check(near(target.hp,100)and near(f.hp,80),'不死本体不能被无原生减伤入口的使魔转伤绕过')
+run.tech.effects.immortal_half=1;A.activate(run);familiar.take_damage(f,20)
+check(near(target.hp,95)and near(f.hp,60),'减弱不死后使魔半伤再乘50%，使魔自身仍全伤')
+run.tech.effects.immortal_half=nil;A.activate(run)
 check(WarChronicleTech.byId.n45.effect=='bomb_unseal' and WarChronicleTech.byId.n45.icon=='bulb','残机节点替换为破封灯泡')
 run.tech.effects.bomb_unseal=1;run.affixes.rows={'bomb_seal'};A.activate(run)
 check(A.bomb_seal and A.bomb_unseal and A.inputKey('spell',true),'破封科技允许封印期间输入手动雷')

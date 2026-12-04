@@ -228,3 +228,11 @@ python3 tools/native-player-tests/native_practice_options.py --restore --out /tm
 ```
 
 菜单原生回归使用隔离存档，实际从标题进入雪莲华四面和符卡练习、返回标题并重建菜单，核对恢复位置；还检查空存档的默认用户名、未弹出公告、默认调试入口，以及存在隐藏子菜单时返回标题后连续五次按 8。第二次进程检查上次选项已写入磁盘。
+
+### 扣命后的入场与输入锁（2026-12-04）
+
+`THlib/player/respawn.lua`只在真正miss结算后建立等待/入场状态。普通自机保留40帧死亡等待，再参考本地TH10的60帧入场，从场地下方32单位移到下边界上方48单位。AEX+压缩包的`game/packages/thlib-scripts/THlib/player/player_system.lua`也在death=50时重设底部位置，随后固定路径入场并屏蔽控制。各作原生机体保留原有死亡等待、消弹与结算，入场终点和禁控期限沿其后端接入；原本没有缓慢入场的机体补齐入场。Like Dreamer在桥接层区分原作免死雷与实际扣命，并同步其逻辑坐标。
+
+键盘事件、普通移动、触屏直接移动及“锁定期间仍可拖动”的补偿路径共用此锁；活动触点每帧重设到自动移动后的位置，解锁时不追赶旧目标。决死成功、自动雷及雪莲华只破结界均不进入这套状态。续关显式清除旧状态。
+
+`luajit tools/native-player-tests/check_respawn.lua`覆盖正式普通miss、键盘/触屏输入、TH10路径、六作死亡时钟、结界例外及Like Dreamer原作结算；`check_deathbomb.lua`保留决死边界检查。`tools/check_multi_boss_rings.lua`和`tools/check_boss_death.lua`检查死亡演出期间全部血圈隐藏、存活Boss恢复，以及多Boss演出/停火时序。这些是Lua逻辑与绘制提交检查，不代表Android原生实测。

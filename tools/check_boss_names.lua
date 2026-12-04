@@ -16,6 +16,28 @@ assert(snow.profiles[snow.phases['L/stage4/bossA/4'][1]].name=='荼靡 结音 / 
 assert(snow.profiles[snow.phases['L/stage4/bossA/4'][2]].name=='荼靡 结音 / 墨樱 初月')
 local summer=dofile('mod/GAME/th40/phases.lua')
 local found=0
-for _,card in ipairs(summer.phases)do if card.boss=='Rakukun' then assert(card.boss_name=='桃雨落薰');found=found+1 end end
+for _,card in ipairs(summer.phases)do if card.boss=='Rakukun' then assert(card.boss_name=='桃雨洛薰');found=found+1 end end
 assert(found>0)
 print('PASS 春雪 '..count..' 张卡按演员署名，四面角色切换、永夜角色索引、雪莲华双Boss与夏夜祭姓名')
+
+-- 共用左上角取实例或原作HUD的显示名，不依赖引擎实例继承自定义类字段。
+local N=dofile('THlib/enemy/boss_names.lua')
+IsValid=function(o)return o and o.live end
+local function names(b)return table.concat(N.actor(b),'|')end
+assert(names({ui={name='Emitsu'},class={name='不能读取的类名'}})=='Emitsu','祈华梦ui.name遗漏')
+assert(names({name='博丽灵梦',ui={name='旧称'}})=='博丽灵梦','运行中角色名被旧HUD名覆盖')
+assert(names({name='  ',ui={name='Emitsu'}})=='Emitsu','空白实例名遮住有效HUD名')
+assert(names({name='',ui={name=''}})=='','无名Boss被补成占位名字')
+assert(names({hide=true,name='隐藏流程主控'})=='','隐藏主控的备用名进入显示名单')
+local master={name='Mokou',ui_names={'Mokou','Keine'}}
+master.slave_boss={{live=true,master_boss=master,ui={name='Mokou'}},{live=true,master_boss=master,ui={name='Keine'}}}
+assert(names(master)=='Mokou|Keine','原作双人名单被主控别名替代或重复显示')
+master.hide=true
+assert(names(master)=='Mokou|Keine','隐藏主控丢失可见身体的HUD姓名')
+master.slave_boss[2].hide=true
+assert(names(master)=='Mokou','隐藏身体仍进入名单')
+_sc_pr_table={[39]={{sc_group={{boss={name='未经确认的注册名'},card={}}}}}}
+assert(#N.entry({level=39,index=1})==0,'预告使用了不等于左上角的注册类名')
+_sc_pr_table[39][1].sc_group[1].card.boss_names={'甲 / 乙','甲'}
+assert(table.concat(N.entry({level=39,index=1}),'|')=='甲|乙','明确登记的多人预告未分行去重')
+print('PASS 共用Boss姓名：原作HUD/实例名、双人覆盖名单、隐藏主控/身体及空名')

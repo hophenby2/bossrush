@@ -143,16 +143,19 @@ function M.render(c,kind)
     else
         local cfg=D.prefabs.xiaodantexiao
         for _,p in ipairs(c.end_effects or {}) do
-            local key=cfg.sprite
-            for _,frame in ipairs(cfg.animation) do if frame[1]<=p.age/120 then key=frame[2] else break end end
-            local rgb=palette[p.color]
-            sprite(key,cfg.material,p.x,p.y,0,p.size,p.size,{rgb[1],rgb[2],rgb[3],1})
+            if p.black==(kind=='end-black') then
+                local key=cfg.sprite
+                for _,frame in ipairs(cfg.animation) do if frame[1]<=p.age/120 then key=frame[2] else break end end
+                local rgb=palette[p.color]
+                sprite(key,cfg.material,p.x,p.y,0,p.size,p.size,{rgb[1],rgb[2],rgb[3],1})
+            end
         end
     end
 end
 local Renderer=Class(object,{
     init=function(o,c,kind)
         o.owner,o.kind=c,kind;o.bound,o.colli=false,false;o.group=GROUP.GHOST
+        o._affix_enemy_cancel=kind=='end-black'
         o.layer=LAYER.ENEMY_BULLET+(kind=='attack' and -8 or -1)
     end,
     render=function(o) M.render(o.owner,o.kind) end,
@@ -195,8 +198,11 @@ function M.endBullet(s)
     ensure(s.c,'end')
     local p=table.remove(free) or {};count=count+1;s.endEffect=true
     p.x,p.y,p.age,p.birth=s.x,s.y,0,s.c.time+1
-    p.size=(s.dispelSize or assert(scales[s.shape]))*s.scaleY
+    -- Bulletmove.y来自a6_7（宽），原Ins_endbullet乘此值，不乘光束的长轴a6_8。
+    p.size=(s.dispelSize or assert(scales[s.shape]))*s.scaleX
     p.color=math.floor(s.color/2)+1
+    p.black=not s.affixLaser and RogueAffixes and RogueAffixes.black_bullets==true or false
+    if p.black then ensure(s.c,'end-black') end
     local list=s.c.end_effects or {};s.c.end_effects=list;list[#list+1]=p
 end
 function M.tick(c)
@@ -219,7 +225,7 @@ function M.clear(c)
     for _,p in ipairs(c.end_effects or {}) do count=count-1;free[#free+1]=p end
     for _,p in ipairs(c.attack_effects or {}) do dispose(p.root);if p.anchor then pool.unpin(p.anchor) end end
     c.end_effects,c.attack_effects=nil,nil
-    for _,kind in ipairs({'attack','end'}) do
+    for _,kind in ipairs({'attack','end','end-black'}) do
         local key=kind..'_effects_renderer';local o=c[key];c[key]=nil
         if o and IsValid(o) then object.RawDel(o) end
     end

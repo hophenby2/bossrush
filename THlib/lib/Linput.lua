@@ -85,6 +85,7 @@ end
 
 -- 拖动按触点增量缩放，停时不积攒目标；键盘和原作逻辑的时间倍率仍由各后端处理。
 function TouchInputTimeScale(p)
+    if PlayerRespawn and PlayerRespawn.locked(p) then return 0 end
     if p.time_stop or GetCurrentSuperPause and GetCurrentSuperPause()>0 then return 0 end
     local time=NativeTime
     local scale=time and time.owner and not time.owner.closed and time.scale or 1
@@ -95,6 +96,7 @@ end
 
 -- 返回自机追随拖拽目标的一帧位移；末帧截断到目标，手指抬起后不保留惯性。
 function TouchInputMovement(p,key,speed)
+    if PlayerRespawn and PlayerRespawn.locked(p) then p._touch_movement_used=true;return 0,0 end
     if not key or type(key.touch_x)~='number' or type(key.touch_y)~='number' then return end
     p._touch_movement_used=true
     if TouchInputTimeScale(p)==0 then return 0,0 end
@@ -109,8 +111,9 @@ function TouchInputMovement(p,key,speed)
     return dx,dy
 end
 
--- 新移动端流程允许死亡/锁定期间继续拖动；使用已记录的输入，每帧最多积分一次。
+-- 常规锁定仍可按移动端选项拖动；真正死亡后的等待/入场必须先完成，不能绕过输入锁。
 function ApplyPendingTouchMovement(p)
+    if PlayerRespawn and PlayerRespawn.locked(p) then p._touch_movement_used=true;return end
     if not lstg.var or not lstg.var.__touch_always or p._touch_movement_used then return end
     local key=p.key or KeyState
     local speed=p.slow==2 and p.llspeed or p.slow==1 and p.lspeed or p.hspeed

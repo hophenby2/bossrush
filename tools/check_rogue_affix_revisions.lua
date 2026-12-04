@@ -3,6 +3,7 @@ local f=assert(io.open('tools/check_rogue_affixes.lua','rb'));local setup=f:read
 setup=setup:sub(1,assert(setup:find('for _,test in ipairs',1,true))-1)
 local checks=[=[
 GROUP.GHOST,GROUP.PLAYER_BULLET=0,3
+LAYER={ENEMY_BULLET=-200}
 object={RawDel=function(o)o.deleted=true end}
 local function phase(rows)
     A.begin(run,6);run.affixes.rows=rows;A.activate(run)
@@ -93,15 +94,22 @@ for _,black in ipairs({false,true})do
     local invisible={group=GROUP.ENEMY_BULLET,layer=-200,mhj={is_projectile=true,type=0,controller={}},hide=false}
     local blank={group=GROUP.ENEMY_BULLET,layer=-200,img='img_void',hide=false}
     local decor={group=GROUP.ENEMY_BULLET,layer=-200,mhj={is_projectile=true,controller={effectLayer=true}},hide=false}
-    objects={a,own,beam,curve,friendly,b,c,e,emitter,invisible,blank,decor};rendered={};posts=0
+    local cancelled={group=GROUP.GHOST,layer=-201,mhj={kind='projectile',is_projectile=true,type=8,dis=true,controller={}},hide=false}
+    local nativeCancel={group=GROUP.GHOST,layer=-202,_original_despawning=true,imgclass={native_game=7},hide=false}
+    local sourceBeam={group=GROUP.ENEMY_BULLET,layer=-203,asl={kind='bullet',affixLaser=true},hide=false}
+    objects={a,own,beam,curve,friendly,b,c,e,emitter,invisible,blank,decor,cancelled,nativeCancel,sourceBeam};rendered={};posts=0
     A.beforeDraw()
     check(a.hide and b.hide and c.hide and e.hide,'各作品普通弹交给同层大玉绘制对象')
     check(not own.hide and not beam.hide and not curve.hide and not friendly.hide and not emitter.hide,'双方激光、自机弹和发射器不替换')
     check(not invisible.hide and not blank.hide and not decor.hide,'透明逻辑弹和纯背景装饰不会变成可见大玉')
+    check(not cancelled.hide and not nativeCancel.hide and not sourceBeam.hide,'大玉不能覆盖原生/春雪消弹或拉伸光束')
+    check(A.effects.isBullet(cancelled,false,true)and A.effects.isBullet(nativeCancel,false,true)
+        and not A.effects.isBullet(sourceBeam,false,true),'黑化保留子弹自己的消弹，拉伸光束排除')
     local order={};for _,o in ipairs(objects)do if not o.hide then order[#order+1]=o end end
     table.sort(order,function(x,y)return x.layer<y.layer end)
     for _,o in ipairs(order)do
         if o._affix_fence or o._affix_giant then o.class.render(o)
+        elseif o==cancelled or o==nativeCancel then check((#stack>0)==black,'已退场子弹的消弹继续黑化')
         else check(#stack==0,'自机弹及激光不进入黑化目标')end
     end
     check(#rendered==4 and rendered[1].black==black,'大玉之灾与黑化可独立或同时生效')
@@ -109,9 +117,28 @@ for _,black in ipairs({false,true})do
     check(not a.hide and not b.hide and not c.hide and not e.hide,'绘制结束立即还原hide')
     check(a.img=='needle' and a.a==1 and a.b==2 and a.rect and a.rot==35 and a.hscale==.2 and a.vscale==.3,'图片绑定、判定形状与缩放完全不动')
     check(b.a==3 and b.b==4 and c.a==5 and c.b==6 and e.a==7 and e.b==8,'各移植后端判定不变')
-    check(#stack==0 and posts==(black and 1 or 0),'同层替身只合成一次')
+    check(#stack==0 and posts==(black and 1 or 0),'同层替身与相邻消弹只合成一次')
     for _,proxy in pairs(A.effects.giants)do check(proxy.hide and #proxy.bullets==0,'绘制后替身不残留引用')end
 end
+-- 通用消弹容器可同时包含普通弹和激光碎片，不能把整个容器一起染黑。
+local f=assert(io.open('THlib/bullet/bullet.lua','rb'));local code=f:read('*a');f:close()
+local first=assert(code:find('BulletBreak_Table = Class',1,true))
+local last=assert(code:find('\nInclude(',first,true))
+assert(loadstring(code:sub(first,last-1)))()
+phase({'black_bullets'});objects={};used={};posts=0;BulletBreak_Table.bulletbreak={}
+local blackDraws,normalDraws=0,0
+Render=function()
+    if #stack>0 then blackDraws=blackDraws+1 else normalDraws=normalDraws+1 end
+end
+BulletBreak_Table:New(0,0,2,{group=GROUP.ENEMY_BULLET})
+BulletBreak_Table:New(0,0,2,{group=GROUP.LASER,IsLaser=true})
+local container={group=GROUP.GHOST,layer=LAYER.ENEMY_BULLET-50,class=BulletBreak_Table}
+objects[#objects+1]=container
+A.beforeDraw();local ordered={};for _,o in ipairs(objects)do ordered[#ordered+1]=o end
+table.sort(ordered,function(a,b)return a.layer<b.layer end)
+for _,o in ipairs(ordered)do o.class.render(o)end
+A.afterDraw()
+check(blackDraws==1 and normalDraws==1,'通用消弹批次只黑化普通弹，激光消散保留原色')
 A.clear(run);check(not A.giant_bullets and not A.oil_leak and A.missCost==1,'切卡清理全部新增状态')
 print('词条修订检查通过：'..n..'项')
 ]=]
