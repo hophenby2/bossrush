@@ -1,6 +1,6 @@
 """只修改入包音频副本；音效保留解码帧数，BGM按目标采样率保持时长。"""
 from concurrent.futures import ThreadPoolExecutor
-from optimization_cache import content_key, reuse_path_cache, write_cache
+from optimization_cache import content_key, reuse_path_cache, write_cache, cache_entry
 from pathlib import Path
 import io
 import json
@@ -23,6 +23,10 @@ def optimize_audio(sources, cache, compression_level=.2, game_root=None):
         raw = source.read_bytes()
         codec = f'vorbis-v1-compression-{compression_level}-{sf.__version__}-{sf.__libsndfile_version__}'
         key = content_key(raw, codec + '-wav-' + str(source.suffix.lower()=='.wav'))
+        with cache_entry(cache,key):
+            return encode_entry(source,raw,codec,key)
+
+    def encode_entry(source,raw,codec,key):
         reuse_path_cache(cache, key, source, raw, codec, game_root)
         metadata, target = cache / (key + '.json'), cache / (key + '.ogg')
         if metadata.exists():
@@ -89,6 +93,10 @@ def optimize_music(sources, cache, compression_level=.5, minimum_bitrate=192000,
         if bitrate_kbps:
             codec += f'-managed-v1-{bitrate_kbps}-{encoder_version}'
         key = content_key(raw, codec)
+        with cache_entry(cache,key):
+            return encode_entry(source,raw,codec,key)
+
+    def encode_entry(source,raw,codec,key):
         reuse_path_cache(cache, key, source, raw, codec, game_root)
         metadata, target = cache / (key + '.json'), cache / (key + '.ogg')
         if metadata.exists():

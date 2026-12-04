@@ -28,6 +28,22 @@ with tempfile.TemporaryDirectory() as temporary:
     different=cache.content_key(raw+b'changed',policy)
     cache.reuse_path_cache(stored,different,source,raw+b'changed',policy,snapshot)
     assert not (stored/(different+'.json')).exists(),'素材变化不能误用旧缓存'
+    # 多个路径的相同音效必须完成一次编码后再共用容器，不能互相覆盖Vorbis随机序号。
+    import numpy as np
+    import soundfile as sf
+    from audio_optimizer import optimize_audio
+    audio=root/'audio';audio.mkdir()
+    first=audio/'0.wav'
+    sf.write(first,np.random.default_rng(42).uniform(-.3,.3,(22050,2)),22050,subtype='PCM_16')
+    paths=[first]
+    for i in range(1,8):
+        p=audio/(str(i)+'.wav');p.write_bytes(first.read_bytes());paths.append(p)
+    variants,records=optimize_audio(paths,root/'audio-cache',compression_level=1.0)
+    assert len(variants)==8 and len(set(variants.values()))==1,'相同音效未共用完整编码产物'
+    assert all(r['converted'] and r['frames']==22050 for r in records.values())
+    encoded=next(iter(variants.values()))
+    assert sf.info(encoded).frames==22050
+    assert not list((root/'audio-cache').glob('*.json.*')),'编码完成后残留临时文件'
     target=stored/'concurrent.json';data=b'complete-cache'
     replace=cache.os.replace
     def concurrent_publish(temporary,path):
