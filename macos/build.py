@@ -72,8 +72,10 @@ def main():
  parser=argparse.ArgumentParser(description=__doc__)
  parser.add_argument('--game-root',type=Path,help='从指定的已提交源码快照复制游戏内容')
  parser.add_argument('--update-assets',action='store_true',help='更新游戏资源；原生补丁有改动时同步重建引擎')
+ parser.add_argument('--texture-atlases',action=argparse.BooleanOptionalAction,default=True,help='用PyTexturePacker合并已核对的原生精灵散图（默认启用）')
  parser.add_argument('--jobs',type=int,default=min(os.cpu_count() or 4,8))
  args=parser.parse_args()
+ shared.TEXTURE_ATLASES=args.texture_atlases
  if args.game_root:
   GAME=args.game_root.resolve()
   if not (GAME/'core.lua').is_file():parser.error('--game-root 必须包含 core.lua')

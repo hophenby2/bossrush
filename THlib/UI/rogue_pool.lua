@@ -4,9 +4,11 @@ local reference=dofile('THlib/UI/tech_tree_reference.lua')
 local options={}
 local stagedOptions={}
 local affixedOptions={}
-local works={{'TH31','永夜抄'},{'TH32','红魔乡'},{'TH34','妖妖梦'},{'TH35','风神录'},
-    {'TH37','幕华祭春雪'},{'TH38','雪莲华'},{'TH39','幕华祭永夜'},{'TH40','夏夜祭'},
-    {'TH41','祈华梦'},{'TH42','Like Dreamer'},{'TH43','栖霞园'}}
+local works={
+    {'TH32','红魔乡'},{'TH34','妖妖梦'},{'TH31','永夜抄'},{'TH35','风神录'},
+    {'TH40','夏夜祭'},{'TH38','雪莲华'},{'TH41','祈华梦'},
+    {'TH37','幕华祭春雪篇'},{'TH39','幕华祭永夜篇'},
+    {'TH42','Like Dreamer'},{'TH43','栖霞园'}}
 for i,work in ipairs(works) do
     options[#options+1]={group='stages',key=work[1],text=work[2],x=505+((i-1)%3)*141,
         y=376-math.floor((i-1)/3)*30,width=133}

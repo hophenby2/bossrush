@@ -8,7 +8,12 @@ SetAttr=function(o,k,v) o[k]=v end
 object={Del=function(o) o.live=false end}
 local effects,network,bombs=0,0,0
 New=function() effects=effects+1;return {} end
-PlaySound=noop
+local sounds={}
+PlaySound=function(name)sounds[name]=(sounds[name] or 0)+1 end
+GetResourceStatus=function()return 'global'end
+SetResourceStatus=noop
+CheckRes=function()return false end
+LoadSound=noop
 GameNet={miss=function() network=network+1 end}
 lstg={var={},world={}}
 stage={current_stage={stage_name='test',is_menu=false}}
@@ -18,7 +23,7 @@ item={PlayerMiss=function() lstg.var.dead=lstg.var.dead+1 end}
 dofile('THlib/player/player_system.lua')
 local prototype=player_lib.system
 local function setup(available,held)
-    effects,network,bombs=0,0,0
+    effects,network,bombs=0,0,0;sounds={}
     lstg.var={__drops_version=GameDrops.VERSION,dead=0};GameDrops.reset()
     lstg.var.upgrades.players[1].bombs=available
     local p={x=0,y=0,death=0,protect=0,A=2,B=2,grazer={},lh=0,slow=0,nextshoot=0,nextspell=0,nextsp=0,
@@ -33,7 +38,10 @@ local function setup(available,held)
     p._wisys={frame=noop}
     return p,s
 end
-local function hit(p,s) s:colli({live=true,colli=true,group=GROUP.ENEMY_BULLET}) end
+local function hit(p,s)
+    s:colli({live=true,colli=true,group=GROUP.ENEMY_BULLET})
+    assert(sounds.pldead00==1,'碰撞当帧必须播放一次被弹音，不能等待决死/自动雷结果')
+end
 for frame=1,8 do
     local p,s=setup(3)
     hit(p,s)
@@ -42,6 +50,7 @@ for frame=1,8 do
     assert(p.death==0 and not p.__deathbomb_pending and lstg.var.dead==0 and bombs==1,'第'..frame..'帧决死失败')
     for _=1,12 do s.spell=false;s:frame() end
     assert(lstg.var.dead==0 and effects==0 and network==0,'决死后仍登记死亡')
+    assert(sounds.pldead00==1,'决死后重复播放被弹音')
 end
 for _,available in ipairs({0,3}) do
     local p,s=setup(available)

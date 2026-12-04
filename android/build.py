@@ -32,6 +32,7 @@ OPTIMIZE_FONTS = False
 TRANSPARENT_WEBP = False
 COMPACT_MUSIC = False
 COMPRESSION_PROFILE = None
+TEXTURE_ATLASES = True
 PROFILES = {
     '1gb': {'max_bytes':1000000000,'image_psnr':36,'image_qualities':(85,90,95),
             'music_compression':.95,'music_min_bitrate':80000,'sound_compression':.2},
@@ -337,6 +338,16 @@ def prepare_assets():
                 if header[:8] == b'\x89PNG\r\n\x1a\n':
                     dimensions[relative.as_posix()] = struct.unpack('>II', header[16:24])
                     if OPTIMIZE_ASSETS: dimensions[native.as_posix()]=dimensions[relative.as_posix()]
+    atlas_frames={}
+    if TEXTURE_ATLASES:
+        from texture_atlas import prepare_atlases
+        atlas_frames,atlas_report=prepare_atlases(destination,paths,asset_variants,dimensions,CACHE/'texture-atlases',GAME)
+        write_utf8(BUILD/'texture-atlases.json',json.dumps(atlas_report,ensure_ascii=False,indent=2)+'\n')
+        print('PyTexturePacker图集：%d个逻辑图片，%d→%d张纹理，压缩载荷减少%.2f MiB，准备%.3f秒'%(
+            atlas_report['logical_images'],atlas_report['textures_before'],atlas_report['textures_after'],
+            (atlas_report['zip_bytes_before']-atlas_report['zip_bytes_after'])/1048576,atlas_report['prepare_seconds']),flush=True)
+    from texture_atlas import manifest as atlas_manifest
+    write_utf8(destination/'asset_atlases.lua',atlas_manifest(atlas_frames))
     write_utf8(BUILD/'asset-pruning.json', json.dumps(excluded, ensure_ascii=False, indent=2)+'\n')
     print(f'裁剪Like Dreamer旧图集和宿主已替代的界面资源：{len(excluded)}个', flush=True)
     if OPTIMIZE_ASSETS:
@@ -361,7 +372,7 @@ def prepare_assets():
         commit=subprocess.check_output(['git','-C',str(GAME),'rev-parse','HEAD'],text=True).strip()
         write_utf8(destination/'android/build-profile.json',json.dumps(
             {'version':game_version(GAME),'profile':COMPRESSION_PROFILE,'source_commit':commit,
-             'architecture':ABI,**PROFILES[COMPRESSION_PROFILE]},
+             'architecture':ABI,'texture_atlases':TEXTURE_ATLASES,**PROFILES[COMPRESSION_PROFILE]},
             ensure_ascii=False,indent=2)+'\n')
     for script in (destination / 'android').glob('*.lua'):
         write_utf8(script, script.read_text(encoding='utf-8-sig'))
@@ -541,7 +552,7 @@ def sign_apk(tools, keytool, unsigned):
 
 
 def main():
-    global GAME, BUILD, NATIVE, DIST, ABI, OPTIMIZE_ASSETS, COMPRESS_AUDIO, LOSSY_IMAGES, OPTIMIZE_FONTS, TRANSPARENT_WEBP, COMPACT_MUSIC, COMPRESSION_PROFILE
+    global GAME, BUILD, NATIVE, DIST, ABI, OPTIMIZE_ASSETS, COMPRESS_AUDIO, LOSSY_IMAGES, OPTIMIZE_FONTS, TRANSPARENT_WEBP, COMPACT_MUSIC, COMPRESSION_PROFILE, TEXTURE_ATLASES
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--game-root', type=Path, help='从指定的游戏源码快照打包，隔离工作区其他未提交改动')
     parser.add_argument('--engine-archive')
@@ -555,6 +566,7 @@ def main():
     parser.add_argument('--transparent-webp',action='store_true',help='透明图片使用WebP，需要完整构建以启用对应的原生Alpha解码修复')
     parser.add_argument('--compact-music',action='store_true',help='全部BGM使用紧凑Vorbis档位，隐含--compress-audio')
     parser.add_argument('--compression-profile',choices=tuple(PROFILES),help='核心图片无损，其他资源按1gb/750mb/500mb档压缩；超预算停止发布')
+    parser.add_argument('--texture-atlases',action=argparse.BooleanOptionalAction,default=True,help='使用PyTexturePacker合并已核对的原生精灵散图，保持像素和原始尺寸（默认启用）')
     parser.add_argument('--package-only', action='store_true')
     parser.add_argument('--update-assets', '--update-lua', dest='update_assets', action='store_true', help='复用已经生成的原生库，更新 assets 并重新签名')
     parser.add_argument('--jobs', type=int, default=min(os.cpu_count() or 4, 8))
@@ -571,6 +583,7 @@ def main():
     TRANSPARENT_WEBP = args.transparent_webp
     COMPACT_MUSIC = args.compact_music
     COMPRESSION_PROFILE=args.compression_profile
+    TEXTURE_ATLASES=args.texture_atlases
     if COMPRESSION_PROFILE:
         OPTIMIZE_ASSETS=LOSSY_IMAGES=COMPRESS_AUDIO=OPTIMIZE_FONTS=TRANSPARENT_WEBP=COMPACT_MUSIC=True
     if args.game_root:

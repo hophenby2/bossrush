@@ -68,3 +68,16 @@ assert(centers[1][2]==-75 and centers[1][3]==120 and centers[3][2]==75 and cente
 left.invalid=true;H.frame();draw()
 assert(#draws==90 and #centers==2 and centers[1][2]==75,'死亡身体的血圈没有清理')
 print('PASS 祈华梦隐藏主控双人卡的共用血量、独立坐标与身体回收')
+
+-- 清场回收副身体后，死亡演出仍沿用两个原位置和宿主的漂移。
+sourceBoss.is_exploding=true;sourceBoss.hp=0
+sourceBoss.__death_origins={{-75,120},{75,100}}
+sourceBoss.__death_start_x,sourceBoss.__death_start_y=sourceBoss.x,sourceBoss.y
+sourceBoss.__death_names={'甲','乙'}
+sourceBoss.slave_boss=nil
+sourceBoss.x=sourceBoss.x+8;sourceBoss.y=sourceBoss.y-5
+H.frame();draw()
+assert(#draws==0 and #centers==4,'死亡演出副身体血圈被清场删掉或主圈重复')
+assert(centers[1][2]==-67 and centers[1][3]==115 and centers[3][2]==83,'死亡圈没有跟随演出位置')
+assert(table.concat(H.names(),'/')=='甲/乙','死亡演出丢失多Boss名单')
+print('PASS 副身体清场后两个死亡圈、演出漂移和多Boss姓名保留')

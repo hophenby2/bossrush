@@ -27,6 +27,10 @@ def main():
         prefix=next(n[:-len('core.lua')] for n in z.namelist() if n.endswith('/core.lua')) if a.windows else 'assets/game/'
         mapping='windows/asset_aliases.lua' if a.windows else 'asset_variants.lua'
         aliases=dict(re.findall(r'\["(.*?)"\]="(.*?)"',z.read(prefix+mapping).decode()))
+        atlases={}
+        if prefix+'asset_atlases.lua' in z.namelist():
+            atlases={name:json.loads('['+row+']') for name,row in re.findall(
+                r'\["([^"]+)"\]=\{([^}]+)\}',z.read(prefix+'asset_atlases.lua').decode())}
         logical={n[len(prefix):] for n in z.namelist() if n.startswith(prefix)}|set(aliases) if a.windows else set(re.findall(r'"(.*?)"',z.read(prefix+'asset_index.lua').decode()))
         if not a.windows:
             for image in native_font_images(a.root):
@@ -44,14 +48,17 @@ def main():
                 assert target not in aliases,('资源别名不能形成链',path,target)
                 packed=z.read(prefix+target)
                 with Image.open(source) as original,Image.open(io.BytesIO(packed)) as decoded:
-                    assert original.size==decoded.size,('尺寸变化',path)
                     x,y=original.convert('RGBA'),decoded.convert('RGBA')
+                    if path in atlases:
+                        _,left,top,width,height=atlases[path]
+                        y=y.crop((left,top,left+width,top+height))
+                    assert original.size==y.size,('尺寸变化',path)
                     assert x.getchannel('A').tobytes()==y.getchannel('A').tobytes(),('Alpha变化',path)
                     opaque=x.getchannel('A').getextrema()==(255,255)
                     webp=decoded.format=='WEBP'
                     if not opaque:
                         assert decoded.format=='PNG' or a.transparent_webp and webp,('透明图解码路径未启用',path)
-                        if not webp:
+                        if not webp and path not in atlases:
                             assert source.read_bytes()[8:33]==packed[8:33],('透明图PNG头变化',path)
                     exact=x.tobytes()==y.tobytes()
                     if noncore_category(path) is None:

@@ -157,6 +157,7 @@
         "Card01a"
       ],
       "survival": false,
+      "boss_armor": 0.4,
       "variants": {
         "SpellCard_SSS01_FSC": "夜风「轮回的幸运之星」"
       },
@@ -351,6 +352,7 @@
         "Card02c"
       ],
       "survival": false,
+      "boss_armor": 0.4,
       "variants": {
         "SpellCard_SSS02_FSC": "秘术「龙卷旋风之箭」"
       },
@@ -573,6 +575,7 @@
         "Card03e"
       ],
       "survival": false,
+      "boss_armor": 0.4,
       "variants": {
         "SpellCard_SSS03_FSC": "叶符「德律阿得斯的圣枝」"
       },
@@ -762,6 +765,7 @@
       "armor": 0.95,
       "backgrounds": [],
       "survival": false,
+      "boss_armor": 0.4,
       "variants": {
         "SpellCard_SSS04_FSC": "境界「三原色」"
       },
@@ -1006,6 +1010,7 @@
       "armor": 0.5,
       "backgrounds": [],
       "survival": false,
+      "boss_armor": 0.4,
       "variants": {
         "SpellCard_SSS05_FSC": "烈焰「焚秽净世」"
       },
@@ -1282,6 +1287,7 @@
         "红光"
       ],
       "survival": false,
+      "boss_armor": 0.6,
       "variants": {
         "SpellCard_SSS06_FSC01": "第一个愿望「无尽之财」"
       },
@@ -1311,6 +1317,7 @@
         "红光"
       ],
       "survival": false,
+      "boss_armor": 0,
       "variants": {
         "SpellCard_SSS06_FSC02": "第二个愿望「无穷之力」"
       },
@@ -1340,6 +1347,7 @@
         "红光"
       ],
       "survival": true,
+      "boss_armor": 0,
       "variants": {
         "SpellCard_SSS06_FSC03": "第三个愿望「永生不灭」"
       },

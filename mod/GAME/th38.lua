@@ -30,6 +30,8 @@ local function addCard(meta,band)
     local immune=meta.endurance and duration or min(duration,(opening+meta.immune/2)/60)
     local card=boss.card.New(meta.spell and meta.title or '',immune,immune,duration,meta.hp)
     card.phase_name,card.phase_kind,card.asl_source=phaseLabel(meta),meta.role,meta
+    card.boss_names={}
+    for i=1,#(Actor.data.phases[meta.key] or {}) do card.boss_names[i]=Actor.name(meta.key,i) end
     card.phase_source={chapter=meta.key:match('^L/stage(%d+)/') or meta.key:match('^([^/]+)/'),
         kind=meta.role=='mid' and 'mid' or 'boss',route=meta.key:match('/boss([AB])/') or ''}
     function card.prepareRogue()

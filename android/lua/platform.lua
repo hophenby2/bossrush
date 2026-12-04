@@ -9,6 +9,10 @@ local variants={}
 if fu:isFileExist('game/asset_variants.lua') then
     variants=assert(loadstring(fu:getStringFromFile('game/asset_variants.lua')))()
 end
+P.atlases={}
+if fu:isFileExist('game/asset_atlases.lua') then
+    P.atlases=assert(loadstring(fu:getStringFromFile('game/asset_atlases.lua')))()
+end
 local canonical, directories = {}, { [''] = true }
 for _, path in ipairs(files) do
     canonical[path:lower()] = path
@@ -27,6 +31,11 @@ function P.normalize(path)
         assert(part ~= '..', '不允许父目录路径：' .. path)
     end
     return result
+end
+
+function P.logical(path)
+    path=P.normalize(path):gsub('^game/','')
+    return canonical[path:lower()] or path
 end
 
 local function isWritable(path)

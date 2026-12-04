@@ -390,7 +390,6 @@ function system:frame()
             p.__deathbomb_pending=nil
             if automatic then p.death=0
             else
-                if not (SequenceResources and SequenceResources.systemSound('death',p.x)) then PlaySound("pldead00",0.5) end
                 if GameNet then GameNet.miss(p) end
                 item.PlayerMiss(p)
                 New(player_death_ef,p.x,p.y)
@@ -453,6 +452,7 @@ function system:colli(other)
             else
                 p.death=98
                 p.__deathbomb_pending=true
+                if not (SequenceResources and SequenceResources.systemSound('death',p.x)) then PlaySound("pldead00",0.5) end
             end
             cancel_contact_bullet(other)
             return true

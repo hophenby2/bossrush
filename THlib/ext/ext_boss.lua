@@ -12,6 +12,7 @@ local Color = Color
 local unpack = unpack
 local GetCurrentSuperPause = GetCurrentSuperPause
 
+local naming=dofile('THlib/enemy/boss_names.lua')
 local extboss = {  }
 function extboss:init()
     self.alpha = 0
@@ -71,22 +72,22 @@ function extboss:render()
     local validboss = rogue and RogueBossHUD.current or {}
     if #bosses > 0 or rogue then
         do
-            local show_name = ""
-            local t = 0
-            for _, b in ipairs(bosses) do
-                b.ui.infobar.offy = -t * 13
-                if b.ui.drawname then
-                    show_name = show_name .. b.name .. "\n"
-                end
-                t = t + 1
-                if b.sc_left > 1 then
-                    show_name = show_name .. "\n"
-                    t = t + 1
+            local names,seen={},{}
+            if rogue then names=RogueBossHUD.names()
+            else
+                for _,b in ipairs(bosses) do
+                    if b.ui and b.ui.drawname then naming.append(names,seen,naming.actor(b)) end
                 end
             end
-            local inset=AndroidPortrait and AndroidPortrait.enabled() and AndroidPortrait.TOP_INSET or 0
-            ui:RenderText('boss_name', show_name, w.scrl + 7, w.scrt - 2-inset, 1,
-                    Color(255, 205 + 50 * sin(timer / 4), 227, 132), "noclip")
+            local run=lstg.var and lstg.var.rogue_run
+            local title=rogue and run and run.card_title
+            if not title or not title.preview and title.age>=60 then
+                for i,name in ipairs(names) do
+                    local p=naming.header(i)
+                    ui:RenderText('boss_name',name,p.x,p.y,p.size,
+                        Color(255,205+50*sin(timer/4),227,132),'left','top')
+                end
+            end
         end
         local unit, percent
         if not rogue then

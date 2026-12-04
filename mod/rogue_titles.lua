@@ -2,6 +2,7 @@
 local T={STAGE_IN=6,STAGE_HOLD=18,STAGE_OUT=48,NAME_IN=6,NAME_HOLD=24,NAME_MOVE=30}
 T.STAGE_DURATION=T.STAGE_IN+T.STAGE_HOLD+T.STAGE_OUT
 T.NAME_DURATION=T.NAME_IN+T.NAME_HOLD+T.NAME_MOVE
+local Names=dofile('THlib/enemy/boss_names.lua')
 local function clamp(v) return math.max(0,math.min(1,v)) end
 local function units(text)
     local n=0
@@ -30,20 +31,21 @@ function T.presentationLayout(count)
     count=math.max(1,math.min(4,count))
     local tagScale=math.min(1.8,(screen.width-48)/400)
     if screen.width>screen.height then tagScale=tagScale*.75 end
-    local nameSize,stageSize,gap=3.2,3.2,14
+    local nameSize,stageSize,bossSize,gap=3.2,3.2,2,14
     local w=lstg.world or {}
     local width=math.min(screen.width-48,(w.scrr or screen.width)-(w.scrl or 0)-24)
     local top=math.min(screen.height-48,(w.scrt or screen.height)-42)
     local bottom=math.max(24,(w.scrb or 0)+12)
-    local full=count*50*tagScale+22*(nameSize+stageSize)+gap*2
+    local full=count*50*tagScale+22*(nameSize+stageSize+bossSize)+gap*3
     local fit=math.min(1,math.max(1,top-bottom)/full)
-    tagScale,nameSize,stageSize,gap=tagScale*fit,nameSize*fit,stageSize*fit,gap*fit
+    tagScale,nameSize,stageSize,bossSize,gap=tagScale*fit,nameSize*fit,stageSize*fit,bossSize*fit,gap*fit
     local half=count*25*tagScale
-    local tagY=math.max(bottom+half,math.min(screen.height/2-64,top-half-22*(nameSize+stageSize)-2*gap))
+    local tagY=math.max(bottom+half,math.min(screen.height/2-64,top-half-22*(nameSize+stageSize+bossSize)-3*gap))
     local nameY=tagY+half+gap+11*nameSize
-    local stageY=nameY+11*nameSize+gap+11*stageSize
+    local bossY=nameY+11*nameSize+gap+11*bossSize
+    local stageY=bossY+11*bossSize+gap+11*stageSize
     return {tagScale=tagScale,tagY=tagY,tagTop=tagY+half,tagBottom=tagY-half,
-        nameY=nameY,nameSize=nameSize,stageY=stageY,stageSize=stageSize,top=top,bottom=bottom,width=width}
+        nameY=nameY,nameSize=nameSize,bossY=bossY,bossSize=bossSize,stageY=stageY,stageSize=stageSize,top=top,bottom=bottom,width=width}
 end
 function T.stageLayout(a)
     a.width=a.width or textWidth(a.text)
@@ -61,24 +63,33 @@ function T.stage(a)
 end
 function T.announce(run,first,second)
     local names={first.title}
+    local bossNames,seen={},{}
+    Names.append(bossNames,seen,Names.entry(first))
+    if second then Names.append(bossNames,seen,Names.entry(second)) end
     if second then names[2]=second.title end
     local a=run.card_title
     if a and a.preview and #a.names==#names and a.names[1]==names[1] and a.names[2]==names[2] then
         -- 只提前显现；原有停留、飞行和倍率的时钟仍从Boss入场开始。
-        a.preview=false
+        a.preview=false;a.boss_names=bossNames
     else
-        run.card_title={names=names,age=0}
+        run.card_title={names=names,boss_names=bossNames,age=0}
     end
     if GameHPScale and GameHPScale.announceTitle then GameHPScale.announceTitle(run) end
 end
 function T.preview(run,entry)
-    run.card_title={names={entry.title},age=0,preview=true,reveal_age=0,
+    run.card_title={names={entry.title},boss_names=Names.entry(entry),age=0,preview=true,reveal_age=0,
         preview_rows=#run.affixes.rows}
 end
 function T.frame(run)
     local a=run.card_title
     if a and not run.preparing and (a.preview or not run.stage_banner) then
-        if a.preview then a.reveal_age=a.reveal_age+1 else a.age=a.age+1 end
+        if a.preview then a.reveal_age=a.reveal_age+1 else
+            a.age=a.age+1
+            if RogueBossHUD and RogueBossHUD.names then
+                local names=RogueBossHUD.names()
+                if RogueBossHUD.entry==run.encounter and #names>#(a.boss_names or {}) then a.boss_names=names end
+            end
+        end
     end
     if RogueBossHUD then RogueBossHUD.updateHeaders(run,true) end
 end
@@ -146,11 +157,44 @@ function T.nameLayout(run)
     end
     return rows
 end
+function T.bossLayout(run)
+    local a=run.card_title
+    if not a or run.preparing or run.finished or run.stage_banner and not a.preview then return end
+    local names=a.boss_names or {}
+    if #names==0 then return end
+    local presentation=a.preview_rows and T.presentationLayout(a.preview_rows)
+    local width=presentation and presentation.width or screen.width-48
+    local gap=14
+    local lengths,total={},0
+    for i,name in ipairs(names) do lengths[i]=textWidth(name,'boss_name');total=total+lengths[i] end
+    local size=math.min(presentation and presentation.bossSize or 2,(width-gap*(#names-1))/math.max(1,total))
+    local full=total*size+gap*(#names-1)
+    local x=screen.width/2-full/2
+    if not a.layout then T.nameLayout(run) end
+    local cy=presentation and presentation.bossY or (a.layout and a.layout.startY or screen.height/2)+(#a.names*22+10)*((a.layout and a.layout.size) or 1)/2+11*size+14
+    local move=clamp((a.age-T.NAME_IN-T.NAME_HOLD)/T.NAME_MOVE);move=move*move*(3-2*move)
+    local rows={}
+    for i,name in ipairs(names) do
+        local target=Names.header(i)
+        local right=x+lengths[i]*size
+        rows[i]={text=name,font='boss_name',x=right+(target.x+lengths[i]*target.size-right)*move,
+            y=cy+(target.y-10*target.size-cy)*move,size=size+(target.size-size)*move,
+            alpha=255*clamp((a.reveal_age or a.age)/T.NAME_IN),vcenter=true,background=false}
+        x=right+gap
+    end
+    return rows
+end
 function T.render(run)
     local rows=T.nameLayout(run)
     if run.preparing or run.finished then return end
     canvas(function()
         local settled=rows and run.card_title.age>=T.NAME_DURATION
+        local bossRows=T.bossLayout(run)
+        if bossRows and not settled then
+            for _,p in ipairs(bossRows) do
+                ui:RenderText('boss_name',p.text,p.x,p.y,p.size,Color(p.alpha,255,255,255),'right','vcenter')
+            end
+        end
         if rows and not settled then
             for _,p in ipairs(rows) do boss.sc_name.renderLabel(p.text,p) end
         end

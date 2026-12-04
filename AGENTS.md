@@ -110,6 +110,8 @@ python3 android/build.py --lossy-images --compress-audio --optimize-fonts --tran
 
 图片分级使用 `android/image_policy.py` 与 `android/core_images.json`：只有显式登记的核心贴图保持逐像素无损，未登记的新图默认按非核心压缩。新增需要无损的子弹、自机、敌机、字体或HUD贴图时，须登记核心清单；不要恢复“未知图片默认核心”的旧策略。
 
+Mac 与 Android 默认使用 PyTexturePacker 合并已核对的原生精灵散图，可用 `--no-texture-atlases` 关闭。安装依赖见 `android/requirements-assets.txt`，图集范围、UV与资源池约束见 `android/texture_atlas.README.zh-CN.md`；背景、字体和重复UV激光不能直接套用精灵合图策略。
+
 Mac 和 Android 均支持 `--game-root` 指定源码快照。用户要求发布时应对应实际提交构建，并区分“本地已打包”“已推送源码”和“已上传 Release”，不要用旧安装包代替新提交的构建。
 
 ## 验证与排查的范围

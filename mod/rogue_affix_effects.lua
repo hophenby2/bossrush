@@ -225,7 +225,7 @@ function V.beforeDraw()
     -- 按真实图层分段捕获，Boss、自机、道具及HUD保持原色与原绘制先后。
     for group=0,15 do for _,o in ObjList(group)do
         if not o.hide and not o._affix_fence then
-            if V.isBullet(o)then bullets[#bullets+1]=o else other[o.layer]=true end
+            if V.isBullet(o) or o._affix_enemy_mist then bullets[#bullets+1]=o else other[o.layer]=true end
         end
     end end
     for _,o in ipairs(bullets)do

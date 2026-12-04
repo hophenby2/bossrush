@@ -37,6 +37,10 @@ ObjList=function(group)
 end
 item={init=function(o,x,y,style) o.x,o.y,o.style,o.group=x,y,style,4 end}
 PlaySound=function() end
+GetResourceStatus=function()return 'global'end
+SetResourceStatus=function()end
+CheckRes=function()return false end
+LoadSound=function()end
 GameQuiz={clearSelection=function() end}
 local H=dofile('THlib/rogue_hp.lua')
 local A=dofile('mod/rogue_affixes.lua')

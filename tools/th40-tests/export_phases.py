@@ -88,6 +88,15 @@ def armor(s,boss):
  guard=re.search(r'if \(base\.SpellList\.Count > 0 \|\| base\.MyPlane\.Time < base\.MyPlane\.UnmatchedTime - 30\)\s*\{\s*base\.Boss\.Armon = 1f;\s*\}\s*else\s*\{',s)
  m=re.search(r'(?:base\.Boss\.|base\.)Armon = ([^;]+)',s[guard.end():] if guard else s)
  return armor_value(m,boss), bool(guard)
+def boss_spell_armor(method,boss):
+ # BaseStage.Ctrl先推进SpellList，再Boss.Ctrl，最后才HitCheckAllinOne。
+ # 后执行的Boss常量赋值覆盖符卡Armon，不能只提取SpellCard.Shoot。
+ tail=method
+ if 'if (!base.OnSpell)' in method:
+  start=method.index('{',method.index('if (!base.OnSpell)'));tail=method[close(method,start):].strip()
+  if tail.startswith('else'):tail=tail[4:].strip().removeprefix('{').lstrip()
+ m=re.match(r'(?:base\.)?Boss\.Armon = ([^;]+);',tail)
+ return max(0,min(1,armor_value(m,boss))) if m else None
 def armor_value(m,boss):
  if not m:return 0
  value=m[1]
@@ -100,7 +109,7 @@ def movement(s,default):
  m=re.search(r'(?:base\.)?Boss\.DestPoint = new PointF?\(([^)]+)\)|base\.DestPoint = new PointF?\(([^)]+)\)',s)
  if not m:return default
  return [float(eval(expression(x),{'__builtins__':{}},{})) for x in (m[1] or m[2]).split(',')]
-identities={'Ami':'娅米','Rakuki':'桃雨洛熙','Koreirei':'古灵灵','Seiryuu':'夏青柳','Kage':'魅明魔影','Rakukun':'桃雨落薰','Tensei':'梦璃夜天星','Rika':'雾隐梨花'}
+identities={'Ami':'娅米','Rakuki':'桃雨洛熙','Koreirei':'古灵灵','Seiryuu':'夏青柳','Kage':'魅明魔影','Rakukun':'桃雨洛薰','Tensei':'梦璃夜天星','Rika':'雾隐梨花'}
 stages={};phases=[];functions={};index=68000
 for chapter in ['01','02','03','04','05','06','Ex']:
  stage=(a.source/('GameState_SSS'+chapter+'.cs')).read_text();bs=re.findall(r'new (Boss_\w+)\(',stage);times=re.search(r'int\[\] array = new int\[\d+\] \{([^}]+)',stage)
@@ -138,6 +147,8 @@ for chapter in ['01','02','03','04','05','06','Ex']:
    defense,armor_guard=armor(shoot,src)
    meta=dict(common,kind='spell',title=title,hp=2000,time=duration,dest=dest,source=primary,optional='_FSC' in primary,armor=defense,backgrounds=backgrounds,survival=': BaseTimeSC' in ps)
    if armor_guard:meta['armor_guard']=True
+   late_armor=boss_spell_armor(method,src)
+   if late_armor is not None:meta['boss_armor']=late_armor
    if 'base.OnSpell = true' in non:meta['hp']=10000
    variants={};variant_fns={}
    for sc in spells:

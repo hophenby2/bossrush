@@ -159,6 +159,8 @@ local function setupCard(meta,group,chapter)
     local card=boss.card.New(meta.kind~=0 and meta.title or '',immune/60,immune/60,timeout/60,meta.hp)
     card.phase_name,card.phase_kind=meta.title,group.role
     card.mhj3_source=meta
+    card.boss_names={}
+    for _,host in ipairs(group.hosts) do card.boss_names[#card.boss_names+1]=D.actors[host.actor][1] end
     card.phase_source={chapter=chapter.name,kind=group.role,route=chapter.script}
     if meta.kind~=0 then card.own_phase_display=true end
     local function preparePatterns()

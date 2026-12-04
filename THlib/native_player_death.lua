@@ -56,9 +56,12 @@ local Impact=Class(object,{
 function D.hit(p)
     p.native_death_committed=false;p.native_death_circle=nil
     if p.native_level==39 or p.native_level==41 then
-        New(Impact,p);p.native_hit_clock=0;return
+        New(Impact,p);p.native_hit_clock=0;PlaySound('pldead00',.5);return
     end
-    if p.native_level~=35 and p.native_level~=37 then return end
+    if p.native_level~=35 and p.native_level~=37 then
+        if p.native_level==38 then PlaySound('pldead00',.5) end
+        return
+    end
     p.native_death_clock=0;p.native_death_committed=false
     local rtm=backend(p.native_level)
     if rtm and rtm.playerDeathEffect then rtm.playerDeathEffect(p) end

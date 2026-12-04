@@ -428,7 +428,6 @@ function P.miss(p)
         end
         p.protect,p.death=s.level==39 and 360 or s.level==38 and 300 or 150,90
         SourceDeath.miss(p)
-        PlaySound('pldead00',.5)
         return
     end
     if s.level==36 and P.barriers(s)>0 then

@@ -33,6 +33,16 @@
       "file": "support_fire.wav",
       "source": "dat.led/se/laser_3.wav",
       "sha256": "a5b12d9c9b198438ef0cf086f0fbf8ecbd86eb58d7197adda62beb5bdecb811b"
+    },
+    {
+      "file": "bomb_ready.wav",
+      "source": "dat.led/se/bom_get.wav",
+      "sha256": "1ec4b696f97c32569e0d8ed5080714ce5a6304f9e3d3a691750deb4c7222033f"
+    },
+    {
+      "file": "bomb_seal.wav",
+      "source": "dat.led/se/seal_00.wav",
+      "sha256": "d430621cab8e34be82fbae3f0e3365c023dfd7a9292f330a4b550a1461476918"
     }
   ],
   "note": "原目录只读；完整原图与原始WAV；不依赖本机原作目录。"

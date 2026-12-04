@@ -10,6 +10,7 @@ local function release(run)
 end
 Renderer=Class(object,{
     init=function(o,run,add)
+        o._affix_enemy_mist=true
         o.run,o.add=run,add;o.bound,o.colli=false,false;o.group=GROUP.GHOST
         -- 原作先画加算弹/特效，再画普通弹，最后画普通特效。
         o.layer=LAYER.ENEMY_BULLET+(add and -1 or .5)

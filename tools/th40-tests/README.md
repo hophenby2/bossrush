@@ -128,3 +128,12 @@ Boss沿用BaseBossTouhou的左右镜像、转向帧、施法帧和8帧间隔；O
 `luajit tools/th40-tests/laser.lua` 覆盖八色直线/射线绘制参数、曲线 UV、透明度与生效帧、
 回收，以及「白夜永昼之光」实际 Lunatic MBG 的 450 帧光点路径。
 这些是 LuaJIT 桩件和绘制参数检查，没有进行安卓实机画面验证。
+
+
+### FSC 的最终减伤
+
+`BaseStage.Ctrl()` 顺序为 `SpellList.Ctrl()` → `Boss.Ctrl()` → `HitCheckAllinOne()`。
+`SpellCard_SSS04_FSC.Shoot()` 虽写入 ArmonArray[7]=0.95，但 `Boss_Kage02.Ctrl1()` 随后每帧覆盖为0.4。
+导出器现在单独提取 `boss_armor`，运行时优先采用最终赋值并保留原作Armon setter的0～1钳位；8张FSC均核查同类覆盖。
+「境界 三原色」保留原HP10000和既有输出中位数换算，有效伤害由错误的5%恢复为60%，消除12倍的额外耐久。
+专项入口为 `luajit tools/th40-tests/armor.lua`；不通过减少原HP绕过减伤错误。

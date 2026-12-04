@@ -69,6 +69,20 @@ local function synchronizeActors(self,advance)
     local states=self.sharedHPRings or {};self.sharedHPRings=states
     if not IsValid(owner) then self.sharedHPRings={};return {} end
     local current,seen={},{}
+    if owner.is_exploding and owner.__death_origins then
+        for i,p in ipairs(owner.__death_origins) do
+            local key='death'..i
+            local ring=states[key] or {boss={}};states[key]=ring
+            ring.drawhp=self.drawhp
+            for _,field in ipairs(sharedFields) do ring.boss[field]=self.boss[field] end
+            ring.boss.x=p[1]+owner.x-(owner.__death_start_x or owner.x)
+            ring.boss.y=p[2]+owner.y-(owner.__death_start_y or owner.y)
+            if advance then H.frame(ring) end
+            current[#current+1]=ring;seen[key]=true
+        end
+        for body in pairs(states) do if not seen[body] then states[body]=nil end end
+        return current
+    end
     local bodies,ownHealth=actors(owner)
     for _,body in ipairs(bodies) do
         local ring=states[body]
@@ -88,7 +102,8 @@ function H.frameActors(self)
     synchronizeActors(self,true)
 end
 function H.drawActors(self)
-    if visible(self.actorBoss or self.boss) then H.draw(self) end
+    local owner=self.actorBoss or self.boss
+    if visible(owner) and not (owner.is_exploding and owner.__death_origins) then H.draw(self) end
     for _,ring in ipairs(synchronizeActors(self,false)) do H.draw(ring) end
 end
 return H

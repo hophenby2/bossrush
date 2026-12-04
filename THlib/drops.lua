@@ -1,5 +1,6 @@
 -- 击破或超时后的火力、恢复速度、立即获得Bomb三选一。
 local Status=AffixStatus or dofile('THlib/UI/affix_status.lua')
+local Feedback=GameFeedback or dofile('THlib/player/feedback.lua')
 local D={VERSION=9,UNIT=100,TIME=2*60,MIN=100,MAX=100000,HITBOX_MIN=2500,BOMB_FRAMES=30*60,BOMB_INITIAL=3,HUD_SLOTS=9}
 -- red/green/blue保留为成长逻辑键；条、文字、遮罩和选项中玉共用显示配色。
 D.palette={red={205,145,255,name='紫',bullet=4},green={110,235,145,name='绿',bullet=10},blue={110,190,255,name='蓝',bullet=6}}
@@ -106,7 +107,9 @@ function D.drainBombGauge(o,numerator,denominator)
     local amount=math.floor(unit*numerator/denominator+.5)
     if amount<=0 then return end
     if p.bomb_fraction>amount then p.bomb_fraction=p.bomb_fraction-amount
-    elseif p.bombs>0 then p.bombs=p.bombs-1;p.bomb_fraction=unit*99/100
+    elseif p.bombs>0 then
+        p.bombs=p.bombs-1;p.bomb_fraction=unit*99/100
+        Feedback.play('bomb_lost')
     else p.bombs,p.bomb_fraction=0,0 end
 end
 function D.damage(amount,o) return amount*(o and o._drop_bomb and D.bombPower() or D.power(o)) end
@@ -123,7 +126,7 @@ end
 local gauge
 function D.bind()
     ensure()
-    if D.enabled() then gauge=gauge or dofile('THlib/player/bomb_gauge.lua');gauge.prepare() end
+    if D.enabled() then Feedback.prepare();gauge=gauge or dofile('THlib/player/bomb_gauge.lua');gauge.prepare() end
 end
 function D.renderBombGauge(p) if D.enabled() and gauge then gauge.render(p,D.bombState(p)) end end
 function D.playerStep(p)
@@ -133,6 +136,7 @@ function D.playerStep(p)
     c.bomb_fraction=c.bomb_fraction+c.blue
     local unit=D.BOMB_FRAMES*10000;local restored=math.floor(c.bomb_fraction/unit)
     c.bombs=c.bombs+restored;c.bomb_fraction=c.bomb_fraction-restored*unit
+    if restored>0 then Feedback.play('bomb_ready',p.x) end
     -- 漏油沿用太阳扣条规则；每逻辑帧扣0.1%，自然恢复仍按原速进行。
     if RogueAffixes and RogueAffixes.oil_leak then D.drainBombGauge(p,RogueAffixes.oilRate or 1,1000) end
 end
@@ -162,6 +166,7 @@ function D.autoBomb(p)
         or run.filters and run.filters.rules and run.filters.rules.auto_bomb==false then return false end
     if not spendBomb(p,true) then return false end
     lstg.system:castCharge4(p,true)
+    Feedback.play('auto_bomb',p.x)
     if RogueAffixes then RogueAffixes.bombUsed() end
     return true
 end

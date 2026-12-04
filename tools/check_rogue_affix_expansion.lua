@@ -135,14 +135,15 @@ local bossBody={group=GROUP.ENEMY,layer=-600}
 local body={group=4,layer=-400}
 local enemyShot={group=GROUP.ENEMY_BULLET,layer=-200}
 local otherEffect={group=0,layer=-200}
-objects={own,enemyLow,enemyLaser,bossBody,body,enemyShot,otherEffect}
+local fog={group=0,layer=-199,_affix_enemy_mist=true}
+objects={own,enemyLow,enemyLaser,bossBody,body,enemyShot,otherEffect,fog}
 A.beforeDraw();local order={};for _,o in ipairs(objects)do order[#order+1]=o end
 table.sort(order,function(a,b)return a.layer<b.layer end)
 for _,o in ipairs(order)do
     if o._affix_fence then o.class.render(o)
-    else check((#stack>0)==not not A.effects.isBullet(o),'保持对象图层顺序，仅弹体进入黑化目标')end
+    else check((#stack>0)==not not (A.effects.isBullet(o) or o._affix_enemy_mist),'保持图层，弹体与敌弹出生雾进入黑化目标')end
 end
-A.afterDraw();check(#stack==0 and #posts==2,'两个分离弹层分别合成且无栈残留')
+A.afterDraw();check(#stack==0 and #posts==3,'弹体与出生雾分层合成且无栈残留')
 check(enemyShot.layer==-200 and bossBody.layer==-600,'绘制后还原临时图层，逻辑层不变')
 for _,p in ipairs(A.effects.fences)do check(p[1].hide and p[2].hide,'捕获边界仅在当前绘制中启用')end
 phase({'black_bullets'})

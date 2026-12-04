@@ -263,6 +263,8 @@ function system:kill()
             if not b.__death_hidden then origins[#origins+1]={b.x,b.y} end
             for _,o in ipairs(bodies) do origins[#origins+1]={o.x,o.y} end
             b.__death_origins=origins
+            b.__death_start_x,b.__death_start_y=b.x,b.y
+            b.__death_names=dofile('THlib/enemy/boss_names.lua').actor(b)
         end
     end
     --符卡逻辑

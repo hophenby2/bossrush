@@ -654,6 +654,7 @@ for number=1,7 do
                         finish(guard)
                     end,{stage=number,class=key,index=index,card=source},source.is_sc)
                     card.hp=source.hp
+                    card.boss_names={class.name}
                     if placeholderIndex[key]==index then card.practice_hidden,card.random_empty=true,true end
                 end
             end

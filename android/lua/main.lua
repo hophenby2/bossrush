@@ -90,6 +90,7 @@ local function start()
     AndroidPlatform = load('game/android/platform.lua')
     load('game/android/compat.lua')
     if desktop then load('game/macos/compat.lua') end
+    load('game/android/atlas_textures.lua')
     load('game/android/lazy_textures.lua')
     if desktop and os.getenv('BOSSRUSH_MAC_TEST')=='rogue-entry-profile' then
         RogueEntryProfile=load('game/macos/rogue_entry_profile.lua')

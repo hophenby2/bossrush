@@ -2,6 +2,8 @@
 local T={}
 function T.install()
     local mode=os.getenv('BOSSRUSH_MAC_TEST')
+    if mode=='boss-feedback' then return dofile('macos/boss_feedback_test.lua').install() end
+    if mode=='texture-atlas' then return dofile('macos/texture_atlas_test.lua').install() end
     if mode=='auto-bomb' then return dofile('macos/auto_bomb_test.lua').install() end
     if mode=='war-saved-menu' then return dofile('macos/war_chronicle_saved_menu_test.lua').install() end
     if mode=='war-chronicle-rounds' then return dofile('macos/war_chronicle_rounds_test.lua').install() end

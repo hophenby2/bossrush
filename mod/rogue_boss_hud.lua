@@ -1,5 +1,6 @@
 -- 随机模式沿用宿主血条、血圈和位置指示器，独立后端只提供真实 Boss 数据。
 local H={pointers={},rings={},current={},retired={}}
+local Names=dofile('THlib/enemy/boss_names.lua')
 local hpRing=dofile('THlib/enemy/portrait_hp.lua')
 local min,max=math.min,math.max
 function H.enabled()
@@ -14,7 +15,7 @@ local function collect()
     local rows,seen={},{}
     local function add(b,info)
         if not b or not IsValid(b) or seen[b] then return end
-        if b.asl_controller and b.asl_controller.linked then
+        if b.asl_controller and b.asl_controller.linked and not b.is_exploding then
             -- 双子星的流程宿主没有受击血槽；底条、血圈和位置箭头均取两个真实身体。
             seen[b]=true
             for _,s in ipairs(b.asl_controller.entities) do
@@ -173,6 +174,11 @@ local function synchronize(advance)
     for b in pairs(H.pointers) do if not seen[b] then H.pointers[b]=nil end end
     for b in pairs(H.rings) do if not seen[b] then H.rings[b]=nil end end
     H.current,H.entry=rows,lstg.var.rogue_run.encounter
+end
+function H.names()
+    local out,seen={},{}
+    for _,row in ipairs(H.current) do Names.append(out,seen,Names.actor(row.boss)) end
+    return out
 end
 function H.frame() synchronize(true) end
 function H.prepareRender()

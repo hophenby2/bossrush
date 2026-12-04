@@ -97,3 +97,28 @@ for _,size in ipairs({{960,432},{540,720}})do
  end
 end
 print('PASS：横竖屏/长名单行适配、阶段/卡名/词条无重叠、预告与飞行时点、原生交接及倍率画布。')
+
+-- 多Boss预告在创建身体之前已有完整名单，同一横排一起飞向左上角的逐行名单。
+_sc_pr_table={[36]={{sc_group={{card={boss_names={'甲Boss','乙Boss'}},boss={name='隐藏主控'}}}}}}
+for _,p in ipairs({false,true}) do
+ portrait=p;screen.width,screen.height=p and 540 or 960,p and 960 or 540
+ lstg.world.scrl,lstg.world.scrr=p and 45 or 288,p and 495 or 672
+ lstg.world.scrt=p and 820 or 522
+ local run={affixes={rows={'a','b','c','d'}}}
+ T.preview(run,{level=36,index=1,title='双子符卡'})
+ local a=run.card_title;a.reveal_age=6
+ local names=T.bossLayout(run);local card=T.nameLayout(run)[1];local layout=T.presentationLayout(4)
+ assert(#names==2 and names[1].y==names[2].y and names[1].x<names[2].x,'Boss预告没有横向排列')
+ assert(names[1].y-11*names[1].size>card.y+11*card.size,'Boss名压住卡名')
+ assert(layout.stageY-11*layout.stageSize>names[1].y+11*names[1].size,'Stage报幕压住Boss名')
+ T.announce(run,{level=36,index=1,title='双子符卡'})
+ a.age=T.NAME_DURATION;names=T.bossLayout(run)
+ local naming=dofile('THlib/enemy/boss_names.lua')
+ for i,row in ipairs(names) do
+  local target=naming.header(i)
+  near(row.x-T.textWidth(row.text,'boss_name')*row.size,target.x)
+  near(row.y,target.y-10*target.size)
+ end
+ assert(names[1].y>names[2].y,'落位后多Boss名单没有竖排')
+end
+print('PASS 多Boss横排提前报幕、互不遮挡、同步飞行和左上竖排名单交接')

@@ -23,6 +23,7 @@ def main():
     for origin, name in [('img/bullet/b018.png', 'support_laser.png'),
                          ('img/eff/low_visibility.png', 'low_visibility.png'),
                          ('img/eff/bom_seal.png', 'bom_seal.png'),
+                         ('se/bom_get.wav', 'bomb_ready.wav'), ('se/seal_00.wav', 'bomb_seal.wav'),
                          ('se/laser_2.wav', 'support_warning.wav'), ('se/laser_3.wav', 'support_fire.wav')]:
         content = archive.read(origin)
         (args.output/name).write_bytes(content)

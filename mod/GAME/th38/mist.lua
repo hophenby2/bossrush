@@ -30,6 +30,7 @@ function M.clear(c)
 end
 Renderer=Class(object,{
     init=function(o,c)
+        o._affix_enemy_mist=true
         o.owner=c;o.group=GROUP.GHOST;o.layer=LAYER.ENEMY_BULLET+.5;o.bound,o.colli=false,false
     end,
     render=function(o)

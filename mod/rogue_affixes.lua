@@ -171,6 +171,10 @@ function A.activate(run)
     if t.power_relief and A.powerRate/(1+(t.power or 0))<1 then A.powerRate=.9*(1+(t.power or 0))end
     if t.barrier_relief then A.barrierSpeedRate=.8 end
     A.barrier=A.delay_barrier and s.barrier or nil
+    if A.bomb_seal and not A.bomb_unseal and not s.seal_sound_played then
+        s.seal_sound_played=true
+        (GameFeedback or dofile('THlib/player/feedback.lua')).play('bomb_seal')
+    end
 end
 function A.clear(run)
     Chaos.clear()
@@ -327,7 +331,7 @@ function A.awardLife(run,x)
             end,
             collect=function(o)
                 if o._affix_collected then return end
-                o._affix_collected=true;A.addLife(lstg.var.rogue_run);PlaySound('extend',.5)
+                o._affix_collected=true;A.addLife(lstg.var.rogue_run);(GameFeedback or dofile('THlib/player/feedback.lua')).play('life')
             end,
         },true) -- 首次灾厄通关时才建立，须立即整理六个引擎回调。
     end

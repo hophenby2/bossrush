@@ -486,10 +486,10 @@ function N.route(o)
 end
 function N.damageFactor(meta)
     local p=lstg.player
-    if meta.armor_guard and p and IsValid(p) then
+    if meta.boss_armor==nil and meta.armor_guard and p and IsValid(p) then
         if (p.bombTime and not p.cancelOnlyBomb) or (p.summerDamageGuard or 0)>0 then return 0 end
     end
-    return 1-(meta.armor or 0)
+    return 1-math.max(0,math.min(1,meta.boss_armor or meta.armor or 0))
 end
 function N.clear(o)
     N.runs[o.run]=nil
