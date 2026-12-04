@@ -456,15 +456,18 @@ function system:init()
     self.addtime = scoredata.Player_playtime
     self:init_value()
 end
--- 新 Bomb 直接复用花映冢四段：一、二段角色弹幕与 300 帧大范围清弹。
+-- 主动雷与自动雷共用入口及启动时注册的圆环类；自动雷不触发角色弹幕。
 -- 任务显式捕获所属自机，双人模式不会在协程恢复后借用另一位玩家。
-function system:castCharge4(p)
-    PlaySound('hyz_charge00',1,p.x/256,false)
-    for i=1,2 do
-        local action=self.frame4_ChargeAction[i]
-        task.New(p,function() action(p,true) end)
+function system:castCharge4(p,automatic)
+    if not automatic then
+        PlaySound('hyz_charge00',1,p.x/256,false)
+        for i=1,2 do
+            local action=self.frame4_ChargeAction[i]
+            task.New(p,function() action(p,true) end)
+        end
     end
-    p._original_bomb=New(Circle_Attack,p.x,p.y,250,{255,255,255},300,1,false,p)
+    p._original_bomb=New(Circle_Attack,p.x,p.y,automatic and 160 or 250,{255,255,255},
+        automatic and 96 or 300,automatic and .25 or 1,false,p,automatic)
 end
 function system:frame()
     self.timer = stage.current_stage.timer
@@ -1131,10 +1134,11 @@ function Sakura_bonus:render()
 end
 
 Circle_Attack = Class(object)
-function Circle_Attack:init(x, y, radius, color, time, dmg, nocbn, owner)
+function Circle_Attack:init(x, y, radius, color, time, dmg, nocbn, owner, automatic)
     self.dmg = dmg
     self.x, self.y = x, y
-    self.vy = 1
+    self.auto_owner = automatic and owner or nil
+    self.vy = automatic and 0 or 1
     self.radius = radius
     self.bound = false
     PlaySound("slash", 0.2, 0, false)
@@ -1168,6 +1172,10 @@ function Circle_Attack:init(x, y, radius, color, time, dmg, nocbn, owner)
 end
 local rand = math.random
 function Circle_Attack:frame()
+    if self.auto_owner then
+        if not IsValid(self.auto_owner) then object.Del(self);return end
+        self.x,self.y=self.auto_owner.x,self.auto_owner.y
+    end
     task.Do(self)
     self.a = self.r
     self.b = self.r

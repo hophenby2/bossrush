@@ -74,7 +74,7 @@ function C.restore(run,c)
     run.tech_baseline=pos.current-(pos.cleared and 0 or 1)
     run.cleared=pos.round==2 or pos.infinite or pos.cleared
     run.affix_bombs=c.bombUses
-    run.extra_lives=c.life+c.misses-9;run.affix_life_penalty=0
+    run.extra_lives=c.life+c.misses-(RogueTen.missLimit({})-1);run.affix_life_penalty=0
     if pos.infinite then
         run.overtime='extend';run.overtime_index=pos.index-1
         run.overtime_cycle,run.overtime_card_index=0,0

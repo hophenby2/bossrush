@@ -6,7 +6,7 @@ ext={replay={IsReplay=function()return replay end}}
 scoredata={};SaveScoreData=function()writes=writes+1 end
 lstg={var={dead=3,upgrades={players={{bombs=7,bomb_fraction=12345,red=90000,blue=80000}}}}}
 local A=dofile('mod/rogue_affixes.lua')
-RogueTen={missLimit=function(run)return 10+(run.extra_lives or 0)-(run.affix_life_penalty or 0)end}
+RogueTen={missLimit=function(run)return 3+(run.extra_lives or 0)-(run.affix_life_penalty or 0)end}
 local C=dofile('mod/war_chronicle_save.lua')
 local entry={key='TH31:1',title='测试卡'}
 local run={mode='affixed',round=1,round_index=5,current=5,completed=4,extra_lives=2,
@@ -17,7 +17,7 @@ check(C.available()and saved.pending,'通过前卡后的续玩点可用')
 local allowed={version=true,state=true,pending=true,position=true,card=true,tags=true,
     life=true,bombs=true,gauge=true,misses=true,bombUses=true}
 for key in pairs(saved)do check(allowed[key],'只保存白名单字段：'..key)end
-check(saved.life==8 and saved.bombs==7 and saved.gauge==12345 and saved.misses==3 and saved.bombUses==2,'保存残雷与计数')
+check(saved.life==1 and saved.bombs==7 and saved.gauge==12345 and saved.misses==3 and saved.bombUses==2,'保存残雷与计数')
 local interrupted=C.interrupted()
 check(interrupted.no_replay and interrupted.current==5 and interrupted.completed==4,'异常退出只在标题触发无录像结算')
 C.settled(interrupted);SaveScoreData()
@@ -25,7 +25,7 @@ check(not C.interrupted()and C.available(),'异常结算只出现一次，尚未
 lstg.var.dead=0;lstg.var.upgrades.players[1]={bombs=3,bomb_fraction=0,red=10000,blue=10000}
 local resumed={mode='affixed'};C.restore(resumed,saved)
 check(resumed.resume_current==5 and resumed.completed==4 and resumed.tech_baseline==4,'恢复正确卡位且旧进度不重复计科技')
-check(RogueTen.missLimit(resumed)-1-lstg.var.dead==8 and resumed.affix_bombs==2,'恢复真实剩余残机与Bomb次数')
+check(RogueTen.missLimit(resumed)-1-lstg.var.dead==1 and resumed.affix_bombs==2,'恢复真实剩余残机与Bomb次数')
 check(lstg.var.upgrades.players[1].bombs==7 and lstg.var.upgrades.players[1].bomb_fraction==12345
     and lstg.var.upgrades.players[1].red==10000 and lstg.var.upgrades.players[1].blue==10000,'只恢复雷数雷槽，不恢复强化')
 resumed.current=5;C.enter(resumed,entry)

@@ -36,6 +36,9 @@ for _,entry in ipairs(stagedOptions) do
     if entry.group~='rules' then affixedOptions[#affixedOptions+1]=entry end
 end
 affixedOptions[#affixedOptions+1]={group='rules',key='disable_tech',text='不启用科技树强化',x=505,y=130}
+options[#options+1]={group='rules',key='auto_bomb',text='自动雷',x=720,y=66}
+stagedOptions[#stagedOptions+1]={group='rules',key='auto_bomb',text='自动雷',x=505,y=98}
+affixedOptions[#affixedOptions+1]={group='rules',key='auto_bomb',text='自动雷',x=505,y=98}
 U.affixedOptions=affixedOptions
 local function progression(o) return o.pool_variant=='staged' or o.pool_variant=='affixed' end
 local function entries(o)
@@ -134,7 +137,7 @@ function U.render(o)
     local alpha=o.alpha
     reference.prepareButtons()
     local muted=Color(alpha*255,165,188,200)
-    local panel={l=493,r=932,b=72,t=459,header=42}
+    local panel={l=493,r=932,b=progression(o) and 72 or 40,t=459,header=42}
     if o.pool_expanded then reference.panel(panel,alpha) end
     reference.button({x1=505,x2=920,y1=423,y2=457,
         label=(o.pool_expanded and '− ' or '+ ')..'高级选项',size=.9},alpha,o.pool_focus==1 and 1 or 0,true)
@@ -157,7 +160,7 @@ function U.render(o)
     -- 筛选可暂时为空，只有点击开始后才显示开局校验结果。
     local message=o.pool_notice_time>0 and o.pool_notice
     if message then
-        ui:RenderText('title',message,715,o.pool_expanded and 77 or 125,.7,Color(alpha*255,255,170,125),'centerpoint')
+        ui:RenderText('title',message,715,o.pool_expanded and (progression(o) and 77 or 45) or 125,.7,Color(alpha*255,255,170,125),'centerpoint')
     end
 end
 return U

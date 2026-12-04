@@ -15,7 +15,7 @@ function S.prepare()
 end
 function S.progress()
     local a,s=state()
-    if not a or not a.bomb_seal then return 0 end
+    if not a or not a.bomb_seal or a.bomb_unseal then return 0 end
     local t=math.max(0,math.min(1,(s.combatAge or 0)/S.CLOSE_FRAMES))
     return 1-(1-t)^3
 end
@@ -59,7 +59,7 @@ function S.slowButton(x,y,radius,alpha)
 end
 function S.bombButton(x,y,radius,alpha)
     local a=state()
-    if not a or not a.bomb_seal then return false end
+    if not a or not a.bomb_seal or a.bomb_unseal then return false end
     return cross(x,y,radius,alpha)
 end
 AffixStatus=S

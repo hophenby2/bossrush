@@ -31,6 +31,16 @@ for seed=1,25 do
     check(keys(R.drawStages(seed,filters))==keys(R.drawStages(seed,R.copyFilters(filters,'staged'))),'与挑战模式抽卡完全一致')
 end
 local menu=dofile('THlib/UI/rogue_pool.lua');ext.mouse={isPress=function()return false end}
+for variant,mode in pairs({single='roguelike',staged='roguelike2',affixed='rogue_affixed'})do
+    check(R.defaultFilters(variant).rules.auto_bomb and R.copyFilters({rules={}},variant).rules.auto_bomb,'自动雷默认启用，缺省选项沿用默认')
+    local o={};menu.fresh(o,mode)
+    local index
+    for i,entry in ipairs(menu.entries(o))do if entry.key=='auto_bomb' then index=i end end
+    menu.toggle(o,assert(index))
+    check(not R.savedFilters(variant).rules.auto_bomb,'高级选项关闭自动雷并独立保存')
+    menu.fresh(o,mode);check(not o.pool_options.rules.auto_bomb,'再次打开准备界面记住关闭状态')
+    menu.toggle(o,index)
+end
 local view={};menu.fresh(view,'rogue_affixed')
 check(view.pool_variant=='affixed' and view.pool_status.valid,'菜单新模式可进入')
 local techIndex
@@ -77,6 +87,7 @@ check(lstg.var.player_name=='reimu_player' and lstg.var.rep_player=='Reimu','战
 local scene=stage.next_stage;stage.next_stage=nil;stage.current_stage=scene;scene.timer=0;scene:init()
 local run=lstg.var.rogue_run
 check(run.mode=='affixed' and not run.enhanced and run.extra_lives==0,'独立模式状态且关闭成长')
+check(scene.AllowMissCount==2 and R.missLimit(run)==3,'初始2残，不含当前自机，第三次Miss才结束')
 ui={}
 local banners={}
 for _=1,16000 do

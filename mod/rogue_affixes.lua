@@ -5,7 +5,7 @@ local Tech=WarChronicleTech or dofile('mod/war_chronicle_tech.lua')
 A.le04=dofile('mod/rogue_le04_effects.lua')
 A.terms={
     bullet_slow={text='慢枪手',kind='positive',axis='bullet',field='bulletRate',rate=.8},
-    player_fast={text='飞毛腿',kind='positive',axis='player',field='playerRate',rate=1.2},
+    player_fast={text='飞毛腿',kind='negative',axis='player',field='playerRate',rate=1.2},
     hp_less={text='装甲劣化',kind='positive',axis='hp',field='hpRate',rate=.8},
     power_more={text='精神抖擞',kind='positive',axis='power',field='powerRate',rate=1.2},
     bullet_fast={text='快枪手',kind='negative',axis='bullet',field='bulletRate',rate=1.2},
@@ -22,15 +22,12 @@ A.terms={
     gravity={text='高重力',kind='negative',axis='gravity',field='gravityRate',rate=-1},
     antigravity={text='反重力',kind='negative',axis='gravity',field='gravityRate',rate=.3},
     extend={text='extend',kind='positive'},
-    bomb_seal={text='bomb封印',kind='negative'},
-    delay_barrier={text='延迟结界',kind='negative'},
+    bomb_seal={text='bomb封印',kind='calamity'},
+    delay_barrier={text='延迟结界',kind='calamity'},
     black_bullets={text='黑化病',kind='negative'},
     fast_only={text='速度限制【高速】',kind='negative',axis='focus',field='focus',rate=false},
     slow_only={text='速度限制【低速】',kind='negative',axis='focus',field='focus',rate=true},
-    high_fire_1={text='高火力 lv1',kind='negative',axis='missCost',field='missCost',rate=2},
-    high_fire_2={text='高火力 lv2',kind='negative',axis='missCost',field='missCost',rate=3},
-    high_fire_3={text='高火力 lv3',kind='negative',axis='missCost',field='missCost',rate=4},
-    high_fire_4={text='高火力 lv4',kind='negative',axis='missCost',field='missCost',rate=5},
+    high_fire_1={text='一石二鸟',kind='negative',axis='missCost',field='missCost',rate=2},
     oil_leak={text='漏油',kind='negative'},
     slippery={text='小心地滑',kind='calamity'},
     immortal={text='不死',kind='calamity'},
@@ -40,12 +37,12 @@ A.terms={
     giant_bullets={text='大玉之灾',kind='calamity'},
     chaos={text='混沌',kind='calamity'},
 }
-local positive={'bullet_slow','player_fast','hp_less','power_more','extend'}
-local negative={'bullet_fast','player_slow','hp_more','power_less','laser_array','laser_array_2','laser_array_3','laser_array_4',
+local positive={'bullet_slow','hp_less','power_more','extend'}
+local negative={'bullet_fast','player_fast','player_slow','hp_more','power_less','laser_array','laser_array_2','laser_array_3','laser_array_4',
     'poor_visibility','poor_visibility_2','poor_visibility_3',
-    'gravity','antigravity','bomb_seal','delay_barrier','black_bullets','fast_only','slow_only',
-    'high_fire_1','high_fire_2','high_fire_3','high_fire_4','oil_leak'}
-local calamities={'slippery','immortal','reverse_x','reverse_y','reverse_xy','giant_bullets','chaos'}
+    'gravity','antigravity','black_bullets','fast_only','slow_only',
+    'high_fire_1','oil_leak'}
+local calamities={'slippery','immortal','reverse_x','reverse_y','reverse_xy','giant_bullets','chaos','bomb_seal','delay_barrier'}
 local Effects=dofile('mod/rogue_affix_effects.lua')(A)
 local Chaos=dofile('mod/rogue_chaos.lua')(A,Effects)
 A.effects=Effects
@@ -92,12 +89,19 @@ function A.draw(seed,index,number,entry,context)
     local rows,axes={},{}
     local function take(pool,n)
         for _=1,n do
-            local available={}
+            local available,groups={},{}
             for _,id in ipairs(pool) do
                 local t=A.terms[id]
-                if not axes[t.axis or id] and not (t.axis=='visibility' and A.hasNightblind(entry)) then available[#available+1]=id end
+                local axis=t.axis or id
+                if not axes[axis] and not (t.axis=='visibility' and A.hasNightblind(entry)) then
+                    -- 等级/互斥变体共用一份权重；先选类型，再在类型内等概率选择。
+                    local group=groups[axis]
+                    if not group then group={};groups[axis]=group;available[#available+1]=group end
+                    group[#group+1]=id
+                end
             end
-            local id=assert(available[gen:Int(1,#available)])
+            local group=assert(available[gen:Int(1,#available)])
+            local id=group[#group>1 and gen:Int(1,#group) or 1]
             rows[#rows+1]=id;axes[A.terms[id].axis or id]=true
         end
     end
@@ -111,8 +115,9 @@ function A.reset()
     A.gravityRate,A.reverse,A.focus,A.barrier=0,nil,nil,nil
     A.giant_bullets,A.oil_leak,A.missCost=false,false,1
     A.chaos=false
+    A.bomb_unseal=false
     A.enginePositions=nil
-    A.slideFriction=.05;A.oilRate=1;A.immortalDamage=0;A.barrierPlayerRate=.5
+    A.slideFriction=.05;A.oilRate=1;A.immortalDamage=0;A.barrierSpeedRate=.5
 end
 function A.begin(run,number,restoredRows)
     Chaos.clear()
@@ -137,7 +142,7 @@ function A.begin(run,number,restoredRows)
     return run.affixes.duration
 end
 function A.syncLives(run)
-    stage.current_stage.AllowMissCount=9+(run.extra_lives or 0)-(run.affix_life_penalty or 0)
+    stage.current_stage.AllowMissCount=2+(run.extra_lives or 0)-(run.affix_life_penalty or 0)
 end
 function A.activate(run)
     A.reset()
@@ -150,6 +155,8 @@ function A.activate(run)
         if t.field then A[t.field]=t.rate else A[id]=true end
     end
     local t=Tech.effects(run)
+    A.bomb_unseal=t.bomb_unseal~=nil
+    if A.reverse and t['reverse_'..A.reverse..'_null'] then A.reverse=nil end
     A.powerRate=A.powerRate*(1+(t.power or 0))
     if t.gravity_half and A.gravityRate<0 then A.gravityRate=A.gravityRate*.5 end
     if t.antigravity_half and A.gravityRate>0 then A.gravityRate=A.gravityRate*.5 end
@@ -162,7 +169,7 @@ function A.activate(run)
     if t.bullet_relief and A.bulletRate>1 then A.bulletRate=1.1 end
     if t.hp_relief and A.hpRate>1 then A.hpRate=1.1 end
     if t.power_relief and A.powerRate/(1+(t.power or 0))<1 then A.powerRate=.9*(1+(t.power or 0))end
-    if t.barrier_relief then A.barrierPlayerRate=.75 end
+    if t.barrier_relief then A.barrierSpeedRate=.8 end
     A.barrier=A.delay_barrier and s.barrier or nil
 end
 function A.clear(run)
@@ -193,7 +200,7 @@ function A.inputKey(key,value)
     local run=lstg.var.rogue_run
     if key=='spell' and run and run.special_intro then return false end
     if key=='slow' and A.focus~=nil then return A.focus end
-    if key=='spell' and A.bomb_seal then return false end
+    if key=='spell' and A.bomb_seal and not A.bomb_unseal then return false end
     return value
 end
 function A.bombUsed()
@@ -208,9 +215,9 @@ function A.lifeRewards(run)
 end
 function A.barrierRate(o,x,y)
     local radius=o and math.max(o.a or 0,o.b or 0) or 0
-    return A.le04.intersects(A.barrier,x or o and o.x,y or o and o.y,radius) and .5 or 1
+    return A.le04.intersects(A.barrier,x or o and o.x,y or o and o.y,radius) and A.barrierSpeedRate or 1
 end
-function A.playerBarrierRate(p) return A.barrierRate(p)==.5 and A.barrierPlayerRate or 1 end
+function A.playerBarrierRate(p) return A.barrierRate(p) end
 function A.touchDelta(dx,dy,p)
     local x=A.reverse=='x' or A.reverse=='xy'
     local y=A.reverse=='y' or A.reverse=='xy'

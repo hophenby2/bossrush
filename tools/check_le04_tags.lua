@@ -29,13 +29,27 @@ ui={RenderText=function(self,font,text,x,y,size,color)texts[#texts+1]={text=text
 s.age=162;T.render(s,terms,colors)
 check(#loaded==7,'三底框和四声音各加载一次')
 check(#draws==4 and #texts==4 and #posts==1 and #stack==0,'四行文字与底框只合成一次')
-for _,b in ipairs(posts[1])do
+for i=1,4 do
+    local b=posts[1][i]
     check(b[1]>=288/960 and b[3]<=672/960 and b[2]>=46/540 and b[4]<=494/540,'词条合成不能覆盖战斗区外框')
 end
-for i=1,4 do check(texts[i].text==terms[s.rows[i]].text,'词条名称来自实时文本')end
-check(draws[1][1]=='rogue_tag_le04_frame_2' and draws[2][1]=='rogue_tag_le04_frame_1' and draws[3][1]=='rogue_tag_le04_frame_0','正负灾厄分别使用紫/黄/红底框')
+for i=1,4 do
+    check(texts[i].text==terms[s.rows[i]].text,'词条名称来自实时文本')
+    local tint=colors[terms[s.rows[i]].kind]
+    for channel=1,3 do
+        check(texts[i].color[channel+1]==255,'中间层文字保持白色，合成后精确染色')
+        check(posts[1][i+4][channel]==tint[channel]/255,'每行底图与文字共用绿/黄/红染色参数')
+    end
+end
+check(draws[1][1]=='rogue_tag_le04_frame_2' and draws[2][1]=='rogue_tag_le04_frame_1' and draws[3][1]=='rogue_tag_le04_frame_0','保留三种原作底图纹样')
+check(posts[1][5][4]==0,'GLES使用自下向上的裁切坐标')
+AndroidPlatform,BossRushDesktop={},true
+FindResFont=function()return {calcSize=function(_,text)return {x=#text*16}end}end
+T.render(s,terms,colors)
+check(posts[2][5][4]==1,'Metal单独翻转裁切坐标，不翻转素材采样')
+AndroidPlatform,BossRushDesktop=nil,nil
 terms.a.text='修改后的实时词条';T.render(s,terms,colors)
-check(texts[5].text=='修改后的实时词条' and #loaded==7,'文本可即时改变，不烘焙或重载文字图片')
+check(texts[9].text=='修改后的实时词条' and #loaded==7,'文本可即时改变，不烘焙或重载文字图片')
 for _,size in ipairs({{960,540},{540,1200}})do
     screen.width,screen.height=unpack(size)
     for age=0,307 do s.age=age;local rows=T.layout(s,terms,colors)

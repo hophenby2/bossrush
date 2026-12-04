@@ -16,7 +16,7 @@ Rand=function()
     return g
 end
 lstg={world={l=-192,r=192,b=-224,t=224},var={__hp_scale_version=1,__drops_version=9},tmpvar={}}
-stage={current_stage={stage_name='RogueAffixed@RogueAffixed',group={_name='RogueAffixed'},AllowMissCount=9}}
+stage={current_stage={stage_name='RogueAffixed@RogueAffixed',group={_name='RogueAffixed'},AllowMissCount=2}}
 screen={width=960,height=540}
 GROUP={ENEMY=2,NONTJT=6,ENEMY_BULLET=5,ENEMY_BULLET2=12,INDES=7,LASER=10}
 IsValid=function(o) return o and not o.deleted end
@@ -154,7 +154,7 @@ A.afterObjects()
 check(near(o.x,2.4) and near(o.y,-3.6) and o.vx==2,'引擎最终位移乘1.2，不累计速度字段')
 check(near(newborn.x,12.4),'同帧出生弹也应用倍率')
 A.beforeObjects();local x,y=o.x,o.y;A.afterObjects();check(o.x==x and o.y==y,'冻结且未积分的旧弹保持原地')
-A.addLife(run);check(run.extra_lives==1 and stage.current_stage.AllowMissCount==10,'多一残机而不篡改死亡次数')
+A.addLife(run);check(run.extra_lives==1 and stage.current_stage.AllowMissCount==3,'多一残机而不篡改死亡次数')
 A.awardLife(run);local drop=objects[#objects]
 check(drop.class[1]==drop.class.init,'运行中创建的奖励类立即登记引擎初始化回调')
 check(drop.style==7,'使用残机道具贴图');drop:collect();drop:collect()

@@ -7,10 +7,22 @@ uniform vec4 user_data_0;
 uniform vec4 user_data_1;
 uniform vec4 user_data_2;
 uniform vec4 user_data_3;
+uniform vec4 user_data_4;
+uniform vec4 user_data_5;
+uniform vec4 user_data_6;
+uniform vec4 user_data_7;
 varying vec2 v_texCoord;
 bool inside(vec2 p,vec4 r){return all(greaterThanEqual(p,r.xy))&&all(lessThanEqual(p,r.zw));}
 void main(){
     vec2 p=(v_texCoord*SCREENSIZE.zw-VIEWPORT.xy)/(VIEWPORT.zw-VIEWPORT.xy);
-    if(!(inside(p,user_data_0)||inside(p,user_data_1)||inside(p,user_data_2)||inside(p,user_data_3)))discard;
-    gl_FragColor=texture2D(u_texture,v_texCoord);
+    if(user_data_4.w>.5)p.y=1.0-p.y;
+    vec3 tint;
+    if(inside(p,user_data_0))tint=user_data_4.rgb;
+    else if(inside(p,user_data_1))tint=user_data_5.rgb;
+    else if(inside(p,user_data_2))tint=user_data_6.rgb;
+    else if(inside(p,user_data_3))tint=user_data_7.rgb;
+    else discard;
+    vec4 source=texture2D(u_texture,v_texCoord);
+    float value=max(source.r,max(source.g,source.b));
+    gl_FragColor=vec4(value*tint,source.a);
 }

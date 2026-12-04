@@ -63,7 +63,7 @@ run.tech={id=1,effects={life=2,power=.1,gravity_half=1,antigravity_half=1,immort
 run.extra_lives=run.tech.effects.life
 A.begin(run,6);run.affixes.rows={'gravity','immortal','poor_visibility_3','slippery'};A.activate(run)
 check(A.gravityRate==-.5 and A.poor_visibility==2 and A.slideFriction==.1,'大节点减弱对应词条')
-check(near(A.powerRate,1.1)and stage.current_stage.AllowMissCount==11,'小节点火力与初始残机生效')
+check(near(A.powerRate,1.1)and stage.current_stage.AllowMissCount==4,'小节点火力与初始残机生效')
 run.source_hp,run.source_damage=true,1
 local base={take_damage=function(o,dmg)o.hp=o.hp-dmg*(RogueAffixes and RogueAffixes.damageRate(o)or 1)end}
 local child=setmetatable({init=function(o)o.hp,o.maxhp=100,100;o.IsBoss=true end,
@@ -71,6 +71,51 @@ local child=setmetatable({init=function(o)o.hp,o.maxhp=100,100;o.IsBoss=true end
 local b=New(child);child.take_damage(b,20);check(near(b.hp,90),'不死Boss半伤且源类与宿主类不会重复减半')
 local minion=New(child);minion.IsBoss=false;child.take_damage(minion,20);check(near(minion.hp,80),'使魔仍全伤')
 run.tech.effects.immortal_half=nil;A.activate(run);child.take_damage(b,20);check(near(b.hp,90),'未点科技仍然不死')
+check(WarChronicleTech.byId.n45.effect=='bomb_unseal' and WarChronicleTech.byId.n45.icon=='bulb','残机节点替换为破封灯泡')
+run.tech.effects.bomb_unseal=1;run.affixes.rows={'bomb_seal'};A.activate(run)
+check(A.bomb_seal and A.bomb_unseal and A.inputKey('spell',true),'破封科技允许封印期间输入手动雷')
+run.filters={rules={disable_tech=true}};A.activate(run)
+check(not A.bomb_unseal and not A.inputKey('spell',true),'关闭科技后恢复封印')
+run.filters=nil
+local prior=run.tech
+for _,nodeId in ipairs({'n17','n33','n49'})do
+    local node=assert(WarChronicleTech.byId[nodeId])
+    check(node.icon=='bulb' and not node.big and node.cost==1,'反转免疫替换普通节点，保留原消耗')
+    run.tech={id=1,effects={[node.effect]=node.value}}
+    for _,axis in ipairs({'x','y','xy'})do
+        run.affixes.rows={'reverse_'..axis};A.activate(run)
+        local blocked=node.effect=='reverse_'..axis..'_null'
+        check(A.reverse==(not blocked and axis or nil),'每个科技只使对应的反转无效')
+        local p={x=0,y=0,death=0}
+        local dx=(not blocked and (axis=='x' or axis=='xy')) and -4 or 4
+        local dy=(not blocked and (axis=='y' or axis=='xy')) and -3 or 3
+        local x,y=A.playerMotion(p,4,3)
+        check(near(x,dx) and near(y,dy),'键盘移动应用对应反转免疫')
+        x,y=A.touchDelta(4,3,p)
+        check(near(x,dx) and near(y,dy),'触控移动应用对应反转免疫')
+    end
+    run.filters={rules={disable_tech=true}}
+    local axis=assert(node.effect:match('^reverse_(.-)_null$'))
+    run.affixes.rows={'reverse_'..axis};A.activate(run)
+    check(A.reverse==axis,'关闭科技后恢复对应反转')
+    run.filters=nil
+end
+run.tech={id=1,effects={barrier_relief=1}}
+run.affixes.rows={'delay_barrier','bullet_fast'};run.affixes.barrier={l=-50,r=50,b=-50,t=50};A.activate(run)
+local p={x=0,y=0,death=0}
+local x,y=A.playerMotion(p,10,10)
+check(near(x,8) and near(y,8) and A.barrierRate(p)==.8,'结界科技使自机减速为0.8倍')
+x,y=A.touchDelta(10,10,p)
+check(near(x,8) and near(y,8),'触控灵敏度同步应用0.8倍')
+local bullet={x=0,y=0,group=GROUP.ENEMY_BULLET}
+check(near(A.motionRate(bullet),.8*1.2),'敌弹结界0.8倍与弹速词条相乘')
+check(near(A.motionRate({x=0,y=0,group=GROUP.PLAYER_BULLET}),.8),'自机弹结界内0.8倍')
+check(near(A.motionRate(bullet,70,0),1.2),'离开结界恢复原速')
+check(near(A.motionRate({x=0,y=0,IsLaser=true,group=GROUP.ENEMY_BULLET}),1.2),'激光不受结界减速')
+run.filters={rules={disable_tech=true}};A.activate(run)
+x,y=A.playerMotion(p,10,10)
+check(near(x,5) and near(y,5) and near(A.motionRate(bullet),.5*1.2),'关闭科技后自机与子弹结界恢复0.5倍')
+run.filters=nil;run.tech=prior
 run.affixes.rows={'antigravity','poor_visibility'};A.activate(run)
 check(A.gravityRate==.15 and A.poor_visibility==0,'反重力单独减半且lv1视野解除')
 run.filters={rules={disable_tech=true}}

@@ -108,8 +108,12 @@ local function rayHit(o,start,dir,damage)
     if type(damage)=='number' then Damage(o,damage) end;return true
 end
 local wrappers,pruneTargets,clearTargets=dofile('mod/GAME/ports/object_cache.lua')(valid,128)
-local function damage(o,amount,limited)
-    if night and o.IsBoss and limited and B.lantern then
+local function damage(o,amount,limited,transfer)
+    if amount<=0 then return end
+    if night and o.mhj and o.mhj.familiar and not o.mhj.teammate then
+        return R.damageFamiliar(o,amount,transfer)
+    end
+    if night and o.IsBoss and limited and B.lantern and valid(B.player) and B.player==player then
         -- 原 BossStage.DamageRecord 由同一张卡的多个本体共用。
         local receiver=o.owner and o.owner.mhj3_card and o.owner or o
         if receiver.native_mhj_damage_frame~=B.player.timer then receiver.native_mhj_damage_frame=B.player.timer;receiver.native_mhj_damage=0 end
@@ -117,6 +121,9 @@ local function damage(o,amount,limited)
         receiver.native_mhj_damage=receiver.native_mhj_damage+amount
     end
     if amount>0 then Damage(o,amount) end
+end
+if night then
+    function R.sourceMasterDamage(o,amount) damage(o,amount,true) end
 end
 local function target(o)
     if not valid(o) then return nil end
@@ -127,7 +134,7 @@ local function target(o)
         w.IsTarget=function() return valid(o) and o.colli and not (o.native_actor_collision and o.native_actor_collision.noDamage) end
         w.IsDead=function() return not valid(o) or o.hp<=0 end
         w.IsInWudi=function() return not valid(o) or not o.colli end
-        w.DecreasingHp=function(_,power) if valid(o) then damage(o,power,true) end end
+        w.DecreasingHp=function(_,power,smallItem,transfer) if valid(o) then damage(o,power,true,transfer) end end
         w.JudgeRay=function(_,start,dir,damage) return rayHit(o,start,dir,night and nil or damage) end
         w.Judge=function(_,p,power,extend)
             if night then extend,power=power,nil end
@@ -229,7 +236,10 @@ local function updateTargets(p)
         if o.IsBoss then
             if not o._sequence_road_carrier and o.is_combat then local w=target(o);bosses.Bosses:Add(w);currentBoss=currentBoss or w end
         elseif o.mhj and o.mhj.familiar and not o.mhj.teammate then
-            local w=target(o);w.__type='Familiar';w.LikeEnemy=o.mhj.familiarConfig[5]==true
+            local w=target(o);w.__type='Familiar'
+            w.LikeEnemy=R.familiarFlag(o.mhj.familiarConfig,5)
+            w.Independent=R.familiarFlag(o.mhj.familiarConfig,4)
+            local host=R.familiarMaster(o);w.Master=host and (wrappers[host] or target(host)) or nil
             familiar.Familiars:Add(w)
         elseif not o.owner and o.colli then
             local w=target(o);em.EnemyArray:Add(w)

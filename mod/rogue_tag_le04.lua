@@ -62,14 +62,20 @@ function T.render(s,terms,colors)
                 {l,t,.5,0,v,white},{rr,t,.5,300,v,white},
                 {rr,b,.5,300,v+50,white},{l,b,.5,0,v+50,white})
             -- 沿用ui:RenderText的黑色描边，不给词条文字额外铺黑底。
-            ui:RenderText('title',r.text,r.x,r.y-5*r.scale,r.size,Color(255,unpack(r.color)),'centerpoint')
+            -- 文字先写白色，与原底图一起在最终合成中染色，描边仍为黑色。
+            ui:RenderText('title',r.text,r.x,r.y-5*r.scale,r.size,white,'centerpoint')
             -- 外框先于ObjRender绘制；合成时裁到战斗视口，避免词条跨到外框上。
             local w=lstg.world
             bounds[i]={math.max(l,w.scrl)/screen.width,math.max(r.y-r.clip*r.scale,w.scrb)/screen.height,
                 math.min(rr,w.scrr)/screen.width,math.min(t,w.scrt)/screen.height}
         end end
         PopRenderTarget(target)
-        -- 每帧仅合成一次；四行共用裁切shader，文字无需烘焙成图片。
+        for i=1,4 do
+            local color=rows[i] and rows[i].color or {255,255,255}
+            -- Mac的Metal纹理UV从上向下，GLES纹理从下向上；w仅供GLSL换算裁切坐标。
+            bounds[i+4]={color[1]/255,color[2]/255,color[3]/255,AndroidPlatform and BossRushDesktop and 1 or 0}
+        end
+        -- 每帧仅合成一次；四行共用裁切和染色shader，文字无需烘焙成图片。
         PostEffect(fx,target,6,'',bounds,{})
     end)
 end

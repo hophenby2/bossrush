@@ -384,14 +384,19 @@ function system:frame()
         if GameDrops then GameDrops.playerStep(p) end
         self:updateKeyState() --更新自机按键状态（之后应改为外部调用）
         -- 命中后保留8个逻辑帧接收决死；残机、miss计数和死亡演出只在窗口结束后提交。
+        local automatic=false
         if p.__deathbomb_pending and p.death<=90 then
+            automatic=GameDrops and GameDrops.autoBomb(p) or false
             p.__deathbomb_pending=nil
-            if not (SequenceResources and SequenceResources.systemSound('death',p.x)) then PlaySound("pldead00",0.5) end
-            if GameNet then GameNet.miss(p) end
-            item.PlayerMiss(p)
-            New(player_death_ef,p.x,p.y)
+            if automatic then p.death=0
+            else
+                if not (SequenceResources and SequenceResources.systemSound('death',p.x)) then PlaySound("pldead00",0.5) end
+                if GameNet then GameNet.miss(p) end
+                item.PlayerMiss(p)
+                New(player_death_ef,p.x,p.y)
+            end
         end
-        if GameDrops and GameDrops.bombInput(p,self.keyState,self.keyStatePre) and p.__deathbomb_pending then
+        if not automatic and GameDrops and GameDrops.bombInput(p,self.keyState,self.keyStatePre) and p.__deathbomb_pending then
             p.__deathbomb_pending=nil
             p.death=0
         end

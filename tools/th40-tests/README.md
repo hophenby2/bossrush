@@ -60,6 +60,10 @@ luajit tools/check_fields.lua mod/GAME/th40.lua mod/GAME/th40/native.lua
 另用三个种子对四个点弹阶段进行 600 帧威胁采样，结果只记录、不调原作参数。
 该采样不包含激光，也没有原作出膛狙分类回调，不能直接视为原作难度评分。
 
+`luajit tools/th40-tests/boss_motion.lua`运行「琴引山之神弓」实际阶段与弹幕的完整2400帧，
+比较正常、0.8倍、1.2倍弹速下的Boss轨迹。弹速词条不作用于没有`mode`的Boss流程宿主，
+避免减速令`MoveUpDown`漏掉交替换向而持续漂出场地；普通敌弹仍应用对应倍率。
+
 ```sh
 STAGE_SEED=11111 THREAT_CARDS=3,6,26,50 luajit tools/th40-tests/threat.lua mod/GAME/th40.lua 600
 ```

@@ -382,7 +382,7 @@ function I.render()
         local active
         if b.cheat then active=cheat==true else active=GetKeyState(buttonKey(b)) end
         if b.action=='slow' and RogueAffixes and RogueAffixes.focus~=nil then active=RogueAffixes.focus end
-        if b.action=='spell' and RogueAffixes and RogueAffixes.bomb_seal then active=false end
+        if b.action=='spell' and RogueAffixes and RogueAffixes.bomb_seal and not RogueAffixes.bomb_unseal then active=false end
         local stateful=b.cheat or b.action=='slow'
         if b==portraitSlow or b==portraitBomb then
             AndroidPortrait.drawSlowButton(b,active)

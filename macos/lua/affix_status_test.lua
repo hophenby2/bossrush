@@ -33,7 +33,8 @@ function T.install()
         if IsValid(player)then player.protect=60000 end
         local result=frame()
         if not started and stage.current_stage.stage_name=='menu'and stage.current_stage.timer>60 then
-            RogueAffixes.draw=function()return {'bomb_seal','slow_only','player_slow','hp_more'}end
+            -- 同时覆盖正面绿底、负面黄底与灾厄红底，仍保留封印和低速锁的按钮检查。
+            RogueAffixes.draw=function()return {'bomb_seal','slow_only','player_fast','hp_less'}end
             local filters=RogueTen.defaultFilters('affixed');filters.stages={TH35=true}
             plus.CreateDirectory('snapshot')
             assert(RogueTen.start('affixed',filters));AndroidInput.preview=true;started=true

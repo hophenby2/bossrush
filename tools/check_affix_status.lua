@@ -59,7 +59,9 @@ for _,focus in ipairs({false,true})do
     for _,v in ipairs(texts)do if v.text=='Bomb'then bomb=v.order end end
     check(bomb and red[3].order>bomb,'Bomb红叉位于按钮文字上方')
 end
-RogueAffixes.bomb_seal,RogueAffixes.focus=false,nil;reset();I.render()
+RogueAffixes.bomb_unseal=true;reset();I.render()
+check(S.progress()==0 and #cages==0 and #red==2,'破封科技移除Bomb笼子/红叉，保留速度限制红叉')
+RogueAffixes.bomb_seal,RogueAffixes.focus,RogueAffixes.bomb_unseal=false,nil,false;reset();I.render()
 check(#red==0 and #cages==0,'效果结束立即恢复普通按钮')
 RogueAffixes.bomb_seal,RogueAffixes.focus=true,false
 ui.ResourceLoading.state={};reset();I.render();check(#red==0 and #cages==0,'加载界面不绘制封印/锁速控件');ui.ResourceLoading.state=nil

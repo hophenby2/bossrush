@@ -966,7 +966,8 @@ function R.teammatePosition()
         end
     end end
 end
-R.classes.familiar=Class(enemy,{
+local familiarBase=dofile('mod/GAME/th39/familiar_damage.lua')(R)
+R.classes.familiar=Class(familiarBase,{
     init=function(b,s,slot,config)
         enemybase.init(b,config[2]);b.mhj=s;s.familiar=slot;s.familiarConfig=config
         s.is_projectile=true;b.bound=false;b.vx,b.vy=0,0;b.layer=LAYER.ENEMY

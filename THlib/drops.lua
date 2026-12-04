@@ -136,18 +136,38 @@ function D.playerStep(p)
     -- 漏油沿用太阳扣条规则；每逻辑帧扣0.1%，自然恢复仍按原速进行。
     if RogueAffixes and RogueAffixes.oil_leak then D.drainBombGauge(p,RogueAffixes.oilRate or 1,1000) end
 end
-function D.bombInput(p,key,previous)
-    if RogueAffixes and RogueAffixes.bomb_seal then return false end
-    if not D.enabled() or not key.spell or previous.spell then return false end
+local function spendBomb(p,automatic)
+    if not D.enabled() then return false end
+    local sealed=RogueAffixes and RogueAffixes.bomb_seal
+    if sealed and not RogueAffixes.bomb_unseal then return false end
     local death=p.death or 0
     -- death<50已恢复操作，protect只是无敌计时；不能把复活后的可操作阶段当作死亡演出。
-    if p.lock or p.dialog or p.realrealreal_lock or p.hide or p.time_stop or (death>=50 and death<=90) then return false end
+    if p.lock or p.dialog or p.realrealreal_lock or p.hide or p.time_stop
+        or not automatic and death>=50 and death<=90 then return false end
     local s=ensure();local c=s.players[D.slot(p)]
     if c.bombs<1 then return false end
-    c.bombs=c.bombs-1
+    -- 破封之雷允许最后一雷透支双倍费用；库存不能变为负数。
+    c.bombs=math.max(0,c.bombs-(sealed and 2 or 1))
+    return true
+end
+function D.bombInput(p,key,previous)
+    if not key.spell or previous.spell or not spendBomb(p,false) then return false end
     lstg.system:castCharge4(p)
     if RogueAffixes then RogueAffixes.bombUsed() end
     return true
+end
+function D.autoBomb(p)
+    local run=lstg.var.rogue_run
+    if not run or run.finished or not p.__deathbomb_pending or (p.death or 0)>90
+        or run.filters and run.filters.rules and run.filters.rules.auto_bomb==false then return false end
+    if not spendBomb(p,true) then return false end
+    lstg.system:castCharge4(p,true)
+    if RogueAffixes then RogueAffixes.bombUsed() end
+    return true
+end
+function D.onMiss(p)
+    local s=ensure();if not s then return end
+    s.players[D.slot(p)].bombs=D.BOMB_INITIAL
 end
 function D.beginCard(b,card)
     b._drop_awarded=false;b._drop_card_id=card.card_id

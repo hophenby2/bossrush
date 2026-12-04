@@ -1,6 +1,6 @@
 -- roguelike 模式持续战斗至生命耗尽；所选卡池抽完后重新洗牌，不重置生命和强化。
 -- 复用原卡的标定值，阶段倍率只作用于运行中的敌机，不改共享卡表、时限或弹幕。
-local R={COUNT=10,MISS_LIMIT=10,NAME='RogueTen',BATTLE='RogueTen@RogueTen',RESULT='RogueResult@RogueTen',
+local R={COUNT=10,MISS_LIMIT=3,NAME='RogueTen',BATTLE='RogueTen@RogueTen',RESULT='RogueResult@RogueTen',
     CHAIN_HP=0.15,CHAIN_TIME_FRAMES=3*60}
 local titles=dofile('mod/rogue_titles.lua')
 local affixes=dofile('mod/rogue_affixes.lua')
@@ -445,6 +445,7 @@ local function register(variant,config)
             cleared=false,extend_unlocked=lstg.var.rogue_extend_unlocked==true,
             endless=endless,cycle=1,cardIndex=0}
         affixes.clear()
+        self.AllowMissCount=R.missLimit(lstg.var.rogue_run)-1
         if config.affixes then
             local run=lstg.var.rogue_run
             run.tech=tech.copy(lstg.var.rogue_tech)
@@ -509,6 +510,9 @@ local function register(variant,config)
     local result=stage.New(config.result,false,true)
     result.group=group
     function result:init()
+        -- stage表跨局复用；上一局确认后留下的状态不能隐藏本次按钮或屏蔽返回键。
+        self.confirmed=false
+        self.replay_saver=nil
         ext.notUIdraw=true
         mask_fader:Do('open')
         self.run=assert(lstg.var.rogue_run)

@@ -93,7 +93,7 @@ function H.lives()
     return math.max(0,limit-misses),limit
 end
 function H.spareLives()
-    -- 残机不包含正在操控的这一架；9次死亡后显示0，第10次才耗尽生命。
+    -- 残机不包含正在操控的这一架；随机模式初始2残，0残时仍可继续一次受击。
     local native=SequenceResources and SequenceResources.state()
     if native then return math.max(0,native.lives),8 end
     local s=stage.current_stage

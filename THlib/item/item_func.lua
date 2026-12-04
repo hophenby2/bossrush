@@ -6,6 +6,7 @@ function item:PlayerMiss()
     if SequenceResources and SequenceResources.enabled() then return SequenceResources.miss(self) end
     local var = lstg.var
     var.dead = var.dead + 1
+    if GameDrops then GameDrops.onMiss(self) end
     if RogueAffixes then RogueAffixes.onMiss() end
     self.protect = 90
     local b = var.man

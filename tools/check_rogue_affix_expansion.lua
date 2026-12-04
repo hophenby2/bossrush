@@ -18,7 +18,7 @@ end
 for _,id in ipairs({'laser_array','laser_array_2','laser_array_3','laser_array_4',
     'poor_visibility','poor_visibility_2','poor_visibility_3','gravity','antigravity','extend','bomb_seal',
     'delay_barrier','black_bullets','fast_only','slow_only','reverse_x','reverse_y','reverse_xy',
-    'high_fire_1','high_fire_2','high_fire_3','high_fire_4','oil_leak','giant_bullets'})do
+    'high_fire_1','oil_leak','giant_bullets'})do
     check(seen[id],'新增词条均可抽取：'..id)
 end
 for _,id in ipairs({352,466,467,468,469})do check(A.hasNightblind{level=29,cardId=id},'核对原生夜盲来源')end

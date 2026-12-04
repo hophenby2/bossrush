@@ -11,7 +11,6 @@ check(A.terms.extend.kind=='positive','extend为正面词条')
 local foundExtend,seen=false,{}
 for seed=1,2000 do
     for _,id in ipairs(A.draw(seed,1,1))do
-        check(A.terms[id].kind=='positive','一面只出现正面词条')
         if id=='extend' then foundExtend=true end
     end
     local levels=0
@@ -19,10 +18,10 @@ for seed=1,2000 do
         seen[id]=true
         if id:match('^high_fire_')then levels=levels+1 end
     end
-    check(levels<=1,'高火力等级互斥')
+    check(levels<=1,'一石二鸟不重复抽取')
 end
 check(foundExtend,'extend可以在一面抽出')
-for _,id in ipairs({'high_fire_1','high_fire_2','high_fire_3','high_fire_4','oil_leak','giant_bullets'})do
+for _,id in ipairs({'high_fire_1','oil_leak','giant_bullets'})do
     check(seen[id],'新增词条可抽取：'..id)
 end
 -- 调用实际item.PlayerMiss，附加扣残不篡改Miss统计。
@@ -30,20 +29,23 @@ int,max=math.floor,math.max
 dofile('THlib/item/item_func.lua')
 local p={name='Reimu',x=0,y=0,death=0};player=p
 local rf=assert(io.open('mod/roguelike.lua','rb'));local rs=rf:read('*a');rf:close()
-local R={MISS_LIMIT=10}
+local R={MISS_LIMIT=3}
 assert(loadstring('return function(R) '..assert(rs:match('function R.missLimit%(run%).-\nend'))..' end'))()(R)
-for level=1,4 do
+for _,effects in ipairs({{}, {miss_relief=1}})do
+    run.tech={id=1,effects=effects}
+    local cost=effects.miss_relief and 1 or 2
     run.extra_lives,run.affix_life_penalty=0,0;lstg.var.dead,lstg.var.man=0,0
-    stage.current_stage.AllowMissCount=9;phase({'high_fire_'..level})
+    stage.current_stage.AllowMissCount=2;phase({'high_fire_1'})
     item.PlayerMiss(p)
-    check(lstg.var.dead==1,'高火力不伪造多次Miss')
-    check(stage.current_stage.AllowMissCount-lstg.var.dead==9-(level+1),'lv'..level..'扣'..(level+1)..'残')
+    check(lstg.var.dead==1,'一石二鸟不伪造多次Miss')
+    check(stage.current_stage.AllowMissCount-lstg.var.dead==2-cost,'一石二鸟基础扣2残，科技减为1残')
     check(R.missLimit(run)==stage.current_stage.AllowMissCount+1,'结算阈值与HUD扣残一致')
     local remaining=stage.current_stage.AllowMissCount-lstg.var.dead
     A.clear(run);check(stage.current_stage.AllowMissCount-lstg.var.dead==remaining,'切卡不会退还已扣残机')
     A.addLife(run);check(stage.current_stage.AllowMissCount-lstg.var.dead==remaining+1,'奖励残机可以抵补额外消耗')
 end
-run.extra_lives,run.affix_life_penalty=0,0;lstg.var.dead=7;phase({'high_fire_1'})
+run.tech=nil
+run.extra_lives,run.affix_life_penalty=0,0;lstg.var.dead=0;phase({'high_fire_1'})
 item.PlayerMiss(p)
 check(lstg.var.dead<R.missLimit(run) and stage.current_stage.AllowMissCount-lstg.var.dead==0,'扣到0残仍可继续')
 item.PlayerMiss(p);check(lstg.var.dead>=R.missLimit(run),'0残再Miss才结算')
