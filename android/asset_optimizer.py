@@ -1,6 +1,6 @@
 """安卓入包图片优化：已登记核心像素无损，其余允许有损，源PNG不改。"""
 from concurrent.futures import ThreadPoolExecutor
-from optimization_cache import content_key, reuse_path_cache, write_cache
+from optimization_cache import content_key, reuse_path_cache, write_cache, cache_entry
 import hashlib
 import io
 import json
@@ -76,6 +76,10 @@ def optimize_images(sources, cache, game_root=None, lossy_noncore=False, transpa
             limit = portrait_detail_limit if '立绘' in category else detail_limit
             policy += '-effective-detail-' + str(limit or detail_limit)
         key = content_key(raw, policy)
+        with cache_entry(cache,key):
+            return encode_entry(source,raw,category,allow_lossy,version,policy,key)
+
+    def encode_entry(source,raw,category,allow_lossy,version,policy,key):
         if policy == version:
             reuse_path_cache(cache, key, source, raw, version, game_root)
         metadata = cache/(key+'.json')

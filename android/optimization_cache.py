@@ -12,7 +12,7 @@ _locks_guard = threading.Lock()
 
 
 def cache_entry(cache, key):
-    # 锁住同一音频的迁移/编码/元数据整笔发布；Vorbis容器序号可能使等价输出字节不同。
+    # 锁住同一素材的迁移/编码/元数据整笔发布；Vorbis容器序号可能使等价输出字节不同。
     name = os.path.normcase(os.path.abspath(cache / key))
     with _locks_guard:
         return _locks.setdefault(name, threading.Lock())

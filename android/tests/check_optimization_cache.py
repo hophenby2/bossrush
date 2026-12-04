@@ -46,6 +46,16 @@ with tempfile.TemporaryDirectory() as temporary:
     encoded=next(iter(variants.values()))
     assert sf.info(encoded).frames==22050
     assert not list((root/'audio-cache').glob('*.json.*')),'编码完成后残留临时文件'
+    from PIL import Image
+    from asset_optimizer import optimize_images
+    images=root/'images';images.mkdir()
+    first=images/'0.png'
+    Image.fromarray(np.random.default_rng(43).integers(0,256,(128,128,4),dtype=np.uint8)).save(first)
+    paths=[first]
+    for i in range(1,8):
+        p=images/(str(i)+'.png');p.write_bytes(first.read_bytes());paths.append(p)
+    variants,records=optimize_images(paths,root/'image-cache',images,transparent_webp=True)
+    assert len(records)==8 and len(list((root/'image-cache').glob('*.json')))==1,'相同图片没有共用整笔缓存发布'
     target=stored/'concurrent.json';data=b'complete-cache'
     replace=cache.os.replace
     def concurrent_publish(temporary,path):
