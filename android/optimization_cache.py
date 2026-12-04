@@ -13,13 +13,24 @@ def content_key(raw, policy):
 
 
 def write_cache(path, data):
+    # 内容键相同的并发请求无需覆盖同一文件；Windows读者可能尚未释放删除共享锁。
+    try:
+        if path.read_bytes() == data:
+            return
+    except FileNotFoundError:
+        pass
     # 相同内容可能由多个资源同时请求；先写完整临时文件，再发布给其他编码线程。
     with tempfile.NamedTemporaryFile(dir=path.parent, prefix=path.name+'.', delete=False) as output:
         temporary = Path(output.name)
         try:
             output.write(data)
             output.close()
-            os.replace(temporary, path)
+            try:
+                os.replace(temporary, path)
+            except PermissionError:
+                # 另一线程已发布完全相同的内容时，本次写入已达成；其他权限错误仍向上报告。
+                if not path.is_file() or path.read_bytes() != data:
+                    raise
         finally:
             temporary.unlink(missing_ok=True)
 

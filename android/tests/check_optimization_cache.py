@@ -3,6 +3,7 @@
 from pathlib import Path
 import hashlib
 import json
+import os
 import sys
 import tempfile
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -27,4 +28,38 @@ with tempfile.TemporaryDirectory() as temporary:
     different=cache.content_key(raw+b'changed',policy)
     cache.reuse_path_cache(stored,different,source,raw+b'changed',policy,snapshot)
     assert not (stored/(different+'.json')).exists(),'素材变化不能误用旧缓存'
-print('旧路径缓存迁移、内容及编码参数隔离检查通过')
+    target=stored/'concurrent.json';data=b'complete-cache'
+    replace=cache.os.replace
+    def concurrent_publish(temporary,path):
+        path.write_bytes(data) # 模拟本线程检查后，另一线程先发布同一内容。
+        raise PermissionError('模拟Windows目标文件仍被读取')
+    cache.os.replace=concurrent_publish
+    try:
+        cache.write_cache(target,data)
+        assert target.read_bytes()==data
+        assert not list(stored.glob('concurrent.json.*')),'并发发布残留临时文件'
+    finally:
+        cache.os.replace=replace
+    if os.name=='nt':
+        import ctypes
+        from ctypes import wintypes
+        kernel=ctypes.WinDLL('kernel32',use_last_error=True)
+        kernel.CreateFileW.argtypes=[wintypes.LPCWSTR,wintypes.DWORD,wintypes.DWORD,ctypes.c_void_p,
+                                    wintypes.DWORD,wintypes.DWORD,wintypes.HANDLE]
+        kernel.CreateFileW.restype=wintypes.HANDLE
+        kernel.CloseHandle.argtypes=[wintypes.HANDLE]
+        # 允许读共享，但不允许删除/替换，复现压缩线程读取刚发布缓存的窗口。
+        handle=kernel.CreateFileW(str(target),0x80000000,1,None,3,0,None)
+        assert handle!=ctypes.c_void_p(-1).value
+        try:
+            cache.write_cache(target,data)
+            try:
+                cache.write_cache(target,b'different-content')
+            except PermissionError:
+                pass
+            else:
+                raise AssertionError('不同内容的真实权限错误被吞掉')
+            assert target.read_bytes()==data
+        finally:
+            kernel.CloseHandle(handle)
+print('旧路径缓存迁移、参数隔离、并发同内容发布及Windows读锁检查通过')
