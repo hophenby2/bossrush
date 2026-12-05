@@ -1,5 +1,25 @@
 # TH38：东方雪莲华原生对象接入初版
 
+## 2026-12-06：四面反色刀芯与双子星复活粒子
+
+四面刀弹由宽的普通红色底刀与窄的反色刀芯叠放。此前后端漏读`a9_5`，
+刀芯也按普通红色染色。发行包`fanse_dam`的`Custom/fanse_dam`像素程序输出
+`(1 - texture.rgb, texture.a)`，不使用顶点色。现保留原Alpha烘焙独立反色图，
+同层反色刀芯覆盖红底刀；关闭/替换材质沿`Bulletmove.caizhi`及最后一次事件的规则。
+源弹图不变，生成器为`export_bullet_inverse.py`，主导出器也调用它；新图登记核心无损清单。
+
+双子星复活没有每帧重复创建特效。原粒子绘制逐颗分配颜色表、渐变辅助表和顶点闭包，
+并逐顶点重复三轴三角函数。现在使用标量颜色、旋转基向量和可复用顶点缓冲；
+Android在原顺序中合并同纹理/材质的四边形，保留逐片颜色。旧血圈的整体染色接口不变。
+粒子纹理在资源准备阶段加载，不在复活首次绘制中解码。未改发射率、数量上限、寿命、
+轨迹、颜色/尺寸曲线及400tick复活规则。
+
+Windows LuaJIT纯Lua基准中，七组实际特效共604颗粒子同时静态绘制，临时分配由
+约470.7KB/帧降至0.04KB/帧，同轮CPU约0.46ms降至0.09ms；这不是Android实机FPS。
+专项为`check_bullet_inverse.lua`、`check_bullet_inverse_pixels.py`、`check_particles.lua`、
+`check_particle_batch.lua`、`check_linked_boss.lua`及`android/tests/check_quad_batch_colors.py`。
+像素检查用独立目录运行Windows Sub，双子星模拟覆盖两路线的完整复活窗口；未用ADB。
+
 ## 2026-12-06：神说轮廓、激光头与双子星背景
 
 「神说，让下界充满光」用弹型1的无判定母体绘制六边形。此前快／慢枪手和缓时结界

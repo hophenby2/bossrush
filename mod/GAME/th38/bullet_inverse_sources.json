@@ -1,0 +1,17 @@
+{
+  "source": "THasl_Data/resources.assets: xuelianhua/texiao/fanse_dam",
+  "shader": "Custom/fanse_dam",
+  "shader_path_id": 1771,
+  "pixel_shader": "sample r0; mad o0, r0, (-1,-1,-1,1), (1,1,1,0)",
+  "rgb": "1 - texture.rgb",
+  "alpha": "texture.a",
+  "vertex_color": false,
+  "blend": [
+    "SrcAlpha",
+    "OneMinusSrcAlpha"
+  ],
+  "atlas": "Resources/th38/bullet.png",
+  "atlas_sha256": "e6a457e54eb8e8949fb09fffd3e1125bf87cf2ad5f00acb6f5cd8e4fbc34e9df",
+  "inverse": "Resources/th38/bullet_inverse.png",
+  "inverse_rgba_sha256": "71d4712edfb2133b3a3490df59df214b39edce3909b4856779ea9a0005df3a23"
+}

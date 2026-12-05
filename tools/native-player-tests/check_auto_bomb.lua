@@ -73,9 +73,24 @@ for _,case in ipairs({{3,true,false,false,2},{3,nil,false,false,2},{3,true,true,
     check(bomb.x==35 and bomb.y==-120 and bomb.vy==0,'防护雷跟随本机，不能再被引擎向上积分')
     for _=1,8 do s:frame()end
     check(used==1 and c.bombs==case[5] and lstg.var.dead==0,'自动雷触发后不能重复扣雷或迟到登记Miss')
+    local before=#born
+    check(not GameDrops.bombInput(p,{spell=true},{}) and used==1 and c.bombs==case[5] and #born==before,
+        '自动雷有效期间禁止主动雷，不扣库存、不重复统计或生成雷')
     -- 继续执行真实圆环协程，96帧后停止伤害，再用30帧淡出。
     for i=2,127 do bomb.timer=i;bomb.class.frame(bomb)end
     check(not IsValid(bomb) and not bomb.colli,'短雷结束后停碰撞并回收')
+end
+do
+    local p,s,c=begin(4,true,false,false);expire(p,s)
+    local bomb=p._original_bomb
+    local elapsed=0
+    while bomb.colli do
+        check(not GameDrops.bombInput(p,{spell=true},{}) and c.bombs==3 and used==1,'自动雷每个有效帧都拦截主动雷')
+        elapsed=elapsed+1;assert(elapsed<=97);bomb.timer=elapsed;bomb.class.frame(bomb)
+    end
+    check(not bomb.colli and IsValid(bomb),'自动雷停止伤害后进入视觉淡出')
+    p.nextspell=0
+    check(GameDrops.bombInput(p,{spell=true},{}) and c.bombs==2 and used==2,'视觉淡出期间恢复主动雷')
 end
 for _,case in ipairs({{0,true,false,false},{8,false,false,false},{2,true,true,false}})do
     local p,s,c=begin(unpack(case));c.bomb_fraction=12345

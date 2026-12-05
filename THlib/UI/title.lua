@@ -231,10 +231,6 @@ function stage_menu:init()
             menu.FadeIn(menu_replay_loader, "left")
             menu.FadeOut(menu_title, "left")
         end, "Replay" },
-        { "按键设置", function()
-            menu.FadeIn(menu_key)
-            menu.FadeOut(menu_title, "left")
-        end, "Key Settings" },
         { "其他设置", function()
             menu.FadeIn(menu_setting)
             menu.FadeOut(menu_title)
@@ -242,6 +238,11 @@ function stage_menu:init()
         end, "Options" },
         { "退出游戏", ExitGame, "Quit Game" }
         }
+        if not AndroidPlatform or BossRushDesktop then
+            table.insert(content,4,{"按键设置",function()
+                menu.FadeIn(menu_key);menu.FadeOut(menu_title,"left")
+            end,"Key Settings"})
+        end
         if GameDebug.enabled then
             table.insert(content,2,{'挑战模式',function()
                 menu_player_system_select:fresh('roguelike2');menu_player_system_select.state='stage'

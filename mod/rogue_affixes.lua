@@ -141,17 +141,18 @@ function A.begin(run,number,restoredRows)
         if A.terms[id].kind=='calamity' then run.affixes.calamity=true end
     end
     run.affixes.duration=Tags.duration(#rows)
+    A.apply(run)
     return run.affixes.duration
 end
 function A.syncLives(run)
     stage.current_stage.AllowMissCount=2+(run.extra_lives or 0)-(run.affix_life_penalty or 0)
 end
-function A.activate(run)
+function A.apply(run)
     A.reset()
     local s=run and run.affixes
     if not A.enabled(run) or not s then return end
     A.syncLives(run)
-    s.active=true
+    s.effects_active=true
     for _,id in ipairs(s.rows) do
         local t=A.terms[id]
         if t.field then A[t.field]=t.rate else A[id]=true end
@@ -178,6 +179,10 @@ function A.activate(run)
         (GameFeedback or dofile('THlib/player/feedback.lua')).play('bomb_seal')
     end
 end
+function A.activate(run)
+    A.apply(run)
+    if A.enabled(run) and run.affixes then run.affixes.active=true end
+end
 function A.clear(run)
     Chaos.clear()
     Effects.clear()
@@ -190,13 +195,14 @@ function A.frame(run)
     -- 原作0x6548a5使用本局连续时钟驱动结界，换小关不重置四条边的相位。
     run.affix_time=(run.affix_time or 0)+1
     local s=run.affixes
+    if s then A.apply(run) end
     if s and not s.active then
         s.age=s.age+1
         Tags.frame(s)
         if player and IsValid(player) then player.protect=math.max(player.protect or 0,120) end
-    elseif s then
-        -- 续玩恢复后重新绑定本阶段倍率，模块本身不保存跨局状态。
-        A.activate(run)
+    end
+    if s then
+        -- 词条和专用对象从报幕起推进；active仍标记演出结束后的正式战斗。
         s.combatAge=(s.combatAge or 0)+1
         Effects.frame(run,s)
         A.barrier=A.delay_barrier and s.barrier or nil

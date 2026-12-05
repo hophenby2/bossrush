@@ -124,7 +124,18 @@ for count=1,4 do
     screen.width,screen.height=960,540
 end
 A.draw=draw
-A.begin(run,1);check(not run.affixes.active and A.bulletRate==1,'演出期间不提前生效')
+local selected={'bullet_fast','player_slow','hp_more','power_less'}
+A.draw=function()return selected end
+A.begin(run,1)
+check(not run.affixes.active and run.affixes.effects_active,'报幕期间仍保留演出状态，但立即启用词条')
+check(A.bulletRate==1.2 and A.playerRate==.8 and A.hpRate==1.2 and A.powerRate==.8,'报幕当帧就应用最终倍率')
+A.frame(run)
+check(not run.affixes.active and run.affixes.age==1 and run.affixes.combatAge==1,'报幕与词条效果时钟同时推进')
+A.begin(run,1,{'slow_only','bomb_seal','delay_barrier'})
+check(A.inputKey('slow',false) and not A.inputKey('spell',true),'报幕当帧生效低速限制与禁雷')
+A.frame(run)
+check(A.barrier==run.affixes.barrier and A.barrier~=nil and not run.affixes.active,'报幕期间已建立结界效果')
+A.draw=draw
 run.affixes.rows={'bullet_fast','player_slow','hp_more','power_less'};A.activate(run)
 check(A.bulletRate==1.2 and A.playerRate==.8 and A.hpRate==1.2 and A.powerRate==.8,'倍率均为阶段最终值')
 H.enter(1);H.enter(38);check(H.factor()==1,'本模式不累计敌方强化')

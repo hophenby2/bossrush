@@ -5,10 +5,21 @@ assert(loadstring(src:sub(1,assert(src:find('if path == "--all" then',1,true))-1
 local R=dofile('mod/GAME/th38/runtime.lua')
 local A=dofile('mod/GAME/th38/actor.lua');R.actor=A
 local H=dofile('THlib/enemy/portrait_hp.lua')
+local originalLoad,particleLoads=LoadTexture,0
+LoadTexture=function(id,...)
+    if id:find('asl_effect_particle_',1,true)==1 then particleLoads=particleLoads+1 end
+    return originalLoad(id,...)
+end
+R.loadAssets();assert(particleLoads>0,'正式准备入口没有预载复活粒子纹理')
 local function eq(a,b,label) assert(a==b,label..': '..tostring(a)..' / '..tostring(b)) end
 for _,route in ipairs({'A','B'}) do
     local host={_live=true,hp=11000,maxhp=11000,x=0,y=110,_colli=true,hide=false,protect=false}
     local c=R.controller(host,'L/stage4/boss'..route..'/6');host.asl_controller=c
+    local preparedLoads=particleLoads
+    local function stepRender()
+        R.step(c);R.effects.render(c,'attack')
+        eq(particleLoads,preparedLoads,'复活窗口仍在首次绘制时加载粒子纹理')
+    end
     assert(c.linked and host.hide and host.protect and not host._colli,'宿主仍有可受击身体')
     local a,b=c.entities[1],c.entities[2]
     assert(a.native and b.native and a.native~=host,'主副体必须均为独立受击实体')
@@ -31,14 +42,14 @@ for _,route in ipairs({'A','B'}) do
     assert(c.linkReviving and not c.linkDefeated,'没有进入复活等待')
     eq(a.moveClock,0,'复活时停止下一次随机移动的等待')
     assert(sample.age>age,'复活不能停止已有弹的运动')
-    for _=2,399 do R.step(c) end
+    for _=2,399 do stepRender() end
     eq(a.native.hp,0,'第399tick不能提早复活')
-    R.step(c)
+    stepRender()
     eq(a.native.hp,4500,'第400tick恢复4500血');eq(a.native.maxhp,5500,'血条上限保留初始血量')
     assert(not c.linkReviving and a.reviveTick==0,'复活后必须恢复发弹')
     -- 副体也独立复活，不能只处理主Boss。
     b.native.hp=0
-    for _=1,400 do R.step(c) end
+    for _=1,400 do stepRender() end
     eq(b.native.hp,4500,'副体复活血量');eq(a.native.hp,4500,'副体复活不能重设主血量')
     -- 在正式渲染入口绘制新导出的原作血条及三类复活特效。
     A.render(a.native);A.render(b.native);R.effects.render(c,'attack')

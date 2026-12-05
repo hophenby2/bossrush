@@ -33,7 +33,7 @@ LUA_REGISTER_FUNC_DEF(lstg, AndroidUpdateQuadBatch) {
         out.texture=resource->getSprite()->getTexture();
         lua_rawgeti(L,packet,2);out.mode=RenderMode::getByName(luaL_checkstring(L,-1));lua_pop(L,1);
         if (!out.mode) return luaL_error(L,"背景批次的混合模式缺失");
-        lua_rawgeti(L,packet,4);lua::_luaval_to_color4b(L,-1,&out.color);lua_pop(L,1);
+        lua_rawgeti(L,packet,4);lua::_luaval_to_color4b(L,lua_gettop(L),&out.color);lua_pop(L,1);
         for (int k=3;k<=38;++k) if (k!=4) {
             lua_rawgeti(L,packet,k);out.value[k-1]=lua_tonumber(L,-1);lua_pop(L,1);
         }
@@ -52,7 +52,9 @@ LUA_REGISTER_FUNC_DEF(lstg, AndroidRenderQuadBatch) {
     // 相同材质按原次序一次提交，避免每个一度小片各建一条渲染命令。
     if (!lua_isnoneornil(L,9)) {
         const size_t count=std::min(batch->quads.size(),size_t(std::max(0,luaL_checkint(L,9))));
-        cocos2d::Color4B tint;lua::_luaval_to_color4b(L,10,&tint);
+        // 省略整体染色时保留各片颜色；粒子可在同批中使用各自的颜色曲线。
+        const bool individualColor=lua_isnoneornil(L,10);
+        cocos2d::Color4B tint;if (!individualColor) lua::_luaval_to_color4b(L,10,&tint);
         deviceRenderer->setDepthTest(false);deviceRenderer->setDepthWrite(false);
         for (size_t first=0;first<count;) {
             const auto& material=batch->quads[first];
@@ -66,7 +68,7 @@ LUA_REGISTER_FUNC_DEF(lstg, AndroidRenderQuadBatch) {
                 for (int j=0;j<4;++j) {
                     auto& v=vertices[j];v.vertices.set(source.value[10+j*3]+ix-ox,source.value[11+j*3]+iy-oy,source.value[12+j*3]+iz-oz);
                     v.texCoords.u=source.value[j==0 || j==3 ? 22 : 24]/width;
-                    v.texCoords.v=source.value[j<2 ? 23 : 25]/height;v.colors=tint;
+                    v.texCoords.v=source.value[j<2 ? 23 : 25]/height;v.colors=individualColor ? source.color : tint;
                 }
                 std::swap(vertices[2],vertices[3]);++used;++first;
             }

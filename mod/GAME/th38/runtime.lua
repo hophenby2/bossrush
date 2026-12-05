@@ -31,7 +31,8 @@ local function project(x,y) return (x-4.5)*48,(y+4.8)*48 end
 R.project=project
 -- Basic/Basic_zi 用 a4_14 选择 danmu1/2/3；同层激光的 sortingOrder 为 -10。
 local function danmakuLayer(s,order)
-    return LAYER.ENEMY_BULLET+s.drawLayer*.1+order*.001
+    -- 同层反色刀芯覆盖普通红色底刀，保留原材质分组的叠放关系。
+    return LAYER.ENEMY_BULLET+s.drawLayer*.1+order*.001+(order==0 and s.drawMaterial==2 and .0001 or 0)
 end
 function R.player() return valid(player) and player.x/48+4.5 or 4.5,valid(player) and player.y/48-4.8 or -8.5 end
 local function aim(s,x) if x==-99999 then local px,py=R.player();return angle(s.x,s.y,px,py) end;return x end
@@ -54,9 +55,11 @@ function R.loadAssets()
     Effects.prepare()
     globalResource(function()
         LoadTexture('asl_bullet','Resources/th38/bullet.png')
+        LoadTexture('asl_bullet_inverse','Resources/th38/bullet_inverse.png')
         if RogueEncounter then RogueEncounter.checkpoint() end
         for n,r in pairs(R.data.sprites) do
             LoadImage('asl_b'..n,'asl_bullet',unpack(r))
+            LoadImage('asl_inv_b'..n,'asl_bullet_inverse',unpack(r))
             if RogueEncounter then RogueEncounter.checkpoint() end
         end
         for key,r in pairs(R.data.customs) do
@@ -80,7 +83,7 @@ local function image(s)
     end
     local custom=s.custom and R.data.customs[s.custom]
     if s.customOn==1 and custom then return 'asl_'..custom.file end
-    return 'asl_b'..(R.data.sprites[s.shape*16+s.color] and s.shape*16+s.color or 444)
+    return (s.drawMaterial==2 and 'asl_inv_b' or 'asl_b')..(R.data.sprites[s.shape*16+s.color] and s.shape*16+s.color or 444)
 end
 local function drawSprite(c,img,blend,x,y,rot,sx,sy,a,r,g,b)
     if lstg.AndroidRenderSprite and FindResSprite then
@@ -117,6 +120,10 @@ function R.enemyDeathEffect(b)
     return enemyDeath.spawn(b,b.asl.enemyType)
 end
 local function sync(b,s)
+    if s.kind=='bullet' then
+        local layer=danmakuLayer(s,0)
+        if s.projectLayer~=layer then b.layer=layer;s.projectLayer=layer end
+    end
     if lstg.AndroidProjectBullet and s.kind=='bullet' then
         local x,y=project(s.x,s.y)
         local r=s.customOn==1 and s.customRadius*.01 or (radius[s.shape+1] or .05)
@@ -169,8 +176,13 @@ R.classes.projectile=Class(bullet,{
     frame=function(b) if not b.asl.alive or b.asl.c.closed then clean(b) end end,
     render=function(b)
         local s=b.asl
-        drawSprite(s.c,b.img,s.blend==1 and 'mul+screen' or '',b.x,b.y,b.rot,b.hscale,b.vscale,
-            max(0,min(255,s.alpha*2.55)),s.red*2.55,s.green*2.55,s.blue*2.55)
+        -- 原作反色材质直接输出纹理反色及原Alpha，不乘SpriteRenderer颜色。
+        if s.drawMaterial==2 then
+            drawSprite(s.c,b.img,'',b.x,b.y,b.rot,b.hscale,b.vscale,255,255,255,255)
+        else
+            drawSprite(s.c,b.img,s.drawMaterial==1 and 'mul+screen' or '',b.x,b.y,b.rot,b.hscale,b.vscale,
+                max(0,min(255,s.alpha*2.55)),s.red*2.55,s.green*2.55,s.blue*2.55)
+        end
     end,
     del=function(b) if b.asl then Effects.endBullet(b.asl) end;clean(b) end,
     kill=function(b) if b.asl then Effects.endBullet(b.asl) end;clean(b) end,
@@ -352,6 +364,10 @@ local integerFields={a4_3=true,a4_9=true,a4_12=true,a6_6=true,a6_4=true,a6_5=tru
 local function get(s,target,son)
     local key=son and entityFields[target] or emitterFields[target]
     if son and s.kind=='boss' and target==14 then key='act' end
+    -- Bulletmove 用出生时的caizhi参与运算，材质事件只替换当前材质。
+    if son and s.kind=='bullet' and (target==15 or target==16) then
+        return s.sourceMaterial==target-14 and 1 or 0,key
+    end
     local base=son and 24 or 37
     if target>=base and target<base+4 then
         if son and s.beamMode==1 then return s.c.vars[target-base+1] or 0,'global'..(target-base+1) end
@@ -372,6 +388,9 @@ local function assign(s,key,value)
     if key=='shape' then value=max(0,min(25,value)) end
     if key=='shape' and s.kind=='bullet' then s.dispelSize=Effects.baseSize(value) end
     if key=='color' then value=max(0,min(15,value)) end
+    if s.kind=='bullet' and (key=='blend' or key=='invert') then
+        s.drawMaterial=trunc(value)~=0 and (key=='invert' and 2 or 1) or 0
+    end
     s[key]=value
 end
 local variableIndices={[89999]=1,[89998]=2,[-89999]=3,[-89998]=4}
@@ -477,6 +496,8 @@ local function spawn(e,x,y,direction,speed)
     s.red,s.green,s.blue,s.alpha=e.a7_1+rnd(e.a7_2),e.a7_3+rnd(e.a7_4),e.a7_5+rnd(e.a7_6),e.a7_7+rnd(e.a7_8)
     s.exit,s.delayExit,s.outTime,s.mist=e.a6_10,e.a6_14,0,e.a6_11
     s.invincible,s.dispel,s.blend=e.a6_12,e.a6_13,e.a9_4
+    s.invert=e.a9_5
+    s.sourceMaterial=s.invert==1 and 2 or s.blend==1 and 1 or 0;s.drawMaterial=s.sourceMaterial
     s.dispelSize=Effects.baseSize(s.shape,e.sourceZi)
     s.collision,s.events=e.a5_2==0,e.sonEvents
     s.limits,s.changes=scratch and scratch.limits or {},scratch and scratch.changes or {}

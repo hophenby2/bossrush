@@ -27,40 +27,35 @@ local function value(c,t,r)
     if mode==2 then return (curve(c.minCurve,t)*(1-r)+curve(c.maxCurve,t)*r)*c.scalar end
     return c.minScalar+(c.scalar-c.minScalar)*r
 end
-local function gradient(g,t)
-    local result={}
-    local function channel(name,prefix,count)
-        local previous=0
-        for i=1,count-1 do
-            local nextTime=g[prefix..i]/65535
-            if t<=nextTime then
-                local start=g[prefix..previous]/65535
-                local k=g.m_Mode==1 and 0 or math.max(0,math.min(1,(t-start)/math.max(1e-9,nextTime-start)))
-                return g['key'..previous][name]*(1-k)+g['key'..i][name]*k
-            end
-            previous=i
+local function channel(g,t,name,prefix,count)
+    local previous=0
+    for i=1,count-1 do
+        local nextTime=g[prefix..i]/65535
+        if t<=nextTime then
+            local start=g[prefix..previous]/65535
+            local k=g.m_Mode==1 and 0 or math.max(0,math.min(1,(t-start)/math.max(1e-9,nextTime-start)))
+            return g['key'..previous][name]*(1-k)+g['key'..i][name]*k
         end
-        return g['key'..previous][name]
+        previous=i
     end
-    for i,name in ipairs({'r','g','b','a'}) do
-        result[i]=channel(name,i==4 and 'atime' or 'ctime',i==4 and g.m_NumAlphaKeys or g.m_NumColorKeys)
-    end
-    return result
+    return g['key'..previous][name]
+end
+local function gradient(g,t)
+    return channel(g,t,'r','ctime',g.m_NumColorKeys),channel(g,t,'g','ctime',g.m_NumColorKeys),
+        channel(g,t,'b','ctime',g.m_NumColorKeys),channel(g,t,'a','atime',g.m_NumAlphaKeys)
 end
 local function color(c,t,r)
     local mode=c.minMaxState
     if mode==1 then return gradient(c.maxGradient,t) end
     if mode==3 then
-        local a,b=gradient(c.minGradient,t),gradient(c.maxGradient,t)
-        for i=1,4 do a[i]=a[i]+(b[i]-a[i])*r end
-        return a
+        local ar,ag,ab,aa=gradient(c.minGradient,t)
+        local br,bg,bb,ba=gradient(c.maxGradient,t)
+        return ar+(br-ar)*r,ag+(bg-ag)*r,ab+(bb-ab)*r,aa+(ba-aa)*r
     end
     if mode==4 then return gradient(c.maxGradient,r) end
-    local out={}
-    for i,k in ipairs({'r','g','b','a'}) do
-        out[i]=mode==2 and c.minColor[k]+(c.maxColor[k]-c.minColor[k])*r or c.maxColor[k]
-    end
-    return out
+    local a,b=c.minColor,c.maxColor
+    if mode==2 then return a.r+(b.r-a.r)*r,a.g+(b.g-a.g)*r,a.b+(b.b-a.b)*r,a.a+(b.a-a.a)*r end
+    return b.r,b.g,b.b,b.a
 end
 local function rotate(x,y,a) return x*cos(a)-y*sin(a),x*sin(a)+y*cos(a) end
 local function image(key,textures)
@@ -71,6 +66,13 @@ local function image(key,textures)
     LoadTexture(id,d.file);LoadImage(id,id,0,0,unpack(d.size));SetResourceStatus(previous)
     images[d.file]=id;return id
 end
+function M.prepare(textures)
+    for key in pairs(textures or D.textures) do
+        image(key,textures)
+        if RogueEncounter then RogueEncounter.checkpoint() end
+    end
+end
+local function byte(v) return math.max(0,math.min(1,v))*255 end
 function M.new(cfg,transform,textures)
     serial=serial+1
     local initial,shape,emission=cfg.InitialModule,cfg.ShapeModule,cfg.EmissionModule
@@ -79,6 +81,7 @@ function M.new(cfg,transform,textures)
     local seed=serial*7919+97
     local function random() seed=seed*48271%2147483647;return seed/2147483647 end
     local accumulator,delay=0,value(cfg.startDelay,0,random())
+    local packets,packetCache,batch,resource,u,v,w,h={},{},nil
     local function spawn(t)
         if #ps.particles>=initial.maxNumParticles then return end
         -- 原 prefab 的 Mesh 形状没有指定网格，Unity 不会从空网格生成粒子。
@@ -97,7 +100,7 @@ function M.new(cfg,transform,textures)
         local r=random();local speed=value(initial.startSpeed,t,random())*(localSpace and 1 or scale)
         local p={x=x,y=y,vx=vx*speed,vy=vy*speed,age=0,life=value(initial.startLifetime,t,random()),r=r,
             sx=value(initial.startSize,t,random()),sy=0,rotation=value(initial.startRotation,t,random()),
-            color=ps.startColor and {ps.startColor.r,ps.startColor.g,ps.startColor.b,ps.startColor.a} or color(initial.startColor,t,random())}
+            color=ps.startColor and {ps.startColor.r,ps.startColor.g,ps.startColor.b,ps.startColor.a} or {color(initial.startColor,t,random())}}
         p.sy=initial.size3D and value(initial.startSizeY,t,random()) or p.sx
         p.rx=initial.rotation3D and value(initial.startRotationX,t,random()) or 0
         p.ry=initial.rotation3D and value(initial.startRotationY,t,random()) or 0
@@ -146,17 +149,24 @@ function M.new(cfg,transform,textures)
         end
     end
     function ps:Render()
+        if #self.particles==0 then return end
         local r=cfg.renderer;local id=image(r.texture,textures)
         local q,s=transform.position,transform.lossyScale;local a=transform.eulerAngles.z*pi/180
         local soft=r.shader=='Legacy Shaders/Particles/Additive (Soft)'
         -- Soft Additive 着色器没有 Tint 属性，使用 One / OneMinusSrcColor 混合。
         local tintKey=r.shader=='Sprites/Default' and '_Color' or not soft and '_TintColor'
-        local tint=tintKey and assert(r.colors[tintKey]) or {1,1,1,1}
+        local tr,tg,tb,ta=1,1,1,1
+        if tintKey then local tint=assert(r.colors[tintKey]);tr,tg,tb,ta=unpack(tint) end
         local override=tintKey and self.material[tintKey]
-        if override then tint={override.r,override.g,override.b,override.a} end
+        if override then tr,tg,tb,ta=override.r,override.g,override.b,override.a end
         local gain=r.shader=='Legacy Shaders/Particles/Additive' and 2 or 1
         local blend=r.shader=='Sprites/Default' and '' or soft and 'mul+screen' or 'mul+add'
-        for _,p in ipairs(self.particles) do
+        local native=lstg and lstg.AndroidUpdateQuadBatch and lstg.AndroidRenderQuadBatch
+        if native and not resource then
+            resource=assert(FindResSprite(id));local texture
+            texture,u,v,w,h=GetImageTextureRegion(id)
+        end
+        for i,p in ipairs(self.particles) do
             local t=p.age/p.life;local x,y=p.x,p.y
             if cfg.moveWithTransform==1 then x,y=rotate(x*s.x,y*s.y,a);x,y=x+q.x,y+q.y end
             local sx,sy=p.sx,p.sy
@@ -165,21 +175,41 @@ function M.new(cfg,transform,textures)
                 sy=sy*value(cfg.SizeModule.separateAxes and cfg.SizeModule.y or cfg.SizeModule.curve,t,p.r)
             end
             if cfg.scalingMode~=2 then sx,sy=sx*s.x,sy*s.y end
-            local c={unpack(p.color)}
-            if cfg.ColorModule then local v=color(cfg.ColorModule.gradient,t,p.r);for i=1,4 do c[i]=c[i]*v[i] end end
-            for i=1,4 do c[i]=math.max(0,math.min(1,c[i]*tint[i]*gain))*255 end
-            SetImageState(id,blend,c[4],c[1],c[2],c[3])
-            local function vertex(vx,vy)
-                vx,vy=rotate(vx*sx/2,vy*sy/2,p.rotation)
-                local z=vy*sin(p.rx);vy=vy*cos(p.rx);vx=vx*cos(p.ry)+z*sin(p.ry)
-                return (x+vx-4.5)*48,(y+vy+4.8)*48,.5
+            local cr,cg,cb,ca=unpack(p.color)
+            if cfg.ColorModule then
+                local vr,vg,vb,va=color(cfg.ColorModule.gradient,t,p.r)
+                cr,cg,cb,ca=cr*vr,cg*vg,cb*vb,ca*va
             end
-            local v1,v2,v3=vertex(-1,1);local v4,v5,v6=vertex(1,1)
-            local v7,v8,v9=vertex(1,-1);local v10,v11,v12=vertex(-1,-1)
-            Render4V(id,v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11,v12)
+            cr,cg,cb,ca=byte(cr*tr*gain),byte(cg*tg*gain),byte(cb*tb*gain),byte(ca*ta*gain)
+            -- 每颗仅算一次旋转基向量，复用颜色及顶点缓冲，不改变原四角顺序。
+            local co,sn,cx,sxrot,cy,syrot=cos(p.rotation),sin(p.rotation),cos(p.rx),sin(p.rx),cos(p.ry),sin(p.ry)
+            local ux,uy=(co*cy+sn*sxrot*syrot)*sx*24,sn*cx*sx*24
+            local vx,vy=(-sn*cy+co*sxrot*syrot)*sy*24,co*cx*sy*24
+            local px,py=(x-4.5)*48,(y+4.8)*48
+            if native then
+                local packet=packetCache[i]
+                if not packet then
+                    packet={resource,blend,0,{r=0,g=0,b=0,a=0},0,0,0,0,0,0,
+                        0,0,.5,0,0,.5,0,0,.5,0,0,.5,u,v,u+w,v+h}
+                    packetCache[i]=packet
+                end
+                local tint=packet[4];tint.r,tint.g,tint.b,tint.a=cr,cg,cb,ca
+                packet[11],packet[12],packet[14],packet[15]=px-ux+vx,py-uy+vy,px+ux+vx,py+uy+vy
+                packet[17],packet[18],packet[20],packet[21]=px+ux-vx,py+uy-vy,px-ux-vx,py-uy-vy
+                packets[i]=packet
+            else
+                SetImageState(id,blend,ca,cr,cg,cb)
+                Render4V(id,px-ux+vx,py-uy+vy,.5,px+ux+vx,py+uy+vy,.5,
+                    px+ux-vx,py+uy-vy,.5,px-ux-vx,py-uy-vy,.5)
+            end
+        end
+        if native then
+            for i=#self.particles+1,#packets do packets[i]=nil end
+            batch=lstg.AndroidUpdateQuadBatch(batch,packets)
+            lstg.AndroidRenderQuadBatch(batch,0,0,0,0,0,0,false,#packets)
         end
     end
-    function ps:Dispose() self:Stop();self:Clear() end
+    function ps:Dispose() self:Stop();self:Clear();packets,packetCache,batch={},{},nil end
     return ps
 end
 return M

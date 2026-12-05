@@ -51,6 +51,15 @@ local content=assert(loadstring(source:sub(first,last-1)..'\nreturn titleContent
 GameDebug={enabled=false}
 WarChronicleSave={available=function()return false end}
 local function find(entries,name)for _,row in ipairs(entries)do if row[1]==name then return row end end end
+for _,platform in ipairs({'Windows','Android','macOS'}) do
+    AndroidPlatform=platform~='Windows' and {} or nil;BossRushDesktop=platform=='macOS'
+    for _,debug in ipairs({false,true}) do
+        GameDebug.enabled=debug
+        local hasKeys=find(content(),'按键设置')~=nil
+        assert(hasKeys==(platform~='Android'),platform..'按键设置入口与平台不符')
+    end
+end
+AndroidPlatform,BossRushDesktop=nil,nil;GameDebug.enabled=false
 assert(not find(content(),'顺序模式'),'非调试主菜单仍有顺序模式')
 GameDebug.enabled=true
 assert(type(assert(find(content(),'顺序模式'))[2])=='function','调试主菜单缺少有效顺序入口')

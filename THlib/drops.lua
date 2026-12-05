@@ -142,6 +142,8 @@ function D.playerStep(p)
 end
 local function spendBomb(p,automatic)
     if not D.enabled() then return false end
+    local active=p._original_bomb
+    if not automatic and active and IsValid(active) and active.auto_owner==p and active.colli then return false end
     local sealed=RogueAffixes and RogueAffixes.bomb_seal
     if sealed and not RogueAffixes.bomb_unseal then return false end
     local death=p.death or 0

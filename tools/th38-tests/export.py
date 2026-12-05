@@ -4,6 +4,7 @@ import argparse, collections, functools, hashlib, json, re, shutil, struct
 from pathlib import Path
 import yaml
 from PIL import Image
+from export_bullet_inverse import export as export_bullet_inverse
 ROOT=Path(__file__).resolve().parents[2]
 p=argparse.ArgumentParser(description=__doc__);p.add_argument('source',type=Path);a=p.parse_args();SRC=a.source.resolve()
 OUT=ROOT/'mod/GAME/th38';ASSET=ROOT/'Resources/th38';OUT.mkdir(exist_ok=True);ASSET.mkdir(exist_ok=True)
@@ -136,6 +137,7 @@ for name in ['1','2','3','4','5','6','EXA']:
 bullet=SRC/'Assets/Resources/xuelianhua/image/Bullet/bullet.png'
 meta=yaml.safe_load(read(Path(str(bullet)+'.meta')))['TextureImporter'];h=Image.open(bullet).height
 shutil.copyfile(bullet,ASSET/'bullet.png')
+export_bullet_inverse(ROOT)
 hashes[bullet.relative_to(SRC).as_posix()]=hashlib.sha256(bullet.read_bytes()).hexdigest()
 sprites={}
 for s in meta['spriteSheet']['sprites']:

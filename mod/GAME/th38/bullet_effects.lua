@@ -23,6 +23,7 @@ function M.prepare()
         SetImageCenter(id,unpack(cfg.center));images[key]=id
         if RogueEncounter then RogueEncounter.checkpoint() end
     end
+    Particles.prepare(D.textures)
     SetResourceStatus(old);ready=true
 end
 local function sprite(key,mat,x,y,angle,sx,sy,color)
