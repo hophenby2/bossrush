@@ -3,11 +3,11 @@
 return {
     background={file='THlib/UI/loading.png',landscapeScale=1,portraitScale=1},
     -- 缩放以等比铺满画布为1，大于1继续放大；不会把横屏底图拉伸成竖屏。
-    title={text='东方Collection by Team Lunar Necro-Night',font='title',landscapeSize=3,portraitSize=2.2,lineHeight=20,
+    title={text='东方Collection \n by Team Lunar Necro-Night',font='title',landscapeSize=3,portraitSize=2.2,lineHeight=20,
         color={255,255,255,255},shadow={color={220,200,55,55},x=1,y=-1}},
     description={text='本游戏纯属虚构，登场的人物，团体均已进入幻想；该游戏所用到的素材（音乐）的版权皆为该有的人（组织）所有。',
         font='title',landscapeSize=.75,portraitSize=.95,lineHeight=20,color={255,255,255,255}},
-    credits={text='原作：上海爱丽丝幻乐团 吃药图书 雨夜枫雪制作组 东方幕华祭制作组 东方祈华梦制作组 JynX 外之人',font='title',landscapeSize=1.5,portraitSize=1.2,
+    credits={text='原作：上海爱丽丝幻乐团 吃药图书 雨夜枫雪制作组 \n 东方幕华祭制作组 东方祈华梦制作组 JynX 外之人',font='title',landscapeSize=1.5,portraitSize=1.2,
         lineHeight=20,color={255,180,255,255}},
     tips={'本游戏免费公开，素材来源于网络'},
     battleTip='正在准备战斗，请稍候。',

@@ -98,7 +98,7 @@ local function ChangeGameTitle()
         "Objects=" .. GetnObj(),
         "LuaSTG",
         ui.version,
-        "作者：吃药图书"
+        "作者：Team Lunar Necro-Night"
     }, " | ")
     if mod then
         SetTitle(mod .. " | " .. t)
