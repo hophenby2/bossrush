@@ -1,0 +1,374 @@
+{
+  "source_sha256": {
+    "level3": "5775bf00611d97830b871656ec2a17fc2bf6fc133a425c3f6076359ec71b54d9",
+    "level4": "43e07fd008d3855008f6c16df88a12119df86bba9dd3791f0a1acbadda0a0efe",
+    "level5": "d90df6114032c13cf5588651d341ce75ad94f22046ff4514d36520557d3c85bf",
+    "level6": "e585fb22f18b2ea8d405b8067c06c87a8d84ee2f0d5b2a55585cb10d41857fde",
+    "level7": "25a6ae3b9c0699257d26ab455392cd3b653209e4dd79c8265616833fd1c5875f",
+    "level8": "3d96a7043f19027612d85934e8b1ebaaf4e208ad7fb95a981674c1f427466e5a",
+    "level11": "20d51577acd0b51b549009978fc127a9ff3d47590997a3c951e5c48a85fe8612",
+    "level12": "b869746650189c6271c3d2e08089424f5f5b14dc6830eaed0942d27c7b925790",
+    "level13": "0dad54f50114749d6801e4f01add8f7da73b97573762c34725fb69677be486ba",
+    "level14": "706f64603837edf6929d0d95551c5e9fa94d466ffc45fe402601daeb3df9fd84",
+    "level15": "8aea795a0fcfeb6db2878e8fcc3f2745e794afaf6c837cbe6ae5a7676f3a5483",
+    "level16": "f36c788bed6e1806654e1cb044bcc4d8202ca70d0e16f84dbdb1709b9e72d086",
+    "level18": "d572f047ad85eaa07fbf9f37b612cc9799794784c3861982ada8312ed689dc90",
+    "level19": "f3db43e5a13dc7f22fe95b218ff9f6ac0a9f64adb69641a29f9cde60b84ee925",
+    "level20": "88a59895bbe22ffc21367f4dff4337c9f510f68fc1a26bdbef2757f264d7f84a",
+    "level21": "4f5e0b8d47add0278e0e91bcd153b070d83bb8ec1241a6e687865d2eb75f3fa2",
+    "level24": "a8368083d8cef35121fed4c74d62f9fdd8e4a9f32074495b68b2a2457fb24524",
+    "level25": "43852b9f2899921d42f905b3724a9419246872f2fd044ccdaffb83fd68e06234",
+    "level26": "fecc55e6f15c06725f15f94757a41d2cb8b998cbfb9bcea84b6a51add1af9d6a",
+    "level30": "8897edf3805458723fa850983ce765d694e375b08d9fafae65aecb146a79dc48"
+  },
+  "scenes": {
+    "1": {
+      "cameras": 2,
+      "renderers": 10,
+      "fog": {
+        "enabled": 0,
+        "mode": 1,
+        "start": 0.0,
+        "finish": 5.0,
+        "density": 0.009999999776482582,
+        "color": [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    "2": {
+      "cameras": 2,
+      "renderers": 25,
+      "fog": {
+        "enabled": 1,
+        "mode": 1,
+        "start": 10.0,
+        "finish": 22.0,
+        "density": 0.0,
+        "color": [
+          0.5686274766921997,
+          0.7568628191947937,
+          0.8941177129745483,
+          1.0
+        ]
+      }
+    },
+    "3": {
+      "cameras": 2,
+      "renderers": 12,
+      "fog": {
+        "enabled": 1,
+        "mode": 1,
+        "start": 15.0,
+        "finish": 34.0,
+        "density": 0.009999999776482582,
+        "color": [
+          0.1725182682275772,
+          0.18903954327106476,
+          0.27843138575553894,
+          1.0
+        ]
+      }
+    },
+    "4": {
+      "cameras": 2,
+      "renderers": 9,
+      "fog": {
+        "enabled": 1,
+        "mode": 1,
+        "start": 5.0,
+        "finish": 30.0,
+        "density": 0.009999999776482582,
+        "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    "5": {
+      "cameras": 2,
+      "renderers": 53,
+      "fog": {
+        "enabled": 1,
+        "mode": 1,
+        "start": 10.0,
+        "finish": 25.0,
+        "density": 0.0,
+        "color": [
+          0.0,
+          0.062745101749897,
+          0.16078431904315948,
+          1.0
+        ]
+      }
+    },
+    "6": {
+      "cameras": 2,
+      "renderers": 8,
+      "fog": {
+        "enabled": 0,
+        "mode": 1,
+        "start": 0.0,
+        "finish": 9999.0,
+        "density": 0.0,
+        "color": [
+          0.5686274766921997,
+          0.7568628191947937,
+          0.8941177129745483,
+          1.0
+        ]
+      }
+    },
+    "1_boss": {
+      "cameras": 2,
+      "renderers": 10,
+      "fog": {
+        "enabled": 0,
+        "mode": 1,
+        "start": 0.0,
+        "finish": 5.0,
+        "density": 0.009999999776482582,
+        "color": [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    "2_boss": {
+      "cameras": 2,
+      "renderers": 25,
+      "fog": {
+        "enabled": 1,
+        "mode": 1,
+        "start": 10.0,
+        "finish": 22.0,
+        "density": 0.0,
+        "color": [
+          0.5686274766921997,
+          0.7568628191947937,
+          0.8941177129745483,
+          1.0
+        ]
+      }
+    },
+    "3_boss": {
+      "cameras": 2,
+      "renderers": 12,
+      "fog": {
+        "enabled": 1,
+        "mode": 1,
+        "start": 15.0,
+        "finish": 34.0,
+        "density": 0.009999999776482582,
+        "color": [
+          0.13840830326080322,
+          0.1624659150838852,
+          0.47058823704719543,
+          1.0
+        ]
+      }
+    },
+    "4_boss": {
+      "cameras": 2,
+      "renderers": 4,
+      "fog": {
+        "enabled": 1,
+        "mode": 1,
+        "start": 5.0,
+        "finish": 30.0,
+        "density": 0.009999999776482582,
+        "color": [
+          0.07385619729757309,
+          0.05882352963089943,
+          0.14901961386203766,
+          1.0
+        ]
+      }
+    },
+    "5_boss": {
+      "cameras": 2,
+      "renderers": 32,
+      "fog": {
+        "enabled": 1,
+        "mode": 1,
+        "start": 10.0,
+        "finish": 25.0,
+        "density": 0.10000000149011612,
+        "color": [
+          0.0,
+          0.062745101749897,
+          0.16078431904315948,
+          1.0
+        ]
+      }
+    },
+    "6_boss": {
+      "cameras": 2,
+      "renderers": 5,
+      "fog": {
+        "enabled": 1,
+        "mode": 1,
+        "start": 10.0,
+        "finish": 22.0,
+        "density": 0.0,
+        "color": [
+          0.5686274766921997,
+          0.7568628191947937,
+          0.8941177129745483,
+          1.0
+        ]
+      }
+    },
+    "1_spell": {
+      "cameras": 2,
+      "renderers": 10,
+      "fog": {
+        "enabled": 0,
+        "mode": 1,
+        "start": 0.0,
+        "finish": 5.0,
+        "density": 0.009999999776482582,
+        "color": [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    "2_spell": {
+      "cameras": 2,
+      "renderers": 25,
+      "fog": {
+        "enabled": 1,
+        "mode": 1,
+        "start": 10.0,
+        "finish": 22.0,
+        "density": 0.0,
+        "color": [
+          0.5686274766921997,
+          0.7568628191947937,
+          0.8941177129745483,
+          1.0
+        ]
+      }
+    },
+    "3_spell": {
+      "cameras": 2,
+      "renderers": 12,
+      "fog": {
+        "enabled": 1,
+        "mode": 1,
+        "start": 15.0,
+        "finish": 34.0,
+        "density": 0.009999999776482582,
+        "color": [
+          0.13840830326080322,
+          0.1624659150838852,
+          0.47058823704719543,
+          1.0
+        ]
+      }
+    },
+    "EXA": {
+      "cameras": 2,
+      "renderers": 14,
+      "fog": {
+        "enabled": 1,
+        "mode": 1,
+        "start": 75.0,
+        "finish": 145.0,
+        "density": 0.0,
+        "color": [
+          0.3019607961177826,
+          0.09019608050584793,
+          0.21568629145622253,
+          1.0
+        ]
+      }
+    },
+    "4_spell": {
+      "cameras": 2,
+      "renderers": 4,
+      "fog": {
+        "enabled": 1,
+        "mode": 1,
+        "start": 5.0,
+        "finish": 30.0,
+        "density": 0.009999999776482582,
+        "color": [
+          0.07385619729757309,
+          0.05882352963089943,
+          0.14901961386203766,
+          1.0
+        ]
+      }
+    },
+    "5_spell": {
+      "cameras": 2,
+      "renderers": 23,
+      "fog": {
+        "enabled": 1,
+        "mode": 1,
+        "start": 10.0,
+        "finish": 25.0,
+        "density": 0.10000000149011612,
+        "color": [
+          0.0,
+          0.062745101749897,
+          0.16078431904315948,
+          1.0
+        ]
+      }
+    },
+    "6_spell": {
+      "cameras": 2,
+      "renderers": 5,
+      "fog": {
+        "enabled": 1,
+        "mode": 1,
+        "start": 10.0,
+        "finish": 22.0,
+        "density": 0.0,
+        "color": [
+          0.5686274766921997,
+          0.7568628191947937,
+          0.8941177129745483,
+          1.0
+        ]
+      }
+    },
+    "EXA_spell": {
+      "cameras": 2,
+      "renderers": 13,
+      "fog": {
+        "enabled": 1,
+        "mode": 1,
+        "start": 75.0,
+        "finish": 145.0,
+        "density": 0.0,
+        "color": [
+          0.3019607961177826,
+          0.09019608050584793,
+          0.21568629145622253,
+          1.0
+        ]
+      }
+    }
+  },
+  "skybox_materials": 0,
+  "cloud_rgba_sha256": {
+    "_Octave0": "3459e7e2d80a353de47eba67480fa14a51034b0848d017634f7723addcf64453",
+    "_Octave1": "520fefbf2ed5acd7cbc8c6ef13f18b1beeeef1e9feda1a6e0f4b2a7f5b3290cf",
+    "_Octave2": "08bd0ebf5803c1b79fe3a231c465180ced56cf61dc85f6e79a8fa3e3711a42bc",
+    "_Octave3": "1decf1380ca41e0e5e86a17d0960dd4ea53f00c4caefa5e2812ae0d0bf48aaf6",
+    "_Octave_star": "c760f8e0c4bf97b72e3e0a9c8ec9001bbd6bfda00d84bc49a4c29982c5483969"
+  }
+}

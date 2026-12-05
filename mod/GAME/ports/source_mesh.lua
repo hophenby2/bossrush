@@ -17,7 +17,7 @@ function M.queue(batch,mesh,t,tint,uv,blend,depth,cutout,cull,fog)
     command[5],command[6],command[7],command[8]=blend,depth,cutout,cull
     if fog then
         command.fog=command.fog or {};command[9]=command.fog
-        for j=1,8 do command.fog[j]=fog[j] end
+        for j=1,9 do command.fog[j]=fog[j] end
     else command[9]=nil end
     batch.list[i]=command
 end

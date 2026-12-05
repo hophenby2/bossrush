@@ -28,9 +28,10 @@ LUA_REGISTER_FUNC_DEF(lstg, AndroidSetFogState) {
     // 判型用原Lua双精度值，不能在转float后把两个接近的平面误判为“无雾”。
     const double near=luaL_optnumber(L,1,0),far=luaL_optnumber(L,2,0);
     androidFogMode=absent || near==far ? 0 : near==-1 ? 2 : near==-2 ? 3 : 1;
+    if(androidFogMode && luaL_optinteger(L,4,0)==4) androidFogMode=4; // Unity沿相机前向的线性雾。
     auto* renderer=XRenderer::getInstance();renderer->flushTriangles();renderer->setProgramStateDirty();
     for (auto* name:androidFogNames) {
-        const std::string key=androidFogMode ? std::string(name)+"+fog"+std::to_string(androidFogMode) : std::string("_")+name;
+        const std::string key=androidFogMode ? std::string(name)+"+fog"+std::to_string(androidFogMode==4 ? 1:androidFogMode) : std::string("_")+name;
         auto* mode=RenderMode::getByName(name);auto* source=RenderMode::getByName(key);
         if (!mode || !source) return luaL_error(L,"原作雾效混合模式缺失");
         mode->setProgramCached(source->getProgram());androidSyncFog(mode);

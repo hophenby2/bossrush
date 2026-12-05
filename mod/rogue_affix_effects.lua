@@ -8,6 +8,7 @@ local scene,ink,fx='rogue_affix_scene','rogue_affix_ink','rogue_affix_effect'
 local ready=false
 local cancelling=dofile('THlib/bullet/cancel_state.lua')
 local supportReady=false
+local own=rawget
 function V.prepare()
     Status.prepare()
     if supportReady then return end
@@ -175,25 +176,36 @@ function V.endWorld(b)
     -- 同一RT的Sprite顶点会被下一次PostEffect复用；整屏还原和反色必须一次完成。
     Titles.canvas(function()PostEffect(fx,scene,6,'',{bounds,{1,0,0,0}},{})end)
 end
-function V.isBullet(o,includeFriendly,includeCancelling)
-    if o._affix_giant then return not includeFriendly end
+function V.isBullet(o,includeFriendly,includeCancelling,knownGroup)
+    if own(o,'_affix_giant') then return not includeFriendly end
+    -- 引擎对象的缺省字段会进入GetAttr。这里只读实例自定义标记，避免逐弹反复跨Lua/C。
+    -- group复用ObjList组号或读取引擎属性，img仍读引擎；变形、退场和弹池复用后每次重新分类。
+    local mhj,asl=own(o,'mhj'),own(o,'asl')
+    local group,kind,mode=knownGroup or o.group,own(o,'kind'),own(o,'mode')
+    local emitter=own(o,'emitter')
     -- 原生弹池的壳体在AfterFrame前仍可能留在弹组，但其逻辑弹体已经退役。
-    if o._sourcePoolBody and not o.mhj then return false end
-    if o.group==GROUP.PLAYER_BULLET and not includeFriendly or A.isLaser(o) or o.asl and o.asl.affixLaser
-        or o.mhj and o.mhj.affixLaser
-        or A.isBoss(o) or o.emitter or o.img=='img_void' then return false end
-    local controller=o.controller or o.mhj and o.mhj.controller or o.asl and o.asl.c
+    if own(o,'_sourcePoolBody') and not mhj then return false end
+    if group==GROUP.PLAYER_BULLET and not includeFriendly or group==GROUP.LASER or own(o,'IsLaser')
+        or kind=='laser' or kind=='beam' or kind=='curve' or mode=='laser' or mode=='ray' or mode=='bend'
+        or asl and (asl.kind=='beam' or asl.kind=='curve' or asl.affixLaser)
+        or mhj and (mhj.kind=='laser' or mhj.kind=='beam' or mhj.kind=='curve' or mhj.affixLaser)
+        or own(o,'IsBoss') or own(o,'_bosssys') or asl and asl.kind=='boss'
+        or emitter or o.img=='img_void' then return false end
+    local controller=own(o,'controller') or mhj and mhj.controller or asl and asl.c
     if controller and (not includeFriendly and controller.friendly or controller.visual or controller.effectLayer) then return false end
     -- 大玉只替换仍在飞行的弹体；黑化则继续捕获它自己的退场动画。
     if not includeCancelling and cancelling(o,true) then return false end
-    if o._original_despawning then return includeCancelling and o.imgclass and o.imgclass.native_game~=nil end
-    if o.asl then return o.asl.kind=='bullet' end
-    if o.mhj then return o.mhj.is_projectile and not (o.mhj.type and o.mhj.type<=0)
-        and o.mhj.kind~='enemy' and o.mhj.kind~='decoration' end
-    if o.mode=='bullet' then return not o.emitter end
-    if o.emitter or o.mode=='enemy' or o.mode=='effect' then return false end
-    return o.group==GROUP.ENEMY_BULLET or o.group==GROUP.ENEMY_BULLET2 or o.group==GROUP.INDES
-        or includeFriendly and o.group==GROUP.PLAYER_BULLET
+    if own(o,'_original_despawning') then
+        local style=own(o,'imgclass')
+        return includeCancelling and style and style.native_game~=nil
+    end
+    if asl then return asl.kind=='bullet' end
+    if mhj then return mhj.is_projectile and not (mhj.type and mhj.type<=0)
+        and mhj.kind~='enemy' and mhj.kind~='decoration' end
+    if mode=='bullet' then return not emitter end
+    if emitter or mode=='enemy' or mode=='effect' then return false end
+    return group==GROUP.ENEMY_BULLET or group==GROUP.ENEMY_BULLET2 or group==GROUP.INDES
+        or includeFriendly and group==GROUP.PLAYER_BULLET
 end
 local giantClass
 function V.drawGiant(o)
@@ -224,7 +236,7 @@ function V.beforeGiants()
     end
     local bullets={}
     for group=0,15 do for _,o in ObjList(group)do
-        if not o.hide and not o._affix_giant and V.isBullet(o)then bullets[#bullets+1]=o end
+        if not o.hide and not own(o,'_affix_giant') and V.isBullet(o,false,false,group)then bullets[#bullets+1]=o end
     end end
     -- 每个实际图层只增加一个绘制对象；原弹仅在ObjRender期间隐藏，碰撞与更新完全照旧。
     for _,b in ipairs(bullets)do
@@ -269,8 +281,8 @@ function V.beforeDraw()
     local bullets,other,levels={}, {},{}
     -- 按真实图层分段捕获，Boss、自机、道具及HUD保持原色与原绘制先后。
     for group=0,15 do for _,o in ObjList(group)do
-        if not o.hide and not o._affix_fence then
-            if V.isBullet(o,false,true) or o._affix_enemy_mist or o._affix_enemy_cancel then bullets[#bullets+1]=o else other[o.layer]=true end
+        if not o.hide and not own(o,'_affix_fence') then
+            if V.isBullet(o,false,true,group) or own(o,'_affix_enemy_mist') or own(o,'_affix_enemy_cancel') then bullets[#bullets+1]=o else other[o.layer]=true end
         end
     end end
     for _,o in ipairs(bullets)do

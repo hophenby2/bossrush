@@ -6,6 +6,8 @@ local assets='Resources/th38/background/unity/'
 local scenes={}
 local releaseGeometry=dofile(path..'release_geometry.lua')
 local Presentation=dofile('mod/GAME/th38/presentation.lua')
+local Sky=dofile('mod/GAME/th38/sky.lua')
+local environment=dofile(path..'environment.lua')
 local meshes
 local ready
 local floor,min,max=math.floor,math.min,math.max
@@ -112,6 +114,23 @@ end
 local function sceneData(key)
     if not scenes[key] then
         local raw=dofile(path..key..'.lua')
+        local env=assert(environment[key],'雪莲华场景环境缺失：'..key)
+        raw.fog=env.fog
+        for _,cam in ipairs(raw.cameras)do
+            local source=assert(env.cameras[cam.name])
+            assert(source.rect[2]==0 and source.rect[3]==1 and source.rect[4]==1,'雪莲华相机视口尚未核对')
+            cam.clearFlags,cam.enabled,cam.depth,cam.rect=source.clearFlags,source.enabled,source.depth,source.rect[1]
+        end
+        table.sort(raw.cameras,function(a,b)return a.depth<b.depth end)
+        for index,state in pairs(env.nodes)do
+            local node=assert(raw.nodes[index])
+            if node.sprite and state.sprite then
+                node.sprite.environment=state.sprite;node.sprite.cloudMaterial=state.sprite.cloud
+            elseif node.particles and state.particles then node.particles.environment=state.particles
+            elseif node.mesh and state.materials then
+                for i,mat in ipairs(node.mesh.materials)do mat.environment=assert(state.materials[i])end
+            end
+        end
         for index,geometry in pairs(releaseGeometry[key] or {}) do
             local sprite=assert(raw.nodes[tonumber(index)].sprite)
             sprite.size,sprite.pivot=geometry.size,geometry.pivot
@@ -345,12 +364,40 @@ local function vertex(camera,node,x,y,z,u,v,c)
     x,y,z=viewPoint(camera,point(node.m,x,y,z))
     return {x,y,z,u,v,c}
 end
+local function fogData(o,kind)
+    local f=o.data.fog
+    if not kind or kind==0 or f.enabled==0 then return end
+    assert(f.mode==1,'雪莲华场景雾类型尚未核对')
+    local rgb=f.color
+    if kind==2 then rgb={0,0,0,1}
+    elseif o.data.colorTrack then
+        local t=o.data.colorTrack
+        local a,b=unit((o.story-t.time1+1)/300),unit((o.story-t.time2+1)/300)
+        rgb=translated(translated(rgb,t.a1,a-b),t.a2,b)
+    end
+    return {f.start,f.finish,unit(rgb[1]),unit(rgb[2]),unit(rgb[3]),0,0,0,2}
+end
+local function applyFog(o,kind)
+    if Source.available()then return end
+    local fog=fogData(o,kind)
+    local key=fog and kind or 0
+    if o.activeFog==key then return end
+    o.activeFog=key
+    if fog then
+        local color=Color(255,fog[3]*255,fog[4]*255,fog[5]*255)
+        if lstg.AndroidSetFogState then lstg.AndroidSetFogState(fog[1],fog[2],color,4)
+        else SetFog(fog[1],fog[2],color)end
+    else SetFog()end
+end
+local gpuQuad,viewTransform
 local function drawSprite(o,cam,n)
-    Source.flush(o.meshBatch)
     local d=n.data.sprite
+    applyFog(o,d.environment and d.environment.fog)
     local a=unit(n.alpha)
     if a<=0 then return end
-    local tex,w,h=texture(o,d.tex)
+    local tex,w,h
+    if n.skyTexture then tex=n.skyTexture;w,h=lstg.GetTextureSize(tex)
+    else tex,w,h=texture(o,d.tex)end
     local rw,rh=d.size[1],d.size[2]
     local l,b=-rw*d.pivot[1],-rh*d.pivot[2]
     local rgb=d.color
@@ -358,34 +405,22 @@ local function drawSprite(o,cam,n)
     if d.flip[1]==1 then u0,u1=u1,u0 end
     if d.flip[2]==1 then v0,v1=v1,v0 end
     local r,t=l+rw,b+rh
+    local fog=fogData(o,d.environment and d.environment.fog)
+    if Source.available()then
+        local transform=compose(viewTransform(o,cam,n),{rw/2,0,0,0,rh/2,0,0,0,1,l+rw/2,b+rh/2,0})
+        Source.queue(o.meshBatch,gpuQuad(o,tex),transform,Color(a*255,rgb[1]*255,rgb[2]*255,rgb[3]*255),
+            {d.flip[1]==1 and -1 or 1,d.flip[2]==1 and -1 or 1,d.flip[1],d.flip[2]},Source.blend(d.blend),
+            d.environment and d.environment.opaque==1 and 2 or 1,false,0,fog)
+        return
+    end
+    Source.flush(o.meshBatch)
     local function quad(texture,blend,u0,v0,u1,v1,color)
         RenderTexture(texture,blend,vertex(cam,n,l,t,0,u0,v0,color),vertex(cam,n,r,t,0,u1,v0,color),
             vertex(cam,n,r,b,0,u1,v1,color),vertex(cam,n,l,b,0,u0,v1,color))
     end
     quad(tex,d.blend,u0,v0,u1,v1,Color(a*255,rgb[1]*255,rgb[2]*255,rgb[3]*255))
-    if d.cloud then
-        local clock=o.clock/120
-        local g=o.story
-        local water=o.waterSpeed
-        local speed=0
-        if water then
-            local up=unit((g-water.speed_add_time)/water.speed_add_long)
-            local down=unit((g-water.speed_red_time)/water.speed_red_long)
-            speed=water.speed+water.speed_add*(1-cos(math.pi*up))*.5-water.speed_red_zhen*(1-cos(math.pi*down))*.5
-        end
-        local sx,sy={3,-1.5-speed/100,1+speed/150,0},{-6-speed/6,0,0,1.5-speed/14}
-        local tint=d.cloudColor
-        local storm=n.data.name=='SKY1' and (unit((g-7700)/800)-unit((g-8600)/100)) or 0
-        for i,key in ipairs(d.cloud) do
-            local octave,ow,oh=texture(o,key)
-            local u=sx[i]*clock/20*(.5+i*.5)*ow
-            local v=-sy[i]*clock/20*(.5+i*.5)*oh
-            local color=Color(80/(2^(i-1)),255*unit(tint[1]-.72*storm),
-                255*unit(tint[2]-.72*storm),255*unit(tint[3]-.6*storm))
-            quad(octave,'',u,v,u+ow,v+oh,color)
-        end
-    end
 end
+
 local function channel(keys,time,index,fallback)
     local first=keys[1]
     if not first then return fallback end
@@ -415,7 +450,7 @@ local function sizeAt(keys,time)
     end
     return first[2]
 end
-local function gpuQuad(o,tex)
+gpuQuad=function(o,tex)
     o.quadMeshes=o.quadMeshes or {}
     if not o.quadMeshes[tex] then
         o.quadMeshes[tex]=lstg.CreateSourceModelMesh(tex,{-1,1,0,0,0,1,1,0,1,0,1,-1,0,1,1,-1,1,0,0,0,1,-1,0,1,1,-1,-1,0,0,1})
@@ -440,6 +475,8 @@ local function particleParameters(ps,i)
 end
 local function drawParticles(o,cam,n)
     local ps=n.data.particles
+    local fog=ps.environment and ps.environment.fog
+    applyFog(o,fog)
     local time=(o.clock-n.start)/120*ps.simulation-ps.delay
     if ps.prewarm==1 then time=time+ps.length end
     if time<=0 then return end
@@ -494,7 +531,7 @@ local function drawParticles(o,cam,n)
                         transform[4],transform[5],transform[6]=-ry,rx,0
                         transform[7],transform[8],transform[9]=0,0,1
                         transform[10],transform[11],transform[12]=x,y,z
-                        Source.queue(o.meshBatch,quad,transform,c,noUV,blend,0,false,0)
+                        Source.queue(o.meshBatch,quad,transform,c,noUV,blend,1,false,0,fogData(o,fog))
                     else RenderTexture(tex,ps.blend,{x-rx-ry,y+rx-ry,z,0,0,c},
                         {x+rx-ry,y+rx+ry,z,w,0,c},{x+rx+ry,y-rx+ry,z,w,h,c},{x-rx+ry,y-rx-ry,z,0,h,c})
                     end
@@ -527,7 +564,7 @@ local function gpuMesh(o,d,part,tex)
     end
     return byTexture[key]
 end
-local function viewTransform(o,cam,n)
+viewTransform=function(o,cam,n)
     if n.viewFrame~=o.renderRevision or n.viewCamera~=cam then
         local transform=n.viewMatrix or {};n.viewMatrix=transform
         local x,y,z=viewPoint(cam,point(n.m,0,0,0))
@@ -541,6 +578,8 @@ local function viewTransform(o,cam,n)
     return n.viewMatrix
 end
 local function drawMesh(o,cam,n,d,part,mat)
+    local fog=mat.environment and mat.environment.fog
+    applyFog(o,fog)
     local tex,w,h=texture(o,mat.tex)
     local rgb=mat.color or {1,1,1,1}
     local scripts=n.data.scripts
@@ -561,8 +600,8 @@ local function drawMesh(o,cam,n,d,part,mat)
         local m=n.m
         local det=m[1]*(m[5]*m[9]-m[6]*m[8])-m[2]*(m[4]*m[9]-m[5]*m[6])+m[3]*(m[4]*m[8]-m[5]*m[7])
         Source.queue(o.meshBatch,gpuMesh(o,d,part,tex),viewTransform(o,cam,n),c,
-            {uv[1],-uv[2],uv[3],1-uv[4]+offset},blend,mat.opaque==1 and 2 or 0,false,
-            mat.cull==1 and (det<0 and 2 or 1) or 0)
+            {uv[1],-uv[2],uv[3],1-uv[4]+offset},blend,mat.opaque==1 and 2 or 1,false,
+            mat.cull==1 and (det<0 and 2 or 1) or 0,fogData(o,fog))
         return
     end
     Source.flush(o.meshBatch)
@@ -610,6 +649,8 @@ local function queueOrder(a,b)
     return a.index<b.index
 end
 local function drawCamera(o,cam,nodes)
+    if cam.enabled==0 then return end
+    o.activeFog=nil
     local camNode=nodes[cam.node]
     cam.matrix=camNode.m
     local world=lstg.world
@@ -631,6 +672,12 @@ local function drawCamera(o,cam,nodes)
     SetViewMode('3d')
     ClearZBuffer()
     SetZBufferEnable(1)
+    -- 发行版动态天空覆盖到不透明队列并写深度，不能放进普通透明精灵队列。
+    for _,n in ipairs(nodes)do
+        local d=n.data
+        if n.active and d.sprite and d.sprite.environment and d.sprite.environment.opaque==1
+            and floor(cam.mask/2^d.layer)%2==1 then drawSprite(o,cam,n)end
+    end
     local queue={}
     for i,n in ipairs(nodes) do
         local d=n.data
@@ -641,7 +688,9 @@ local function drawCamera(o,cam,nodes)
                     *max(math.abs(n.m[1])+math.abs(n.m[2])+math.abs(n.m[3]),math.abs(n.m[4])+math.abs(n.m[5])+math.abs(n.m[6]))
                 if z+extent>=cam.near and z-extent<=cam.far and math.abs(x)<max(0,z)*tangent*aspect+extent
                         and math.abs(y)<max(0,z)*tangent+extent then
-                    queue[#queue+1]={node=n,distance=z,sort=d.sprite.order,index=i}
+                    if not(d.sprite.environment and d.sprite.environment.opaque==1)then
+                        queue[#queue+1]={node=n,distance=z,sort=d.sprite.order,index=i}
+                    end
                 end
             elseif d.particles then
                 queue[#queue+1]={node=n,particles=true,distance=z,sort=d.particles.order,index=i}
@@ -668,7 +717,8 @@ local function drawCamera(o,cam,nodes)
         end
     end
     SetImageState('white','',255,255,255,255)
-    SetZBufferEnable(0)
+    -- 透明层保留对地形的深度测试，关闭写入；Sub由逐网格的depth=1实现。
+    SetZBufferEnable(Source.available()and 0 or 1,false)
     table.sort(queue,queueOrder)
     for _,draw in ipairs(queue) do
         if draw.part then drawMesh(o,cam,draw.node,draw.mesh,draw.part,draw.mat)
@@ -676,6 +726,7 @@ local function drawCamera(o,cam,nodes)
         else drawSprite(o,cam,draw.node) end
     end
     Source.flush(o.meshBatch)
+    applyFog(o,0)
 end
 local function fill(r,g,b,a)
     local w=lstg.world
@@ -689,6 +740,7 @@ local Scene=Class(background,{
         lstg.tmpvar.bg=o
         o.group,o.layer,o.bound,o.colli=GROUP.GHOST,LAYER.BG-.1,false,false
         o.chapter,o.variant=chapter,variant
+        o.key=chapter..variant
         o.data=sceneData(chapter..variant)
         o.clock,o.story=start,start
         o.transforms,o.resources,o.sizes={},{},{}
@@ -713,6 +765,7 @@ local Scene=Class(background,{
         lstg.view3d={}
         o.renderRevision=(o.renderRevision or 0)+1
         local list=transforms(o)
+        Sky.render(o,list,texture)
         local clear=o.data.cameras[1].clear
         local tint=o.data.colorTrack
         if tint then
@@ -721,7 +774,16 @@ local Scene=Class(background,{
         end
         SetViewMode('world')
         fill(unit(clear[1])*255,unit(clear[2])*255,unit(clear[3])*255,255)
-        for _,cam in ipairs(o.data.cameras) do drawCamera(o,cam,list) end
+        for _,cam in ipairs(o.data.cameras) do
+            if cam.enabled~=0 then
+                if cam.clearFlags==1 or cam.clearFlags==2 then
+                    SetViewMode('world')
+                    local color=cam==o.data.cameras[1] and clear or cam.clear
+                    fill(unit(color[1])*255,unit(color[2])*255,unit(color[3])*255,255)
+                end
+                drawCamera(o,cam,list)
+            end
+        end
         lstg.view3d=previous
         SetViewMode('world')
         if o.flash then
@@ -746,6 +808,7 @@ function B.prepare(chapter,variant)
     meshes=meshes or dofile(path..'meshes.lua')
     local data=sceneData(chapter..variant)
     local o={key=chapter..variant,resources={},sizes={}}
+    Sky.prepare(o,data.nodes,texture)
     for _,node in ipairs(data.nodes) do
         if node.sprite then texture(o,node.sprite.tex) end
         if node.particles then

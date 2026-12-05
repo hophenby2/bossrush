@@ -287,7 +287,8 @@ class Source:
                 camera_nodes[obj_id] = name
                 cameras.append(dict(name=name, mask=cam['m_CullingMask']['m_Bits'], depth=cam['m_Depth'],
                     fov=cam['field of view'], near=cam['near clip plane'], far=cam['far clip plane'],
-                    rect=cam['m_NormalizedViewPortRect']['x'], clear=rgba(cam['m_BackGroundColor'])))
+                    rect=cam['m_NormalizedViewPortRect']['x'], clear=rgba(cam['m_BackGroundColor']),
+                    clearFlags=cam['m_ClearFlags'],enabled=cam['m_Enabled']))
             cameras.sort(key=lambda c: c['depth'])
         mask = 0
         for cam in cameras:
@@ -398,7 +399,10 @@ class Source:
             for prefab, tag in [('niaoju','gate'),('ST3_part2','second'),('bai','flash')]:
                 extra, _ = self.graph(bg/(prefab+'.prefab'),name,cameras,len(nodes),dict(phase=tag))
                 nodes.extend(extra)
-        return dict(nodes=nodes, cameras=cameras)
+        settings=next(o for kind,_,o in doc(file,{104}) if kind==104)
+        fog=dict(enabled=settings['m_Fog'],mode=settings['m_FogMode'],start=settings['m_LinearFogStart'],
+                 finish=settings['m_LinearFogEnd'],density=settings['m_FogDensity'],color=rgba(settings['m_FogColor']))
+        return dict(nodes=nodes, cameras=cameras,fog=fog)
 
 
 def main():
@@ -415,7 +419,7 @@ def main():
             if suffix and not data['nodes']:
                 continue
             with (OUT/(name+suffix+'.lua')).open('w') as handle:
-                handle.write('return {cameras='+lua(data['cameras'])+',nodes={\n')
+                handle.write('return {cameras='+lua(data['cameras'])+',fog='+lua(data['fog'])+',nodes={\n')
                 for node in data['nodes']:
                     handle.write(lua(node)+',\n')
                 handle.write('}}\n')

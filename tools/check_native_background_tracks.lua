@@ -25,7 +25,15 @@ function GetResourceStatus() return "stage" end
 function SetResourceStatus() end
 function CheckRes() end
 function GetTextureSize() return 512,512 end
+lstg.GetTextureSize=GetTextureSize
 function Set3D() end
+function SetFog() end
+function CreateRenderTarget()end
+function LoadFX()end
+function PushRenderTarget()end
+function PopRenderTarget()end
+function RenderClear()end
+function PostEffect()end
 function Color(...) return {...} end
 function SetViewMode(mode) view=mode end
 function SetPerspective() end

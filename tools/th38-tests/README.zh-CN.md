@@ -164,7 +164,7 @@ STAGE_STRICT_NEW=1 luajit tools/th38-tests/check_full.lua /tmp/th38-blood-rain-f
 
 这是可运行、可检查的初版，尚不是原作逐帧等价复刻。
 
-1. 自机、伤害、Bomb、资源与生命规则沿用本项目；HP未作DPS标定。道中使用从 Unity 导出的镜头视角、位移和滚转。一至四面从场景导出背景平面及循环位移，五、六面和 Extra A 用原版纹理重建地形，特殊材质、粒子和部分转场仍有差异。符卡沿用分层背景，BGM 使用原版曲目与循环点。
+1. 自机、伤害、Bomb、资源与生命规则沿用本项目；HP未作DPS标定。道中使用从 Unity 导出的镜头视角、位移和滚转。场景网格、精灵、循环位移、远景相机及线性雾按实际场景接入，六面动态云和星点按发行版shader合成；水面仍为原纹理近似，未复现Unity反射/折射相机，Standard光照、部分粒子与转场仍有差异。符卡沿用分层背景，BGM 使用原版曲目与循环点。
 2. 弹图使用原图，动画弹型暂用静态切片；敌机使用项目妖精行走图，主/副Boss使用原prefab、Sprite切片中心及Animator状态图，开符立绘和按符卡编号生成的背景也取自原prefab。副体伤害汇到本卡总HP，原版独立血条和死亡/复活联结尚未复现。
 3. 点弹使用原生椭圆判定；敌机的体术/受弹半径、原作扫掠碰撞、各类激光的宽度、尾部离屏、出生/收束和擦弹是原生代理，仍须逐类与原版核对。
 4. 通用数值事件、插值、自机狙、扇形/半径发射、绑定、深绑定、随机移动和常规变速已接入；特殊父子旋转组合、冻结/全局控制、原作自定义组件、HSV/反色着色器等尚未完整复现。原版纯蓄力、爆炸、震屏发射器不制造有判定的替代弹。
@@ -239,3 +239,23 @@ LuaSTG仍按60Hz宿主帧成对推进原作120Hz tick，存在一个宿主帧内
 挑战/混沌模式中，每tick改扣半个百分点雷条；耗尽时扣一颗库存雷并将下一条设置为99%，最后一颗雷也转换为可继续消耗的条，最低0雷0条。多个太阳重叠时分别扣量；强化开关不影响该规则。原作雪莲华机体的练习/顺序模式仍扣盾，盾耗尽后进入既有受击流程。
 
 `STAGE_STRICT_NEW=1 luajit tools/th38-tests/check_force_field.lua` 覆盖四张非符、两模式、强化开关、九太阳叠加、雷条边界、原作扣盾、绘制几何与清场。Mac真实挑战专项入口为 `BOSSRUSH_MAC_TEST=th38-force-field`，使用隔离存档，检查四张卡的横/竖屏绘制和实际接触耗雷；该平台结果不代表安卓设备实测。
+
+
+## 2026-12-06：远景相机、场景雾与六面天空
+
+本次只读来源为 `D:/THasl/THasl_Data`，不是历史记录中已不存在的重建工程路径。`export_environment.py` 使用 UnityPy 读取发行包的20个保留场景及材质，生成 `scenes/environment.lua`、来源哈希 `environment_sources.json` 和两张天空输入图；运行包不依赖来源目录。
+
+- 20个场景的 RenderSettings 均没有立方天空盒材质。天空由远景相机看到的精灵、网格和动态材质绘制；按相机 depth 顺序执行颜色清屏/仅深度清屏，保留前一相机的远景。
+- 恢复场景的线性雾起止面、颜色和四面 St4BG 的300tick渐变。Unity雾使用相机前向深度；Sub原生网格命令可选第9项指定此口径，旧8项仍保留径向雾。Android通过兼容接口的第4参数选择前向雾，原有线性/指数/平方指数雾不变。
+- Sprites/Default、动态天空不接受场景雾；Standard及相应粒子材质接受雾，加法材质向黑色衰减。每类绘制明确切换雾，避免状态串到下一个对象。透明层保留对不透明地形的深度测试，并关闭写入。
+- 六面使用 Clouds/2D Dynamic Clouds 的发行版DXBC两遍公式：星点的两次60次幂、RGBA四噪声加权、Emptiness/Sharpness阈值和云色合成。发行材质实际覆盖为不透明队列2000，恢复其深度写入。五张原RGBA噪声合为带循环边界的单图集，保留Alpha并登记核心无损；不使用旧的四张半透明云图近似。
+- st6_speed 按原120Hz时钟及 C# float 写回推进，Dsin沿用0.04度查表量化。保留7700–8850tick的云色/阈值转场，支持练习跳转和回退，不消耗对局随机数。
+
+```sh
+python tools/th38-tests/export_environment.py --data D:/THasl/THasl_Data --luajit /path/to/luajit
+luajit tools/th38-tests/check_environment.lua
+luajit tools/th38-tests/check_background.lua
+python tools/th38-tests/check_environment_native.py --work-dir /outside/repo/new-directory
+```
+
+本次Windows Sub实测覆盖15个道中/转场时间点、动态天空着色公式抽样、前向雾与旧径向雾的兼容像素。Sub的保存接口固定输出JPEG，天空6点与独立CPU公式比较最大相差1级，检查容差3级包含JPEG编码误差。Lua桩覆盖七面23000tick及Boss/符卡切换；Android后处理移植通过Vulkan/SPIR-V编译，Android真机未测。以上不代表水面反射/折射或全部Unity专用材质已经等价。

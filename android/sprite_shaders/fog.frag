@@ -40,12 +40,13 @@ void main() {
 #else
     vec4 c = tex * v_fragmentColor;
 #endif
-    float d = distance(u_fogCamera.xyz, v_worldPosition);
+    float d = u_fogMode > 3.5 ? v_worldPosition.z : distance(u_fogCamera.xyz, v_worldPosition);
     float k;
     if (u_fogMode < 0.5) k = 0.0;
     else if (u_fogMode < 1.5) k = (d-u_fogStart)/(u_fogEnd-u_fogStart);
     else if (u_fogMode < 2.5) k = 1.0-exp(-(d*u_fogDensity));
-    else k = 1.0-exp(-pow(d*u_fogDensity, 2.0));
+    else if(u_fogMode < 3.5) k = 1.0-exp(-pow(d*u_fogDensity, 2.0));
+    else k = (d-u_fogStart)/(u_fogEnd-u_fogStart);
     c = mix(c, vec4(u_fogColor.rgb, u_fogColor.a*c.a), clamp(k, 0.0, 1.0));
 #if SUB_SCREEN
     c.rgb *= c.a;

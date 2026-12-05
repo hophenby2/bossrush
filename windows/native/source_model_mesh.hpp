@@ -77,7 +77,7 @@ float4 ps_main(Output v):SV_TARGET {
     float4 color=sample_color*v.color;
     if (p.options.x>0) clip(color.a-p.options.x);
     if (p.options.y>0) {
-        float d=distance(float3(p.fog.zw,p.fog_color.w),v.world_position);
+        float d=p.options.y>1.5 ? v.world_position.z : distance(float3(p.fog.zw,p.fog_color.w),v.world_position);
         float k=saturate((d-p.fog.x)/(p.fog.y-p.fog.x));
         color=lerp(color,float4(p.fog_color.rgb,color.a),k);
     }
@@ -516,7 +516,8 @@ static void readCommand(lua_State* L,int base,Command& out) {
     a[27]=!out.mesh->texture ? 2.f:out.mesh->texture->isPremultipliedAlpha() ? 1.f:0.f;
     if (lua_istable(L,base+9)) {
         a[28]=number(L,base+9,1);a[29]=number(L,base+9,2);
-        a[25]=a[28]!=a[29] ? 1.f:0.f;
+        lua_rawgeti(L,base+9,9);const bool viewDepthFog=lua_tointeger(L,-1)==2;lua_pop(L,1);
+        a[25]=a[28]!=a[29] ? (viewDepthFog ? 2.f:1.f):0.f;
         for (int i=0;i<3;++i) a[32+i]=number(L,base+9,3+i);
         a[30]=number(L,base+9,6);a[31]=number(L,base+9,7);a[35]=number(L,base+9,8);
     }
