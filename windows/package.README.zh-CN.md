@@ -1,5 +1,7 @@
 # Windows发行资源
 
+交付文件名统一为 `Touhou Collection-Windows-<版本>-<容量档>.zip`，与安卓的 `Touhou Collection-Android-<版本>-<容量档>.apk` 共用品牌名。
+
 `tools/package_windows.py` 生成外层ZIP，解压后仅有 `LuaSTGSub.exe`、`d3dcompiler_47.dll`、`xaudio2_9redist.dll`、`launch` 与 `game.dat`。资源与Lua脚本均放在DAT内；不附带说明文档、中继服务、许可证副本、来源清单或玩家数据。构建记录与校验文件放在 `windows/dist/reports/`。
 
 DAT是UTF-8文件名、Deflate压缩、ZipCrypto加密的ZIP，密码为 `9961`。创建需要PATH中的7-Zip；游戏读取使用Sub原生 `lstg.LoadPack('game.dat','9961')`，不需要在玩家电脑安装7-Zip，也不把资源解压到运行目录。

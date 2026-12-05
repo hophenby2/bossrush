@@ -69,11 +69,11 @@ A.clear(run);D.playerStep(p);check(stock.bomb_fraction==10000,'切卡后恢复�
 GetResourceStatus=function()return 'global'end;SetResourceStatus=function()end
 CreateRenderTarget=function()end;LoadFX=function()end;Color=function(...)return {...}end
 SetViewMode=function(mode)lstg.viewmode=mode end;SetRenderRect=function()end
-local stack,posts={},0
+local stack,posts,tints={},0,{}
 PushRenderTarget=function(name)stack[#stack+1]=name end
 PopRenderTarget=function(name)check(stack[#stack]==name,'黑化合成栈配对');stack[#stack]=nil end
 RenderClear=function()end
-PostEffect=function()posts=posts+1 end
+PostEffect=function(_,_,_,_,data)posts=posts+1;tints[#tints+1]=data[2][2] end
 COLOR={BLUE=6}
 SetImageState=function(image,_,alpha,r,g,b)
     if image:match('^ball_huge')then
@@ -85,8 +85,9 @@ Render=function(image,x,y,rot,h,v)
     check(image=='ball_huge6' and rot==0 and h==1 and v==1,'统一原生64像素蓝色大玉')
     rendered[#rendered+1]={image,x,y,black=#stack>0}
 end
-for _,black in ipairs({false,true})do
-    phase(black and {'giant_bullets','black_bullets'} or {'giant_bullets'})
+for _,tint in ipairs({false,'black_bullets','white_bullets'})do
+    local black=tint~=false
+    phase(black and {'giant_bullets',tint} or {'giant_bullets'})
     local a={group=GROUP.ENEMY_BULLET,layer=-200,x=5,y=6,a=1,b=2,rect=true,rot=35,img='needle',hscale=.2,vscale=.3,hide=false,_index=4}
     local own={group=GROUP.PLAYER_BULLET,layer=-660,x=0,y=0,hide=false}
     local beam={group=GROUP.LASER,layer=-200,x=0,y=0,hide=false}
@@ -102,14 +103,16 @@ for _,black in ipairs({false,true})do
     local cancelled={group=GROUP.GHOST,layer=-201,mhj={kind='projectile',is_projectile=true,type=8,dis=true,controller={}},hide=false}
     local nativeCancel={group=GROUP.GHOST,layer=-202,_original_despawning=true,imgclass={native_game=7},hide=false}
     local sourceBeam={group=GROUP.ENEMY_BULLET,layer=-203,asl={kind='bullet',affixLaser=true},hide=false}
-    objects={a,own,beam,curve,friendly,b,c,e,emitter,invisible,blank,decor,cancelled,nativeCancel,sourceBeam};rendered={};posts=0
+    local nightBeam={group=GROUP.ENEMY_BULLET,layer=-203,mhj={kind='batch',is_projectile=true,affixLaser=true},hide=false}
+    objects={a,own,beam,curve,friendly,b,c,e,emitter,invisible,blank,decor,cancelled,nativeCancel,sourceBeam,nightBeam};rendered={};posts=0;tints={}
     A.beforeDraw()
     check(a.hide and b.hide and c.hide and e.hide,'各作品普通弹交给同层大玉绘制对象')
     check(not own.hide and not beam.hide and not curve.hide and not friendly.hide and not emitter.hide,'双方激光、自机弹和发射器不替换')
     check(not invisible.hide and not blank.hide and not decor.hide,'透明逻辑弹和纯背景装饰不会变成可见大玉')
     check(not cancelled.hide and not nativeCancel.hide and not sourceBeam.hide,'大玉不能覆盖原生/春雪消弹或拉伸光束')
     check(A.effects.isBullet(cancelled,false,true)and A.effects.isBullet(nativeCancel,false,true)
-        and not A.effects.isBullet(sourceBeam,false,true),'黑化保留子弹自己的消弹，拉伸光束排除')
+        and not A.effects.isBullet(sourceBeam,false,true) and not A.effects.isBullet(nightBeam,false,true),
+        '黑白化保留子弹自己的消弹，春雪及永夜拉伸光束排除')
     local order={};for _,o in ipairs(objects)do if not o.hide then order[#order+1]=o end end
     table.sort(order,function(x,y)return x.layer<y.layer end)
     for _,o in ipairs(order)do
@@ -123,6 +126,7 @@ for _,black in ipairs({false,true})do
     check(a.img=='needle' and a.a==1 and a.b==2 and a.rect and a.rot==35 and a.hscale==.2 and a.vscale==.3,'图片绑定、判定形状与缩放完全不动')
     check(b.a==3 and b.b==4 and c.a==5 and c.b==6 and e.a==7 and e.b==8,'各移植后端判定不变')
     check(#stack==0 and posts==(black and 1 or 0),'同层替身与相邻消弹只合成一次')
+    if black then check(tints[1]==(tint=='white_bullets' and 1 or 0),'黑白化使用对应颜色，轮廓与透明度共用')end
     for _,proxy in pairs(A.effects.giants)do check(proxy.hide and #proxy.bullets==0,'绘制后替身不残留引用')end
 end
 -- 通用消弹容器可同时包含普通弹和激光碎片，不能把整个容器一起染黑。
@@ -130,7 +134,9 @@ local f=assert(io.open('THlib/bullet/bullet.lua','rb'));local code=f:read('*a');
 local first=assert(code:find('BulletBreak_Table = Class',1,true))
 local last=assert(code:find('\nInclude(',first,true))
 assert(loadstring(code:sub(first,last-1)))()
-phase({'black_bullets'});objects={};used={};posts=0;BulletBreak_Table.bulletbreak={}
+for _,tint in ipairs({'black_bullets','white_bullets'})do
+for _,o in ipairs(objects)do o.deleted=true end
+phase({tint});objects={};used={};posts=0;BulletBreak_Table.bulletbreak={}
 local blackDraws,normalDraws=0,0
 Render=function()
     if #stack>0 then blackDraws=blackDraws+1 else normalDraws=normalDraws+1 end
@@ -143,8 +149,22 @@ A.beforeDraw();local ordered={};for _,o in ipairs(objects)do ordered[#ordered+1]
 table.sort(ordered,function(a,b)return a.layer<b.layer end)
 for _,o in ipairs(ordered)do o.class.render(o)end
 A.afterDraw()
-check(blackDraws==1 and normalDraws==1,'通用消弹批次只黑化普通弹，激光消散保留原色')
-A.clear(run);check(not A.giant_bullets and not A.oil_leak and A.missCost==1,'切卡清理全部新增状态')
+check(blackDraws==1 and normalDraws==1,'通用消弹批次只染色普通弹，激光消散保留原色：'..tint)
+end
+-- 雪莲华独立消弹队列也沿用黑白化分层，不能遗漏白化标记或染到光束消散。
+local f=assert(io.open('mod/GAME/th38/bullet_effects.lua','rb'));local text=f:read('*a');f:close()
+local code=assert(text:match('function M.endBullet%b().-\nend'))
+local env=setmetatable({M={},D={endLimit=100},count=0,free={},scales={},ensure=function()end},{__index=_G})
+local chunk=assert(loadstring(code));setfenv(chunk,env);chunk()
+for _,tint in ipairs({'black_bullets','white_bullets'})do
+    phase({tint})
+    for _,laser in ipairs({false,true})do
+        local s={kind='bullet',dispel=1,c={time=10},x=0,y=0,color=2,dispelSize=1,scaleX=1,affixLaser=laser}
+        env.M.endBullet(s)
+        check(s.c.end_effects[1].black==not laser,'雪莲华普通弹消散随黑白化染色，光束保留原色')
+    end
+end
+A.clear(run);check(not A.giant_bullets and not A.oil_leak and not A.white_bullets and not A.black_bullets and A.missCost==1,'切卡清理全部新增状态')
 print('词条修订检查通过：'..n..'项')
 ]=]
 assert(loadstring(setup..checks))()

@@ -84,8 +84,8 @@ def package(version,optimize=False,compression_profile=None,prepared=None):
     names=sorted(set(files)|set(generated)|set(aliases)|{'windows/file_index.lua','windows/resume-version.txt'})
     generated['windows/file_index.lua']=('return {\n'+''.join(' '+json.dumps(n,ensure_ascii=False)+',\n' for n in names)+'}\n').encode('utf-8')
     generated['windows/resume-version.txt']=source_hash(files,generated).encode('ascii')
-    name=(f'BossRushHD-Windows-{version}-{compression_profile.upper()}' if compression_profile else
-          f'BossRushHD-Windows-x64-{version}'+('-slim' if optimize else ''))
+    name=(f'Touhou Collection-Windows-{version}-{compression_profile.upper()}' if compression_profile else
+          f'Touhou Collection-Windows-x64-{version}'+('-slim' if optimize else ''))
     OUTPUT.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='windows-package-',dir=OUTPUT.parent) as temporary:
         dat=Path(temporary)/'game.dat';dat_report=create_dat(dat,files,generated)

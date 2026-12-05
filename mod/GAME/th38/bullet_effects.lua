@@ -201,7 +201,7 @@ function M.endBullet(s)
     -- Bulletmove.y来自a6_7（宽），原Ins_endbullet乘此值，不乘光束的长轴a6_8。
     p.size=(s.dispelSize or assert(scales[s.shape]))*s.scaleX
     p.color=math.floor(s.color/2)+1
-    p.black=not s.affixLaser and RogueAffixes and RogueAffixes.black_bullets==true or false
+    p.black=not s.affixLaser and RogueAffixes and (RogueAffixes.black_bullets==true or RogueAffixes.white_bullets==true) or false
     if p.black then ensure(s.c,'end-black') end
     local list=s.c.end_effects or {};s.c.end_effects=list;list[#list+1]=p
 end

@@ -538,7 +538,7 @@ def sign_apk(tools, keytool, unsigned):
         raise RuntimeError(f'{COMPRESSION_PROFILE} APK超过预算：{output.stat().st_size}字节')
     # 用户包名只保留平台、正式版本和容量档位；架构与源码提交放构建记录。
     suffix='-'+COMPRESSION_PROFILE.upper() if COMPRESSION_PROFILE else ''
-    release = dist / f'BossRushHD-Android-{game_version(GAME)}{suffix}.apk'
+    release = dist / f'Touhou Collection-Android-{game_version(GAME)}{suffix}.apk'
     output.replace(release)
     reports = dist / 'reports'
     reports.mkdir(exist_ok=True)

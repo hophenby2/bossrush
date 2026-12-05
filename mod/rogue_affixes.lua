@@ -24,7 +24,8 @@ A.terms={
     extend={text='extend',kind='positive'},
     bomb_seal={text='bomb封印',kind='calamity'},
     delay_barrier={text='延迟结界',kind='calamity'},
-    black_bullets={text='黑化病',kind='negative'},
+    black_bullets={text='黑化病',kind='negative',axis='bullet_tint'},
+    white_bullets={text='白化病',kind='negative',axis='bullet_tint'},
     fast_only={text='速度限制【高速】',kind='negative',axis='focus',field='focus',rate=false},
     slow_only={text='速度限制【低速】',kind='negative',axis='focus',field='focus',rate=true},
     high_fire_1={text='一石二鸟',kind='negative',axis='missCost',field='missCost',rate=2},
@@ -40,7 +41,7 @@ A.terms={
 local positive={'bullet_slow','hp_less','power_more','extend'}
 local negative={'bullet_fast','player_fast','player_slow','hp_more','power_less','laser_array','laser_array_2','laser_array_3','laser_array_4',
     'poor_visibility','poor_visibility_2','poor_visibility_3',
-    'gravity','antigravity','black_bullets','fast_only','slow_only',
+    'gravity','antigravity','black_bullets','white_bullets','fast_only','slow_only',
     'high_fire_1','oil_leak'}
 local calamities={'slippery','immortal','reverse_x','reverse_y','reverse_xy','giant_bullets','chaos','bomb_seal','delay_barrier'}
 local Effects=dofile('mod/rogue_affix_effects.lua')(A)
@@ -112,6 +113,7 @@ function A.reset()
     A.bulletRate,A.playerRate,A.powerRate,A.hpRate=1,1,1,1
     A.slippery,A.immortal=false,false
     A.laser_array,A.poor_visibility,A.extend,A.bomb_seal,A.delay_barrier,A.black_bullets=false,false,false,false,false,false
+    A.white_bullets=false
     A.gravityRate,A.reverse,A.focus,A.barrier=0,nil,nil,nil
     A.giant_bullets,A.oil_leak,A.missCost=false,false,1
     A.chaos=false

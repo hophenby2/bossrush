@@ -275,7 +275,8 @@ end
 function BulletBreak_Table:render() drawBreaks(false) end
 local blackBreakRenderer,blackBreakClass
 function BulletBreak_Table:New(x, y, index,source)
-    local black=source and RogueAffixes and RogueAffixes.black_bullets
+    -- 黑白化共用独立消弹层，实际颜色由当前词条的合成参数决定。
+    local black=source and RogueAffixes and (RogueAffixes.black_bullets or RogueAffixes.white_bullets)
         and RogueAffixes.effects.isBullet(source,false,true) or false
     if black and (not blackBreakRenderer or not IsValid(blackBreakRenderer)) then
         blackBreakClass=blackBreakClass or Class(object,{

@@ -19,10 +19,15 @@ function M.draw(seed,filters)
     local status,stages=pool.stageStatus(filters)
     assert(status.valid,status.message)
     local gen=Rand();gen:Seed(seed)
-    local cards,all,remaining={},{},{}
+    local cards,works,remaining={},{},{}
     for _,buckets in ipairs(stages) do for _,bucket in ipairs(buckets) do
-        for _,entry in ipairs(bucket.cards) do all[#all+1]=entry;remaining[entry.key]=true end
+        local work=works[bucket.code]
+        if not work then work={};works[bucket.code]=work end
+        for _,entry in ipairs(bucket.cards) do work[#work+1]=entry;remaining[entry.key]=true end
     end end
+    -- 沿正式作品顺序建表；每张卡先抽作品，卡数和已抽次数都不改变作品权重。
+    local order={}
+    for _,source in ipairs(pool.sources) do if works[source.code] then order[#order+1]=works[source.code] end end
     local function choose(candidates)
         local available={}
         for _,entry in ipairs(candidates) do
@@ -36,27 +41,22 @@ function M.draw(seed,filters)
         if #available>1 and previous then
             for i=#available,1,-1 do if available[i].key==previous.key then table.remove(available,i) end end
         end
-        local works,order={},{}
-        for _,entry in ipairs(available) do
-            if not works[entry.source] then works[entry.source]={};order[#order+1]=entry.source end
-            local list=works[entry.source];list[#list+1]=entry
-        end
-        local list=works[order[gen:Int(1,#order)]]
-        local entry=list[gen:Int(1,#list)]
+        local entry=available[gen:Int(1,#available)]
         remaining[entry.key]=nil
         return entry
     end
     for number,count in ipairs(pool.STAGE_COUNTS) do
         for index=1,count do
             local spell=pool.spellAt(number,index)
+            local work=order[gen:Int(1,#order)]
             local same,other,localAny={},{},{}
-            for _,entry in ipairs(all) do
+            for _,entry in ipairs(work) do
                 if entry.stage==number then
                     localAny[#localAny+1]=entry
                     if entry.spell==spell then same[#same+1]=entry end
                 elseif entry.spell==spell then other[#other+1]=entry end
             end
-            local candidates=#same>0 and same or #other>0 and other or #localAny>0 and localAny or all
+            local candidates=#same>0 and same or #other>0 and other or #localAny>0 and localAny or work
             cards[#cards+1]=choose(candidates)
         end
     end
@@ -114,13 +114,25 @@ function M.nextEndless(run)
         run.overtime_cycle=run.overtime_cycle+1
         local gen=Rand();gen:Seed((run.seed+run.overtime_cycle*130363)%2147483647)
         deck={}
-        while #buckets>0 do
+        local originals={}
+        for i,bucket in ipairs(buckets) do
+            originals[i]={};for j,entry in ipairs(bucket.cards) do originals[i][j]=entry end
+        end
+        for _=1,total do
             local index=gen:Int(1,#buckets)
             local bucket=buckets[index]
-            deck[#deck+1]=table.remove(bucket.cards,gen:Int(1,#bucket.cards))
-            if #bucket.cards==0 then table.remove(buckets,index) end
+            if #bucket.cards==0 then
+                for j,entry in ipairs(originals[index]) do bucket.cards[j]=entry end
+            end
+            if #bucket.cards>1 and previous then
+                -- 在选定作品内避免紧邻重卡，不交换不同作品的抽签结果。
+                local candidates={}
+                for j,entry in ipairs(bucket.cards) do if entry.key~=previous.key then candidates[#candidates+1]=j end end
+                local chosen=candidates[gen:Int(1,#candidates)]
+                deck[#deck+1]=table.remove(bucket.cards,chosen)
+            else deck[#deck+1]=table.remove(bucket.cards,gen:Int(1,#bucket.cards)) end
+            previous=deck[#deck]
         end
-        if #deck>1 and previous and deck[1].cardId==previous.cardId then deck[1],deck[2]=deck[2],deck[1] end
         run.overtime_cards,run.overtime_card_index=deck,0
     end
     run.overtime_card_index=run.overtime_card_index+1

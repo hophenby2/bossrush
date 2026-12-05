@@ -7,7 +7,7 @@ ui.RenderStatusRow=dofile('THlib/UI/status_row.lua')
 ui.NativeHUD=dofile('THlib/UI/native/hud.lua')
 ui.RunHUD=dofile('THlib/UI/run_hud.lua')
 ui.OriginalHUD=dofile('THlib/UI/original_hud.lua')
-ui.version = "2026.12.05.11"
+ui.version = "2026.12.05.12"
 local LoadImage = LoadImage
 LoadTexture("hint", "THlib\\UI\\hint.png", true)
 LoadImage("hint.bonusfail", "hint", 0, 64, 256, 64)
@@ -368,6 +368,8 @@ function lstg_ui:reloadUI()
     SetResourceStatus("global")
     if self.type == 1 then
         LoadImageFromFile("ui_bg", "THlib\\UI\\ui_bg.png")
+        local bgWidth,bgHeight=GetTextureSize('ui_bg')
+        ui.battle_bg_hscale,ui.battle_bg_vscale=960/bgWidth,540/bgHeight
         LoadImageFromFile("menu_bg", "THlib\\UI\\menu_bg.png")
         LoadImageFromFile("sub_menu_bg", "THlib\\UI\\menu_bg_sub.png")
         LoadTexture2("menu_bg_2", "THlib\\UI\\menu_bg2.png")
@@ -405,7 +407,7 @@ function lstg_ui:drawFrame1()
     if ui.NativeHUD.frame() then return end
     if ui.OriginalHUD.frame() then return end
     SetViewMode "ui"
-    Render("ui_bg", 480, 270, 0, 0.5)
+    Render("ui_bg", 480, 270, 0, ui.battle_bg_hscale,ui.battle_bg_vscale)
 
     local t = stage.current_stage.timer
     if not cur_setting.easyrender then

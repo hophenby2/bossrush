@@ -12,6 +12,7 @@ local D=dofile('mod/GAME/th39/catalogue.lua')
 local patternAudio=dofile('mod/GAME/th39/pattern_audio.lua')
 local Mask=dofile('mod/GAME/th39/background_mask.lua')
 local Volume=dofile('mod/GAME/th39/volume_collision.lua')
+local affixVisual=dofile('mod/GAME/th39/affix_visuals.lua')
 local Bindings=dofile('mod/GAME/ports/binding_index.lua')
 local floor,abs,min,max=math.floor,math.abs,math.min,math.max
 local SCALE=2/3
@@ -1129,6 +1130,7 @@ end
 local bindingChildrenMode={__mode='k'}
 local function emitter(spec,c,boundChild)
     local o=copy(spec);o.spec=spec.spec or spec;o.controller=c;o.host=c.host;o.pattern=c.pattern
+    o.affixLaser=spec.kind=='batch' and affixVisual(c.pattern,spec,profile(c.pattern,spec.type)) or false
     o.sourceFdirection=spec.sourceFdirection or spec.fdirection
     o.sourceAdirection=spec.sourceAdirection or spec.sonaspeedd
     -- 深绑定副本只由 step 推进，不再管理下一层 children；保留根发射器的绑定索引即可。

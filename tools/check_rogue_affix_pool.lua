@@ -6,7 +6,7 @@ local negative={
     {'bullet_fast'},{'player_fast','player_slow'},{'hp_more'},{'power_less'},
     {'laser_array','laser_array_2','laser_array_3','laser_array_4'},
     {'poor_visibility','poor_visibility_2','poor_visibility_3'},
-    {'gravity','antigravity'},{'black_bullets'},
+    {'gravity','antigravity'},{'black_bullets','white_bullets'},
     {'fast_only','slow_only'},{'high_fire_1'},{'oil_leak'},
 }
 local calamity={{'slippery'},{'immortal'},{'reverse_x','reverse_y','reverse_xy'},

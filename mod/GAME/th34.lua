@@ -5575,11 +5575,13 @@ function class.th07_cut_bullets(owner, direction, second, difficulty)
     local targets={}
     for slot=1,1024 do
         local b=class.th07_slots and class.th07_slots[slot]
-        local vm=b and b._native_anm
-        local sprite=vm and vm.data.sprites[vm.sprite]
+        -- 弹槽保留已回收的句柄；必须先确认存活，才能读取动画或位置。
         if b and IsValid(b) and b.status~='del' and b.status~='kill' and not b.th07_cut_removed
-            and not b._native_death_effect and sprite and sprite[5]>48
-            and abs(b.y-owner.y)<radius then targets[#targets+1]=b end
+            and not b._native_death_effect then
+            local vm=b._native_anm
+            local sprite=vm and vm.data.sprites[vm.sprite]
+            if sprite and sprite[5]>48 and abs(b.y-owner.y)<radius then targets[#targets+1]=b end
+        end
     end
     local converted, emitted = 0, 0
     for _, b in ipairs(targets) do

@@ -24,7 +24,7 @@ local checks=0
 for _,factor in ipairs({.01,1,1.98,12}) do for _,scale in ipairs({-.5,1,2}) do for count=0,7 do
     local o={img='reimu_bullet_blue',x=3,y=-5,rot=90,hscale=scale,vscale=.75,smear={}}
     for i=1,count do o.smear[i]={x=i*5,y=-i*7,rot=i*37,alpha=i*5} end
-    GameDrops={power=function() return factor end}
+    GameDrops={bulletScale=function() return factor end}
     lstg.AndroidRenderSprite=nil;rows={};changes=0;render(o)
     local original,originalState=rows,state
     assert(changes==count+1)

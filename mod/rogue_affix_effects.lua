@@ -180,6 +180,7 @@ function V.isBullet(o,includeFriendly,includeCancelling)
     -- 原生弹池的壳体在AfterFrame前仍可能留在弹组，但其逻辑弹体已经退役。
     if o._sourcePoolBody and not o.mhj then return false end
     if o.group==GROUP.PLAYER_BULLET and not includeFriendly or A.isLaser(o) or o.asl and o.asl.affixLaser
+        or o.mhj and o.mhj.affixLaser
         or A.isBoss(o) or o.emitter or o.img=='img_void' then return false end
     local controller=o.controller or o.mhj and o.mhj.controller or o.asl and o.asl.c
     if controller and (not includeFriendly and controller.friendly or controller.visual or controller.effectLayer) then return false end
@@ -243,9 +244,9 @@ local function pair(index)
                 o.target=target
             end,
             render=function(o)
-                if not A.black_bullets then return end
+                if not (A.black_bullets or A.white_bullets) then return end
                 if o.enter then PushRenderTarget(o.target);RenderClear(Color(0,0,0,0))
-                else PopRenderTarget(o.target);Titles.canvas(function()PostEffect(fx,o.target,6,'',{{0,0,0,0},{2,0,0,0}},{})end)end
+                else PopRenderTarget(o.target);Titles.canvas(function()PostEffect(fx,o.target,6,'',{{0,0,0,0},{2,A.white_bullets and 1 or 0,0,0}},{})end)end
             end,
         },true)
     end
@@ -263,7 +264,7 @@ local function pair(index)
 end
 function V.beforeDraw()
     V.beforeGiants()
-    if not A.black_bullets then return end
+    if not (A.black_bullets or A.white_bullets) then return end
     resources()
     local bullets,other,levels={}, {},{}
     -- 按真实图层分段捕获，Boss、自机、道具及HUD保持原色与原绘制先后。

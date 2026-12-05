@@ -114,9 +114,14 @@ function square_ef:frame()
 end
 bullets.square_ef = square_ef
 -------------------------------------------------------
-local needle = Class(player_bullet_straight)
+local needle = Class(player_bullet_trail)
 function needle:init(x, y, v, a, dmg)
-    player_bullet_straight.init(self, "reimu_bullet_orange", x, y, v, a, dmg)
+    player_bullet_trail.init(self, "reimu_bullet_orange", x, y, v, a, nil, 900, dmg)
+    self.master=player
+end
+function needle:frame()
+    if IsValid(self.master) then self.target=self.master.target end
+    player_bullet_trail.frame(self)
 end
 function needle:kill()
     New(bullets.needle_ef, self.x, self.y, player_bullet_straight.GetEffectRotation(self))

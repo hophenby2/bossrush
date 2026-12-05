@@ -11,7 +11,7 @@ void main() {
     // Metal转换器把输出改为函数返回值，避免void提前return生成无返回值的MSL。
     vec4 result;
     if(user_data_1.x>1.5){
-        result=vec4(0.0,0.0,0.0,clamp(max(c.r,max(c.g,c.b)),0.0,1.0));
+        result=vec4(vec3(user_data_1.y),clamp(max(c.r,max(c.g,c.b)),0.0,1.0));
     }else if(user_data_1.x<.5){
         result=vec4(c.rgb,1.0);
     }else{

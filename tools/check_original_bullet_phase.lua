@@ -236,4 +236,35 @@ photoLive.th095_despawn_age=3
 photoPool.capture_tag(2,7,90,3);photoPool.fade_tag(7);photoPool.restore_motion()
 check(photoLive._native_anm~=nil and not photoLive.colli,
     '文花帖原生拍摄退场仍持有主弹VM，照常接受回调但不恢复碰撞')
-print('铃仙停弹/淡入、妖梦缓时、白箭头与跨作品动画池检查通过：'..checks)
+-- 妖梦缓时后的切割扫描会遇到上帧已经回收的弹槽，不能先取ANM再查IsValid。
+do
+    local slots,cursor=C.th07_slots,C.th07_slot_cursor
+    local scene=stage.current_stage
+    stage.current_stage={timer=0}
+    C.th07_slots,C.th07_slot_cursor={},1
+    local function add(kind,x,y)
+        local style=visual.native_style(7,kind,kind==10 and ball_huge or ball_small)
+        local o=New(C.TH34_cmdbullet,style,2,x,y,0,0,{type=0})
+        pool[#pool+1]=o
+        return o
+    end
+    local big,edge,small=add(10,2,47.9),add(10,3,48),add(0,4,0)
+    local function unreadable(fields)
+        return setmetatable(fields,{__index=function(_,key) error('invalid lstg object: '..key) end})
+    end
+    C.th07_slots[1000]=unreadable({_live=false})
+    C.th07_slots[1001]=unreadable({_live=true,status='del'})
+    C.th07_slots[1002]=unreadable({_live=true,status='kill'})
+    local cutOwner={x=0,y=0}
+    local count,shots=C.th07_cut_bullets(cutOwner,0,false,3)
+    check(count==1 and shots==25 and not IsValid(big) and IsValid(edge) and IsValid(small),
+        '切割跳过失效和待删除弹槽，保留严格48px范围、尺寸筛选与25发散射')
+    local second,extra=C.th07_cut_bullets(cutOwner,1,true,3)
+    check(second==1 and extra==15 and not IsValid(edge) and IsValid(small),
+        '同帧第二次切割不重复处理退役大玉，180px范围仍生成15发')
+    local repeated,more=C.th07_cut_bullets(cutOwner,0,true,3)
+    check(repeated==0 and more==0,'只有失效弹槽和小弹时切割正常结束')
+    C.th07_slots,C.th07_slot_cursor=slots,cursor
+    stage.current_stage=scene
+end
+print('铃仙停弹/淡入、妖梦缓时/切割、白箭头与跨作品动画池检查通过：'..checks)

@@ -52,7 +52,9 @@ menu.toggle(view,assert(techIndex))
 check(R.savedFilters('affixed').rules.disable_tech and not R.savedFilters('staged').rules.disable_tech,'停用科技选项独立保存')
 menu.toggle(view,techIndex)
 check(not R.savedFilters('affixed').rules.disable_tech,'可重新启用科技强化')
-menu.toggle(view,1)
+local workIndex
+for i,entry in ipairs(menu.entries(view))do if entry.group=='stages' and entry.key=='TH31' then workIndex=i end end
+menu.toggle(view,assert(workIndex))
 check(not R.savedFilters('affixed').stages.TH31 and R.savedFilters('staged').stages.TH31,'筛选与原挑战模式独立')
 filters.stages={TH31=true}
 local seed
