@@ -119,6 +119,7 @@ local function syncBossNames(run,a)
     a.boss_names=run.encounter and RogueBossHUD.entry==run.encounter and RogueBossHUD.names() or {}
 end
 function T.frame(run)
+    if run.suspended then return end
     local a=run.card_title
     if a and not run.preparing and (a.preview or not run.stage_banner) then
         if a.preview then a.reveal_age=a.reveal_age+1 else
@@ -159,7 +160,7 @@ function T.captionStartY(layout)
 end
 function T.nameLayout(run)
     local a=run.card_title
-    if not a or run.stage_banner and not a.preview or run.preparing or run.finished then return end
+    if not a or run.stage_banner and not a.preview or run.preparing or run.finished or run.suspended then return end
     local w=lstg.world
     local presentation=a.preview_rows and T.presentationLayout(a.preview_rows)
     local width=presentation and presentation.width or math.min(screen.width-48,w.scrr-w.scrl-24)
@@ -205,7 +206,7 @@ function T.nameLayout(run)
 end
 function T.bossLayout(run)
     local a=run.card_title
-    if not a or run.preparing or run.finished or run.stage_banner and not a.preview then return end
+    if not a or run.preparing or run.finished or run.suspended or run.stage_banner and not a.preview then return end
     syncBossNames(run,a)
     local names=a.boss_names or {}
     if #names==0 then return end
@@ -234,6 +235,7 @@ function T.bossLayout(run)
     return rows
 end
 function T.render(run)
+    if run.suspended then return end
     local rows=T.nameLayout(run)
     if run.preparing or run.finished then return end
     T.battleCanvas(function()

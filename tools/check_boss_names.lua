@@ -24,7 +24,7 @@ print('PASS 春雪 '..count..' 张卡按演员署名，四面角色切换、永�
 -- 共用左上角取实例或原作HUD的显示名，不依赖引擎实例继承自定义类字段。
 local N=dofile('THlib/enemy/boss_names.lua')
 IsValid=function(o)return o and o.live end
-local function names(b)return table.concat(N.actor(b),'|')end
+local function names(b)b.live=true;return table.concat(N.actor(b),'|')end
 assert(names({theis_port_object=true,ui={name='Emitsu'},class={name='不能读取的类名'}})=='神光月绘光','祈华梦姓名图对应文字遗漏')
 assert(names({name='博丽灵梦',ui={name='旧称'}})=='博丽灵梦','运行中角色名被旧HUD名覆盖')
 assert(names({theis_port_object=true,name='  ',ui={name='Emitsu'}})=='神光月绘光','空白实例名遮住有效HUD名')
@@ -46,6 +46,11 @@ assert(#N.entry({level=39,index=1})==0,'预告使用了不等于左上角的注�
 _sc_pr_table[39][1].sc_group[1].card.boss_names={'甲 / 乙','甲'}
 assert(table.concat(N.entry({level=39,index=1}),'|')=='甲|乙','明确登记的多人预告未分行去重')
 print('PASS 共用Boss姓名：原作HUD/实例名、双人覆盖名单、隐藏主控/身体及空名')
+local invalid=setmetatable({},{__index=function(_,key)error('访问了已回收Boss的字段：'..key)end})
+local valid=IsValid
+IsValid=function(o)if o==invalid then return false end;return valid(o)end
+assert(#N.actor(invalid)==0 and #N.actor(nil)==0,'已回收Boss仍进入姓名读取')
+print('PASS 返回标题后失效Boss不再读取任何引擎字段')
 
 -- 正式卡片从集中名单表预告；不需要创建Boss，空道中名单也不能被备用类名填上。
 _sc_pr_table[29]={{sc_group={{boss={name='占位主控'},card={card_id=470}}}},

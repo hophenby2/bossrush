@@ -109,6 +109,9 @@ local played=scoredata.rogue_affixed.played
 local getOrder=ext.GetPauseMenuOrder
 ext.GetPauseMenuOrder=function()return '返回标题菜单'end
 scene:frame();ext.GetPauseMenuOrder=getOrder
+check(run.suspended and run.card_title==nil and run.stage_banner==nil and #run.banner_queue==0
+    and run.special_intro==nil and #RogueBossHUD.current==0 and #RogueBossHUD.headers==0,
+    '主动返回标题必须在释放Boss前清除报幕和HUD')
 local result=enterScene()
 check(result==stage.stages.menu and not stage.next_stage and C.available()and C.hasPending(),
     '主动返回标题保留未读存档，不弹结算')

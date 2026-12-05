@@ -44,6 +44,8 @@ local function appendActor(out,seen,b,level)
     end
 end
 function N.actor(b,level)
+    -- 切场景可能先释放引擎对象、再绘制最后一帧；失效对象不能读取任何字段。
+    if not b or not IsValid(b) then return {} end
     if b.__death_names and b.is_exploding then return b.__death_names end
     local out,seen={},{}
     local bodies=actors(b)

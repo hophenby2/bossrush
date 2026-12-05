@@ -6,9 +6,18 @@ local min,max=math.min,math.max
 function H.enabled()
     local scene=stage.current_stage
     local run=lstg.var.rogue_run
-    return scene and (scene.stage_name=='RogueTen@RogueTen' or scene.stage_name=='RogueTwo@RogueTwo' or scene.stage_name=='RogueAffixed@RogueAffixed') and run and not run.finished
+    return scene and (scene.stage_name=='RogueTen@RogueTen' or scene.stage_name=='RogueTwo@RogueTwo' or scene.stage_name=='RogueAffixed@RogueAffixed') and run and not run.finished and not run.suspended
 end
 function H.reset() H.pointers,H.rings,H.current,H.entry={},{},{},nil end
+function H.clear()
+    -- 整场退出不再播放卡名退场；组件和载体必须在战斗对象释放前一并回收。
+    for _,list in ipairs({H.headers or {},H.retired}) do for _,h in ipairs(list) do
+        if IsValid(h.name) then object.RawDel(h.name) end
+        if IsValid(h.carrier) then object.RawDel(h.carrier) end
+    end end
+    H.headers,H.retired,H.headerTitle,H.headerTick={},{},nil,nil
+    H.reset()
+end
 local function collect()
     local run=lstg.var.rogue_run
     local entry=run.encounter
@@ -84,7 +93,7 @@ function H.updateHeaders(run,advance)
             table.remove(H.retired,i)
         end
     end
-    local title=run and not run.finished and not run.preparing and run.card_title
+    local title=run and not run.finished and not run.suspended and not run.preparing and run.card_title
     if not title then clearHeaders();return end
     if H.headerTitle~=title then
         clearHeaders();H.headerTitle=title
@@ -177,13 +186,21 @@ local function synchronize(advance)
 end
 function H.names()
     local out,seen={},{}
-    for _,row in ipairs(H.current) do Names.append(out,seen,Names.actor(row.boss,H.entry and H.entry.level)) end
+    for _,row in ipairs(H.current) do if IsValid(row.boss) then
+        Names.append(out,seen,Names.actor(row.boss,H.entry and H.entry.level))
+    end end
     return out
 end
 function H.frame() synchronize(true) end
 function H.prepareRender()
-    if H.enabled() and (#H.current==0 or H.entry~=lstg.var.rogue_run.encounter) then
+    if not H.enabled() then H.clear();return end
+    local stale=#H.current==0 or H.entry~=lstg.var.rogue_run.encounter
+    if not stale then for _,row in ipairs(H.current) do
+        if not IsValid(row.boss) then stale=true;break end
+    end end
+    if stale then
         -- 首卡/异步入场可先有Boss再有HUD逻辑帧；绘制前补齐数据，不推进闪烁动画。
+        -- 回收也可能发生在两次HUD逻辑帧之间，不能继续使用已销毁的Boss引用。
         synchronize(false)
     end
 end

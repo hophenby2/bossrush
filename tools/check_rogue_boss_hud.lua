@@ -107,3 +107,39 @@ assert(renderedNames()=='藤原妹红|上白泽慧音','双人原作名单没有
 b.ui_names,b.ui.name=nil,''
 assert(renderedNames()=='','无名Boss仍绘制了注册名、卡片名或上一场姓名')
 print('PASS 正式报幕/左上角绘制提交一致：祈华梦HUD名、双人组与空名字')
+
+-- 模拟原生对象：回收后任意字段访问都会抛错，只有 IsValid 可以安全查询。
+local alive=true
+local state={hp=100,maxhp=100,x=0,y=60,name='退出测试Boss',timer=60,
+    current_card={phase_kind='boss'},is_combat=true,ui={countdown=30}}
+local released=setmetatable({},{__index=function(_,key)
+    assert(alive,'访问已销毁Boss：'..key);return state[key]
+end})
+local valid=IsValid
+IsValid=function(o)if o==released then return alive end;return valid(o)end
+run.encounter={level=37,kind='boss',title='退出测试'};boss_group={released}
+H.reset();H.prepareRender();T.announce(run,run.encounter);run.card_title.age=6
+assert(H.names()[1]=='退出测试Boss' and #H.current==1,'回收测试未建立真实HUD引用')
+alive=false
+assert(#H.names()==0,'姓名接口没有排除本帧被删除的Boss')
+T.render(run)
+assert(#H.current==0 and not next(H.rings) and not next(H.pointers),'绘制前没有剔除已回收Boss的HUD快照')
+assert(#run.card_title.boss_names==0,'报幕仍保存已回收Boss的名字')
+
+-- 返回标题前仍处于战斗场景，清理也必须立即生效；整场退出不留退场组件。
+local active=assert(H.headers[1])
+local retiring={name={live=true},carrier={live=true},retired=true}
+H.retired[#H.retired+1]=retiring
+run.suspended=true
+H.prepareRender()
+assert(not H.enabled() and #H.current==0 and H.entry==nil,'挂起期间HUD仍视为战斗中')
+assert(#H.headers==0 and #H.retired==0 and H.headerTitle==nil,'返回标题残留报幕组件')
+assert(not IsValid(active.name) and not IsValid(active.carrier)
+    and not IsValid(retiring.name) and not IsValid(retiring.carrier),'返回标题未回收当前和退场中的卡名载体')
+local beforeAge=run.card_title.age
+T.frame(run);T.render(run);H.clear()
+assert(not T.nameLayout(run) and not T.bossLayout(run) and run.card_title.age==beforeAge
+    and #H.headers==0,'返回标题的最后一帧又创建或推进报幕')
+run.suspended=nil;alive=true
+H.prepareRender();assert(#H.current==1 and H.names()[1]=='退出测试Boss','重新入场未重建HUD')
+print('PASS 返回标题：回收后姓名/报幕绘制安全，当前及退场组件清理、最后一帧抑制和重新入场')

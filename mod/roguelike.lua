@@ -202,6 +202,8 @@ function R.suspend(self,saveReplay)
     local run=lstg.var.rogue_run
     run.suspended=true
     staged.clearChoice(run);affixes.clear(run)
+    run.stage_banner,run.banner_queue,run.card_title,run.special_intro=nil,{},nil,nil
+    RogueBossHUD.clear()
     encounter.stop(self);rogueMusic.stop(self)
     stage.group.ReturnToTitle(saveReplay==true,0)
 end
@@ -215,6 +217,7 @@ function R.finish(self,won,reason)
     staged.clearChoice(run)
     affixes.clear(run)
     run.stage_banner,run.banner_queue,run.card_title,run.special_intro=nil,{},nil,nil
+    RogueBossHUD.clear()
     encounter.stop(self)
     -- 六面已经通关后，无尽挑战耗尽生命仍按胜利结算。
     run.won=run.cleared==true or (not run.endless and won and misses()<R.missLimit(run))
@@ -520,6 +523,7 @@ local function register(variant,config)
     function battle:del()
         staged.clearChoice(lstg.var.rogue_run)
         affixes.clear(lstg.var.rogue_run)
+        RogueBossHUD.clear()
         encounter.stop(self)
         encounter.release()
         rogueMusic.stop(self)
