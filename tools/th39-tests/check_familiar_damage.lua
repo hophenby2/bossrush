@@ -42,6 +42,7 @@ local function familiar(host,config)
     local c=R.controller(host,'243',false,{[1]=config})
     local s={controller=c,pattern=c.pattern,fx=481,fy=400,type=148}
     local o=New(R.classes.familiar,s,1,config);o.colli=true
+    o.native_actor_collision.noDamage=false
     return o
 end
 local function mode(kind)
@@ -71,6 +72,10 @@ for _,kind in ipairs({'practice','disabled','enhanced'})do
     before=host.hp;Damage(independent,40);near(host.hp,before,'独立使魔不能转伤')
     local protected=familiar(host,{15,1000});protected.protect=true
     before=host.hp;Damage(protected,40);near(host.hp,before,'使魔受保护时不转伤')
+    local masked=familiar(host,{15,1000});masked.native_actor_collision.noDamage=true
+    before=host.hp;Damage(masked,40)
+    near(masked.hp,1000,'出生保护或中心被遮罩时不受直接伤害')
+    near(host.hp,before,'不可受弹时也不能转伤')
     host.dmg_factor=0;before=host.hp;Damage(f,40);near(host.hp,before,'本体无敌时仍不可受伤')
     host.dmg_factor=1;RogueAffixes.bossRate=0
     Damage(f,40);near(host.hp,before,'不死Boss仍不受转伤')
@@ -103,6 +108,10 @@ local list=B.CS.env.FamiliarManager.Instance.Familiars
 local first,other=list[0],list[1]
 check(first.object==f and first.LikeEnemy and not first.Independent,'LikeEnemy与Independent按导出字符串解析')
 check(first.Master.object==host,'原机体使魔Master指向真实原主人')
+f.native_actor_collision.noDamage=true
+check(first:IsInWudi() and not first:IsTarget(),'原机体追踪与受弹过滤都遵守使魔独立无敌状态')
+f.native_actor_collision.noDamage=false
+check(not first:IsInWudi() and first:IsTarget(),'无敌解除后恢复原机体追踪目标')
 first:DecreasingHp(20,true,true);near(host.hp,9990,'原机体普通弹半伤转交')
 other:DecreasingHp(40,true,true);near(host.hp,9978,'多个使魔共享同一帧22点上限')
 first.Master:DecreasingHp(40,true,false);near(host.hp,9978,'直击本体也共享同一上限')

@@ -382,6 +382,8 @@ end
 ---帧逻辑事件
 function system:frame()
     local p = self.player
+    -- 原作实体阻挡需要本逻辑帧移动前的位置，不能用 Boss 的更新顺序推算。
+    p.__collision_previous_x,p.__collision_previous_y=p.x,p.y
     if not IsValid(p.grazer) then
         p.grazer = New(grazer, p)
     end
@@ -445,6 +447,7 @@ end
 function system:colli(other)
     local p = self.player
     if PlayerRespawn.locked(p) then return end
+    if NativeActorCollision and not NativeActorCollision.contact(p,other) then return end
     local active=p.death==0 or p.protect>0 and (p.death<50 or p.death>90)
     if active and not p.dialog and not lstg.var.ON_astral then
         if p.protect == 0 and not cheat then

@@ -3,6 +3,45 @@ local M={}
 local function hasMask(o)
     return o.active and o.maskOn and o.maskType and o.maskType>0 and o.halfw>0 and o.halfh>0
 end
+-- Barrage.CoverMasked：前八个跨层互斥遮罩在先，同层遮罩在后。
+-- 每个控制器逻辑帧只收集一次，避免每只使魔反复遍历全部发射器。
+function M.masked(c,layer,x,y)
+    local sources=c.familiarMasks
+    if not sources then sources={};c.familiarMasks=sources end
+    if c.familiarMaskTime~=c.time then
+        local n=0
+        for _,o in ipairs(c.emitters) do if o.kind=='cover' then
+            if not o.Deepbind and hasMask(o) then n=n+1;sources[n]=o end
+            if o.Deepbind then for source,child in pairs(o.children) do
+                if hasMask(child) and child.bound_source and (c.visual and source.alive or not c.visual and IsValid(source)) then
+                    n=n+1;sources[n]=child
+                end
+            end end
+        end end
+        for i=#sources,n+1,-1 do sources[i]=nil end
+        c.familiarMaskTime=c.time
+    end
+    local value,count=1,0
+    for pass=1,2 do for _,o in ipairs(sources) do
+        local same=o.parentid==layer
+        if count<8 and (pass==1 and not same and o.maskMutex or pass==2 and same) then
+            local kind=same and o.maskType or o.maskType==1 and 2 or 1
+            if count==0 then value=kind==1 and 0 or 1 end
+            count=count+1
+            local dx,dy=x-o.x-c.offsetx,y-o.y-c.offsety
+            local inside
+            if o.Circle then inside=(dx/o.halfw)^2+(dy/o.halfh)^2<1
+            else
+                local ca,sa=cos(o.degree or 0),sin(o.degree or 0)
+                local rx,ry=dx*ca+dy*sa,dy*ca-dx*sa
+                inside=math.abs(rx)<o.halfw and math.abs(ry)<o.halfh
+            end
+            if kind==1 then if inside then value=value+1 end
+            elseif inside then value=0 end
+        end
+    end end
+    return value==0
+end
 local function figure(c,o,project,dx,dy)
     local x,y=project(o.x+c.offsetx,o.y+c.offsety)
     x,y=x+(dx or 0),y+(dy or 0)

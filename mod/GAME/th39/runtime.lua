@@ -11,6 +11,7 @@ local R={patterns={},classes={},assets={},objects=setmetatable(allocateTable(0,S
 local D=dofile('mod/GAME/th39/catalogue.lua')
 local patternAudio=dofile('mod/GAME/th39/pattern_audio.lua')
 local Mask=dofile('mod/GAME/th39/background_mask.lua')
+local Volume=dofile('mod/GAME/th39/volume_collision.lua')
 local Bindings=dofile('mod/GAME/ports/binding_index.lua')
 local floor,abs,min,max=math.floor,math.abs,math.min,math.max
 local SCALE=2/3
@@ -605,6 +606,7 @@ local function projected(b)
             s.sourceDrawLayer,s.sourceDrawBlend,s.sourceDrawReverse=sourceLayer,blend,reverse
         end
     end
+    return p
 end
 local function clean(b)
     teammateBarrier.remove(b)
@@ -721,6 +723,35 @@ function R.checkSweep(b)
     end
     return false
 end
+-- Barrage.VolumeJudge 独立于圆形弹判定；石碑等实体的 pdr 为 0。
+function R.checkVolume(b,p)
+    local s=b.mhj;local c=s.controller;local target=player
+    if c.friendly or c.effectLayer or s.dis or s.alpha<=99 or s.age<=(s.Mist and 15 or 0)
+            or not valid(target) or target.hit or (target.death or 0)>0 then return false end
+    local px,py=R.player()
+    if Mask.masked(c,s.layerid,px,py) then return false end
+    local bx,by=px,py
+    if target.__collision_previous_x~=nil then
+        bx,by=target.__collision_previous_x/SCALE+481,360-target.__collision_previous_y/SCALE
+    end
+    local heading=s.Withspeedd and math.deg(math.atan2(s.my or 0,s.mx or 0)) or s.head or 0
+    local hit,x,y=Volume.judge(p,s,bx,by,px,py,heading+90)
+    if x~=px or y~=py then
+        target.x,target.y=projectBullet(x,y)
+        if c.sweepPlayer==target then c.sweepX,c.sweepY=x,y end
+        local character=target.mhj_source and target.mhj_source.character
+        if character then character.body.position.X,character.body.position.Y=x-145,y end
+        if AndroidInput and AndroidInput.rebaseMovementTarget then AndroidInput.rebaseMovementTarget(target) end
+        -- 原作实体把自机挤出移动范围时同样算命中。
+        if target.native_level==37 then hit=hit or x<208 or x>754 or y<39 or y>686
+        else
+            local w=lstg.world
+            hit=hit or target.x<w.pl+8 or target.x>w.pr-8 or target.y<w.pb+16 or target.y>w.pt-32
+        end
+    end
+    if hit then target.class.colli(target,b) end
+    return hit
+end
 R.classes.projectile=Class(bullet,{
     init=function(b,s)
         -- 不经过通用雾化类；CrazyStorm自己有15帧出生与事件时钟。
@@ -748,7 +779,8 @@ R.classes.projectile=Class(bullet,{
             local p=profile(s.pattern,s.type)
             if p and p[7]>0 and teammateBarrier.intercept(s) then Del(b) end
         end
-        projected(b)
+        local p=projected(b)
+        if p and (p[13] or 0)>0 and (p[14] or 0)>0 then R.checkVolume(b,p) end
         if not s.controller.visual and not s.controller.friendly then
             if RogueAffixes and RogueAffixes.chaos then RogueAffixes.deferChaosSweep(b,R.checkSweep)
             else R.checkSweep(b) end
@@ -970,12 +1002,15 @@ local familiarBase=dofile('mod/GAME/th39/familiar_damage.lua')(R)
 R.classes.familiar=Class(familiarBase,{
     init=function(b,s,slot,config)
         enemybase.init(b,config[2]);b.mhj=s;s.familiar=slot;s.familiarConfig=config
+        -- 原作保护作为轨迹载体的 Barrage；使魔自身仍通过 Familiar 接受伤害。
+        s.Invincible=true
         s.is_projectile=true;b.bound=false;b.vx,b.vy=0,0;b.layer=LAYER.ENEMY
         s.age=0;R.objects[b]=true;s.controller.bullets[b]=s;s.controller.familiars[slot]=b
         b.x,b.y=projectBullet(s.fx,s.fy);b.colli=false
         local p=D.enemyTypes[config[1]]
         local collision=NativeActorCollision or dofile('THlib/native_actor_collision.lua')
-        collision.bind(b,p[14]/2*SCALE,p[15]/2*SCALE,'box',p[14]/7*SCALE,p[15]/7*SCALE,'ellipse',true).noContact=true
+        local bounds=collision.bind(b,p[14]/2*SCALE,p[15]/2*SCALE,'box',p[14]/7*SCALE,p[15]/7*SCALE,'ellipse',true)
+        bounds.noContact,bounds.noDamage=true,true
     end,
     frame=function(b)
         local s=b.mhj
@@ -987,9 +1022,14 @@ R.classes.familiar=Class(familiarBase,{
         end
         local t=s.age-(s.Mist and 15 or 0)
         b.x,b.y=projectBullet(s.fx,s.fy);b.vx,b.vy=0,0
-        local collidable=s.age>=20 and t>0 and (s.alpha or 100)>99
+        -- Familiar 有独立的出生缩放和判定，不能读取透明轨迹弹的 alpha。
+        local collidable=s.age>=20 and t>0
+        local bounds=b.native_actor_collision
+        bounds.noContact=s.age<=60
+        bounds.noDamage=not collidable or Mask.masked(s.controller,s.layerid,s.previousX,s.previousY)
+        -- 宿主自机也遵守原作前 60 帧无体术，期间仍可正常射击使魔。
+        b.group=bounds.noContact and GROUP.NONTJT or GROUP.ENEMY
         b.colli=collidable
-        b.native_actor_collision.noContact=s.age<=60
         SetAttr(b,'colli',collidable)
     end,
     render=function(b) fairySprite(b,D.enemyTypes[b.mhj.familiarConfig[1]],b.mhj.age) end,
@@ -1265,6 +1305,7 @@ function R.tick(c)
     if c.closed then return end
     local reserved=#stateReserve
     c.time=c.time+1;c.statusFrame=c.statusFrame+1
+    c.familiarMaskTime=nil
     if c.time>c.pattern.total then c.time=1;reset(c) end
     local t=c.time;local center=c.center
     if c.pattern.globalEvents then c.pattern.globalEvents(c,t,R) end

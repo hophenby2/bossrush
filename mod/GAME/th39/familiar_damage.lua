@@ -15,6 +15,7 @@ return function(R)
     end
     return Class(enemy,{
         take_damage=function(o,amount,transfer)
+            if o.native_actor_collision and o.native_actor_collision.noDamage then return end
             if o.protect or RogueAffixes and RogueAffixes.invulnerable(o) then return end
             enemy.take_damage(o,amount)
             if transfer==nil then transfer=o._mhj_familiar_transfer~=false end

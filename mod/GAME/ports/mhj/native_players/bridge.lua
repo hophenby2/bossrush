@@ -133,7 +133,7 @@ local function target(o)
         w.GetPos=function() return pos(o) end
         w.IsTarget=function() return valid(o) and o.colli and not (o.native_actor_collision and o.native_actor_collision.noDamage) end
         w.IsDead=function() return not valid(o) or o.hp<=0 end
-        w.IsInWudi=function() return not valid(o) or not o.colli end
+        w.IsInWudi=function() return not valid(o) or not o.colli or o.native_actor_collision and o.native_actor_collision.noDamage or false end
         w.DecreasingHp=function(_,power,smallItem,transfer) if valid(o) then damage(o,power,true,transfer) end end
         w.JudgeRay=function(_,start,dir,damage) return rayHit(o,start,dir,night and nil or damage) end
         w.Judge=function(_,p,power,extend)

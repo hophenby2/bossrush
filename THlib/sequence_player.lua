@@ -446,6 +446,7 @@ class.player=Class(player_class,{
         options(p)
     end,
     frame=function(p)
+        p.__collision_previous_x,p.__collision_previous_y=p.x,p.y
         if not P.enabled() then return end
         if p.original_skip_frame then p.original_skip_frame=nil;return end
         P.flushDamage();task.Do(p)
