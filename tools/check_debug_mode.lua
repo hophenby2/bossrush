@@ -5,10 +5,16 @@ GetKeyState=function() return down end
 GetLastKey=function() return last end
 PlaySound=function() end
 local title={alpha=1,locked=false,on_debug_unlocked=function() unlocked=unlocked+1 end}
+for _,platform in ipairs({'Windows','Android','macOS'}) do
+    AndroidPlatform=platform~='Windows' and {} or nil
+    BossRushDesktop=platform=='macOS'
+    assert(not dofile('THlib/UI/debug_mode.lua').enabled,platform..'默认调试开关必须关闭')
+end
+AndroidPlatform,BossRushDesktop=nil,nil
 local function fresh()
     down,last=false,0
-    local d=dofile('THlib/UI/debug_mode.lua');assert(d.enabled,'调试模式应默认开启')
-    d.enabled=false;d.bind(title);return d
+    local d=dofile('THlib/UI/debug_mode.lua');assert(not d.enabled,'调试模式应默认关闭')
+    d.bind(title);return d
 end
 local function frame(d,key,held)
     last,down=key or 0,held or false;d.frame(title)

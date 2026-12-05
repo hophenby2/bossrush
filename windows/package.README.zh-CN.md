@@ -11,3 +11,5 @@ DAT是UTF-8文件名、Deflate压缩、ZipCrypto加密的ZIP，密码为 `9961`�
 安卓发行版默认不包含性能探针、画面检查和旧编辑器素材；开发诊断另用 `--include-diagnostics`。当前关闭的联网与存档同步资源不入包，若重新启用 `GameFeatures.coop/saveSync`，需同步恢复对应资源白名单。
 
 验证命令：`python tools/check_windows_package.py windows/dist/<文件名>.zip`，检查外层结构、加密、正确/错误密码、CRC、文件完整性、同档媒体及字体依赖。实际引擎检查必须在只有DAT和必要外部文件的独立目录运行，不允许从源码目录回退读取缺失资源。
+
+加载对比使用 `tools/benchmark_windows_archives.py <发行包> --work-dir <独立目录> --output <报告路径> --runs 5`。工具从同一批媒体生成加密/未加密ZIP，核对成员CRC、大小、压缩方法及加密头长度差；两份包均应用当前的默认调试开关。每次使用新进程和独立玩家目录，先预热文件缓存，再交替测量。报告分别记录挂载、脚本初始化、资源准备及主菜单首帧，不能把热缓存结果当作磁盘冷缓存结果。
