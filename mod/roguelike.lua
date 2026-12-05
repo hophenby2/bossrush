@@ -153,6 +153,13 @@ function R.start(variant,filters,restored)
         scoredata[config.record..'_filters']=R.copyFilters(options,variant)
         scoredata[config.record..'_survival_configured']=true
     end
+    -- 续玩直接从标题进入，必须同时停止已播放的菜单曲和尚未执行的切歌协程。
+    local menu=rawget(_G,'menu_music')
+    if stage.current_stage and stage.current_stage.is_menu and menu and IsValid(menu) then
+        menu.locked=true
+        if ext.MusicChange then ext.MusicChange:stop() end
+        scoredata.music_bar_time=menu.music_timer
+    end
     StopMusic('SCORE')
     lstg.var.current_system=''
     stage.group.Start(stage.groups[config.name])

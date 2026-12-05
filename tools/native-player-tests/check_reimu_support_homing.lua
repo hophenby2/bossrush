@@ -29,6 +29,8 @@ function New(cls,...)
     local o={class=cls};cls.init(o,...);shots[#shots+1]=o;return o
 end
 lstg={var={man=0}}
+AfterFrame=noop
+dofile('THlib/anm/original.lua')
 dofile('THlib/player/reimu/reimu.lua')
 local left={x=-150,y=200,colli=true,damage=noop}
 local right={x=150,y=200,colli=true,damage=noop}
@@ -52,4 +54,12 @@ for i=3,6 do local o=shots[i]
     before=o.rot;reimu_player.bullets.needle.frame(o);assert(o.rot==before,'无目标时应保持当前飞行方向')
     left.live,right.live=true,true;enemies={left,ghost};player_class.findtarget(player)
 end
-print('灵梦主炮参数、四子机诱导、失效目标重选及无目标飞行检查通过')
+shots={};player.timer,lstg.var.man=8,80
+reimu_player.shoot(player)
+assert(#shots==10,'高火力主炮、子机或追加诱导弹数量改变')
+for i=7,10 do
+    local o=shots[i]
+    assert(o.class==reimu_player.bullets.trail and o.v==15 and o.dmg==.65,'追加诱导弹速度或伤害改变')
+    assert(o.reimu_vm.sprite==29,'追加诱导弹没有使用同一风神录A动画')
+end
+print('灵梦主炮、四子机及高火力追加弹参数、诱导和失效目标重选检查通过')

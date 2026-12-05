@@ -1,0 +1,55 @@
+-- 项目灵梦保留四子机及原伤害，只复用风神录A型满火力位置、跟随和诱导札ANM。
+local M={}
+local shot=dofile('mod/GAME/original/players/10.lua').pl00a
+local function animation(id,pooled)
+    local A=OriginalANM
+    local data=A.load(10,'pl00')
+    local new=pooled and A.new_pooled or A.new
+    return new(10,'pl00',assert(data.ids[id]))
+end
+function M.prepare()
+    local A=OriginalANM
+    local pool=GetResourceStatus();SetResourceStatus('global')
+    -- 诱导札为SHT animation2+5，命中特效为hit3+5；提前加载实际会用的精灵。
+    for _,id in ipairs({7,8})do
+        local vm=animation(id,false)
+        for _=1,32 do
+            if vm.finished then break end
+            A.sprite_resource(vm);A.step(vm,1)
+        end
+    end
+    SetResourceStatus(pool)
+end
+if LoadRes then LoadRes[#LoadRes+1]=M.prepare end
+local function trunc(v) return v<0 and math.ceil(v) or math.floor(v) end
+function M.updateSupport(p)
+    local base=p.__slow_flag and 16 or 6
+    for i=1,4 do
+        local offset=shot.options[base+i]
+        local tx,ty=p.x+offset[1],p.y-offset[2]
+        if p.splock then tx,ty=p.x,p.y end
+        local v=p.sp[i]
+        if p._reimu_support_started then
+            -- TH10每帧追踪差值的0.3，并以百分之一像素向零截断。
+            local dx,dy=trunc((tx-v[1])*30)/100,trunc((ty-v[2])*30)/100
+            if dx~=0 or dy~=0 then tx,ty=v[1]+dx,v[2]+dy end
+        end
+        v[1],v[2]=tx,ty
+    end
+    p._reimu_support_started=true
+end
+function M.init(p)
+    p._reimu_support_started=nil
+    M.updateSupport(p)
+end
+function M.newShot(o,hit) o.reimu_vm=animation(hit and 8 or 7,true) end
+function M.step(o) OriginalANM.step(o.reimu_vm,1) end
+function M.render(o)
+    local scale=GameDrops and GameDrops.bulletScale(o) or 1
+    local vm=o.reimu_vm
+    OriginalANM.draw(vm,o.x,o.y,0,(o.hscale or 1)*scale,(o.vscale or 1)*scale,1,nil,nil,vm.follow and o.rot or nil)
+end
+function M.release(o)
+    if o.reimu_vm then OriginalANM.release(o.reimu_vm);o.reimu_vm=nil end
+end
+return M

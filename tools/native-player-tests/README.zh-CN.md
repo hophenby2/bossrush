@@ -236,3 +236,9 @@ python3 tools/native-player-tests/native_practice_options.py --restore --out /tm
 键盘事件、普通移动、触屏直接移动及“锁定期间仍可拖动”的补偿路径共用此锁；活动触点每帧重设到自动移动后的位置，解锁时不追赶旧目标。决死成功、自动雷及雪莲华只破结界均不进入这套状态。续关显式清除旧状态。
 
 `luajit tools/native-player-tests/check_respawn.lua`覆盖正式普通miss、键盘/触屏输入、TH10路径、六作死亡时钟、结界例外及Like Dreamer原作结算；`check_deathbomb.lua`保留决死边界检查。`tools/check_multi_boss_rings.lua`和`tools/check_boss_death.lua`检查死亡演出期间全部血圈隐藏、存活Boss恢复，以及多Boss演出/停火时序。这些是Lua逻辑与绘制提交检查，不代表Android原生实测。
+
+### 项目灵梦的风神录A型显示
+
+`THlib/player/reimu/th10_style.lua`读取已导出的`players/10.lua`中`pl00a`的满火力四子机位置，沿原桥的0.3跟随及百分之一像素截断更新高速/低速队形。普通子机弹与高火力追加诱导弹共用`10/pl00`的原作ANM7、命中ANM8；预载实际精灵，运行时动画状态进入共用VM池。主炮、四子机数量、两类诱导弹的发弹间隔与伤害保持原配置。
+
+`check_reimu_th10_style.lua`对照现有TH10原作机体桥的480帧、1920个子机位置点，并检查真实精灵、30帧命中特效和回收；`check_reimu_support_homing.lua`检查主炮、普通弹与高火力追加弹的原参数和重新索敌；`check_reimu_trail_render.lua`检查两类弹的ANM绘制入口、强化缩放及伤害字段只读。检查命令均为`luajit tools/native-player-tests/<脚本名>`。

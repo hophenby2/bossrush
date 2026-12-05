@@ -24,9 +24,9 @@ do
     LoadPS('reimu_bullet_ef', 'THlib\\player\\reimu\\reimu_bullet_ef.psi', 'reimu_bullet_ef_img')
     -----------------------------------------
 end
-local cos, sin = cos, sin
-local max = max
 local New = New
+local Style=dofile('THlib/player/reimu/th10_style.lua')
+reimu_player.updateSupport=Style.updateSupport
 
 function reimu_player:init()
     player_class.init(self)
@@ -39,6 +39,7 @@ function reimu_player:init()
         self.imgs[i] = 'reimu_player' .. i
     end
     self.support_sign = 1
+    Style.init(self)
 end
 function reimu_player:shoot()
     --self.nextshoot = 4
@@ -118,36 +119,48 @@ local needle = Class(player_bullet_trail)
 function needle:init(x, y, v, a, dmg)
     player_bullet_trail.init(self, "reimu_bullet_orange", x, y, v, a, nil, 900, dmg)
     self.master=player
+    Style.newShot(self,false)
 end
 function needle:frame()
     if IsValid(self.master) then self.target=self.master.target end
     player_bullet_trail.frame(self)
+    Style.step(self)
+end
+function needle:render()
+    Style.render(self)
+end
+function needle:del()
+    Style.release(self)
 end
 function needle:kill()
-    New(bullets.needle_ef, self.x, self.y, player_bullet_straight.GetEffectRotation(self))
+    Style.release(self)
+    local effect=New(bullets.needle_ef, self.x, self.y, player_bullet_straight.GetEffectRotation(self))
+    if GameDrops then GameDrops.inheritShot(effect,self) end
 end
 bullets.needle = needle
 -------------------------------------------------------
 local needle_ef = Class(object)
 function needle_ef:init(x, y, rot)
-    self.x = x
-    self.y = y + 32
-    self.img = 'reimu_bullet_orange_ef'
+    self.x,self.y=x,y
     self.layer = LAYER.PLAYER_BULLET + 50
     self.group = GROUP.GHOST
-    self.hscale = 1.5
     self.rot = rot
+    self.bound=false
+    Style.newShot(self,true)
 end
 function needle_ef:frame()
-    self.hscale = self.hscale + 0.4
-    if self.timer > 15 then
+    Style.step(self)
+    if self.reimu_vm.finished then
         object.RawDel(self)
     end
 end
 function needle_ef:render()
-    SetImageState(self.img, 'mul+add', 70 - 70 * self.timer / 16, 255, 255, 255)
-    DefaultRenderFunc(self)
+    Style.render(self)
 end
+function needle_ef:del()
+    Style.release(self)
+end
+needle_ef.kill=needle_ef.del
 bullets.needle_ef = needle_ef
 
 -------------------------------------------------------
@@ -155,7 +168,7 @@ local trail = Class(player_bullet_trail)
 function trail:init(x, y, v, angle, Trail, dmg)
     player_bullet_trail.init(self, "reimu_bullet_blue", x, y, v, angle, nil, Trail, dmg)
     self.master = player
-    self.smear = {}
+    Style.newShot(self,false)
 end
 function trail:frame()
     if not IsValid(self.master) then
@@ -164,73 +177,13 @@ function trail:frame()
     end
     self.target = self.master.target
     player_bullet_trail.frame(self)
-    table.insert(self.smear, { x = self.x, y = self.y, rot = self.rot, alpha = 40 })
-    local s
-    for i = #self.smear, 1, -1 do
-        s = self.smear[i]
-        s.alpha = max(0, s.alpha - 5)
-        if s.alpha == 0 then
-            table.remove(self.smear, i)
-        end
-    end
+    Style.step(self)
 end
-function trail:render()
-    local factor=GameDrops and GameDrops.bulletScale(self) or 1
-    local draw=lstg.AndroidRenderSprite
-    if draw then
-        -- 安卓直接提交残影的顶点色，避免雷弹逐片改共享图片状态、创建 Color。
-        -- 保持每片残影与弹体的原有绘制顺序、混合和缩放。
-        local h,v=self.hscale*factor,self.vscale*factor
-        local resource=assert(FindResSprite(self.img),self.img)
-        for _,s in ipairs(self.smear) do
-            draw(resource,'mul+add',s.x,s.y,s.rot,h,v,s.alpha,255,255,255)
-        end
-    else
-        for _, s in ipairs(self.smear) do
-            SetImageState(self.img, 'mul+add', s.alpha, 255, 255, 255)
-            Render(self.img, s.x, s.y, s.rot, self.hscale*factor, self.vscale*factor)
-        end
-    end
-    SetImageState(self.img, '', 100, 255, 255, 255)
-    player_bullet_trail.render(self)
-end
-function trail:kill()
-    local effect=New(bullets.trail_ef, self.x, self.y, player_bullet_straight.GetEffectRotation(self))
-    if GameDrops then GameDrops.inheritShot(effect,self) end
-end
+-- 高火力追加弹也使用同一诱导札动画，不再叠加旧圆弹的逐片残影。
+trail.render,trail.del,trail.kill=needle.render,needle.del,needle.kill
 bullets.trail = trail
 -------------------------------------------------------
-local trail_ef = Class(object)
-function trail_ef:init(x, y, rot)
-    self.x = x
-    self.y = y
-    self.rot = rot
-    self.img = 'reimu_bullet_blue_ef'
-    self.layer = LAYER.PLAYER_BULLET + 50
-    self.group = GROUP.GHOST
-    self.vx = cos(rot)
-    self.vy = sin(rot)
-    self.alpha = 160
-end
-function trail_ef:frame()
-    task.Do(self)
-    self.hscale = self.hscale + 0.2
-    self.vscale = self.hscale
-    if self.timer == 10 then
-        task.New(self, function()
-            for _ = 1, 4 do
-                self.alpha = self.alpha - 160 / 4
-                task.Wait()
-            end
-            object.Del(self)
-        end)
-    end
-end
-function trail_ef:render()
-    SetAnimationState(self.img, 'mul+add', self.alpha, 255, 255, 255)
-    if GameDrops then GameDrops.renderBullet(self) else DefaultRenderFunc(self) end
-end
-bullets.trail_ef = trail_ef
+bullets.trail_ef = needle_ef
 -------------------------------------------------------
 
 

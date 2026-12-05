@@ -28,10 +28,17 @@ ext.FrameCounter = 0--用来改变假fps的变量
 ext.time_slow_level = { 1, 0.5, 1 / 3, 0.25 }--60/30/20/15 4个程度
 ext.MusicChange = {
     task = {},
+    tracks = {},
     frame = task.Do,
+    stop = function(self)
+        task.Clear(self)
+        for id in pairs(self.tracks) do StopMusic(id) end
+        self.tracks={}
+    end,
     change = function(self, before, now, t, start_time)
         task.New(self, function()
             ext.PlayMusic(now, 0, start_time or 0)
+            self.tracks[now]=true
             t = t or 20
             for i = 1, t do
                 SetBGMVolume(now, i / t)
@@ -42,6 +49,7 @@ ext.MusicChange = {
             end
             if before then
                 StopMusic(before)
+                self.tracks[before]=nil
             end
         end)
     end

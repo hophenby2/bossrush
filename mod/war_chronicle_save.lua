@@ -55,7 +55,7 @@ end
 local function store(run,entry,position,state)
     local p=assert(lstg.var.upgrades.players[1])
     local tags={};for i,id in ipairs(run.affixes.rows)do tags[i]=id end
-    scoredata[C.KEY]={version=2,state=state or (run.completed>0 and 'ready' or 'used'),pending=true,
+    scoredata[C.KEY]={version=2,state=state or 'ready',pending=true,
         position=position or C.position(run),card={key=entry.key,name=entry.title},tags=tags,
         life=math.max(0,RogueTen.missLimit(run)-1-(lstg.var.dead or 0)),
         bombs=p.bombs,gauge=p.bomb_fraction,misses=lstg.var.dead or 0,bombUses=run.affix_bombs or 0,

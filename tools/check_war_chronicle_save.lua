@@ -52,7 +52,13 @@ for _,round in ipairs({1,2})do for _,special in ipairs({false,true})do
     end end
 end end
 run.current,run.completed,run.round_index=1,0,1;C.enter(run,entry)
-check(not C.available()and C.interrupted(),'未过第一卡仅保留异常结算标记，不提供续玩')
+check(C.available()and C.peek().position=='1:R:1'and not C.interrupted(),'进入第一卡立即建立可读续玩点，不弹异常结算')
+local first=C.copy(C.peek());local firstRun={mode='affixed'}
+C.restore(firstRun,first)
+check(firstRun.current==0 and firstRun.completed==0 and firstRun.resume_current==1 and firstRun.tech_baseline==0,
+    '首卡恢复仍从第一卡开始，不凭空增加过卡或科技收益')
+firstRun.current=1;C.enter(firstRun,entry)
+check(not C.available()and C.peek().state=='used','第一卡同样只允许续玩一次')
 run.current,run.completed,run.round_index=38,38,38
 C.cardCleared(run,entry)
 check(C.available()and C.peek().position=='1:C:38'and not C.interrupted(),'周目末卡有可恢复存档时也不提前结算')
