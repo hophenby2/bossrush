@@ -127,7 +127,7 @@ function R.draw(seed,width,filters,wholePool)
     end
     return cards
 end
-function R.start(variant,filters,restored)
+function R.start(variant,filters,restored,menuMusic)
     variant=variant or 'single'
     local config=assert(R.modes[variant])
     local configurable=variant=='single' or config.progression
@@ -154,11 +154,14 @@ function R.start(variant,filters,restored)
         scoredata[config.record..'_survival_configured']=true
     end
     -- 续玩直接从标题进入，必须同时停止已播放的菜单曲和尚未执行的切歌协程。
-    local menu=rawget(_G,'menu_music')
-    if stage.current_stage and stage.current_stage.is_menu and menu and IsValid(menu) then
-        menu.locked=true
+    if stage.current_stage and stage.current_stage.is_menu then
         if ext.MusicChange then ext.MusicChange:stop() end
-        scoredata.music_bar_time=menu.music_timer
+        -- 音乐条是标题init的局部对象，由菜单回调传入；拖动进度条还会绕过切歌器直接播放。
+        if menuMusic and IsValid(menuMusic) then
+            menuMusic.locked=true
+            StopMusic(menuMusic.now)
+            scoredata.music_bar_time=menuMusic.music_timer
+        end
     end
     StopMusic('SCORE')
     lstg.var.current_system=''
@@ -173,13 +176,13 @@ function R.findEntry(key)
         if entry.key==key then return entry end
     end end
 end
-function R.continueGame()
+function R.continueGame(menuMusic)
     if not checkpoint.available() then return false,'续玩点已使用或不存在' end
     local restored=checkpoint.copy(checkpoint.peek())
     if not R.findEntry(restored.card.key) then return false,'续玩卡片已不在当前游戏中' end
     local filters=R.savedFilters('affixed')
     if not R.poolStatus(filters,1,'affixed').valid then filters=R.defaultFilters('affixed') end
-    return R.start('affixed',filters,restored)
+    return R.start('affixed',filters,restored,menuMusic)
 end
 function R.interruptedResult()
     if not checkpoint.hasPending() then return false end

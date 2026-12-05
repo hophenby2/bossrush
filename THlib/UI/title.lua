@@ -257,7 +257,7 @@ function stage_menu:init()
         end
         if WarChronicleSave and WarChronicleSave.available() then
             table.insert(content,1,{'继续游戏',function()
-                local ok,message=RogueTen.continueGame()
+                local ok,message=RogueTen.continueGame(menu_music)
                 if not ok then New(SimpleNotice,menu_title,'继续游戏',message) end
             end,'Continue'})
         end
