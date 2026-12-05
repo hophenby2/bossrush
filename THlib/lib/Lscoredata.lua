@@ -32,7 +32,7 @@ function InitScoreData()
             data = decoded
         else
             lstg.ExtractRes(file, SaveProfiles.path("Score_error.dat"))
-            lstg.MsgBoxError("读取 Score.dat 失败\n已为您保留出现错误的存档\n请及时联系作者反馈此问题", "Warning!!", false)
+            lstg.SystemLog("读取 Score.dat 失败，已保留 Score_error.dat 并使用初始数据")
             data = {}
         end
     end
@@ -87,7 +87,7 @@ function InitSpellCardData()
             data = decoded
         else
             lstg.ExtractRes(file, SaveProfiles.path("Spellcard_error.dat"))
-            lstg.MsgBoxError("读取 Spellcard.dat 失败\n已为您保留出现错误的存档\n请及时联系作者反馈此问题", "Warning!!", false)
+            lstg.SystemLog("读取 Spellcard.dat 失败，已保留 Spellcard_error.dat 并使用初始数据")
             data = {}
         end
     end

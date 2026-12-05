@@ -6,5 +6,7 @@
   "patch": "native/source_model_mesh.hpp",
   "frame_rate_controller_patch": "build_source_mesh.py",
   "presentation_patch": "build_source_mesh.py",
-  "main_thread_affinity_patch": "build_source_mesh.py"
+  "main_thread_affinity_patch": "build_source_mesh.py",
+  "archive_index_patch": "patch_archive_index.py",
+  "texture_atlas_patch": "build_source_mesh.py"
 }

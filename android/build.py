@@ -135,7 +135,19 @@ def prepare_shaders(target):
         text = source.read_text(encoding='utf-8')
         uniforms = re.findall(r'^uniform vec4 (\w+);$', text, re.MULTILINE)
         text = re.sub(r'^uniform vec4 \w+;\n', '', text, flags=re.MULTILINE)
-        text = text.replace('uniform sampler2D u_texture;', 'layout(binding=2) uniform sampler2D u_texture;')
+        # 0/1留给顶点/片元uniform块，主画面纹理为2，Sub附加纹理textureN从3开始。
+        # GFX按Vulkan规则编译；遗漏附加采样器绑定会使整个效果在启动时编译失败。
+        def sampler_binding(match):
+            name = match.group(1)
+            if name == 'u_texture':
+                binding = 2
+            else:
+                slot = re.fullmatch(r'texture(\d+)', name)
+                if not slot:
+                    raise RuntimeError(f'后处理采样器未定义绑定：{source.name}/{name}')
+                binding = 3 + int(slot.group(1))
+            return f'layout(binding={binding}) uniform sampler2D {name};'
+        text = re.sub(r'^uniform sampler2D (\w+);$', sampler_binding, text, flags=re.MULTILINE)
         text = text.replace('varying vec2 v_texCoord;', 'layout(location=1) in highp vec2 v_texCoord;')
         text = text.replace('gl_FragColor', 'cc_FragColor').replace('texture2D(', 'texture(')
         block = 'layout(std140, binding=1) uniform FSBlock {\n' + ''.join(

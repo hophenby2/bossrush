@@ -601,3 +601,11 @@ DoFrame沿用对象池原有的10000对象串行门槛，消除2048–9999对象
 新增sub_math.lua，在Lapi载入前按Sub实现角度数学、距离和角度重载；保持原有速度批量接口。
 本地逐对象结果及Sub数学/轨迹对照通过，Android arm64库交叉编译通过；本轮未使用ADB，未声称手机帧率已恢复。
 详细范围和限制见ENGINE_API_PERFORMANCE.zh-CN.md及tests/verification-platform-adaptation-2026-11-29.json。
+
+2026-12-05 词条双纹理后处理
+-------------------------
+le04词条增加文字纹理texture0后，旧构建转换器只为u_texture生成显式绑定，
+违反GFX使用的Vulkan/SPIR-V规则，导致启动加载rogue_tag_le04_clip失败。
+prepare_shaders现在统一分配主纹理binding=2、textureN为binding=3+N，0/1仍是常量块。
+专项检查：python android/tests/check_posteffect_shaders.py --glslc <NDK中的glslc>。
+实际打包转换后的12个shader通过编译；本轮未使用ADB或进行真机运行。

@@ -103,6 +103,7 @@ void luastg::GameObjectPool::setSourceDrawOrder(GameObject* p,uint64_t anchor,ui
         '\t\t{ "CreateSourceModelMesh", &source_mesh::create },\n'
         '\t\t{ "RenderSourceModelMesh", &source_mesh::draw },\n'
         '\t\t{ "RenderSourceModelMeshes", &source_mesh::drawBatch },',1)
+    source=source.replace(register,register+'\n\t\t{ "CreateSourceTextureAlias", &source_mesh::textureAlias },',1)
     patched=output/'LW_Renderer.cpp'
     patched.write_text(source,encoding='utf-8')
     # 单个原作环境音的淡入淡出不应改动玩家设置的全局音效音量。
@@ -120,6 +121,23 @@ void luastg::GameObjectPool::setSourceDrawOrder(GameObject* p,uint64_t anchor,ui
     audio_include=output/'include/GameResource/Implement/ResourceSoundEffectImpl.hpp'
     audio_include.parent.mkdir(parents=True,exist_ok=True)
     audio_include.write_text(audio_source,encoding='utf-8')
+    # 同页精灵保留独立资源名，共享GPU纹理；不改变资源池布局与虚表。
+    manager_header=output/'include/GameResource/ResourceManager.h'
+    manager_source=manager_header.read_text(encoding='utf-8-sig')
+    manager_anchor='        // 纹理\n'
+    assert manager_source.count(manager_anchor)==1
+    manager_source=manager_source.replace('#include "GameResource/ResourceTexture.hpp"',
+        '#include "GameResource/ResourceTexture.hpp"\n#include "GameResource/Implement/ResourceTextureImpl.hpp"',1)
+    manager_source=manager_source.replace(manager_anchor,manager_anchor+'''
+        bool CreateSourceTextureAlias(const char* name,IResourceTexture* source) noexcept {
+            try {
+                core::SmartReference<IResourceTexture> resource;
+                resource.attach(new ResourceTextureImpl(name,source->GetTexture()));
+                return m_TexturePool.emplace(name,resource).second;
+            } catch (...) { return false; }
+        }
+''',1)
+    manager_header.write_text(manager_source,encoding='utf-8')
     # 着色器原先到第一次画模型时才编译；构建时也编译两入口，避免把语法错误带进游戏。
     sdk=Path(os.environ.get('ProgramFiles(x86)','C:/Program Files (x86)'))/'Windows Kits/10/bin'
     compilers=sorted(sdk.glob('*/x64/fxc.exe'),key=lambda p:tuple(int(n) for n in p.parents[1].name.split('.')))
@@ -198,6 +216,18 @@ void luastg::GameObjectPool::setSourceDrawOrder(GameObject* p,uint64_t anchor,ui
         '        }\n\n'+texture_anchor,1)
     patched_texture=output/'Texture2D.cpp';patched_texture.write_text(texture_source,encoding='utf-8')
 
+    # 加密DAT保持原生读取，只把反复线性查找替换为挂载时建立的成员位置索引。
+    from patch_archive_index import patch as patch_archive
+    archive_original=engine/'engine/file-system/core/FileSystemArchive.cpp'
+    archive_header=archive_original.with_suffix('.hpp')
+    archive_h,archive_cpp=patch_archive(archive_header.read_text(encoding='utf-8-sig'),
+        archive_original.read_text(encoding='utf-8-sig'))
+    for path in archive_original.parent.glob('*.hpp'):
+        target=output/'include/core'/path.name
+        target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(path,target)
+    (output/'include/core/FileSystemArchive.hpp').write_text(archive_h,encoding='utf-8')
+    patched_archive=output/'FileSystemArchive.cpp';patched_archive.write_text(archive_cpp,encoding='utf-8')
+
     # 在刚完成的官方构建上接入独立补丁，不改写上游源码。
     objects=sorted(object_dir.rglob('*.obj'))
     old_renderer=[p for p in objects if p.name=='LW_Renderer.obj']
@@ -237,7 +267,7 @@ void luastg::GameObjectPool::setSourceDrawOrder(GameObject* p,uint64_t anchor,ui
         elif name in {'ProgramDataBaseFile','ImportLibrary'} and item.text:
             item.text=str(output/Path(item.text.replace('\\','/')).name)
     group=ET.SubElement(root,tag('ItemGroup'))
-    for source_file in (patched,patched_pacer,patched_app,patched_swap,patched_application,patched_texture,patched_pool):
+    for source_file in (patched,patched_pacer,patched_app,patched_swap,patched_application,patched_texture,patched_pool,patched_archive):
         item=ET.SubElement(group,tag('ClCompile'),{'Include':str(source_file)})
         ET.SubElement(item,tag('PrecompiledHeader')).text='NotUsing'
         ET.SubElement(item,tag('ForcedIncludeFiles')).text=str(project.parent/'CMakeFiles/LuaSTG.dir/Release/cmake_pch.hxx')
@@ -277,6 +307,11 @@ void luastg::GameObjectPool::setSourceDrawOrder(GameObject* p,uint64_t anchor,ui
     record['sound_patch_sha256']=hashlib.sha256(audio_include.read_bytes()).hexdigest()
     record['source_draw_order_sha256']=hashlib.sha256(order_header.read_bytes()).hexdigest()
     record['source_render_pool_sha256']=hashlib.sha256(patched_pool.read_bytes()).hexdigest()
+    record['archive_lookup']='挂载时建立中央目录位置索引；解密、解压及CRC仍由原生minizip处理'
+    record['archive_source_sha256']=hashlib.sha256(archive_original.read_bytes()).hexdigest()
+    record['archive_patch_sha256']=hashlib.sha256(patched_archive.read_bytes()).hexdigest()
+    record['texture_alias']='独立纹理资源名共享同池图集页面，由Lua保留散图尺寸及裁图坐标'
+    record['texture_alias_header_sha256']=hashlib.sha256(manager_header.read_bytes()).hexdigest()
     (output/'build.json').write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     if not args.no_install:
         target=ROOT/'LuaSTGSub.exe';backup=output/'LuaSTGSub.before.exe'

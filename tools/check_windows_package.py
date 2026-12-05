@@ -14,6 +14,7 @@ import tempfile
 import soundfile as sf
 from verify_release import inputs
 from windows_dat import extract_dat,source_hash
+from windows_atlases import read_atlases
 
 
 def check_dat(a):
@@ -42,19 +43,26 @@ def check_dat(a):
                 else:raise AssertionError('未使用正确密码仍可读资源')
         payload=directory/'payload';extract_dat(directory/'game.dat',payload)
         aliases=dict(re.findall(r'\["(.*?)"\]="(.*?)"',(payload/'windows/asset_aliases.lua').read_text(encoding='utf-8')))
+        frames=read_atlases(payload/'windows/asset_atlases.lua') if (payload/'windows/asset_atlases.lua').is_file() else {}
+        prepared_frames=read_atlases(prepared/'asset_atlases.lua')
         expected=set();count=media=0
         sources=inputs(a.root)+[a.root/'launcher.lua',a.root/'windows/archive.lua',a.root/'windows/assets.lua']
+        if frames:sources.append(a.root/'windows/atlas_textures.lua')
         for source in sources:
             name=source.relative_to(a.root).as_posix()
             if name=='launch':continue
             assert include_asset(name),name
             actual=aliases.get(name,name);expected.add(actual)
+            if name in prepared_frames:
+                assert frames.get(name)==prepared_frames[name],f'图集矩形缺失或不符：{name}'
+                assert actual==frames[name][0],f'图集页映射不符：{name}'
             candidate=source
             if source.suffix.lower() in {'.png','.wav','.flac','.ogg'}:
                 candidate=prepared/variants.get(name,name);media+=1
             assert (payload/actual).read_bytes()==candidate.read_bytes(),name
             count+=1
         expected.update({'windows/file_index.lua','windows/asset_aliases.lua','windows/resume-version.txt'})
+        if frames:expected.add('windows/asset_atlases.lua')
         files={p.relative_to(payload).as_posix():p for p in payload.rglob('*') if p.is_file()}
         assert set(files)==expected,'DAT存在缺失或多余的文件'
         assert (payload/'windows/resume-version.txt').read_text()==source_hash(files,{})

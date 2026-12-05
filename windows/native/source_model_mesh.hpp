@@ -21,6 +21,17 @@ namespace bossrush { SourceDrawOrder sourceDrawOrders[LOBJPOOL_SIZE];uint64_t so
 
 namespace luastg::source_mesh {
 using Microsoft::WRL::ComPtr;
+static int textureAlias(lua_State* L) {
+    const char* name=luaL_checkstring(L,1);
+    const char* page=luaL_checkstring(L,2);
+    auto* pool=LRES.GetActivedPool();
+    if(!pool) return luaL_error(L,"can't load resource at this time.");
+    if(pool->GetTexture(name)) { lua_pushboolean(L,0);return 1; }
+    auto source=pool->GetTexture(page);
+    if(!source) return luaL_error(L,"atlas texture '%s' not found in active pool.",page);
+    if(!pool->CreateSourceTextureAlias(name,source.get())) return luaL_error(L,"can't create atlas texture '%s'.",name);
+    lua_pushboolean(L,1);return 1;
+}
 static int soundVolume(lua_State* L) {
     const char* name=luaL_checkstring(L,1);
     const float volume=std::clamp(static_cast<float>(luaL_checknumber(L,2)),0.0f,1.0f);

@@ -112,4 +112,5 @@ M.codeHash=lstg.LoadTextFile('windows/resume-version.txt')
 assert(#M.codeHash==64 and not M.codeHash:find('[^0-9a-f]'),'DAT源码指纹无效')
 WindowsArchive=M
 if lstg.FileManager.FileExist('windows/asset_aliases.lua',true) then lstg.DoFile('windows/assets.lua') end
+if lstg.FileManager.FileExist('windows/asset_atlases.lua',true) then lstg.DoFile('windows/atlas_textures.lua') end
 return M

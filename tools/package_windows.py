@@ -12,6 +12,7 @@ import tempfile
 import zipfile
 from release_version import game_version
 from windows_dat import create_dat,source_hash
+from windows_atlases import read_atlases
 
 ROOT=Path(__file__).resolve().parents[1]
 TOOL_ROOT=ROOT
@@ -28,14 +29,20 @@ def prepared_resources(files,profile_name,prepared):
     assert metadata['profile']==profile_name and metadata['version']==game_version(ROOT),'预处理资源档位或版本不符'
     assert metadata['source_commit']==commit,'预处理资源不是当前提交，请先重新构建安卓资源'
     variants=dict(re.findall(r'\["(.*?)"\]="(.*?)"',(prepared/'asset_variants.lua').read_text(encoding='utf-8')))
+    atlas_frames=read_atlases(prepared/'asset_atlases.lua')
+    selected={name:atlas_frames[name] for name in files if name in atlas_frames}
     result={};media=0
     for name,path in files.items():
         if path.suffix.lower() in {'.png','.wav','.flac','.ogg'}:
+            if name in selected:
+                page=selected[name][0];assert (prepared/page).is_file(),page
+                result[page]=prepared/page;media+=1
+                continue
             packed=prepared/variants.get(name,name);assert packed.is_file(),f'预处理资源缺失：{name}'
             result[name]=packed;media+=1
         else:result[name]=path
     return result,{'version':game_version(ROOT),'profile':profile_name,'source_commit':commit,
-        'architecture':'x86_64','media_files':media,'windows_fonts_original':True,**PROFILES[profile_name]}
+        'architecture':'x86_64','media_files':media,'windows_fonts_original':True,**PROFILES[profile_name]},selected
 
 
 def package(version,optimize=False,compression_profile=None,prepared=None):
@@ -46,11 +53,11 @@ def package(version,optimize=False,compression_profile=None,prepared=None):
         for path in (ROOT/folder).rglob('*'):
             if path.is_file() and not path.name.startswith('.') and include_asset(path.relative_to(ROOT)):
                 files[path.relative_to(ROOT).as_posix()]=path
-    generated={};aliases={};profile=None
+    generated={};aliases={};profile=None;atlas_frames={}
     font_bitmaps={p.relative_to(ROOT).as_posix() for p in native_font_images(ROOT)}
     if compression_profile:
         assert version==game_version(ROOT),'压缩档位必须使用当前界面版本'
-        files,profile=prepared_resources(files,compression_profile,prepared);optimize=True
+        files,profile,atlas_frames=prepared_resources(files,compression_profile,prepared);optimize=True
     elif optimize:
         from asset_optimizer import optimize_images
         from audio_optimizer import optimize_audio
@@ -64,12 +71,17 @@ def package(version,optimize=False,compression_profile=None,prepared=None):
             digest=hashlib.file_digest(files[name].open('rb'),'sha256').digest()
             if digest in copies and name not in font_bitmaps:aliases[name]=copies[digest];del files[name]
             else:copies.setdefault(digest,name)
+        aliases.update({name:frame[0] for name,frame in atlas_frames.items()})
         generated['windows/asset_aliases.lua']=('return {\n'+''.join(
             ' ['+json.dumps(a,ensure_ascii=False)+']='+json.dumps(b,ensure_ascii=False)+',\n'
             for a,b in sorted(aliases.items()))+'}\n').encode('utf-8')
         files['windows/assets.lua']=ROOT/'windows/assets.lua'
+    if atlas_frames:
+        from texture_atlas import manifest
+        generated['windows/asset_atlases.lua']=manifest(atlas_frames).encode('utf-8')
+        files['windows/atlas_textures.lua']=ROOT/'windows/atlas_textures.lua'
     files['windows/archive.lua']=ROOT/'windows/archive.lua'
-    names=sorted(set(files)|set(generated)|{'windows/file_index.lua','windows/resume-version.txt'})
+    names=sorted(set(files)|set(generated)|set(aliases)|{'windows/file_index.lua','windows/resume-version.txt'})
     generated['windows/file_index.lua']=('return {\n'+''.join(' '+json.dumps(n,ensure_ascii=False)+',\n' for n in names)+'}\n').encode('utf-8')
     generated['windows/resume-version.txt']=source_hash(files,generated).encode('ascii')
     name=(f'BossRushHD-Windows-{version}-{compression_profile.upper()}' if compression_profile else
@@ -97,7 +109,8 @@ def package(version,optimize=False,compression_profile=None,prepared=None):
     (reports/(target.name+'.sha256')).write_text(digest+'  '+target.name+'\n',encoding='utf-8')
     report={'file':target.name,'bytes':target.stat().st_size,'sha256':digest,'dat':dat_report,
             'compression_profile':profile,'deduplicated_images':len(aliases),'user_data_excluded':True,
-            'outer_files':sorted(outer),'font_bitmaps_kept':sorted(font_bitmaps)}
+            'outer_files':sorted(outer),'font_bitmaps_kept':sorted(font_bitmaps),
+            'atlas_images':len(atlas_frames),'atlas_pages':len({f[0] for f in atlas_frames.values()})}
     (reports/(name+'-verification.json')).write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(f'Windows加密包校验通过：{len(files)+len(generated)}个运行资源，外层{len(outer)}个文件，{target.stat().st_size/1048576:.1f} MiB',flush=True)
     return target
