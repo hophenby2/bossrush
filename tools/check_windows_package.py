@@ -21,6 +21,9 @@ def check_dat(a):
     from asset_policy import include_asset,native_font_images
     prepared=a.root/'android/build/assets/game'
     metadata=json.loads((a.root/'android/build/build-profile.json').read_text(encoding='utf-8'))
+    profile=json.loads((a.package.parent/'reports'/(a.package.stem+'-verification.json')).read_text(encoding='utf-8'))['compression_profile']
+    assert profile['architecture']=='x86_64'
+    for key in ['version','profile','source_commit']:assert profile[key]==metadata[key],key
     variants=dict(re.findall(r'\["(.*?)"\]="(.*?)"',(prepared/'asset_variants.lua').read_text(encoding='utf-8')))
     with tempfile.TemporaryDirectory(prefix='check-windows-dat-') as temporary:
         directory=Path(temporary)
@@ -59,7 +62,7 @@ def check_dat(a):
             name=bitmap.relative_to(a.root).as_posix();assert name not in aliases and (payload/name).is_file(),name
         report={'package':a.package.name,'bytes':a.package.stat().st_size,'sha256':hashlib.file_digest(a.package.open('rb'),'sha256').hexdigest(),
             'source_files_checked':count,'identical_android_media':media,'runtime_files':len(files),
-            'profile':metadata,'encrypted':True,'encryption':'ZipCrypto','outer_files':5,
+            'profile':profile,'encrypted':True,'encryption':'ZipCrypto','outer_files':5,
             'crc':True,'user_data_excluded':True,'font_bitmap_dependencies_kept':True}
     if a.output:a.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(report,ensure_ascii=False))

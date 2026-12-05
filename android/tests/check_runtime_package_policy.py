@@ -16,7 +16,8 @@ for path in ['core.lua','launch','manual','THlib/UI/font/score_new.fnt','THlib/p
     assert include_asset(path),path
 for path in ['src/core/respool.lua','src/shader/ColorAdd.frag','res/font/WenQuanYiMicroHeiMono.ttf','res/dummy.png']:
     assert include_engine_asset(path),path
-for path in ['res/creator/Scene/launcher.ccreator','res/xe/tool/pack.svg','res/ui/CheckBox/white_check.png','src/shader/default.fx']:
+for path in ['res/creator/Scene/launcher.ccreator','res/xe/tool/pack.svg','res/ui/CheckBox/white_check.png','src/shader/default.fx',
+             'src/xe/init.lua','src/game/Enemy.lua','src/imgui/init.lua','src/jit_test.lua']:
     assert not include_engine_asset(path),path
 assert 'performance_probe.lua' in DIAGNOSTIC_SCRIPTS and 'main.lua' not in DIAGNOSTIC_SCRIPTS
 print('运行包白名单、开发资料排除、源字体/粒子/翻译数据保留及诊断脚本分类通过')

@@ -21,7 +21,9 @@ DIAGNOSTIC_SCRIPTS={
 
 def include_engine_asset(path):
     path=PurePosixPath(str(path).replace('\\','/'))
-    if path.parts[0]=='src':return path.suffix.lower() in {'.lua','.vert','.frag','.glsl'}
+    if path.parts[0]=='src':
+        if len(path.parts)>1 and path.parts[1] in {'xe','game','app','imgui','l2d','jit_test.lua'}:return False
+        return path.suffix.lower() in {'.lua','.vert','.frag','.glsl'}
     # 编辑器和旧启动器的素材不会由项目的启动链加载。
     return path.as_posix() in {'res/font/WenQuanYiMicroHeiMono.ttf',
         'res/null.png','res/dummy.png','res/game/blank.png'}
