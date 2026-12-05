@@ -467,7 +467,7 @@ function system:colli(other)
                 local empty=GameDrops and GameDrops.bombsEnabled() and GameDrops.bombState(p)<1
                 p.death=empty and 90 or 98
                 p.__deathbomb_pending=not empty or nil
-                if not (SequenceResources and SequenceResources.systemSound('death',p.x)) then PlaySound("pldead00",0.5) end
+                if not (SequenceResources and SequenceResources.systemSound('death',p.x)) then PlaySound("pldead00",0.3) end
                 if empty then
                     -- 无库存雷时立即提交，不能等下一帧恢复或死亡补雷后再触发自动决死。
                     if GameNet then GameNet.miss(p) end

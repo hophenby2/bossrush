@@ -3,7 +3,7 @@ local F={}
 local sounds={
     bomb_ready={'Resources/UI/le04_effects/bomb_ready.wav',.65},
     bomb_seal={'Resources/UI/le04_effects/bomb_seal.wav',.65},
-    auto_bomb={'Resources/ports/dreamer/res/likedreamer/se/Guard.wav',.7},
+    auto_bomb={'Resources/ports/dreamer/res/likedreamer/se/Guard.wav',1.0},
 }
 function F.prepare()
     local pool=GetResourceStatus();SetResourceStatus('global')
