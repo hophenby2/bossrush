@@ -13,6 +13,7 @@ def main():
     parser.add_argument('--output',type=Path,required=True);parser.add_argument('--source-files',nargs='*',default=[])
     parser.add_argument('--engine',type=Path,help='显式使用待测原生引擎，资源仍取自指定发行包')
     parser.add_argument('--cpu-timing',action='store_true',help='额外记录纹理加载的当前线程CPU时间')
+    parser.add_argument('--trace-textures',action='store_true',help='记录实际纹理请求，供其他引擎重放相同输入')
     args=parser.parse_args();work=args.work_dir.resolve();work.mkdir(parents=True,exist_ok=True)
     assert not ROOT.is_relative_to(work) and work not in {ROOT/'User',ROOT/'replay'},'采样目录不能覆盖源码或玩家数据'
     with zipfile.ZipFile(args.package) as archive:
@@ -27,7 +28,7 @@ def main():
     generated={'core.lua':(ROOT/'tools/profile_windows_loading.lua').read_bytes(),'game-core.lua':(ROOT/'core.lua').read_bytes()}
     for name in args.source_files:generated[name]=(ROOT/name).read_bytes()
     create_dat(work/'probe.dat',{},generated)
-    original=(work/'launch').read_text(encoding='utf-8-sig')
+    original='LoadingProfileTrace='+str(args.trace_textures).lower()+'\n'+(work/'launch').read_text(encoding='utf-8-sig')
     (work/'launch').write_text('LoadingProfileCPU='+str(args.cpu_timing).lower()+"\nLoadingProfileClock=lstg.StopWatch()\nassert(lstg.LoadPack('probe.dat','9961'))\nstart_game=true\nargs={'profile',\"setting.mod='东方Collection';setting.resx=960;setting.resy=540;setting.windowed=true;setting.vsync=false;setting.desktopPortrait=false\"}\n"+original,encoding='utf-8')
     result=work/'loading-profile.json'
     if result.exists():result.unlink()

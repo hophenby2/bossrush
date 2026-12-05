@@ -31,6 +31,8 @@ def main():
     except subprocess.TimeoutExpired:process.kill();process.wait();raise
     data=json.loads((work/'result.json').read_text());assert data['ok'],data
     image=Image.open(work/'comparison.png').convert('RGB');assert image.size==(640,480),image.size
+    for area in [(0,40,220,120),(0,160,220,240),(0,280,120,352),(0,352,160,420)]:
+        assert any(lo!=hi for lo,hi in image.crop(area).getextrema()),f'绘制区域仍为空：{area}'
     delta=ImageChops.difference(image.crop((0,0,320,480)),image.crop((320,0,640,480)))
     assert not delta.getbbox(),'图集/原散图的GPU绘制结果不同'
     print('原生图集检查通过：尺寸、共享别名、重载、资源池回收；精灵/动画/RenderTexture与散图截图逐像素一致')

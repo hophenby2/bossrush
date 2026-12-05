@@ -26,6 +26,11 @@ local function tracked(category,fn,keyPosition,fixed)
     return function(...)
         local parent=top;local scope={children=0};top=scope
         local started=now();local cpuStarted=LoadingProfileCPU and category=='LoadTexture' and cpu()
+        if LoadingProfileTrace and category=='LoadTexture' then
+            result.texture_requests=result.texture_requests or {}
+            result.texture_requests[#result.texture_requests+1]={name=select(1,...),path=select(2,...),
+                mipmap=not not select(3,...),pool=lstg.GetResourceStatus()}
+        end
         local values=pack(fn(...));local elapsed=now()-started
         top=parent;if parent then parent.children=parent.children+elapsed end
         local own=math.max(0,elapsed-scope.children)

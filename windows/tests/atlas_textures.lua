@@ -15,6 +15,7 @@ function GameInit()
         local w,h=GetTextureSize('b');assert(w==8 and h==16)
         assert(not lstg.CreateSourceTextureAlias('a','@atlas:page.png'),'重复加载不重复建立别名')
         nativeLoad('raw_a','a.png');nativeLoad('raw_b','b.png')
+        for _,name in ipairs({'a','b','raw_a','raw_b'}) do SetTextureSamplerState(name,'point+clamp') end
         LoadImage('a_image','a',0,0,16,8);LoadImage('raw_image','raw_a',0,0,16,8)
         LoadImage('b_image','b',0,0,8,16);LoadImage('raw_b_image','raw_b',0,0,8,16)
         LoadAnimation('a_ani','a',0,0,8,8,2,1,1);LoadAnimation('raw_ani','raw_a',0,0,8,8,2,1,1)
@@ -32,8 +33,8 @@ function FrameFunc() return done end
 function RenderFunc()
     if done then return end
     local ok,message=xpcall(function()
-        BeginScene();SetViewport(0,640,0,480);SetOrtho(0,640,0,480);RenderClear(Color(255,11,27,39))
-        Render('a_image',64,400,0,8);Render('raw_image',384,400,0,8)
+        BeginScene();SetViewport(0,640,0,480);SetScissorRect(0,640,0,480);SetOrtho(0,640,0,480);SetFog();SetImageScale(1);RenderClear(Color(255,11,27,39))
+        Render('a_image',96,400,0,8);Render('raw_image',416,400,0,8)
         Render('b_image',64,160,0,4);Render('raw_b_image',384,160,0,4)
         for i=0,1 do RenderAnimation('a_ani',i,64+i*96,280,0,8);RenderAnimation('raw_ani',i,384+i*96,280,0,8) end
         for i,texture in ipairs({'a','raw_a'}) do
