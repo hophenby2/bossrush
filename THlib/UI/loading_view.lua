@@ -24,22 +24,54 @@ function M.invalidate() cache=nil end
 function M.backgroundScale(width,height,iw,ih,portrait)
     return math.max(width/iw,height/ih)*(portrait and C.background.portraitScale or C.background.landscapeScale)
 end
-function M.wrap(text,font,size,width)
-    local lines,line={},''
+function M.wrap(text,font,size,width,keepGroups)
+    local tokens,word={},''
+    local function flush()
+        if word~='' then tokens[#tokens+1]=word;word='' end
+    end
+    local closing={['，']=true,['。']=true,['；']=true,['：']=true,['！']=true,['？']=true,['）']=true,['》']=true}
     for char in text:gmatch('[%z\1-\127\194-\244][\128-\191]*') do
-        if char=='\n' then lines[#lines+1]=line;line=''
-        elseif char~='\r' then
-            if line~='' and measure(font,line..char)*size>width then
-                lines[#lines+1]=line;line=char
-            else line=line..char end
+        if char=='\r' then
+        elseif char=='\n' or char==' ' or char=='\t' or char=='　' then
+            flush();tokens[#tokens+1]=char=='\n' and char or ' '
+        elseif keepGroups or #char==1 and char:match("^[%w_'-]$") then word=word..char
+        else
+            flush()
+            if closing[char] and tokens[#tokens] and tokens[#tokens]~=' ' and tokens[#tokens]~='\n' then
+                tokens[#tokens]=tokens[#tokens]..char
+            else tokens[#tokens+1]=char end
         end
     end
-    lines[#lines+1]=line
+    flush()
+    local lines,line={},''
+    local function newline() lines[#lines+1]=line:gsub(' +$','');line='' end
+    for _,token in ipairs(tokens) do
+        if token=='\n' then newline()
+        elseif token==' ' then
+            if line~='' and line:sub(-1)~=' ' then line=line..' ' end
+        else
+            if line~='' and measure(font,line..token)*size>width then newline() end
+            if measure(font,token)*size<=width then line=line..token
+            else
+                -- 单个词组超过整行时才退回逐字换行，普通英文和来源名称保持完整。
+                for char in token:gmatch('[%z\1-\127\194-\244][\128-\191]*') do
+                    if line~='' and measure(font,line..char)*size>width then newline() end
+                    line=line..char
+                end
+            end
+        end
+    end
+    newline()
     return lines
 end
 local function block(style,text,width,portrait,fit)
     local size=(portrait and style.portraitSize or style.landscapeSize)*(fit or 1)
-    local lines=M.wrap(text,style.font,size,width)
+    if style.singleLine then
+        local longest=0
+        for line in (text..'\n'):gmatch('(.-)\n') do longest=math.max(longest,measure(style.font,line)) end
+        if longest>0 then size=math.min(size,width/longest) end
+    end
+    local lines=M.wrap(text,style.font,size,width,style.keepGroups)
     return {style=style,lines=lines,size=size,step=style.lineHeight*size,height=#lines*style.lineHeight*size}
 end
 local function reserveTips(tip,width,portrait,fit)
@@ -56,49 +88,52 @@ function M.layout(state,portrait,width,height)
     local p={width=width,height=height,portrait=portrait,tipText=state.text,maximum=state.maxindex}
     p.imageScale=M.backgroundScale(width,height,imageWidth,imageHeight,portrait)
     local template=portrait and C.portrait or C.landscape
-    local textWidth=width-2*template.margin
+    local available=width-2*template.margin
+    local function span(value) return math.min(available,value) end
+    local textWidth=span(template.textWidth)
     local function blocks(fit)
         p.title=block(C.title,C.title.text,textWidth,portrait,fit)
-        p.description=block(C.description,C.description.text,portrait and textWidth or C.landscape.descriptionWidth*width/960,portrait,fit)
-        p.credits=block(C.credits,C.credits.text,textWidth,portrait,fit)
-        p.tip=block(C.tip,C.tip.prefix..state.text,portrait and textWidth or C.landscape.tipWidth*width/960,portrait,fit)
-        p.tipHeight=reserveTips(p.tip,portrait and textWidth or C.landscape.tipWidth*width/960,portrait,fit)
+        p.subtitle=block(C.subtitle,C.subtitle.text,textWidth,portrait,fit)
+        p.description=block(C.description,C.description.text,span(template.descriptionWidth),portrait,fit)
+        p.credits=block(C.credits,C.credits.text,span(template.creditsWidth),portrait,fit)
+        p.tip=block(C.tip,C.tip.prefix..state.text,span(template.tipWidth),portrait,fit)
+        p.tipHeight=reserveTips(p.tip,span(template.tipWidth),portrait,fit)
         p.status=block(C.status,C.status.text..string.rep('.',C.status.maxDots),textWidth,portrait,fit)
         p.progress=block(C.progress,C.progress.format:format(100,state.maxindex,state.maxindex),
-            portrait and textWidth-8 or C.landscape.barWidth*width/960-8,portrait,fit)
+            span(template.barWidth)-8,portrait,fit)
     end
-    if portrait then
-        local function total(fit)
-            blocks(fit)
-            return p.title.height+p.description.height+p.credits.height+p.tipHeight+C.progress.height*fit+p.status.height
-                +(template.titleGap+template.descriptionGap+template.creditsGap+template.tipGap+template.barGap+2*template.padding)*fit
-        end
-        local full=total(1)
-        local fit=math.min(1,(height-2*template.margin)/full)
-        full=total(fit)
-        local top=height*template.centerY+full/2
-        p.panelTop=top
-        local cursor=top-template.padding*fit
-        local function place(row,gap)
-            row.y=cursor-row.height/2;cursor=cursor-row.height-gap*fit
-        end
-        place(p.title,template.titleGap);place(p.description,template.descriptionGap);place(p.credits,template.creditsGap)
-        -- 固定整组提示高度，随机提示换行数不同也不挪动其余组件。
-        p.tip.y=cursor-p.tipHeight/2;cursor=cursor-p.tipHeight
-        p.panelBottom=cursor-template.padding*fit
-        cursor=p.panelBottom-template.tipGap*fit
-        p.barHeight=C.progress.height*fit;p.barY=cursor-p.barHeight/2
-        p.status.y=p.barY-p.barHeight/2-template.barGap*fit-p.status.height/2
-        p.left,p.right=template.margin,width-template.margin
-    else
-        blocks(1)
-        local scale=height/540
-        p.title.y,p.description.y,p.credits.y=template.titleY*scale,template.descriptionY*scale,template.creditsY*scale
-        p.tip.y,p.barY,p.status.y=template.tipY*scale,template.barY*scale,template.statusY*scale
-        p.panelTop,p.panelBottom=template.panelTop*scale,template.panelBottom*scale
-        p.barHeight=C.progress.height
-        p.left,p.right=(width-template.barWidth*width/960)/2,(width+template.barWidth*width/960)/2
+    local function total(fit)
+        blocks(fit)
+        return p.title.height+p.subtitle.height+p.description.height+p.credits.height+p.tipHeight+C.progress.height*fit+p.status.height
+            +(template.titleGap+template.subtitleGap+template.descriptionGap+template.creditsGap+template.tipGap+template.barGap+2*template.padding)*fit
     end
+    local full=total(1)
+    local fit=1
+    if full>height-2*template.margin then
+        -- 主标题可能先按宽度缩小，不能把所有组件高度视为线性变化。
+        local lower,upper=0,1
+        for _=1,10 do
+            local middle=(lower+upper)/2
+            if total(middle)<=height-2*template.margin then lower=middle else upper=middle end
+        end
+        fit=lower;full=total(fit)
+    end
+    local center=math.max(full/2+template.margin,math.min(height-full/2-template.margin,height*template.centerY))
+    p.panelTop=center+full/2
+    local cursor=p.panelTop-template.padding*fit
+    local function place(row,gap)
+        row.y=cursor-row.height/2;cursor=cursor-row.height-gap*fit
+    end
+    place(p.title,template.titleGap);place(p.subtitle,template.subtitleGap)
+    place(p.description,template.descriptionGap);place(p.credits,template.creditsGap)
+    -- 固定整组提示高度，随机提示换行数不同也不挪动其余组件。
+    p.tip.y=cursor-p.tipHeight/2;cursor=cursor-p.tipHeight
+    p.panelBottom=cursor-template.padding*fit
+    cursor=p.panelBottom-template.tipGap*fit
+    p.barHeight=C.progress.height*fit;p.barY=cursor-p.barHeight/2
+    p.status.y=p.barY-p.barHeight/2-template.barGap*fit-p.status.height/2
+    local barWidth=span(template.barWidth)
+    p.left,p.right=(width-barWidth)/2,(width+barWidth)/2
     cache=p;return p
 end
 local function drawText(row,center,override)
@@ -119,7 +154,7 @@ function M.render(state,portrait)
     SetImageState('white','',Color(255,0,0,0));RenderRect('white',0,width,0,height)
     SetImageState('loading','',Color(255,255,255,255));Render('loading',center,height/2,0,p.imageScale,p.imageScale)
     SetImageState('white','',color(C.panel.color));RenderRect('white',0,width,p.panelBottom,p.panelTop)
-    drawText(p.title,center);drawText(p.description,center);drawText(p.credits,center)
+    drawText(p.title,center);drawText(p.subtitle,center);drawText(p.description,center);drawText(p.credits,center)
     local tipColor=C.tip.color
     drawText(p.tip,center,Color(tipColor[1],tipColor[2],tipColor[3],tipColor[4]+C.tip.blinkBlue*sin(state.timer*2)))
     local fraction=math.max(0,math.min(state.index/state.maxindex,1))
