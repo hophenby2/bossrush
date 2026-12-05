@@ -1,4 +1,4 @@
-"""安卓入包裁剪，Like Dreamer 的旧图集与菜单已由切片和宿主界面替代。"""
+"""各端共用运行资源白名单；文档、溯源清单、设计稿和开发工具不进入游戏包。"""
 from pathlib import PurePosixPath
 import re
 
@@ -10,6 +10,21 @@ DREAMER_BACKGROUNDS = {
     'Stage8Back1.png', 'Stage8Back2.png',
 }
 DREAMER_SYSTEM = {'ConfigNumber.png', 'Num_s.png', 'TextBox.png', 'TextIcon.png', 'WhiteBack.png'}
+RUNTIME_SUFFIXES={'.lua','.png','.wav','.flac','.ogg','.ttf','.otf','.fnt','.psi','.hlsl','.frag'}
+DIAGNOSTIC_SCRIPTS={
+    'atlas_usage_trace.lua','background_probe.lua','boss_visual_probe.lua','collision_check.lua',
+    'content_check.lua','drops_check.lua','fog_check.lua','graphics_check.lua','image_probe.lua',
+    'jit_constants_check.lua','performance_case.lua','performance_probe.lua','profiler.lua',
+    'sequence_presentation_probe.lua',
+}
+
+
+def include_engine_asset(path):
+    path=PurePosixPath(str(path).replace('\\','/'))
+    if path.parts[0]=='src':return path.suffix.lower() in {'.lua','.vert','.frag','.glsl'}
+    # 编辑器和旧启动器的素材不会由项目的启动链加载。
+    return path.as_posix() in {'res/font/WenQuanYiMicroHeiMono.ttf',
+        'res/null.png','res/dummy.png','res/game/blank.png'}
 
 
 def native_font_images(root):
@@ -25,6 +40,14 @@ def native_font_images(root):
 
 def include_asset(path):
     path = str(path).replace('\\', '/')
+    relative=PurePosixPath(path)
+    if path in {'launch','manual'}:return True
+    if path.startswith(('THlib/save/web/','THlib/net/')):return False
+    if path in {'THlib/save/service.lua','THlib/save/transport.lua'}:return False
+    if relative.suffix.lower() not in RUNTIME_SUFFIXES and not (
+        path.startswith('Resources/ports/dreamer/res/likedreamer/text/') and relative.suffix=='.csv'
+        or path in {'Resources/ports/theis/EISlib/lib/music.info','Resources/ports/theis/EISlib/lib/soundeffect.info'}
+    ):return False
     if not path.startswith(DREAMER):
         return True
     relative = PurePosixPath(path[len(DREAMER):])

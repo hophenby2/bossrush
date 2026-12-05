@@ -1,8 +1,11 @@
 ﻿package.cpath = package.cpath .. ';.\\?.dll'
 
-for _, f in ipairs({"mod.dat", "core.dat","shader.dat","res.dat"}) do
-    if lstg.FileManager.FileExist(f) then
-        lstg.LoadPackSub(f)
+if lstg.FileManager.FileExist('game.dat') then
+    assert(lstg.LoadPack('game.dat','9961'),'无法挂载游戏资源包game.dat')
+    lstg.DoFile('windows/archive.lua')
+else
+    for _, f in ipairs({"mod.dat", "core.dat","shader.dat","res.dat"}) do
+        if lstg.FileManager.FileExist(f) then lstg.LoadPackSub(f) end
     end
 end
 

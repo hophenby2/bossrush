@@ -153,7 +153,7 @@ local function start()
         return x + screen.dx, y + screen.dy
     end
     local profiler, diagnosticsMode, graphicsStarted
-    local diagnostics = io.open('User/android-diagnostics', 'rb')
+    local diagnostics = fu:isFileExist('game/android/profiler.lua') and io.open('User/android-diagnostics', 'rb')
     if diagnostics then
         local mode = diagnostics:read('*a'); diagnostics:close()
         diagnosticsMode = mode

@@ -84,6 +84,7 @@ function R.runtime()
 end
 function R.codeHash()
     if R.sourceHash then return R.sourceHash end
+    if WindowsArchive then R.sourceHash=WindowsArchive.codeHash;return R.sourceHash end
     if AndroidPlatform then
         -- APK 为只读资产；构建时对实际入包源码计算指纹，避免战斗首帧逐个解压源码。
         local f=assert(io.open('android/resume-version.txt','rb'),'安装包缺少续玩版本指纹，请重新安装完整版本')

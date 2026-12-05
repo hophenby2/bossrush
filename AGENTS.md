@@ -102,6 +102,10 @@ open 'macos/dist/Boss Rush HD.app'
 python3 android/build.py --lossy-images --compress-audio --optimize-fonts --transparent-webp --compact-music
 ```
 
+运行包按 `android/asset_policy.py` 白名单筛选；说明、来源清单、设计稿、中继服务和许可证副本保留在仓库，不进入发行包。安卓发行默认不包含诊断探针，需要时显式加 `--include-diagnostics`。构建元数据在 `android/build/build-profile.json` 及交付报告中维护。
+
+Windows通过 `tools/package_windows.py` 生成同档位媒体包，运行目录只有引擎、两个必要DLL、`launch` 与一个 `game.dat`。DAT为密码 `9961` 的UTF-8/ZipCrypto ZIP，使用Sub原生 `LoadPack` 读取；创建需要7-Zip。适配与验证约束见 `windows/package.README.zh-CN.md`，不得以散装源码回退掩盖归档读取失败。
+
 `android/dist/` 顶层只保留带界面版本号的 APK；压缩报告、构建记录、性能报告及 SHA-256 校验文件统一放入 `android/dist/reports/`，手工生成的交付记录也必须遵守此目录约定。签名中间件留在 `android/build/`，不再生成或交付重复的固定名 debug APK。其他架构的独立 dist 目录遵循相同布局。
 
 `--package-only` / `--update-assets` 用于复用已有原生库，前提是原生补丁与编译选项匹配；新增解码能力或原生接口时不能只换 Lua。实际依赖版本见 `android/engine.lock.json`。

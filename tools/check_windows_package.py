@@ -10,8 +10,59 @@ import struct
 import subprocess
 import sys
 import zipfile
+import tempfile
 import soundfile as sf
 from verify_release import inputs
+from windows_dat import extract_dat,source_hash
+
+
+def check_dat(a):
+    sys.path.insert(0,str(a.root/'android'))
+    from asset_policy import include_asset,native_font_images
+    prepared=a.root/'android/build/assets/game'
+    metadata=json.loads((a.root/'android/build/build-profile.json').read_text(encoding='utf-8'))
+    variants=dict(re.findall(r'\["(.*?)"\]="(.*?)"',(prepared/'asset_variants.lua').read_text(encoding='utf-8')))
+    with tempfile.TemporaryDirectory(prefix='check-windows-dat-') as temporary:
+        directory=Path(temporary)
+        with zipfile.ZipFile(a.package) as z:
+            assert z.testzip() is None
+            prefix=next(n[:-len('game.dat')] for n in z.namelist() if n.endswith('/game.dat'))
+            expected={'launch','LuaSTGSub.exe','d3dcompiler_47.dll','xaudio2_9redist.dll','game.dat'}
+            assert set(z.namelist())=={prefix+n for n in expected},'外层只能包含5个运行文件'
+            for name in expected:(directory/name).write_bytes(z.read(prefix+name))
+            for name in expected-{'game.dat'}:assert (directory/name).read_bytes()==(a.root/name).read_bytes(),name
+        with zipfile.ZipFile(directory/'game.dat') as z:
+            assert all(i.flag_bits&1 for i in z.infolist()),'存在未加密的资源'
+            for password in [None,b'wrong']:
+                try:z.read('core.lua',pwd=password)
+                except RuntimeError:pass
+                else:raise AssertionError('未使用正确密码仍可读资源')
+        payload=directory/'payload';extract_dat(directory/'game.dat',payload)
+        aliases=dict(re.findall(r'\["(.*?)"\]="(.*?)"',(payload/'windows/asset_aliases.lua').read_text(encoding='utf-8')))
+        expected=set();count=media=0
+        sources=inputs(a.root)+[a.root/'launcher.lua',a.root/'windows/archive.lua',a.root/'windows/assets.lua']
+        for source in sources:
+            name=source.relative_to(a.root).as_posix()
+            if name=='launch':continue
+            assert include_asset(name),name
+            actual=aliases.get(name,name);expected.add(actual)
+            candidate=source
+            if source.suffix.lower() in {'.png','.wav','.flac','.ogg'}:
+                candidate=prepared/variants.get(name,name);media+=1
+            assert (payload/actual).read_bytes()==candidate.read_bytes(),name
+            count+=1
+        expected.update({'windows/file_index.lua','windows/asset_aliases.lua','windows/resume-version.txt'})
+        files={p.relative_to(payload).as_posix():p for p in payload.rglob('*') if p.is_file()}
+        assert set(files)==expected,'DAT存在缺失或多余的文件'
+        assert (payload/'windows/resume-version.txt').read_text()==source_hash(files,{})
+        for bitmap in native_font_images(a.root):
+            name=bitmap.relative_to(a.root).as_posix();assert name not in aliases and (payload/name).is_file(),name
+        report={'package':a.package.name,'bytes':a.package.stat().st_size,'sha256':hashlib.file_digest(a.package.open('rb'),'sha256').hexdigest(),
+            'source_files_checked':count,'identical_android_media':media,'runtime_files':len(files),
+            'profile':metadata,'encrypted':True,'encryption':'ZipCrypto','outer_files':5,
+            'crc':True,'user_data_excluded':True,'font_bitmap_dependencies_kept':True}
+    if a.output:a.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print(json.dumps(report,ensure_ascii=False))
 
 
 def check_profile(a):
@@ -70,6 +121,7 @@ def main():
     p.add_argument('--output',type=Path)
     a=p.parse_args()
     with zipfile.ZipFile(a.package) as z:
+        if any(n.endswith('/game.dat') for n in z.namelist()):check_dat(a);return
         if any(n.endswith('/windows/build-profile.json') for n in z.namelist()):
             check_profile(a);return
     subprocess.run([sys.executable,str(a.root/'tools/check_android_image_package.py'),str(a.package),'--root',str(a.root),'--windows'],check=True)

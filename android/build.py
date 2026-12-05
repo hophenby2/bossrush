@@ -13,7 +13,7 @@ import wave
 import re
 import struct
 import zlib
-from asset_policy import include_asset, native_font_images
+from asset_policy import include_asset, native_font_images, include_engine_asset, DIAGNOSTIC_SCRIPTS
 from apk_signing import load_identity, verify_certificate, PASSWORD_ENV
 
 ROOT = Path(__file__).resolve().parent
@@ -33,6 +33,7 @@ TRANSPARENT_WEBP = False
 COMPACT_MUSIC = False
 COMPRESSION_PROFILE = None
 TEXTURE_ATLASES = True
+INCLUDE_DIAGNOSTICS = True  # 作为Mac资源模块调用时保留诊断能力；安卓发行入口默认关闭。
 PROFILES = {
     '1gb': {'max_bytes':1000000000,'image_psnr':36,'image_qualities':(85,90,95),
             'music_compression':.95,'music_min_bitrate':80000,'sound_compression':.2},
@@ -118,6 +119,14 @@ def prepare_wav(source, target):
 def copy_tree(source, target):
     shutil.copytree(source, target, dirs_exist_ok=True,
                     ignore=shutil.ignore_patterns('.git', '.DS_Store', '*.bat'))
+
+
+def copy_runtime_tree(source,target,include):
+    for path in sorted(source.rglob('*')):
+        if path.is_file() and include(path.relative_to(source)):
+            destination=target/path.relative_to(source)
+            destination.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copy2(path,destination)
 
 
 def prepare_shaders(target):
@@ -218,10 +227,10 @@ def prepare_assets():
     if assets.exists():
         shutil.rmtree(assets)
     assets.mkdir(parents=True, exist_ok=True)
-    copy_tree(ENGINE / 'src', assets / 'src')
+    copy_runtime_tree(ENGINE/'src',assets/'src',lambda p:include_engine_asset('src/'+p.as_posix()))
     # 只修改入包资源，不依赖手动改过的引擎缓存，也不需要重编译原生库。
     prepare_sprite_shaders(assets / 'src' / 'shader')
-    copy_tree(ENGINE / 'res', assets / 'res')
+    copy_runtime_tree(ENGINE/'res',assets/'res',lambda p:include_engine_asset('res/'+p.as_posix()))
     destination = assets / 'game'
     destination.mkdir(exist_ok=True)
     paths = []
@@ -295,7 +304,7 @@ def prepare_assets():
             if not source.is_file() or source.name.startswith('.'):
                 continue
             relative = source.relative_to(GAME)
-            if not include_asset(relative):
+            if not include_asset(relative) or source.suffix.lower()=='.hlsl':
                 excluded[relative.as_posix()] = source.stat().st_size
                 continue
             target = destination / relative
@@ -349,7 +358,7 @@ def prepare_assets():
     from texture_atlas import manifest as atlas_manifest
     write_utf8(destination/'asset_atlases.lua',atlas_manifest(atlas_frames))
     write_utf8(BUILD/'asset-pruning.json', json.dumps(excluded, ensure_ascii=False, indent=2)+'\n')
-    print(f'裁剪Like Dreamer旧图集和宿主已替代的界面资源：{len(excluded)}个', flush=True)
+    print(f'裁剪开发资料及宿主已替代资源：{len(excluded)}个', flush=True)
     if OPTIMIZE_ASSETS:
         write_utf8(BUILD/'image-deduplication.json',json.dumps(image_duplicates,ensure_ascii=False,indent=2)+'\n')
         print(f'相同图片入包去重：{len(image_duplicates)}份，逻辑名称与独立纹理资源保留',flush=True)
@@ -367,10 +376,11 @@ def prepare_assets():
     write_utf8(destination/'asset_variants.lua','return {\n'+''.join(
         '  ['+json.dumps(src,ensure_ascii=False)+']='+json.dumps(dst,ensure_ascii=False)+',\n'
         for src,dst in sorted(asset_variants.items()))+'}\n')
-    copy_tree(ROOT / 'lua', destination / 'android')
+    copy_runtime_tree(ROOT/'lua',destination/'android',
+        lambda p:p.suffix=='.lua' and (INCLUDE_DIAGNOSTICS or p.name not in DIAGNOSTIC_SCRIPTS))
     if COMPRESSION_PROFILE:
         commit=subprocess.check_output(['git','-C',str(GAME),'rev-parse','HEAD'],text=True).strip()
-        write_utf8(destination/'android/build-profile.json',json.dumps(
+        write_utf8(BUILD/'build-profile.json',json.dumps(
             {'version':game_version(GAME),'profile':COMPRESSION_PROFILE,'source_commit':commit,
              'architecture':ABI,'texture_atlases':TEXTURE_ATLASES,**PROFILES[COMPRESSION_PROFILE]},
             ensure_ascii=False,indent=2)+'\n')
@@ -392,28 +402,6 @@ def prepare_assets():
     write_utf8(destination / 'android/resume-version.txt', resume_fingerprint(destination))
     write_utf8(destination / 'android/net-version.txt', resume_fingerprint(destination, include_android=False))
     shutil.copy2(ROOT / 'lua' / 'main.lua', assets / 'src' / 'main.lua')
-    for source in ENGINE.rglob('*'):
-        if source.is_file() and source.name.lower() in {
-            'license', 'license.txt', 'license.md', 'copying', 'copying.txt',
-            'copyright', 'copyright.txt', 'notice', 'notice.txt', 'authors', 'authors.txt',
-        }:
-            target = assets / 'licenses' / source.relative_to(ENGINE)
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(source, target)
-    write_utf8(assets / 'licenses' / 'SOURCE.txt',
-        'LuaSTG-x 20260913 及其随包依赖的源码与许可证来自：\n' + LOCK['url'] +
-        '\nSHA-256: ' + LOCK['sha256'] + '\nAndroid 适配变更见项目 android/patch_engine.py 和 android/native/。\n')
-    jit_lock = json.loads((ROOT / 'luajit.lock.json').read_text(encoding='utf-8'))
-    shutil.copy2(ROOT / 'LUAJIT_LICENSE.txt', assets / 'licenses/LUAJIT_LICENSE.txt')
-    write_utf8(assets / 'licenses/LUAJIT_SOURCE.txt',
-        'Android LuaJIT源码：' + jit_lock['url'] + '\nSHA-256: ' + jit_lock['sha256'] +
-        '\n本项目补丁：android/build_luajit.py、android/native/luajit_mcode_arena.inc。\n')
-    sdk = Path(os.environ.get('ANDROID_HOME', str(Path.home() / 'Library/Android/sdk')))
-    ndk = Path(os.environ.get('ANDROID_NDK_HOME', str(sdk / 'ndk' / LOCK['ndk'])))
-    if (ndk / 'NOTICE').exists():
-        target = assets / 'licenses/android-ndk/NOTICE'
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(ndk / 'NOTICE', target)
     # APK 直接保存原始资源，桌面 User/ 和 replay/ 从未参与打包。
     print(f'已准备 {len(paths)} 个游戏资源文件', flush=True)
     return assets
@@ -547,12 +535,13 @@ def sign_apk(tools, keytool, unsigned):
                hashlib.sha256((BUILD / 'AndroidManifest.xml').read_bytes()).hexdigest())
     print(f'发行包：{release}\nSHA-256：{digest}\n报告与校验：{reports}', flush=True)
     if COMPRESSION_PROFILE:
+        shutil.copy2(BUILD/'build-profile.json',reports/(release.stem+'-build-profile.json'))
         for name in ('asset-optimization','music-optimization','audio-optimization','font-optimization'):
             shutil.copy2(BUILD/(name+'.json'),reports/(release.stem+'-'+name+'.json'))
 
 
 def main():
-    global GAME, BUILD, NATIVE, DIST, ABI, OPTIMIZE_ASSETS, COMPRESS_AUDIO, LOSSY_IMAGES, OPTIMIZE_FONTS, TRANSPARENT_WEBP, COMPACT_MUSIC, COMPRESSION_PROFILE, TEXTURE_ATLASES
+    global GAME, BUILD, NATIVE, DIST, ABI, OPTIMIZE_ASSETS, COMPRESS_AUDIO, LOSSY_IMAGES, OPTIMIZE_FONTS, TRANSPARENT_WEBP, COMPACT_MUSIC, COMPRESSION_PROFILE, TEXTURE_ATLASES, INCLUDE_DIAGNOSTICS
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--game-root', type=Path, help='从指定的游戏源码快照打包，隔离工作区其他未提交改动')
     parser.add_argument('--engine-archive')
@@ -568,6 +557,7 @@ def main():
     parser.add_argument('--compression-profile',choices=tuple(PROFILES),help='核心图片无损，其他资源按1gb/750mb/500mb档压缩；超预算停止发布')
     parser.add_argument('--texture-atlases',action=argparse.BooleanOptionalAction,default=True,help='使用PyTexturePacker合并已核对的原生精灵散图，保持像素和原始尺寸（默认启用）')
     parser.add_argument('--package-only', action='store_true')
+    parser.add_argument('--include-diagnostics',action='store_true',help='额外放入开发诊断与性能探针；发行包默认不包含')
     parser.add_argument('--update-assets', '--update-lua', dest='update_assets', action='store_true', help='复用已经生成的原生库，更新 assets 并重新签名')
     parser.add_argument('--jobs', type=int, default=min(os.cpu_count() or 4, 8))
     args = parser.parse_args()
@@ -584,6 +574,7 @@ def main():
     COMPACT_MUSIC = args.compact_music
     COMPRESSION_PROFILE=args.compression_profile
     TEXTURE_ATLASES=args.texture_atlases
+    INCLUDE_DIAGNOSTICS=args.include_diagnostics
     if COMPRESSION_PROFILE:
         OPTIMIZE_ASSETS=LOSSY_IMAGES=COMPRESS_AUDIO=OPTIMIZE_FONTS=TRANSPARENT_WEBP=COMPACT_MUSIC=True
     if args.game_root:

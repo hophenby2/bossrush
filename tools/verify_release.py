@@ -14,10 +14,11 @@ def same(source,packed):
 
 def inputs(root):
     result=[]
+    include=runpy.run_path(str(root/'android/asset_policy.py'))['include_asset']
     for name in GAME_PATHS:
         path=root/name
         for p in sorted(path.rglob('*')) if path.is_dir() else [path]:
-            if p.is_file() and not p.name.startswith('.') and p.suffix not in {'.bak','.orig','.bakpool'}:result.append(p)
+            if p.is_file() and not p.name.startswith('.') and include(p.relative_to(root)):result.append(p)
     return result
 
 def verify(path,root,kind):
@@ -35,6 +36,7 @@ def verify(path,root,kind):
             relative=source.relative_to(root).as_posix()
             # Android/Mac 的入口由各自移植层提供，Windows 的 launch 不是 Lua 资源清单成员。
             if kind!='windows' and relative=='launch':continue
+            if kind!='windows' and source.suffix=='.hlsl':continue
             # Mac 共用 Android 的既有裁剪规则；被宿主替代的菜单/旧图集不要求入包。
             if not include(relative):excluded+=1;continue
             name=prefix+relative
