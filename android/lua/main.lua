@@ -60,7 +60,7 @@ end
 local function fail(message)
     local text = debug.traceback(tostring(message), 2)
     lstg.SystemLog('BOSSRUSH_ERROR: ' .. text)
-    local label = cc.Label:createWithSystemFont('Boss Rush HD '..(desktop and 'macOS' or 'Android')..'\n' .. text, 'sans-serif', 16*frameSize.height/540)
+    local label = cc.Label:createWithSystemFont('东方Collection '..(desktop and 'macOS' or 'Android')..'\n' .. text, 'sans-serif', 16*frameSize.height/540)
     label:setDimensions(frameSize.width-80, frameSize.height-80)
     label:setPosition(frameSize.width/2, frameSize.height/2); label:setTextColor({ r=255,g=150,b=150,a=255 })
     scene:addChild(label, 10000)
@@ -103,7 +103,7 @@ local function start()
     lstg.DoFile('launch.lua')
     local originalLoadConfigure = loadConfigure
     local function mobileSetting(s)
-        s.mod = 'Boss Rush HD'; s.resx, s.resy, s.windowed = frameSize.width, frameSize.height, desktop==true
+        s.mod = '东方Collection'; s.resx, s.resy, s.windowed = frameSize.width, frameSize.height, desktop==true
         s.nosplash = true
         if desktop then s.vsync=true elseif s.vsync==nil then s.vsync=false end
         -- 升级安装也启用新的移动端默认值；之后手动关闭的选择继续保留。

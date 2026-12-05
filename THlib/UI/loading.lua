@@ -30,20 +30,10 @@ local function LoadingImage()
     end}
     return list
 end
-LoadImageFromFile("loading", "THlib\\UI\\loading.png")
-
-local string = string
+local LoadingView=dofile('THlib/UI/loading_view.lua')
+LoadingView.prepare()
+ui.LoadingScreen=LoadingView
 local clock = lstg.AndroidClock or os.clock
-
-local SetImageState = SetImageState
-local SetFontState = SetFontState
-
-local Render = Render
-local RenderTTF = RenderTTF
-local RenderText = RenderText
-local RenderRect = RenderRect
-
-local Color = Color
 -- 手机留出绘制时间；单次资源加载完成后再检查墙钟预算，不在一帧内持续占满线程。
 local time = AndroidPlatform and 1 / 120 or 1 / 60
 
@@ -120,46 +110,7 @@ end
 local function renderLoading(self)
     local portrait=AndroidPortrait and AndroidPortrait.enabled()
     if portrait and not AndroidPortrait.rendering then return AndroidPortrait.loading(self,renderLoading) end
-    local center,left,right,barY,tipY,statusY,imageY,imageScale=480,150,810,62.5,170,25,270,1
-    local tipSize=1
-    if portrait then
-        center=screen.width/2
-        left,right=24,screen.width-24
-        imageScale=(right-left)/960
-        tipSize=.9
-        -- 底图、完整tip区域、读条及状态组成居中的连续一组，避免长屏按百分比分散。
-        -- 按整份tip列表预留高度，随机换tip不会让图片和读条上下跳动。
-        local rows,step=1,30*tipSize
-        for _,text in ipairs(TIP or {self.text}) do
-            local lines,lineStep=ui:TipLayout(text,right-left,tipSize)
-            rows,step=max(rows,#lines),lineStep
-        end
-        local imageHeight=540*imageScale
-        local blockHeight=imageHeight+38+(rows-1)*step+52+44+16
-        local top=(screen.height+blockHeight)/2
-        imageY=top-imageHeight/2
-        tipY=top-imageHeight-38
-        barY=tipY-(rows-1)*step-52
-        statusY=barY-44
-        SetImageState('white','',Color(255,0,0,0))
-        RenderRect('white',0,screen.width,0,screen.height)
-    end
-    Render('loading',center,imageY,0,imageScale,imageScale)
-    ui:RenderText('title',"少女折寿中"..string.rep('.',int(self.timer/20%6)+1),
-        center,statusY,1,Color(255,255,227,132),'centerpoint')
-    local length=min(self.index/self.maxindex,1)
-    local innerLeft,innerRight=left+2,right-2
-    SetImageState('white','',255,255,255,255)
-    RenderRect('white',left,right,barY-12.5,barY+12.5)
-    SetImageState('white','',255,0,0,0)
-    RenderRect('white',innerLeft,innerRight,barY-10.5,barY+10.5)
-    SetImageState('white','',Color(180,255-155*length,255*length,100*length))
-    RenderRect('white',innerLeft,innerLeft+length*(innerRight-innerLeft),barY-10.5,barY+10.5)
-    SetFontState('Score','',Color(255,255*length,255-28*length,100+32*length))
-    ui:RenderTip(self.text,center,tipY,right-left,tipSize,
-        Color(255,250,128,114+50*sin(self.timer*2)))
-    ui:RenderText('title',('%0.2f%% ( %d / %d ) '):format(length*100,min(self.index,self.maxindex),self.maxindex),
-        center,barY,.8,Color(255,255*length,255-28*length,100+32*length),'centerpoint')
+    LoadingView.render(self,portrait)
 end
 
 stage_init.render=renderLoading
@@ -173,11 +124,11 @@ function L.beforeFrame()
     if next and next.is_menu then L.state=nil;return false end
     local s=L.state
     if next and not next.is_menu and (not s or s.target~=next) then
-        L.state={target=next,start=clock(),index=0,maxindex=3,text='正在准备战斗，请稍候。',timer=0}
+        L.state={target=next,start=clock(),index=0,maxindex=3,text=LoadingView.config.battleTip,timer=0}
         return true
     end
     if not s and RogueEncounter and RogueEncounter.preloading() then
-        L.state={target=stage.current_stage,start=clock(),index=1,maxindex=3,text='正在准备战斗，请稍候。',timer=0,preload=true}
+        L.state={target=stage.current_stage,start=clock(),index=1,maxindex=3,text=LoadingView.config.battleTip,timer=0,preload=true}
         return true
     end
     if not s then return false end

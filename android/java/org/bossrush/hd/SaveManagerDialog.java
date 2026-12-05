@@ -92,7 +92,7 @@ final class SaveManagerDialog extends Dialog {
             @JavascriptInterface public boolean copy(String value) {
                 if (value == null || value.length() > 800000) return false;
                 try {
-                    ((ClipboardManager) activity.getSystemService(Activity.CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("Boss Rush 存档", value));
+                    ((ClipboardManager) activity.getSystemService(Activity.CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("东方Collection 存档", value));
                     return true;
                 } catch (RuntimeException error) { return false; }
             }

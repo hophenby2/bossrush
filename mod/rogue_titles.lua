@@ -48,7 +48,7 @@ function T.presentationLayout(count)
         nameY=nameY,nameSize=nameSize,bossY=bossY,bossSize=bossSize,stageY=stageY,stageSize=stageSize,top=top,bottom=bottom,width=width}
 end
 function T.stageLayout(a)
-    a.width=a.width or textWidth(a.text)
+    a.width=a.width or textWidth(a.text:upper())
     local presentation=a.preview_rows and T.presentationLayout(a.preview_rows)
     return {x=screen.width/2,y=presentation and presentation.stageY or screen.height/2,
         alpha=255*math.min(clamp(a.age/T.STAGE_IN),clamp((T.STAGE_DURATION-a.age)/T.STAGE_OUT)),
@@ -58,7 +58,7 @@ function T.stage(a)
     local p=T.stageLayout(a)
     local rgb=a.stage==6 and {255,75,85} or {255,255,255}
     canvas(function()
-        ui:RenderText('title',a.text,p.x,p.y,p.size,Color(p.alpha,unpack(rgb)),'centerpoint')
+        ui:RenderText('title',a.text:upper(),p.x,p.y,p.size,Color(p.alpha,unpack(rgb)),'centerpoint')
     end)
 end
 function T.announce(run,first,second)

@@ -80,7 +80,7 @@ for level,case in pairs(timings)do
 end
 -- 原作NativePlayers.miss的真实扣命分支：结界破裂不算死亡，延迟演出前不提前扣命。
 local f=assert(io.open('THlib/native_players.lua'));local text=f:read('*a');f:close()
-local first=assert(text:find('function P.miss(p)',1,true));local last=assert(text:find('local function tick(p)',first,true))
+local first=assert(text:find('function P.miss(',1,true));local last=assert(text:find('local function tick(p)',first,true))
 local P={adapters={},state=function()return nativeState end,barriers=function(v)return v.barrier and v.barrier/100000 or 0 end}
 assert(loadstring('local P,SourceDeath=...\n'..text:sub(first,last-1)))(P,D)
 boss_group={}
@@ -91,6 +91,25 @@ P.miss(b);assert(nativeState.life==10 and not R.locked(b),'死亡演出延期阶
 b.native_death_clock=30;P.miss(b)
 assert(nativeState.life==5 and R.locked(b),'原作真正扣命没有建立复活锁')
 print('PASS 六作原作死亡计时/入场终点、真正扣命、死亡延期与只破结界例外')
+
+-- 真正碰撞入口：无雷不等原作命中窗口或延期扣命，有雷仍保留窗口。
+local beginHit=assert(text:find('function Player:colli(other)',1,true))
+local endHit=assert(text:find('function Player:render()',beginHit,true))
+local collider={};P.out=function()return false end
+assert(loadstring('local Player,P,SourceDeath,ActorCollision,OriginalBulletVisual=...\n'..text:sub(beginHit,endHit-1)))(
+    collider,P,D,{contact=function()return true end},{cancel_bullet=noop})
+for _,stock in ipairs({0,5}) do
+    nativeState={level=35,life=10,bombs=stock,power=0}
+    local actor={native_level=35,x=0,y=0,protect=0,death=0,machine={window=10,art='reimu'}}
+    collider.colli(actor,{group=GROUP.ENEMY_BULLET})
+    if stock==0 then
+        assert(nativeState.life==5 and not actor.hit and actor.native_death_clock==0 and R.locked(actor),
+            '无雷碰撞没有当帧扣命，或跳过了正常死亡演出')
+        for _=1,30 do D.frame(actor) end
+        assert(nativeState.life==5 and actor.native_death_clock==30,'原定延期结束时重复扣命')
+    else assert(nativeState.life==10 and actor.hit==10 and not R.locked(actor),'有雷时丢失原作决死窗口') end
+end
+print('PASS 原作自机无雷碰撞当帧扣命，死亡演出保留；有雷仍保留决死')
 
 -- Like Dreamer用原始_settleDeath区分免死雷与扣命，桥接在逻辑坐标/世界坐标之间同步入场。
 LikeDreamer={};dofile('mod/GAME/ports/dreamer/LikeDreamer/core.lua')

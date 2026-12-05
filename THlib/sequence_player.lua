@@ -355,6 +355,12 @@ function P.collide(p,other)
     p.death=90
     item.ClearBossBonus()
     if other.imgclass then object.Del(other) end
+    local available=s.game==10 and s.power>=20 or s.game~=10 and s.bombs>=1
+    if not available then
+        p.original_deathbomb,p.original_death_freeze=nil,nil
+        P.miss(p);p.original_respawn=s.game==10 and 30 or 60
+        New(player_death_ef,p.x,p.y);P.systemSound('death',p.x);P.clear('death',p.x,p.y,64)
+    end
     return true
 end
 local function move(p,key)

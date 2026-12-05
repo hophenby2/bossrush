@@ -302,7 +302,7 @@ if not AndroidPlatform then
 end
 
 SetSplash(true)
-SetTitle(setting.mod)
+SetTitle('东方Collection')
 SetWindowed(setting.windowed)
 SetResolution(setting.resx, setting.resy)
 SetFPS(60)

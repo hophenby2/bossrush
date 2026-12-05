@@ -391,7 +391,7 @@ function system:frame()
     else
         if GameDrops then GameDrops.playerStep(p) end
         self:updateKeyState() --更新自机按键状态（之后应改为外部调用）
-        -- 命中后保留8个逻辑帧接收决死；残机、miss计数和死亡演出只在窗口结束后提交。
+        -- 有库存雷时保留8个逻辑帧接收决死；无雷的碰撞已经当帧提交死亡。
         local automatic=false
         if p.__deathbomb_pending and p.death<=90 then
             automatic=GameDrops and GameDrops.autoBomb(p) or false
@@ -459,9 +459,16 @@ function system:colli(other)
                 lstg.var.sakura = 0
                 lstg.var.sakura_bonus = false
             else
-                p.death=98
-                p.__deathbomb_pending=true
+                local empty=GameDrops and GameDrops.bombsEnabled() and GameDrops.bombState(p)<1
+                p.death=empty and 90 or 98
+                p.__deathbomb_pending=not empty or nil
                 if not (SequenceResources and SequenceResources.systemSound('death',p.x)) then PlaySound("pldead00",0.5) end
+                if empty then
+                    -- 无库存雷时立即提交，不能等下一帧恢复或死亡补雷后再触发自动决死。
+                    if GameNet then GameNet.miss(p) end
+                    item.PlayerMiss(p)
+                    New(player_death_ef,p.x,p.y)
+                end
             end
             cancel_contact_bullet(other)
             return true

@@ -177,7 +177,7 @@ local function synchronize(advance)
 end
 function H.names()
     local out,seen={},{}
-    for _,row in ipairs(H.current) do Names.append(out,seen,Names.actor(row.boss)) end
+    for _,row in ipairs(H.current) do Names.append(out,seen,Names.actor(row.boss,H.entry and H.entry.level)) end
     return out
 end
 function H.frame() synchronize(true) end

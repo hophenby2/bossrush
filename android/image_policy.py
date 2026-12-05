@@ -25,7 +25,7 @@ def noncore_category(path):
         return '栖霞园旧月亮背景序列'
     if path.startswith('Resources/th39/5bg-'):
         return '永夜篇五面场景纹理'
-    if path in {'THlib/UI/ui_bg.png', 'THlib/UI/ui_bg2.png', 'THlib/UI/menu_bg.png',
+    if path in {'THlib/UI/loading.png', 'THlib/UI/ui_bg.png', 'THlib/UI/ui_bg2.png', 'THlib/UI/menu_bg.png',
                 'THlib/UI/menu_bg2.png', 'THlib/UI/menu_bg_sub.png'} or path.startswith('Resources/UI/tech_tree/'):
         return '菜单与界面背景'
     if path.startswith('Resources/Special/') and path.endswith('_player_tachie.png'):

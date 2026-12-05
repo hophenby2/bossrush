@@ -101,9 +101,9 @@ local function renderedNames()
     assert(intro==header,'实际报幕与左上角提交了不同的Boss名：'..intro..' / '..header)
     return header
 end
-assert(renderedNames()=='Emitsu','祈华梦原作HUD名字未绘制')
+assert(renderedNames()=='神光月绘光','祈华梦姓名贴图对应的文字未绘制')
 b.ui_names={'Mokou','Keine'}
-assert(renderedNames()=='Mokou|Keine','双人原作名单没有同时进入两条绘制路径')
+assert(renderedNames()=='藤原妹红|上白泽慧音','双人原作名单没有同时进入两条绘制路径')
 b.ui_names,b.ui.name=nil,''
 assert(renderedNames()=='','无名Boss仍绘制了注册名、卡片名或上一场姓名')
 print('PASS 正式报幕/左上角绘制提交一致：祈华梦HUD名、双人组与空名字')

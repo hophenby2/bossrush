@@ -29,9 +29,11 @@ FIELDS = [
 EVENT_FIELDS = {**PROPS, '进入遮罩瞬间': 'maskEntered', '状态': 'status', '状态帧': 'statusFrame'}
 ROAD = set('SetEnemy CopyEnemy AddEvent SetEnemyItems SetNoHarmTime SetHideTime PauseByEnemy Pause BindFamiliar SetEnemyUnderneath SetEnemyBarrageDispel SetEnemyDeadCondition'.split())
 PRESENTATION = set('PlayMusic FadeoutMusic FadeinMusic LoadBackGround ShowDialog SetEnemyBarrageUnderActor RaiseEffect SetEnemyExplo SetBackgroundEffect StopBackgroundEffect AdjustBackgroundEffect FadeinBackground FadeinEnvSound FadeoutEnvSound PlaySound SkipMusic ReplaceBackgroundEffect DistortEffect BreakBackgroundEffect SetBossCardBackground SetBossCardOpenEffect SetBossCardSide SetBossCardTip PreloadMusic SetBossDialogDelay KeepBackground TimeIgnoreBackground SetSpecialItem SetBossCardBombMoveFactor SetBossCardBarrageOrder SetBossCardDialog SetBossCardDispel LastBoss PauseLantern Respawn PlaceTeammate StartProtect EndProtect'.split())
+# BossStage.DrawSide按BaseSet[4]选择Graphics/Character/bossside.xna的240像素姓名列。
+# 各演员姓名列：0、3、6、6、10、13、17、20、25、28；第3列可读文字是God's Toy。
 ACTORS = [
-    ['莉格露·奈特巴格', 'Tewi'], ['廷达', 'Kagerou'], ['？？？', 'Tewi'],
-    ['因幡帝', 'Tewi'], ['上白泽慧音', 'Reisen'], ['铃仙·优昙华院·因幡', 'Reisen'],
+    ['莉格露·奈特巴格', 'Tewi'], ["God's Toy", 'Kagerou'], ['因幡帝', 'Tewi'],
+    ['因幡帝', 'Tewi'], ['上白泽慧音', 'Reisen'], ['铃仙·U·因幡', 'Reisen'],
     ['蓬莱山辉夜', 'Reisen'], ['八意永琳', 'Reisen'], ['「修普诺斯」', 'Yukari'], ['「塔纳托斯」', 'Yukari'],
 ]
 

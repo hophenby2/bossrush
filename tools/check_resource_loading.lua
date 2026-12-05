@@ -13,6 +13,9 @@ setting={displayBG=true,keysys={menu=27}}
 stage={stages={}}
 function stage.New(name) local s={};stage.stages[name]=s;return s end
 ui={RenderText=noop,RenderTip=noop}
+screen={width=960,height=540}
+GetTextureSize=function() return 1672,941 end
+FindResFont=function() return {calcSize=function(_,text) return {x=#text*16} end} end
 mask_fader={Do=noop,frame=noop}
 LoadImageFromFile,SetImageState,SetFontState,Render,RenderRect,Color=noop,noop,noop,noop,noop,noop
 dofile('THlib/lib/Ltask.lua')
@@ -63,7 +66,7 @@ local function scene(name,resources)
         local encounter={warmup=function()
             P.run(function() for _=1,4 do coroutine.yield() end end)
         end}
-        assert(loadstring('local battle,encounter=...;\n'..prepare))(s,encounter)
+        assert(loadstring('local battle,encounter=...;local config={affixes=false};\n'..prepare))(s,encounter)
     end
     return s
 end

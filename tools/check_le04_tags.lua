@@ -1,4 +1,4 @@
--- 实时文本、三种原版底框、逐行音序以及单次合成；不访问玩家存档。
+-- 共用底框按类别染色、白字黑边、逐行音序以及单次合成；不访问玩家存档。
 local n=0
 local function check(v,label)assert(v,label);n=n+1 end
 screen={width=960,height=540};lstg={viewmode='world',world={scrl=288,scrr=672,scrb=46,scrt=494}}
@@ -8,7 +8,7 @@ local s={rows={'a','b','c','d'},age=0}
 for age=1,T.DURATION do s.age=age;T.frame(s) end
 check(table.concat(sounds,',')=='rogue_tag_le04_note_0,rogue_tag_le04_note_1,rogue_tag_le04_note_2,rogue_tag_le04_note_3','原作四行音序与每行仅播放一次')
 s.age=141;T.frame(s);check(#sounds==4,'续玩恢复不重播已触发的音效')
-local terms={a={text='实时词条A',kind='positive'},b={text='实时词条B',kind='negative'},c={text='实时词条C',kind='calamity'},d={text='实时词条D',kind='negative'}}
+local terms={a={text='实时词条a',kind='positive'},b={text='bomb封印 lv3',kind='negative'},c={text='实时词条c',kind='calamity'},d={text='实时词条d',kind='negative'}}
 local colors={positive={110,235,145},negative={255,225,90},calamity={255,65,80}}
 local loaded,stack,draws,texts,posts={}, {},{},{},{}
 GetResourceStatus=function()return 'stage'end;SetResourceStatus=function()end
@@ -24,24 +24,30 @@ PushRenderTarget=function(name)check(#stack==0,'单个文字层只捕获一次')
 PopRenderTarget=function(name)check(stack[#stack]==name,'文字层目标配对');stack[#stack]=nil end
 RenderClear=function()end;SetImageState=function()end;RenderRect=function()end
 RenderTexture=function(name,blend,...)draws[#draws+1]={name,...}end
-PostEffect=function(name,target,filter,blend,bounds)posts[#posts+1]=bounds end
+PostEffect=function(name,target,filter,blend,bounds,textures)bounds.textures=textures;posts[#posts+1]=bounds end
 ui={RenderText=function(self,font,text,x,y,size,color)texts[#texts+1]={text=text,x=x,y=y,size=size,color=color}end}
 s.age=162;T.render(s,terms,colors)
-check(#loaded==7,'三底框和四声音各加载一次')
+check(#loaded==5,'共用底框和四声音各加载一次')
 check(#draws==4 and #texts==4 and #posts==1 and #stack==0,'四行文字与底框只合成一次')
 for i=1,4 do
     local b=posts[1][i]
     check(b[1]>=288/960 and b[3]<=672/960 and b[2]>=46/540 and b[4]<=494/540,'词条合成不能覆盖战斗区外框')
 end
 for i=1,4 do
-    check(texts[i].text==terms[s.rows[i]].text,'词条名称来自实时文本')
+    check(texts[i].text==terms[s.rows[i]].text:upper(),'词条名称来自实时文本并将英文大写')
     local tint=colors[terms[s.rows[i]].kind]
     for channel=1,3 do
-        check(texts[i].color[channel+1]==255,'中间层文字保持白色，合成后精确染色')
-        check(posts[1][i+4][channel]==tint[channel]/255,'每行底图与文字共用绿/黄/红染色参数')
+        check(texts[i].color[channel+1]==255,'独立文字层保持白字')
+        check(posts[1][i+4][channel]==tint[channel]/255,'底图按类别使用绿/黄/红染色参数')
     end
 end
-check(draws[1][1]=='rogue_tag_le04_frame_2' and draws[2][1]=='rogue_tag_le04_frame_1' and draws[3][1]=='rogue_tag_le04_frame_0','保留三种原作底图纹样')
+for _,draw in ipairs(draws) do check(draw[1]=='rogue_tag_le04_frame_1','统一使用原黄色底图纹样') end
+check(posts[1].textures[1][1]=='rogue_tag_le04_layer_text','文字层独立采样，不能随底图染色')
+local rows=T.layout(s,terms,colors)
+check(rows[1].size>1.8*rows[1].scale,'短标签字号应接近原始字号的两倍')
+terms.a.text=string.rep('长词条',20)
+local fitted=T.layout(s,terms,colors)[1]
+check(fitted.size*dofile('mod/rogue_titles.lua').textWidth(fitted.text)<=280*fitted.scale+1e-8,'长标签仍限制在底框内')
 check(posts[1][5][4]==0,'GLES使用自下向上的裁切坐标')
 AndroidPlatform,BossRushDesktop={},true
 FindResFont=function()return {calcSize=function(_,text)return {x=#text*16}end}end
@@ -49,7 +55,7 @@ T.render(s,terms,colors)
 check(posts[2][5][4]==1,'Metal单独翻转裁切坐标，不翻转素材采样')
 AndroidPlatform,BossRushDesktop=nil,nil
 terms.a.text='修改后的实时词条';T.render(s,terms,colors)
-check(texts[9].text=='修改后的实时词条' and #loaded==7,'文本可即时改变，不烘焙或重载文字图片')
+check(texts[9].text=='修改后的实时词条' and #loaded==5,'文本可即时改变，不烘焙或重载文字图片')
 for _,size in ipairs({{960,540},{540,1200}})do
     screen.width,screen.height=unpack(size)
     for age=0,307 do s.age=age;local rows=T.layout(s,terms,colors)

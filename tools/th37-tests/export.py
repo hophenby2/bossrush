@@ -167,8 +167,8 @@ def main():
     if m:out.append((time(m[1]),m[2]))
   return sorted(enumerate(out),key=lambda pair:(pair[1][0],pair[0]))
  chapters=[];next_id=37000;allcards=[]
- # 原作dialogn姓名条、对话敌方索引与SetBoss演员编号对应；不能按关卡序号猜角色。
- actors={2:('橙','Chen'),3:('伊吹萃香','Suika'),4:('爱丽丝·玛格特罗依德','Ran'),5:('莉莉·怀特','Alice'),6:('八云蓝','Byakuren'),7:('修普','Knowledge'),8:('西行寺幽幽子','Yuyuko'),9:('八云紫','Yukari')}
+ # 显示姓名与行走图资源键分开维护；演员2为修普、7为橙，不能从替代图名推断身份。
+ actors={2:('修普','Chen'),3:('伊吹萃香','Suika'),4:('爱丽丝·玛格特罗依德','Ran'),5:('莉莉·怀特','Alice'),6:('八云蓝','Byakuren'),7:('橙','Knowledge'),8:('西行寺幽幽子','Yuyuko'),9:('八云紫','Yukari')}
  for stage,diff in [(s,4) for s in range(1,7)]+[(7,5),(8,6)]:
   name=str(stage)+'0'+str(diff);names={line.split(' ',1)[0]:line.split(' ',1)[1] for line in text('s'+str(diff)).splitlines() if ' ' in line};cs=commands(text(name));bosses=[];roads=[];current=None;driver=[];lasttime=0;roadstart=0
   for order,(tick,cmd) in cs:
@@ -181,7 +181,7 @@ def main():
    elif fn=='SetBossCard':
     kind,bid,seconds,hp=map(int,args_[:4]);flag=args_[4] if len(args_)>4 else '';key=str(stage)+str(bid);pattern(key)
     if flag=='CONTINUE':current['cards'][-1].setdefault('continuations',[]).append({'pattern':key,'time':seconds,'hp':hp});continue
-    ident=next_id;next_id+=1;actorname,img=actors.get(current['actor'],('梦华祭角色','Yukari'));title=names.get(('f' if not kind else '')+key,('符卡' if kind else '通常弹幕')+' '+key)
+    ident=next_id;next_id+=1;actorname,img=actors[current['actor']];title=names.get(('f' if not kind else '')+key,('符卡' if kind else '通常弹幕')+' '+key)
     c={'id':ident,'pattern':key,'spell':kind==1,'seconds':seconds,'hp':hp,'immune':int(flag) if flag.isdigit() else 0,'flag':flag,'title':title,'actor':actorname,'image':img,'chapter':str(stage) if stage<=6 else 'EX' if stage==7 else 'PH','boss':current['id']}
     current['cards'].append(c);allcards.append(c)
    elif fn=='SetBossItems':

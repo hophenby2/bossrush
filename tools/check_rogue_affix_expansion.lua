@@ -118,6 +118,45 @@ for level,id in ipairs({'laser_array','laser_array_2','laser_array_3','laser_arr
     end
 end
 A.effects.spawnLaser,run.encounter=spawn,encounter
+-- 激光阵的发射和既有光束共用作品时间；冻结在边界时也不能提前实弹化。
+local savedSound=PlaySound
+for _,level in ipairs({35,37}) do
+    phase({'laser_array'});objects={};run.encounter={level=level}
+    local c={slow=.5}
+    boss_group={level==35 and {mhj_controller=c} or {mhj3_card={actors={{controller=c}}}}}
+    local shots={}
+    A.effects.spawnLaser=function(_,s)shots[#shots+1]=s.laserClock end
+    local function advance(n)
+        for _=1,n do run.affixes.combatAge=run.affixes.combatAge+1;A.effects.frame(run,run.affixes) end
+    end
+    advance(100);check(#shots==0 and run.affixes.laserClock==50,'半速发射时钟')
+    c.slow=level==37 and .01 or 0
+    advance(120);check(#shots==0 and run.affixes.laserClock==50,'时停期间不继续发射')
+    c.slow=.5;advance(100);check(#shots==1 and shots[1]==100,'恢复后从原时钟继续发射')
+    A.effects.spawnLaser=spawn
+    local fires=0
+    PlaySound=function(name)if name=='rogue_le04_support_fire' then fires=fires+1 end end
+    spawn(run,run.affixes);local beam=objects[#objects]
+    for _=1,200 do beam.class.frame(beam) end
+    check(not beam.colli and fires==0 and near(beam._affix_clock,100),'半速预警长度')
+    c.slow=level==37 and .01 or 0
+    for _=1,20 do beam.class.frame(beam) end
+    check(not beam.colli and fires==0 and near(beam._affix_clock,100),'实弹边界时停不能提前开火')
+    c.slow=.5
+    for _=1,20 do beam.class.frame(beam) end
+    check(beam.colli and fires==1,'缓时有效段只播放一次发射音')
+    for _=1,21 do beam.class.frame(beam) end
+    check(beam.deleted and fires==1,'缓时收束与删除不泄漏光束')
+end
+A.effects.spawnLaser,PlaySound,boss_group,run.encounter=spawn,savedSound,nil,encounter
+NativeTime={owner={},scale=.25};run.encounter={level=36}
+check(A.effects.laserTimeRate(run)==1,'全局逻辑预算已经缩放，不能二次减速')
+NativeTime.scale=.01
+check(A.effects.laserTimeRate(run)==0,'全局时停期间保持激光状态')
+NativeTime=nil;GetCurrentSuperPause=function()return 30 end
+check(A.effects.laserTimeRate(run)==0,'引擎超级暂停期间不推进激光阵')
+GetCurrentSuperPause=nil
+NativeTime=nil;run.encounter=encounter
 -- 用正式捕获边界执行图层序列，验证黑化只捕获弹体、不覆盖Boss/自机/UI。
 GetResourceStatus=function()return 'global'end;SetResourceStatus=function()end
 CreateRenderTarget=function()end;LoadFX=function()end;Color=function(...)return {...}end

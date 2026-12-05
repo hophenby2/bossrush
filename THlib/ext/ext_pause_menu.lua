@@ -9,9 +9,7 @@ local pausemenu = {  }
 LoadFX("fx:pause_menu_blur", "shader\\texture_BoxBlur49.hlsl")
 
 
-local TIP = {
-    '本游戏免费公开，素材来源于网络',
-}
+local TIP = dofile('THlib/UI/loading_config.lua').tips
 _G.TIP = TIP
 
 function pausemenu:init()

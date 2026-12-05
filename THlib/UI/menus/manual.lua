@@ -63,7 +63,7 @@ function manual:init(exitFunc)
         "4.射命丸文和拍照模式",
         "5.琪露诺和冻结模式",
         "6.特色系统相关",
-        "7.关于bossrush",
+        "7.关于东方Collection",
     }
     self.content = loadtxt()
     self.pos = 1

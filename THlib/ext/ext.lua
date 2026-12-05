@@ -92,7 +92,7 @@ end
 ---设置标题
 local function ChangeGameTitle()
     if AndroidPlatform then return end -- 移动端 SetTitle 为空实现，不逐帧构造废弃的标题字符串。
-    local mod = setting.mod
+    local mod = '东方Collection'
     local t = table.concat({
         string.format("FPS=%.1f", GetFPS()),
         "Objects=" .. GetnObj(),

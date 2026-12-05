@@ -204,7 +204,7 @@ end)
 expose('ChangeVideoMode', function() return true end)
 expose('EnumResolutions', function() return { { 960, 540 } } end)
 expose('EnumGPUs', function() return { 'Android OpenGL ES' } end)
-expose('GetVersionName', function() return 'Boss Rush HD Android / LuaSTG-x 20260913' end)
+expose('GetVersionName', function() return '东方Collection Android / LuaSTG-x 20260913' end)
 expose('GetVersionNumber', function() return 0x1000 end)
 -- Unity Soft Additive / Sub 的 screen：先预乘 alpha，再使用 ONE、ONE_MINUS_SRC_COLOR。
 local screenProgram=assert(CreateShaderProgramFromPath('shader/Fog_Liner.vert','shader/ColorMulti_Screen.frag'))

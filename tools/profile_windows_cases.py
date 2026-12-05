@@ -17,6 +17,7 @@ def main():
     sys.stdout.reconfigure(encoding='utf-8')
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--case', choices=['th37-stage6', 'th39-39060', 'window', 'frame-pacing', 'image-state', 'object-image-state', 'target-query', 'source-audio', 'catalogue', 'practice', 'sequence'], required=True)
+    parser.add_argument('--export-boss-names', type=Path, help='catalogue加载完成后导出每张卡的Boss预告名单，不运行攻击')
     parser.add_argument('--level', type=int, help='正式练习的内部 level，保留原编号')
     parser.add_argument('--card', type=int, help='正式练习 card_id')
     parser.add_argument('--machine', help='原作机体 ID；省略时使用该作默认机体')
@@ -63,6 +64,10 @@ def main():
     parser.add_argument('--shield', action='store_true', help='覆盖闭灯保护消弹分支及其 61/60 帧边界')
     parser.add_argument('--fps', type=int, default=60)
     args = parser.parse_args()
+    if args.export_boss_names:
+        if args.case != 'catalogue':
+            parser.error('--export-boss-names 只用于 catalogue')
+        args.export_boss_names = args.export_boss_names.resolve()
     if args.case in ('catalogue','practice','sequence'):
         args.full_game=True
     if args.case=='practice' and (args.level is None or args.card is None):

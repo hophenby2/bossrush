@@ -518,6 +518,9 @@ function GameInit()
                     if not active and current and current.stage_name=='menu' and current.timer>=45 then
                         local practice=dofile('mod/original_practice.lua')
                         if config.case=='catalogue' then
+                            if config.export_boss_names then
+                                result.boss_name_cards=assert(loadfile('tools/export_boss_name_catalog.lua'))()(config.export_boss_names)
+                            end
                             result.catalogue={}
                             for _,game in ipairs(practice.stages) do
                                 local entry={code=game.code,level=game.level,title=game.title,cards={},machines={}}

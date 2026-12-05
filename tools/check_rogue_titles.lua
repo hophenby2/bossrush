@@ -146,3 +146,14 @@ assert(not T.bossLayout(run),'把上一场Boss接到了本场报幕')
 T.preview(run,entry)
 assert(#T.bossLayout(run)==2,'预告错误接入上一卡的实时名单')
 print('PASS Boss报幕与左上角实时名单一致：同数换名、减少、清空、首帧和跨卡隔离')
+
+-- 普通原作卡也必须与符卡预告同时显现，而不是等对象出生后补名字。
+_sc_pr_table[29]={{sc_group={{card={card_id=470}}}}}
+local early={affixes={rows={'tag'}}}
+T.preview(early,{level=29,index=1,title='永夜抄1道中Boss1非'})
+for i=1,T.NAME_IN do T.frame(early) end
+local bossName,cardName=T.bossLayout(early)[1],T.nameLayout(early)[1]
+assert(bossName.text=='莉格露·奈特巴格' and bossName.alpha==cardName.alpha and bossName.alpha==255,
+    'Boss名与符卡名没有在预告期间同步渐显')
+assert(early.card_title.age==0,'提前姓名显示推进了正式飞行时钟')
+print('PASS 普通原作Boss姓名与符卡名在词条预告期间同时显示')

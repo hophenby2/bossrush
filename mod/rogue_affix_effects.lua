@@ -38,27 +38,57 @@ end
 function V.barrierStep(b,w,age)
     return Le04.barrierStep(b,w,age)
 end
+function V.laserTimeRate(run)
+    if GetCurrentSuperPause and GetCurrentSuperPause()>0 or player and player.time_stop then return 0 end
+    local time=NativeTime
+    if time and time.owner and not time.owner.closed and time.scale<=.01 then return 0 end
+    -- 全局NativeTime/timeslow已在宿主逻辑入口缩放，不能在这里再乘一次。
+    -- 幕华祭把缓时保存在各攻击控制器内，宿主附加激光需要显式接入。
+    local level=run.encounter and run.encounter.level
+    if level~=35 and level~=37 then return 1 end
+    local rate=1
+    local function include(c)
+        if c and not c.closed then
+            local value=c.slow or 1
+            -- 永夜篇用0.01表示原作时停；普通缓时最低为0.5。
+            if level==37 and value==.01 then value=0 end
+            rate=math.min(rate,value)
+        end
+    end
+    for _,b in ipairs(boss_group or {}) do if IsValid(b) and not b.is_exploding then
+        include(b.mhj_controller)
+        local ctx=b.mhj3_card
+        for _,actor in ipairs(ctx and ctx.actors or {}) do include(actor.controller) end
+    end end
+    return rate
+end
 local beamClass
 function V.spawnLaser(run,s)
     V.prepare()
     if not beamClass then
         beamClass=Class(laser,{
-            init=function(o,g)
+            init=function(o,g,owner)
                 local angle=math.rad(g.rot)
                 laser.init(o,4,g.x-g.length*.5*math.cos(angle),g.y-g.length*.5*math.sin(angle),g.rot,
                     0,g.length,0,2*.6*g.normalScale,0,0)
                 o._le04_support=g
+                o._affix_run,o._affix_clock=owner,0
                 o.bound=false;o._rogue_host_overlay=true;o._affix_laser=true
                 PlaySound('rogue_le04_support_warning',200/255,0)
             end,
             frame=function(o)
-                local t=o.timer
+                local rate=V.laserTimeRate(o._affix_run)
+                if rate<=0 then laser.frame(o);return end
+                local t=math.floor(o._affix_clock+1e-9)
                 local width,colli,alive=Le04.supportFrame(t)
                 if not alive then object.RawDel(o);return end
                 o._affix_draw_width=width
                 o.w,o.alpha,o.colli=width*.6*o._le04_support.normalScale,1,colli
-                if t==100 then PlaySound('rogue_le04_support_fire',120/255,0) end
+                if t>=100 and not o._affix_fired then
+                    o._affix_fired=true;PlaySound('rogue_le04_support_fire',120/255,0)
+                end
                 laser.frame(o)
+                o._affix_clock=o._affix_clock+rate
             end,
             render=function(o)
                 local g=o._le04_support;local half=(o._affix_draw_width or 2)*.5
@@ -72,16 +102,25 @@ function V.spawnLaser(run,s)
             end,
         },true)
     end
-    local gen=Rand();gen:Seed((run.seed+run.current*65537+s.combatAge*97+113)%2147483647)
+    local clock=s.laserClock or s.combatAge
+    local gen=Rand();gen:Seed((run.seed+run.current*65537+clock*97+113)%2147483647)
     keep(New(beamClass,Le04.supportGeometry(lstg.world,gen:Int(0,10000)/10000,
-        gen:Int(0,10000)/10000,gen:Int(0,10000)/10000)))
+        gen:Int(0,10000)/10000,gen:Int(0,10000)/10000),run))
 end
 function V.frame(run,s)
     if A.delay_barrier then
         s.barrier=s.barrier or {}
         V.barrierStep(s.barrier,lstg.world,run.affix_time)
     end
-    if A.laser_array and Le04.supportDue(s.combatAge,A.laser_array)then V.spawnLaser(run,s)end
+    if A.laser_array and s.combatAge>0 then
+        s.laserBudget=(s.laserBudget or 0)+V.laserTimeRate(run)
+        local steps=math.floor(s.laserBudget+1e-9)
+        s.laserBudget=s.laserBudget-steps
+        for _=1,steps do
+            s.laserClock=(s.laserClock or 0)+1
+            if Le04.supportDue(s.laserClock,A.laser_array) then V.spawnLaser(run,s) end
+        end
+    end
     if A.poor_visibility and A.poor_visibility>0 then
         V.prepare()
         if not (V.blind and IsValid(V.blind))then

@@ -266,7 +266,7 @@ function stage_launcher:init()
     --
     New(Sign, self, 98, 204, 50, 18, "开启(Z,Enter)",
             function()
-                cur_setting.mod = "TouHou Boss Rush"
+                cur_setting.mod = "东方Collection"
                 launch_pending=true
             end,
             nil,

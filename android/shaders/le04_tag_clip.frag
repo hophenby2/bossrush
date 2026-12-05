@@ -1,6 +1,7 @@
 // 四行词条共享的原作擦入/擦除边界，坐标为屏幕左下原点。
 precision highp float;
 uniform sampler2D u_texture;
+uniform sampler2D texture0;
 uniform vec4 SCREENSIZE;
 uniform vec4 VIEWPORT;
 uniform vec4 user_data_0;
@@ -24,5 +25,6 @@ void main(){
     else discard;
     vec4 source=texture2D(u_texture,v_texCoord);
     float value=max(source.r,max(source.g,source.b));
-    gl_FragColor=vec4(value*tint,source.a);
+    vec4 text=texture2D(texture0,v_texCoord);
+    gl_FragColor=vec4(text.rgb+value*tint*(1.0-text.a),text.a+source.a*(1.0-text.a));
 }

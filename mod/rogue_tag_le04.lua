@@ -8,14 +8,14 @@ end
 local Titles=dofile('mod/rogue_titles.lua')
 local path='Resources/UI/le04_tags/'
 local fx,target='rogue_tag_le04_clip','rogue_tag_le04_layer'
-local materials={positive=2,negative=1,calamity=0}
+local textTarget=target..'_text'
 local ready=false
 function T.prepare()
     if ready then return end
     local previous=GetResourceStatus();SetResourceStatus('global')
-    for i=0,2 do LoadTexture('rogue_tag_le04_frame_'..i,path..('sub_event_waku_%02d.png'):format(i)) end
+    LoadTexture('rogue_tag_le04_frame_1',path..'sub_event_waku_01.png')
     for i=0,3 do LoadSound('rogue_tag_le04_note_'..i,path..('sub_event_%02d.wav'):format(i)) end
-    CreateRenderTarget(target);LoadFX(fx,'shader/le04_tag_clip.hlsl')
+    CreateRenderTarget(target);CreateRenderTarget(textTarget);LoadFX(fx,'shader/le04_tag_clip.hlsl')
     SetResourceStatus(previous);ready=true
 end
 function T.frame(s)
@@ -40,10 +40,11 @@ function T.layout(s,terms,colors)
         -- 原绘制0x40cdcd/0x40ce22；原场地上沿偏移20，文字比底框中心低5像素。
         local clip=math.min(25,age<100 and 4*age-170 or 25,
             exitAge>=250 and (346-exitAge)*5-225-slot*50 or 25)
-        rows[i]={text=term.text,color=colors[term.kind],material=materials[term.kind],slot=slot,
+        local text=term.text:upper()
+        rows[i]={text=text,color=colors[term.kind],slot=slot,
             x=screen.width/2+(T.sourceX(s.age,slot)-200)*scale,
             y=presentation.tagY+((#s.rows-1)*25-slot*50)*scale,
-            size=scale*math.min(1,280/math.max(1,Titles.textWidth(term.text))),
+            size=scale*math.min(2,280/math.max(1,Titles.textWidth(text))),
             scale=scale,clip=clip,alpha=clip>-25 and 255 or 0}
     end
     return rows
@@ -58,25 +59,28 @@ function T.render(s,terms,colors)
         for i,r in ipairs(rows)do if r.alpha>0 then
             local l,rr,t,b=r.x-150*r.scale,r.x+150*r.scale,r.y+25*r.scale,r.y-25*r.scale
             local v=r.slot*50;local white=Color(255,255,255,255)
-            RenderTexture('rogue_tag_le04_frame_'..r.material,'',
+            RenderTexture('rogue_tag_le04_frame_1','',
                 {l,t,.5,0,v,white},{rr,t,.5,300,v,white},
                 {rr,b,.5,300,v+50,white},{l,b,.5,0,v+50,white})
-            -- 沿用ui:RenderText的黑色描边，不给词条文字额外铺黑底。
-            -- 文字先写白色，与原底图一起在最终合成中染色，描边仍为黑色。
-            ui:RenderText('title',r.text,r.x,r.y-5*r.scale,r.size,white,'centerpoint')
             -- 外框先于ObjRender绘制；合成时裁到战斗视口，避免词条跨到外框上。
             local w=lstg.world
             bounds[i]={math.max(l,w.scrl)/screen.width,math.max(r.y-r.clip*r.scale,w.scrb)/screen.height,
                 math.min(rr,w.scrr)/screen.width,math.min(t,w.scrt)/screen.height}
         end end
         PopRenderTarget(target)
+        -- 文字单独捕获，保持白字黑边；只给共用底图染色，仍在一次后处理中合成。
+        PushRenderTarget(textTarget);RenderClear(Color(0,0,0,0))
+        for _,r in ipairs(rows) do if r.alpha>0 then
+            ui:RenderText('title',r.text,r.x,r.y-5*r.scale,r.size,Color(255,255,255,255),'centerpoint')
+        end end
+        PopRenderTarget(textTarget)
         for i=1,4 do
             local color=rows[i] and rows[i].color or {255,255,255}
             -- Mac的Metal纹理UV从上向下，GLES纹理从下向上；w仅供GLSL换算裁切坐标。
             bounds[i+4]={color[1]/255,color[2]/255,color[3]/255,AndroidPlatform and BossRushDesktop and 1 or 0}
         end
-        -- 每帧仅合成一次；四行共用裁切和染色shader，文字无需烘焙成图片。
-        PostEffect(fx,target,6,'',bounds,{})
+        -- 四行共用裁切和底图染色，文字无需烘焙成图片。
+        PostEffect(fx,target,6,'',bounds,{{textTarget,6}})
     end)
 end
 return T

@@ -410,10 +410,10 @@ local function bomb(p,s)
         if s.level~=36 then PlaySound('nep00',.5) end
     end
 end
-function P.miss(p)
+function P.miss(p,immediate)
     local s=P.state()
     if not s then return end
-    if SourceDeath.defer(p) then return end
+    if not immediate and SourceDeath.defer(p) then return end
     local adapter=P.adapters[s.level]
     if s.level<38 and adapter and adapter.miss then adapter.miss(p,s) end
     if s.level>=38 then
@@ -622,6 +622,16 @@ function Player:colli(other)
     local group=other.group
     if group==GROUP.ENEMY_BULLET or group==GROUP.ENEMY_BULLET2 then
         OriginalBulletVisual.cancel_bullet(other,'Del',false)
+    end
+    local available
+    if s.level==36 then available=P.barriers(s)>=3
+    elseif s.level==39 or s.level==41 then available=s.bombs>=1
+    elseif s.level==40 then available=true -- 独立自机的Mental与命中状态由Like Dreamer自身处理。
+    else available=s.bombs>=5 end
+    if not available then
+        self.hit=nil
+        -- 保留原作死亡演出时钟，但无雷时不再为决死或延期扣命等待。
+        P.miss(self,true)
     end
     return true
 end

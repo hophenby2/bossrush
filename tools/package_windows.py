@@ -111,7 +111,7 @@ def package(version,optimize=False,compression_profile=None,prepared=None):
     name=(f'BossRushHD-Windows-{version}-{compression_profile.upper()}' if compression_profile else
           f'BossRushHD-Windows-x64-{version}'+('-slim' if optimize else ''))
     target=out/(name+'.partial.zip')
-    guide=f'''Boss Rush HD {version} Windows x64 发行版
+    guide=f'''东方Collection {version} Windows x64 发行版
 
 完整离线包，含 LuaSTG Sub 引擎、脚本、音乐与素材。完整解压后运行 LuaSTGSub.exe。
 请保持 launch、Lua 脚本及各素材文件夹位于 exe 同级，勿在压缩包内直接启动。
@@ -155,7 +155,7 @@ roguelike 模式没有战数上限：所选卡池内每轮不重复，抽完后�
     if compression_profile:
         music_note=('BGM为'+str(profile['music_sample_rate']/1000)+'kHz单声道Vorbis约'+str(profile['music_bitrate_kbps'])+'kbps，保留时长与循环时间。'
                     if profile.get('music_sample_rate') else 'BGM保留原采样率、声道、时长与循环时间，使用同档Vorbis压缩。')
-        guide=f'''Boss Rush HD {version} Windows x64
+        guide=f'''东方Collection {version} Windows x64
 
 完整解压后运行LuaSTGSub.exe，需要支持Direct3D 11的Windows x64电脑。
 包含当前源码登记的全部作品和模式；游戏内容与同版本安卓包一致。

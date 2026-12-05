@@ -2,6 +2,19 @@
 
 `RogueTen` 从卡池版本10加入 TH37–TH43；版本11排除祈华梦 Lily White 的退场占位阶段。双 Boss 随机十战和接续模式继续使用原有来源，版本1–10的录像保持原集合和抽取顺序，升级保留版本10的筛选勾选。
 
+## Boss 姓名来源
+
+`mod/boss_name_catalog.lua`按内部level和稳定card_id保存提前报幕名单。祈华梦的
+`ui.name`/`ui_names`是姓名图索引键，经`EISlib/boss/boss_index.lua`选择
+`res/ui/ui_item_16_9_2.png`中y=1520的64×346列。宿主显示通过
+`mod/GAME/ports/theis/boss_display_names.lua`读取贴图上的文字，例如
+`Emitsu`对应“神光月绘光”、`Egg`对应“大型妖精”；原脚本的图片键保留。
+幕华祭永夜通过`BossStage.DrawSide`和角色`BaseSet[4]`选取
+`Graphics/Character/bossside.xna`的240像素姓名列；二面第3列可读文字为`God's Toy`，
+旧导出值“廷达”已移除。
+更新卡片或姓名资源后，可用`tools/profile_windows_cases.py --case catalogue`
+配合`--export-boss-names mod/boss_name_catalog.lua`重新整理名单。
+
 ## 卡池
 
 `rogue_ports.lua` 从正式注册的来源元数据建立标签，再由 `rogue_pool.lua` 进行交集筛选。新增内容不写入旧 ECL 导出器生成的 `rogue_pool_sources.lua`。

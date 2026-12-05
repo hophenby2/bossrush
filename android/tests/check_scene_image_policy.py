@@ -46,7 +46,7 @@ for path in ['Resources/th43/boss/Sonia/BossWalkImage1.png','Resources/th43/play
              'Resources/ports/theis/res/item/item.png','Resources/ports/theis/res/player/reimu/reimu_player.png',
              'Resources/ports/theis/res/ui/ui_item_16_9_1.png',
              'Resources/th39/scene/bg2-32.png','Resources/th39/scene/2-19.png',
-             'Resources/th39/scene/4bgs-01.png','THlib/UI/loading.png',
+             'Resources/th39/scene/4bgs-01.png',
              'Resources/UI/tech_tree/frame_small.png','Resources/UI/tech_tree/frame_big.png',
              'Resources/UI/tech_tree/bulb.png']:
     assert noncore_category(path) is None,path
@@ -54,7 +54,7 @@ for path in ['Resources/th43/performer/Sonia/spellcard/1.png','Resources/th43/bo
              'Resources/th40/scene/万花镜素材.png','Resources/th39/5bg-2.png',
              'Resources/ports/theis/res/ui/ui_stage_bg_16_9_1.png',
              'Resources/UI/tech_tree/background.png','Resources/UI/tech_tree/bar.png',
-             'Resources/UI/tech_tree/button.png','unknown.png',
+             'Resources/UI/tech_tree/button.png','THlib/UI/loading.png','unknown.png',
              'THlib/bullet/img/new_bullet.png','Resources/th38/actors/new_actor.png']:
     assert noncore_category(path),path
 assert is_core_image('THlib\\item\\item.png') and is_core_image('./THlib/item/item.png')
