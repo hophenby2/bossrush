@@ -11,7 +11,9 @@ void main() {
     // Metal转换器把输出改为函数返回值，避免void提前return生成无返回值的MSL。
     vec4 result;
     if(user_data_1.x>1.5){
-        result=vec4(vec3(user_data_1.y),clamp(max(c.r,max(c.g,c.b)),0.0,1.0));
+        float coverage=clamp(max(c.r,max(c.g,c.b)),0.0,1.0);
+        // 与Sub后处理相同，输出预乘颜色；透明处不得留下白色RGB。
+        result=vec4(vec3(user_data_1.y*coverage),coverage);
     }else if(user_data_1.x<.5){
         result=vec4(c.rgb,1.0);
     }else{

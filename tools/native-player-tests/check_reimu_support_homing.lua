@@ -45,6 +45,7 @@ for i=1,2 do local o=shots[i]
 end
 for i=3,6 do local o=shots[i]
     assert(o.class==reimu_player.bullets.needle and o.v==12 and o.dmg==.75,'子机间隔换算后的速度或伤害错误')
+    assert(o.a==8 and o.b==8 and o.rect==true,'普通诱导弹没有沿用TH10A的16×16判定')
     reimu_player.bullets.needle.frame(o)
     assert(o.target==left and o.rot>90 and o.vx<0,'子机未转向左侧目标')
     left.live=false;enemies={right};player_class.findtarget(player)
@@ -61,6 +62,7 @@ for i=7,10 do
     local o=shots[i]
     assert(o.class==reimu_player.bullets.trail and o.v==12 and o.dmg==.40625,'追加诱导弹间隔换算后的速度或伤害错误')
     assert(o.reimu_vm.sprite==29,'追加诱导弹没有使用同一风神录A动画')
+    assert(o.a==8 and o.b==8 and o.rect==true,'追加诱导弹没有沿用TH10A的16×16判定')
 end
 -- 运行真实shoot一整秒，核对每路发弹时刻、数量、总伤害；相位跨秒边界也不能漂移。
 local source=dofile('mod/GAME/original/players/10.lua').pl00a

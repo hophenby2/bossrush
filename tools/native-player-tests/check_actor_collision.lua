@@ -5,6 +5,15 @@ GROUP={PLAYER_BULLET=4}
 local shot={rot=90,rect=false,colli=true,live=true}
 function ObjList() return ipairs({shot}) end
 local actor={a=16,b=16,rect=false,rot=90,colli=true,live=true}
+-- 没有XNA矩形敌机时，指定的TH10自机弹也保持轴对齐；普通主炮不参与。
+local homing={a=64,b=16,rot=37,rect=false,group=GROUP.PLAYER_BULLET,colli=true,live=true}
+C.bindShot(homing,8,8)
+C.begin();C.shots()
+assert(homing.a==8 and homing.b==8 and homing.rect and homing.rot==0 and homing._original_collision_rot==37)
+assert(shot.rot==90 and not shot.rect,'调整诱导弹时改动了普通主炮')
+C.finish();assert(homing.rot==37 and homing._original_collision_rot==nil,'未还原诱导弹的绘制/飞行角')
+homing.colli=false;C.begin();C.shots();assert(homing.rot==37);C.finish()
+homing.live=false;C.shots();assert(C.alignedShots[homing]==nil,'已回收弹体仍留在对齐集合')
 C.bind(actor,35,50,'box',40/7,40/7,'box',true)
 -- LuaSTG-x 的贴图赋值会覆写判定；各碰撞阶段恢复原尺寸。
 actor.a,actor.b=0,0

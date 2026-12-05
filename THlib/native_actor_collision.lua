@@ -1,5 +1,5 @@
 -- 原作受弹与体术形状独立于精灵尺寸和旋转。
-local C={objects=setmetatable({},{__mode='k'})}
+local C={objects=setmetatable({},{__mode='k'}),alignedShots=setmetatable({},{__mode='k'})}
 local active={}
 local shots={}
 local function rect(shape,a,b)
@@ -9,6 +9,10 @@ local function rect(shape,a,b)
     return false
 end
 local function shape(o) return (o.rect==true or o.rect==1) and 'box' or 'ellipse' end
+function C.bindShot(o,a,b)
+    o.a,o.b,o.rect=a,b,true
+    C.alignedShots[o]=true
+end
 function C.bind(o,a,b,shape,ca,cb,contact,point)
     local p=o.native_actor_collision or {};o.native_actor_collision=p;C.objects[o]=p
     p.damage=p.damage or {};p.contact=p.contact or {}
@@ -50,6 +54,11 @@ function C.begin()
         end
     end
 end
+local function alignShot(o)
+    shots[#shots+1]={o,o.rot,o.rect,o._original_collision_rot}
+    if o._original_collision_rot==nil then o._original_collision_rot=o.rot end
+    o.rot,o.rect=0,true
+end
 function C.shots()
     local boxes=false
     for _,r in ipairs(active) do if IsValid(r[1]) then
@@ -60,11 +69,16 @@ function C.shots()
     -- XNA 原作把自机弹半径加到矩形的横纵边界，角落也参与命中。
     -- 因此碰撞阶段使用轴对齐弹框，而不是圆与矩形的圆角相交。
     if boxes then for _,o in ObjList(GROUP.PLAYER_BULLET) do if o.colli then
-        shots[#shots+1]={o,o.rot,o.rect,o._original_collision_rot}
         -- 与旧作 AABB 适配共用命中特效的原始弹道角记录；碰撞用角仍为零。
-        if o._original_collision_rot==nil then o._original_collision_rot=o.rot end
-        o.rot,o.rect=0,true
-    end end end
+        alignShot(o)
+    end end
+    else
+        -- TH10的自机弹使用轴对齐框，不能让诱导转向旋转命中范围。
+        for o in pairs(C.alignedShots) do
+            if not IsValid(o) then C.alignedShots[o]=nil
+            elseif o.group==GROUP.PLAYER_BULLET and o.colli and o.status~='del' and o.status~='kill' then alignShot(o) end
+        end
+    end
 end
 function C.finish()
     for _,r in ipairs(active) do if IsValid(r[1]) then

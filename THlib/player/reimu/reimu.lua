@@ -120,6 +120,7 @@ bullets.square_ef = square_ef
 local needle = Class(player_bullet_trail)
 function needle:init(x, y, v, a, dmg)
     player_bullet_trail.init(self, "reimu_bullet_orange", x, y, v, a, nil, 900, dmg)
+    Style.bindCollision(self)
     self.master=player
     Style.newShot(self,false)
 end
@@ -169,6 +170,7 @@ bullets.needle_ef = needle_ef
 local trail = Class(player_bullet_trail)
 function trail:init(x, y, v, angle, Trail, dmg)
     player_bullet_trail.init(self, "reimu_bullet_blue", x, y, v, angle, nil, Trail, dmg)
+    Style.bindCollision(self)
     self.master = player
     Style.newShot(self,false)
 end
