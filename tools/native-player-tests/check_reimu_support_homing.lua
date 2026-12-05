@@ -1,9 +1,9 @@
--- 正式灵梦射击入口与通用诱导运动：主炮不变，子机自动追踪并在目标失效后重新索敌。
+-- 正式灵梦射击入口与通用诱导运动：保留各路DPS，按TH10A间隔/速度发弹并重新索敌。
 local noop=function()end
 for _,key in ipairs({'LoadTexture','LoadImage','LoadImageGroup','LoadAnimation','LoadPS',
     'SetImageCenter','SetAnimationState','CopyImage','SetImageState','PlaySound'})do _G[key]=noop end
 function Class(base) return setmetatable({},{__index=base}) end
-player_class={};player_lib={};player_bullet_straight={render=noop};object={}
+player_class={};player_lib={};player_bullet_straight={render=noop,del=noop};object={}
 GROUP={PLAYER_BULLET=3};LAYER={PLAYER_BULLET=-600}
 function IsValid(o) return o and o.live~=false end
 function GetDamageHandler(o) return o.damage end
@@ -36,30 +36,58 @@ local left={x=-150,y=200,colli=true,damage=noop}
 local right={x=150,y=200,colli=true,damage=noop}
 local ghost={x=0,y=100,colli=false,damage=noop}
 enemies={left,ghost}
-player={class=reimu_player,timer=4,x=0,y=-100,sp={{-30,-90},{-10,-80},{10,-80},{30,-90}}}
+player={class=reimu_player,timer=15,x=0,y=-100,sp={{-30,-90},{-10,-80},{10,-80},{30,-90}}}
 player_class.findtarget(player);assert(player.target==left,'索敌选中了不可受击对象')
 reimu_player.shoot(player)
 assert(#shots==6,'主炮或子机发弹数量改变')
 for i=1,2 do local o=shots[i]
-    assert(o.class==reimu_player.bullets.square and o.v==24 and o.rot==90 and o.dmg==2,'主炮参数改变')
+    assert(o.class==reimu_player.bullets.square and o.v==24 and o.rot==90 and o.dmg==1.5,'主炮间隔换算后的速度或伤害错误')
 end
 for i=3,6 do local o=shots[i]
-    assert(o.class==reimu_player.bullets.needle and o.v==26 and o.dmg==.3,'子机射速或伤害改变')
+    assert(o.class==reimu_player.bullets.needle and o.v==12 and o.dmg==.75,'子机间隔换算后的速度或伤害错误')
     reimu_player.bullets.needle.frame(o)
     assert(o.target==left and o.rot>90 and o.vx<0,'子机未转向左侧目标')
     left.live=false;enemies={right};player_class.findtarget(player)
     local before=o.rot;reimu_player.bullets.needle.frame(o)
-    assert(o.target==right and o.rot<before and math.abs(o.vx^2+o.vy^2-26^2)<1e-6,'子机未重新索敌或改变了弹速')
+    assert(o.target==right and o.rot<before and math.abs(o.vx^2+o.vy^2-12^2)<1e-6,'子机未重新索敌或改变了弹速')
     right.live=false;player_class.findtarget(player)
     before=o.rot;reimu_player.bullets.needle.frame(o);assert(o.rot==before,'无目标时应保持当前飞行方向')
     left.live,right.live=true,true;enemies={left,ghost};player_class.findtarget(player)
 end
-shots={};player.timer,lstg.var.man=8,80
+shots={};player.timer,lstg.var.man=15,80
 reimu_player.shoot(player)
 assert(#shots==10,'高火力主炮、子机或追加诱导弹数量改变')
 for i=7,10 do
     local o=shots[i]
-    assert(o.class==reimu_player.bullets.trail and o.v==15 and o.dmg==.65,'追加诱导弹速度或伤害改变')
+    assert(o.class==reimu_player.bullets.trail and o.v==12 and o.dmg==.40625,'追加诱导弹间隔换算后的速度或伤害错误')
     assert(o.reimu_vm.sprite==29,'追加诱导弹没有使用同一风神录A动画')
 end
-print('灵梦主炮、四子机及高火力追加弹参数、诱导和失效目标重选检查通过')
+-- 运行真实shoot一整秒，核对每路发弹时刻、数量、总伤害；相位跨秒边界也不能漂移。
+local source=dofile('mod/GAME/original/players/10.lua').pl00a
+for _,power in ipairs({0,79,80,128})do for _,slow in ipairs({false,true})do for _,offset in ipairs({0,1,7,59})do
+    shots={};lstg.var.man=power;player.__slow_flag=slow
+    local rows=source.levels[slow and 10 or 5].shots
+    local expected={square={rows[1],2,60},needle={rows[3],4,36},trail={rows[3],4,power>=80 and 19.5 or 0}}
+    local totals={square=0,needle=0,trail=0};local counts={square=0,needle=0,trail=0}
+    for frame=offset,offset+59 do
+        player.timer=frame;shots={};reimu_player.shoot(player)
+        local seen={square=0,needle=0,trail=0}
+        for _,o in ipairs(shots)do
+            local kind=o.class==reimu_player.bullets.square and 'square' or o.class==reimu_player.bullets.needle and 'needle' or 'trail'
+            local row=expected[kind][1]
+            assert(frame%row.interval==row.frame and o.v==row.speed,'发射时刻或速度与TH10A不符')
+            totals[kind]=totals[kind]+o.dmg;counts[kind]=counts[kind]+1;seen[kind]=seen[kind]+1
+            o.class.del(o)
+        end
+        for kind,rule in pairs(expected)do
+            local number=frame%rule[1].interval==rule[1].frame and rule[3]>0 and rule[2] or 0
+            assert(seen[kind]==number,'发弹漏拍或多发：'..kind)
+        end
+        AfterFrame()
+    end
+    for kind,rule in pairs(expected)do
+        assert(math.abs(totals[kind]-rule[3])<1e-8,'原DPS没有保持：'..kind)
+        assert(counts[kind]==(rule[3]>0 and rule[2]*60/rule[1].interval or 0),'一秒发弹数错误')
+    end
+end end end
+print('灵梦TH10A射击时序/弹速、两档DPS、诱导及32组跨相位射击检查通过')

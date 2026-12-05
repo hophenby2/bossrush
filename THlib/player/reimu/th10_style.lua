@@ -1,6 +1,7 @@
--- 项目灵梦保留四子机及原伤害，只复用风神录A型满火力位置、跟随和诱导札ANM。
+-- 项目灵梦复用风神录A型位置、射击时序、弹速与ANM；伤害按原DPS换算。
 local M={}
 local shot=dofile('mod/GAME/original/players/10.lua').pl00a
+M.mainShot,M.supportShot=shot.levels[5].shots[1],shot.levels[5].shots[3]
 local function animation(id,pooled)
     local A=OriginalANM
     local data=A.load(10,'pl00')

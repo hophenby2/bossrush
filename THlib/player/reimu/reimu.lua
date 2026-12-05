@@ -26,6 +26,11 @@ do
 end
 local New = New
 local Style=dofile('THlib/player/reimu/th10_style.lua')
+local mainShot,supportShot=Style.mainShot,Style.supportShot
+-- 单颗伤害×新间隔/旧间隔，分别保留主炮、普通子机和追加弹的原DPS。
+local mainDamage=2*mainShot.interval/4
+local supportDamage=.3*supportShot.interval/2
+local extraDamage=.65*supportShot.interval/8
 reimu_player.updateSupport=Style.updateSupport
 
 function reimu_player:init()
@@ -42,21 +47,18 @@ function reimu_player:init()
     Style.init(self)
 end
 function reimu_player:shoot()
-    --self.nextshoot = 4
-    if self.timer % 4 == 0 then
+    if self.timer % mainShot.interval == mainShot.frame then
         PlaySound('plst00', 0.3, self.x / 1024)
-        New(self.class.bullets.square, self.x + 10, self.y, 24, 90, 2)
-        New(self.class.bullets.square, self.x - 10, self.y, 24, 90, 2)
+        New(self.class.bullets.square, self.x + 10, self.y, mainShot.speed, 90, mainDamage)
+        New(self.class.bullets.square, self.x - 10, self.y, mainShot.speed, 90, mainDamage)
     end
-    if self.timer % 2 == 0 then
+    if self.timer % supportShot.interval == supportShot.frame then
         for i = 1, 4 do
-            New(self.class.bullets.needle, self.sp[i][1], self.sp[i][2], 26, 90, 0.3)
+            New(self.class.bullets.needle, self.sp[i][1], self.sp[i][2], supportShot.speed, 90, supportDamage)
         end
-    end
-    if lstg.var.man >= 80 then
-        if self.timer % 8 == 0 then
+        if lstg.var.man >= 80 then
             for i = 1, 4 do
-                New(self.class.bullets.trail, self.sp[i][1], self.sp[i][2], 15, 90,900, 0.65)
+                New(self.class.bullets.trail, self.sp[i][1], self.sp[i][2], supportShot.speed, 90,900, extraDamage)
             end
         end
     end
