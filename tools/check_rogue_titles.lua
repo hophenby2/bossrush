@@ -157,3 +157,26 @@ assert(bossName.text=='莉格露·奈特巴格' and bossName.alpha==cardName.alp
     'Boss名与符卡名没有在预告期间同步渐显')
 assert(early.card_title.age==0,'提前姓名显示推进了正式飞行时钟')
 print('PASS 普通原作Boss姓名与符卡名在词条预告期间同时显示')
+
+-- 横屏不借用侧栏宽度；多Boss名单、卡名和放大的倒计时各自有完整一行。
+portrait=false;screen.width,screen.height=960,540
+lstg.world={scrl=210,scrr=594,scrb=18,scrt=522}
+lstg.var={rogue_run={card_title={boss_names={'甲','乙','丙'}}}}
+for slot=1,2 do
+ local p=T.headerLayout(slot)
+ assert(p.nameRight==p.right and p.nameWidth<=360,'横屏卡名仍给同一行倒计时预留空间')
+ assert(p.y+13<=lstg.world.scrt-3*22 and p.y-p.timerY>=26,'Boss名单、卡名、倒计时互相重叠')
+ if slot==2 then assert(p.y+13<T.headerLayout(1).timerY-12,'第二张卡压住上一张倒计时')end
+end
+local longRun={card_title={names={string.rep('很长的符卡名',20)},boss_names={},age=6}}
+local row=T.nameLayout(longRun)[1]
+near(row.x-T.textWidth(row.text,'sc_menu')*row.size/2,402)
+assert(row.x<=lstg.world.scrr-12+1e-8 and row.x-T.textWidth(row.text,'sc_menu')*row.size>=lstg.world.scrl+12-1e-8,
+ '横屏报幕超过战斗区或仍按全屏居中')
+local rect
+SetRenderRect=function(...)rect={...}end
+T.battleCanvas(function()
+ assert(table.concat(rect,',')=='210,594,18,522,210,594,18,522','横屏标题未裁到实际战斗区')
+end)
+assert(lstg.viewmode=='world' and scale==.48,'标题裁剪未还原绘制模式或倍率')
+print('PASS 横屏多Boss留白、卡名/倒计时分行、偏移场地报幕与裁剪状态恢复')

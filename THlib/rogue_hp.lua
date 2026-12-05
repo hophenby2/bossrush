@@ -118,6 +118,8 @@ function H.render(x,y,width,height,align)
     local s=state();if not s then return end
     local a=s.animation
     local run=lstg.var.rogue_run
+    -- 安卓战记模式不显示固定的基础倍率，保留血量换算及其他模式的强化提示。
+    if AndroidPlatform and not BossRushDesktop and run.mode=='affixed' then return end
     local blocked=run.stage_banner or run.preparing
     if run.card_title and not blocked then Titles.nameLayout(run) end
     local title=run.card_title and run.card_title.layout

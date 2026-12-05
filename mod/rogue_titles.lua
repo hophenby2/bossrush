@@ -13,19 +13,39 @@ local function textWidth(text,font)
     font=font or 'title'
     if AndroidPlatform then return FindResFont(font):calcSize(text).x*.5 end
     if CalcTextSize then return (CalcTextSize(font,text)) end
-    return units(text)*16
+    local renderer=lstg.FontRenderer
+    if renderer then
+        assert(renderer.SetFontProvider(font),'报幕字体未加载：'..font)
+        renderer.SetScale(1,1)
+        return renderer.MeasureTextAdvance(text)*.5
+    end
+    return units(text)*(font=='sc_menu' and 13 or font=='boss_name' and 10 or 16)
 end
 T.textWidth=textWidth
-local function canvas(draw)
+local function canvas(draw,battle)
     local previous,scale=lstg.viewmode,GetImageScale and GetImageScale()
     SetViewMode('ui')
-    SetRenderRect(0,screen.width,0,screen.height,0,screen.width,0,screen.height)
+    if battle and not (AndroidPortrait and AndroidPortrait.enabled()) then
+        -- 保留UI坐标，只裁到战斗区域；入场、常驻和退场不能跨到边框及侧栏。
+        local w=lstg.world
+        SetRenderRect(w.scrl,w.scrr,w.scrb,w.scrt,w.scrl,w.scrr,w.scrb,w.scrt)
+    else
+        SetRenderRect(0,screen.width,0,screen.height,0,screen.width,0,screen.height)
+    end
     if scale then SetImageScale(1) end
     draw()
     if previous then SetViewMode(previous) end
     if scale then SetImageScale(scale) end
 end
 T.canvas=canvas
+function T.battleCanvas(draw) return canvas(draw,true) end
+local function center()
+    local w=lstg.world
+    if w and w.scrl and not (AndroidPortrait and AndroidPortrait.enabled()) then
+        return (w.scrl+w.scrr)/2,(w.scrb+w.scrt)/2
+    end
+    return screen.width/2,screen.height/2
+end
 function T.presentationLayout(count)
     -- 阶段、卡名、词条共用纵向分区；按整组外框和文字高度留白，避免各自居中后叠字。
     count=math.max(1,math.min(4,count))
@@ -34,6 +54,7 @@ function T.presentationLayout(count)
     local nameSize,stageSize,bossSize,gap=3.2,3.2,2,14
     local w=lstg.world or {}
     local width=math.min(screen.width-48,(w.scrr or screen.width)-(w.scrl or 0)-24)
+    tagScale=math.min(tagScale,width/300)
     local top=math.min(screen.height-48,(w.scrt or screen.height)-42)
     local bottom=math.max(24,(w.scrb or 0)+12)
     local full=count*50*tagScale+22*(nameSize+stageSize+bossSize)+gap*3
@@ -50,14 +71,17 @@ end
 function T.stageLayout(a)
     a.width=a.width or textWidth(a.text:upper())
     local presentation=a.preview_rows and T.presentationLayout(a.preview_rows)
-    return {x=screen.width/2,y=presentation and presentation.stageY or screen.height/2,
+    local cx,cy=center()
+    local w=lstg.world
+    local width=presentation and presentation.width or math.min(screen.width-48,w.scrr-w.scrl-24)
+    return {x=cx,y=presentation and presentation.stageY or cy,
         alpha=255*math.min(clamp(a.age/T.STAGE_IN),clamp((T.STAGE_DURATION-a.age)/T.STAGE_OUT)),
-        size=math.min(presentation and presentation.stageSize or 3.2,(presentation and presentation.width or screen.width-48)/math.max(1,a.width))}
+        size=math.min(presentation and presentation.stageSize or 3.2,width/math.max(1,a.width))}
 end
 function T.stage(a)
     local p=T.stageLayout(a)
     local rgb=a.stage==6 and {255,75,85} or {255,255,255}
-    canvas(function()
+    T.battleCanvas(function()
         ui:RenderText('title',a.text:upper(),p.x,p.y,p.size,Color(p.alpha,unpack(rgb)),'centerpoint')
     end)
 end
@@ -96,19 +120,29 @@ function T.frame(run)
     end
     if RogueBossHUD then RogueBossHUD.updateHeaders(run,true) end
 end
-function T.headerLayout(slot)
+function T.headerLayout(slot,score)
     if AndroidPortrait and AndroidPortrait.enabled() then return AndroidPortrait.cardHeader(slot) end
     local w=lstg.world
-    local right,y=w.scrr-12,w.scrt-1-((slot or 1)-1)*44
-    -- 原生计时器放在卡名右侧，下方为同步落位的强化倍率留出一行。
-    return {right=right,nameRight=right-52,nameWidth=w.scrr-w.scrl-76,y=y,timerY=y}
+    local run=lstg.var and lstg.var.rogue_run
+    local names=run and run.card_title and run.card_title.boss_names or {}
+    if not (run and run.card_title) then
+        local seen={}
+        for _,b in ipairs(boss_group or {}) do
+            if IsValid(b) and b.ui and b.ui.drawname then Names.append(names,seen,Names.actor(b)) end
+        end
+    end
+    local right=w.scrr-12
+    -- 顶部先留完整Boss名单，随后每张卡占两行：卡名在上，倒计时在下。
+    local y=w.scrt-14-math.max(1,#names)*22-((slot or 1)-1)*(score and 82 or 56)
+    return {right=right,nameRight=right,nameWidth=w.scrr-w.scrl-24,y=y,timerY=y-26}
 end
 function T.flightLayout(text,age,x,y,small,widthLimit,initialSize,startY)
     local width=textWidth(text,'sc_menu')
     local size=math.min(initialSize or 3.2,(widthLimit or screen.width-48)/math.max(1,width))
     local p=clamp((age-T.NAME_IN-T.NAME_HOLD)/T.NAME_MOVE)
     local move=p*p*(3-2*p)
-    local cx,cy=screen.width/2+width*size/2,startY or screen.height/2
+    local cx,cy=center()
+    cx,cy=cx+width*size/2,startY or cy
     return {text=text,x=cx+(x-cx)*move,y=cy+(y-cy)*move,size=size+(small-size)*move,
         alpha=255*clamp(age/T.NAME_IN),vcenter=true,background=false}
 end
@@ -120,7 +154,7 @@ function T.nameLayout(run)
     if not a or run.stage_banner and not a.preview or run.preparing or run.finished then return end
     local w=lstg.world
     local presentation=a.preview_rows and T.presentationLayout(a.preview_rows)
-    local width=presentation and presentation.width or screen.width-48
+    local width=presentation and presentation.width or math.min(screen.width-48,w.scrr-w.scrl-24)
     local cornerWidth=w.scrr-w.scrl-24
     local header=T.headerLayout()
     cornerWidth=header.nameWidth
@@ -144,14 +178,15 @@ function T.nameLayout(run)
     local move=p*p*(3-2*p)
     local small=layout.small
     local current=size+(small-size)*move
-    local centerY=presentation and presentation.nameY or screen.height/2
+    local centerX,centerY=center()
+    centerY=presentation and presentation.nameY or centerY
     layout.startY=centerY
     local y=centerY+(count-1)*size*22/2+(#groups-1)*size*5
     local rows={}
     for index,group in ipairs(groups) do
         local target=T.headerLayout(index)
         for _,line in ipairs(group) do
-            local x=screen.width/2+line.width*size/2
+            local x=centerX+line.width*size/2
             rows[#rows+1]={text=line.text,x=x+(target.nameRight-x)*move,y=y+(target.y-y)*move,
                 size=current,alpha=255*clamp((a.reveal_age or a.age)/T.NAME_IN),vcenter=true,background=false}
             y=y-size*22
@@ -167,15 +202,17 @@ function T.bossLayout(run)
     local names=a.boss_names or {}
     if #names==0 then return end
     local presentation=a.preview_rows and T.presentationLayout(a.preview_rows)
-    local width=presentation and presentation.width or screen.width-48
+    local w=lstg.world
+    local width=presentation and presentation.width or math.min(screen.width-48,w.scrr-w.scrl-24)
     local gap=14
     local lengths,total={},0
     for i,name in ipairs(names) do lengths[i]=textWidth(name,'boss_name');total=total+lengths[i] end
     local size=math.min(presentation and presentation.bossSize or 2,(width-gap*(#names-1))/math.max(1,total))
     local full=total*size+gap*(#names-1)
-    local x=screen.width/2-full/2
+    local cx,cy=center()
+    local x=cx-full/2
     if not a.layout then T.nameLayout(run) end
-    local cy=presentation and presentation.bossY or (a.layout and a.layout.startY or screen.height/2)+(#a.names*22+10)*((a.layout and a.layout.size) or 1)/2+11*size+14
+    cy=presentation and presentation.bossY or (a.layout and a.layout.startY or cy)+(#a.names*22+10)*((a.layout and a.layout.size) or 1)/2+11*size+14
     local move=clamp((a.age-T.NAME_IN-T.NAME_HOLD)/T.NAME_MOVE);move=move*move*(3-2*move)
     local rows={}
     for i,name in ipairs(names) do
@@ -191,7 +228,7 @@ end
 function T.render(run)
     local rows=T.nameLayout(run)
     if run.preparing or run.finished then return end
-    canvas(function()
+    T.battleCanvas(function()
         local settled=rows and run.card_title.age>=T.NAME_DURATION
         local bossRows=T.bossLayout(run)
         if bossRows and not settled then

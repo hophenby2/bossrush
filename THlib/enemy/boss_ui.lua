@@ -14,6 +14,7 @@ local SetRenderRect = SetRenderRect
 local RenderText = RenderText
 local Render = Render
 local hpRing = dofile('THlib/enemy/portrait_hp.lua')
+local battleTitles = dofile('mod/rogue_titles.lua')
 
 ---@class boss.ui
 boss.ui = Class(object)
@@ -183,6 +184,13 @@ function timeCounter:render()
         return
     end
     if self.open and self.ui.drawtime then
+        local previous
+        if not layout and not (AndroidPortrait and AndroidPortrait.enabled()) then
+            local header=battleTitles.headerLayout(b.ui_slot,b.is_sc)
+            layout={right=header.right,y=header.timerY}
+            previous=lstg.viewmode
+            SetViewMode('ui')
+        end
         local w = lstg.world
         local scrx, scry = w.scrr - 672, w.scrt - 494
         if AndroidPortrait and AndroidPortrait.enabled() then scrx,scry=0,-AndroidPortrait.bossInsetWorld() end
@@ -208,6 +216,7 @@ function timeCounter:render()
         RenderText(ttf, ".", x + 1, y1, self.scale, "vcenter", "right")
         RenderText(ttf, string.format("%d%d", min(cd2 / 10, 9), min(cd2 % 10, 9)),
                 x, y1 - 2, self.scale * 0.6, "vcenter", "left")
+        if previous then SetViewMode(previous) end
     end
 end
 boss.timeCounter = timeCounter
@@ -474,12 +483,23 @@ function sc_name:render()
     -- 标题使用屏幕 HUD 坐标，保留原入场动画，不继承前一个对象的视口。
     local previous=lstg.viewmode
     SetViewMode('ui')
+    if not (AndroidPortrait and AndroidPortrait.enabled()) then
+        local w=lstg.world
+        SetRenderRect(w.scrl,w.scrr,w.scrb,w.scrt,w.scrl,w.scrr,w.scrb,w.scrt)
+    end
     local sc_hist = self.sc_hist or { 0, 0 }
     local w = lstg.world
     local scrx, scry = w.scrr - 192, w.scrt - 224
     if AndroidPortrait and AndroidPortrait.enabled() then scry=scry-AndroidPortrait.TOP_INSET end
     local x = self.x + self.xoffset + self.xp + scrx
     local y = self.y + self.yoffset - self._dy + self.yp + self.yoffset2 * 30 + scry
+    local header
+    if not (AndroidPortrait and AndroidPortrait.enabled()) then
+        header=battleTitles.headerLayout((self._dy or 0)/44+1,self.score)
+        scrx=header.nameRight-self.x-self.xp
+        scry=header.y-self.y-2*self.yp+13+self._dy
+        y=self.y+self.yoffset-self._dy+self.yp+self.yoffset2*30+scry
+    end
     -- 接近标题时的淡化仍比较战斗坐标，不能拿屏幕坐标与自机位置比较。
     local wx = self.x + self.xoffset + self.xp + w.r - 192
     local wy = self.y + self.yoffset - self._dy + self.yp + self.yoffset2 * 30 + w.t - 224
@@ -490,13 +510,15 @@ function sc_name:render()
     end
     x=self.x+self.xoffset2+self.xp+scrx
     y=y-13
-    sc_name.renderLabel(self.name,{x=x,y=y,size=self._scale,alpha=self._alpha*a_*255,
+    local fit=header and min(1,header.nameWidth/max(1,battleTitles.textWidth(self.name,'sc_menu'))) or 1
+    sc_name.renderLabel(self.name,{x=x,y=y,size=self._scale*fit,alpha=self._alpha*a_*255,
         backgroundX=x-self.xp,backgroundY=y+13,backgroundScale=1+.5*self._scale2,backgroundAlpha=255*self.talpha*a_})
     if self.score then
         local dy = self._dy
         local xm, ym = 4, -1 --字符坐标偏移值
         x = self.x + self.xoffset - 5 + self.xp + scrx
         y = self.y - dy - 31 + self.yp + scry
+        if header then y=header.timerY-26 end
         local a = 255 * self.talpha3 * a_
         local fontsize = 0.5
 

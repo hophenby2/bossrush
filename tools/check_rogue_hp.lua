@@ -97,6 +97,14 @@ for _,value in ipairs({1.01,10000,123456789012345,1e30,1e100,1e300}) do
 end
 -- 新作真实 HP 不改数值域；继承/部件转伤只折算一次，重设血槽仍沿用本阶段倍率。
 local run=lstg.var.rogue_run
+local oldPlatform,oldMode=AndroidPlatform,run.mode
+AndroidPlatform,run.mode=true,'affixed';drawn={};H.render(144,165)
+check(#drawn==0,'安卓战记模式仍提交基础倍率文字')
+run.mode='staged';drawn={};H.render(144,165)
+check(#drawn>0,'隐藏战记倍率影响了挑战模式')
+AndroidPlatform=false;run.mode='affixed';drawn={};H.render(144,165)
+check(#drawn>0,'安卓显示规则影响了Windows')
+AndroidPlatform,run.mode=oldPlatform,oldMode
 run.source_hp,run.source_damage=true,2
 local base={take_damage=function(o,d) o.hp=o.hp-d end}
 local child={base=base,init=function(o) o.hp=100;o.maxhp=100 end}
