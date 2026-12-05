@@ -1,5 +1,30 @@
 # TH38：东方雪莲华原生对象接入初版
 
+## 2026-12-06：神说轮廓、激光头与双子星背景
+
+「神说，让下界充满光」用弹型1的无判定母体绘制六边形。此前快／慢枪手和缓时结界
+改变母体位移，但转向和子发射器仍按原时钟推进，闭合轨迹因而偏移。现在这类母体
+保留原轨迹，弹速词条继续作用于实际弹体；未改原作速度、半径、条数或事件表。
+同时修正坐标／旋转事件解析`-99999`前错误加入90度的问题，保留一次原作旋转口径换算。
+
+塔尔塔罗斯的固定激光头来自`Basic_zi`单独创建的`dam_wuhua_laser_zhi`，此前后端漏绘。
+现复用发行包实际`wh`精灵，保持原宽度、73度／tick旋转、发射口位置与母体绑定，
+不把激光头拉到伸展尖端；固定激光收束到半宽后关闭。来源为只读
+`D:/THasl/THasl_Data/Managed/Assembly-CSharp.dll`及同包资源，沿用`mist_sources.json`的精灵与程序集记录。
+
+「死生有命双子星」的`sss/sss1`使用`ps_xianxingjiashen`，`jianbian0/01`使用`ps_jianqu`。
+旧背景导出将这四个节点视作普通透明图。依据发行版DXBC与实际Blend，前者为
+`dst - (1 - texture.rgb * color.rgb) * texture.a * color.a`，后者为
+`dst - texture.rgb * color.rgb * texture.a * color.a`。补导器生成独立等价减色图，
+保留原Alpha、切片尺寸、中心和淡入；原素材不变，运行时不需要GrabPass或额外后处理。
+重导命令为`python tools/th38-tests/export_spell_materials.py --data D:/THasl/THasl_Data`，
+来源与节点记录见`mod/GAME/th38/spell_material_sources.json`。
+
+专项入口：`check_light_hexagons.lua`、`check_laser_heads.lua`、`check_spell_materials.lua`；
+Windows实际混合像素入口为`check_spell_material_pixels.py --work-dir <独立目录>`。
+本轮四张相关卡共12291宿主帧的完整时限Lua模拟通过，结束后状态与对象清空；
+Sub减色／线性加深像素检查通过。没有使用ADB，未将Lua模拟或Windows检查记为安卓实测。
+
 ## 2026-12-05：长光束消弹缩放与安卓椭圆
 
 「神说，让下界充满光」的`guang1/guang2.txt`使用普通弹拉成长光束，横纵缩放分别为

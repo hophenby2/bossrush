@@ -50,7 +50,7 @@ function marisa_player:frame()
             table.remove(self.bright, i)
         end
     end
-    if lstg.var.gray or self.own_gray then
+    if (lstg.var.gray or self.own_gray) and not PlayerRespawn.hidden(self) then
         for i = 1, 4 do
             table.insert(self.graysmear, { x = self.sp[i][1], y = self.sp[i][2], rot = 0, alpha = 50, img = 'marisa_support', hscale = 1, vscale = 1 })
         end
@@ -136,6 +136,7 @@ function marisa_player:shoot()
 
 end
 function marisa_player:render()
+    if PlayerRespawn.hidden(self) then player_class.render(self);return end
     local fireScale=GameDrops and GameDrops.bulletScale(self) or 1
     --support
     SetImageState('marisa_support', '', 255, 255, 255, 255)

@@ -59,7 +59,7 @@ function player_class:frame()
     self._playersys:doFrameAfterEvent()
     if ApplyPendingTouchMovement then ApplyPendingTouchMovement(self) end
     PlayerRespawn.frame(self)
-    if lstg.var.gray or self.own_gray then
+    if (lstg.var.gray or self.own_gray) and not PlayerRespawn.hidden(self) then
         table.insert(self.graysmear,
                 { x = self.x, y = self.y, rot = self.rot,
                   alpha = 80, img = self.img, hscale = self.hscale, vscale = self.vscale })
@@ -78,6 +78,7 @@ function player_class:render()
     if self.realrealreal_lock then
         return
     end
+    if PlayerRespawn.hidden(self) then return end
     for _, s in ipairs(self.graysmear) do
         SetImageState(s.img, "add+alpha", s.alpha, 255, 255, 255)
         Render(s.img, s.x, s.y, s.rot, s.hscale, s.vscale)
@@ -228,7 +229,7 @@ function grazer:frame()
             table.remove(self.gp, i)
         end
     end
-    if lstg.var.gray or self.own_gray then
+    if (lstg.var.gray or self.own_gray) and not PlayerRespawn.hidden(p) then
         table.insert(p.graysmear, {
             x = self.x, y = self.y, rot = self.aura, alpha = 100 * self.player.lh,
             img = "player_aura", hscale = 2 - self.player.lh, vscale = 2 - self.player.lh })
@@ -238,6 +239,7 @@ function grazer:frame()
 end
 
 function grazer:render()
+    if PlayerRespawn.hidden(self.player) then return end
     for _, g in ipairs(self.gp) do
         SetImageState("white", "mul+add", g.alpha, 255, 227, 132)
         Render("white", g.x, g.y, g.rot, 0.25)

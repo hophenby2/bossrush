@@ -1,0 +1,63 @@
+{
+  "resource": "xuelianhua/prefab/boss/fuka_beijing/fuka_beijing6",
+  "nodes": {
+    "sss": {
+      "shader": "Custom/ps_xianxingjiashen",
+      "shader_id": 1763,
+      "sprite": "b0",
+      "sprite_id": 3876,
+      "rgb": [
+        0.8500000238418579,
+        0.8500000238418579,
+        0.8500000238418579
+      ],
+      "rgba_sha256": "a938ecb85dc298d201b63b2ab41f020f4882b823db62e09daef5df27e0929130"
+    },
+    "sss1": {
+      "shader": "Custom/ps_xianxingjiashen",
+      "shader_id": 1763,
+      "sprite": "b0",
+      "sprite_id": 3876,
+      "rgb": [
+        0.8500000238418579,
+        0.8500000238418579,
+        0.8500000238418579
+      ],
+      "rgba_sha256": "a938ecb85dc298d201b63b2ab41f020f4882b823db62e09daef5df27e0929130"
+    },
+    "jianbian0": {
+      "shader": "Custom/ps_jianqu",
+      "shader_id": 1749,
+      "sprite": "jianbian0",
+      "sprite_id": 3745,
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "rgba_sha256": null
+    },
+    "jianbian01": {
+      "shader": "Custom/ps_jianqu",
+      "shader_id": 1749,
+      "sprite": "jianbian0",
+      "sprite_id": 3745,
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "rgba_sha256": null
+    }
+  },
+  "source_sha256": {
+    "globalgamemanagers": "8e64279df1ed55ab702aedabf40fc04c8eb5e0a40bd0751055f924570f18c4ee",
+    "resources.assets": "99df11eb0b282fefe4f9dc877e9d57ee5f6e4df4a75c0b412166dbe3b4b5f46c",
+    "resources.assets.resS": "f6dee62b054a6ff035e50ab63e9dc3fc4b39eeeda315125e2af15da1742291d6",
+    "Managed/Assembly-CSharp.dll": "93a96cffffb0edebec41d248c680666221dfd34f70499d9cfe6ea3931ab2d699"
+  },
+  "formula": {
+    "ps_jianqu": "dst - texture.rgb * color.rgb * texture.a * color.a",
+    "ps_xianxingjiashen": "dst - (1 - texture.rgb * color.rgb) * texture.a * color.a"
+  }
+}

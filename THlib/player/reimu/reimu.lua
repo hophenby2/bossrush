@@ -66,7 +66,7 @@ end
 function reimu_player:frame()
     player_class.frame(self)
     player_class.findtarget(self)
-    if lstg.var.gray or self.own_gray then
+    if (lstg.var.gray or self.own_gray) and not PlayerRespawn.hidden(self) then
         for i = 1, 4 do
             table.insert(self.graysmear, { x = self.sp[i][1], y = self.sp[i][2], rot = self.timer * 3, alpha = 20, img = 'reimu_support', hscale = 1.5, vscale = 1.5 })
             table.insert(self.graysmear, { x = self.sp[i][1], y = self.sp[i][2], rot = self.timer * 3, alpha = 50, img = 'reimu_support', hscale = 1, vscale = 1 })
@@ -75,6 +75,7 @@ function reimu_player:frame()
     end
 end
 function reimu_player:render()
+    if PlayerRespawn.hidden(self) then player_class.render(self);return end
     player_class.render(self)
     for i = 1, 4 do
         SetImageState('reimu_support', 'mul+add', 100, 255, 255, 255)

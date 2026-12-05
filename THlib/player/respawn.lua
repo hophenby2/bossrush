@@ -3,6 +3,10 @@ local R={}
 function R.locked(p)
     return p and (p.__respawn~=nil or p.original_entry~=nil) or false
 end
+function R.hidden(p)
+    -- 原作自机保留各自死亡演出；共用自机确认扣命后立即隐藏，入场时才恢复。
+    return p and not p.native_level and not p.original_game and p.__respawn~=nil and p.__respawn.age==nil or false
+end
 function R.commit(p)
     p.__respawn={}
     p.__shoot_flag,p.__spell_flag,p.__special_flag=false,false,false

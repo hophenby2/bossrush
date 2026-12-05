@@ -39,7 +39,7 @@ for tick=0,1799 do
             assert(tick==215,'实际第一轮转弹时刻改变')
             local render,state,players=Render,SetImageState,NativePlayers
             local drawn
-            Render=function(...)drawn={...}end;SetImageState=function()end
+            Render=function(id,...)if id=='blood' then drawn={id,...} end end;SetImageState=function()end
             NativePlayers={visual={data={unity={beams={[s.laserStyle]={[s.color+1]='blood'}}}},sprite=function()return 'blood',.48 end}}
             s.native.class.render(s.native)
             near(drawn[5],s.width*.5*.48,'移动激光没有使用原作半宽缩放')

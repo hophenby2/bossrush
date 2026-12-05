@@ -48,7 +48,14 @@ local function begin(stock,enabled,sealed,bypass)
     return p,s,lstg.var.upgrades.players[1]
 end
 local function expire(p,s)
+    local empty=GameDrops.bombState(p)<1
     hit(p,s)
+    if empty then
+        check(p.death==90 and not p.__deathbomb_pending and lstg.var.dead==1 and PlayerRespawn.hidden(p),
+            '无雷碰撞当帧必须确认死亡并隐藏机体')
+        for _=1,9 do s:frame() end
+        return
+    end
     for _=1,8 do s:frame()end
     check(p.death==90 and p.__deathbomb_pending and #born==0 and lstg.var.dead==0,'前8帧保留手动决死，不能提前自动放雷')
     s:frame()

@@ -204,6 +204,8 @@ for path in sorted((source.root/'Resources/xuelianhua/prefab/boss/fuka_beijing')
             mat=source.path(sr['m_Materials'][0]) if sr['m_Materials'] else None
             if mat:
                 shader=next(doc(mat,{21}))[2]['m_Shader'];sp=source.path(shader)
+                # PS专用混合不能当普通透明图；发行包补导器另存等价图及颜色参数。
+                if sp:n['material']=sp.stem
                 n['blend']='mul+add' if sp and 'add' in sp.stem.lower() or fid(shader)==200 else 'mul+rev' if sp and 'fanse' in sp.stem.lower() else ''
         ns.append(n)
     backgrounds[path.stem]=ns

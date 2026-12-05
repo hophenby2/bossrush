@@ -342,6 +342,7 @@ R.classes.beam=Class(laser,{
                 Render(img,b.x,b.y,FixedLaser.direction(s)-90,max(0,s.lineWidth)*scale,s.lineLength*scale)
             else Render(img,b.x,b.y,MovingLaser.direction(s)-90,s.lineWidth*scale,s.lineLength*scale) end
         else laser.render(b) end
+        Mist.drawLaserHead(s)
     end,
     del=function(b) clean(b) end,kill=function(b) clean(b) end,
 })
@@ -407,9 +408,7 @@ local function change(s,e,value,son)
     value=variable(s,value,son)
     if value==-99999 then
         local px,py=R.player()
-        value=value+rnd(e[16])
-    if key=='rotation' and op==1 then value=value+90 end
-    if key=='x' or key=='a2_1' then value=(px-.5)*100
+        if key=='x' or key=='a2_1' then value=(px-.5)*100
         elseif key=='y' or key=='a2_3' then value=(py+9.5)*100 else value=aim(s,value) end
     end
     value=value+rnd(e[16])
@@ -507,6 +506,7 @@ local function spawn(e,x,y,direction,speed)
         s.parent=e.emitHost;s.lastParentX,s.lastParentY,s.parentRotation=e.emitHost.x,e.emitHost.y,e.emitHost.rotation
         bulletPool.pin(s.parent)
     end
+    if s.kind=='beam' then Mist.laserHead(s,e) end
     attach(e,s)
     return b
 end
@@ -643,6 +643,14 @@ local function move(s,deferBulletProjection)
     end
     local boundBullet=parent and s.kind=='bullet'
     if boundBullet then followParent(s,parent) end
+    if s.head then
+        local h=s.head
+        if parent then
+            local turn=parent.rotation-h.parentRotation
+            followParent(h,parent);h.rotation=h.rotation+turn
+        end
+        h.rotation=h.rotation+73 -- dam_wuhua_laser_zhi 的 Tongyong_xuanzhuan，每原作tick旋转73度。
+    end
     if s.kind~='boss' or not c.linkReviving then events(s,s.events,s.age,true) end
     if s.beamMode==1 then
         if parent then followParent(s,parent) end
@@ -686,8 +694,11 @@ local function move(s,deferBulletProjection)
             s.rotation=s.djX==0 and s.djY==0 and s.direction or math.deg(math.atan2(dy,dx))
         end
     end
-    local rate=RogueAffixes and RogueAffixes.bulletRate or 1
-    if RogueAffixes and RogueAffixes.barrier then rate=RogueAffixes.motionRate(s,(s.x-4.5)*48,(s.y+4.8)*48,s.kind~='bullet') end
+    -- 弹型1是原作近乎透明、无判定的运动母体；词条只改变实际弹体的位移。
+    -- 母体的转向/发射仍按原作tick推进，单独缩放它的位移会把闭合六边形拉歪。
+    local controller=s.kind=='bullet' and s.shape==1 and s.customOn~=1
+    local rate=not controller and RogueAffixes and RogueAffixes.bulletRate or 1
+    if not controller and RogueAffixes and RogueAffixes.barrier then rate=RogueAffixes.motionRate(s,(s.x-4.5)*48,(s.y+4.8)*48,s.kind~='bullet') end
     if s.kind=='bullet' or s.kind=='curve' then dx,dy=dx*rate,dy*rate end
     s.x,s.y=s.x+dx,s.y+dy
     if s.kind=='field' then ForceField.step(s) end

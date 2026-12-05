@@ -56,6 +56,23 @@ function M.spawn(e,x,y)
     c.birth_mists=c.birth_mists or {};c.birth_mists[#c.birth_mists+1]=p
     if not c.mist_renderer or not IsValid(c.mist_renderer) then c.mist_renderer=New(Renderer,c) end
 end
+-- Basic/Basic_zi 单独创建 dam_wuhua_laser_zhi；它留在发射口，不跟随伸展中的激光尖端。
+function M.laserHead(s,e)
+    if e.a6_11~=1 then return end
+    M.prepare()
+    local p=e.emitHost
+    s.head={x=s.x,y=s.y,size=s.width,color=math.floor(s.color/2)+1,
+        rotation=p and (p.rotation-(p.kind=='beam' and p.beamMode==1 and 0 or 90)) or 0,
+        blend=s.blend==1 and 'mul+screen' or '',
+        lastParentX=p and p.x,lastParentY=p and p.y,parentRotation=p and p.rotation}
+end
+function M.drawLaserHead(s)
+    local h=s.head
+    if not h or s.beamMode==1 and s.life<0 and s.lineWidth*2<=s.width then return end
+    local cfg=D.sprites[h.color]
+    SetImageState(images[h.color],h.blend,255,255,255,255)
+    Render(images[h.color],(h.x-4.5)*48,(h.y+4.8)*48,h.rotation,h.size*cfg.scale,h.size*cfg.scale)
+end
 function M.tick(c)
     local rows=c.birth_mists
     if not rows then return end

@@ -234,6 +234,7 @@ local Render = Render
 local Color = Color
 local unpack = unpack
 function aya_player:render()
+    if PlayerRespawn.hidden(self) then player_class.render(self);return end
     for _, s in ipairs(self.charge_sp) do
         SetImageState("white", "mul+add", s.alpha / 2, 250, 85, 85)
         Render("white", s.x, s.y, s.rot, s.scale * 10 / 8)

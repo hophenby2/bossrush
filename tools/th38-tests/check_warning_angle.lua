@@ -21,7 +21,7 @@ local parent=s.parent
 assert(parent.speed==0 and parent.followSpeed and s.direction==0,'没有覆盖静止自机狙父弹')
 local render,states=Render,SetImageState
 local draws={}
-Render=function(...) draws[#draws+1]={...} end
+Render=function(id,...) if id=='warning' then draws[#draws+1]={id,...} end end
 SetImageState=function() end
 NativePlayers={visual={data={unity={beams={[s.laserStyle]={[s.color+1]='warning'}}}},sprite=function()return 'warning',1 end}}
 local angles={}

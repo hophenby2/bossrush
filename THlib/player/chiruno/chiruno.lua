@@ -138,6 +138,7 @@ local Render = Render
 local Color, unpack = Color, unpack
 local cos, sin, ran = cos, sin, ran
 function chiruno_player:render()
+    if PlayerRespawn.hidden(self) then player_class.render(self);return end
     player_class.render(self)
     for _, s in ipairs(self.bullet_sp) do
         SetImageState("white", "mul+add", s.alpha / 2, unpack(s.color))

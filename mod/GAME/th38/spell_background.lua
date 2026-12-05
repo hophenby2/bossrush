@@ -2,13 +2,27 @@
 local A=...
 local D=A.data
 local B={}
+local materials=dofile('mod/GAME/th38/spell_material_data.lua')
+local function picture(n,key)
+    local material=materials[key] and materials[key][n.name]
+    if not material or not material.file then return A.picture(n.sprite) end
+    local p=D.sprites[n.sprite]
+    local id='asl_spell_material_'..n.sprite
+    if not CheckRes('img',id) then
+        local pool=GetResourceStatus();SetResourceStatus('global')
+        LoadTexture(id,material.file);LoadImage(id,id,0,0,p.w,p.h)
+        SetImageCenter(id,p.pivot[1],p.pivot[2]);SetResourceStatus(pool)
+    end
+    return id,p.scale
+end
 local function backgroundKey(key)
     local phase=D.phases[key]
     return phase and D.spellMap and D.spellMap[phase.number]
 end
 function B.prepare(key)
-    for _,n in ipairs(D.backgrounds[backgroundKey(key)] or {}) do
-        A.picture(n.sprite)
+    local which=backgroundKey(key)
+    for _,n in ipairs(D.backgrounds[which] or {}) do
+        if n.sprite then picture(n,which) end
         if RogueEncounter then RogueEncounter.checkpoint() end
     end
 end
@@ -23,9 +37,14 @@ local function fade(s,t)
 end
 local Scene=Class(object,{
     init=function(o,key)
-        o.nodes=clone(D.backgrounds[key]);o.clock=0;o.seed=379
+        o.nodes=clone(D.backgrounds[key]);o.key=key;o.clock=0;o.seed=379
         o.layer,o.group,o.colli,o.bound=LAYER.BG+.02,GROUP.GHOST,false,false
         for _,n in ipairs(o.nodes) do
+            local material=materials[key] and materials[key][n.name]
+            if material then
+                n.blend=material.blend
+                if material.baked_color then n.color[1],n.color[2],n.color[3]=1,1,1 end
+            end
             n.x,n.y,n.sx,n.sy,n.rot=n.pos[1],n.pos[2],n.scale[1],n.scale[2],n.rotation
             n.startX,n.startY=n.x,n.y;n.alpha=n.color and n.color[4] or 1
             n.age,n.inheritedAlpha=0,0
@@ -127,7 +146,7 @@ local Scene=Class(object,{
         for _,i in ipairs(order) do
             local n=o.nodes[i];local v=transform(i)
             if v.active and v.alpha>0 then
-                local id,scale=A.picture(n.sprite);local rgb=n.color
+                local id,scale=picture(n,o.key);local rgb=n.color
                 SetImageState(id,n.blend or '',math.min(1,v.alpha)*255,rgb[1]*255,rgb[2]*255,rgb[3]*255)
                 Render(id,(v.x-4.5)*pixels,(v.y+4.8)*pixels,v.rot,
                     scale*v.sx*pictureScale,scale*v.sy*(n.projectionY or 1)*pictureScale)
