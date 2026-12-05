@@ -726,6 +726,7 @@ local function drawCamera(o,cam,nodes)
         else drawSprite(o,cam,draw.node) end
     end
     Source.flush(o.meshBatch)
+    SetZBufferEnable(0)
     applyFog(o,0)
 end
 local function fill(r,g,b,a)

@@ -1,5 +1,5 @@
 -- 仅使用引擎桩检查背景逻辑与网格投影。
-local draws,view
+local draws,view,depthMode
 function Class(_,methods) return methods end
 object={}
 function IsValid(o) return o and o.valid end
@@ -41,7 +41,7 @@ function FindResTexture(name) return name end
 lstg.AndroidCreateModelMesh=function(_,v) assert(#v%15==0);return #v/15 end
 lstg.AndroidRenderModelMesh=function(mesh) draws=draws+mesh end
 function ClearZBuffer() end
-function SetZBufferEnable() end
+function SetZBufferEnable(mode) depthMode=mode end
 function SetImageState() end
 function SetImageCenter() end
 function LoadImage() end
@@ -89,6 +89,7 @@ for _,ch in ipairs({'1','2','3','4','5','6','EXA'}) do
     local i=assert(seq.data.names.Camera_3D)
     draws=0
     seq.class.render(seq)
+    assert(depthMode==0,ch..'背景退出后残留深度测试')
     local x,y,z=seq.transforms[i].m[10],seq.transforms[i].m[11],seq.transforms[i].m[12]
     local open=draws
     assert(open>0 and view=='world',ch..'开场没有背景绘制或未恢复战斗视口')
