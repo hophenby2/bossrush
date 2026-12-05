@@ -61,6 +61,7 @@ function T.install()
         index=index+1;current=entries[index];frames=0;drops={};hits={};killed={};opening={};audit={};decision=nil;background_wait=0
         if not current then done=true;save();return end
         setupOpening()
+        GameDebug.enabled=true
         OriginalSequence.start(current.key,current.machine)
     end
     function GetInput()

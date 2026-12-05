@@ -9,6 +9,7 @@ function sc_pr_menu.IfInsertCard(sc)
 end
 
 local practice_catalog=dofile('mod/original_practice.lua')
+local boss_names=dofile('THlib/enemy/boss_names.lua')
 function sc_pr_menu:TweakCard(onlyshowcard, onlyshowspecialcard)
     self.spells={}
     local all,num={},1
@@ -18,6 +19,9 @@ function sc_pr_menu:TweakCard(onlyshowcard, onlyshowspecialcard)
             local card=row.unit.sc_group[1].card
             if (not onlyshowcard or card.is_sc) and (not onlyshowspecialcard or card.is_od) then
                 local item={row.index,num,sc_pr_menu.IfInsertCard(card),entry.level}
+                -- 与报幕共用按卡号维护的名单；只在列表重建时解析，不读取宿主占位类名。
+                local names=boss_names.entry({level=entry.level,index=row.index})
+                item.boss_name_text,item.boss_name_count=table.concat(names,'&'),#names
                 list[#list+1]=item;all[#all+1]=item
             end
             num=num+1
@@ -296,25 +300,19 @@ function sc_pr_menu:render()
             self.y - ui.menu.sc_pr_line_height * rowCount * 0.5 - ui.menu.sc_pr_margin + y,
             self.y + ui.menu.sc_pr_line_height * rowCount * 0.5 + ui.menu.sc_pr_margin + y)
     local text1, text2, text3 = {}, {}, {}
-    local sc, name, card, nums
+    local sc, card
     for i, t in ipairs(self._spell) do
         local group = t[4]
         local index = t[1]
         if _sc_pr_table[group] and _sc_pr_table[group][index] then
             sc = _sc_pr_table[group][index]
-            name = {}
-            nums = 0
-            for _, id in ipairs(sc.sc_group) do
-                table.insert(name, id.boss.name)
-                nums = nums + 1
-            end
             card = sc.sc_group[1].card
-            text2[i] = table.concat(name, "&")
+            text2[i] = t.boss_name_text
             local str = sp.string(text2[i])
             if str:GetLength() > 36 then
                 text2[i] = str:Sub(1, 16) .. "......" .. str:Sub(-16, -1)
             end
-            text2[i] = "(" .. nums .. ") " .. text2[i]
+            if t.boss_name_count>0 then text2[i] = "(" .. t.boss_name_count .. ") " .. text2[i] end
             local cardname
             if GetCardUnlock(card) then
                 if t[3] then

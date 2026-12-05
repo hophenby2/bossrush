@@ -228,6 +228,8 @@ function S.machines(entry)
     return SequenceResources.machines(SequenceResources.gameByLevel[entry.level])
 end
 function S.start(key,machine,loadout,practiceChapter)
+    -- 只限制新开入口；已登记的路线和录像仍保留原来的稳定编号与播放方式。
+    if not (GameDebug and GameDebug.enabled) then return false,'顺序模式仅在调试模式开放' end
     local entry=assert(S.catalog.get(key),'未知顺序关卡key')
     lstg.var.sequence_key=key
     lstg.var.sequence_practice_chapter=practiceChapter

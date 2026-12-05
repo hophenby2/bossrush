@@ -183,6 +183,7 @@ function stage_menu:init()
         menu.FadeOut(menu_title)
     end
     local function openSequence()
+        if not GameDebug.enabled then return end
         if not menu_sequence_select then
             local function back() menu.FadeOut(menu_sequence_select);menu.FadeIn(menu_title) end
             local entries={}
@@ -225,7 +226,6 @@ function stage_menu:init()
             end
             menu_music.hide=true;menu.FadeOut(menu_title);menu.FadeIn(menu_tech_tree)
         end, "Technology Tree" },
-        { "顺序模式", openSequence, "Original Order" },
         { "查看录像", function()
             replay_loader.Refresh(menu_replay_loader)
             menu.FadeIn(menu_replay_loader, "left")
@@ -253,6 +253,7 @@ function stage_menu:init()
             end,'Chaos'})
             table.insert(content,4,{'关卡练习',function() openPractice('stage_practice') end,'Stage Practice'})
             table.insert(content,5,{'符卡练习',function() openPractice('spell_practice') end,'Spell Practice'})
+            table.insert(content,7,{'顺序模式',openSequence,'Original Order'})
         end
         if WarChronicleSave and WarChronicleSave.available() then
             table.insert(content,1,{'继续游戏',function()
@@ -298,6 +299,7 @@ function stage_menu:init()
                 RogueTen.start(menu_player_system_select.pool_variant or 'single', menu_player_system_select.pool_options)
             end)
         elseif start=='original_sequence' then
+            if not GameDebug.enabled then return end
             if not menu_sequence_select then
                 local function back() menu.FadeOut(menu_sequence_select);menu.FadeIn(menu_player_system_select) end
                 local entries={}

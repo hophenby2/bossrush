@@ -167,8 +167,9 @@ def main():
     if m:out.append((time(m[1]),m[2]))
   return sorted(enumerate(out),key=lambda pair:(pair[1][0],pair[0]))
  chapters=[];next_id=37000;allcards=[]
- # 显示姓名与行走图资源键分开维护；演员2为修普、7为橙，不能从替代图名推断身份。
- actors={2:('修普','Chen'),3:('伊吹萃香','Suika'),4:('爱丽丝·玛格特罗依德','Ran'),5:('莉莉·怀特','Alice'),6:('八云蓝','Byakuren'),7:('橙','Knowledge'),8:('西行寺幽幽子','Yuyuko'),9:('八云紫','Yukari')}
+ # 原作Data/1.xna指定bosses图块：4=(0,400)橙，5=(400,400)爱丽丝，7=(400,700)莉莉。
+ # 显示姓名与历史行走图资源键分开维护，不能把Ran/Knowledge等宿主替代键当角色身份。
+ actors={2:('修普','Chen'),3:('伊吹萃香','Suika'),4:('橙','Ran'),5:('爱丽丝·玛格特罗依德','Alice'),6:('八云蓝','Byakuren'),7:('莉莉·怀特','Knowledge'),8:('西行寺幽幽子','Yuyuko'),9:('八云紫','Yukari')}
  for stage,diff in [(s,4) for s in range(1,7)]+[(7,5),(8,6)]:
   name=str(stage)+'0'+str(diff);names={line.split(' ',1)[0]:line.split(' ',1)[1] for line in text('s'+str(diff)).splitlines() if ' ' in line};cs=commands(text(name));bosses=[];roads=[];current=None;driver=[];lasttime=0;roadstart=0
   for order,(tick,cmd) in cs:

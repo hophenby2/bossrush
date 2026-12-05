@@ -16,13 +16,44 @@ local function append(out,seen,text)
         if name~='' and not seen[name] then out[#out+1]=name;seen[name]=true end
     end
 end
+-- 返回只读来源；空表明确表示无姓名，不回退到宿主类名。
+function N.card(level,card,id)
+    if not card then return end
+    local list=catalog[level] and catalog[level][id or card.card_id]
+    if list==nil then list=card.boss_names end
+    return list
+end
+function N.register(class,level,card,id)
+    local list=N.card(level,card,id)
+    if not list then return end
+    local names,seen={},{}
+    for _,name in ipairs(list) do append(names,seen,name) end
+    local text=table.concat(names,'&')
+    local entries=class.boss_names_by_card
+    if not entries then entries={};class.boss_names_by_card=entries end
+    entries[id]=text
+    if text~='' then
+        if class._boss_name_common and class._boss_name_common~=text then class._boss_name_multiple=true end
+        class._boss_name_common=class._boss_name_common or text
+    end
+    -- 多角色共用的类是流程宿主，没有唯一姓名；每张卡仍各自保存明确绑定。
+    class.name=class._boss_name_multiple and '' or class._boss_name_common or ''
+end
+function N.initial(class,cards,fallback)
+    local entries=class.boss_names_by_card
+    if not entries then return fallback end
+    for _,card in ipairs(cards or {}) do
+        local text=entries[card.card_id]
+        if text~=nil then return text end
+    end
+    return class.name
+end
 function N.entry(entry)
     local out,seen={},{}
     local unit=_sc_pr_table and _sc_pr_table[entry.level] and _sc_pr_table[entry.level][entry.index]
     for _,part in ipairs(unit and unit.sc_group or {}) do
         local card=part.card
-        local list=card and catalog[entry.level] and catalog[entry.level][card.card_id]
-        if list==nil then list=card and card.boss_names end
+        local list=N.card(entry.level,card)
         -- 创建Boss之前直接读取卡片名单；空名单保持为空，不用注册类名补占位。
         if list then for _,name in ipairs(list) do append(out,seen,name) end end
     end

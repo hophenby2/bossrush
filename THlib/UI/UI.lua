@@ -7,7 +7,7 @@ ui.RenderStatusRow=dofile('THlib/UI/status_row.lua')
 ui.NativeHUD=dofile('THlib/UI/native/hud.lua')
 ui.RunHUD=dofile('THlib/UI/run_hud.lua')
 ui.OriginalHUD=dofile('THlib/UI/original_hud.lua')
-ui.version = "2026.12.05.10"
+ui.version = "2026.12.05.11"
 local LoadImage = LoadImage
 LoadTexture("hint", "THlib\\UI\\hint.png", true)
 LoadImage("hint.bonusfail", "hint", 0, 64, 256, 64)
@@ -373,6 +373,9 @@ function lstg_ui:reloadUI()
         LoadTexture2("menu_bg_2", "THlib\\UI\\menu_bg2.png")
         LoadTexture2("ui_bg2", "THlib\\UI\\ui_bg2.png")
         LoadImageFromFile("title", "THlib\\UI\\title.png")
+        -- 标题图保留生成原尺寸，以旧版564像素画布宽度显示，横竖屏共用此倍率。
+        local width=GetTextureSize('title')
+        ui.title_logo_scale=564/width
     elseif self.type == 2 then
         if FileExist("User\\menu_bg_2.png") then
             LoadImageFromFile("menu_bg2", "User\\menu_bg_2.png")
@@ -437,7 +440,7 @@ function lstg_ui:drawMenuBG1()
     local t = stage.current_stage.timer
     local alpha = (t > 90) and 1 or task.SetMode[5](min(t / 90, 1))
     SetImageState("title", "mul+add", 255 * alpha, 255, 255, 255)
-    Render("title", 675, 305 + (cur_setting.easyrender and 0 or sin(t / 2) * 5))
+    Render("title", 675, 305 + (cur_setting.easyrender and 0 or sin(t / 2) * 5),0,ui.title_logo_scale,ui.title_logo_scale)
 
     if not cur_setting.easyrender then
         menu:Updatekey()

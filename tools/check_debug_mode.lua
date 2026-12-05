@@ -41,3 +41,20 @@ assert(not d.enabled and d.count==1,'离开标题前台后重新计数')
 assert(d.touchKey(940,10)==56 and not d.touchKey(500,10),'横屏版本号触区对应口令键')
 title.alpha=0;frame(d);assert(not d.touchKey(940,10),'隐藏菜单不接收版本号触控')
 print('标题调试口令、长按防重复、输入打断和触区检查通过')
+
+-- 执行正式主菜单列表构建；未解锁不能出现顺序入口，继续游戏也不能带出它。
+local file=assert(io.open('THlib/UI/title.lua','rb'));local source=file:read('*a');file:close()
+local first=assert(source:find('local function titleContent()',1,true))
+local last=assert(source:find('    menu_title = New',first,true))
+openSequence,ExitGame=function()end,function()end
+local content=assert(loadstring(source:sub(first,last-1)..'\nreturn titleContent'))()
+GameDebug={enabled=false}
+WarChronicleSave={available=function()return false end}
+local function find(entries,name)for _,row in ipairs(entries)do if row[1]==name then return row end end end
+assert(not find(content(),'顺序模式'),'非调试主菜单仍有顺序模式')
+GameDebug.enabled=true
+assert(type(assert(find(content(),'顺序模式'))[2])=='function','调试主菜单缺少有效顺序入口')
+GameDebug.enabled=false;WarChronicleSave.available=function()return true end
+local entries=content()
+assert(entries[1][1]=='继续游戏' and not find(entries,'顺序模式'),'继续游戏把顺序入口带回普通菜单')
+print('PASS 顺序模式仅在调试主菜单显示，继续游戏不绕过隐藏规则')

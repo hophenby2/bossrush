@@ -215,7 +215,8 @@ function P.background(alpha)
     if main and CheckRes('img','title') then
         local t=stage.current_stage.timer or 0
         SetImageState('title','mul+add',Color(math.min(t/90,1)*255,255,255,255))
-        Render('title',WIDTH/2,screen.height-192+(cur_setting.easyrender and 0 or sin(t/2)*5),0,.7,.7)
+        local scale=ui.title_logo_scale*.7
+        Render('title',WIDTH/2,screen.height-192+(cur_setting.easyrender and 0 or sin(t/2)*5),0,scale,scale)
     end
     P.menuView=view
     SetViewMode('ui')

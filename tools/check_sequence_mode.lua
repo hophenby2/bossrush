@@ -64,6 +64,7 @@ stage.group.AddStage=function(name,title)
 end
 CopyImage=function() end
 local P=dofile('THlib/native_players.lua')
+dofile('THlib/sequence_resources.lua')
 local S=dofile('mod/original_sequence.lua')
 for _,e in ipairs(C.entries) do
     check(stage.groups[e.group].sequence_key==e.key and stage.stages[e.battle].level==e.level,'独立关卡保留实际来源level')
@@ -79,6 +80,12 @@ local environment=setmetatable({stg=stage.group,lstg={var=vars},setting={},GameD
 local chunk=assert(loadstring(start));setfenv(chunk,environment);chunk()
 -- 入口和Start使用同一份var，版本和key必须在录像快照之前写入。
 lstg.var=vars;stage.group.Start=environment.stg.Start;StopMusic=function() end
+GameDebug={enabled=false}
+local previousRun=vars.rogue_run
+local ok,message=S.start(C.entries[1].key)
+check(ok==false and type(message)=='string' and #snapshots==0 and vars.rogue_run==previousRun
+    and vars.sequence_key==nil,'非调试新开顺序模式被拒绝且不能修改当前局')
+GameDebug.enabled=true
 for _,e in ipairs(C.entries) do
     S.start(e.key)
     local saved=snapshots[#snapshots]
@@ -103,10 +110,11 @@ S.start('thasl_lunatic','reimu')
 check(vars.sequence_practice_chapter==nil and not vars.is_practice,'完整路线不能继承上次的章节练习')
 DeSerialize=function(v) return v end
 local content=dofile('mod/content.lua')
+GameDebug.enabled=false
 for _,e in ipairs(C.entries) do
     local legacy={stageName=e.battle,stageExtendInfo={__sequence_version=1,sequence_key=e.key,
         sequence_player=e.native and e.level<38 and 'reimu' or nil,current_system=''}}
-    check(content.supportsRecord(legacy)==(e.native~='thbdb'),'旧顺序录像按来源版本放行')
+    check(content.supportsRecord(legacy),'非调试模式仍可播放兼容旧顺序录像：'..e.key)
     check(not content.supportsRecord{stageName=e.battle,stageExtendInfo={__sequence_version=1,sequence_key='错误路线'}},'录像路线不匹配时拒绝串线')
     if e.native then
         for _,machine in ipairs(P.machines(e.level)) do
@@ -119,6 +127,7 @@ for _,e in ipairs(C.entries) do
         end
     end
 end
+GameDebug.enabled=true
 S.start('likedreamer_nightmare','cool',{1,1,1,3,1,1})
 check(vars.like_dreamer_loadout[4]==3 and vars.like_dreamer_loadout[5]==1 and vars.native_player_id=='cool',
     'Like Dreamer 装备随自机写入顺序模式录像初态')
@@ -126,14 +135,14 @@ S.start('th07_lunatic')
 check(vars.like_dreamer_loadout==nil,'离开 Like Dreamer 清理装备选择')
 stage.current_stage={group={_name='Sequence_th07_lunatic'},timer=0}
 vars.ran_seed=12345
-local D=dofile('THlib/drops.lua');D.reset()
+local D=dofile('THlib/drops.lua');D.reset();SequenceResources.reset()
 local b={is_combat=true,current_card={is_combat=true},hp=0}
-check(not D.award(b,false) and vars.upgrades.count==0 and #vars.upgrades.queue==0,'击破不掉强化，不建立待选项')
+check(not D.award(b,false) and vars.upgrades==nil,'击破不掉强化，不建立待选项')
 b.timeout=true
-check(not D.award(b,true) and vars.upgrades.count==0,'超时也不掉强化')
+check(not D.award(b,true) and vars.upgrades==nil,'超时也不掉强化')
 local power,recharge,hitbox=D.values(1)
 check(power==100 and recharge==100 and hitbox==100,'初始属性保持中性')
-check(D.bombsEnabled() and D.bombState(1)==3,'取消强化保留Bomb库存与控制')
+check(not D.bombsEnabled() and SequenceResources.state().bombs==3,'原作Bomb库存由原作资源系统管理，不启用强化雷槽')
 local H=dofile('THlib/rogue_hp.lua')
 local maximum,current=H.health({},200,150)
 check(not H.enabled() and H.factor()==1 and maximum==200 and current==150,'当前模式不改变原作标定血量')

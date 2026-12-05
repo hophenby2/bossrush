@@ -10,6 +10,7 @@ local card_ids=dofile('mod/GAME/original/card_ids.lua')
 local registered_ids={}
 local phase_labels=dofile('mod/GAME/original/phase_labels.lua')
 local spell_names=dofile('THlib/misc/spell_names.lua')
+local boss_names=dofile('THlib/enemy/boss_names.lua')
 ---对二人非符的处理
 local non = {}
 boss.ns_group = non
@@ -153,6 +154,7 @@ function Card.add(sc_group, level, CardName, data_id, OD, inotherstage)
         sc.inotherstage = inotherstage
         sc.card_id = data_id
         sc.source_card_id = source_id
+        boss_names.register(BOSS,level,sc,data_id)
         local hist = spell_card_data
         if not hist[sc.card_id] then
             hist[sc.card_id] = {}

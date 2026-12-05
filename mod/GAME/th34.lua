@@ -360,7 +360,7 @@ NativeVisual.wrap_road_actor(class["TH34_flame"])
 ---（t1 = t2 = t3 ⇒ boss_system.lua:161 判成耐久卡、伤害恒 0），
 ---它只负责把这段道中的时间轴按帧跑完。
 do
-    local BOSS_NAME = "亡灵"
+    local BOSS_NAME = "" -- 共用流程宿主；角色姓名在注册时按卡号绑定。
     ---原时间轴0在1914帧进入中Boss对话；本卡从720帧开始，不额外等待残留敌机自毁。
     local CARD_NAME = "六面道中「成群的亡灵」"
     local CARD_TIME = (1914-720)/60

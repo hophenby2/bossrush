@@ -535,6 +535,7 @@ function GameInit()
                             result.audio_bgm,result.audio_se=audioLevels();save();return true
                         end
                         if config.case=='sequence' then
+                            GameDebug.enabled=true
                             local route=assert(OriginalSequence.catalog.get(config.sequence))
                             assert(route.level==targetLevel,'顺序路线与 level 不一致')
                             targetStage=route.battle

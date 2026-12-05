@@ -1,14 +1,19 @@
 -- 按原作演员索引检查姓名，尤其不能把同一面的中Boss和关底Boss合并。
-local names={[2]='修普',[3]='伊吹萃香',[4]='爱丽丝·玛格特罗依德',[5]='莉莉·怀特',
-    [6]='八云蓝',[7]='橙',[8]='西行寺幽幽子',[9]='八云紫'}
+-- 原作Data/1.xna的演员图块：4=(0,400)橙，5=(400,400)爱丽丝，7=(400,700)莉莉。
+local names={[2]='修普',[3]='伊吹萃香',[4]='橙',[5]='爱丽丝·玛格特罗依德',
+    [6]='八云蓝',[7]='莉莉·怀特',[8]='西行寺幽幽子',[9]='八云紫'}
 local spring=dofile('mod/GAME/th37/catalogue.lua');local count=0
 for _,chapter in ipairs(spring.chapters)do for _,group in ipairs(chapter.bosses)do
     for _,card in ipairs(group.cards)do assert(card.actor==names[group.actor],card.id);count=count+1 end
 end end
 assert(spring.chapters[1].bosses[2].cards[1].actor=='修普')
-assert(spring.chapters[4].bosses[1].cards[1].actor=='橙')
+assert(spring.chapters[2].bosses[1].cards[1].actor=='橙')
+assert(spring.chapters[2].bosses[2].cards[1].actor=='橙')
+assert(spring.chapters[3].bosses[1].cards[1].actor=='爱丽丝·玛格特罗依德')
+assert(spring.chapters[4].bosses[1].cards[1].actor=='莉莉·怀特')
 assert(spring.chapters[4].bosses[2].cards[1].actor=='八云蓝')
-assert(spring.chapters[4].bosses[3].cards[1].actor=='橙')
+assert(spring.chapters[4].bosses[3].cards[1].actor=='莉莉·怀特')
+assert(spring.chapters[7].bosses[1].cards[1].actor=='橙')
 local night=dofile('mod/GAME/th39/catalogue.lua')
 for i,name in ipairs({'莉格露·奈特巴格',"God's Toy",'因幡帝','因幡帝','上白泽慧音','铃仙·U·因幡',
     '蓬莱山辉夜','八意永琳','「修普诺斯」','「塔纳托斯」'})do assert(night.actors[i][1]==name)end
@@ -61,7 +66,12 @@ _sc_pr_table[32]={{sc_group={{card={card_id=4447}}}}}
 assert(#N.entry({level=32,index=1})==3,'骚灵三姐妹预告名单不完整')
 print('PASS 每卡名单表：预告早于对象创建，多Boss完整、空名单不补名')
 local catalog=dofile('mod/boss_name_catalog.lua')
-assert(catalog[35][37003][1]=='修普' and catalog[35][37033][1]=='橙','春雪修普/橙仍然对调')
+assert(catalog[35][37003][1]=='修普' and catalog[35][37013][1]=='橙'
+    and catalog[35][37020][1]=='爱丽丝·玛格特罗依德' and catalog[35][37033][1]=='莉莉·怀特',
+    '春雪修普/橙/爱丽丝/莉莉仍然错配')
+for _,card in ipairs(spring.cards)do
+    assert(catalog[35][card.id][1]==card.actor,'春雪实际Boss名与预告名单不一致：'..card.id)
+end
 assert(catalog[37][39010][1]=="God's Toy",'永夜二面姓名未使用原图文字')
 assert(catalog[39][70201][1]=='神光月绘光' and catalog[39][70106][1]=='大型妖精','祈华梦预告名单仍使用内部键')
 local file=assert(io.open('mod/GAME/ports/theis/EISlib/boss/boss_index.lua','rb'))

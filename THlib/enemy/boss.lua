@@ -1,5 +1,6 @@
 ---@class boss
 boss = Class(enemybase)
+local boss_names=dofile('THlib/enemy/boss_names.lua')
 
 -- 原作整关移植使用本作的 ANM；同一角色在不同作品中不能共用行走图或符卡背景。
 function boss.UpdateSpellBackground(b,img)
@@ -185,7 +186,7 @@ function boss.Define(editname, name, BGM, BG, xy, SCBG, img, level, scale)
         difficulty = "All",
         id = editname .. level,
         init = function(self, cards)
-            boss.init(self, xy[1], xy[2], cards, SCBG, "All", name, img)
+            boss.init(self, xy[1], xy[2], cards, SCBG, "All", boss_names.initial(self.class,cards,name), img)
             self.otherboss = {}
             self.ID = string.sub(editname, 1, -2)
             if scale then
@@ -213,7 +214,7 @@ function boss.DefineGroup(index, group, BGM, BG, SCBG, level)
             difficulty = "All",
             id = group .. b.id .. level,
             init = function(self, cards)
-                boss.init(self, b.x, b.y, cards, SCBG, "All", b.name, b.img)
+                boss.init(self, b.x, b.y, cards, SCBG, "All", boss_names.initial(self.class,cards,b.name), b.img)
                 self.otherboss = {}
                 self.ID = group
                 if b.scale then
