@@ -74,10 +74,15 @@ PushRenderTarget=function(name)stack[#stack+1]=name end
 PopRenderTarget=function(name)check(stack[#stack]==name,'黑化合成栈配对');stack[#stack]=nil end
 RenderClear=function()end
 PostEffect=function()posts=posts+1 end
-SetImageState=function()end
+COLOR={BLUE=6}
+SetImageState=function(image,_,alpha,r,g,b)
+    if image:match('^ball_huge')then
+        check(image=='ball_huge6' and r==255 and g==255 and b==255,'固定COLOR_BLUE且不叠乘原弹染色')
+    end
+end
 local rendered={}
 Render=function(image,x,y,rot,h,v)
-    check(image:match('^ball_huge%d+$') and rot==0 and h==1 and v==1,'统一原生64像素大玉')
+    check(image=='ball_huge6' and rot==0 and h==1 and v==1,'统一原生64像素蓝色大玉')
     rendered[#rendered+1]={image,x,y,black=#stack>0}
 end
 for _,black in ipairs({false,true})do

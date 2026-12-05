@@ -245,11 +245,9 @@ function A.playerMotion(p,dx,dy)
         p._affix_slide=nil;return dx,dy+gravity
     end
     local s=p._affix_slide or {x=0,y=0};p._affix_slide=s
-    -- 原作惯性上限取高速档；低速/结界只改变输入加速度，不截断已累积的惯性。
-    local cap=p.hspeed or 4
+    -- 原作低速只改变输入加速度；0x622a60..0x622ca4还会将惯性上限乘结界倍率。
+    local cap=(p.hspeed or 4)*A.playerBarrierRate(p)
     if dx~=0 and dy~=0 then cap=cap*math.sqrt(.5) end
-    -- 触摸无移速上限时仍尊重用户的灵敏度，但惯性速度上限取本次拖动量。
-    if p._touch_movement_used then cap=math.max(cap,math.abs(dx),math.abs(dy)) end
     local x,y=A.le04.slideStep(s,dx/sx,-dy/sy,cap/sx,cap/sy,A.slideFriction)
     return x*sx,-y*sy+gravity
 end
@@ -306,6 +304,11 @@ function A.afterObjects()
                 end
             end end
         end
+    end
+    if A.slippery and player and player._touch_movement_used and AndroidInput and AndroidInput.rebaseMovementTarget then
+        -- 实际移动和边界裁切完成后对齐活动触点；下一帧只把新拖动量作为输入。
+        -- 不改已记录的按键，录像仍用本帧目标减自机位置得到同一加速度。
+        AndroidInput.rebaseMovementTarget(player)
     end
     Chaos.apply()
 end

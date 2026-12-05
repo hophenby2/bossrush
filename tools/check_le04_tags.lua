@@ -63,4 +63,21 @@ for _,size in ipairs({{960,540},{540,1200}})do
     end
 end
 check(lstg.viewmode=='world','显示后还原绘制视图')
+-- 检查整行外框而非中心点；横屏四行也应保留与竖屏接近的底部留白。
+local Titles=dofile('mod/rogue_titles.lua')
+for _,case in ipairs({{960,540,288,672,46,494},{960,432,288,672,24,408},{960,540,70,454,46,494}})do
+    screen.width,screen.height=case[1],case[2]
+    local w=lstg.world;w.scrl,w.scrr,w.scrb,w.scrt=case[3],case[4],case[5],case[6]
+    for count=1,4 do
+        local sample={age=200,rows={}}
+        for i=1,count do sample.rows[i]=s.rows[i] end
+        local p=Titles.presentationLayout(count)
+        check(p.tagBottom>=w.scrb+(w.scrt-w.scrb)*.18,'横屏标签组太靠近场地下沿')
+        check(p.stageY+11*p.stageSize<=w.scrt-24+1e-8,'上移标签挤出了顶部报幕')
+        for _,row in ipairs(T.layout(sample,terms,colors))do
+            check(row.y-25*row.scale>=p.bottom-1e-8 and row.y+25*row.scale<=p.top+1e-8,'完整标签外框越过安全区域')
+            check(row.x-150*row.scale>=w.scrl and row.x+150*row.scale<=w.scrr,'标签没有跟随实际场地居中')
+        end
+    end
+end
 print('Le04词条绘制检查通过：'..n..'项')

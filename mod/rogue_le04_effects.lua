@@ -1,5 +1,7 @@
--- Le04 1.20f CN：数值由原程序逐帧执行核对，见tools/le04_effects/native_reference.json。
+-- Le04 1.20f CN：数值由原程序逐帧执行核对，见tools/le04_effects/内的原程序基准。
 local L={TAU=6.283185307178,FIELD_WIDTH=400,FIELD_HEIGHT=460}
+local slideFloat=require('ffi').new('float[1]')
+local function float32(value) slideFloat[0]=value;return tonumber(slideFloat[0]) end
 local supportPeriods={100,80,60,40}
 function L.supportDue(age,level)
     -- 沿用0x64266c前四档的整点发射与100帧起始保护，频率固定取词条等级。
@@ -44,10 +46,12 @@ function L.gravity(w,up)
 end
 function L.slideStep(s,dx,dy,capx,capy,friction)
     -- 0x6229de..0x622d6f：输入/10累加，分轴限速，先积分再以0.05摩擦。
-    local x=math.max(-capx,math.min(capx,s.x+dx/10))
-    local y=math.max(-capy,math.min(capy,s.y+dy/10))
-    local f=friction or .05
-    s.x=x+(x<0 and f or -f);s.y=y+(y<0 and f or -f)
+    -- 原程序用单精度SSE保存速度；接近零时的摩擦符号也依赖这个精度。
+    capx,capy=float32(capx),float32(capy)
+    local x=math.max(-capx,math.min(capx,float32(s.x+float32(float32(dx)/10))))
+    local y=math.max(-capy,math.min(capy,float32(s.y+float32(float32(dy)/10))))
+    local f=float32(friction or .05)
+    s.x=float32(x+(x<0 and f or -f));s.y=float32(y+(y<0 and f or -f))
     return x,y
 end
 function L.visibilityScale(level,age)

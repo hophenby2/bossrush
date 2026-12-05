@@ -42,7 +42,7 @@ function T.layout(s,terms,colors)
             exitAge>=250 and (346-exitAge)*5-225-slot*50 or 25)
         local text=term.text:upper()
         rows[i]={text=text,color=colors[term.kind],slot=slot,
-            x=screen.width/2+(T.sourceX(s.age,slot)-200)*scale,
+            x=presentation.centerX+(T.sourceX(s.age,slot)-200)*scale,
             y=presentation.tagY+((#s.rows-1)*25-slot*50)*scale,
             size=scale*math.min(2,280/math.max(1,Titles.textWidth(text))),
             scale=scale,clip=clip,alpha=clip>-25 and 255 or 0}

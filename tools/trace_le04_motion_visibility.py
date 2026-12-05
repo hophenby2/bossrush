@@ -68,6 +68,15 @@ def main():
     # 加速、松键滑行、反向、斜向、低速与零速附近的摩擦符号。
     inputs=[[3]]*20+[[]]*90+[[1,3]]*15+[[5]]*20+[[3,4]]*15+[[6,5]]*15+[[]]*35
     for pressed in inputs:slide.append(motion([40],pressed))
+    # 0x4a2为延迟结界减速；与低速输入分开核对惯性上限。
+    slide_cases=[]
+    for barrier in (False,True):
+        word(controller+0x4a2,int(barrier))
+        for p in(position,velocity):f(p,0);f(p+4,0)
+        pressed_rows=[[3]]*20+[[3,4]]*15+[[]]*45+[[5]]*20
+        rows=[motion([40],pressed) for pressed in pressed_rows]
+        slide_cases.append({'barrier':barrier,'inputs':pressed_rows,'frames':rows})
+    word(controller+0x4a2,0)
     word(root,controller)
     visibility={}
     for level in(19,20,21):
@@ -85,7 +94,7 @@ def main():
     result={'mask_alphas':alphas,'source_exe_sha256':digest,'field':[400,460],
         'functions':{'movement':'0x6222f0 (至0x622f08，积分后、场地裁切前)',
         'visibility':'0x6429fe/0x642aa6/0x642b3c','mask':'type93 / 0x413a8f / 0x41761c'},
-        'gravity':gravity,'slide_inputs':inputs,'slide':slide,'visibility':visibility,
+        'gravity':gravity,'slide_inputs':inputs,'slide':slide,'slide_cases':slide_cases,'visibility':visibility,
         'note':'只替换键盘、配置与效果对象分配；原始重力、加速、限速、摩擦和遮罩缩放均执行原程序。'}
     args.output.write_text(json.dumps(result,ensure_ascii=False,separators=(',',':'))+'\n')
     print('Le04移动与视野参数已记录：'+str(args.output))

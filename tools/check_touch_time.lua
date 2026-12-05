@@ -105,3 +105,60 @@ I.touch(1,300,270,'ended');local y=player.y;gravityFrame()
 assert(player.y<y,'松手后重力失效')
 A.reset()
 print('高/反重力持有与拖动、半强度、两种限速、逐帧录像重放及边界无积压通过')
+
+-- 完整触屏链路：每次读入后走正式自机移动和AfterObjects，包含边界后的触点对齐。
+local function slidingStart(unlimited)
+    A.reset();A.slippery=true;lstg.var.__touch_unlimited=unlimited
+    player._affix_slide=nil;player.slow=0;player.death=0;player.lock=nil;player.time_stop=nil
+    player.__left_flag,player.__right_flag,player.__up_flag,player.__down_flag=false,false,false,false
+    start()
+end
+local function slidingFrame(x,y,event)
+    I.beginFrame()
+    if event then I.touch(1,x,y,event) end
+    local key,again={},{};I.readMovement(key);I.readMovement(again)
+    assert(key.touch_x==again.touch_x and key.touch_y==again.touch_y,'读取触屏输入不能消费或改变目标')
+    player.key=key;player._touch_movement_used=nil
+    player_lib.defaultFrameEvent['frame.move'][2](player)
+    A.afterObjects()
+    return {key=key,x=player.x,y=player.y}
+end
+for _,unlimited in ipairs({false,true})do
+    local tracks={}
+    for _,held in ipairs({false,true})do
+        slidingStart(unlimited)
+        for frame=1,12 do slidingFrame(300+frame*8,250,'moved') end
+        local origin=player.x
+        if not held then I.touch(1,396,250,'ended') end
+        local positions={}
+        for frame=1,30 do positions[frame]=slidingFrame() end
+        assert(player.x>origin,'手指静止或松开后未继续滑行')
+        tracks[#tracks+1]=positions
+    end
+    for frame=1,30 do
+        near(tracks[1][frame].x,tracks[2][frame].x);near(tracks[1][frame].y,tracks[2][frame].y)
+    end
+    slidingStart(unlimited);local records={}
+    for frame=1,12 do records[#records+1]=slidingFrame(300+frame*8,250,'moved') end
+    local before=player.x
+    records[#records+1]=slidingFrame(388,250,'moved')
+    assert(player.x>before,'反向拖动应先制动，不能直接翻转原有惯性')
+    for frame=2,30 do records[#records+1]=slidingFrame(396-frame*8,250,'moved') end
+    assert(player._affix_slide.x<0,'反向输入未制动并转向')
+    I.reset();player.x,player.y=0,0;player._affix_slide=nil
+    for _,record in ipairs(records)do
+        player.key=record.key;player._touch_movement_used=nil
+        player_lib.defaultFrameEvent['frame.move'][2](player);A.afterObjects()
+        near(player.x,record.x);near(player.y,record.y)
+    end
+    slidingStart(unlimited);slidingFrame(800,250,'moved')
+    assert(player.x<=player.hspeed/10+1e-6,'大幅拖动绕过了原作加速度或惯性速度上限')
+    slidingStart(unlimited);player.x=lstg.world.pr-8
+    I.rebaseMovementTarget(player);player._affix_slide={x=4,y=0}
+    for frame=1,12 do slidingFrame(300+frame*8,250,'moved')end
+    near(player.x,lstg.world.pr-8)
+    for frame=1,30 do slidingFrame(396-frame*8,250,'moved')end
+    assert(player.x<lstg.world.pr-8-5,'贴边后目标积压，反向拖动无法离开边界')
+end
+A.reset()
+print('小心地滑触屏持有/松手同轨、反向制动、不限速约束、贴边与逐帧录像重放通过')

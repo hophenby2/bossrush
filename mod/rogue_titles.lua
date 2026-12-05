@@ -50,22 +50,30 @@ function T.presentationLayout(count)
     -- 阶段、卡名、词条共用纵向分区；按整组外框和文字高度留白，避免各自居中后叠字。
     count=math.max(1,math.min(4,count))
     local tagScale=math.min(1.8,(screen.width-48)/400)
-    if screen.width>screen.height then tagScale=tagScale*.75 end
+    local landscape=screen.width>screen.height
+    if landscape then tagScale=tagScale*.75 end
     local nameSize,stageSize,bossSize,gap=3.2,3.2,2,14
     local w=lstg.world or {}
     local width=math.min(screen.width-48,(w.scrr or screen.width)-(w.scrl or 0)-24)
     tagScale=math.min(tagScale,width/300)
     local top=math.min(screen.height-48,(w.scrt or screen.height)-42)
     local bottom=math.max(24,(w.scrb or 0)+12)
+    local cx,cy=center()
+    if landscape then
+        -- 横屏整组向上收拢；四行时先缩放，底部保留约五分之一场地，不能贴着下沿排满。
+        local height=(w.scrt or screen.height)-(w.scrb or 0)
+        top=math.min(screen.height-24,(w.scrt or screen.height)-24)
+        bottom=math.max(48,(w.scrb or 0)+math.max(48,height*.2))
+    end
     local full=count*50*tagScale+22*(nameSize+stageSize+bossSize)+gap*3
     local fit=math.min(1,math.max(1,top-bottom)/full)
     tagScale,nameSize,stageSize,bossSize,gap=tagScale*fit,nameSize*fit,stageSize*fit,bossSize*fit,gap*fit
     local half=count*25*tagScale
-    local tagY=math.max(bottom+half,math.min(screen.height/2-64,top-half-22*(nameSize+stageSize+bossSize)-3*gap))
+    local tagY=math.max(bottom+half,math.min(landscape and cy-32 or screen.height/2-64,top-half-22*(nameSize+stageSize+bossSize)-3*gap))
     local nameY=tagY+half+gap+11*nameSize
     local bossY=nameY+11*nameSize+gap+11*bossSize
     local stageY=bossY+11*bossSize+gap+11*stageSize
-    return {tagScale=tagScale,tagY=tagY,tagTop=tagY+half,tagBottom=tagY-half,
+    return {centerX=cx,tagScale=tagScale,tagY=tagY,tagTop=tagY+half,tagBottom=tagY-half,
         nameY=nameY,nameSize=nameSize,bossY=bossY,bossSize=bossSize,stageY=stageY,stageSize=stageSize,top=top,bottom=bottom,width=width}
 end
 function T.stageLayout(a)

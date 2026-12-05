@@ -94,16 +94,23 @@ function TouchInputTimeScale(p)
     return 1
 end
 
--- 返回自机追随拖拽目标的一帧位移；末帧截断到目标，手指抬起后不保留惯性。
+-- 返回一帧拖动输入；通常追随目标，小心地滑由词条把输入转为惯性。
 function TouchInputMovement(p,key,speed)
     if PlayerRespawn and PlayerRespawn.locked(p) then p._touch_movement_used=true;return 0,0 end
     if not key or type(key.touch_x)~='number' or type(key.touch_y)~='number' then return end
     p._touch_movement_used=true
     if TouchInputTimeScale(p)==0 then return 0,0 end
     local dx,dy=key.touch_x-p.x,key.touch_y-p.y
+    local sliding=RogueAffixes and RogueAffixes.slippery
+    if sliding then
+        -- 目标以1/16单位记录，自机也按同一精度取基准，静止触点不能产生量化噪声加速度。
+        dx,dy=key.touch_x-math.floor(p.x*16+.5)/16,key.touch_y-math.floor(p.y*16+.5)/16
+    end
     local unlimited=key.touch_unlimited
     if unlimited==nil then unlimited=lstg.var and lstg.var.__touch_unlimited end
-    if unlimited then return dx,dy end
+    -- 小心地滑的触屏输入也只提供当前档位的加速度，不能用拖动距离放大原作惯性上限。
+    if unlimited and not sliding then return dx,dy end
+    if sliding then speed=speed*RogueAffixes.playerRate end
     local distance=math.sqrt(dx*dx+dy*dy)
     -- 目标增量已在拖动输入处减半；同时限制追赶速度，避免大幅拖动仍以全速追赶。
     if RogueAffixes and RogueAffixes.barrier then speed=speed*RogueAffixes.playerBarrierRate(p) end

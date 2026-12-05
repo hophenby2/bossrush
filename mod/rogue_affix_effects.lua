@@ -197,12 +197,12 @@ end
 local giantClass
 function V.drawGiant(o)
     local s=o.asl
-    local alpha,r,g,b=o._a or o.alpha or 255,o._r or o.red or 255,o._g or o.green or 255,o._b or o.blue or 255
-    if s then alpha,r,g,b=s.alpha*2.55,s.red*2.55,s.green*2.55,s.blue*2.55 end
+    local alpha=o._a or o.alpha or 255
+    if s then alpha=s.alpha*2.55 end
     if o.fogtime and o.class==o.imgclass and o.fogtime>0 then alpha=alpha*math.min(1,o.timer/o.fogtime) end
-    local index=math.max(1,math.min(16,math.floor(o._index or o.real_index or 16)))
-    local image='ball_huge'..index
-    SetImageState(image,'mul+add',alpha,r,g,b)
+    -- 宿主COLOR.BLUE对应原脚本COLOR_BLUE；保留透明度，不叠乘原弹的RGB染色。
+    local image='ball_huge'..COLOR.BLUE
+    SetImageState(image,'mul+add',alpha,255,255,255)
     -- 只画原生64像素大玉；不绑定img，也不改a/b、rect、rot或任何原作状态。
     Render(image,o.x,o.y,0,1,1)
 end
