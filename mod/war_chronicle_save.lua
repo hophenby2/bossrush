@@ -6,6 +6,22 @@ local function live()
     return not ext.replay.IsReplay() and not (GameNet and GameNet.active())
 end
 local function integer(n) return type(n)=='number' and n==math.floor(n) and n>=0 and n<1e12 end
+local function copyDeck(deck)
+    if deck==nil then return end
+    if type(deck)~='table' or type(deck.groups)~='table' or deck.last~=nil and type(deck.last)~='string' then return end
+    local out={groups={},last=deck.last}
+    local count=0
+    for group,seen in pairs(deck.groups) do
+        if type(group)~='string' or type(seen)~='table' then return end
+        local values={};out.groups[group]=values
+        for key,value in pairs(seen) do
+            count=count+1
+            if count>10000 or type(key)~='string' or value~=true then return end
+            values[key]=true
+        end
+    end
+    return out
+end
 function C.position(run)
     local round=run.special_round and 'S2' or tostring(run.round or 1)
     return round..(run.overtime and ':I:' or ':R:')..tostring(run.overtime and run.overtime_index or run.round_index or run.current)
@@ -22,11 +38,12 @@ function C.decodePosition(position)
 end
 local function resultRecord()
     local c=scoredata[C.KEY]
-    if type(c)~='table' or (c.version~=1 and c.version~=2) or (c.state~='ready' and c.state~='used')
+    if type(c)~='table' or (c.version~=1 and c.version~=2 and c.version~=3) or (c.state~='ready' and c.state~='used')
         or type(c.pending)~='boolean' or not C.decodePosition(c.position) then return end
     for _,key in ipairs({'life','bombs','gauge','misses','bombUses'})do if not integer(c[key])then return end end
-    if c.version==2 and c.tech~=nil and (type(c.tech)~='table' or not integer(c.tech.id) or c.tech.id<1
+    if c.version>=2 and c.tech~=nil and (type(c.tech)~='table' or not integer(c.tech.id) or c.tech.id<1
         or not integer(c.tech.baseline) or c.tech.baseline>C.decodePosition(c.position).current) then return end
+    if c.deck~=nil and not copyDeck(c.deck) then return end
     if c.ending and (type(c.ending)~='table' or not integer(c.ending.completed) or type(c.ending.won)~='boolean'
         or not ({death=true,clear=true,fin=true,abandon=true})[c.ending.reason]) then return end
     return c
@@ -44,6 +61,7 @@ function C.copy(c)
     return {version=c.version,state=c.state,pending=c.pending,position=c.position,
         card={key=c.card.key,name=c.card.name},tags=tags,life=c.life,bombs=c.bombs,gauge=c.gauge,
         misses=c.misses,bombUses=c.bombUses,
+        deck=copyDeck(c.deck),
         tech=c.tech and {id=c.tech.id,baseline=c.tech.baseline} or nil,
         ending=c.ending and {reason=c.ending.reason,completed=c.ending.completed,won=c.ending.won} or nil}
 end
@@ -55,10 +73,11 @@ end
 local function store(run,entry,position,state)
     local p=assert(lstg.var.upgrades.players[1])
     local tags={};for i,id in ipairs(run.affixes.rows)do tags[i]=id end
-    scoredata[C.KEY]={version=2,state=state or 'ready',pending=true,
+    scoredata[C.KEY]={version=3,state=state or 'ready',pending=true,
         position=position or C.position(run),card={key=entry.key,name=entry.title},tags=tags,
         life=math.max(0,RogueTen.missLimit(run)-1-(lstg.var.dead or 0)),
         bombs=p.bombs,gauge=p.bomb_fraction,misses=lstg.var.dead or 0,bombUses=run.affix_bombs or 0,
+        deck=copyDeck(run.card_history),
         tech=run.tech and {id=run.tech.id,baseline=run.tech_baseline or 0} or nil}
     SaveScoreData()
 end
@@ -84,6 +103,7 @@ function C.restore(run,c)
     run.current,run.completed=pos.current-1,pos.current-1
     run.resume_current,run.restore_card,run.restore_tags=pos.current,c.card.key,c.tags
     run.resume_position=c.position
+    run.card_history=copyDeck(c.deck)
     -- 旧版已逐卡入账；新版沿用整局流水和已结算基线，把此前未兑现的过卡一起结算。
     run.tech_baseline=c.tech and c.tech.baseline or pos.current-(pos.cleared and 0 or 1)
     if c.tech and run.tech then run.tech.id=c.tech.id end
@@ -102,7 +122,7 @@ function C.finish(run)
     local c=resultRecord();if not c then return end
     -- 先保存真实结束意图；若结算界面打开前闪退，重启后仍能完成这次结算。
     c.state='used'
-    if run.tech then c.version=2;c.tech={id=run.tech.id,baseline=run.tech_baseline or 0} end
+    if run.tech then c.version=3;c.tech={id=run.tech.id,baseline=run.tech_baseline or 0} end
     c.ending={reason=run.exit_reason,completed=run.completed,won=run.won==true}
     SaveScoreData()
 end

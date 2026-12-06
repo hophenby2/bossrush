@@ -86,7 +86,7 @@ local modern={mode='affixed',round=1,round_index=7,current=7,completed=6,extra_l
 C.enter(modern,entry)
 local point=C.copy(C.peek());local continued={mode='affixed',tech={id=78,effects={life=2}}}
 C.restore(continued,point)
-check(point.version==2 and continued.tech.id==77 and continued.tech_baseline==0,
+check(point.version==3 and continued.tech.id==77 and continued.tech_baseline==0,
     '新版续玩沿用原局流水，保留所有尚未入账的过卡')
 local old=C.copy(saved);old.version=1;old.tech=nil
 local migrated={mode='affixed',tech={id=79,effects={}}};C.restore(migrated,old)

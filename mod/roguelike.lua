@@ -103,8 +103,8 @@ function R.afterLogic(scene)
 end
 
 R.buildStagePool=poolSource.buildStages
-function R.drawStages(seed,filters)
-    return staged.draw(seed,filters)
+function R.drawStages(seed,filters,run,first)
+    return staged.draw(seed,filters,run,first)
 end
 
 function R.draw(seed,width,filters,wholePool)
@@ -143,6 +143,7 @@ function R.start(variant,filters,restored,menuMusic)
     -- stage.group.Start立即序列化录像初态；筛选必须先写入lstg.var，不能只放在菜单对象里。
     lstg.var.rogue_filters=options
     lstg.var.rogue_variant=variant
+    lstg.var.__rogue_deck_version=config.progression and 1 or nil
     lstg.var.rogue_tech=config.affixes and tech.snapshot() or nil
     local record=scoredata[config.record]
     lstg.var.rogue_extend_unlocked=config.progression and type(record)=='table'
@@ -376,6 +377,7 @@ local function runCards(self)
             if run.overtime then run.overtime_index=run.overtime_index+1
             else run.cards[first]=entry end
         elseif run.overtime then entry=staged.nextEndless(run) else entry=run.cards[first] end
+        if config.progression and not run.overtime and not restoring then staged.record(run,entry) end
         local unit=prepare(entry)
         if config.affixes then
             local number=run.overtime and 7 or staged.position(routeIndex)
@@ -430,7 +432,7 @@ local function runCards(self)
                 if choice.answer==1 then R.finish(self,true,'fin');return end
                 if choice.answer==3 and run.round==1 then
                     local special=misses()==0
-                    staged.beginRound2(run,R.drawStages((run.seed+524287)%2147483647,run.filters),special)
+                    staged.beginRound2(run,R.drawStages((run.seed+524287)%2147483647,run.filters,run),special)
                     local locked=player.lock
                     if special then player.lock=true end
                     while run.special_intro do task.Wait() end
@@ -465,13 +467,14 @@ local function register(variant,config)
         local filters=R.copyFilters(lstg.var.rogue_filters,variant)
         local endless=variant=='single'
         local cards
-        if config.progression then cards=R.drawStages(lstg.var.ran_seed,filters)
+        local legacy=ext.replay.IsReplay() and lstg.var.__rogue_deck_version~=1
+        if config.progression then cards=R.drawStages(lstg.var.ran_seed,filters,{deck_legacy=legacy})
         else cards=R.draw(lstg.var.ran_seed,config.width,filters,endless) end
         lstg.var.rogue_run={mode=variant,seed=lstg.var.ran_seed,filters=filters,total=config.count or R.COUNT,
             cards=cards,current=0,completed=0,enhanced=not config.affixes and filters.rules.enhanced,
             round=1,
             cleared=false,extend_unlocked=lstg.var.rogue_extend_unlocked==true,
-            endless=endless,cycle=1,cardIndex=0}
+            endless=endless,cycle=1,cardIndex=0,deck_legacy=legacy}
         affixes.clear()
         self.AllowMissCount=R.missLimit(lstg.var.rogue_run)-1
         if config.affixes then
@@ -488,6 +491,8 @@ local function register(variant,config)
             if lstg.var.rogue_restore then
                 checkpoint.restore(run,lstg.var.rogue_restore)
                 local entry=assert(R.findEntry(run.restore_card),'续玩卡片已移除')
+                if not run.card_history then staged.record(run,entry) end
+                if not run.overtime then R.drawStages(run.seed,filters,run,run.round_index+1) end
                 run.cards[1]=entry
                 if not run.overtime then run.cards[run.round_index]=entry end
             end

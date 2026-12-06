@@ -15,7 +15,7 @@ function M.label(run)
     local number,index=M.position(run.round_index or run.current or run.completed)
     return number..'#'..index
 end
-function M.draw(seed,filters)
+local function drawLegacy(seed,filters)
     local status,stages=pool.stageStatus(filters)
     assert(status.valid,status.message)
     local gen=Rand();gen:Seed(seed)
@@ -62,6 +62,102 @@ function M.draw(seed,filters)
     end
     return cards
 end
+local function groupKey(entry)
+    return tostring(entry.stage or entry.originalDifficulty or 'unknown')..':'..(entry.spell and 'spell' or 'nonspell')
+end
+local function copyHistory(history)
+    local out={groups={},last=history and history.last}
+    for group,seen in pairs(history and history.groups or {}) do
+        local values={};out.groups[group]=values
+        for key in pairs(seen) do values[key]=true end
+    end
+    return out
+end
+-- 路线预抽只修改副本；实际进入卡片时才记账，续玩不会把尚未打到的卡算作已出。
+function M.record(run,entry)
+    if run.deck_legacy then return end
+    local history=run.card_history or {groups={}};run.card_history=history
+    local group=groupKey(entry)
+    local seen=history.groups[group]
+    if not seen or seen[entry.key] then seen={};history.groups[group]=seen end
+    seen[entry.key]=true;history.last=entry.key
+end
+local function choose(gen,buckets,history)
+    local groups={}
+    for _,bucket in ipairs(buckets) do for _,entry in ipairs(bucket.cards) do
+        local key=groupKey(entry)
+        groups[key]=groups[key] or {};groups[key][#groups[key]+1]=entry
+    end end
+    for key,cards in pairs(groups) do
+        local seen=history.groups[key]
+        if seen then
+            local exhausted=true
+            for _,entry in ipairs(cards) do if not seen[entry.key] then exhausted=false;break end end
+            -- 只刷新已被所有作品抽完的这一面、这一类，其他面和类型的剩余池保持原样。
+            if exhausted then history.groups[key]=nil end
+        end
+    end
+    local available={}
+    for _,bucket in ipairs(buckets) do
+        local cards={}
+        for _,entry in ipairs(bucket.cards) do
+            local seen=history.groups[groupKey(entry)]
+            if not seen or not seen[entry.key] then cards[#cards+1]=entry end
+        end
+        if #cards>0 then available[#available+1]=cards end
+    end
+    assert(#available>0,'当前关卡类型没有可抽取的作品')
+    -- 从未耗尽作品中等权选择，等价于抽到已耗尽作品时作废重抽，避免空转死循环。
+    local cards=available[gen:Int(1,#available)]
+    local candidates={};for _,entry in ipairs(cards) do candidates[#candidates+1]=entry end
+    if #candidates>1 and history.last then
+        for i=#candidates,1,-1 do if candidates[i].key==history.last then table.remove(candidates,i) end end
+    end
+    local entry=candidates[gen:Int(1,#candidates)]
+    local holder={card_history=history};M.record(holder,entry)
+    return entry
+end
+function M.draw(seed,filters,run,first)
+    if run and run.deck_legacy then return drawLegacy(seed,filters) end
+    local status,stages=pool.stageStatus(filters)
+    assert(status.valid,status.message)
+    local gen=Rand();gen:Seed(seed)
+    local works,order={},{}
+    for _,buckets in ipairs(stages) do for _,bucket in ipairs(buckets) do
+        local work=works[bucket.code]
+        if not work then work={};works[bucket.code]=work end
+        for _,entry in ipairs(bucket.cards) do work[#work+1]=entry end
+    end end
+    for _,source in ipairs(pool.sources) do if works[source.code] then order[#order+1]={code=source.code,cards=works[source.code]} end end
+    local history=copyHistory(run and run.card_history)
+    local cards=first and run.cards or {}
+    local step=0
+    for number,count in ipairs(pool.STAGE_COUNTS) do for index=1,count do
+        step=step+1
+        if step>=(first or 1) then
+            local spell=pool.spellAt(number,index)
+            local candidates
+            -- 原始对应面/类型全无时才允许稀疏池补抽，耗尽不能触发跨面或换类型。
+            for priority=1,4 do
+                local selected={}
+                for _,bucket in ipairs(order) do
+                    local values={}
+                    for _,entry in ipairs(bucket.cards) do
+                        if priority==1 and entry.stage==number and entry.spell==spell
+                            or priority==2 and entry.spell==spell
+                            or priority==3 and entry.stage==number or priority==4 then
+                            values[#values+1]=entry
+                        end
+                    end
+                    if #values>0 then selected[#selected+1]={cards=values} end
+                end
+                if #selected>0 then candidates=selected;break end
+            end
+            cards[step]=choose(gen,candidates,history)
+        end
+    end end
+    return cards
+end
 local choicePalette={green={80,235,130,bullet=10},red={255,90,100,bullet=2},blue={110,190,255,bullet=6}}
 function M.beginChoice(run)
     GameDrops.clearPending()
@@ -105,7 +201,7 @@ function M.beginRound2(run,cards,special)
     run.overtime,run.overtime_cards=nil,nil
     if special then run.special_intro={age=0} end
 end
-function M.nextEndless(run)
+local function nextEndlessLegacy(run)
     local deck=run.overtime_cards
     if not deck or run.overtime_card_index>=#deck then
         local previous=deck and deck[#deck] or run.cards[#run.cards]
@@ -138,6 +234,28 @@ function M.nextEndless(run)
     run.overtime_card_index=run.overtime_card_index+1
     run.overtime_index=run.overtime_index+1
     return deck[run.overtime_card_index]
+end
+function M.nextEndless(run)
+    if run.deck_legacy then return nextEndlessLegacy(run) end
+    local deck=run.overtime_cards
+    if not deck or run.overtime_card_index>=#deck then
+        local buckets,total=pool.buildEndless(run.filters,run.overtime=='extend')
+        assert(total>0,'无尽模式符卡池为空')
+        run.overtime_cycle=run.overtime_cycle+1
+        local gen=Rand();gen:Seed((run.seed+run.overtime_cycle*130363)%2147483647)
+        local history=copyHistory(run.card_history)
+        history.last=history.last or run.cards[#run.cards].key
+        deck={}
+        for _=1,total do
+            deck[#deck+1]=choose(gen,buckets,history)
+        end
+        run.overtime_cards,run.overtime_card_index=deck,0
+    end
+    run.overtime_card_index=run.overtime_card_index+1
+    run.overtime_index=run.overtime_index+1
+    local entry=deck[run.overtime_card_index]
+    M.record(run,entry)
+    return entry
 end
 local titles=dofile('mod/rogue_titles.lua')
 local DURATION=titles.STAGE_DURATION
