@@ -27,10 +27,10 @@ end
 local New = New
 local Style=dofile('THlib/player/reimu/th10_style.lua')
 local mainShot,supportShot=Style.mainShot,Style.supportShot
--- 单颗伤害×新间隔/旧间隔，分别保留主炮、普通子机和追加弹的原DPS。
-local mainDamage=2*mainShot.interval/4
-local supportDamage=.3*supportShot.interval/2
-local extraDamage=.65*supportShot.interval/8
+-- 按射击间隔换算单颗伤害，将主炮、普通子机和追加弹的火力提高至原来的1.2倍。
+local mainDamage=2*mainShot.interval/4*1.2
+local supportDamage=.3*supportShot.interval/2*1.2
+local extraDamage=.65*supportShot.interval/8*1.2
 reimu_player.updateSupport=Style.updateSupport
 
 function reimu_player:init()
@@ -38,8 +38,8 @@ function reimu_player:init()
     self.name = 'Reimu'
     self.hspeed = 4.5
     self.imgs = {}
-    self.A = 0.5
-    self.B = 0.5
+    self.A = 0
+    self.B = 0
     for i = 1, 24 do
         self.imgs[i] = 'reimu_player' .. i
     end
