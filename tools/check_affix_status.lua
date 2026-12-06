@@ -26,13 +26,13 @@ end
 ui.RenderText=function(_,_,value)order=order+1;texts[#texts+1]={text=value,order=order}end
 local function reset()cages,red,texts,order={}, {},{},0 end
 RogueAffixes={bomb_seal=true,focus=true}
-local s={active=true,combatAge=0};lstg.var.rogue_run={mode='affixed',affixes=s}
+local s={active=true,combatAge=307,activeAge=0};lstg.var.rogue_run={mode='affixed',affixes=s}
 check(not S.inventory(10,210,100,26,255) and #cages==0,'封印动画从未覆盖开始')
-s.combatAge=15;S.inventory(10,210,100,26,255)
+s.activeAge=15;S.inventory(10,210,100,26,255)
 local edge=cages[1].vertices[2][1]
 check(edge>10 and edge<210,'盖合中只画已滑入的部分')
-S.inventory(10,210,100,26,255);check(cages[2].vertices[2][1]==edge and s.combatAge==15,'重复绘制不推进动画')
-s.combatAge=30;reset();S.inventory(10,210,100,26,255)
+S.inventory(10,210,100,26,255);check(cages[2].vertices[2][1]==edge and s.activeAge==15 and s.combatAge==307,'重复绘制不推进动画，预告时间不跳过滑入')
+s.activeAge=30;reset();S.inventory(10,210,100,26,255)
 check(cages[1].vertices[2][1]==210,'30逻辑帧完整盖合')
 check(loads==1 and pool=='stage','素材只加载一次且还原资源池')
 -- 正式横屏库存函数；残机不盖笼，雷库存整行和溢出显示都在笼子下方。

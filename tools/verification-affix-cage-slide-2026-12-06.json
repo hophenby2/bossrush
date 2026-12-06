@@ -1,0 +1,42 @@
+{
+  "version": "6.12.06.10",
+  "native_platform": "Windows Sub 0.21.129",
+  "bomb_seal": {
+    "cause": "combatAge从词条预告起累计，正式开战时超过30导致首次绘制直接完整盖合",
+    "fix": "改读activeAge，预告不累计，正式开战30帧横向滑入",
+    "native_samples": {
+      "15": {
+        "file": "cage-15.png",
+        "combatAge": 202,
+        "progress": 0.875
+      },
+      "1": {
+        "file": "cage-1.png",
+        "combatAge": 188,
+        "progress": 0.096703703703704
+      },
+      "30": {
+        "file": "cage-30.png",
+        "combatAge": 217,
+        "progress": 1
+      }
+    },
+    "native_capture_directory": "E:\\codex-tmp\\bossrush-theis-final-70603-war-after-cage",
+    "captures_inspected": [
+      1,
+      30
+    ]
+  },
+  "slippery": {
+    "requested_behavior": "打滑影响减半，正常移速保留",
+    "movement": "正常输入与原作惯性位移各50%；重力独立，惯性核与摩擦不变",
+    "replay_marker": "__rogue_motion_version=1；旧录像保留旧惯性输出",
+    "checks": {
+      "affix_logic": 6160,
+      "status_layout": 28,
+      "motion_reference": 2946,
+      "touch_time": "停时/缓时、持有/松手、反向、正常/不限速拖动、边界和逐帧重放通过"
+    }
+  },
+  "scope": "Native笼子画面使用6.12.06.9 DAT及候选Lua覆盖；滑动为Lua/输入链检查，未做安卓真机运行。"
+}

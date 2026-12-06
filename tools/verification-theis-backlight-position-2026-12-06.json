@@ -1,0 +1,58 @@
+{
+  "version": "6.12.06.10",
+  "platform": "Windows Sub 0.21.129",
+  "card": 70603,
+  "cause": "Boss入场瞬移到y=100，原光背仍按未更新的dx/dy停在y=384，炮台和受弹框错位",
+  "source_original_directory": "D:/steam/steamapps/common/THEIS/test_extract",
+  "stage6_lunatic_matches_original": true,
+  "original_stage6_sha256": "001afe51c01fcd42056c7019685aa8f0170c37fb983c4afe8f57779418e268d3",
+  "normal2": {
+    "frames": 900,
+    "before": {
+      "births": 1228,
+      "in_bounds": 0,
+      "origin_y": [
+        279,
+        369
+      ],
+      "light_y": 384
+    },
+    "after": {
+      "births": 1228,
+      "in_bounds": 1228,
+      "origin_y": [
+        -5,
+        85
+      ],
+      "light_y": 100,
+      "actual_shot_hits": 830,
+      "actual_damage": 661.67272727272
+    },
+    "practice": {
+      "in_bounds": 2104,
+      "births": 2104,
+      "actual_damage": 925.92000000002
+    }
+  },
+  "final_spell": {
+    "card": 70610,
+    "entry": "战记模式，项目灵梦，固定原地低速射击，中立词条、无科技，不放雷",
+    "source_hp": 5000,
+    "before_card_seconds": 69.81666666666666,
+    "after_card_seconds": 48.31666666666667,
+    "after_card_timer": 2899,
+    "user_original_reference_seconds": 50,
+    "reference_scope": "原作约50秒由用户提供，本次未运行原作客户端计时",
+    "test_isolation": "只跳过敌弹/体术与自机的接触，player.protect保持0，保留原作对保护状态减伤的规则；不人为恢复Boss血量"
+  },
+  "lua_checks": [
+    "tools/check_theis_backlight_position.lua: 189项",
+    "tools/check_theis_backlight_damage.lua: 练习/禁用强化/100倍火力转伤"
+  ],
+  "scope": "Windows战记和符卡练习各900帧；终符以原HP实际击破。未做Android/macOS设备运行检查。",
+  "source_sha256": {
+    "mod/GAME/th41.lua": "42942ac3a05d5d9c587db69e31358c4cd4bf54a564358b6cf46307077028a8fb",
+    "tools/check_theis_backlight_position.lua": "67cc262441db52f70a536e624aaeeebdcea87df3cf6e7b6bad144e2f9f46a415",
+    "tools/check_theis_backlight_damage.lua": "3fe0e3221801ac230e211a25dd99036b743564e91b6026b1e8e43685f3a89508"
+  }
+}

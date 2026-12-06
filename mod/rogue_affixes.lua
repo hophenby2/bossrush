@@ -135,7 +135,7 @@ function A.begin(run,number,restoredRows)
         end
     end end
     local rows=restoredRows or A.draw(run.seed,run.current,number,run.encounter,run)
-    run.affixes={rows=rows,age=0,active=false,calamity=false,combatAge=0,tag_sound_index=0,
+    run.affixes={rows=rows,age=0,active=false,calamity=false,combatAge=0,activeAge=0,tag_sound_index=0,
         startMisses=lstg.var.dead or 0,startBombs=run.affix_bombs or 0}
     for _,id in ipairs(rows) do
         if A.terms[id].kind=='calamity' then run.affixes.calamity=true end
@@ -204,6 +204,7 @@ function A.frame(run)
     if s then
         -- 词条和专用对象从报幕起推进；active仍标记演出结束后的正式战斗。
         s.combatAge=(s.combatAge or 0)+1
+        if s.active then s.activeAge=(s.activeAge or 0)+1 end
         Effects.frame(run,s)
         A.barrier=A.delay_barrier and s.barrier or nil
     end
@@ -257,7 +258,11 @@ function A.playerMotion(p,dx,dy)
     local cap=(p.hspeed or 4)*A.playerBarrierRate(p)
     if dx~=0 and dy~=0 then cap=cap*math.sqrt(.5) end
     local x,y=A.le04.slideStep(s,dx/sx,-dy/sy,cap/sx,cap/sy,A.slideFriction)
-    return x*sx,-y*sy+gravity
+    if ext and ext.replay and ext.replay.IsReplay() and lstg.var.__rogue_motion_version~=1 then
+        return x*sx,-y*sy+gravity
+    end
+    -- 打滑影响减半：正常输入与原惯性位移各占一半，保留稳态移速并缩短松手滑行。
+    return (dx+x*sx)*.5,(dy-y*sy)*.5+gravity
 end
 function A.isBoss(o)
     return o and (o.IsBoss or o._bosssys or o.asl and o.asl.kind=='boss')

@@ -144,6 +144,7 @@ function R.start(variant,filters,restored,menuMusic)
     lstg.var.rogue_filters=options
     lstg.var.rogue_variant=variant
     lstg.var.__rogue_deck_version=config.progression and 1 or nil
+    lstg.var.__rogue_motion_version=config.affixes and 1 or nil
     lstg.var.rogue_tech=config.affixes and tech.snapshot() or nil
     local record=scoredata[config.record]
     lstg.var.rogue_extend_unlocked=config.progression and type(record)=='table'

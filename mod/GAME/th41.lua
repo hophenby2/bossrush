@@ -515,6 +515,17 @@ W.markerQueries=dofile('mod/GAME/ports/theis_marker_queries.lua')(env)
 -- 保留原作转伤、弹体销毁和命中反馈；火力只在输入端乘一次。
 do
     local backlight=env.s6_boss.back_light
+    -- Sub不把直接设置x/y计入dx/dy，原入场瞬移会把光背、炮台和受弹框留在屏幕外。
+    -- 保留原作先推进任务再跟随的顺序，用实际位置差同步，子部件仍沿原偏移平滑跟随。
+    backlight.frame=function(o)
+        env.task.Do(o)
+        local owner=o.mst
+        if IsValid(owner) then
+            local dx,dy=owner.x-o.x,owner.y-o.y
+            if dx~=0 or dy~=0 then backlight.updatePos(o,dx,dy) end
+        elseif not o.delflag then backlight.delAll(o) end
+    end
+    backlight[3]=backlight.frame
     local sourceCollision=backlight.colli
     backlight.colli=function(o,shot)
         if not (shot.dmg and GameDrops and GameDrops.enabled()) then return sourceCollision(o,shot) end

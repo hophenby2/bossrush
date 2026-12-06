@@ -16,7 +16,8 @@ end
 function S.progress()
     local a,s=state()
     if not a or not a.bomb_seal or a.bomb_unseal then return 0 end
-    local t=math.max(0,math.min(1,(s.combatAge or 0)/S.CLOSE_FRAMES))
+    -- combatAge包含词条预告；必须从正式开战计时，否则首次绘制时笼子已经完全盖合。
+    local t=math.max(0,math.min(1,(s.activeAge or 0)/S.CLOSE_FRAMES))
     return 1-(1-t)^3
 end
 function S.speedLocked()

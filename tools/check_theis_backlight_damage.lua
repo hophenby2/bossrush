@@ -1,7 +1,7 @@
 -- 使用真实光背类、终符时间表、强化火力和阶段HP换算，检查多层转伤。
 local function read(path)local f=assert(io.open(path,'rb'));local s=f:read('*a');f:close();return s end
 local fixture=read('tools/check_theis_entry.lua')
-fixture=fixture:sub(1,assert(fixture:find('local savedDrops=GameDrops',1,true))-1)
+fixture=fixture:sub(1,assert(fixture:find("assert(E._editor_class['stage3Cmid_boss2:Lunatic']",1,true))-1)
 local W,E=assert(loadstring(fixture..'\nreturn W,E'))()
 W.prepareRogue()
 player.nextspell,player.protect=0,0

@@ -142,7 +142,7 @@ for _,unlimited in ipairs({false,true})do
     for frame=1,12 do records[#records+1]=slidingFrame(300+frame*8,250,'moved') end
     local before=player.x
     records[#records+1]=slidingFrame(388,250,'moved')
-    assert(player.x>before,'反向拖动应先制动，不能直接翻转原有惯性')
+    assert(player._affix_slide.x>0 and player.x>=before-player.hspeed*.5,'减半打滑后反向更跟手，惯性状态仍先制动')
     for frame=2,30 do records[#records+1]=slidingFrame(396-frame*8,250,'moved') end
     assert(player._affix_slide.x<0,'反向输入未制动并转向')
     I.reset();player.x,player.y=0,0;player._affix_slide=nil
@@ -152,7 +152,7 @@ for _,unlimited in ipairs({false,true})do
         near(player.x,record.x);near(player.y,record.y)
     end
     slidingStart(unlimited);slidingFrame(800,250,'moved')
-    assert(player.x<=player.hspeed/10+1e-6,'大幅拖动绕过了原作加速度或惯性速度上限')
+    assert(player.x<=player.hspeed*.55+1e-6,'大幅拖动绕过半正常输入、半惯性位移的上限')
     slidingStart(unlimited);player.x=lstg.world.pr-8
     I.rebaseMovementTarget(player);player._affix_slide={x=4,y=0}
     for frame=1,12 do slidingFrame(300+frame*8,250,'moved')end

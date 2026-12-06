@@ -87,6 +87,8 @@ Like Dreamer 在随机模式保留原作 Boss 血条，侧栏使用宿主的残�
 
 ## 运行回归
 
+祈华梦六面光背在桥接层按主人与自身的实际位置差跟随，保留原作先推进任务、再更新光背及子部件偏移的顺序。Sub不把直接赋值的入场瞬移计入`dx/dy`，只沿用原读法会令光背、花炮台及受弹框留在屏幕外；二非与终符共用此修复，不改发弹参数或HP。`tools/check_theis_backlight_position.lua`覆盖瞬移、正常移动不重复积分、二非真实发弹、受弹目标切换和退场；`tools/check_theis_backlight_damage.lua`继续检查终符的免疫、原减伤及伤害单位换算。
+
 ```sh
 luajit tools/check_rogue_hp.lua
 luajit tools/check_rogue_hp_ring.lua

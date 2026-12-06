@@ -160,6 +160,20 @@ p._touch_movement_used=true;dx=A.playerMotion(p,4.8,0);check(near(dx,4.8),'触�
 p._touch_movement_used=nil;run.affixes.rows={'slippery'};A.activate(run)
 for _=1,10 do dx=A.playerMotion(p,4,0) end
 local before=dx;dx=A.playerMotion(p,0,0);check(dx>0 and dx<before,'松开方向仍保留衰减惯性')
+local fresh={death=0,hspeed=4,lspeed=2}
+check(near(A.playerMotion(fresh,4,0),2.2),'起步取正常输入与原惯性各一半')
+for _=1,200 do dx=A.playerMotion(fresh,4,0)end
+check(near(dx,4),'减半打滑不把高速稳态移速减半')
+local sx=(lstg.world.r-lstg.world.l)/A.le04.FIELD_WIDTH
+local original={x=fresh._affix_slide.x,y=fresh._affix_slide.y}
+local coast=A.le04.slideStep(original,0,0,4/sx,4/((lstg.world.t-lstg.world.b)/A.le04.FIELD_HEIGHT),A.slideFriction)
+check(near(A.playerMotion(fresh,0,0),coast*sx*.5),'松手滑行位移精确减半')
+local previousExt=ext;ext={replay={IsReplay=function()return true end}}
+local old={death=0,hspeed=4};lstg.var.__rogue_motion_version=nil
+check(near(A.playerMotion(old,4,0),.4),'旧录像保留全强度惯性')
+old._affix_slide=nil;lstg.var.__rogue_motion_version=1
+check(near(A.playerMotion(old,4,0),2.2),'新版录像使用半强度打滑')
+ext=previousExt;lstg.var.__rogue_motion_version=nil
 p.lock=true;A.playerMotion(p,0,0);check(not p._affix_slide,'锁定清除惯性')
 objects={};run.affixes.rows={'bullet_fast'};A.activate(run)
 local o={group=5,x=0,y=0,vx=2,vy=-3,ax=0,ay=0};objects[1]=o
@@ -183,4 +197,16 @@ local lifeHint={class=hinter,group=0,img='hint.extend'}
 objects={bonus,clock,background,lifeHint};A.begin(run,2)
 check(bonus.deleted and clock.deleted and bonus.hide,'词条演出清除重叠的上卡结算提示')
 check(not background.deleted and not lifeHint.deleted,'不清除背景或其他提示')
+-- 实际词条时钟：预告期间累计combatAge，不能跳过开战后的笼子横向入场。
+A.begin(run,2,{'bomb_seal'})
+local duration=run.affixes.duration
+for _=1,duration do A.frame(run)end
+check(run.affixes.combatAge==duration and run.affixes.activeAge==0,'预告不推进正式开战计时')
+A.activate(run)
+local status=dofile('THlib/UI/affix_status.lua')
+check(status.progress()==0,'正式开战第一帧从未盖合开始')
+for _=1,15 do A.frame(run)end
+check(status.progress()>0 and status.progress()<1 and run.affixes.activeAge==15,'笼子横向入场保留中间帧')
+for _=1,15 do A.frame(run)end
+check(status.progress()==1 and run.affixes.activeAge==30,'30个正式战斗帧后完成盖合')
 print('词条模式检查通过：'..n..'项')
