@@ -61,7 +61,7 @@ menu.fresh(view,'rogue_affixed');check(view.pool_options.rules.disable_tags,'重
 menu.toggle(view,tagIndex)
 do
     local oldKey,oldLast,oldMenu,oldSetting,oldMouse,oldBounds=KEY,GetLastKey,_G.menu,setting,ext.mouse,sp.math.PointBoundCheck
-    KEY={ENTER=13,Z=90,F1=112,UP=38,DOWN=40,LEFT=37,RIGHT=39};setting={keys={shoot=90}}
+    KEY={ENTER=13,Z=90,F1=112,F12=123,UP=38,DOWN=40,LEFT=37,RIGHT=39};setting={keys={shoot=90}}
     ext.mouse={x=-100,y=-100,_wheel=0,isPress=function()return false end}
     sp.math.PointBoundCheck=function()return false end
     local key=0;GetLastKey=function()return key end
@@ -72,25 +72,41 @@ do
     for _,mode in ipairs({'roguelike','roguelike2','rogue_affixed'})do
         local confirmed=0;local o={fixed_player=true,timer=0,yes=function()confirmed=confirmed+1 end}
         menu.fresh(o,mode)
-        key=KEY.F1;menu.frame(o);check(o.pool_expanded and confirmed==0,'F1展开且不触发确认')
-        key=KEY.Z;menu.frame(o);check(o.pool_expanded and confirmed==1,'Z在标题焦点确认开始，不开合面板')
+        check(o.pool_focus~=1,'键盘初始焦点不能落在高级选项标题')
+        key=KEY.F1;menu.frame(o);check(not o.pool_expanded,'F1不再开合高级选项')
+        key=KEY.F12;menu.frame(o)
+        check(o.pool_expanded and o.pool_focus==2 and confirmed==0,'F12展开后直接选中红魔乡，不触发确认')
+        local options=menu.entries(o)
+        check(options[1].key=='TH32','展开首项不是红魔乡')
+        local firstState=o.pool_options.stages.TH32
+        key=KEY.Z;menu.frame(o);check(o.pool_options.stages.TH32~=firstState and confirmed==0,'展开后Z应切换红魔乡')
+        menu.toggle(o,1)
+        o.pool_focus=#options+2;menu.frame(o);check(confirmed==1,'Z在开始按钮确认开始')
         local index,entry
         for i,row in ipairs(menu.entries(o))do if row.key=='auto_bomb' then index,entry=i,row end end
         local before=o.pool_options.rules.auto_bomb;o.pool_focus=assert(index)+1
         menu.frame(o);check(o.pool_options.rules.auto_bomb~=before,'Z确认切换当前高级选项')
         menu.toggle(o,index)
-        key=KEY.F1;menu.frame(o);check(not o.pool_expanded and confirmed==1,'F1从选项焦点关闭面板')
+        key=KEY.F12;menu.frame(o);check(not o.pool_expanded and o.pool_focus==2 and confirmed==1,'F12关闭后移到开始按钮')
         key=KEY.Z;menu.frame(o);check(not o.pool_expanded and confirmed==2,'折叠时Z仍确认开始')
-        key=KEY.F1;menu.frame(o)
+        key=KEY.F12;menu.frame(o)
         local function focusKey()
             local row=menu.entries(o)[o.pool_focus-1];return row and row.key
         end
         local function arrow(code,wanted)
             key=code;menu.frame(o);check(focusKey()==wanted,'四方向焦点没有按可见行列移动：'..mode..':'..tostring(wanted))
         end
-        arrow(KEY.DOWN,'TH32');arrow(KEY.RIGHT,'TH34');arrow(KEY.DOWN,'TH40')
-        arrow(KEY.RIGHT,'TH38');arrow(KEY.DOWN,'TH39');arrow(KEY.UP,'TH38')
+        check(focusKey()=='TH32','再次展开没有选中红魔乡')
+        arrow(KEY.RIGHT,'TH34');arrow(KEY.DOWN,'TH40')
+        arrow(KEY.RIGHT,'TH38');arrow(KEY.DOWN,'TH37');arrow(KEY.UP,'TH38')
         arrow(KEY.LEFT,'TH40');arrow(KEY.UP,'TH34')
+        arrow(KEY.DOWN,'TH40');arrow(KEY.DOWN,'TH43');arrow(KEY.LEFT,'TH41');arrow(KEY.RIGHT,'TH43')
+        local qixia=menu.entries(o)[o.pool_focus-1]
+        check(qixia.x==646 and qixia.y==316,'栖霞园没有放到祈华梦右侧那格')
+        o.pool_focus=2
+        for _=1,#options+3 do
+            key=KEY.UP;menu.frame(o);check(o.pool_focus~=1,'上键进入了高级选项标题')
+        end
         local first=mode=='rogue_affixed' and 'disable_tech' or mode=='roguelike2' and 'enhanced' or 'nonspell'
         for i,row in ipairs(menu.entries(o))do if row.key==first then o.pool_focus=i+1 end end
         o.pool_nav_x=nil
@@ -105,6 +121,17 @@ do
         arrow(KEY.LEFT,mode=='roguelike' and 'survival' or mode=='roguelike2' and 'enhanced' or 'disable_tech')
         check(changes==0,'高级选项的左右键错误地切换机体')
         o.pool_focus=0;key=KEY.RIGHT;menu.frame(o);check(changes==1,'选人焦点的左右键没有保留机体选择')
+        key=KEY.DOWN;menu.frame(o);check(o.pool_focus==2,'选人向下应进入红魔乡，不经过标题')
+        o.fixed_player=true
+        sp.math.PointBoundCheck=function(x,y,l,r,b,t)return x>=l and x<=r and y>=b and y<=t end
+        local down=false;ext.mouse.isPress=function()return down end
+        ext.mouse.x,ext.mouse.y=600,440;down=true;key=0;menu.frame(o)
+        check(not o.pool_expanded and o.pool_focus==1,'鼠标/触屏不能点标题关闭并获得标题焦点')
+        down=false;menu.frame(o);down=true;menu.frame(o)
+        check(o.pool_expanded and o.pool_focus==1,'鼠标/触屏不能点标题展开')
+        down=false;key=KEY.UP;menu.frame(o);check(o.pool_focus==2,'标题点击后上键没有跳到作品区')
+        ext.mouse.x,ext.mouse.y=-100,-100;ext.mouse.isPress=function()return false end
+        sp.math.PointBoundCheck=function()return false end
     end
     KEY,GetLastKey,_G.menu,setting,ext.mouse,sp.math.PointBoundCheck=oldKey,oldLast,oldMenu,oldSetting,oldMouse,oldBounds
 end

@@ -6,9 +6,9 @@ local stagedOptions={}
 local affixedOptions={}
 local works={
     {'TH32','红魔乡'},{'TH34','妖妖梦'},{'TH31','永夜抄'},{'TH35','风神录'},
-    {'TH40','夏夜祭'},{'TH38','雪莲华'},{'TH41','祈华梦'},
+    {'TH40','夏夜祭'},{'TH38','雪莲华'},{'TH41','祈华梦'},{'TH43','栖霞园'},
     {'TH37','幕华祭春雪篇'},{'TH39','幕华祭永夜篇'},
-    {'TH42','Like Dreamer'},{'TH43','栖霞园'}}
+    {'TH42','Like Dreamer'}}
 for i,work in ipairs(works) do
     options[#options+1]={group='stages',key=work[1],text=work[2],x=505+((i-1)%3)*141,
         y=376-math.floor((i-1)/3)*30,width=133}
@@ -57,8 +57,10 @@ local function notice(o,message)
     o.pool_notice,o.pool_notice_time=message,180;PlaySound('invalid')
 end
 local function startIndex(o) return o.pool_expanded and #entries(o)+2 or 2 end
+local function firstFocus(o) return o.pool_expanded and 2 or startIndex(o) end
 local function navigationRows(o)
-    local rows={{y=440,{focus=1,x=505}}}
+    -- 标题仅接受鼠标/触屏点击，不参与方向键焦点。
+    local rows={}
     if o.pool_expanded then
         local byY={}
         for index,entry in ipairs(entries(o)) do
@@ -76,7 +78,7 @@ function U.move(o,direction)
     if o.pool_focus==0 then
         if direction=='left' then o:addpos1(-1)
         elseif direction=='right' then o:addpos1(1)
-        else o.pool_focus=direction=='down' and 1 or startIndex(o);PlaySound('select00') end
+        else o.pool_focus=direction=='down' and firstFocus(o) or startIndex(o);PlaySound('select00') end
         return
     end
     local rows=navigationRows(o)
@@ -84,7 +86,7 @@ function U.move(o,direction)
     for i,row in ipairs(rows)do for j,cell in ipairs(row)do
         if cell.focus==o.pool_focus then rowIndex,column=i,j end
     end end
-    if not rowIndex then o.pool_focus=1;return end
+    if not rowIndex then o.pool_focus=firstFocus(o);return end
     local row=rows[rowIndex]
     if direction=='left' or direction=='right' then
         local nextColumn=column+(direction=='left' and -1 or 1)
@@ -109,7 +111,7 @@ function U.move(o,direction)
 end
 function U.fresh(o,mode)
     o.pool_options=nil;o.pool_status=nil;o.pool_notice=nil;o.pool_notice_time=0
-    o.pool_focus=o.fixed_player and 1 or 0;o.pool_expanded=false
+    o.pool_expanded=false;o.pool_focus=o.fixed_player and startIndex(o) or 0
     o.pool_nav_x=nil
     o.pool_mouse_down=ext.mouse:isPress(1)
     o.pool_variant=mode=='rogue_affixed' and 'affixed' or mode=='roguelike2' and 'staged' or 'single'
@@ -118,8 +120,9 @@ function U.fresh(o,mode)
         o.simple_title=RogueTen.modes[o.pool_variant].title..' · 准备';refresh(o)
     end
 end
-function U.expand(o)
-    o.pool_expanded=not o.pool_expanded;o.pool_focus=1;o.pool_nav_x=nil;PlaySound('select00')
+function U.expand(o,pointer)
+    o.pool_expanded=not o.pool_expanded
+    o.pool_focus=pointer and 1 or firstFocus(o);o.pool_nav_x=nil;PlaySound('select00')
 end
 function U.toggle(o,index)
     local entry=entries(o)[index];if not entry then return end
@@ -149,7 +152,7 @@ function U.frame(o)
     o.maxcolindex=o.pool_focus==startIndex(o) and 1 or 0
     -- 鼠标先按实际命中位置分发，不能被当前键盘焦点的确认操作抢先处理。
     if clicked then
-        if sp.math.PointBoundCheck(mouse.x,mouse.y,505,920,423,457) then U.expand(o);return end
+        if sp.math.PointBoundCheck(mouse.x,mouse.y,505,920,423,457) then U.expand(o,true);return end
         if o.pool_expanded then
             for index,entry in ipairs(entries(o)) do
                 if over(mouse,entry) then o.pool_focus=index+1;o.pool_nav_x=entry.x;U.toggle(o,index);return end
@@ -157,7 +160,7 @@ function U.frame(o)
         end
     end
     local key=GetLastKey()
-    if key==KEY.F1 then U.expand(o);return end
+    if key==KEY.F12 then U.expand(o);return end
     if key==KEY.ENTER then o:yes();return end
     if menu:keyYes() or key==KEY.Z or key==setting.keys.shoot then
         if o.pool_expanded and o.pool_focus>=2 and o.pool_focus<=#entries(o)+1 then U.toggle(o,o.pool_focus-1)
@@ -194,7 +197,7 @@ function U.render(o)
     local panel={l=493,r=932,b=progression(o) and 72 or 40,t=459,header=42}
     if o.pool_expanded then reference.panel(panel,alpha) end
     reference.button({x1=505,x2=920,y1=423,y2=457,
-        label=(o.pool_expanded and '− ' or '+ ')..'高级选项 [F1]',size=.9},alpha,o.pool_focus==1 and 1 or 0,true)
+        label=(o.pool_expanded and '− ' or '+ ')..'高级选项 [F12]',size=.9},alpha,o.pool_focus==1 and 1 or 0,true)
     if o.pool_expanded then
         local headings=progression(o) and {{'作品',402}} or {{'作品',402},{'难度（NM = Nightmare）',260},{'战斗',207},{'卡片类型',154}}
         for _,heading in ipairs(headings) do

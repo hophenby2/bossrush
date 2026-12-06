@@ -1,0 +1,59 @@
+{
+  "version": "6.12.06.13",
+  "shortcut": "F12",
+  "windows_key_code": 123,
+  "keyboard_open_focus": "红魔乡",
+  "keyboard_close_focus": "开始按钮",
+  "header_in_keyboard_navigation": false,
+  "mouse_touch_header_toggle_checked": true,
+  "qixia_grid_position": {
+    "x": 646,
+    "y": 316,
+    "left_neighbor": "祈华梦"
+  },
+  "lua_route_checks": 10827,
+  "native_focus_paths": {
+    "roguelike": [
+      "TH32",
+      "TH34",
+      "TH40",
+      "TH43",
+      "TH41",
+      "TH43",
+      "start",
+      "start",
+      "TH32",
+      "start"
+    ],
+    "roguelike2": [
+      "TH32",
+      "TH34",
+      "TH40",
+      "TH43",
+      "TH41",
+      "TH43",
+      "start",
+      "start",
+      "TH32",
+      "start"
+    ],
+    "rogue_affixed": [
+      "TH32",
+      "TH34",
+      "TH40",
+      "TH43",
+      "TH41",
+      "TH43",
+      "start",
+      "start",
+      "TH32",
+      "start"
+    ]
+  },
+  "native_images_visually_checked": [
+    "E:/codex-tmp/bossrush-f12-options-native/rogue_affixed-1.png",
+    "E:/codex-tmp/bossrush-f12-options-native/rogue_affixed-4.png"
+  ],
+  "tested_ui_sha256": "ed1a8ca54bd09e41f838c12f37d9a943b6da2b07c1d3664076df6419778830ab",
+  "scope": "Windows Sub独立玩家目录原生输入与绘制、LuaJIT路线/键盘/鼠标回归；Android未实机运行"
+}
