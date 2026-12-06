@@ -415,8 +415,8 @@ function pausemenu:ResumeSound()
     if not ext.sc_pr then
         for _, v in pairs(EnumRes2('bgm')) do
             if GetMusicState(v) ~= 'stopped' and self.bgmlist[v] then
-                -- 移动端继续原音源；PlayMusic会重载，并被模式2的曲目所有权拦截。
-                if AndroidInput then ResumeMusic(v)
+                -- 移动端及整局轮播继续原音源；轮播所有权会拦截PlayMusic，不能用重播恢复暂停。
+                if AndroidInput or RogueMusic and RogueMusic.keepTrack(v) then ResumeMusic(v)
                 elseif ext.music[v] then PlayMusic(v,1,ext.music[v].timer/60) else ext.ResumeMusic(v) end
             end
         end
