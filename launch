@@ -1,6 +1,37 @@
 ﻿package.cpath = package.cpath .. ';.\\?.dll'
 
-if lstg.FileManager.FileExist('game.dat') then
+-- 启动入口保持独立，后续只需放入新版代码DAT及其指定的资源DAT。
+local codes,hasResources={},false
+for _,entry in ipairs(lstg.FileManager.EnumFiles('', 'dat', false)) do
+    local name=entry[1]:gsub('\\','/'):gsub('^%./','')
+    local a,b,c,d=name:match('^code%-(%d+)%.(%d+)%.(%d+)%.(%d+)%.dat$')
+    if not entry[2] and a then
+        codes[#codes+1]={name=name,version={tonumber(a),tonumber(b),tonumber(c),tonumber(d)}}
+    end
+    if name:match('^resources%-%d+%.%d+%.%d+%.%d+%-[%w]+%.dat$') then hasResources=true end
+end
+table.sort(codes,function(a,b)
+    for i=1,4 do
+        if a.version[i]~=b.version[i] then return a.version[i]>b.version[i] end
+    end
+    return a.name>b.name
+end)
+if #codes>0 then
+    local code=codes[1].name
+    assert(lstg.LoadPack(code,'9961'),'无法挂载代码包：'..code)
+    local info=lstg.DoFile('windows/package.lua')
+    assert(info.format==1 and code=='code-'..info.version..'.dat','代码包版本或格式不符：'..code)
+    local resource=info.resources
+    assert(type(resource)=='string' and resource:match('^resources%-%d+%.%d+%.%d+%.%d+%-[%w]+%.dat$'),'资源包名称无效')
+    assert(lstg.FileManager.FileExist(resource,false),'缺少配套资源包：'..resource..'，请将其放到游戏目录')
+    assert(lstg.LoadPack(resource,'9961'),'无法挂载资源包：'..resource)
+    local media=lstg.DoFile('windows/resources.lua')
+    assert(media.format==1 and media.fingerprint==info.resource_fingerprint and
+        resource=='resources-'..media.version..'-'..media.profile..'.dat','资源包与代码包不匹配：'..resource)
+    lstg.DoFile('windows/archive.lua')
+elseif hasResources then
+    error('缺少代码包code-<版本>.dat，请将其放到游戏目录')
+elseif lstg.FileManager.FileExist('game.dat') then
     assert(lstg.LoadPack('game.dat','9961'),'无法挂载游戏资源包game.dat')
     lstg.DoFile('windows/archive.lua')
 else

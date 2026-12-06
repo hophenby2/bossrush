@@ -20,14 +20,14 @@ def main():
     args=parser.parse_args();base=args.work_dir.resolve();assert not ROOT.is_relative_to(base)
     assert not any(base.is_relative_to(ROOT/name) for name in ['User','replay']),'不能使用玩家数据目录'
     if args.runs<1:parser.error('--runs必须大于0')
-    base.mkdir(parents=True,exist_ok=True);payload=base/'payload';dat=base/'game.dat';sub=base/'sub';x=base/'x'
+    base.mkdir(parents=True,exist_ok=True);payload=base/'payload';sub=base/'sub';x=base/'x'
     sub.mkdir(exist_ok=True);x.mkdir(exist_ok=True)
     with zipfile.ZipFile(args.package) as z:
         for info in z.infolist():
             name=Path(info.filename).name
-            if name=='game.dat':dat.write_bytes(z.read(info))
+            if name.endswith('.dat'):
+                dat=base/name;dat.write_bytes(z.read(info));extract_dat(dat,payload)
             else:(sub/name).write_bytes(z.read(info))
-    extract_dat(dat,payload)
     frames=read_atlases(payload/'windows/asset_atlases.lua')
     aliases=dict(re.findall(r'\["(.*?)"\]="(.*?)"',(payload/'windows/asset_aliases.lua').read_text(encoding='utf-8')))
     canonical={p.lower():p for p in re.findall(r'"([^"]+)"',(payload/'windows/file_index.lua').read_text(encoding='utf-8'))}

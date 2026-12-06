@@ -32,8 +32,9 @@ def main():
     (work/'launch').write_text('LoadingProfileCPU='+str(args.cpu_timing).lower()+"\nLoadingProfileClock=lstg.StopWatch()\nassert(lstg.LoadPack('probe.dat','9961'))\nstart_game=true\nargs={'profile',\"setting.mod='东方Collection';setting.resx=960;setting.resy=540;setting.windowed=true;setting.vsync=false;setting.desktopPortrait=false\"}\n"+original,encoding='utf-8')
     result=work/'loading-profile.json'
     if result.exists():result.unlink()
-    with (work/'game.dat').open('rb') as file:
-        while file.read(16*1024*1024):pass
+    for dat in work.glob('*.dat'):
+        with dat.open('rb') as file:
+            while file.read(16*1024*1024):pass
     startup=subprocess.STARTUPINFO();startup.dwFlags|=subprocess.STARTF_USESHOWWINDOW;startup.wShowWindow=0
     process=subprocess.Popen([str(work/'LuaSTGSub.exe')],cwd=work,startupinfo=startup)
     try:process.wait(timeout=180)

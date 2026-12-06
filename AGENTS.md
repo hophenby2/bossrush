@@ -79,7 +79,7 @@
 
 在仓库根目录执行。显示版本来自 `THlib/UI/UI.lua` 的 `ui.version`，构建工具通过 `tools/release_version.py` 读取；Android 的安装升级序号另由清单 `versionCode` 管理。
 
-用户可见版本统一为 `YYYY.MM.DD.N`，例如 `2026.11.25.1`；`N` 是当天发布序号，从 1 开始，同日新版本递增，重建同一版本沿用原号。游戏内显示、Android `versionName` 与交付包名必须一致，新版本同时递增 `versionCode`。交付包统一使用 `Touhou Collection-Android-<版本>-500MB.apk` 和 `Touhou Collection-Windows-<版本>-500MB.zip`（其他容量档同理）；修复代号、提交号和处理器架构只写入构建记录，不加入用户可见版本或交付文件名。
+用户可见版本统一为 `Y.MM.DD.N`，年份去掉前缀 `202`，例如 `6.12.06.8`；`N` 是当天发布序号，从 1 开始，同日新版本递增，重建同一版本沿用原号。游戏内显示、Android `versionName` 与交付包名必须一致，新版本同时递增 `versionCode`。交付包统一使用 `Touhou Collection-Android-<版本>-500MB.apk` 和 `Touhou Collection-Windows-<版本>-500MB.zip`（其他容量档同理）；修复代号、提交号和处理器架构只写入构建记录，不加入用户可见版本或交付文件名。
 
 ### macOS
 
@@ -104,7 +104,7 @@ python3 android/build.py --lossy-images --compress-audio --optimize-fonts --tran
 
 运行包按 `android/asset_policy.py` 白名单筛选；说明、来源清单、设计稿、中继服务和许可证副本保留在仓库，不进入发行包。安卓发行默认不包含诊断探针，需要时显式加 `--include-diagnostics`。构建元数据在 `android/build/build-profile.json` 及交付报告中维护。
 
-Windows通过 `tools/package_windows.py` 生成同档位媒体包，运行目录只有引擎、两个必要DLL、`launch` 与一个 `game.dat`。DAT为密码 `9961` 的UTF-8/ZipCrypto ZIP，使用Sub原生 `LoadPack` 读取；创建需要7-Zip。适配与验证约束见 `windows/package.README.zh-CN.md`，不得以散装源码回退掩盖归档读取失败。
+Windows通过 `tools/package_windows.py` 生成同档位媒体包，运行目录只有引擎、两个必要DLL、`launch`、`code-<版本>.dat` 与 `resources-<资源版本>-<档位>.dat`。两个DAT为密码 `9961` 的UTF-8/ZipCrypto ZIP，使用Sub原生 `LoadPack` 读取；创建需要7-Zip。代码包声明配套资源包，内容不变时沿用旧资源版本；单独DAT输出到 `windows/dist/dat/<档位>/`，交付清单与校验记录放在 `windows/dist/reports/`。适配与验证约束见 `windows/package.README.zh-CN.md`，不得以散装源码回退掩盖归档读取失败。
 
 `android/dist/` 顶层只保留带界面版本号的 APK；压缩报告、构建记录、性能报告及 SHA-256 校验文件统一放入 `android/dist/reports/`，手工生成的交付记录也必须遵守此目录约定。签名中间件留在 `android/build/`，不再生成或交付重复的固定名 debug APK。其他架构的独立 dist 目录遵循相同布局。
 

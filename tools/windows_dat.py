@@ -26,7 +26,7 @@ def run_zip(*args,cwd=None):
 def source_hash(files,generated):
     parts=[]
     for name in sorted(set(files)|set(generated)):
-        if not name.endswith('.lua'):continue
+        if not name.endswith('.lua') or name in {'windows/package.lua','windows/resources.lua'}:continue
         data=generated[name] if name in generated else files[name].read_bytes()
         data=data.decode('utf-8-sig').replace('\r\n','\n').encode('utf-8')
         parts.append(f'{name}:{len(data)}:{hashlib.sha256(data).hexdigest()}')

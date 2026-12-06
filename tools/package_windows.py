@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""生成精简Windows x64发行包：引擎、必要DLL、启动入口与一个加密DAT。"""
+"""生成Windows x64发行包与可单独交付的版本化代码、资源DAT。"""
 from pathlib import Path
 import argparse
 import hashlib
@@ -8,10 +8,10 @@ import re
 import struct
 import subprocess
 import sys
-import tempfile
 import zipfile
 from release_version import game_version
-from windows_dat import create_dat,source_hash
+from windows_dat import source_hash
+from windows_split_dat import write_split_dat
 from windows_atlases import read_atlases
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -45,7 +45,8 @@ def prepared_resources(files,profile_name,prepared):
         'architecture':'x86_64','media_files':media,'windows_fonts_original':True,**PROFILES[profile_name]},selected
 
 
-def package(version,optimize=False,compression_profile=None,prepared=None):
+def package(version,optimize=False,compression_profile=None,prepared=None,resource_base=None):
+    assert version==game_version(ROOT),'交付版本必须与游戏界面一致'
     exe=ENGINE_ROOT/'LuaSTGSub.exe';data=exe.read_bytes();header=struct.unpack_from('<I',data,0x3c)[0]
     assert data[:2]==b'MZ' and data[header:header+4]==b'PE\0\0' and struct.unpack_from('<H',data,header+4)[0]==0x8664,'需要有效Windows x64引擎'
     files={name:ROOT/name for name in ['launch.lua','launcher.lua','core.lua','manual']}
@@ -81,38 +82,47 @@ def package(version,optimize=False,compression_profile=None,prepared=None):
         generated['windows/asset_atlases.lua']=manifest(atlas_frames).encode('utf-8')
         files['windows/atlas_textures.lua']=ROOT/'windows/atlas_textures.lua'
     files['windows/archive.lua']=ROOT/'windows/archive.lua'
-    names=sorted(set(files)|set(generated)|set(aliases)|{'windows/file_index.lua','windows/resume-version.txt'})
+    names=sorted(set(files)|set(generated)|set(aliases)|{'windows/file_index.lua','windows/resume-version.txt','windows/package.lua','windows/resources.lua'})
     generated['windows/file_index.lua']=('return {\n'+''.join(' '+json.dumps(n,ensure_ascii=False)+',\n' for n in names)+'}\n').encode('utf-8')
     generated['windows/resume-version.txt']=source_hash(files,generated).encode('ascii')
     name=(f'Touhou Collection-Windows-{version}-{compression_profile.upper()}' if compression_profile else
           f'Touhou Collection-Windows-x64-{version}'+('-slim' if optimize else ''))
     OUTPUT.mkdir(parents=True,exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix='windows-package-',dir=OUTPUT.parent) as temporary:
-        dat=Path(temporary)/'game.dat';dat_report=create_dat(dat,files,generated)
-        outer={'launch':ROOT/'launch','LuaSTGSub.exe':exe,'game.dat':dat}
-        for dll in ['d3dcompiler_47.dll','xaudio2_9redist.dll']:
-            assert (ENGINE_ROOT/dll).is_file(),dll
-            outer[dll]=ENGINE_ROOT/dll
-        target=OUTPUT/(name+'.partial.zip')
-        with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as archive:
-            for relative,path in sorted(outer.items()):
-                archive.write(path,name+'/'+relative,compress_type=zipfile.ZIP_STORED if relative=='game.dat' else zipfile.ZIP_DEFLATED)
-        with zipfile.ZipFile(target) as archive:
-            assert archive.testzip() is None,'Windows外层ZIP校验失败'
-            assert set(archive.namelist())=={name+'/'+n for n in outer},'混入非运行文件'
-            for relative,path in outer.items():
-                assert hashlib.sha256(archive.read(name+'/'+relative)).digest()==hashlib.file_digest(path.open('rb'),'sha256').digest(),relative
+    dat_directory=OUTPUT/'dat'/(compression_profile or ('slim' if optimize else 'original'))
+    code,resources,dat_report=write_split_dat(dat_directory,version,
+        compression_profile or ('slim' if optimize else 'original'),files,generated,resource_base)
+    outer={'launch':ROOT/'launch','LuaSTGSub.exe':exe,code.name:code,resources.name:resources}
+    for dll in ['d3dcompiler_47.dll','xaudio2_9redist.dll']:
+        assert (ENGINE_ROOT/dll).is_file(),dll
+        outer[dll]=ENGINE_ROOT/dll
+    target=OUTPUT/(name+'.partial.zip')
+    with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as archive:
+        for relative,path in sorted(outer.items()):
+            archive.write(path,name+'/'+relative,compress_type=zipfile.ZIP_STORED if relative.endswith('.dat') else zipfile.ZIP_DEFLATED)
+    with zipfile.ZipFile(target) as archive:
+        assert archive.testzip() is None,'Windows外层ZIP校验失败'
+        assert set(archive.namelist())=={name+'/'+n for n in outer},'混入非运行文件'
+        for relative,path in outer.items():
+            assert hashlib.sha256(archive.read(name+'/'+relative)).digest()==hashlib.file_digest(path.open('rb'),'sha256').digest(),relative
     if profile and target.stat().st_size>=profile['max_bytes']:raise RuntimeError('Windows包超过容量预算')
     target=target.replace(OUTPUT/(name+'.zip'))
     digest=hashlib.file_digest(target.open('rb'),'sha256').hexdigest()
     reports=OUTPUT/'reports';reports.mkdir(exist_ok=True)
     (reports/(target.name+'.sha256')).write_text(digest+'  '+target.name+'\n',encoding='utf-8')
     report={'file':target.name,'bytes':target.stat().st_size,'sha256':digest,'dat':dat_report,
+            'dat_directory':str(dat_directory.resolve()),
+            'source_commit':subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip(),
+            'source_dirty':bool(subprocess.check_output(['git','-C',str(ROOT),'status','--porcelain','--untracked-files=normal'],text=True).strip()),
             'compression_profile':profile,'deduplicated_images':len(aliases),'user_data_excluded':True,
             'outer_files':sorted(outer),'font_bitmaps_kept':sorted(font_bitmaps),
             'atlas_images':len(atlas_frames),'atlas_pages':len({f[0] for f in atlas_frames.values()})}
     (reports/(name+'-verification.json')).write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print(f'Windows加密包校验通过：{len(files)+len(generated)}个运行资源，外层{len(outer)}个文件，{target.stat().st_size/1048576:.1f} MiB',flush=True)
+    for dat in [code,resources]:
+        digest=hashlib.file_digest(dat.open('rb'),'sha256').hexdigest()
+        (reports/(dat.name+'.sha256')).write_text(digest+'  '+dat.name+'\n',encoding='utf-8')
+    count=dat_report['code']['files']+dat_report['resources']['files']
+    print(f'Windows加密包校验通过：{count}个运行资源，外层{len(outer)}个文件，{target.stat().st_size/1048576:.1f} MiB',flush=True)
+    print('本次DAT交付：'+', '.join(str(dat_directory/n) for n in dat_report['update_files']),flush=True)
     return target
 
 
@@ -125,7 +135,8 @@ if __name__=='__main__':
     parser.add_argument('--optimize-assets',action='store_true')
     parser.add_argument('--compression-profile',choices=('1gb','750mb','500mb'))
     parser.add_argument('--prepared-assets',type=Path,default=ROOT/'android/build/assets/game')
+    parser.add_argument('--resource-base',type=Path,help='指定已有资源DAT；内容必须完全一致')
     args=parser.parse_args()
     if args.game_root:ROOT=args.game_root.resolve()
     ENGINE_ROOT=args.engine_root.resolve();OUTPUT=args.output_dir.resolve()
-    package(args.version or game_version(ROOT),args.optimize_assets,args.compression_profile,args.prepared_assets.resolve())
+    package(args.version or game_version(ROOT),args.optimize_assets,args.compression_profile,args.prepared_assets.resolve(),args.resource_base)

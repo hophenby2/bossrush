@@ -993,7 +993,9 @@ local function boss_sc3(self)
         end
         function f5_1(mst, r, v, a, _da, t)
             local dx, dy = r*cos(a), r*sin(a)
-            local obj = stg.newBulletStraight(stg.ball_mid, 1, true, mst.x + dx + ran:Float(-30, 30), mst.y + dy + ran:Float(-30, 30), 0, a)
+            -- 花心不移动，出生时保存聚拢点，消弹后花瓣协程不再读取花心对象。
+            local x, y = mst.x + dx, mst.y + dy
+            local obj = stg.newBulletStraight(stg.ball_mid, 1, true, x + ran:Float(-30, 30), y + ran:Float(-30, 30), 0, a)
             obj.timer = 11
             obj.bound = false
             obj.img = "Lily_Cherry_bullet"
@@ -1011,7 +1013,7 @@ local function boss_sc3(self)
                         task.Wait(1)
                     end
                 end)
-                task.MoveTo(mst.x + dx, mst.y + dy, 30, MOVE_DECEL)
+                task.MoveTo(x, y, 30, MOVE_DECEL)
                 obj._blend = ""
                 obj.colli = true
                 obj.a, obj.b = 2, 2

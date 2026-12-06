@@ -18,12 +18,16 @@ ROOT=Path(__file__).resolve().parents[1]
 def prepare(package,base):
     runtime=base/'runtime';payload=base/'payload';packs=base/'packs'
     for folder in [runtime,payload,packs]:folder.mkdir(parents=True,exist_ok=True)
+    dats=[]
     with zipfile.ZipFile(package) as archive:
         for info in archive.infolist():
             target=runtime/Path(info.filename).name
             if target.exists():target.unlink()
             target.write_bytes(archive.read(info))
-    extract_dat(runtime/'game.dat',payload)
+            if target.suffix=='.dat':dats.append(target)
+    for dat in dats:
+        extract_dat(dat,payload)
+        if dat.name!='game.dat':dat.unlink()
     for relative in ['THlib/features.lua','THlib/UI/debug_mode.lua']:
         shutil.copy2(ROOT/relative,payload/relative)
     files={p.relative_to(payload).as_posix():p for p in payload.rglob('*') if p.is_file()}
@@ -67,7 +71,7 @@ def run(runtime,packs,kind):
         if target.exists():shutil.rmtree(target)
     for name in ['benchmark-result.json','engine.log']:
         if (runtime/name).exists():(runtime/name).unlink()
-    (runtime/'game.dat').unlink()
+    (runtime/'game.dat').unlink(missing_ok=True)
     os.link(packs/(kind+'.dat'),runtime/'game.dat')
     # 仅比较热文件缓存下的读取/解压/解密与资源初始化；不清理系统全局缓存。
     with (runtime/'game.dat').open('rb') as file:
