@@ -429,7 +429,7 @@ local function runCards(self)
             if config.affixes then
                 if choice.answer==1 then R.finish(self,true,'fin');return end
                 if choice.answer==3 and run.round==1 then
-                    local special=misses()==0 and (run.affix_bombs or 0)==0
+                    local special=misses()==0
                     staged.beginRound2(run,R.drawStages((run.seed+524287)%2147483647,run.filters),special)
                     local locked=player.lock
                     if special then player.lock=true end

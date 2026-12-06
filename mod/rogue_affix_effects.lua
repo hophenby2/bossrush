@@ -127,7 +127,8 @@ function V.frame(run,s)
         if not (V.blind and IsValid(V.blind))then
             V.blindClass=V.blindClass or Class(object,{
                 init=function(o)
-                    o.group,o.layer,o.bound,o.colli=GROUP.GHOST,LAYER.TOP-1,false,false
+                    -- 遮罩严格位于词条面板下方，避免同层对象的创建顺序遮住tag。
+                    o.group,o.layer,o.bound,o.colli=GROUP.GHOST,LAYER.TOP-2,false,false
                     o._rogue_host_overlay=true;o.masks={}
                 end,
                 render=function(o)
@@ -204,7 +205,8 @@ function V.isBullet(o,includeFriendly,includeCancelling,knownGroup)
         and mhj.kind~='enemy' and mhj.kind~='decoration' end
     if mode=='bullet' then return not emitter end
     if emitter or mode=='enemy' or mode=='effect' then return false end
-    return group==GROUP.ENEMY_BULLET or group==GROUP.ENEMY_BULLET2 or group==GROUP.INDES
+    return group==GROUP.GHOST and own(o,'_affix_enemy_bullet')==true
+        or group==GROUP.ENEMY_BULLET or group==GROUP.ENEMY_BULLET2 or group==GROUP.INDES
         or includeFriendly and group==GROUP.PLAYER_BULLET
 end
 local giantClass

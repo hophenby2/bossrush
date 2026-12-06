@@ -54,7 +54,7 @@ local function untilCard(scene,index)
     end
     error('未到达指定卡位：'..index)
 end
-for _,case in ipairs({{special=true},{miss=true},{bomb=true,infinite=true}})do
+for _,case in ipairs({{special=true},{miss=true},{bomb=true,special=true,infinite=true},{miss=true,bomb=true,infinite=true}})do
     local scene=start();local run=lstg.var.rogue_run
     local intros,secondChoice,changed=0,false,false
     for _=1,40000 do
@@ -85,7 +85,7 @@ for _,case in ipairs({{special=true},{miss=true},{bomb=true,infinite=true}})do
         if stage.next_stage then break end
     end
     check(run.finished and run.won and secondChoice,'实际协程完成两个38战周目')
-    check(run.special_round==case.special or not run.special_round and not case.special,'NMNB且仅NMNB进入里二周目')
+    check(run.special_round==case.special or not run.special_round and not case.special,'一周目无Miss即进入里二周目，使用Bomb不影响资格')
     check((intros>0)==not not case.special,'黑屏逐字报幕仅里二周目出现')
     if case.special then check(intros>=M.SPECIAL_DURATION-1,'逐字显示和统一闪烁完整播放')end
     for index=39,case.infinite and 80 or 76 do
@@ -214,6 +214,6 @@ for _,pending in ipairs({true,false})do
 end
 R.requestNewGame({},open)
 check(opened==1,'无存档时直接开启新游戏选择')
-print('战记两周目、NMNB里周目、无尽延续、实际续玩与结算录像通过：'..total..'项')
+print('战记两周目、无Miss里周目、无尽延续、实际续玩与结算录像通过：'..total..'项')
 ]=]
 assert(loadstring(setup..'\n'..checks))()

@@ -396,6 +396,16 @@ load('THlib/DNHWalkImageSystem.lua')
 load('THlib/enemy/enemy.lua')
 load('THlib/bullet/bullet.lua')
 load('THlib/laser/laser.lua')
+-- 原作火弹可转入GHOST组并用隐藏弹负责判定；按构造器登记可见弹体，不能只看碰撞组。
+-- 直线、预警和曲线激光共用原作弹组，显式标记以保留黑白化下的原色。
+for _,spec in ipairs({{env.bullet,'_affix_enemy_bullet'},{env.laser,'IsLaser'},{env.laser_bent,'IsLaser'}}) do
+    local class,marker=spec[1],spec[2]
+    local init=class.init
+    class.init=function(o,...)
+        o[marker]=true
+        return init(o,...)
+    end
+end
 -- 曲线激光直接把纹理名传给原生BentLaserData.Render，不经过图片赋值/Render包装。
 -- 注册时资源尚未加载，须使用确定的作品名称，不能依赖CheckRes进行回退探测。
 for _,name in ipairs({'Add_bentlaser_texture','Add_bentlaser_texture_16','Add_bentlaser_thunder_texture_single'}) do
