@@ -24,6 +24,7 @@ return function(env,L)
         local entering=p.__respawn and p.__respawn.age~=nil
         frame(p)
         R.frame(p)
+        if p._miss_protect_version and p._miss_protect_version>=2 then p.protect=p.invulnerableFrames end
         if entering then
             p.ldX,p.ldY=L.Core.playerWorldPosition(p.x,p.y)
             L.runtime.cameraX=p.ldX

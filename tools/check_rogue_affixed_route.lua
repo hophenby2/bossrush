@@ -61,11 +61,14 @@ menu.fresh(view,'rogue_affixed');check(view.pool_options.rules.disable_tags,'重
 menu.toggle(view,tagIndex)
 do
     local oldKey,oldLast,oldMenu,oldSetting,oldMouse,oldBounds=KEY,GetLastKey,_G.menu,setting,ext.mouse,sp.math.PointBoundCheck
-    KEY={ENTER=13,Z=90,F1=112};setting={keys={shoot=90}}
-    _G.menu=setmetatable({},{__index=function()return function()return false end end})
+    KEY={ENTER=13,Z=90,F1=112,UP=38,DOWN=40,LEFT=37,RIGHT=39};setting={keys={shoot=90}}
     ext.mouse={x=-100,y=-100,_wheel=0,isPress=function()return false end}
     sp.math.PointBoundCheck=function()return false end
     local key=0;GetLastKey=function()return key end
+    _G.menu=setmetatable({},{__index=function(_,name)
+        local keys={keyUp=KEY.UP,keyDown=KEY.DOWN,keyLeft=KEY.LEFT,keyRight=KEY.RIGHT}
+        return function()return keys[name]~=nil and key==keys[name]end
+    end})
     for _,mode in ipairs({'roguelike','roguelike2','rogue_affixed'})do
         local confirmed=0;local o={fixed_player=true,timer=0,yes=function()confirmed=confirmed+1 end}
         menu.fresh(o,mode)
@@ -78,6 +81,30 @@ do
         menu.toggle(o,index)
         key=KEY.F1;menu.frame(o);check(not o.pool_expanded and confirmed==1,'F1从选项焦点关闭面板')
         key=KEY.Z;menu.frame(o);check(not o.pool_expanded and confirmed==2,'折叠时Z仍确认开始')
+        key=KEY.F1;menu.frame(o)
+        local function focusKey()
+            local row=menu.entries(o)[o.pool_focus-1];return row and row.key
+        end
+        local function arrow(code,wanted)
+            key=code;menu.frame(o);check(focusKey()==wanted,'四方向焦点没有按可见行列移动：'..mode..':'..tostring(wanted))
+        end
+        arrow(KEY.DOWN,'TH32');arrow(KEY.RIGHT,'TH34');arrow(KEY.DOWN,'TH40')
+        arrow(KEY.RIGHT,'TH38');arrow(KEY.DOWN,'TH39');arrow(KEY.UP,'TH38')
+        arrow(KEY.LEFT,'TH40');arrow(KEY.UP,'TH34')
+        local first=mode=='rogue_affixed' and 'disable_tech' or mode=='roguelike2' and 'enhanced' or 'nonspell'
+        for i,row in ipairs(menu.entries(o))do if row.key==first then o.pool_focus=i+1 end end
+        o.pool_nav_x=nil
+        if mode=='rogue_affixed' then
+            arrow(KEY.RIGHT,'survival');arrow(KEY.DOWN,'disable_tags');arrow(KEY.LEFT,'auto_bomb');arrow(KEY.UP,'disable_tech')
+        elseif mode=='roguelike2' then
+            arrow(KEY.RIGHT,'survival');arrow(KEY.DOWN,'auto_bomb');arrow(KEY.UP,'survival')
+        else
+            arrow(KEY.RIGHT,'spell');arrow(KEY.DOWN,'enhanced');arrow(KEY.DOWN,'auto_bomb');arrow(KEY.UP,'enhanced')
+        end
+        o.fixed_player=false;local changes=0;o.addpos1=function(_,n)changes=changes+n end
+        arrow(KEY.LEFT,mode=='roguelike' and 'survival' or mode=='roguelike2' and 'enhanced' or 'disable_tech')
+        check(changes==0,'高级选项的左右键错误地切换机体')
+        o.pool_focus=0;key=KEY.RIGHT;menu.frame(o);check(changes==1,'选人焦点的左右键没有保留机体选择')
     end
     KEY,GetLastKey,_G.menu,setting,ext.mouse,sp.math.PointBoundCheck=oldKey,oldLast,oldMenu,oldSetting,oldMouse,oldBounds
 end

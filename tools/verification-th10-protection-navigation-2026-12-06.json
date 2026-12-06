@@ -1,0 +1,281 @@
+{
+  "version": "6.12.06.12",
+  "source_machine_code": {
+    "exe_sha256": "2f14760b6fbbf57549541583283badb9a19a4222b90f0a146d5aa17f01dc9040",
+    "source": "E:\\workspace\\原作\\[th10]+东方风神录+(汉化版+日文版)\\[th10] 东方风神录 (汉化版+日文版)\\th10.exe",
+    "scope": "原作机器码片段模拟，不是原作整局实测",
+    "set_block": "0x425CEB..0x425D17",
+    "decrement_block": "0x425E46..0x425EB5",
+    "initial": 280,
+    "samples": {
+      "0": 279,
+      "1": 278,
+      "30": 249,
+      "59": 220,
+      "60": 219,
+      "61": 218,
+      "278": 1,
+      "279": 0
+    },
+    "passed": true
+  },
+  "host_native": {
+    "miss_clock": 438,
+    "target": {
+      "y": 190.5,
+      "children": 1,
+      "kind": "EnemyMaoYu01",
+      "hp": 400,
+      "age": 9,
+      "invincible": false,
+      "group": 2,
+      "x": 0
+    },
+    "after": true,
+    "card": 68021,
+    "kill_damage": 398.94400681286,
+    "unlock_clock": 529,
+    "protect_at_unlock": 219,
+    "hit_clock": 435,
+    "dead": true,
+    "protect_at_end": 0,
+    "frames": 748,
+    "tags_disabled": true,
+    "main": {
+      "rect": true,
+      "a": 9,
+      "rot": 90,
+      "b": 24
+    },
+    "mode": "war-project-reimu",
+    "first_damage": 1.0559931871407,
+    "entry_samples": {
+      "29": 250,
+      "43": 236,
+      "24": 255,
+      "15": 264,
+      "10": 269,
+      "59": 220,
+      "58": 221,
+      "57": 222,
+      "56": 223,
+      "44": 235,
+      "18": 261,
+      "28": 251,
+      "54": 225,
+      "53": 226,
+      "14": 265,
+      "52": 227,
+      "51": 228,
+      "50": 229,
+      "39": 240,
+      "48": 231,
+      "0": 279,
+      "1": 278,
+      "19": 260,
+      "3": 276,
+      "16": 263,
+      "5": 274,
+      "6": 273,
+      "7": 272,
+      "8": 271,
+      "9": 270,
+      "45": 234,
+      "47": 232,
+      "27": 252,
+      "46": 233,
+      "55": 224,
+      "38": 241,
+      "41": 238,
+      "40": 239,
+      "13": 266,
+      "49": 230,
+      "31": 248,
+      "32": 247,
+      "25": 254,
+      "34": 245,
+      "30": 249,
+      "17": 262,
+      "20": 259,
+      "22": 257,
+      "12": 267,
+      "42": 237,
+      "21": 258,
+      "37": 242,
+      "36": 243,
+      "35": 244,
+      "33": 246,
+      "4": 275,
+      "26": 253,
+      "2": 277,
+      "11": 268,
+      "23": 256
+    },
+    "children_removed": 1,
+    "ok": true
+  },
+  "native_menu_navigation": {
+    "modes": {
+      "roguelike2": [
+        {
+          "key": 112,
+          "focus": "header"
+        },
+        {
+          "y": 376,
+          "x": 505,
+          "key": 40,
+          "focus": "TH32"
+        },
+        {
+          "y": 376,
+          "x": 646,
+          "key": 39,
+          "focus": "TH34"
+        },
+        {
+          "y": 346,
+          "x": 646,
+          "key": 40,
+          "focus": "TH40"
+        },
+        {
+          "y": 316,
+          "x": 646,
+          "key": 40,
+          "focus": "TH37"
+        },
+        {
+          "y": 286,
+          "x": 505,
+          "key": 40,
+          "focus": "TH43"
+        },
+        {
+          "y": 130,
+          "x": 720,
+          "key": 40,
+          "focus": "survival"
+        },
+        {
+          "y": 98,
+          "x": 505,
+          "key": 40,
+          "focus": "auto_bomb"
+        }
+      ],
+      "rogue_affixed": [
+        {
+          "key": 112,
+          "focus": "header"
+        },
+        {
+          "y": 376,
+          "x": 505,
+          "key": 40,
+          "focus": "TH32"
+        },
+        {
+          "y": 376,
+          "x": 646,
+          "key": 39,
+          "focus": "TH34"
+        },
+        {
+          "y": 346,
+          "x": 646,
+          "key": 40,
+          "focus": "TH40"
+        },
+        {
+          "y": 316,
+          "x": 646,
+          "key": 40,
+          "focus": "TH37"
+        },
+        {
+          "y": 286,
+          "x": 505,
+          "key": 40,
+          "focus": "TH43"
+        },
+        {
+          "y": 130,
+          "x": 720,
+          "key": 40,
+          "focus": "survival"
+        },
+        {
+          "y": 98,
+          "x": 720,
+          "key": 40,
+          "focus": "disable_tags"
+        }
+      ],
+      "roguelike": [
+        {
+          "key": 112,
+          "focus": "header"
+        },
+        {
+          "y": 376,
+          "x": 505,
+          "key": 40,
+          "focus": "TH32"
+        },
+        {
+          "y": 376,
+          "x": 646,
+          "key": 39,
+          "focus": "TH34"
+        },
+        {
+          "y": 346,
+          "x": 646,
+          "key": 40,
+          "focus": "TH40"
+        },
+        {
+          "y": 316,
+          "x": 646,
+          "key": 40,
+          "focus": "TH37"
+        },
+        {
+          "y": 286,
+          "x": 646,
+          "key": 40,
+          "focus": "TH43"
+        },
+        {
+          "y": 234,
+          "x": 720,
+          "key": 40,
+          "focus": "extra"
+        },
+        {
+          "y": 182,
+          "x": 720,
+          "key": 40,
+          "focus": "road"
+        }
+      ]
+    },
+    "ok": true
+  },
+  "native_menu_images": "E:/codex-tmp/bossrush-options-navigation-native",
+  "native_images_visually_checked": [
+    "rogue_affixed-4.png",
+    "rogue_affixed-8.png"
+  ],
+  "checks": {
+    "respawn_all_entry_frames_and_end": true,
+    "legacy_replay_versions_0_1_2": true,
+    "deathbomb": true,
+    "death_render": true,
+    "auto_bomb": 170,
+    "sequence_players": 1317,
+    "affixed_route_and_directional_navigation": 10732
+  },
+  "scope": "原作机器码片段模拟、Windows Sub隔离目录原生运行及LuaJIT回归；未进行Android实机运行"
+}

@@ -57,9 +57,60 @@ local function notice(o,message)
     o.pool_notice,o.pool_notice_time=message,180;PlaySound('invalid')
 end
 local function startIndex(o) return o.pool_expanded and #entries(o)+2 or 2 end
+local function navigationRows(o)
+    local rows={{y=440,{focus=1,x=505}}}
+    if o.pool_expanded then
+        local byY={}
+        for index,entry in ipairs(entries(o)) do
+            local row=byY[entry.y]
+            if not row then row={y=entry.y};byY[entry.y]=row;rows[#rows+1]=row end
+            row[#row+1]={focus=index+1,x=entry.x}
+        end
+        table.sort(rows,function(a,b)return a.y>b.y end)
+        for _,row in ipairs(rows)do table.sort(row,function(a,b)return a.x<b.x end)end
+    end
+    rows[#rows+1]={y=45,{focus=startIndex(o),x=505}}
+    return rows
+end
+function U.move(o,direction)
+    if o.pool_focus==0 then
+        if direction=='left' then o:addpos1(-1)
+        elseif direction=='right' then o:addpos1(1)
+        else o.pool_focus=direction=='down' and 1 or startIndex(o);PlaySound('select00') end
+        return
+    end
+    local rows=navigationRows(o)
+    local rowIndex,column
+    for i,row in ipairs(rows)do for j,cell in ipairs(row)do
+        if cell.focus==o.pool_focus then rowIndex,column=i,j end
+    end end
+    if not rowIndex then o.pool_focus=1;return end
+    local row=rows[rowIndex]
+    if direction=='left' or direction=='right' then
+        local nextColumn=column+(direction=='left' and -1 or 1)
+        if row[nextColumn]then
+            o.pool_focus=row[nextColumn].focus;o.pool_nav_x=row[nextColumn].x;PlaySound('select00')
+        end
+        return
+    end
+    -- 纵向按实际行移动并记住列坐标，跨两列/三列区域后返回不会漂移。
+    local x=o.pool_nav_x or row[column].x;o.pool_nav_x=x
+    local nextRow=rowIndex+(direction=='up' and -1 or 1)
+    if nextRow<1 or nextRow>#rows then
+        if not o.fixed_player then o.pool_focus=0;PlaySound('select00');return end
+        nextRow=(nextRow-1)%#rows+1
+    end
+    local nearest,distance
+    for _,cell in ipairs(rows[nextRow])do
+        local d=math.abs(cell.x-x)
+        if not distance or d<distance then nearest,distance=cell,d end
+    end
+    o.pool_focus=nearest.focus;PlaySound('select00')
+end
 function U.fresh(o,mode)
     o.pool_options=nil;o.pool_status=nil;o.pool_notice=nil;o.pool_notice_time=0
     o.pool_focus=o.fixed_player and 1 or 0;o.pool_expanded=false
+    o.pool_nav_x=nil
     o.pool_mouse_down=ext.mouse:isPress(1)
     o.pool_variant=mode=='rogue_affixed' and 'affixed' or mode=='roguelike2' and 'staged' or 'single'
     if mode=='roguelike' or mode=='roguelike2' or mode=='rogue_affixed' then
@@ -68,7 +119,7 @@ function U.fresh(o,mode)
     end
 end
 function U.expand(o)
-    o.pool_expanded=not o.pool_expanded;o.pool_focus=1;PlaySound('select00')
+    o.pool_expanded=not o.pool_expanded;o.pool_focus=1;o.pool_nav_x=nil;PlaySound('select00')
 end
 function U.toggle(o,index)
     local entry=entries(o)[index];if not entry then return end
@@ -101,7 +152,7 @@ function U.frame(o)
         if sp.math.PointBoundCheck(mouse.x,mouse.y,505,920,423,457) then U.expand(o);return end
         if o.pool_expanded then
             for index,entry in ipairs(entries(o)) do
-                if over(mouse,entry) then o.pool_focus=index+1;U.toggle(o,index);return end
+                if over(mouse,entry) then o.pool_focus=index+1;o.pool_nav_x=entry.x;U.toggle(o,index);return end
             end
         end
     end
@@ -114,12 +165,11 @@ function U.frame(o)
         return
     end
     if menu:keyNo() then if o.pool_expanded then U.expand(o) else o:no() end;return end
-    local firstFocus=o.fixed_player and 1 or 0
-    local focusCount=startIndex(o)+1-firstFocus
-    if menu:keyUp() then o.pool_focus=(o.pool_focus-firstFocus-1)%focusCount+firstFocus;PlaySound('select00') end
-    if menu:keyDown() then o.pool_focus=(o.pool_focus-firstFocus+1)%focusCount+firstFocus;PlaySound('select00') end
-    if not o.fixed_player and menu:keyLeft() then o:addpos1(-1) end
-    if not o.fixed_player and menu:keyRight() then o:addpos1(1) end
+    if menu:keyUp() then U.move(o,'up')
+    elseif menu:keyDown() then U.move(o,'down')
+    elseif menu:keyLeft() then U.move(o,'left')
+    elseif menu:keyRight() then U.move(o,'right') end
+    o.maxcolindex=o.pool_focus==startIndex(o) and 1 or 0
     local r=155+sin(o.timer*3)*2
     if not o.fixed_player and Dist(mouse.x,mouse.y,240,250)<r then
         if mouse._wheel~=0 then o.pool_focus=0;o:addpos1(-sign(mouse._wheel)) end

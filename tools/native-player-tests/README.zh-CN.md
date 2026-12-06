@@ -231,13 +231,15 @@ python3 tools/native-player-tests/native_practice_options.py --restore --out /tm
 
 ### 扣命后的入场与输入锁（2026-12-04）
 
-`THlib/player/respawn.lua`只在真正miss结算后建立等待/入场状态。普通自机保留40帧死亡等待，再参考本地TH10的60帧入场，从场地下方32单位移到下边界上方48单位。AEX+压缩包的`game/packages/thlib-scripts/THlib/player/player_system.lua`也在death=50时重设底部位置，随后固定路径入场并屏蔽控制。各作原生机体保留原有死亡等待、消弹与结算，入场终点和禁控期限沿其后端接入；原本没有缓慢入场的机体补齐入场。Like Dreamer在桥接层区分原作免死雷与实际扣命，并同步其逻辑坐标。
+`THlib/player/respawn.lua`只在真正miss结算后建立等待/入场状态。项目自机按本地TH10的30帧死亡等待和60帧入场，从场地下方32单位移到下边界上方48单位。各作原生机体保留原有死亡等待、消弹与结算，入场终点和禁控期限沿其后端接入；原本没有缓慢入场的机体补齐入场。Like Dreamer在桥接层区分原作免死雷与实际扣命，并同步其逻辑坐标。
 
 键盘事件、普通移动、触屏直接移动及“锁定期间仍可拖动”的补偿路径共用此锁；活动触点每帧重设到自动移动后的位置，解锁时不追赶旧目标。决死成功、自动雷及雪莲华只破结界均不进入这套状态。续关显式清除旧状态。
 
-真正扣命后，在复活入场完成、恢复操作的当帧统一设置210帧（60Hz下3.5秒）无敌，包含项目机体、旧作机体和六作独立后端。Like Dreamer同步自己的`invulnerableFrames`。初始登场、Bomb、决死成功和雪莲华破结界不进入这项重置；旧录像缺少`__miss_protect_version=1`时保留旧时序。
+无敌按TH10原作计时：复活入场开始时设置280，设置当帧就递减为279，60帧入场完成时剩219；恢复操作时不重新补时。原作`th10.exe` SHA-256为`2f14760b6fbbf57549541583283badb9a19a4222b90f0a146d5aa17f01dc9040`，死亡等待阈值在`0x425B9D`，入场设置在`0x425CEB`，同帧递减在`0x425E46`，入场60帧转正常状态在`0x425902`。不能把口头的“约3.5秒”解释为入场后再加210。Like Dreamer同步自己的`invulnerableFrames`及宿主字段。新录像保存`__miss_protect_version=2`；值1保留6.12.06.11的旧规则，缺省保留更早版本的规则。
 
-`luajit tools/native-player-tests/check_respawn.lua`覆盖正式普通miss、210帧无敌边界、新旧录像、键盘/触屏输入、TH10路径、六作死亡时钟、结界例外及Like Dreamer原作结算；`check_deathbomb.lua`保留决死边界检查。`tools/check_multi_boss_rings.lua`和`tools/check_boss_death.lua`检查死亡演出期间全部血圈隐藏、存活Boss恢复，以及多Boss演出/停火时序。这些是Lua逻辑与绘制提交检查，不代表Android原生实测。
+`check_th10_respawn_source.py --exe <原版th10.exe>`需要`pefile`和`unicorn`，只读校验exe指纹并执行原设置、递减及浮点转整数函数，逐帧核对280次更新。机器码摘录在`tools/th3x-tests/evidence/th10-respawn-protect-2026-12-06.asm`；该片段检查不等同于原作整局实测。
+
+`luajit tools/native-player-tests/check_respawn.lua`覆盖正式普通miss、入场每帧计时与无敌结束边界、三个版本的录像、键盘/触屏输入、TH10路径、六作死亡时钟、结界例外及Like Dreamer原作结算；`check_deathbomb.lua`保留决死边界检查。`tools/check_multi_boss_rings.lua`和`tools/check_boss_death.lua`检查死亡演出期间全部血圈隐藏、存活Boss恢复，以及多Boss演出/停火时序。这些是Lua逻辑与绘制提交检查，不代表Android原生实测。
 
 ### 项目灵梦的风神录A型显示
 

@@ -209,7 +209,9 @@ local defaultFrameEvent = {
         self.__move_dy = dy
     end },
     ["frame.respawn"] = { 98.5, function(self)
-        if self.__respawn and not self.native_level and not self.original_game and self.death<=50 then
+        local respawn=self.__respawn
+        local threshold=respawn and (respawn.protect_version or 0)>=2 and 60 or 50
+        if respawn and not self.native_level and not self.original_game and self.death<=threshold then
             PlayerRespawn.enter(self)
         end
     end },

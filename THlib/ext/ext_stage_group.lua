@@ -236,7 +236,7 @@ function stg.Start(group,loadout,practice)
     local projectPractice=practice and type(lstg.var.practice_player)=='string' and lstg.var.practice_player:match('^project:')
     if not practice then lstg.var.practice_player=nil end
     lstg.var.__original_practice_version=nil
-    lstg.var.__miss_protect_version=1
+    lstg.var.__miss_protect_version=2
     lstg.var.__drops_version=GameDrops.VERSION;lstg.var.upgrades=nil
     if GameNet then GameNet.newRound() end
     -- 移动模式随关卡初态保存，录像与续玩不依赖之后的本机设置。
@@ -275,7 +275,7 @@ end
 ---@param sc_pr boolean @是否符卡练习（符卡练习时自机无敌）
 function stg.PracticeStart(stagename, sc_pr, machine, loadout)
     if not dofile('mod/original_practice.lua').canStart(stagename,sc_pr) then return false end
-    lstg.var.__miss_protect_version=1
+    lstg.var.__miss_protect_version=2
     lstg.var.__sequence_version,lstg.var.sequence_run=nil,nil
     lstg.var.sequence_practice_chapter=nil
     lstg.var.__sequence_system_version,lstg.var.original_resources,lstg.var.sequence_player=nil,nil,nil

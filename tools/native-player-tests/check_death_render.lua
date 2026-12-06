@@ -26,7 +26,7 @@ R.commit(p)
 assert(R.hidden(p),'确认扣命当帧仍显示机体')
 reimu.render(p);grazer.render({player=p})
 assert(gauge==0 and body==0 and support==0,'死亡等待期间仍绘制机体/子机/判定点/计量条')
-for _=1,40 do reimu.render(p) end
+for _=1,30 do reimu.render(p) end
 assert(gauge==0 and body==0 and support==0)
 R.enter(p)
 assert(not R.hidden(p),'从底部入场时没有恢复显示')
@@ -34,4 +34,4 @@ reimu.render(p)
 assert(gauge==1 and body==1 and support==8,'入场机体、四子机或计量条没有恢复')
 assert(not R.hidden({native_level=36,__respawn={}}) and not R.hidden({original_game=10,__respawn={}}),
     '覆盖了原作自机自身的死亡演出')
-print('PASS 扣命当帧隐藏机体/四子机/判定点/雷条、死亡40帧保持隐藏、底部入场恢复显示')
+print('PASS 扣命当帧隐藏机体/四子机/判定点/雷条、死亡等待期间保持隐藏、底部入场恢复显示')

@@ -48,25 +48,41 @@ while R.locked(p)do
     events['frame.move'][2](p);events['frame.control'][2](p,s)
     ApplyPendingTouchMovement(p)
     events['frame.updateVar'][2](p);R.frame(p)
-    if age<=40 then assert(p.x==50 and p.y==120,'死亡演出等待期被拖动')
+    if age<=30 then assert(p.x==50 and p.y==120,'死亡演出等待期被拖动')
     else
-        local t=age-41
+        local t=age-31
         assert(p.x==0 and math.abs(p.y-(-256+math.floor(t*8000/60)/100))<1e-8,'键盘、拖动或边界裁切改写了TH10入场路径')
+        assert(p.protect==279-t,'入场期间的无敌递减与TH10机器码不一致')
     end
 end
-assert(age==101 and p.y==-176 and shots==0,'入场位置、时长或输入锁错误')
-assert(p.protect==210,'项目自机恢复操作后未保留3.5秒无敌')
-for frame=1,210 do
-    assert(p.protect==211-frame,'无敌时间没有按60Hz逐帧递减')
+assert(age==91 and p.y==-176 and shots==0,'入场位置、时长或输入锁错误')
+assert(p.protect==219,'项目自机的280计时没有包含60帧入场及设置当帧')
+for frame=1,219 do
+    assert(p.protect==220-frame,'无敌时间没有按60Hz逐帧递减')
     events['frame.updateVar'][2](p)
 end
-assert(p.protect==0,'3.5秒后无敌没有结束')
+assert(p.protect==0,'原作无敌计时没有结束')
 ext.replay={IsReplay=function()return true end}
 local old={x=0,y=0,protect=77};R.commit(old);R.enter(old,nil,1);R.frame(old);R.frame(old)
 assert(old.protect==77 and not R.locked(old),'旧录像的死亡无敌时序被改写')
 lstg.var.__miss_protect_version=1
 local recent={x=0,y=0,protect=77};R.commit(recent);R.enter(recent,nil,1);R.frame(recent);R.frame(recent)
-assert(recent.protect==210,'新录像没有还原3.5秒无敌')
+assert(recent.protect==210,'6.12.06.11录像没有保留旧计时')
+lstg.var.__miss_protect_version=2
+local current={x=0,y=0,protect=77};R.commit(current);R.enter(current,nil,1);R.frame(current)
+assert(current.protect==279,'当前录像没有从280开始并在当帧递减')
+current.protect=current.protect-1;R.frame(current)
+assert(current.protect==278,'当前录像在入场结束时错误补回无敌')
+for version=0,2 do
+    lstg.var.__miss_protect_version=version>0 and version or nil
+    local playback={x=0,y=0,protect=77,death=90};R.commit(playback)
+    local first=version==2 and 31 or 41
+    for frame=1,first do
+        events['frame.respawn'][2](playback);playback.death=playback.death-1;R.frame(playback)
+        assert((playback.__respawn.age~=nil)==(frame==first),'新旧录像的死亡等待起点改变：'..version)
+    end
+end
+lstg.var.__miss_protect_version=2
 ext.replay=nil
 AndroidInput.beginFrame();p.key={};AndroidInput.readMovement(p.key);p._touch_movement_used=nil
 ApplyPendingTouchMovement(p)
@@ -75,7 +91,7 @@ AndroidInput.touch(1,fx+12,fy+9,'moved');p.key={};AndroidInput.readMovement(p.ke
 ApplyPendingTouchMovement(p);assert(p.x==12 and p.y==-167,'入场结束后触屏控制没有恢复')
 AndroidInput.reset();p.key={};p.__right_flag=true;events['frame.move'][2](p)
 assert(p.x==16,'入场结束后键盘控制没有恢复')
-print('PASS 真正miss、等待40帧、TH10入场60帧、键盘/雷/触屏锁定、触点无积压与解锁')
+print('PASS 真正miss、TH10等待30帧/入场60帧/280无敌计时、键盘/雷/触屏锁定、触点无积压与解锁')
 
 local D=dofile('THlib/native_player_death.lua')
 local nativeState={}
@@ -87,10 +103,13 @@ for level,case in pairs(timings)do
     D.miss(b);local n=0
     repeat
         n=n+1;assert(n<200,'原作自机复活锁未释放：'..level)
-        D.frame(b);ApplyPendingTouchMovement(b);R.frame(b)
+        D.frame(b);ApplyPendingTouchMovement(b)
+        if b.protect>0 then b.protect=b.protect-1 end
+        R.frame(b)
     until not R.locked(b)
     assert(n==case[2] and b.x==0 and math.abs(b.y-case[3])<1e-8,'原作自机复活时钟或终点错误：'..level)
-    assert(b.protect==210,'原作自机恢复操作后无敌时间不一致：'..level)
+    local duration=(level==35 or level==37) and 64 or level==38 and 70 or (level==39 or level==41) and 50 or 60
+    assert(b.protect==279-duration,'原作自机无敌没有包含各自入场时间：'..level)
 end
 -- 原作NativePlayers.miss的真实扣命分支：结界破裂不算死亡，延迟演出前不提前扣命。
 local f=assert(io.open('THlib/native_players.lua'));local text=f:read('*a');f:close()
@@ -140,6 +159,7 @@ local env={KeyIsDown=function()return true end}
 cls.frame=function(o)
     assert(not env.KeyIsDown('right') and not env.KeyIsDown('spell'),'独立后端绕过输入锁')
     o.playerStateTimer=o.playerStateTimer-1
+    if o.invulnerableFrames>0 then o.invulnerableFrames=o.invulnerableFrames-1 end
     if o.__respawn and o.__respawn.age then o.x,o.y=9999,9999 end -- 模拟后端的自动移动写入。
 end
 dofile('mod/GAME/ports/likedreamer_respawn.lua')(env,L)
@@ -158,6 +178,6 @@ repeat n=n+1;assert(n<120);cls.frame(actual)until not R.locked(actual)
 local x,y=L.Core.toWorld(actual.ldX,actual.ldY,actual.ldX)
 assert(n==100 and actual.x==0 and actual.y==-176 and math.abs(x)<1e-8 and math.abs(y+176)<1e-8,
     '独立后端覆盖了入场路径，或逻辑坐标没有同步')
-assert(actual.invulnerableFrames==210 and actual.protect==210,'独立后端没有同步3.5秒无敌')
+assert(actual.invulnerableFrames==219 and actual.protect==219,'独立后端没有同步包含入场的原作计时')
 assert(cls[3]==cls.frame and cls[5]==cls.colli,'独立后端原生回调没有接入桥接')
 print('PASS Like Dreamer原始死亡结算、免死雷例外、键盘/碰撞锁定及坐标同步入场')
