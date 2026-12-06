@@ -1,5 +1,5 @@
 -- 真正扣除残机后锁定输入；入场参考TH10的60帧、从场地下方升回固定位置。
-local R={}
+local R={PROTECT_FRAMES=210}
 function R.locked(p)
     return p and (p.__respawn~=nil or p.original_entry~=nil) or false
 end
@@ -8,7 +8,8 @@ function R.hidden(p)
     return p and not p.native_level and not p.original_game and p.__respawn~=nil and p.__respawn.age==nil or false
 end
 function R.commit(p)
-    p.__respawn={}
+    local replay=ext and ext.replay
+    p.__respawn={legacy=replay and replay.IsReplay and replay.IsReplay() and lstg.var.__miss_protect_version~=1 or false}
     p.__shoot_flag,p.__spell_flag,p.__special_flag=false,false,false
     p.__shoot_count=0
     p.native_shoot_pending,p.native_bomb_pending=nil,nil
@@ -40,7 +41,14 @@ function R.frame(p)
     p._affix_slide=nil
     if t==s.duration then p.y=s.to end
     if AndroidInput and AndroidInput.rebaseMovementTarget then AndroidInput.rebaseMovementTarget(p) end
-    if t==s.duration then p.__respawn=nil end
+    if t==s.duration then
+        -- 入场结束、恢复操作后保留3.5秒无敌；只由真正扣命建立的复活流程触发。
+        if not s.legacy then
+            p.protect=R.PROTECT_FRAMES
+            if p.invulnerableFrames~=nil then p.invulnerableFrames=R.PROTECT_FRAMES end
+        end
+        p.__respawn=nil
+    end
 end
 function R.cancel(p) p.__respawn=nil end
 return R

@@ -124,6 +124,13 @@ for count=1,4 do
     screen.width,screen.height=960,540
 end
 A.draw=draw
+run.filters={rules={disable_tags=true}}
+A.draw=function()error('禁用tag后仍抽取词条')end
+A.begin(run,1,{'slippery','bomb_seal'})
+check(#run.affixes.rows==0 and not run.affixes.calamity,'禁用tag仍恢复了旧词条')
+A.activate(run);A.frame(run)
+check(not A.slippery and not A.bomb_seal and A.bulletRate==1 and A.hpRate==1,'禁用tag后仍有词条效果')
+run.filters=nil;A.draw=draw
 local selected={'bullet_fast','player_slow','hp_more','power_less'}
 A.draw=function()return selected end
 A.begin(run,1)

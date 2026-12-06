@@ -1,0 +1,164 @@
+{
+  "version": "6.12.06.11",
+  "platform": "Windows Sub 0.21.129",
+  "scope": "战记模式/项目灵梦/夏夜祭68021，独立玩家目录；Android未实机运行",
+  "familiars": {
+    "source_sha256": "a418cdf9cc20f78ca7907615fd631b2ffd59a7a97b40ae6af40eea62eaeaa580",
+    "source_classes": [
+      "Shooting.BaseEmitter_CS",
+      "Shooting.BaseEnemyPlane",
+      "Shooting.SpellCard_SSS03_04"
+    ],
+    "before": {
+      "ok": true,
+      "card": 68021,
+      "main": {
+        "a": 16,
+        "rot": 90,
+        "b": 16,
+        "rect": false
+      },
+      "after": false,
+      "mode": "war-project-reimu",
+      "first_damage": 0,
+      "target": {
+        "group": 5,
+        "x": 0,
+        "y": 190.5,
+        "kind": "EnemyMaoYu01",
+        "children": 1,
+        "age": 9,
+        "hp": 400,
+        "invincible": true
+      }
+    },
+    "after": {
+      "mode": "war-project-reimu",
+      "target": {
+        "invincible": false,
+        "group": 2,
+        "kind": "EnemyMaoYu01",
+        "children": 1,
+        "x": 0,
+        "y": 190.5,
+        "age": 9,
+        "hp": 400
+      },
+      "after": true,
+      "card": 68021,
+      "main": {
+        "a": 9,
+        "rot": 90,
+        "b": 24,
+        "rect": true
+      },
+      "miss_clock": 438,
+      "first_damage": 1.0559931871407,
+      "kill_damage": 398.94400681286,
+      "protect_at_unlock": 210,
+      "hit_clock": 435,
+      "dead": true,
+      "children_removed": 1,
+      "frames": 749,
+      "tags_disabled": true,
+      "ok": true,
+      "unlock_clock": 539,
+      "protect_at_end": 0
+    },
+    "lua": {
+      "stage_routes": 8,
+      "bound_enemies": 712,
+      "bound_bullets": 2692,
+      "frames_per_route": 1200
+    }
+  },
+  "project_reimu_main": {
+    "source": "mod/GAME/original/players/10.lua/pl00a/levels[5]/shots[1]",
+    "full_size": [
+      18,
+      48
+    ],
+    "half_axes": [
+      9,
+      24
+    ],
+    "axis_aligned": true,
+    "native_boundary_cases": 40,
+    "dps_unchanged": [
+      72,
+      43.2,
+      23.4
+    ]
+  },
+  "post_miss": {
+    "frames": 210,
+    "start": "复活入场完成、恢复操作",
+    "native_unlock_clock": 539,
+    "native_protect_at_unlock": 210,
+    "native_protect_at_210_frames": 0,
+    "legacy_replay_marker": "__miss_protect_version=1",
+    "covered_backends": [
+      "project",
+      "TH06/07/08/10 shared",
+      "native35/36/37/38/39/41",
+      "Like Dreamer"
+    ]
+  },
+  "th07_bigball": {
+    "source_anm_sha256": "4fe2cda06dfa2bab28a5a9f4e65e06257b928e663b5b37691aa5598aa8132533",
+    "sprites": [
+      168,
+      169,
+      170,
+      171
+    ],
+    "geometry": [
+      64,
+      64
+    ],
+    "uv_inset_actual_texels": 0.5,
+    "original_png_unchanged": true,
+    "native_comparison": "E:/codex-tmp/bossrush-th07-bigball-native-v5/comparison.png",
+    "comparison_top": "before",
+    "comparison_bottom": "after",
+    "four_colors_visually_checked": true
+  },
+  "advanced_options": {
+    "disable_tags_default": false,
+    "disables_draw_restore_and_effects": true,
+    "native_tags_disabled": true,
+    "keyboard_panel_toggle": "F1",
+    "keyboard_confirm": "Z",
+    "touch_header_toggle": true,
+    "ui_modes_checked": [
+      "single",
+      "staged",
+      "affixed"
+    ]
+  },
+  "targeted_checks": {
+    "check_original_anm": 571,
+    "check_rogue_affixes": 6162,
+    "check_rogue_affixed_route": 10688,
+    "check_war_chronicle_rounds": 714,
+    "check_war_chronicle_save": 57,
+    "auto_bomb": 170,
+    "tech_progress": 94,
+    "tech_damage": 54,
+    "respawn_and_deathbomb": true,
+    "reimu_shooting_32_phase_groups": true,
+    "reimu_support_positions": 1920,
+    "fiery_flow_1200_frames": true,
+    "th40_fields": true
+  },
+  "broader_existing_check_limits": [
+    {
+      "tool": "tools/check_roguelike.lua",
+      "failure": "line118旧卡池数量断言；本次三个模式的F1/Z入口由check_rogue_affixed_route覆盖"
+    },
+    {
+      "tool": "tools/check_bullet_visuals.lua",
+      "failure": "旧夹具未提供lstg.PlaySound；未修改此无关夹具，当前ANM路径由check_original_anm及原生截图覆盖"
+    }
+  ]
+}

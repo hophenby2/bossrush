@@ -55,6 +55,19 @@ while R.locked(p)do
     end
 end
 assert(age==101 and p.y==-176 and shots==0,'入场位置、时长或输入锁错误')
+assert(p.protect==210,'项目自机恢复操作后未保留3.5秒无敌')
+for frame=1,210 do
+    assert(p.protect==211-frame,'无敌时间没有按60Hz逐帧递减')
+    events['frame.updateVar'][2](p)
+end
+assert(p.protect==0,'3.5秒后无敌没有结束')
+ext.replay={IsReplay=function()return true end}
+local old={x=0,y=0,protect=77};R.commit(old);R.enter(old,nil,1);R.frame(old);R.frame(old)
+assert(old.protect==77 and not R.locked(old),'旧录像的死亡无敌时序被改写')
+lstg.var.__miss_protect_version=1
+local recent={x=0,y=0,protect=77};R.commit(recent);R.enter(recent,nil,1);R.frame(recent);R.frame(recent)
+assert(recent.protect==210,'新录像没有还原3.5秒无敌')
+ext.replay=nil
 AndroidInput.beginFrame();p.key={};AndroidInput.readMovement(p.key);p._touch_movement_used=nil
 ApplyPendingTouchMovement(p)
 assert(p.x==0 and p.y==-176,'复活结束后追赶积攒的触点目标')
@@ -77,6 +90,7 @@ for level,case in pairs(timings)do
         D.frame(b);ApplyPendingTouchMovement(b);R.frame(b)
     until not R.locked(b)
     assert(n==case[2] and b.x==0 and math.abs(b.y-case[3])<1e-8,'原作自机复活时钟或终点错误：'..level)
+    assert(b.protect==210,'原作自机恢复操作后无敌时间不一致：'..level)
 end
 -- 原作NativePlayers.miss的真实扣命分支：结界破裂不算死亡，延迟演出前不提前扣命。
 local f=assert(io.open('THlib/native_players.lua'));local text=f:read('*a');f:close()
@@ -144,5 +158,6 @@ repeat n=n+1;assert(n<120);cls.frame(actual)until not R.locked(actual)
 local x,y=L.Core.toWorld(actual.ldX,actual.ldY,actual.ldX)
 assert(n==100 and actual.x==0 and actual.y==-176 and math.abs(x)<1e-8 and math.abs(y+176)<1e-8,
     '独立后端覆盖了入场路径，或逻辑坐标没有同步')
+assert(actual.invulnerableFrames==210 and actual.protect==210,'独立后端没有同步3.5秒无敌')
 assert(cls[3]==cls.frame and cls[5]==cls.colli,'独立后端原生回调没有接入桥接')
 print('PASS Like Dreamer原始死亡结算、免死雷例外、键盘/碰撞锁定及坐标同步入场')

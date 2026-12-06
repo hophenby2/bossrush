@@ -32,6 +32,14 @@ Windows 定点对照和覆盖范围见 `tools/th3x-tests/verification-shared-bul
 原脚本中仍有历史上的“占位贴图”注释、兼容字段和碰撞样式名。正式原作显示入口
 优先读取上述 ANM，不能仅搜索 `img = "servant"` 就判断运行时仍绘制该占位图。
 
+## 妖妖梦大玉的采样
+
+妖妖梦大玉的原作ANM第二页精灵168–171仍使用原64×64矩形。该区域下方紧邻图标，
+线性过滤会在大玉左下沿采到下方一行像素；`THlib/anm/original.lua`只对这四个精灵
+将UV限制到边缘像素中心（内缩半纹素），绘制几何、中心、颜色和碰撞尺寸不变。
+`tools/check_original_anm.lua`核对四种颜色的UV及几何边界；Windows Sub独立渲染
+已对照修正前后的实际画面，详见本次验证记录。
+
 ## 音效
 
 `THlib/anm/original_sounds.lua` 按 `sounds.lua` 的原始 SoundIdx、PCM 和 DirectSound 音量播放五作音效。210 个索引随启动队列预载到全局池，名称包含作品编号，同帧按索引去重；声像直接传给原生接口，避免再经过项目 `PlaySound` 的 `/1024` 换算。练习与随机战斗的攻击音不依赖顺序模式资源账本。

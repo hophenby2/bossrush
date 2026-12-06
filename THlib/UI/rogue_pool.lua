@@ -38,6 +38,7 @@ for _,entry in ipairs(stagedOptions) do
     if entry.group~='rules' then affixedOptions[#affixedOptions+1]=entry end
 end
 affixedOptions[#affixedOptions+1]={group='rules',key='disable_tech',text='不启用科技树强化',x=505,y=130}
+affixedOptions[#affixedOptions+1]={group='rules',key='disable_tags',text='禁用 tag',x=720,y=98}
 options[#options+1]={group='rules',key='auto_bomb',text='自动雷',x=720,y=66}
 stagedOptions[#stagedOptions+1]={group='rules',key='auto_bomb',text='自动雷',x=505,y=98}
 affixedOptions[#affixedOptions+1]={group='rules',key='auto_bomb',text='自动雷',x=505,y=98}
@@ -104,10 +105,11 @@ function U.frame(o)
             end
         end
     end
-    if GetLastKey()==KEY.ENTER then o:yes();return end
-    if menu:keyYes() or GetLastKey()==setting.keys.shoot then
-        if o.pool_focus==1 then U.expand(o)
-        elseif o.pool_expanded and o.pool_focus>=2 and o.pool_focus<=#entries(o)+1 then U.toggle(o,o.pool_focus-1)
+    local key=GetLastKey()
+    if key==KEY.F1 then U.expand(o);return end
+    if key==KEY.ENTER then o:yes();return end
+    if menu:keyYes() or key==KEY.Z or key==setting.keys.shoot then
+        if o.pool_expanded and o.pool_focus>=2 and o.pool_focus<=#entries(o)+1 then U.toggle(o,o.pool_focus-1)
         else o:yes() end
         return
     end
@@ -142,7 +144,7 @@ function U.render(o)
     local panel={l=493,r=932,b=progression(o) and 72 or 40,t=459,header=42}
     if o.pool_expanded then reference.panel(panel,alpha) end
     reference.button({x1=505,x2=920,y1=423,y2=457,
-        label=(o.pool_expanded and '− ' or '+ ')..'高级选项',size=.9},alpha,o.pool_focus==1 and 1 or 0,true)
+        label=(o.pool_expanded and '− ' or '+ ')..'高级选项 [F1]',size=.9},alpha,o.pool_focus==1 and 1 or 0,true)
     if o.pool_expanded then
         local headings=progression(o) and {{'作品',402}} or {{'作品',402},{'难度（NM = Nightmare）',260},{'战斗',207},{'卡片类型',154}}
         for _,heading in ipairs(headings) do

@@ -134,7 +134,9 @@ function A.begin(run,number,restoredRows)
             o.hide=true;object.RawDel(o)
         end
     end end
-    local rows=restoredRows or A.draw(run.seed,run.current,number,run.encounter,run)
+    -- 禁用时整局不抽取、不恢复词条；科技树和正常报幕仍沿原流程运行。
+    local disabled=run.filters and run.filters.rules and run.filters.rules.disable_tags
+    local rows=disabled and {} or restoredRows or A.draw(run.seed,run.current,number,run.encounter,run)
     run.affixes={rows=rows,age=0,active=false,calamity=false,combatAge=0,activeAge=0,tag_sound_index=0,
         startMisses=lstg.var.dead or 0,startBombs=run.affix_bombs or 0}
     for _,id in ipairs(rows) do

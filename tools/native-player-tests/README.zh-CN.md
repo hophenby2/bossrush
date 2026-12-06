@@ -235,12 +235,14 @@ python3 tools/native-player-tests/native_practice_options.py --restore --out /tm
 
 键盘事件、普通移动、触屏直接移动及“锁定期间仍可拖动”的补偿路径共用此锁；活动触点每帧重设到自动移动后的位置，解锁时不追赶旧目标。决死成功、自动雷及雪莲华只破结界均不进入这套状态。续关显式清除旧状态。
 
-`luajit tools/native-player-tests/check_respawn.lua`覆盖正式普通miss、键盘/触屏输入、TH10路径、六作死亡时钟、结界例外及Like Dreamer原作结算；`check_deathbomb.lua`保留决死边界检查。`tools/check_multi_boss_rings.lua`和`tools/check_boss_death.lua`检查死亡演出期间全部血圈隐藏、存活Boss恢复，以及多Boss演出/停火时序。这些是Lua逻辑与绘制提交检查，不代表Android原生实测。
+真正扣命后，在复活入场完成、恢复操作的当帧统一设置210帧（60Hz下3.5秒）无敌，包含项目机体、旧作机体和六作独立后端。Like Dreamer同步自己的`invulnerableFrames`。初始登场、Bomb、决死成功和雪莲华破结界不进入这项重置；旧录像缺少`__miss_protect_version=1`时保留旧时序。
+
+`luajit tools/native-player-tests/check_respawn.lua`覆盖正式普通miss、210帧无敌边界、新旧录像、键盘/触屏输入、TH10路径、六作死亡时钟、结界例外及Like Dreamer原作结算；`check_deathbomb.lua`保留决死边界检查。`tools/check_multi_boss_rings.lua`和`tools/check_boss_death.lua`检查死亡演出期间全部血圈隐藏、存活Boss恢复，以及多Boss演出/停火时序。这些是Lua逻辑与绘制提交检查，不代表Android原生实测。
 
 ### 项目灵梦的风神录A型显示
 
-普通与高火力追加诱导弹的判定均从同一SHT读取16×16全尺寸，宿主半宽/半高为8，保持轴对齐。碰撞阶段临时归零角度，随后恢复飞行角及命中特效朝向；主炮判定沿用项目原配置。`reimu_collision_native.lua`供独立Sub进程通过真实CollisionCheck验证不同弹道角的方框边界，逻辑回归还由`check_actor_collision.lua`、`check_reimu_support_homing.lua`覆盖。
+项目灵梦主炮判定从风神录A的SHT读取18×48全尺寸，宿主半宽9、半高24；普通与高火力追加诱导弹从同一SHT读取16×16全尺寸，半宽/半高为8。三路均保持轴对齐，碰撞阶段临时归零角度，随后恢复飞行角及命中特效朝向。`reimu_collision_native.lua`供独立Sub进程通过真实CollisionCheck验证主炮与诱导弹在不同弹道角的方框边界，逻辑回归还由`check_actor_collision.lua`、`check_reimu_support_homing.lua`覆盖。
 
-`THlib/player/reimu/th10_style.lua`读取已导出的`players/10.lua`中`pl00a`的满火力四子机位置，沿原桥的0.3跟随及百分之一像素截断更新高速/低速队形。普通子机弹与高火力追加诱导弹共用`10/pl00`的原作ANM7、命中ANM8；预载实际精灵，运行时动画状态进入共用VM池。发弹间隔和速度也读取同一SHT：主炮每3帧、速度24；普通与高火力追加诱导弹每5帧、速度12。单颗伤害按旧伤害×新间隔/旧间隔换算为1.5、0.75、0.40625，各路理论DPS分别维持60、36、19.5；追加诱导弹仍只在man≥80时出现。
+`THlib/player/reimu/th10_style.lua`读取已导出的`players/10.lua`中`pl00a`的满火力四子机位置，沿原桥的0.3跟随及百分之一像素截断更新高速/低速队形。普通子机弹与高火力追加诱导弹共用`10/pl00`的原作ANM7、命中ANM8；预载实际精灵，运行时动画状态进入共用VM池。发弹间隔和速度也读取同一SHT：主炮每3帧、速度24；普通与高火力追加诱导弹每5帧、速度12。单颗伤害按旧伤害×新间隔/旧间隔换算，并沿用现有1.2倍火力：当前分别为1.8、0.9、0.4875，各路理论DPS为72、43.2、23.4；追加诱导弹仍只在man≥80时出现。本次判定调整未改变伤害、发弹间隔与弹速。
 
 `check_reimu_th10_style.lua`对照现有TH10原作机体桥的480帧、1920个子机位置点，并检查真实精灵、30帧命中特效和回收；`check_reimu_support_homing.lua`检查主炮、普通弹与高火力追加弹的原参数和重新索敌；`check_reimu_trail_render.lua`检查两类弹的ANM绘制入口、强化缩放及伤害字段只读。检查命令均为`luajit tools/native-player-tests/<脚本名>`。

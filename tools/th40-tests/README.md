@@ -106,6 +106,16 @@ luajit tools/check_portrait_spare_lives.lua
 前者运行本卡实际阶段1200帧，检查反弹类型、绘制参数、光圈绑定与回收；后者直接调用竖屏HUD
 和挑战帧回调，检查残机初始9、归零后继续、再次死亡结算。这些Lua检查不等同于安卓画面实测。
 
+## 柳下妖蝉的绑定使魔
+
+「妖符·柳下妖蝉」（68021，`SpellCard_SSS03_04`）的使魔携带子发射器。
+原作`BaseEmitter_CS`只在Bullet分支给父弹设置`UnRemoveable`；Enemy分支将使魔加入
+`EnemyPlaneList`，仍由`BaseEnemyPlane.HitCheckAll`处理自机弹并扣血。
+桥接层绑定子发射器时须保留使魔的`GROUP.ENEMY`，不可套用父弹的`GROUP.INDES`。
+`luajit tools/th40-tests/yanagi_familiars.lua`运行本卡与「八百里的烈焰」四路线的真实MBG，
+检查使魔受弹分组、出生保护结束后的判定、击破后的子发射器回收，以及父弹不可消弹规则。
+Lua检查的死亡由直接置零HP触发，实际自机弹扣血另用隔离目录中的Sub原生碰撞验证。
+
 ## Boss与符卡画面
 
 `export_visuals.py`从原构造函数离线导出81个符卡类的背景、立绘及中心点；

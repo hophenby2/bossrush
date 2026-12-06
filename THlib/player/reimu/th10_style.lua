@@ -44,9 +44,10 @@ function M.init(p)
     M.updateSupport(p)
 end
 function M.newShot(o,hit) o.reimu_vm=animation(hit and 8 or 7,true) end
-function M.bindCollision(o)
+function M.bindCollision(o,row)
+    row=row or M.supportShot
     local collision=NativeActorCollision or dofile('THlib/native_actor_collision.lua')
-    collision.bindShot(o,M.supportShot.hx/2,M.supportShot.hy/2)
+    collision.bindShot(o,row.hx/2,row.hy/2)
 end
 function M.step(o) OriginalANM.step(o.reimu_vm,1) end
 function M.render(o)

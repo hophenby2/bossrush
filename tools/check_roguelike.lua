@@ -206,10 +206,14 @@ do
     toggle('cards','survival');check(not menuUI.ready(o),'三种卡片类型全部取消时不能开空局')
     toggle('cards','nonspell');toggle('cards','spell')
     local oldMenu,oldLast,oldMouse,oldBounds,oldKey,oldSetting=menu,GetLastKey,ext.mouse,sp.math.PointBoundCheck,KEY,setting
-    KEY={ENTER=13};setting={keys={shoot=90}}
+    KEY={ENTER=13,F1=112,Z=90};setting={keys={shoot=90}}
     menu=setmetatable({keyYes=function() return true end},{__index=function() return function() return false end end})
-    GetLastKey=function() return 0 end;o.pool_focus=1
-    menuUI.frame(o);check(o.pool_expanded,'射击键展开高级选项')
+    local confirmed=0;o.yes=function()confirmed=confirmed+1 end
+    GetLastKey=function() return KEY.Z end;o.pool_focus=1
+    menuUI.frame(o);check(not o.pool_expanded and confirmed==1,'Z确认开始，不能展开高级选项')
+    GetLastKey=function() return KEY.F1 end
+    menuUI.frame(o);check(o.pool_expanded and confirmed==1,'F1展开高级选项，不触发确认')
+    GetLastKey=function() return KEY.Z end
     local survivalIndex,survival=option('cards','survival')
     o.pool_focus=survivalIndex+1;menuUI.frame(o);check(o.pool_options.cards.survival,'射击键切换展开后的时符')
     menu.keyYes=function() return false end

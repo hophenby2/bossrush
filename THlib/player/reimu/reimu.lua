@@ -92,6 +92,8 @@ reimu_player.bullets = bullets
 local square = Class(player_bullet_straight)
 function square:init(x, y, v, a, dmg)
     player_bullet_straight.init(self, "reimu_bullet_red", x, y, v, a, dmg)
+    -- 直接采用风神录SHT主炮的18×48全尺寸，碰撞阶段保持轴对齐。
+    Style.bindCollision(self,mainShot)
 end
 function square:kill()
     New(bullets.square_ef, self.x, self.y, player_bullet_straight.GetEffectRotation(self))

@@ -39,6 +39,14 @@ local bubble=A.new(7,'etama',25)
 local bs=bubble.data.sprites[bubble.sprite]
 check(bubble.sprite==168 and bs[1]==1 and bs[4]==64 and bs[5]==64,
     '妖妖梦大玉取第二页局部sprite0，累计基址168')
+for color=0,3 do
+    bubble.sprite=168+color;A.draw(bubble,0,0,0)
+    local draw=draws[#draws];local a,b,c,d=unpack(draw.vertices)
+    check(a[1]==-32 and a[2]==32 and c[1]==32 and c[2]==-32,'大玉收紧UV不能缩小64×64几何尺寸')
+    check(a[4]==color*64+.5 and a[5]==.5 and c[4]==color*64+63.5 and c[5]==63.5,
+        '大玉UV必须限制在原图边缘像素中心，不能采到下方图标')
+end
+check(not ps.uv_inset,'大玉采样修正不能改变其他弹型')
 local bg0,bg1=A.new(7,'eff05',0),A.new(7,'eff05',1)
 check(bg0.sprite==0 and bg1.sprite==1 and bg0.data.sprites[0][1]==0 and bg1.data.sprites[1][1]==1,
     '妖梦符卡背景的两个同名sprite0属于两份纹理')

@@ -375,7 +375,8 @@ function N.emit(o)
                     if child.bind==o.id then
                         local e=spawn(run,child,true);e.controller=o.controller;e.cx,e.cy=x,y;e.life=o.p.life;e.direction=direction;e.out=o.p.out
                         if e.out==false then e.outside=200 end
-                        b.invincible=true;b.group=GROUP.INDES
+                        -- 原作仅把挂发射器的弹体设为UnRemoveable，敌机仍在EnemyPlaneList接受自机弹。
+                        if o.mode=='bullet' then b.invincible=true;b.group=GROUP.INDES end
                         if e.with_direction and o.mode=='bullet' then e.emit_angle=e.emit_angle+direction end
                         bind(e,b)
                         if e.with_direction and o.mode=='enemy' then e.emit_angle=e.emit_angle+direction end

@@ -45,6 +45,8 @@ function A.load(game, archive)
         s.tex=tex
         s.path='Resources/Original/'..game..'/'..archive..'_'..s[1]..'.png'
         s.texture_size=data.texture_sizes and data.texture_sizes[s[1]]
+        -- 妖妖梦大玉下方紧贴图标，采样限制到边缘像素中心，几何尺寸仍取原64×64。
+        if game==7 and archive=='etama' and id>=168 and id<=171 then s.uv_inset=.5 end
     end
     local ops=game==6 and op6 or ((game==7 or game==8) and op8 or game==11 and op11 or op95)
     for _,script in pairs(data.scripts) do
@@ -435,7 +437,7 @@ function A.draw_vm(v,x,y,angle,sx,sy,alpha,tint,override,rotation)
     if v.anchor==1 then px=px+s[4]*sx/2;py=py-s[5]*sy/2 end
     if v.anchor_x==1 then px=px+s[4]*sx/2 elseif v.anchor_x==2 then px=px-s[4]*sx/2 end
     if v.anchor_y==1 then py=py-s[5]*sy/2 elseif v.anchor_y==2 then py=py+s[5]*sy/2 end
-    if (v.u~=0 or v.v~=0 or override and override.clip) and RenderTexture then
+    if (s.uv_inset or v.u~=0 or v.v~=0 or override and override.clip) and RenderTexture then
         local tw,th=GetTextureSize(s.tex)
         if lstg.SetTextureSamplerState then lstg.SetTextureSamplerState(s.tex,'linear+wrap') end
         local co=Color(ca,cr,cg,cb)
@@ -446,6 +448,10 @@ function A.draw_vm(v,x,y,angle,sx,sy,alpha,tint,override,rotation)
         end
         local u,w=s[2]*s.uvx+v.u*tw,s[3]*s.uvy+v.v*th
         local uw,vh=s[4]*s.uvx,s[5]*s.uvy
+        if s.uv_inset then
+            local inset=s.uv_inset
+            u,w=u+inset,w+inset;uw,vh=uw-2*inset,vh-2*inset
+        end
         local points={corner(-s[4]*sx/2,s[5]*sy/2,u,w),
             corner(s[4]*sx/2,s[5]*sy/2,u+uw,w),corner(s[4]*sx/2,-s[5]*sy/2,u+uw,w+vh),
             corner(-s[4]*sx/2,-s[5]*sy/2,u,w+vh)}

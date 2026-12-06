@@ -41,10 +41,11 @@ player_class.findtarget(player);assert(player.target==left,'索敌选中了不�
 reimu_player.shoot(player)
 assert(#shots==6,'主炮或子机发弹数量改变')
 for i=1,2 do local o=shots[i]
-    assert(o.class==reimu_player.bullets.square and o.v==24 and o.rot==90 and o.dmg==1.5,'主炮间隔换算后的速度或伤害错误')
+    assert(o.class==reimu_player.bullets.square and o.v==24 and o.rot==90 and math.abs(o.dmg-1.8)<1e-8,'主炮间隔换算后的速度或伤害错误')
+    assert(o.a==9 and o.b==24 and o.rect==true,'主炮没有沿用TH10A的18×48判定')
 end
 for i=3,6 do local o=shots[i]
-    assert(o.class==reimu_player.bullets.needle and o.v==12 and o.dmg==.75,'子机间隔换算后的速度或伤害错误')
+    assert(o.class==reimu_player.bullets.needle and o.v==12 and math.abs(o.dmg-.9)<1e-8,'子机间隔换算后的速度或伤害错误')
     assert(o.a==8 and o.b==8 and o.rect==true,'普通诱导弹没有沿用TH10A的16×16判定')
     reimu_player.bullets.needle.frame(o)
     assert(o.target==left and o.rot>90 and o.vx<0,'子机未转向左侧目标')
@@ -60,7 +61,7 @@ reimu_player.shoot(player)
 assert(#shots==10,'高火力主炮、子机或追加诱导弹数量改变')
 for i=7,10 do
     local o=shots[i]
-    assert(o.class==reimu_player.bullets.trail and o.v==12 and o.dmg==.40625,'追加诱导弹间隔换算后的速度或伤害错误')
+    assert(o.class==reimu_player.bullets.trail and o.v==12 and math.abs(o.dmg-.4875)<1e-8,'追加诱导弹间隔换算后的速度或伤害错误')
     assert(o.reimu_vm.sprite==29,'追加诱导弹没有使用同一风神录A动画')
     assert(o.a==8 and o.b==8 and o.rect==true,'追加诱导弹没有沿用TH10A的16×16判定')
 end
@@ -69,7 +70,7 @@ local source=dofile('mod/GAME/original/players/10.lua').pl00a
 for _,power in ipairs({0,79,80,128})do for _,slow in ipairs({false,true})do for _,offset in ipairs({0,1,7,59})do
     shots={};lstg.var.man=power;player.__slow_flag=slow
     local rows=source.levels[slow and 10 or 5].shots
-    local expected={square={rows[1],2,60},needle={rows[3],4,36},trail={rows[3],4,power>=80 and 19.5 or 0}}
+    local expected={square={rows[1],2,72},needle={rows[3],4,43.2},trail={rows[3],4,power>=80 and 23.4 or 0}}
     local totals={square=0,needle=0,trail=0};local counts={square=0,needle=0,trail=0}
     for frame=offset,offset+59 do
         player.timer=frame;shots={};reimu_player.shoot(player)

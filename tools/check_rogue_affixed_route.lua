@@ -26,6 +26,7 @@ assert(loadstring(gate))() -- 使用正式New拦截器，普通实物掉落在�
 local filters=R.defaultFilters('affixed')
 check(not filters.rules.enhanced and not filters.stages.TH42,'默认无强化且排除Like Dreamer')
 check(not filters.rules.disable_tech,'科技树强化默认启用')
+check(not filters.rules.disable_tags and not R.copyFilters({rules={}},'affixed').rules.disable_tags,'旧设置与默认设置保持词条启用')
 local function keys(cards) local t={};for _,c in ipairs(cards)do t[#t+1]=c.key end;return table.concat(t,',') end
 for seed=1,25 do
     check(keys(R.drawStages(seed,filters))==keys(R.drawStages(seed,R.copyFilters(filters,'staged'))),'与挑战模式抽卡完全一致')
@@ -52,6 +53,34 @@ menu.toggle(view,assert(techIndex))
 check(R.savedFilters('affixed').rules.disable_tech and not R.savedFilters('staged').rules.disable_tech,'停用科技选项独立保存')
 menu.toggle(view,techIndex)
 check(not R.savedFilters('affixed').rules.disable_tech,'可重新启用科技强化')
+local tagIndex
+for i,entry in ipairs(menu.entries(view))do if entry.key=='disable_tags' then tagIndex=i end end
+menu.toggle(view,assert(tagIndex))
+check(R.savedFilters('affixed').rules.disable_tags and not R.savedFilters('staged').rules.disable_tags,'禁用tag选项独立保存')
+menu.fresh(view,'rogue_affixed');check(view.pool_options.rules.disable_tags,'重新进入准备界面保留禁用tag')
+menu.toggle(view,tagIndex)
+do
+    local oldKey,oldLast,oldMenu,oldSetting,oldMouse,oldBounds=KEY,GetLastKey,_G.menu,setting,ext.mouse,sp.math.PointBoundCheck
+    KEY={ENTER=13,Z=90,F1=112};setting={keys={shoot=90}}
+    _G.menu=setmetatable({},{__index=function()return function()return false end end})
+    ext.mouse={x=-100,y=-100,_wheel=0,isPress=function()return false end}
+    sp.math.PointBoundCheck=function()return false end
+    local key=0;GetLastKey=function()return key end
+    for _,mode in ipairs({'roguelike','roguelike2','rogue_affixed'})do
+        local confirmed=0;local o={fixed_player=true,timer=0,yes=function()confirmed=confirmed+1 end}
+        menu.fresh(o,mode)
+        key=KEY.F1;menu.frame(o);check(o.pool_expanded and confirmed==0,'F1展开且不触发确认')
+        key=KEY.Z;menu.frame(o);check(o.pool_expanded and confirmed==1,'Z在标题焦点确认开始，不开合面板')
+        local index,entry
+        for i,row in ipairs(menu.entries(o))do if row.key=='auto_bomb' then index,entry=i,row end end
+        local before=o.pool_options.rules.auto_bomb;o.pool_focus=assert(index)+1
+        menu.frame(o);check(o.pool_options.rules.auto_bomb~=before,'Z确认切换当前高级选项')
+        menu.toggle(o,index)
+        key=KEY.F1;menu.frame(o);check(not o.pool_expanded and confirmed==1,'F1从选项焦点关闭面板')
+        key=KEY.Z;menu.frame(o);check(not o.pool_expanded and confirmed==2,'折叠时Z仍确认开始')
+    end
+    KEY,GetLastKey,_G.menu,setting,ext.mouse,sp.math.PointBoundCheck=oldKey,oldLast,oldMenu,oldSetting,oldMouse,oldBounds
+end
 local workIndex
 for i,entry in ipairs(menu.entries(view))do if entry.group=='stages' and entry.key=='TH31' then workIndex=i end end
 menu.toggle(view,assert(workIndex))
