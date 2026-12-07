@@ -1,6 +1,6 @@
 -- 原创试验关：由连续发射和弹龄差生成结构，不添加题材装饰。
 -- 单位为游戏逻辑坐标、60 Hz帧；所有角度使用弧度。
-local M={VERSION=5,TITLE='原创符卡试验场'}
+local M={VERSION=6,TITLE='原创符卡试验场'}
 local sin,cos,sqrt,pi=math.sin,math.cos,math.sqrt,math.pi
 local tau,rad=2*pi,pi/180
 local function clamp(v,a,b) return math.max(a,math.min(b,v)) end
@@ -23,6 +23,10 @@ M.catalog={
     {name='海渊「礁隙回流」',theme=6,cycle=288,batch=2},
     {name='鲸歌「深水中的回声」',theme=6,cycle=360,batch=2},
     {name='海雪「沉向无光之处」',theme=6,cycle=300,batch=2},
+    {name='熔岩「地底的赤色脉搏」',theme=7,cycle=336,batch=3},
+    {name='焰火「散入长夜的余烬」',theme=7,cycle=336,batch=3},
+    {name='浮冰「缓慢合拢的航道」',theme=8,cycle=336,batch=3},
+    {name='冰海「冰面下的游鱼」',theme=8,cycle=336,batch=3},
 }
 M.themes={
     {name='宇宙',colors={6,4}},
@@ -31,21 +35,45 @@ M.themes={
     {name='植物与菌丝',colors={10,4}},
     {name='风雨',colors={8,16}},
     {name='海渊',colors={8,6}},
+    {name='火与余烬',colors={14,2,16}},
+    {name='冰海',colors={8,6,16}},
 }
 -- 保留原卡索引与历史ID；新批次另设连打，题材入口由目录生成。
 function M.chapters()
     local all={}
-    local fresh={}
+    local fresh,second={},{}
     local out={{key='math:all',title='连打全部'..#M.catalog..'张',level=100,math_cards=all},
-        {key='math:batch:2',title='新作 · 风雨与海渊（6张）',level=100,math_cards=fresh}}
+        {key='math:batch:3',title='新作 · 火与冰海（4张）',level=100,math_cards=fresh},
+        {key='math:batch:2',title='第二批 · 风雨与海渊（6张）',level=100,math_cards=second}}
     for i in ipairs(M.catalog) do all[#all+1]=i end
-    for i,card in ipairs(M.catalog) do if card.batch==2 then fresh[#fresh+1]=i end end
+    for i,card in ipairs(M.catalog) do
+        if card.batch==3 then fresh[#fresh+1]=i elseif card.batch==2 then second[#second+1]=i end
+    end
     for theme,entry in ipairs(M.themes) do
         local cards={}
         for i,card in ipairs(M.catalog) do if card.theme==theme then cards[#cards+1]=i end end
         out[#out+1]={key='math:theme:'..theme,title=entry.name,level=100,math_cards=cards}
     end
     return out
+end
+-- 原贴图的纹素尺寸及原登记判定半轴；第三批按同一个scale缩放显示与判定。
+local profiles={
+    ball_huge={64,13.5,13.5},ball_big={32,8,8},ball_mid_c={16,4,4},ball_small={16,2,2},
+    star_big={32,5.5,5.5},star_small={16,3,3},ellipse={32,4.5,4.5},
+    grain_a={16,2.5,2.5},grain_b={16,2.5,2.5},
+}
+function M.appearance(b)
+    local style=b.style or 'grain_a'
+    if not b.sized then
+        -- 前两批保留旧显示、判定及图层，避免改变其录像行为。
+        local round=style=='ball_small' or style=='star_small'
+        return {scale=style=='star_small' and .7 or .8,a=1.8,b=round and 1.8 or 1.25,margin=24,layer=0}
+    end
+    local p=assert(profiles[style],'未登记的原创弹型：'..style)
+    local scale=b.scale or 1
+    assert(scale>0 and scale<=1.5,'原创弹体缩放越界')
+    return {scale=scale,a=p[2]*scale,b=p[3]*scale,diameter=p[1]*scale,
+        margin=math.max(24,math.ceil(p[1]*scale/2)),layer=p[1]*scale*.0001}
 end
 function M.new(index)
     assert(M.catalog[index],'未知数学符卡：'..tostring(index))
@@ -59,7 +87,11 @@ end
 -- 第三个返回值为碰撞是否激活；第四个返回值为模型是否已结束该弹体。
 function M.sample(b,t)
     local a=math.max(0,t-b.born)
-    if b.kind=='gust' then
+    if b.kind=='magma' or b.kind=='shell' or b.kind=='spark' then
+        return b.x+b.vx*a,b.y+b.vy*a+.5*b.gravity*a*a,true,b.retire~=nil and t>=b.retire
+    elseif b.kind=='shoal' then
+        return b.x+b.drift*a+22*(sin(b.phase+.025*a)-sin(b.phase)),b.y-1.55*a,true,false
+    elseif b.kind=='gust' then
         -- 同一阵风具有共同时间相位；源点的出生相位仍留在弹列中。
         local sway=b.sway*(sin(b.phase+b.omega*a)-sin(b.phase))
         return b.x+b.vx*a+sway,b.y+b.vy*a,true,false
@@ -93,8 +125,11 @@ local function fire(s,emit,x,y,vx,vy,color,extra)
     local b=extra or {}
     b.kind=b.kind or 'line';b.born=s.t
     b.x,b.y,b.vx,b.vy=x,y,vx,vy;b.color=color or 1
+    if M.catalog[s.index].batch==3 then b.sized=true end
     s.spawned=s.spawned+1
-    if b.kind=='branch' then s.pending[#s.pending+1]=b end
+    if b.kind=='branch' or b.kind=='magma' or b.kind=='shell' or b.kind=='shoal' and b.head then
+        s.pending[#s.pending+1]=b
+    end
     emit(b)
     return b
 end
@@ -126,6 +161,42 @@ local function branches(s,emit)
         end
     end
 end
+local function companions(s,emit)
+    local waiting=s.pending;s.pending={}
+    for _,b in ipairs(waiting) do
+        if not b.dead then
+            local age=s.t-b.born
+            if b.kind=='magma' and age==(b.generation==0 and 72 or 54) then
+                local x,y=M.sample(b,s.t)
+                local vx,vy=b.vx,b.vy+b.gravity*age
+                local v=sqrt(vx*vx+vy*vy);local nx,ny=-vy/v,vx/v
+                b.retire=s.t
+                local generation=b.generation+1
+                for q=-1,1 do
+                    fire(s,emit,x,y,vx+.42*q*nx,vy+.42*q*ny,generation==1 and 2 or 3,
+                        {kind=generation==1 and 'magma' or 'spark',gravity=b.gravity,
+                         style=generation==1 and 'ball_big' or 'grain_a',scale=generation==1 and 1.44/sqrt(3) or .96,
+                         generation=generation,family=b.family,ray=q})
+                end
+            elseif b.kind=='shell' and age==45 then
+                local x,y=M.sample(b,s.t);b.retire=s.t
+                for ray=0,9 do for layer=0,2 do
+                    local a=tau*ray/10+b.phase
+                    local v=1.15*(1-.28*layer)
+                    fire(s,emit,x,y,.12*sin(b.phase)+v*cos(a),-.70+v*sin(a),layer+1,
+                        {kind='spark',gravity=-.0075,style=({'star_big','star_small','grain_a'})[layer+1],
+                         scale=({.85,.75,.65})[layer+1],family=b.family,ray=ray,layer=layer})
+                end end
+            elseif b.kind=='shoal' and b.head and age%8==0 and age<=40 then
+                local segment=age/8
+                fire(s,emit,b.x,b.y,b.vx,b.vy,segment==1 and 2 or 3,
+                    {kind='shoal',drift=b.drift,phase=b.phase,family=b.family,segment=segment,
+                     style=segment==1 and 'ball_mid_c' or 'grain_b',scale=({.95,.85,.72,.59,.46})[segment]})
+                if age<40 then s.pending[#s.pending+1]=b end
+            else s.pending[#s.pending+1]=b end
+        end
+    end
+end
 function M.step(s,px,py,emit)
     s.t=s.t+1
     local t=s.t;local id=s.index
@@ -133,6 +204,7 @@ function M.step(s,px,py,emit)
     local c,wave=t%cycle,math.floor(t/cycle)
     s.cycle_time,s.wave=c,wave
     if id==12 then branches(s,emit) end
+    if id==19 or id==20 or id==22 then companions(s,emit) end
     if id==1 then
         -- 36拍，每6帧推进6°；三臂各三条细流、三档速度。
         if c<216 and c%6==0 then
@@ -350,6 +422,64 @@ function M.step(s,px,py,emit)
                 fire(s,emit,29*j+11*sin(phase),182+12*sin(2*phase),.08*cos(wave*pi/2),-.55,1,
                     {kind='marine_snow',style='ball_small',phase=phase,shot=c/6,ray=j})
             end
+        end
+    elseif id==19 then
+        -- 熔核→三块熔片→九粒飞灰。每次分解保留母弹瞬时速度的均值。
+        if c<=144 and c%48==0 then
+            local k=c/48
+            for j=0,3 do
+                local a=(-123+22*j+6*sin(wave*pi/2+k*pi/3))*rad
+                polar(s,emit,30*sin(wave*pi/2),148,1.15+.08*k,a,1,
+                    {kind='magma',gravity=-.004,style='ball_huge',scale=.72,
+                     generation=0,family=t*4+j})
+            end
+        end
+        if c<216 and c%12==0 then
+            for j=-4,4 do
+                polar(s,emit,0,154,1.55,(-90+13*j+5*sin(c*pi/108))*rad,3,
+                    {style='grain_b',scale=.65,ash=true})
+            end
+        end
+    elseif id==20 then
+        -- 上升的烟火弹在45弹龄绽开；大星领头、小星与米弹以相同比例速度跟随。
+        if c<=180 and c%30==0 then
+            local k=c/30;local phase=(17*k+23*wave)*rad
+            fire(s,emit,96*sin(k*pi/3+wave*pi/2),80,.12*sin(phase),1.1,1,
+                {kind='shell',gravity=-.004,style='ball_big',scale=.85,phase=phase,family=t})
+        end
+    elseif id==21 then
+        -- 大浮冰慢行，碎冰穿过其间；外侧浮冰更大更慢，航道宽度随行次漂移。
+        if c<=200 and c%40==0 then
+            local k=c/40;local phase=k*pi/3+wave*pi/2
+            local offset=10*sin(phase);local drift=.18*cos(phase)
+            for j=-2,2 do
+                fire(s,emit,72*j+offset,184,drift,-1.08-.09*(2-math.abs(j)),1,
+                    {style='ball_huge',scale=.62+.06*math.abs(j),family=k,ray=j,role='floe'})
+            end
+            for j=-2,1 do
+                fire(s,emit,72*(j+.5)+offset,190,drift,-1.8,2,
+                    {style='ball_mid_c',scale=.95,family=k,ray=j,role='chip'})
+                for _,side in ipairs({-1,1}) do
+                    fire(s,emit,72*(j+.5)+offset+side*10,190,drift+side*.045,-2.05,3,
+                        {style='grain_b',scale=.65,family=k,ray=j,role='snow'})
+                end
+            end
+        end
+    elseif id==22 then
+        -- 鱼首、颈部与细尾逐次进入同一路径，延迟相同、体积依次收细。
+        if c<=224 and c%32==0 then
+            for j=-1,1 do
+                local phase=.025*t+j*pi/3
+                local drift=.10*sin(wave*pi/2)
+                fire(s,emit,120*j,176,drift+.55*cos(phase),-1.55,1,
+                    {kind='shoal',style='ellipse',scale=.9,head=true,phase=phase,drift=drift,family=t*3+j})
+            end
+        end
+        if c<240 and c%30==0 then
+            for j=-2,1 do for layer=0,1 do
+                fire(s,emit,72*(j+.5),184,.16*sin(c*pi/120),-1.0-.18*layer,2,
+                    {style='ball_small',scale=.7+.15*layer,bubble=true})
+            end end
         end
     end
 end

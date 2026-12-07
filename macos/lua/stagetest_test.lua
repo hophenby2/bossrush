@@ -4,9 +4,19 @@ function T.install()
     local frame,render=FrameFunc,RenderFunc
     local model=dofile('mod/GAME/stagetest_patterns.lua')
     local total=#model.catalog
-    local onlyNew=os.getenv('BOSSRUSH_STAGE_BATCH')=='new'
-    local first=onlyNew and 13 or 1
-    local caseCount=total-first+1
+    local requested=os.getenv('BOSSRUSH_STAGE_BATCH')
+    local batch=requested=='new' and 3 or tonumber(requested)
+    assert(batch==nil or batch==2 or batch==3,'未知原创批次')
+    local selected={}
+    for i,card in ipairs(model.catalog) do
+        if not batch or card.batch==batch then selected[#selected+1]=i end
+    end
+    local first,last=selected[1],selected[#selected]
+    local caseCount=#selected
+    local themeCount=0
+    for _,card in ipairs(model.catalog) do
+        if card.theme==model.catalog[first].theme then themeCount=themeCount+1 end
+    end
     local title=model.TITLE
     local menuTitle=title..' · 选择关卡'
     local phase,age='boot',0
@@ -21,7 +31,7 @@ function T.install()
         return o
     end
     local captures,results,second={},{},{}
-    local shotAt={210,236,220,260,280,224,300,230,280,220,260,250,240,240,250,240,230,260}
+    local shotAt={210,236,220,260,280,224,300,230,280,220,260,250,240,240,250,240,230,260,180,250,260,240}
     SaveSpellCardData=function()end
     ext.Debugging=function()end
     GetLastKey=function()return KEY.NULL end
@@ -69,13 +79,13 @@ function T.install()
                 local root=menus[menuTitle]
                 assert(#root.text==#model.chapters()+1,'关卡练习目录不完整')
                 pending='snapshot/math-stage-practice-menu.png'
-                local themeName=model.themes[onlyNew and 5 or 1].name
+                local themeName=model.themes[model.catalog[first].theme].name
                 for i,text in ipairs(root.text) do if text==themeName then root.func[i]();phase='theme-player';break end end
                 assert(phase=='theme-player','没有找到题材入口');break
             elseif phase=='theme-player' and menus['选择练习机体'] and not menus['选择练习机体'].locked then
                 menus['选择练习机体'].func[1]();phase='theme-run'
             elseif phase=='theme-run' and scene.stage_name==StageTest.stageName and scene.math_context and scene.math_context.state.t>=60 then
-                assert(scene.math_context.state.index==first and #lstg.var.math_stage_cards==3 and lstg.var.math_stage_cards[3]==first+2,'题材选择未生效')
+                assert(scene.math_context.state.index==first and #lstg.var.math_stage_cards==themeCount,'题材选择未生效')
                 assert(lstg.var.practice_player:match('^project:'),'没有使用项目机体')
                 assert(lstg.var.power==400 and scene.math_boss.maxhp==500,'满火力或500HP未生效')
                 previous=scene.math_context;stage.group.ReturnToTitle(false,0);phase='boot-all'
@@ -85,7 +95,9 @@ function T.install()
             elseif phase=='stage-grid-all' and stageView and not stageView.locked then
                 stageChoice();phase='stage-all'
             elseif phase=='stage-all' and menus[menuTitle] and not menus[menuTitle].locked then
-                menus[menuTitle].func[onlyNew and 2 or 1]();phase='all-player'
+                local key=batch and 'math:batch:'..batch or 'math:all'
+                for i,chapter in ipairs(model.chapters()) do if chapter.key==key then menus[menuTitle].func[i]();phase='all-player';break end end
+                assert(phase=='all-player','未找到批次菜单')
             elseif phase=='all-player' and menus['选择练习机体'] and not menus['选择练习机体'].locked then
                 menus['选择练习机体'].func[1]();phase='all'
             elseif phase=='all' and scene.stage_name==StageTest.stageName then
@@ -97,14 +109,26 @@ function T.install()
                     if state.t>=shotAt[index] and not captures[index] then
                         assert(state.spawned>0,'未发弹：'..index)
                         local count=0
+                        local styles,minDiameter,maxDiameter={},math.huge,0
                         for b in pairs(ctx.live) do
                             assert(IsValid(b) and b.class==StageTest.bullet and b.vx==0 and b.vy==0,'弹体重复积分或无效引用')
                             assert(b.group==GROUP.ENEMY_BULLET,'普通Bomb不能清除弹体')
                             count=count+1
+                            if index>=19 then
+                                local p=model.appearance(b.math_spec)
+                                assert(math.abs(b.hscale-p.scale)<.00001 and math.abs(b.a-p.a)<.00001 and math.abs(b.b-p.b)<.00001,'显示与判定缩放不匹配')
+                                assert(math.abs(b.layer-LAYER.ENEMY_BULLET-p.layer)<.0001,'尺寸图层未生效')
+                                styles[b.math_spec.style]=(styles[b.math_spec.style] or 0)+1
+                                minDiameter=math.min(minDiameter,p.diameter);maxDiameter=math.max(maxDiameter,p.diameter)
+                            end
+                        end
+                        if index>=19 then
+                            local n=0;for _ in pairs(styles) do n=n+1 end
+                            assert(n>=3 and maxDiameter/minDiameter>2,'未显示混合弹型与尺寸层次')
                         end
                         assert(count>0,'屏内没有数学弹体：'..index)
                         captures[index]=true
-                        results[#results+1]={index=index,frame=state.t,spawned=state.spawned,live=count}
+                        results[#results+1]={index=index,frame=state.t,spawned=state.spawned,live=count,styles=styles,min_diameter=index>=19 and minDiameter or false,max_diameter=maxDiameter}
                         pending=('snapshot/math-stage-%02d.png'):format(index);break
                     end
                     if state.t>=520 and not second[index] then
@@ -112,14 +136,14 @@ function T.install()
                         pending=('snapshot/math-stage-overlap-%02d.png'):format(index);break
                     end
                     if state.t>=900 then
-                        if index==total then stage.Restart();phase='restart'
+                        if index==last then stage.Restart();phase='restart'
                         else scene.math_boss.hp=0 end
                     end
                 end
             elseif phase=='restart' and scene.stage_name==StageTest.stageName then
                 local ctx=scene.math_context
                 if ctx and ctx~=previous and ctx.state.t>=30 then
-                    assert(ctx.state.index==first and lstg.var.math_stage_cards[caseCount]==total,'连打重试没有保留选择')
+                    assert(ctx.state.index==first and lstg.var.math_stage_cards[caseCount]==last,'连打重试没有保留选择')
                     clean(previous);previous=ctx
                     stage.group.ReturnToTitle(false,0);phase='boot-spell'
                 end
@@ -130,7 +154,7 @@ function T.install()
                 for i,title in ipairs(spellView.difficulty) do if title==model.TITLE then tab=i;break end end
                 assert(tab and #spellView.spells[tab]==total,'符卡练习目录不完整')
                 spellView:adddiffpos(tab-spellView.diffpos,1)
-                spellView.pos=total
+                spellView.pos=last
                 pending='snapshot/math-spell-practice-menu.png'
                 phase='spell-choose';break
             elseif phase=='spell-choose' then
@@ -139,15 +163,15 @@ function T.install()
                 menus['选择练习机体'].func[1]();phase='spell-run'
             elseif phase=='spell-run' and scene.stage_name=='Spell Practice@Spell Practice' and scene.math_context and scene.math_context.state.t>=100 then
                 local ctx=scene.math_context
-                assert(scene.level==100 and ctx.state.index==total and #lstg.var.math_stage_cards==1,'单卡练习选卡不匹配')
-                assert(lstg.var.math_stage_cards[1]==total and lstg.var.cheat and lstg.var.power==400,'单卡状态未准备')
+                assert(scene.level==100 and ctx.state.index==last and #lstg.var.math_stage_cards==1,'单卡练习选卡不匹配')
+                assert(lstg.var.math_stage_cards[1]==last and lstg.var.cheat and lstg.var.power==400,'单卡状态未准备')
                 assert(IsValid(scene.math_background),'单卡背景未准备')
                 assert(GameContent.supportsRecord({stageName=scene.stage_name,stageExtendInfo=Serialize(lstg.var)}),'单卡录像标记不支持')
                 previous=ctx;stage.Restart();phase='spell-restart'
             elseif phase=='spell-restart' and scene.stage_name=='Spell Practice@Spell Practice' then
                 local ctx=scene.math_context
                 if ctx and ctx~=previous and ctx.state.t>=80 then
-                    clean(previous);assert(ctx.state.index==total,'单卡重试丢失选择')
+                    clean(previous);assert(ctx.state.index==last,'单卡重试丢失选择')
                     previous=ctx;scene.math_boss.hp=0;phase='spell-clear'
                 end
             elseif phase=='spell-clear' and lstg.tmpvar.pause_menu_text and lstg.tmpvar.pause_menu_text[1]=='重新开始'
@@ -158,7 +182,7 @@ function T.install()
                 clean(previous);assert(#results==caseCount,'没有覆盖所选批次')
                 return finish()
             end
-            assert(age<26000,'数学试验关超时：'..phase)
+            assert(age<34000,'数学试验关超时：'..phase)
             if quit then return true end
         end
     end

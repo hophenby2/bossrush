@@ -9,7 +9,7 @@ local function batch(id,frames,px,py)
     end
     return shots,s
 end
-local counts={972,1024,1620,648,720,768,1440,192,864,1296,1296,1008,684,378,756,501,384,390}
+local counts={972,1024,1620,648,720,768,1440,192,864,1296,1296,1008,684,378,756,501,384,390,370,217,102,208}
 for id=1,#M.catalog do
     local shots,state=batch(id)
     assert(#shots==counts[id],'一轮发数不符：'..id..' / '..#shots)
@@ -23,6 +23,70 @@ for id=1,#M.catalog do
         end
     end
     assert(state.spawned==#shots)
+end
+-- 新批次弹型、尺寸与判定同步变化；每卡至少三种原贴图，并确实具有大小层次。
+for id=19,22 do
+    local shots=batch(id);local styles={};local n,minD,maxD=0,math.huge,0
+    for _,b in ipairs(shots) do
+        assert(b.sized)
+        if not styles[b.style] then styles[b.style]=true;n=n+1 end
+        local p=M.appearance(b)
+        assert(p.a>0 and p.b>0 and p.a<=p.diameter/2 and p.margin>=p.diameter/2)
+        minD=math.min(minD,p.diameter);maxD=math.max(maxD,p.diameter)
+    end
+    assert(n>=3 and maxD/minD>2,'缺少实际弹型/尺度层次：'..id)
+end
+-- 熔核分解的子块以母弹瞬时位置为起点；速度均值与名义贴图总面积保留。
+do
+    local shots=batch(19);local root=shots[1];local children={}
+    for _,b in ipairs(shots) do
+        if b.family==root.family and b.generation==1 then children[#children+1]=b end
+    end
+    assert(#children==3)
+    local x,y=M.sample(root,72);local vx,vy,area=0,0,0
+    for _,b in ipairs(children) do
+        near(b.x,x);near(b.y,y);near(b.born,72)
+        vx=vx+b.vx/3;vy=vy+b.vy/3;area=area+M.appearance(b).diameter^2
+    end
+    near(vx,root.vx);near(vy,root.vy+root.gravity*72)
+    near(area,M.appearance(root).diameter^2)
+    for _,id in ipairs({19,20}) do
+        local state=M.new(id);local parents=0
+        for _=1,M.catalog[id].cycle do
+            M.step(state,0,-176,function(b) b.dead=true;parents=parents+1 end)
+        end
+        near(state.spawned,id==19 and 178 or 7,'消弹后生成延迟子弹')
+        assert(#state.pending==0)
+    end
+end
+-- 焰火大星、小星和米弹共享重力，每条细尾相对移动中心共线。
+do
+    local shots=batch(20);local group={}
+    for _,b in ipairs(shots) do if b.kind=='spark' and b.family==0 and b.ray==0 then group[#group+1]=b end end
+    assert(#group==3)
+    local t=160;local a=t-group[1].born
+    local cx=group[1].x+.12*math.sin(0)*a
+    local cy=group[1].y-.7*a-.00375*a*a
+    local x,y=M.sample(group[1],t)
+    for _,b in ipairs(group) do
+        local nx,ny=M.sample(b,t)
+        near((nx-cx)*(y-cy)-(ny-cy)*(x-cx),0)
+    end
+end
+-- 鱼首与各段细尾沿同一路径依次通过；逐段缩小，而非同时画一条鱼形。
+do
+    local shots=batch(22);local group={}
+    for _,b in ipairs(shots) do if b.family==-1 then group[#group+1]=b end end
+    assert(#group==6)
+    table.sort(group,function(a,b) return a.born<b.born end)
+    local x,y=M.sample(group[1],120)
+    local diameter=math.huge
+    for _,b in ipairs(group) do
+        local xx,yy=M.sample(b,120+b.born)
+        near(x,xx);near(y,yy)
+        local nextD=M.appearance(b).diameter
+        assert(nextD<diameter);diameter=nextD
+    end
 end
 -- 归燕从同一点飞出，两翼分别保持等间距直线；不同速度层不靠预描轮廓定位。
 do
@@ -174,7 +238,8 @@ for id=1,#M.catalog do
         local start=t-t%M.catalog[id].cycle
         for i=#live,1,-1 do
             local b=live[i];local x,y,_,done=M.sample(b,t)
-            if done or x< -216 or x>216 or y< -248 or y>248 then
+            local margin=M.appearance(b).margin
+            if done or x< -192-margin or x>192+margin or y< -224-margin or y>224+margin then
                 b.dead=true;table.remove(live,i)
             elseif t-b.born>=12 and x>=-192 and x<=192 and y>=-224 and y<=224 then
                 visible=visible+1
@@ -190,17 +255,17 @@ for id=1,#M.catalog do
     end
     assert(peak<2500,'对象数量超出构图预算：'..id)
     if id>=13 then assert(peak<900,'新批次对象规模过大：'..id) end
-    assert(lower/samples>25,'下半场长期缺少弹幕：'..id)
+    assert(lower/samples>(id>=19 and 8 or 25),'下半场长期缺少弹幕：'..id)
     assert(overlap,'新旧波没有实际交叠：'..id)
     print(('卡%02d 屏内均值%.0f 下半场均值%.0f 对象峰值%d'):format(id,total/samples,lower/samples,peak))
 end
 local P=dofile('mod/original_practice.lua');local C=dofile('mod/content.lua')
 assert(P.canStart('stagetest@MathTest',false) and P.allowed(100))
 local chapters=P.chapters(100)
-assert(#chapters==8 and #chapters[1].math_cards==18 and #chapters[2].math_cards==6)
-for i=3,8 do
-    assert(#chapters[i].math_cards==3)
-    for _,id in ipairs(chapters[i].math_cards) do assert(M.catalog[id].theme==i-2) end
+assert(#chapters==11 and #chapters[1].math_cards==22 and #chapters[2].math_cards==4 and #chapters[3].math_cards==6)
+for i=4,11 do
+    assert(#chapters[i].math_cards==(i>=10 and 2 or 3))
+    for _,id in ipairs(chapters[i].math_cards) do assert(M.catalog[id].theme==i-3) end
 end
 assert(not C.levels[100] and #C.stages==12)
 DeSerialize=function(v)return v end
@@ -217,4 +282,8 @@ record.stageExtendInfo.__math_stage_version=3;assert(not C.supportsRecord(record
 record.stageExtendInfo.__math_stage_version=4;record.stageExtendInfo.math_stage_cards={18}
 record.stageExtendInfo.sc_group={100,18};assert(not C.supportsRecord(record))
 record.stageExtendInfo.__math_stage_version=M.VERSION;assert(C.supportsRecord(record))
+record.stageExtendInfo.__math_stage_version=5;assert(C.supportsRecord(record))
+record.stageExtendInfo.sc_group={100,22};record.stageExtendInfo.math_stage_cards={22}
+assert(not C.supportsRecord(record));record.stageExtendInfo.__math_stage_version=M.VERSION
+assert(C.supportsRecord(record))
 print('stagetest：节拍、会聚、等面积、共线、平移圆、六重对称、释放/分叉连续性、消弹与长期叠波通过')

@@ -21,11 +21,12 @@ function MathBullet:init(context,spec)
     self.math_context,self.math_spec=context,spec
     self.bound=false;self.navi=false;self.auto_rotate=false;self._follow_motion=false
     self.vx,self.vy=0,0
-    self.hscale,self.vscale=spec.style=='star_small' and .7 or .8,spec.style=='star_small' and .7 or .8
-    if spec.style=='ball_small' or spec.style=='star_small' then self.a,self.b=1.8,1.8
-    else self.a,self.b=1.8,1.25 end
+    local appearance=Model.appearance(spec)
+    self.hscale,self.vscale=appearance.scale,appearance.scale
+    self.a,self.b=appearance.a,appearance.b
+    self.math_appearance=appearance
     self.rect=false
-    self.layer=LAYER.ENEMY_BULLET
+    self.layer=LAYER.ENEMY_BULLET+appearance.layer
     context.live[self]=true
     MathBullet.update(self)
 end
@@ -46,7 +47,8 @@ function MathBullet:update()
     self.vx,self.vy=0,0
     self.colli=active and t-spec.born>=12
     self._a=math.min(255,100+13*(t-spec.born))
-    if x< -216 or x>216 or y< -248 or y>248 then
+    local margin=self.math_appearance.margin
+    if x< -192-margin or x>192+margin or y< -224-margin or y>224+margin then
         spec.dead=true;context.live[self]=nil;object.RawDel(self)
     end
 end

@@ -15,8 +15,9 @@ function C.supportsRecord(record)
     if mathStage or mathSpell then
         local cards=v.math_stage_cards
         local model=dofile('mod/GAME/stagetest_patterns.lua')
-        -- 第一批玩法未变，继续接受其v4录像；新批次使用v5及扩展后的目录。
-        local limit=v.__math_stage_version==model.VERSION and #model.catalog or v.__math_stage_version==4 and 12 or 0
+        -- 前两批的显示、判定和运动未变，继续接受其v4/v5录像。
+        local limit=v.__math_stage_version==model.VERSION and #model.catalog
+            or v.__math_stage_version==5 and 18 or v.__math_stage_version==4 and 12 or 0
         if native or limit==0 or type(cards)~='table' or #cards<1 or #cards>limit then return false end
         for _,id in ipairs(cards) do
             if type(id)~='number' or id%1~=0 or id<1 or id>limit then return false end
