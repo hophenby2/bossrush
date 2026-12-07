@@ -1,0 +1,62 @@
+{
+  "version": "V2.2-host-reimu",
+  "status": "frozen_before_holdout",
+  "frozen_at_utc": "2026-12-07T13:15:10.372700+00:00",
+  "parameters": {
+    "player_radius": 0,
+    "y": -176,
+    "x_step": 0.5,
+    "speed": 4.5,
+    "horizon": 120,
+    "reaction": 12,
+    "decision": 12,
+    "comfort": 3,
+    "timing_error": 3,
+    "reading_span": 28,
+    "kinetic_range": 16,
+    "kinetic_weight": 1.5,
+    "precision_span": 12,
+    "sustained_window": 120
+  },
+  "geometry_support": [
+    0,
+    2,
+    3
+  ],
+  "cadence_mode": "relative_velocity_at_nearest_surface",
+  "aggregation": "逐帧R乘局部压力；同时报告均值及120帧滑动均值P90",
+  "training_seeds": [
+    20260916,
+    11111
+  ],
+  "holdout_seed": 424242,
+  "reference_keys": [
+    2900048,
+    3300015,
+    3300002,
+    3300013,
+    3300001
+  ],
+  "holdout_keys": [
+    2900023,
+    2900080,
+    3000003,
+    3200053,
+    3200062,
+    3200081
+  ],
+  "selection": "物理值按当前通用灵梦源代码与采样帧状态确定；0.5网格精确表示4.5移速。U尺度28、操作权重1.5和其余解释权重保留基线，不按卡名顺序拟合。",
+  "controller": "当前项目通用灵梦；不是各作品的原生机体",
+  "controller_evidence": {
+    "source": "THlib/player/reimu/reimu.lua:37",
+    "source_sha256": "15729d50a0c8d5817be125ed547330ac69903584fc618713b1090b18343f33ef",
+    "A": 0,
+    "B": 0,
+    "hspeed": 4.5,
+    "lspeed_default": 2,
+    "sampled_frame_states_A_B": "reference five cards all A=B=0"
+  },
+  "scope": "固定板底条件下的局部压力；仍允许每帧任意有限位移，尚不等于真实按键时序或通关概率",
+  "model_code_sha256": "e9957f4b47684db9eaca1428113aa575017323f68f82d2d075d94485564fae8c",
+  "validation_note": "激光锚点与自机沿轴平移均不计假扫速；粒子用完整相对速度，长光用相对法向速度。冻结数值实现与物理参数后，新增424242作最终独立验证。"
+}

@@ -78,7 +78,7 @@ def save(rows, args, hashes):
 
 
 def main():
-    raise SystemExit('旧轨迹不能用于本轮评分；新几何采样及47项专项验收尚未完成，保持原参数并暂停评分。')
+    raise SystemExit('旧几何评分入口已停用；完整采样已验收。指定0/2/3形状条目的校准请使用calibrate_complete.py，不能把其余新几何圆化送入旧模型。')
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run-dir',required=True,type=Path)
     parser.add_argument('--output',required=True,type=Path)

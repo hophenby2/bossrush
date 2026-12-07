@@ -1,0 +1,17 @@
+{
+  "parameters_sha256_before": "efd6ac5473eee5bae1b46a21f6adbce73a224424adbeaf451c499894de6ad2f3",
+  "parameters_sha256_after": "efd6ac5473eee5bae1b46a21f6adbce73a224424adbeaf451c499894de6ad2f3",
+  "model_code_sha256_before": "e9957f4b47684db9eaca1428113aa575017323f68f82d2d075d94485564fae8c",
+  "model_code_sha256_after": "e9957f4b47684db9eaca1428113aa575017323f68f82d2d075d94485564fae8c",
+  "unchanged": true,
+  "seed": 424242,
+  "cards": [
+    2900048,
+    3300015,
+    3300002,
+    3300013,
+    3300001
+  ],
+  "full_lifecycle": true,
+  "parameter_basis": "source and measured player A/B, not fitted to holdout scores"
+}
