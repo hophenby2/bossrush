@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from functools import lru_cache
 import gzip
 import hashlib
 import json
@@ -14,11 +15,10 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
-from matplotlib.collections import PatchCollection
 from matplotlib.lines import Line2D
-from matplotlib.patches import Circle, PathPatch, Rectangle
-from matplotlib.path import Path as PlotPath
+from matplotlib.patches import Circle, Rectangle
 import numpy as np
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'docs/bullet-math'
@@ -29,13 +29,23 @@ SOURCES = [
     'mod/GAME/ports/theis/EISlib/bullet/bullet2.lua',
     'THlib/bullet/bullet.lua', 'THlib/bullet/visual_match.lua',
 ]
-BLUE, ORANGE, GREY, PINK = '#2369ad', '#d97025', '#a9b2bc', '#b52c6b'
+BLUE, ORANGE, GREEN, GREY, PINK = '#2020e0', '#efae20', '#1dcf90', '#b8b8b8', '#b52c6b'
+GRAIN_ATLAS = 'THlib/bullet/img/v3_10/bullet2.png'
+GRAIN_SLOTS = {BLUE:5, ORANGE:14, GREEN:9, GREY:15}
+GRAIN_SOURCE = {
+    'atlas': GRAIN_ATLAS,
+    'registration': 'THlib/bullet/bulletStyle.lua:200',
+    'name': 'grain_a', 'first_cell_xywh':[160,0,16,16],
+    'row_step':16, 'color_slots':{'blue':5,'orange':14,'green':9,'gray':15},
+    'game_units_per_texel':1, 'center':[8,8],
+    'rotation':'atan2(dy,dx)，贴图原长轴沿+x；两端对称，不另加指向标记',
+}
 CONFIG = {
     'alice': ('春之京人偶 · 两个相邻拍次的平移圆', (790, 920), [(BLUE, '同拍同分支 A'), (ORANGE, '下一拍同分支 B')]),
     'hina': ('键山雏关底二非 · 同一子机的连续三拍', (280, 400), [(BLUE, '选中三拍：4.0'), (ORANGE, '选中三拍：2.75')]),
     'vampire': ('吸血鬼幻想 · 一列小玉怎样折成墙', (350, 540), [(BLUE, '首波同一初始弹列'), (ORANGE, '自机32范围内的小玉')]),
     'apollo': ('阿波罗13 · 两对近似平行的内圈弹', (560, 590), [(BLUE, '左侧一对'), (ORANGE, '右侧一对')]),
-    'rising': ('Rising Game · 仅本体三条枪', (670, 840), [(BLUE, '邻近的一拍大玉'), (ORANGE, '邻近的一拍中玉'), ('#168570', '邻近的一拍粒弹')]),
+    'rising': ('Rising Game · 仅本体三条枪', (670, 840), [(BLUE, '邻近的一拍大玉'), (ORANGE, '邻近的一拍中玉'), (GREEN, '邻近的一拍粒弹')]),
     'water': ('大水魔法 · 一列环弹与一簇七颗锥形弹', (450, 650), [(BLUE, '同拍四档速度'), (ORANGE, '同拍同锥七颗')]),
 }
 SCOPE = {'alice':'第三段', 'hina':'子机弹', 'vampire':'小玉',
@@ -224,25 +234,51 @@ def configure_font():
 
 def field_axes(ax, window):
     ax.set(xlim=window[:2], ylim=window[2:], aspect='equal', xlabel='游戏 x', ylabel='游戏 y')
-    ax.set_facecolor('#fafbfc')
-    ax.grid(color='#e1e5ea', linewidth=.6, zorder=0)
+    ax.set_facecolor('#191c22')
+    ax.grid(color='#30353e', linewidth=.6, zorder=0)
     if window == (-192, 192, -224, 224):
         ax.set_xticks([-192, -96, 0, 96, 192])
         ax.set_yticks([-224, -112, 0, 112, 224])
 
 
-def rice_patch(p, core=False):
-    # 米弹的前端尖、后端圆。尖端与白色亮芯都朝实测位移的正方向，避免椭圆的180度歧义。
-    vertices=np.array([[-4,0],[-4,-1.7],[-.8,-1.8],[4.5,0],[-.8,1.8],[-4,1.7],[-4,0]])
-    codes=[PlotPath.MOVETO,PlotPath.CURVE4,PlotPath.CURVE4,PlotPath.CURVE4,
-           PlotPath.CURVE4,PlotPath.CURVE4,PlotPath.CURVE4]
-    if core:
-        vertices=vertices*np.array([.6,.38])+np.array([.8,0])
-    if p[11]==10:
-        vertices*=1.18
-    a=angle(p);rotation=np.array([[math.cos(a),-math.sin(a)],[math.sin(a),math.cos(a)]])
-    vertices=vertices@rotation.T+np.array(p[2:4])
-    return PathPatch(PlotPath(vertices,codes))
+@lru_cache(maxsize=16)
+def grain_cell(slot):
+    # 与LoadImageGroup('grain_a', ..., 160,0,16,16,1,16,...)完全相同的裁切。
+    # 直接读取原RGBA像素和原调色行，不重绘轮廓或替换亮芯。
+    with Image.open(ROOT/GRAIN_ATLAS) as atlas:
+        y=16*(slot-1)
+        return atlas.convert('RGBA').crop((160,y,176,y+16))
+
+
+@lru_cache(maxsize=4096)
+def rotated_grain(slot, pixels_per_unit, degrees, opacity):
+    side=16*pixels_per_unit
+    sprite=grain_cell(slot).resize((side,side),Image.Resampling.BILINEAR)
+    sprite=sprite.rotate(degrees,resample=Image.Resampling.BICUBIC,expand=True)
+    if opacity<255:
+        sprite.putalpha(sprite.getchannel('A').point(lambda a:round(a*opacity/255)))
+    return sprite
+
+
+def draw_grains(ax, points, selected, window, close):
+    # 在坐标画布上按原16×16尺寸放置贴图；旋转使用实测位移，与游戏Render角度一致。
+    ppu=8 if close else 4
+    left,right,bottom,top=window
+    canvas=Image.new('RGBA',(round((right-left)*ppu),round((top-bottom)*ppu)),(0,0,0,0))
+    # 只将关键弹提到标注层；没有轨迹、箭头或判定框。
+    visible=[p for p in points if in_field(p) and left-16<=p[2]<=right+16 and bottom-16<=p[3]<=top+16]
+    visible.sort(key=lambda p:(p[0] in selected,bool(p[10])))
+    for p in visible:
+        moving=p[4] is not False and math.hypot(p[4],p[5])>.001
+        degrees=math.degrees(angle(p)) if moving else p[8]
+        important=p[0] in selected
+        opacity=(255 if important else 110) if p[10] and moving else (100 if important else 55)
+        slot=GRAIN_SLOTS[selected.get(p[0],GREY)]
+        sprite=rotated_grain(slot,ppu,round(degrees%360,6),opacity)
+        x=round((p[2]-left)*ppu-sprite.width/2)
+        y=round((top-p[3])*ppu-sprite.height/2)
+        canvas.alpha_composite(sprite,(x,y))
+    ax.imshow(canvas,extent=(left,right,bottom,top),origin='upper',interpolation='bilinear',zorder=2)
 
 
 def draw_cloud(ax, case, snap, birth, groups, close=False):
@@ -250,32 +286,9 @@ def draw_cloud(ax, case, snap, birth, groups, close=False):
     window = bounds(case['station']) if close else (-192, 192, -224, 224)
     field_axes(ax, window)
     points = [p for p in snap['points'] if included(key, p)]
-    palette = (BLUE,ORANGE,'#168570')
+    palette = (BLUE,ORANGE,GREEN)
     selected = {i:palette[n] for n,g in enumerate(groups) for i in g['ids']}
-    # 所有运动弹用相同的方向米弹表示；不再叠速度箭头、轨迹线或判定框。
-    for is_active in (False, True):
-        subset = [p for p in points if bool(p[10]) == is_active and in_field(p)]
-        if not subset:
-            continue
-        moving = [p for p in subset if p[4] is not False and math.hypot(p[4],p[5])>.001]
-        still = [p for p in subset if p not in moving]
-        for important in (False,True):
-            rice = [p for p in moving if (p[0] in selected)==important]
-            if not rice:
-                continue
-            colors = [selected.get(p[0],GREY) for p in rice]
-            collection = PatchCollection([rice_patch(p) for p in rice],facecolors=colors if is_active else 'none',edgecolors=colors,
-                                         linewidths=.4,alpha=(1 if important else .62) if is_active else .28,
-                                         zorder=4 if important else 2)
-            ax.add_collection(collection)
-            if is_active:
-                core = PatchCollection([rice_patch(p,core=True) for p in rice],facecolors='white',edgecolors='none',
-                                       alpha=.85,zorder=5 if important else 3)
-                ax.add_collection(core)
-        if still:
-            xy = np.array([p[2:4] for p in still]);colors=[selected.get(p[0],GREY) for p in still]
-            ax.scatter(xy[:,0],xy[:,1],s=9 if close else 5,c=colors if is_active else 'none',edgecolors=colors,
-                       linewidths=.5,alpha=.6,zorder=2)
+    draw_grains(ax,points,selected,window,close)
     sx, sy = case['station']
     ax.add_patch(Circle((sx, sy), 32, fill=False, edgecolor=PINK, ls=(0, (4, 3)), lw=.9, alpha=.65, zorder=4))
     ax.scatter([sx], [sy], marker='D', s=55 if close else 34, c=PINK, edgecolors='white', linewidths=.8, zorder=6)
@@ -283,7 +296,7 @@ def draw_cloud(ax, case, snap, birth, groups, close=False):
         left, right, bottom, top = bounds(case['station'])
         ax.add_patch(Rectangle((left, bottom), right-left, top-bottom, fill=False, edgecolor=PINK, lw=1, zorder=5))
         if snap['boss']:
-            ax.scatter(*snap['boss'], marker='*', s=65, c='#3d4651', zorder=4)
+            ax.scatter(*snap['boss'], marker='*', s=65, c='#e0e3e8', zorder=4)
         # 同拍同分支14颗：直接在实测点集上验证平移圆，不重建理想弹幕。
         if key == 'alice':
           for n,g in enumerate(groups):
@@ -292,7 +305,7 @@ def draw_cloud(ax, case, snap, birth, groups, close=False):
                 xy = np.array([p[2:4] for p in packet]);center = xy.mean(axis=0)
                 radius = np.linalg.norm(xy-center, axis=1)
                 ax.add_patch(Circle(center,radius.mean(),fill=False,color=palette[n],ls='--',lw=.7,zorder=1))
-                ax.text(center[0],center[1]+58,f'{"AB"[n]}：14颗 · R=48',ha='center',color=palette[n],fontsize=9)
+                ax.text(center[0],center[1]+58,f'{"AB"[n]}：14颗 · R=48',ha='center',color='#8888ff' if n==0 else palette[n],fontsize=9)
     if close and key=='apollo':
         for n,g in enumerate(groups):
             byid={p[0]:p for p in points}
@@ -300,7 +313,7 @@ def draw_cloud(ax, case, snap, birth, groups, close=False):
                 if i not in byid:continue
                 p=byid[i]
                 if window[0]<p[2]<window[1] and window[2]<p[3]<window[3]:
-                    ax.text(p[2]+2,p[3]+3,f'{"左右"[n]}{m+1}',color=palette[n],fontsize=9,zorder=6)
+                    ax.text(p[2]+2,p[3]+5,f'{"左右"[n]}{m+1}',color='#8888ff' if n==0 else palette[n],fontsize=9,zorder=6)
     return stats(case, snap, birth)
 
 
@@ -316,8 +329,7 @@ def draw_case(case):
     fig.suptitle(title, fontsize=19, y=.978)
     handles = [Line2D([], [], marker='o', color=c, lw=0, label=l, markersize=5) for c, l in legend]
     handles += [Line2D([], [], marker='o', color=GREY, lw=0, label='其他弹', markersize=5),
-                Line2D([], [], marker='D', color=PINK, lw=0, label='自机参考位置', markersize=5),
-                Line2D([], [], marker='o', markerfacecolor='none', color='#78838f', lw=0, label='空心：判定未开启', markersize=5)]
+                Line2D([], [], marker='D', color=PINK, lw=0, label='自机参考位置', markersize=5)]
     fig.legend(handles=handles, loc='upper center', bbox_to_anchor=(.5, .955), ncol=len(handles), frameon=False, fontsize=9)
     results = []
     for col, t in enumerate(times):
@@ -344,8 +356,8 @@ def draw_case(case):
     ax.legend(loc='upper left', frameon=False, ncol=2, fontsize=9)
     ax.grid(color='#e1e5ea', lw=.6)
     fig.text(.5, .028,
-             '米弹长轴朝向实测速度；静止弹为圆点，判定未开启为空心。普通弹淡灰，仅标记有共同来源或局部关键的子弹。\n'
-             '坐标与弹数取自运行时；米弹符号用于显示方向。粉色虚线圆半径32，方框对应88×88近景。',
+             '直接使用项目 grain_a 原贴图及原色号，长轴沿实测速度方向；静止或判定未开启的弹降低透明度。\n'
+             '坐标与弹数取自运行时，贴图按16×16游戏坐标绘制。粉色虚线圆半径32，方框对应88×88近景。',
              ha='center', va='bottom', fontsize=9, color='#4b5563', linespacing=1.7)
     path = OUT / 'figures' / f'{key}.png'
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -387,8 +399,8 @@ def draw_case(case):
         detail.subplots_adjust(left=.14,right=.95,bottom=.15,top=.88)
         draw_cloud(ax,case,snapshots[t],birth,relations[t],close=True)
         label='两对近似平行弹' if key=='apollo' else '同一簇七颗粒弹'
-        detail.suptitle(f'{label} · T={t}\n米弹尖端指向速度，粉色为自机',fontsize=14,y=.97)
-        detail.text(.5,.035,'彩色标记对应同一组ID；淡灰保留周围实际弹幕。\n坐标与弹数为运行时实测，米弹符号用于显示方向。',ha='center',fontsize=10)
+        detail.suptitle(f'{label} · T={t}\ngrain_a 原贴图按速度方向旋转，粉色为自机',fontsize=14,y=.97)
+        detail.text(.5,.035,'彩色标记对应同一组ID；灰色保留周围实际弹幕。\n直接裁切项目 grain_a 贴图，原比例、原色号。',ha='center',fontsize=10)
         detail.savefig(OUT/'figures'/f'{key}-detail.png',dpi=170)
         plt.close(detail)
     return {'key':key, 'title':title, 'station':case['station'], 'snapshots':results, 'measurements':measured,
@@ -417,6 +429,8 @@ def main():
     validate(data);configure_font()
     summaries = [draw_case(case) for case in data['cases']]
     (OUT / 'figure-metrics.json').write_text(json.dumps(summaries, ensure_ascii=False, indent=2)+'\n')
+    (OUT / 'sprite-source.json').write_text(json.dumps({**GRAIN_SOURCE,
+        'atlas_sha256':hashlib.sha256((ROOT/GRAIN_ATLAS).read_bytes()).hexdigest()},ensure_ascii=False,indent=2)+'\n')
     for row in summaries:
         print(row['key'], row['snapshots'])
 

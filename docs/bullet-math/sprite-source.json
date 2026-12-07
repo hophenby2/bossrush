@@ -1,0 +1,25 @@
+{
+  "atlas": "THlib/bullet/img/v3_10/bullet2.png",
+  "registration": "THlib/bullet/bulletStyle.lua:200",
+  "name": "grain_a",
+  "first_cell_xywh": [
+    160,
+    0,
+    16,
+    16
+  ],
+  "row_step": 16,
+  "color_slots": {
+    "blue": 5,
+    "orange": 14,
+    "green": 9,
+    "gray": 15
+  },
+  "game_units_per_texel": 1,
+  "center": [
+    8,
+    8
+  ],
+  "rotation": "atan2(dy,dx)，贴图原长轴沿+x；两端对称，不另加指向标记",
+  "atlas_sha256": "dd171066b3d86ecdc16671dc40cc53bca2d128ce9cdedd692c3983206d7bbf06"
+}
