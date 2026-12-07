@@ -12,7 +12,7 @@ local P={stages={
     {code='TH41',level=39,title='祈华梦原作'},
     {code='TH42',level=40,title='Like Dreamer'},
     {code='TH43',level=41,title='栖霞园原作'},
-    {code='stagetest',level=100,title='数学符卡试验场',stageName='stagetest@MathTest'},
+    {code='stagetest',level=100,title='原创符卡试验场',stageName='stagetest@MathTest'},
 }}
 -- 练习目录包含原创试验关；原作路线与随机卡池仍由各自目录控制。
 function P.allowed(level)

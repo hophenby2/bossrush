@@ -161,7 +161,7 @@ function S.start(indices,machine)
         selected[#selected+1]=i
     end
     assert(#selected>0,'至少选择一张数学符卡')
-    assert(#selected<=#S.catalog,'一次最多选择12张数学符卡')
+    assert(#selected<=#S.catalog,'选择的符卡数超过目录总数')
     local key=machine or 'project:'..assert(player_list[1])[2]
     lstg.var.math_stage_cards=selected
     lstg.var.__math_stage_version=S.version
@@ -170,7 +170,7 @@ end
 local sg=stage.group
 sg.New('menu',{},'MathTest',true,1)
 local scene=sg.AddStage('MathTest',S.stageName,true)
-scene.level=S.level;scene.displayname='数学符卡试验场'
+scene.level=S.level;scene.displayname=Model.TITLE
 stage_selects[S.level]={id=S.level,title=scene.displayname,pulse=0,stage=scene,unlock_way=function() return true end}
 function scene:init()
     self:Option(nil,'TH07_1')

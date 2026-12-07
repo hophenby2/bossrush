@@ -112,7 +112,7 @@ check(snapshot.name=='Spell Practice@Spell Practice','永夜篇练习入口')
 state.var.sc_group={41,1}
 group.PracticeStart('Spell Practice@Spell Practice',true)
 check(snapshot.name=='Spell Practice@Spell Practice','栖霞园练习入口')
-local expected={137,105,85,129,80,121,91,123,90,117,111,#TH43.units(),12}
+local expected={137,105,85,129,80,121,91,123,90,117,111,#TH43.units(),#StageTest.catalog}
 for i,entry in ipairs(catalog.stages) do
     local units=entry.level==100 and catalog.cards(100) or F.units(entry.level)
     check(#units==expected[i],'原作条目覆盖数：'..entry.code)
@@ -147,7 +147,7 @@ ui={version='test',menu={}}
 dofile('THlib/UI/menu.lua')
 stage_selects={}
 for level=1,41 do stage_selects[level]={id=level,title='旧关卡'} end
-stage_selects[100]={id=100,title='数学符卡试验场'}
+stage_selects[100]={id=100,title=StageTest.model.TITLE}
 local menu={pos=35}
 stage_select.fresh(menu)
 check(menu.stage_count==13 and menu.pos==13,'关卡练习包含全部移植作品并夹住旧游标')
@@ -157,7 +157,7 @@ local spellMenu={}
 KeyCodeToName=function() return {} end
 sc_pr_menu.TweakCard(spellMenu,false,false)
 -- 汇总页按练习候选计数，排除空过渡、低难度分支和祈华梦占位阶段。
-check(#spellMenu.spells==14 and #spellMenu.spells[14]==1294,'符卡练习包含全部作品和汇总页')
+check(#spellMenu.spells==14 and #spellMenu.spells[14]==1282+#StageTest.catalog,'符卡练习包含全部作品和汇总页')
 for tab,entry in ipairs(catalog.stages) do
     local rows=spellMenu.spells[tab]
     for i,row in ipairs(rows) do
