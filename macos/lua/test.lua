@@ -2,6 +2,7 @@
 local T={}
 function T.install()
     local mode=os.getenv('BOSSRUSH_MAC_TEST')
+    if mode=='math-report' then return dofile('macos/math_report_export.lua').install() end
     if mode=='math-stage' then return dofile('macos/stagetest_test.lua').install() end
     if mode=='boss-feedback' then return dofile('macos/boss_feedback_test.lua').install() end
     if mode=='atlas-usage' then return dofile('macos/atlas_usage_test.lua').install() end
