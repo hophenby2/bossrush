@@ -1,0 +1,25 @@
+{
+  "version": "V2.1",
+  "status": "withdrawn_pending_complete_capture",
+  "description": "修复旧离线等待偏差后，以当前Mac原生五卡五种子校准；只调整源点散布折算尺度",
+  "parameters": {
+    "player_radius": 0.75,
+    "y": -176,
+    "x_step": 2,
+    "speed": 4,
+    "horizon": 120,
+    "reaction": 12,
+    "decision": 12,
+    "comfort": 3,
+    "timing_error": 3,
+    "reading_span": 112,
+    "kinetic_range": 16,
+    "kinetic_weight": 1.5
+  },
+  "training_seeds": [20260916, 11111, 98765, 31415, 777],
+  "validation_seeds": [13579, 97531, 112358],
+  "reference_order": [391, 3607, 3601, 3606, 3600],
+  "reference_policy": "前四张中央微避；神德全宽择位",
+  "selection": "检验reading_span=28/40/56/80/112/160/224/320，选择相邻中位数比均至少1.15的最小值；1.15仅为工程区分阈值，不是实测人类难度比",
+  "scope": "板底局部持续避弹压力；沿用V2几何近似；不包含击破时长、射击位置、学习成本或二维完整路线"
+}

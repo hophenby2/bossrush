@@ -1,0 +1,2854 @@
+{
+  "schema": 1,
+  "state": "full_sampled_unscored",
+  "fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19",
+  "note": "先修复并完成169项专项验收，再补齐全目录；1219项自然结束与原始流独立审计全部通过。21个源脚本过渡/演出条目单列；原691项旧指纹经限定变更和逐文件哈希兼容证明复用，原始值与指纹不改写。未计分、未调参。",
+  "rows": [
+    {
+      "key": 3000089,
+      "level": 30,
+      "index": 89,
+      "id": 3983,
+      "name": "红魔乡EX关底9非",
+      "status": "no_active_geometry",
+      "expectation": "transition",
+      "repair": "逐帧观测自然结束，并以源窗口确认过渡段；不补弹、不计零分",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th32.lua",
+        "THlib/bullet/original_collision.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "当前独立练习在sub59尾部H.erase结束，先于持续发弹；这是过渡条目，不能代表跨卡继承弹场。",
+      "native_validation": {
+        "key": 3000089,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 91,
+        "active_records": 91,
+        "active_roles": {
+          "2": 91
+        },
+        "first_active_bullet": null,
+        "last_active_bullet": null,
+        "frames": 92,
+        "last_frame": 91,
+        "host_frames": 91,
+        "source_ticks": 0
+      },
+      "scoring_status": "transition_or_visual_excluded",
+      "source_hashes": {
+        "mod/GAME/th32.lua": "1200aeecb44472cec8e1ee6f79f9d96da8707de31ad2b17839238a0fc17d74ed",
+        "THlib/bullet/original_collision.lua": "104959ceba7bf4c4285a55606f43db9485c44ee594ba07468f264f26f15327ed",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3000095,
+      "level": 30,
+      "index": 95,
+      "id": 4003,
+      "name": "红魔乡2道中后半",
+      "status": "no_active_geometry",
+      "expectation": "attack",
+      "repair": "完整自然生命周期与源控制器核对，禁止只凭结束标志验收",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th32.lua",
+        "THlib/bullet/original_collision.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "必须出现已激活攻击弹或光束；仅有敌机身体、未激活对象或正常退出均不算通过。",
+      "native_validation": {
+        "key": 3000095,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 207888,
+        "active_records": 191733,
+        "active_roles": {
+          "2": 36696,
+          "0": 155037
+        },
+        "first_active_bullet": 2183,
+        "last_active_bullet": 3396,
+        "frames": 3397,
+        "last_frame": 3396,
+        "host_frames": 3396,
+        "source_ticks": 0
+      },
+      "scoring_status": "not_scored",
+      "source_hashes": {
+        "mod/GAME/th32.lua": "1200aeecb44472cec8e1ee6f79f9d96da8707de31ad2b17839238a0fc17d74ed",
+        "THlib/bullet/original_collision.lua": "104959ceba7bf4c4285a55606f43db9485c44ee594ba07468f264f26f15327ed",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3000103,
+      "level": 30,
+      "index": 103,
+      "id": 4011,
+      "name": "红魔乡6道中后半",
+      "status": "no_active_geometry",
+      "expectation": "transition",
+      "repair": "逐帧观测自然结束，并以源窗口确认过渡段；不补弹、不计零分",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th32.lua",
+        "THlib/bullet/original_collision.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "源窗口为入场/过渡或SetBossItems等状态指令；原生专项必须完整走到自然结束，确认没有激活弹体。",
+      "native_validation": {
+        "key": 3000103,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 601,
+        "active_records": 0,
+        "active_roles": {},
+        "first_active_bullet": null,
+        "last_active_bullet": null,
+        "frames": 602,
+        "last_frame": 601,
+        "host_frames": 601,
+        "source_ticks": 0
+      },
+      "scoring_status": "transition_or_visual_excluded",
+      "source_hashes": {
+        "mod/GAME/th32.lua": "1200aeecb44472cec8e1ee6f79f9d96da8707de31ad2b17839238a0fc17d74ed",
+        "THlib/bullet/original_collision.lua": "104959ceba7bf4c4285a55606f43db9485c44ee594ba07468f264f26f15327ed",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3200018,
+      "level": 32,
+      "index": 18,
+      "id": 3440,
+      "name": "紫奥义「弹幕结界」",
+      "status": "no_active_geometry",
+      "expectation": "attack",
+      "repair": "去除永久无敌；保留脚本读取的自机状态自然变化",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th34_visual.lua",
+        "mod/GAME/th34.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "必须出现已激活攻击弹或光束；仅有敌机身体、未激活对象或正常退出均不算通过。",
+      "native_validation": {
+        "key": 3200018,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 1426367,
+        "active_records": 1382761,
+        "active_roles": {
+          "0": 1382641,
+          "2": 120
+        },
+        "first_active_bullet": 411,
+        "last_active_bullet": 4442,
+        "frames": 4443,
+        "last_frame": 4442,
+        "host_frames": 4442,
+        "source_ticks": 0
+      },
+      "scoring_status": "not_scored",
+      "source_hashes": {
+        "mod/GAME/th34_visual.lua": "5d70f3e4eccedb001ec4ca751ded316aa9ecbb9be00b3e29cee445dfb8b81d26",
+        "mod/GAME/th34.lua": "b35f43074b59a0114aa7012789e7caff10b1043ae5357f2f490facd4c5b01810",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3500003,
+      "level": 35,
+      "index": 3,
+      "id": 37002,
+      "name": "幕华祭春雪1道中#2",
+      "status": "no_active_geometry",
+      "expectation": "transition",
+      "repair": "逐帧观测自然结束，并以源窗口确认过渡段；不补弹、不计零分",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th37.lua",
+        "mod/GAME/th37/runtime.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "源窗口为入场/过渡或SetBossItems等状态指令；原生专项必须完整走到自然结束，确认没有激活弹体。",
+      "native_validation": {
+        "key": 3500003,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 42,
+        "active_records": 0,
+        "active_roles": {},
+        "first_active_bullet": null,
+        "last_active_bullet": null,
+        "frames": 43,
+        "last_frame": 42,
+        "host_frames": 42,
+        "source_ticks": 0
+      },
+      "scoring_status": "transition_or_visual_excluded",
+      "source_hashes": {
+        "mod/GAME/th37.lua": "19d471a1e88e940bfd86a9a0a53452e2c36d77adf210299c156083f778a0e4e9",
+        "mod/GAME/th37/runtime.lua": "b5ba530e0bcc2bc43c60cf531c4c4c2a0b169b22fd106a8b8da804010e39a837",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3500009,
+      "level": 35,
+      "index": 9,
+      "id": 37008,
+      "name": "幕华祭春雪1道中#3",
+      "status": "no_active_geometry",
+      "expectation": "transition",
+      "repair": "逐帧观测自然结束，并以源窗口确认过渡段；不补弹、不计零分",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th37.lua",
+        "mod/GAME/th37/runtime.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "源窗口为入场/过渡或SetBossItems等状态指令；原生专项必须完整走到自然结束，确认没有激活弹体。",
+      "native_validation": {
+        "key": 3500009,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 122,
+        "active_records": 0,
+        "active_roles": {},
+        "first_active_bullet": null,
+        "last_active_bullet": null,
+        "frames": 123,
+        "last_frame": 122,
+        "host_frames": 122,
+        "source_ticks": 0
+      },
+      "scoring_status": "transition_or_visual_excluded",
+      "source_hashes": {
+        "mod/GAME/th37.lua": "19d471a1e88e940bfd86a9a0a53452e2c36d77adf210299c156083f778a0e4e9",
+        "mod/GAME/th37/runtime.lua": "b5ba530e0bcc2bc43c60cf531c4c4c2a0b169b22fd106a8b8da804010e39a837",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3500019,
+      "level": 35,
+      "index": 19,
+      "id": 37018,
+      "name": "幕华祭春雪2道中#3",
+      "status": "no_active_geometry",
+      "expectation": "transition",
+      "repair": "逐帧观测自然结束，并以源窗口确认过渡段；不补弹、不计零分",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th37.lua",
+        "mod/GAME/th37/runtime.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "源窗口为入场/过渡或SetBossItems等状态指令；原生专项必须完整走到自然结束，确认没有激活弹体。",
+      "native_validation": {
+        "key": 3500019,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 122,
+        "active_records": 0,
+        "active_roles": {},
+        "first_active_bullet": null,
+        "last_active_bullet": null,
+        "frames": 123,
+        "last_frame": 122,
+        "host_frames": 122,
+        "source_ticks": 0
+      },
+      "scoring_status": "transition_or_visual_excluded",
+      "source_hashes": {
+        "mod/GAME/th37.lua": "19d471a1e88e940bfd86a9a0a53452e2c36d77adf210299c156083f778a0e4e9",
+        "mod/GAME/th37/runtime.lua": "b5ba530e0bcc2bc43c60cf531c4c4c2a0b169b22fd106a8b8da804010e39a837",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3500028,
+      "level": 35,
+      "index": 28,
+      "id": 37027,
+      "name": "幕华祭春雪3道中后半",
+      "status": "no_active_geometry",
+      "expectation": "transition",
+      "repair": "逐帧观测自然结束，并以源窗口确认过渡段；不补弹、不计零分",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th37.lua",
+        "mod/GAME/th37/runtime.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "源窗口为入场/过渡或SetBossItems等状态指令；原生专项必须完整走到自然结束，确认没有激活弹体。",
+      "native_validation": {
+        "key": 3500028,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 122,
+        "active_records": 0,
+        "active_roles": {},
+        "first_active_bullet": null,
+        "last_active_bullet": null,
+        "frames": 123,
+        "last_frame": 122,
+        "host_frames": 122,
+        "source_ticks": 0
+      },
+      "scoring_status": "transition_or_visual_excluded",
+      "source_hashes": {
+        "mod/GAME/th37.lua": "19d471a1e88e940bfd86a9a0a53452e2c36d77adf210299c156083f778a0e4e9",
+        "mod/GAME/th37/runtime.lua": "b5ba530e0bcc2bc43c60cf531c4c4c2a0b169b22fd106a8b8da804010e39a837",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3500041,
+      "level": 35,
+      "index": 41,
+      "id": 37040,
+      "name": "幕华祭春雪4道中#4",
+      "status": "no_active_geometry",
+      "expectation": "transition",
+      "repair": "逐帧观测自然结束，并以源窗口确认过渡段；不补弹、不计零分",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th37.lua",
+        "mod/GAME/th37/runtime.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "源窗口为入场/过渡或SetBossItems等状态指令；原生专项必须完整走到自然结束，确认没有激活弹体。",
+      "native_validation": {
+        "key": 3500041,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 182,
+        "active_records": 0,
+        "active_roles": {},
+        "first_active_bullet": null,
+        "last_active_bullet": null,
+        "frames": 183,
+        "last_frame": 182,
+        "host_frames": 182,
+        "source_ticks": 0
+      },
+      "scoring_status": "transition_or_visual_excluded",
+      "source_hashes": {
+        "mod/GAME/th37.lua": "19d471a1e88e940bfd86a9a0a53452e2c36d77adf210299c156083f778a0e4e9",
+        "mod/GAME/th37/runtime.lua": "b5ba530e0bcc2bc43c60cf531c4c4c2a0b169b22fd106a8b8da804010e39a837",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3500044,
+      "level": 35,
+      "index": 44,
+      "id": 37043,
+      "name": "幕华祭春雪5道中#2",
+      "status": "no_active_geometry",
+      "expectation": "transition",
+      "repair": "逐帧观测自然结束，并以源窗口确认过渡段；不补弹、不计零分",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th37.lua",
+        "mod/GAME/th37/runtime.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "源窗口为入场/过渡或SetBossItems等状态指令；原生专项必须完整走到自然结束，确认没有激活弹体。",
+      "native_validation": {
+        "key": 3500044,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 42,
+        "active_records": 0,
+        "active_roles": {},
+        "first_active_bullet": null,
+        "last_active_bullet": null,
+        "frames": 43,
+        "last_frame": 42,
+        "host_frames": 42,
+        "source_ticks": 0
+      },
+      "scoring_status": "transition_or_visual_excluded",
+      "source_hashes": {
+        "mod/GAME/th37.lua": "19d471a1e88e940bfd86a9a0a53452e2c36d77adf210299c156083f778a0e4e9",
+        "mod/GAME/th37/runtime.lua": "b5ba530e0bcc2bc43c60cf531c4c4c2a0b169b22fd106a8b8da804010e39a837",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3500052,
+      "level": 35,
+      "index": 52,
+      "id": 37051,
+      "name": "幕华祭春雪5道中#3",
+      "status": "no_active_geometry",
+      "expectation": "transition",
+      "repair": "逐帧观测自然结束，并以源窗口确认过渡段；不补弹、不计零分",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th37.lua",
+        "mod/GAME/th37/runtime.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "源窗口为入场/过渡或SetBossItems等状态指令；原生专项必须完整走到自然结束，确认没有激活弹体。",
+      "native_validation": {
+        "key": 3500052,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 182,
+        "active_records": 0,
+        "active_roles": {},
+        "first_active_bullet": null,
+        "last_active_bullet": null,
+        "frames": 183,
+        "last_frame": 182,
+        "host_frames": 182,
+        "source_ticks": 0
+      },
+      "scoring_status": "transition_or_visual_excluded",
+      "source_hashes": {
+        "mod/GAME/th37.lua": "19d471a1e88e940bfd86a9a0a53452e2c36d77adf210299c156083f778a0e4e9",
+        "mod/GAME/th37/runtime.lua": "b5ba530e0bcc2bc43c60cf531c4c4c2a0b169b22fd106a8b8da804010e39a837",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3500069,
+      "level": 35,
+      "index": 69,
+      "id": 37068,
+      "name": "幕华祭春雪6道中#4",
+      "status": "no_active_geometry",
+      "expectation": "transition",
+      "repair": "逐帧观测自然结束，并以源窗口确认过渡段；不补弹、不计零分",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th37.lua",
+        "mod/GAME/th37/runtime.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "源窗口为入场/过渡或SetBossItems等状态指令；原生专项必须完整走到自然结束，确认没有激活弹体。",
+      "native_validation": {
+        "key": 3500069,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 182,
+        "active_records": 0,
+        "active_roles": {},
+        "first_active_bullet": null,
+        "last_active_bullet": null,
+        "frames": 183,
+        "last_frame": 182,
+        "host_frames": 182,
+        "source_ticks": 0
+      },
+      "scoring_status": "transition_or_visual_excluded",
+      "source_hashes": {
+        "mod/GAME/th37.lua": "19d471a1e88e940bfd86a9a0a53452e2c36d77adf210299c156083f778a0e4e9",
+        "mod/GAME/th37/runtime.lua": "b5ba530e0bcc2bc43c60cf531c4c4c2a0b169b22fd106a8b8da804010e39a837",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3500095,
+      "level": 35,
+      "index": 95,
+      "id": 37094,
+      "name": "幕华祭春雪EX道中#4",
+      "status": "no_active_geometry",
+      "expectation": "transition",
+      "repair": "逐帧观测自然结束，并以源窗口确认过渡段；不补弹、不计零分",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th37.lua",
+        "mod/GAME/th37/runtime.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "源窗口为入场/过渡或SetBossItems等状态指令；原生专项必须完整走到自然结束，确认没有激活弹体。",
+      "native_validation": {
+        "key": 3500095,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 182,
+        "active_records": 0,
+        "active_roles": {},
+        "first_active_bullet": null,
+        "last_active_bullet": null,
+        "frames": 183,
+        "last_frame": 182,
+        "host_frames": 182,
+        "source_ticks": 0
+      },
+      "scoring_status": "transition_or_visual_excluded",
+      "source_hashes": {
+        "mod/GAME/th37.lua": "19d471a1e88e940bfd86a9a0a53452e2c36d77adf210299c156083f778a0e4e9",
+        "mod/GAME/th37/runtime.lua": "b5ba530e0bcc2bc43c60cf531c4c4c2a0b169b22fd106a8b8da804010e39a837",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3500100,
+      "level": 35,
+      "index": 100,
+      "id": 37099,
+      "name": "幕华祭春雪PH道中#3",
+      "status": "no_active_geometry",
+      "expectation": "transition",
+      "repair": "逐帧观测自然结束，并以源窗口确认过渡段；不补弹、不计零分",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th37.lua",
+        "mod/GAME/th37/runtime.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "源窗口为入场/过渡或SetBossItems等状态指令；原生专项必须完整走到自然结束，确认没有激活弹体。",
+      "native_validation": {
+        "key": 3500100,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 62,
+        "active_records": 0,
+        "active_roles": {},
+        "first_active_bullet": null,
+        "last_active_bullet": null,
+        "frames": 63,
+        "last_frame": 62,
+        "host_frames": 62,
+        "source_ticks": 0
+      },
+      "scoring_status": "transition_or_visual_excluded",
+      "source_hashes": {
+        "mod/GAME/th37.lua": "19d471a1e88e940bfd86a9a0a53452e2c36d77adf210299c156083f778a0e4e9",
+        "mod/GAME/th37/runtime.lua": "b5ba530e0bcc2bc43c60cf531c4c4c2a0b169b22fd106a8b8da804010e39a837",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3500119,
+      "level": 35,
+      "index": 119,
+      "id": 37118,
+      "name": "幕华祭春雪PH道中#4",
+      "status": "no_active_geometry",
+      "expectation": "visual_intro",
+      "repair": "完整自然生命周期与源控制器核对，禁止只凭结束标志验收",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th37.lua",
+        "mod/GAME/th37/runtime.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "stage8在9925创建8119，窗口至10225；这段是低透明度入场母体/特效，保留全部未激活对象。",
+      "native_validation": {
+        "key": 3500119,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 185780,
+        "active_records": 0,
+        "active_roles": {},
+        "first_active_bullet": null,
+        "last_active_bullet": null,
+        "frames": 328,
+        "last_frame": 327,
+        "host_frames": 327,
+        "source_ticks": 0
+      },
+      "scoring_status": "transition_or_visual_excluded",
+      "source_hashes": {
+        "mod/GAME/th37.lua": "19d471a1e88e940bfd86a9a0a53452e2c36d77adf210299c156083f778a0e4e9",
+        "mod/GAME/th37/runtime.lua": "b5ba530e0bcc2bc43c60cf531c4c4c2a0b169b22fd106a8b8da804010e39a837",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3500121,
+      "level": 35,
+      "index": 121,
+      "id": 37120,
+      "name": "幕华祭春雪PH道中#5",
+      "status": "no_active_geometry",
+      "expectation": "transition",
+      "repair": "逐帧观测自然结束，并以源窗口确认过渡段；不补弹、不计零分",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th37.lua",
+        "mod/GAME/th37/runtime.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "源窗口为入场/过渡或SetBossItems等状态指令；原生专项必须完整走到自然结束，确认没有激活弹体。",
+      "native_validation": {
+        "key": 3500121,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 67,
+        "active_records": 0,
+        "active_roles": {},
+        "first_active_bullet": null,
+        "last_active_bullet": null,
+        "frames": 68,
+        "last_frame": 67,
+        "host_frames": 67,
+        "source_ticks": 0
+      },
+      "scoring_status": "transition_or_visual_excluded",
+      "source_hashes": {
+        "mod/GAME/th37.lua": "19d471a1e88e940bfd86a9a0a53452e2c36d77adf210299c156083f778a0e4e9",
+        "mod/GAME/th37/runtime.lua": "b5ba530e0bcc2bc43c60cf531c4c4c2a0b169b22fd106a8b8da804010e39a837",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3600013,
+      "level": 36,
+      "index": 13,
+      "id": 38011,
+      "name": "雪莲华2面关底1非",
+      "status": "sampled_curve",
+      "expectation": "attack",
+      "repair": "每源tick保留曲线节点；父对象ID和节点ID不混淆；后续评分必须按并集",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th38.lua",
+        "mod/GAME/th38/runtime.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "必须出现已激活攻击弹或光束；仅有敌机身体、未激活对象或正常退出均不算通过。",
+      "native_validation": {
+        "key": 3600013,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 2061186,
+        "active_records": 2053906,
+        "active_roles": {
+          "0": 1996267,
+          "1": 55747,
+          "2": 1892
+        },
+        "first_active_bullet": 180,
+        "last_active_bullet": 1891,
+        "frames": 1893,
+        "last_frame": 1892,
+        "host_frames": 1892,
+        "source_ticks": 3604
+      },
+      "scoring_status": "not_scored",
+      "source_hashes": {
+        "mod/GAME/th38.lua": "2642113aaba26fad0106b622ea6d93df89b22d15b0ccd0c59230c8bebeea9fc9",
+        "mod/GAME/th38/runtime.lua": "7bf3c29acd207102159c3a79a130519d885a86bd017e0d2ad8fab4812b6446ef",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3600021,
+      "level": 36,
+      "index": 21,
+      "id": 38028,
+      "name": "雪莲华3道中后半",
+      "status": "no_active_geometry",
+      "expectation": "attack",
+      "repair": "采到自然结束，不套30秒或120Hz/60Hz混用的时限",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th38.lua",
+        "mod/GAME/th38/runtime.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "必须出现已激活攻击弹或光束；仅有敌机身体、未激活对象或正常退出均不算通过。",
+      "native_validation": {
+        "key": 3600021,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 4769245,
+        "active_records": 4423042,
+        "active_roles": {
+          "0": 4335932,
+          "2": 87110
+        },
+        "first_active_bullet": 1974,
+        "last_active_bullet": 5501,
+        "frames": 5503,
+        "last_frame": 5502,
+        "host_frames": 5502,
+        "source_ticks": 11004
+      },
+      "scoring_status": "not_scored",
+      "source_hashes": {
+        "mod/GAME/th38.lua": "2642113aaba26fad0106b622ea6d93df89b22d15b0ccd0c59230c8bebeea9fc9",
+        "mod/GAME/th38/runtime.lua": "7bf3c29acd207102159c3a79a130519d885a86bd017e0d2ad8fab4812b6446ef",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3600034,
+      "level": 36,
+      "index": 34,
+      "id": 38033,
+      "name": "魍魉诏令「曼珠沙华」",
+      "status": "sampled_curve",
+      "expectation": "attack",
+      "repair": "每源tick保留曲线节点；父对象ID和节点ID不混淆；后续评分必须按并集",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th38.lua",
+        "mod/GAME/th38/runtime.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "必须出现已激活攻击弹或光束；仅有敌机身体、未激活对象或正常退出均不算通过。",
+      "native_validation": {
+        "key": 3600034,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 3602171,
+        "active_records": 3156525,
+        "active_roles": {
+          "0": 2001639,
+          "1": 1148700,
+          "2": 6186
+        },
+        "first_active_bullet": 210,
+        "last_active_bullet": 2121,
+        "frames": 2123,
+        "last_frame": 2122,
+        "host_frames": 2122,
+        "source_ticks": 4064
+      },
+      "scoring_status": "not_scored",
+      "source_hashes": {
+        "mod/GAME/th38.lua": "2642113aaba26fad0106b622ea6d93df89b22d15b0ccd0c59230c8bebeea9fc9",
+        "mod/GAME/th38/runtime.lua": "7bf3c29acd207102159c3a79a130519d885a86bd017e0d2ad8fab4812b6446ef",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3600062,
+      "level": 36,
+      "index": 62,
+      "id": 38069,
+      "name": "齐射「雪兔女武神」",
+      "status": "no_active_geometry",
+      "expectation": "attack",
+      "repair": "修正ASL到期tick提前返回；验证核弹与散弹链",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th38.lua",
+        "mod/GAME/th38/runtime.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "必须出现已激活攻击弹或光束；仅有敌机身体、未激活对象或正常退出均不算通过。",
+      "native_validation": {
+        "key": 3600062,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 1474068,
+        "active_records": 1133254,
+        "active_roles": {
+          "2": 657,
+          "0": 1132597
+        },
+        "first_active_bullet": 436,
+        "last_active_bullet": 1591,
+        "frames": 1593,
+        "last_frame": 1592,
+        "host_frames": 1592,
+        "source_ticks": 3004
+      },
+      "scoring_status": "not_scored",
+      "source_hashes": {
+        "mod/GAME/th38.lua": "2642113aaba26fad0106b622ea6d93df89b22d15b0ccd0c59230c8bebeea9fc9",
+        "mod/GAME/th38/runtime.lua": "7bf3c29acd207102159c3a79a130519d885a86bd017e0d2ad8fab4812b6446ef",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3600065,
+      "level": 36,
+      "index": 65,
+      "id": 38091,
+      "name": "雪莲华EXA道中后半",
+      "status": "no_active_geometry",
+      "expectation": "attack",
+      "repair": "采到自然结束，不套30秒或120Hz/60Hz混用的时限",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th38.lua",
+        "mod/GAME/th38/runtime.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "必须出现已激活攻击弹或光束；仅有敌机身体、未激活对象或正常退出均不算通过。",
+      "native_validation": {
+        "key": 3600065,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 1687034,
+        "active_records": 1589918,
+        "active_roles": {
+          "0": 1528704,
+          "2": 61214
+        },
+        "first_active_bullet": 4376,
+        "last_active_bullet": 7201,
+        "frames": 7203,
+        "last_frame": 7202,
+        "host_frames": 7202,
+        "source_ticks": 14404
+      },
+      "scoring_status": "not_scored",
+      "source_hashes": {
+        "mod/GAME/th38.lua": "2642113aaba26fad0106b622ea6d93df89b22d15b0ccd0c59230c8bebeea9fc9",
+        "mod/GAME/th38/runtime.lua": "7bf3c29acd207102159c3a79a130519d885a86bd017e0d2ad8fab4812b6446ef",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3600075,
+      "level": 36,
+      "index": 75,
+      "id": 38081,
+      "name": "魔龙「窒塞天地之龙」",
+      "status": "sampled_curve",
+      "expectation": "attack",
+      "repair": "每源tick保留曲线节点；父对象ID和节点ID不混淆；后续评分必须按并集",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th38.lua",
+        "mod/GAME/th38/runtime.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "必须出现已激活攻击弹或光束；仅有敌机身体、未激活对象或正常退出均不算通过。",
+      "native_validation": {
+        "key": 3600075,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 5538921,
+        "active_records": 1934930,
+        "active_roles": {
+          "2": 3182,
+          "0": 545253,
+          "1": 1386495
+        },
+        "first_active_bullet": 278,
+        "last_active_bullet": 3158,
+        "frames": 3183,
+        "last_frame": 3182,
+        "host_frames": 3182,
+        "source_ticks": 6184
+      },
+      "scoring_status": "not_scored",
+      "source_hashes": {
+        "mod/GAME/th38.lua": "2642113aaba26fad0106b622ea6d93df89b22d15b0ccd0c59230c8bebeea9fc9",
+        "mod/GAME/th38/runtime.lua": "7bf3c29acd207102159c3a79a130519d885a86bd017e0d2ad8fab4812b6446ef",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3600088,
+      "level": 36,
+      "index": 88,
+      "id": 38040,
+      "name": "生魂信标「曼陀罗华」",
+      "status": "sampled_curve",
+      "expectation": "attack",
+      "repair": "每源tick保留曲线节点；父对象ID和节点ID不混淆；后续评分必须按并集",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th38.lua",
+        "mod/GAME/th38/runtime.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "必须出现已激活攻击弹或光束；仅有敌机身体、未激活对象或正常退出均不算通过。",
+      "native_validation": {
+        "key": 3600088,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 3063511,
+        "active_records": 2664462,
+        "active_roles": {
+          "0": 1786553,
+          "1": 873845,
+          "2": 4064
+        },
+        "first_active_bullet": 214,
+        "last_active_bullet": 2121,
+        "frames": 2123,
+        "last_frame": 2122,
+        "host_frames": 2122,
+        "source_ticks": 4064
+      },
+      "scoring_status": "not_scored",
+      "source_hashes": {
+        "mod/GAME/th38.lua": "2642113aaba26fad0106b622ea6d93df89b22d15b0ccd0c59230c8bebeea9fc9",
+        "mod/GAME/th38/runtime.lua": "7bf3c29acd207102159c3a79a130519d885a86bd017e0d2ad8fab4812b6446ef",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3700014,
+      "level": 37,
+      "index": 14,
+      "id": 39013,
+      "name": "幕华祭永夜2面关底1非",
+      "status": "partial_geometry",
+      "expectation": "attack",
+      "repair": "保留手动直线光/曲线节点及真实包络，不圆化",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th39.lua",
+        "mod/GAME/th39/runtime.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "必须出现已激活攻击弹或光束；仅有敌机身体、未激活对象或正常退出均不算通过。",
+      "native_validation": {
+        "key": 3700014,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 7877202,
+        "active_records": 4117475,
+        "active_roles": {
+          "0": 1414828,
+          "1": 2604904,
+          "2": 97743
+        },
+        "first_active_bullet": 123,
+        "last_active_bullet": 2372,
+        "frames": 2373,
+        "last_frame": 2372,
+        "host_frames": 2372,
+        "source_ticks": 0
+      },
+      "scoring_status": "not_scored",
+      "source_hashes": {
+        "mod/GAME/th39.lua": "a96a6de6d606e4942919afb2a56c31d97a295a02d2c00df8d6a885795258d1ed",
+        "mod/GAME/th39/runtime.lua": "3d9e41cc7653873f9f5e978cee7ec4ee4010ba2980dce41fb710f3109390e2ac",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3700016,
+      "level": 37,
+      "index": 16,
+      "id": 39015,
+      "name": "幕华祭永夜2面关底2非",
+      "status": "partial_geometry",
+      "expectation": "attack",
+      "repair": "保留手动直线光/曲线节点及真实包络，不圆化",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th39.lua",
+        "mod/GAME/th39/runtime.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "必须出现已激活攻击弹或光束；仅有敌机身体、未激活对象或正常退出均不算通过。",
+      "native_validation": {
+        "key": 3700016,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 6431229,
+        "active_records": 3797479,
+        "active_roles": {
+          "1": 2369825,
+          "2": 101468,
+          "0": 1326186
+        },
+        "first_active_bullet": 153,
+        "last_active_bullet": 2372,
+        "frames": 2373,
+        "last_frame": 2372,
+        "host_frames": 2372,
+        "source_ticks": 0
+      },
+      "scoring_status": "not_scored",
+      "source_hashes": {
+        "mod/GAME/th39.lua": "a96a6de6d606e4942919afb2a56c31d97a295a02d2c00df8d6a885795258d1ed",
+        "mod/GAME/th39/runtime.lua": "3d9e41cc7653873f9f5e978cee7ec4ee4010ba2980dce41fb710f3109390e2ac",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3700032,
+      "level": 37,
+      "index": 32,
+      "id": 39031,
+      "name": "幕华祭永夜4道中后半",
+      "status": "no_active_geometry",
+      "expectation": "visual_intro",
+      "repair": "完整自然生命周期与源控制器核对，禁止只凭结束标志验收",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th39.lua",
+        "mod/GAME/th39/runtime.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "stage_404在7380创建隐藏600帧、生命600帧的499母体，配合4499入场特效；单列视觉窗口。",
+      "native_validation": {
+        "key": 3700032,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 2644,
+        "active_records": 0,
+        "active_roles": {},
+        "first_active_bullet": null,
+        "last_active_bullet": null,
+        "frames": 1503,
+        "last_frame": 1502,
+        "host_frames": 1502,
+        "source_ticks": 0
+      },
+      "scoring_status": "transition_or_visual_excluded",
+      "source_hashes": {
+        "mod/GAME/th39.lua": "a96a6de6d606e4942919afb2a56c31d97a295a02d2c00df8d6a885795258d1ed",
+        "mod/GAME/th39/runtime.lua": "3d9e41cc7653873f9f5e978cee7ec4ee4010ba2980dce41fb710f3109390e2ac",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3700060,
+      "level": 37,
+      "index": 60,
+      "id": 39059,
+      "name": "「亘古幻想密室」",
+      "status": "no_active_geometry",
+      "expectation": "visual_intro",
+      "repair": "完整自然生命周期与源控制器核对，禁止只凭结束标志验收",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th39.lua",
+        "mod/GAME/th39/runtime.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "6414/6415中有半径的可见弹透明度不超过99；alpha=100的154型判定半径和实体框均为0。原Barrage.cs要求alpha>99且pdr>0。",
+      "native_validation": {
+        "key": 3700060,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 210139,
+        "active_records": 2465,
+        "active_roles": {
+          "2": 2465
+        },
+        "first_active_bullet": null,
+        "last_active_bullet": null,
+        "frames": 1233,
+        "last_frame": 1232,
+        "host_frames": 1232,
+        "source_ticks": 0
+      },
+      "scoring_status": "transition_or_visual_excluded",
+      "source_hashes": {
+        "mod/GAME/th39.lua": "a96a6de6d606e4942919afb2a56c31d97a295a02d2c00df8d6a885795258d1ed",
+        "mod/GAME/th39/runtime.lua": "3d9e41cc7653873f9f5e978cee7ec4ee4010ba2980dce41fb710f3109390e2ac",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3700062,
+      "level": 37,
+      "index": 62,
+      "id": 39061,
+      "name": "幕华祭永夜6道中后半",
+      "status": "no_active_geometry",
+      "expectation": "transition",
+      "repair": "逐帧观测自然结束，并以源窗口确认过渡段；不补弹、不计零分",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th39.lua",
+        "mod/GAME/th39/runtime.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "源窗口为入场/过渡或SetBossItems等状态指令；原生专项必须完整走到自然结束，确认没有激活弹体。",
+      "native_validation": {
+        "key": 3700062,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 602,
+        "active_records": 0,
+        "active_roles": {},
+        "first_active_bullet": null,
+        "last_active_bullet": null,
+        "frames": 603,
+        "last_frame": 602,
+        "host_frames": 602,
+        "source_ticks": 0
+      },
+      "scoring_status": "transition_or_visual_excluded",
+      "source_hashes": {
+        "mod/GAME/th39.lua": "a96a6de6d606e4942919afb2a56c31d97a295a02d2c00df8d6a885795258d1ed",
+        "mod/GAME/th39/runtime.lua": "3d9e41cc7653873f9f5e978cee7ec4ee4010ba2980dce41fb710f3109390e2ac",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3700070,
+      "level": 37,
+      "index": 70,
+      "id": 39069,
+      "name": "幕华祭永夜EX道中#3",
+      "status": "no_active_geometry",
+      "expectation": "transition",
+      "repair": "逐帧观测自然结束，并以源窗口确认过渡段；不补弹、不计零分",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th39.lua",
+        "mod/GAME/th39/runtime.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "源窗口为入场/过渡或SetBossItems等状态指令；原生专项必须完整走到自然结束，确认没有激活弹体。",
+      "native_validation": {
+        "key": 3700070,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 56,
+        "active_records": 0,
+        "active_roles": {},
+        "first_active_bullet": null,
+        "last_active_bullet": null,
+        "frames": 57,
+        "last_frame": 56,
+        "host_frames": 56,
+        "source_ticks": 0
+      },
+      "scoring_status": "transition_or_visual_excluded",
+      "source_hashes": {
+        "mod/GAME/th39.lua": "a96a6de6d606e4942919afb2a56c31d97a295a02d2c00df8d6a885795258d1ed",
+        "mod/GAME/th39/runtime.lua": "3d9e41cc7653873f9f5e978cee7ec4ee4010ba2980dce41fb710f3109390e2ac",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3700072,
+      "level": 37,
+      "index": 72,
+      "id": 39071,
+      "name": "幕华祭永夜EX道中#4",
+      "status": "no_active_geometry",
+      "expectation": "transition",
+      "repair": "逐帧观测自然结束，并以源窗口确认过渡段；不补弹、不计零分",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th39.lua",
+        "mod/GAME/th39/runtime.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "源窗口为入场/过渡或SetBossItems等状态指令；原生专项必须完整走到自然结束，确认没有激活弹体。",
+      "native_validation": {
+        "key": 3700072,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 66,
+        "active_records": 0,
+        "active_roles": {},
+        "first_active_bullet": null,
+        "last_active_bullet": null,
+        "frames": 67,
+        "last_frame": 66,
+        "host_frames": 66,
+        "source_ticks": 0
+      },
+      "scoring_status": "transition_or_visual_excluded",
+      "source_hashes": {
+        "mod/GAME/th39.lua": "a96a6de6d606e4942919afb2a56c31d97a295a02d2c00df8d6a885795258d1ed",
+        "mod/GAME/th39/runtime.lua": "3d9e41cc7653873f9f5e978cee7ec4ee4010ba2980dce41fb710f3109390e2ac",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3700088,
+      "level": 37,
+      "index": 88,
+      "id": 39087,
+      "name": "「极乐寄生虫」",
+      "status": "no_active_geometry",
+      "expectation": "attack",
+      "repair": "完整自然生命周期与源控制器核对，禁止只凭结束标志验收",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th39.lua",
+        "mod/GAME/th39/runtime.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "必须出现已激活攻击弹或光束；仅有敌机身体、未激活对象或正常退出均不算通过。",
+      "native_validation": {
+        "key": 3700088,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 2693268,
+        "active_records": 851228,
+        "active_roles": {
+          "0": 851228
+        },
+        "first_active_bullet": 185,
+        "last_active_bullet": 2702,
+        "frames": 2703,
+        "last_frame": 2702,
+        "host_frames": 2702,
+        "source_ticks": 0
+      },
+      "scoring_status": "not_scored",
+      "source_hashes": {
+        "mod/GAME/th39.lua": "a96a6de6d606e4942919afb2a56c31d97a295a02d2c00df8d6a885795258d1ed",
+        "mod/GAME/th39/runtime.lua": "3d9e41cc7653873f9f5e978cee7ec4ee4010ba2980dce41fb710f3109390e2ac",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3700095,
+      "level": 37,
+      "index": 95,
+      "id": 39094,
+      "name": "幕华祭永夜PH道中#3",
+      "status": "no_active_geometry",
+      "expectation": "transition",
+      "repair": "逐帧观测自然结束，并以源窗口确认过渡段；不补弹、不计零分",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th39.lua",
+        "mod/GAME/th39/runtime.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "源窗口为入场/过渡或SetBossItems等状态指令；原生专项必须完整走到自然结束，确认没有激活弹体。",
+      "native_validation": {
+        "key": 3700095,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 56,
+        "active_records": 0,
+        "active_roles": {},
+        "first_active_bullet": null,
+        "last_active_bullet": null,
+        "frames": 57,
+        "last_frame": 56,
+        "host_frames": 56,
+        "source_ticks": 0
+      },
+      "scoring_status": "transition_or_visual_excluded",
+      "source_hashes": {
+        "mod/GAME/th39.lua": "a96a6de6d606e4942919afb2a56c31d97a295a02d2c00df8d6a885795258d1ed",
+        "mod/GAME/th39/runtime.lua": "3d9e41cc7653873f9f5e978cee7ec4ee4010ba2980dce41fb710f3109390e2ac",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3700097,
+      "level": 37,
+      "index": 97,
+      "id": 39096,
+      "name": "幕华祭永夜PH道中#4",
+      "status": "no_active_geometry",
+      "expectation": "transition",
+      "repair": "逐帧观测自然结束，并以源窗口确认过渡段；不补弹、不计零分",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th39.lua",
+        "mod/GAME/th39/runtime.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "源窗口为入场/过渡或SetBossItems等状态指令；原生专项必须完整走到自然结束，确认没有激活弹体。",
+      "native_validation": {
+        "key": 3700097,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 66,
+        "active_records": 0,
+        "active_roles": {},
+        "first_active_bullet": null,
+        "last_active_bullet": null,
+        "frames": 67,
+        "last_frame": 66,
+        "host_frames": 66,
+        "source_ticks": 0
+      },
+      "scoring_status": "transition_or_visual_excluded",
+      "source_hashes": {
+        "mod/GAME/th39.lua": "a96a6de6d606e4942919afb2a56c31d97a295a02d2c00df8d6a885795258d1ed",
+        "mod/GAME/th39/runtime.lua": "3d9e41cc7653873f9f5e978cee7ec4ee4010ba2980dce41fb710f3109390e2ac",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3800061,
+      "level": 38,
+      "index": 61,
+      "id": 68061,
+      "name": "风符「环形气流」",
+      "status": "partial_geometry",
+      "expectation": "attack",
+      "repair": "保留手动直线光/曲线节点及真实包络，不圆化",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th40/native.lua",
+        "mod/GAME/th40/collision.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "必须出现已激活攻击弹或光束；仅有敌机身体、未激活对象或正常退出均不算通过。",
+      "native_validation": {
+        "key": 3800061,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 14261579,
+        "active_records": 14177019,
+        "active_roles": {
+          "0": 1674801,
+          "1": 12498624,
+          "2": 3594
+        },
+        "first_active_bullet": 167,
+        "last_active_bullet": 3602,
+        "frames": 3603,
+        "last_frame": 3602,
+        "host_frames": 3602,
+        "source_ticks": 0
+      },
+      "scoring_status": "not_scored",
+      "source_hashes": {
+        "mod/GAME/th40/native.lua": "25ed2da9d0423a919a81703c064f3066a14c4ec5747266f22175fcdc12568ead",
+        "mod/GAME/th40/collision.lua": "c90badb87f8a94f6135a155a6b41c8706335b400345bd8a75ef6cf3b254b20bc",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3800089,
+      "level": 38,
+      "index": 89,
+      "id": 68090,
+      "name": "夏夜祭EX道中前半",
+      "status": "partial_geometry",
+      "expectation": "attack",
+      "repair": "保留手动直线光/曲线节点及真实包络，不圆化",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th40/native.lua",
+        "mod/GAME/th40/collision.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "必须出现已激活攻击弹或光束；仅有敌机身体、未激活对象或正常退出均不算通过。",
+      "native_validation": {
+        "key": 3800089,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 4234643,
+        "active_records": 4055971,
+        "active_roles": {
+          "0": 3049485,
+          "1": 953913,
+          "2": 52573
+        },
+        "first_active_bullet": 106,
+        "last_active_bullet": 4920,
+        "frames": 4921,
+        "last_frame": 4920,
+        "host_frames": 4920,
+        "source_ticks": 0
+      },
+      "scoring_status": "not_scored",
+      "source_hashes": {
+        "mod/GAME/th40/native.lua": "25ed2da9d0423a919a81703c064f3066a14c4ec5747266f22175fcdc12568ead",
+        "mod/GAME/th40/collision.lua": "c90badb87f8a94f6135a155a6b41c8706335b400345bd8a75ef6cf3b254b20bc",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3900004,
+      "level": 39,
+      "index": 4,
+      "id": 70103,
+      "name": "秽土「箣花的桃源乡」",
+      "status": "unknown_collision",
+      "expectation": "attack",
+      "repair": "读取引擎实际a/b及动态变化；保留零尺寸和激活状态，来源核对后分类",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th41.lua",
+        "mod/GAME/ports/theis/THlib/editor.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua",
+        "mod/GAME/ports/owned_objects.lua"
+      ],
+      "source_review": "必须出现已激活攻击弹或光束；仅有敌机身体、未激活对象或正常退出均不算通过。",
+      "native_validation": {
+        "key": 3900004,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 1318953,
+        "active_records": 1242346,
+        "active_roles": {
+          "0": 1224705,
+          "2": 3682,
+          "1": 13959
+        },
+        "first_active_bullet": 271,
+        "last_active_bullet": 3713,
+        "frames": 3745,
+        "last_frame": 3744,
+        "host_frames": 3744,
+        "source_ticks": 0
+      },
+      "scoring_status": "not_scored",
+      "source_hashes": {
+        "mod/GAME/th41.lua": "e57dc668a0ddffc5e19aa31b9654426565652cdf594420310d3608dc52693b73",
+        "mod/GAME/ports/theis/THlib/editor.lua": "5b0197d6ad672059ab37d06f74afda171fdcdbbfbb1885aa528430f756c486bd",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2",
+        "mod/GAME/ports/owned_objects.lua": "ecdbec43f379229be8d682a7c85ab16b1c207ae53cc90b2e73a57b785ee2a8b3"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3900005,
+      "level": 39,
+      "index": 5,
+      "id": 70104,
+      "name": "祈华梦1面关底2非",
+      "status": "unknown_collision",
+      "expectation": "attack",
+      "repair": "读取引擎实际a/b及动态变化；保留零尺寸和激活状态，来源核对后分类",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th41.lua",
+        "mod/GAME/ports/theis/THlib/editor.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua",
+        "mod/GAME/ports/owned_objects.lua"
+      ],
+      "source_review": "必须出现已激活攻击弹或光束；仅有敌机身体、未激活对象或正常退出均不算通过。",
+      "native_validation": {
+        "key": 3900005,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 800984,
+        "active_records": 798380,
+        "active_roles": {
+          "0": 795898,
+          "2": 2482
+        },
+        "first_active_bullet": 151,
+        "last_active_bullet": 2513,
+        "frames": 2545,
+        "last_frame": 2544,
+        "host_frames": 2544,
+        "source_ticks": 0
+      },
+      "scoring_status": "not_scored",
+      "source_hashes": {
+        "mod/GAME/th41.lua": "e57dc668a0ddffc5e19aa31b9654426565652cdf594420310d3608dc52693b73",
+        "mod/GAME/ports/theis/THlib/editor.lua": "5b0197d6ad672059ab37d06f74afda171fdcdbbfbb1885aa528430f756c486bd",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2",
+        "mod/GAME/ports/owned_objects.lua": "ecdbec43f379229be8d682a7c85ab16b1c207ae53cc90b2e73a57b785ee2a8b3"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3900006,
+      "level": 39,
+      "index": 6,
+      "id": 70105,
+      "name": "地球遗产「月光弹珠」",
+      "status": "unknown_collision",
+      "expectation": "attack",
+      "repair": "读取引擎实际a/b及动态变化；保留零尺寸和激活状态，来源核对后分类",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th41.lua",
+        "mod/GAME/ports/theis/THlib/editor.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua",
+        "mod/GAME/ports/owned_objects.lua"
+      ],
+      "source_review": "必须出现已激活攻击弹或光束；仅有敌机身体、未激活对象或正常退出均不算通过。",
+      "native_validation": {
+        "key": 3900006,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 3740697,
+        "active_records": 3633918,
+        "active_roles": {
+          "0": 3630236,
+          "2": 3682
+        },
+        "first_active_bullet": 275,
+        "last_active_bullet": 3715,
+        "frames": 3745,
+        "last_frame": 3744,
+        "host_frames": 3744,
+        "source_ticks": 0
+      },
+      "scoring_status": "not_scored",
+      "source_hashes": {
+        "mod/GAME/th41.lua": "e57dc668a0ddffc5e19aa31b9654426565652cdf594420310d3608dc52693b73",
+        "mod/GAME/ports/theis/THlib/editor.lua": "5b0197d6ad672059ab37d06f74afda171fdcdbbfbb1885aa528430f756c486bd",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2",
+        "mod/GAME/ports/owned_objects.lua": "ecdbec43f379229be8d682a7c85ab16b1c207ae53cc90b2e73a57b785ee2a8b3"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3900026,
+      "level": 39,
+      "index": 26,
+      "id": 70307,
+      "name": "不死「凯风快晴飞翔蹴」",
+      "status": "unknown_collision",
+      "expectation": "attack",
+      "repair": "读取引擎实际a/b及动态变化；保留零尺寸和激活状态，来源核对后分类",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th41.lua",
+        "mod/GAME/ports/theis/THlib/editor.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua",
+        "mod/GAME/ports/owned_objects.lua"
+      ],
+      "source_review": "必须出现已激活攻击弹或光束；仅有敌机身体、未激活对象或正常退出均不算通过。",
+      "native_validation": {
+        "key": 3900026,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 1812605,
+        "active_records": 1568075,
+        "active_roles": {
+          "0": 1560463,
+          "1": 168,
+          "2": 7444
+        },
+        "first_active_bullet": 550,
+        "last_active_bullet": 3722,
+        "frames": 3725,
+        "last_frame": 3724,
+        "host_frames": 3724,
+        "source_ticks": 0
+      },
+      "scoring_status": "not_scored",
+      "source_hashes": {
+        "mod/GAME/th41.lua": "e57dc668a0ddffc5e19aa31b9654426565652cdf594420310d3608dc52693b73",
+        "mod/GAME/ports/theis/THlib/editor.lua": "5b0197d6ad672059ab37d06f74afda171fdcdbbfbb1885aa528430f756c486bd",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2",
+        "mod/GAME/ports/owned_objects.lua": "ecdbec43f379229be8d682a7c85ab16b1c207ae53cc90b2e73a57b785ee2a8b3"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3900032,
+      "level": 39,
+      "index": 32,
+      "id": 70313,
+      "name": "国符「空想神器 案」",
+      "status": "unknown_collision",
+      "expectation": "attack",
+      "repair": "读取引擎实际a/b及动态变化；保留零尺寸和激活状态，来源核对后分类",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th41.lua",
+        "mod/GAME/ports/theis/THlib/editor.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua",
+        "mod/GAME/ports/owned_objects.lua"
+      ],
+      "source_review": "必须出现已激活攻击弹或光束；仅有敌机身体、未激活对象或正常退出均不算通过。",
+      "native_validation": {
+        "key": 3900032,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 1811696,
+        "active_records": 1567166,
+        "active_roles": {
+          "0": 1559554,
+          "1": 168,
+          "2": 7444
+        },
+        "first_active_bullet": 550,
+        "last_active_bullet": 3722,
+        "frames": 3725,
+        "last_frame": 3724,
+        "host_frames": 3724,
+        "source_ticks": 0
+      },
+      "scoring_status": "not_scored",
+      "source_hashes": {
+        "mod/GAME/th41.lua": "e57dc668a0ddffc5e19aa31b9654426565652cdf594420310d3608dc52693b73",
+        "mod/GAME/ports/theis/THlib/editor.lua": "5b0197d6ad672059ab37d06f74afda171fdcdbbfbb1885aa528430f756c486bd",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2",
+        "mod/GAME/ports/owned_objects.lua": "ecdbec43f379229be8d682a7c85ab16b1c207ae53cc90b2e73a57b785ee2a8b3"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3900035,
+      "level": 39,
+      "index": 35,
+      "id": 70316,
+      "name": "祈华梦3面关底1非",
+      "status": "unknown_collision",
+      "expectation": "attack",
+      "repair": "读取引擎实际a/b及动态变化；保留零尺寸和激活状态，来源核对后分类",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th41.lua",
+        "mod/GAME/ports/theis/THlib/editor.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua",
+        "mod/GAME/ports/owned_objects.lua"
+      ],
+      "source_review": "必须出现已激活攻击弹或光束；仅有敌机身体、未激活对象或正常退出均不算通过。",
+      "native_validation": {
+        "key": 3900035,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 1738673,
+        "active_records": 1732425,
+        "active_roles": {
+          "0": 1726181,
+          "2": 6244
+        },
+        "first_active_bullet": 220,
+        "last_active_bullet": 3122,
+        "frames": 3125,
+        "last_frame": 3124,
+        "host_frames": 3124,
+        "source_ticks": 0
+      },
+      "scoring_status": "not_scored",
+      "source_hashes": {
+        "mod/GAME/th41.lua": "e57dc668a0ddffc5e19aa31b9654426565652cdf594420310d3608dc52693b73",
+        "mod/GAME/ports/theis/THlib/editor.lua": "5b0197d6ad672059ab37d06f74afda171fdcdbbfbb1885aa528430f756c486bd",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2",
+        "mod/GAME/ports/owned_objects.lua": "ecdbec43f379229be8d682a7c85ab16b1c207ae53cc90b2e73a57b785ee2a8b3"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3900041,
+      "level": 39,
+      "index": 41,
+      "id": 70322,
+      "name": "祈华梦3面关底1非",
+      "status": "unknown_collision",
+      "expectation": "attack",
+      "repair": "读取引擎实际a/b及动态变化；保留零尺寸和激活状态，来源核对后分类",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th41.lua",
+        "mod/GAME/ports/theis/THlib/editor.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua",
+        "mod/GAME/ports/owned_objects.lua"
+      ],
+      "source_review": "必须出现已激活攻击弹或光束；仅有敌机身体、未激活对象或正常退出均不算通过。",
+      "native_validation": {
+        "key": 3900041,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 1738673,
+        "active_records": 1732425,
+        "active_roles": {
+          "0": 1726181,
+          "2": 6244
+        },
+        "first_active_bullet": 220,
+        "last_active_bullet": 3122,
+        "frames": 3125,
+        "last_frame": 3124,
+        "host_frames": 3124,
+        "source_ticks": 0
+      },
+      "scoring_status": "not_scored",
+      "source_hashes": {
+        "mod/GAME/th41.lua": "e57dc668a0ddffc5e19aa31b9654426565652cdf594420310d3608dc52693b73",
+        "mod/GAME/ports/theis/THlib/editor.lua": "5b0197d6ad672059ab37d06f74afda171fdcdbbfbb1885aa528430f756c486bd",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2",
+        "mod/GAME/ports/owned_objects.lua": "ecdbec43f379229be8d682a7c85ab16b1c207ae53cc90b2e73a57b785ee2a8b3"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3900111,
+      "level": 39,
+      "index": 111,
+      "id": 70706,
+      "name": "源符「信浓的山葵」",
+      "status": "no_active_geometry",
+      "expectation": "attack",
+      "repair": "修复Sub边界包含等号：±224母弹不再于出生雾阶段被删除",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th41.lua",
+        "mod/GAME/ports/theis/THlib/editor.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua",
+        "mod/GAME/ports/owned_objects.lua"
+      ],
+      "source_review": "必须出现已激活攻击弹或光束；仅有敌机身体、未激活对象或正常退出均不算通过。",
+      "native_validation": {
+        "key": 3900111,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 4143301,
+        "active_records": 4006719,
+        "active_roles": {
+          "0": 4003117,
+          "2": 3602
+        },
+        "first_active_bullet": 98,
+        "last_active_bullet": 3644,
+        "frames": 3665,
+        "last_frame": 3664,
+        "host_frames": 3664,
+        "source_ticks": 0
+      },
+      "scoring_status": "not_scored",
+      "source_hashes": {
+        "mod/GAME/th41.lua": "e57dc668a0ddffc5e19aa31b9654426565652cdf594420310d3608dc52693b73",
+        "mod/GAME/ports/theis/THlib/editor.lua": "5b0197d6ad672059ab37d06f74afda171fdcdbbfbb1885aa528430f756c486bd",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2",
+        "mod/GAME/ports/owned_objects.lua": "ecdbec43f379229be8d682a7c85ab16b1c207ae53cc90b2e73a57b785ee2a8b3"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3900117,
+      "level": 39,
+      "index": 117,
+      "id": 70712,
+      "name": "生符「侘向近道论」",
+      "status": "unknown_collision",
+      "expectation": "attack",
+      "repair": "读取引擎实际a/b及动态变化；保留零尺寸和激活状态，来源核对后分类",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th41.lua",
+        "mod/GAME/ports/theis/THlib/editor.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua",
+        "mod/GAME/ports/owned_objects.lua"
+      ],
+      "source_review": "必须出现已激活攻击弹或光束；仅有敌机身体、未激活对象或正常退出均不算通过。",
+      "native_validation": {
+        "key": 3900117,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 1006195,
+        "active_records": 971588,
+        "active_roles": {
+          "0": 967986,
+          "2": 3602
+        },
+        "first_active_bullet": 151,
+        "last_active_bullet": 3643,
+        "frames": 3665,
+        "last_frame": 3664,
+        "host_frames": 3664,
+        "source_ticks": 0
+      },
+      "scoring_status": "not_scored",
+      "source_hashes": {
+        "mod/GAME/th41.lua": "e57dc668a0ddffc5e19aa31b9654426565652cdf594420310d3608dc52693b73",
+        "mod/GAME/ports/theis/THlib/editor.lua": "5b0197d6ad672059ab37d06f74afda171fdcdbbfbb1885aa528430f756c486bd",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2",
+        "mod/GAME/ports/owned_objects.lua": "ecdbec43f379229be8d682a7c85ab16b1c207ae53cc90b2e73a57b785ee2a8b3"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3900123,
+      "level": 39,
+      "index": 123,
+      "id": 70718,
+      "name": "石符「无拘无待的不二之神」",
+      "status": "no_active_geometry",
+      "expectation": "attack",
+      "repair": "修复1.5倍缓速触发的nil表索引；分别记录逻辑与宿主时钟",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th41.lua",
+        "mod/GAME/ports/theis/THlib/editor.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua",
+        "mod/GAME/ports/owned_objects.lua"
+      ],
+      "source_review": "必须出现已激活攻击弹或光束；仅有敌机身体、未激活对象或正常退出均不算通过。",
+      "native_validation": {
+        "key": 3900123,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 2191201,
+        "active_records": 1816329,
+        "active_roles": {
+          "0": 1809127,
+          "2": 7202
+        },
+        "first_active_bullet": 158,
+        "last_active_bullet": 7244,
+        "frames": 7265,
+        "last_frame": 7264,
+        "host_frames": 9636,
+        "source_ticks": 0
+      },
+      "scoring_status": "not_scored",
+      "source_hashes": {
+        "mod/GAME/th41.lua": "e57dc668a0ddffc5e19aa31b9654426565652cdf594420310d3608dc52693b73",
+        "mod/GAME/ports/theis/THlib/editor.lua": "5b0197d6ad672059ab37d06f74afda171fdcdbbfbb1885aa528430f756c486bd",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2",
+        "mod/GAME/ports/owned_objects.lua": "ecdbec43f379229be8d682a7c85ab16b1c207ae53cc90b2e73a57b785ee2a8b3"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 4100138,
+      "level": 41,
+      "index": 138,
+      "id": 84004,
+      "name": "栖霞园4道中#4",
+      "status": "no_active_geometry",
+      "expectation": "attack",
+      "repair": "私有_boss不能继承宿主隐藏练习载体，否则整段跳过出怪",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th43.lua",
+        "mod/GAME/th43/source/EISlib/bullet/bullet2.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua",
+        "mod/GAME/th43/combat.lua"
+      ],
+      "source_review": "必须出现已激活攻击弹或光束；仅有敌机身体、未激活对象或正常退出均不算通过。",
+      "native_validation": {
+        "key": 4100138,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 542359,
+        "active_records": 473476,
+        "active_roles": {
+          "0": 456744,
+          "2": 16732
+        },
+        "first_active_bullet": 150,
+        "last_active_bullet": 2270,
+        "frames": 2273,
+        "last_frame": 2272,
+        "host_frames": 2272,
+        "source_ticks": 0
+      },
+      "scoring_status": "not_scored",
+      "source_hashes": {
+        "mod/GAME/th43.lua": "3b10d1e4f2dc93577e257a1d2abac6d86e8b6d2821ad7b02e964c464fe844a0c",
+        "mod/GAME/th43/source/EISlib/bullet/bullet2.lua": "2856c7ac99cc49a558aec0079806d3719c1c0e3bb388d4fbe52e6f293ebad612",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2",
+        "mod/GAME/th43/combat.lua": "f9c4c4045c99ed4ea8cf2fef9bc512fc22ac368e55db7993a27ac7bf84358824"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 4100170,
+      "level": 41,
+      "index": 170,
+      "id": 85404,
+      "name": "资本「牧羊之狼」",
+      "status": "unknown_collision",
+      "expectation": "attack",
+      "repair": "读取引擎实际a/b及动态变化；保留零尺寸和激活状态，来源核对后分类",
+      "acceptance": "passed",
+      "evidence": [
+        "mod/GAME/th43.lua",
+        "mod/GAME/th43/source/EISlib/bullet/bullet2.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua",
+        "mod/GAME/th43/combat.lua"
+      ],
+      "source_review": "必须出现已激活攻击弹或光束；仅有敌机身体、未激活对象或正常退出均不算通过。",
+      "native_validation": {
+        "key": 4100170,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 2558940,
+        "active_records": 2514244,
+        "active_roles": {
+          "0": 2511242,
+          "2": 3002
+        },
+        "first_active_bullet": 0,
+        "last_active_bullet": 3002,
+        "frames": 3003,
+        "last_frame": 3002,
+        "host_frames": 3002,
+        "source_ticks": 0
+      },
+      "scoring_status": "not_scored",
+      "source_hashes": {
+        "mod/GAME/th43.lua": "3b10d1e4f2dc93577e257a1d2abac6d86e8b6d2821ad7b02e964c464fe844a0c",
+        "mod/GAME/th43/source/EISlib/bullet/bullet2.lua": "2856c7ac99cc49a558aec0079806d3719c1c0e3bb388d4fbe52e6f293ebad612",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2",
+        "mod/GAME/th43/combat.lua": "f9c4c4045c99ed4ea8cf2fef9bc512fc22ac368e55db7993a27ac7bf84358824"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    }
+  ],
+  "test_evidence": [
+    "tools/threat_v2/test_capture_geometry.lua",
+    "tools/threat_v2/test_capture_audit.py",
+    "tools/check_stage_scheduler.lua",
+    "tools/check_fractional_slow.lua",
+    "android/tests/check_sub_boundaries.py",
+    "tools/th38-tests/check_emitter_end_tick.lua",
+    "tools/th43-tests/check_host_boss_isolation.lua"
+  ],
+  "scope": "sampling_only",
+  "full_batch_started": true,
+  "validation_run": "/tmp/bossrush-backend-verified-168-20261207",
+  "sampling_acceptance_count": 169,
+  "attack_entries": 26,
+  "transition_or_visual_entries": 21,
+  "score_ready": false,
+  "parameter_tuning": false,
+  "tests": {
+    "python_cases": 20,
+    "native_boundary_kernel": "passed",
+    "scheduler": "passed",
+    "fractional_slow": "passed",
+    "asl_end_tick_and_blood_rain": "passed",
+    "th43_host_boss_isolation": "passed including actual boss handoff",
+    "geometry_capture": "passed",
+    "native_uid_across_birth_timer_reset": "4 mothers passed",
+    "theis_owned_clear": "actual stage4 function passed",
+    "last_frame_handwritten_counter": "native 2900013 passed",
+    "handwritten_shapes": "13 original native entries passed; additional Theis bent constructor and all 32 nodes passed",
+    "spring_profile_and_swept_hit": "actual runtime type0/fractional/profile/sweep passed",
+    "retired_laser_state": "excluded before reading returned pool state",
+    "native_handwritten": "13 passed",
+    "theis_bent_nodes": "312 source objects, all 32 parts, 14375392 node records passed"
+  },
+  "full_batch_status": "complete",
+  "additional_pending": [],
+  "additional_rows": [
+    {
+      "key": 2900011,
+      "name": "「Blazing Star」（闪亮之星）",
+      "acceptance": "passed",
+      "native_validation": {
+        "key": 2900011,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 388608,
+        "active_records": 322649,
+        "active_roles": {
+          "0": 319234,
+          "1": 1253,
+          "2": 2162
+        },
+        "first_active_bullet": 209,
+        "last_active_bullet": 2162,
+        "frames": 2163,
+        "last_frame": 2162,
+        "host_frames": 2162,
+        "source_ticks": 0
+      },
+      "shape_validation": {
+        "key": 2900011,
+        "integrity_passed": true,
+        "acceptance": "passed",
+        "shape": 11,
+        "records": 1253,
+        "objects": 11,
+        "first_frame": 209,
+        "last_frame": 2161,
+        "callback_timer": [
+          59,
+          178
+        ],
+        "half_width": 144
+      },
+      "evidence": [
+        "mod/GAME/th31.lua",
+        "mod/GAME/th31_native.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "实际运行库几何测试、来源时间窗/节点及原生记录全部通过；不补默认半径，不计分。",
+      "source_hashes": {
+        "mod/GAME/th31.lua": "6a3fa3cd65880cb571e96fecee964f4c845612bd8165d046a1ade5d19fc8bc0e",
+        "mod/GAME/th31_native.lua": "4770506a890bc45d8f9535f9c4614f1c4a9863a8662ae017a708f331107e2bda",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 2900013,
+      "name": "「待宵反射卫星斩」",
+      "acceptance": "passed",
+      "native_validation": {
+        "key": 2900013,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 3414580,
+        "active_records": 3248608,
+        "active_roles": {
+          "0": 3228455,
+          "2": 20153
+        },
+        "first_active_bullet": 269,
+        "last_active_bullet": 9441,
+        "frames": 9442,
+        "last_frame": 9441,
+        "host_frames": 9441,
+        "source_ticks": 0
+      },
+      "shape_validation": {
+        "key": 2900013,
+        "integrity_passed": true,
+        "acceptance": "passed",
+        "shape": 2,
+        "records": 10712,
+        "objects": 171,
+        "first_frame": 260,
+        "last_frame": 9441,
+        "half_sizes": [
+          [
+            5.333333492279053,
+            341.3333435058594
+          ],
+          [
+            8.0,
+            0.3333333432674408
+          ]
+        ]
+      },
+      "evidence": [
+        "mod/GAME/th31.lua",
+        "mod/GAME/th31_combat.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "实际运行库几何测试、来源时间窗/节点及原生记录全部通过；不补默认半径，不计分。",
+      "source_hashes": {
+        "mod/GAME/th31.lua": "6a3fa3cd65880cb571e96fecee964f4c845612bd8165d046a1ade5d19fc8bc0e",
+        "mod/GAME/th31_combat.lua": "2f0a6a0a05b9788eb4e555cc25c3d0a35aebe9a42cca8ddd4f20424d8e14e8ca",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 2900104,
+      "name": "恋心「Double Spark」（二重火花）",
+      "acceptance": "passed",
+      "native_validation": {
+        "key": 2900104,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 595344,
+        "active_records": 479116,
+        "active_roles": {
+          "0": 473834,
+          "1": 2280,
+          "2": 3002
+        },
+        "first_active_bullet": 301,
+        "last_active_bullet": 3002,
+        "frames": 3003,
+        "last_frame": 3002,
+        "host_frames": 3002,
+        "source_ticks": 0
+      },
+      "shape_validation": {
+        "key": 2900104,
+        "integrity_passed": true,
+        "acceptance": "passed",
+        "shape": 11,
+        "records": 2280,
+        "objects": 12,
+        "first_frame": 301,
+        "last_frame": 2950,
+        "callback_timer": [
+          120,
+          309
+        ],
+        "half_width": 80
+      },
+      "evidence": [
+        "mod/GAME/th31.lua",
+        "mod/GAME/th31_native.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "实际运行库几何测试、来源时间窗/节点及原生记录全部通过；不补默认半径，不计分。",
+      "source_hashes": {
+        "mod/GAME/th31.lua": "6a3fa3cd65880cb571e96fecee964f4c845612bd8165d046a1ade5d19fc8bc0e",
+        "mod/GAME/th31_native.lua": "4770506a890bc45d8f9535f9c4614f1c4a9863a8662ae017a708f331107e2bda",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 2900106,
+      "name": "魔炮「Final Master Spark」（超究极火花）",
+      "acceptance": "passed",
+      "native_validation": {
+        "key": 2900106,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 933353,
+        "active_records": 847989,
+        "active_roles": {
+          "0": 843007,
+          "1": 1080,
+          "2": 3902
+        },
+        "first_active_bullet": 211,
+        "last_active_bullet": 3902,
+        "frames": 3903,
+        "last_frame": 3902,
+        "host_frames": 3902,
+        "source_ticks": 0
+      },
+      "shape_validation": {
+        "key": 2900106,
+        "integrity_passed": true,
+        "acceptance": "passed",
+        "shape": 11,
+        "records": 1080,
+        "objects": 9,
+        "first_frame": 301,
+        "last_frame": 3796,
+        "callback_timer": [
+          120,
+          239
+        ],
+        "half_width": 120
+      },
+      "evidence": [
+        "mod/GAME/th31.lua",
+        "mod/GAME/th31_native.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "实际运行库几何测试、来源时间窗/节点及原生记录全部通过；不补默认半径，不计分。",
+      "source_hashes": {
+        "mod/GAME/th31.lua": "6a3fa3cd65880cb571e96fecee964f4c845612bd8165d046a1ade5d19fc8bc0e",
+        "mod/GAME/th31_native.lua": "4770506a890bc45d8f9535f9c4614f1c4a9863a8662ae017a708f331107e2bda",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3200001,
+      "name": "妖妖梦6道中前半",
+      "acceptance": "passed",
+      "native_validation": {
+        "key": 3200001,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 885877,
+        "active_records": 826028,
+        "active_roles": {
+          "0": 804401,
+          "2": 21627
+        },
+        "first_active_bullet": 88,
+        "last_active_bullet": 1196,
+        "frames": 1197,
+        "last_frame": 1196,
+        "host_frames": 1196,
+        "source_ticks": 0
+      },
+      "shape_validation": {
+        "key": 3200001,
+        "integrity_passed": true,
+        "acceptance": "passed",
+        "shape": 2,
+        "records": 13677,
+        "objects": 47,
+        "first_frame": 1,
+        "last_frame": 972,
+        "parts": [
+          1,
+          2,
+          8,
+          14
+        ]
+      },
+      "evidence": [
+        "mod/GAME/th34_visual.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "实际运行库几何测试、来源时间窗/节点及原生记录全部通过；不补默认半径，不计分。",
+      "source_hashes": {
+        "mod/GAME/th34_visual.lua": "5d70f3e4eccedb001ec4ca751ded316aa9ecbb9be00b3e29cee445dfb8b81d26",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3200059,
+      "name": "华灵「Butterfly Delusion」（蝶妄想）",
+      "acceptance": "passed",
+      "native_validation": {
+        "key": 3200059,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 846512,
+        "active_records": 816600,
+        "active_roles": {
+          "0": 745970,
+          "2": 70630
+        },
+        "first_active_bullet": 189,
+        "last_active_bullet": 3902,
+        "frames": 3903,
+        "last_frame": 3902,
+        "host_frames": 3902,
+        "source_ticks": 0
+      },
+      "shape_validation": {
+        "key": 3200059,
+        "integrity_passed": true,
+        "acceptance": "passed",
+        "shape": 2,
+        "records": 66728,
+        "objects": 152,
+        "first_frame": 260,
+        "last_frame": 3902,
+        "parts": [
+          1,
+          2,
+          8,
+          14
+        ]
+      },
+      "evidence": [
+        "mod/GAME/th34_visual.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "实际运行库几何测试、来源时间窗/节点及原生记录全部通过；不补默认半径，不计分。",
+      "source_hashes": {
+        "mod/GAME/th34_visual.lua": "5d70f3e4eccedb001ec4ca751ded316aa9ecbb9be00b3e29cee445dfb8b81d26",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3200081,
+      "name": "雅符「春之京都人偶」",
+      "acceptance": "passed",
+      "native_validation": {
+        "key": 3200081,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 1530780,
+        "active_records": 1440340,
+        "active_roles": {
+          "0": 1403156,
+          "2": 37184
+        },
+        "first_active_bullet": 249,
+        "last_active_bullet": 2702,
+        "frames": 2703,
+        "last_frame": 2702,
+        "host_frames": 2702,
+        "source_ticks": 0
+      },
+      "shape_validation": {
+        "key": 3200081,
+        "integrity_passed": true,
+        "acceptance": "passed",
+        "shape": 2,
+        "records": 34482,
+        "objects": 14,
+        "first_frame": 240,
+        "last_frame": 2702
+      },
+      "evidence": [
+        "mod/GAME/th34_visual.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "实际运行库几何测试、来源时间窗/节点及原生记录全部通过；不补默认半径，不计分。",
+      "source_hashes": {
+        "mod/GAME/th34_visual.lua": "5d70f3e4eccedb001ec4ca751ded316aa9ecbb9be00b3e29cee445dfb8b81d26",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3600041,
+      "name": "雪莲华5面关底1非",
+      "acceptance": "passed",
+      "native_validation": {
+        "key": 3600041,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 927916,
+        "active_records": 927902,
+        "active_roles": {
+          "0": 925009,
+          "1": 1001,
+          "2": 1892
+        },
+        "first_active_bullet": 185,
+        "last_active_bullet": 1891,
+        "frames": 1893,
+        "last_frame": 1892,
+        "host_frames": 1892,
+        "source_ticks": 3604
+      },
+      "shape_validation": {
+        "key": 3600041,
+        "integrity_passed": true,
+        "acceptance": "passed",
+        "shape": 13,
+        "records": 1001,
+        "objects": 1,
+        "first_frame": 185,
+        "last_frame": 685
+      },
+      "evidence": [
+        "mod/GAME/th38/force_field.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "实际运行库几何测试、来源时间窗/节点及原生记录全部通过；不补默认半径，不计分。",
+      "source_hashes": {
+        "mod/GAME/th38/force_field.lua": "7ede7bf03527339ffe3772f94865d11e8acdccc55fec8f0b5667a38c22dd1e96",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3600047,
+      "name": "雪莲华5面关底4非",
+      "acceptance": "passed",
+      "native_validation": {
+        "key": 3600047,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 1256894,
+        "active_records": 1256886,
+        "active_roles": {
+          "0": 1241285,
+          "1": 13509,
+          "2": 2092
+        },
+        "first_active_bullet": 210,
+        "last_active_bullet": 2091,
+        "frames": 2093,
+        "last_frame": 2092,
+        "host_frames": 2092,
+        "source_ticks": 4004
+      },
+      "shape_validation": {
+        "key": 3600047,
+        "integrity_passed": true,
+        "acceptance": "passed",
+        "shape": 13,
+        "records": 13509,
+        "objects": 9,
+        "first_frame": 210,
+        "last_frame": 960
+      },
+      "evidence": [
+        "mod/GAME/th38/force_field.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "实际运行库几何测试、来源时间窗/节点及原生记录全部通过；不补默认半径，不计分。",
+      "source_hashes": {
+        "mod/GAME/th38/force_field.lua": "7ede7bf03527339ffe3772f94865d11e8acdccc55fec8f0b5667a38c22dd1e96",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3900071,
+      "name": "祈华梦4道中",
+      "acceptance": "passed",
+      "native_validation": {
+        "key": 3900071,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 8720440,
+        "active_records": 5409185,
+        "active_roles": {
+          "0": 5219078,
+          "2": 179753,
+          "1": 10354
+        },
+        "first_active_bullet": 251,
+        "last_active_bullet": 9175,
+        "frames": 9355,
+        "last_frame": 9354,
+        "host_frames": 9354,
+        "source_ticks": 0
+      },
+      "shape_validation": {
+        "key": 3900071,
+        "integrity_passed": true,
+        "acceptance": "passed",
+        "shape": 14,
+        "records": 10354,
+        "objects": 4,
+        "first_frame": 5172,
+        "last_frame": 8698
+      },
+      "evidence": [
+        "mod/GAME/th41.lua",
+        "mod/GAME/ports/owned_objects.lua",
+        "mod/GAME/ports/theis/EISlib/stage/stage4/s4_enemy.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "实际运行库几何测试、来源时间窗/节点及原生记录全部通过；不补默认半径，不计分。",
+      "source_hashes": {
+        "mod/GAME/th41.lua": "e57dc668a0ddffc5e19aa31b9654426565652cdf594420310d3608dc52693b73",
+        "mod/GAME/ports/owned_objects.lua": "ecdbec43f379229be8d682a7c85ab16b1c207ae53cc90b2e73a57b785ee2a8b3",
+        "mod/GAME/ports/theis/EISlib/stage/stage4/s4_enemy.lua": "dd9b2b85c9922b49d8f8141af4871903161e69f2580dc4a3fdc6e3e0861ef9e0",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 4100144,
+      "name": "光壁「满月帷幕」",
+      "acceptance": "passed",
+      "native_validation": {
+        "key": 4100144,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 271862,
+        "active_records": 267857,
+        "active_roles": {
+          "0": 264849,
+          "1": 3008
+        },
+        "first_active_bullet": 120,
+        "last_active_bullet": 722,
+        "frames": 723,
+        "last_frame": 722,
+        "host_frames": 722,
+        "source_ticks": 0
+      },
+      "shape_validation": {
+        "key": 4100144,
+        "integrity_passed": true,
+        "acceptance": "passed",
+        "shape": 12,
+        "records": 3008,
+        "objects": 32,
+        "first_frame": 606,
+        "last_frame": 721
+      },
+      "evidence": [
+        "mod/GAME/th43/runtime.lua",
+        "mod/GAME/th43/combat.lua",
+        "mod/GAME/th43/source/EISlib/bullet/laser.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "实际运行库几何测试、来源时间窗/节点及原生记录全部通过；不补默认半径，不计分。",
+      "source_hashes": {
+        "mod/GAME/th43/runtime.lua": "f299a89a8ac214021032b9312cfea5fce0c36e049ffa3cd914cef82d7897854b",
+        "mod/GAME/th43/combat.lua": "f9c4c4045c99ed4ea8cf2fef9bc512fc22ac368e55db7993a27ac7bf84358824",
+        "mod/GAME/th43/source/EISlib/bullet/laser.lua": "2ce205ae86441986e50930aed4399ad54203a91af945330fe11c2b23c2f83692",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 4100221,
+      "name": "「栖霞园的自由宣言」",
+      "acceptance": "passed",
+      "native_validation": {
+        "key": 4100221,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 6755147,
+        "active_records": 3813280,
+        "active_roles": {
+          "0": 3797939,
+          "2": 4502,
+          "1": 10839
+        },
+        "first_active_bullet": 0,
+        "last_active_bullet": 4502,
+        "frames": 4503,
+        "last_frame": 4502,
+        "host_frames": 4502,
+        "source_ticks": 0
+      },
+      "shape_validation": {
+        "key": 4100221,
+        "integrity_passed": true,
+        "acceptance": "passed",
+        "shape": 12,
+        "records": 10839,
+        "objects": 223,
+        "first_frame": 925,
+        "last_frame": 4373
+      },
+      "evidence": [
+        "mod/GAME/th43/runtime.lua",
+        "mod/GAME/th43/combat.lua",
+        "mod/GAME/th43/source/EISlib/bullet/laser.lua",
+        "macos/lua/threat_capture.lua",
+        "macos/lua/threat_capture_geometry.lua"
+      ],
+      "source_review": "实际运行库几何测试、来源时间窗/节点及原生记录全部通过；不补默认半径，不计分。",
+      "source_hashes": {
+        "mod/GAME/th43/runtime.lua": "f299a89a8ac214021032b9312cfea5fce0c36e049ffa3cd914cef82d7897854b",
+        "mod/GAME/th43/combat.lua": "f9c4c4045c99ed4ea8cf2fef9bc512fc22ac368e55db7993a27ac7bf84358824",
+        "mod/GAME/th43/source/EISlib/bullet/laser.lua": "2ce205ae86441986e50930aed4399ad54203a91af945330fe11c2b23c2f83692",
+        "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3500001,
+      "name": "幕华祭春雪1道中#1",
+      "acceptance": "passed",
+      "native_validation": {
+        "key": 3500001,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 3830122,
+        "active_records": 2798648,
+        "active_roles": {
+          "2": 95076,
+          "0": 2703572
+        },
+        "first_active_bullet": 494,
+        "last_active_bullet": 5902,
+        "frames": 5903,
+        "last_frame": 5902,
+        "host_frames": 5902,
+        "source_ticks": 0
+      },
+      "shape_validation": {
+        "key": 3500001,
+        "integrity_passed": true,
+        "acceptance": "passed",
+        "shape": 6,
+        "records": 1421424,
+        "objects": 8180,
+        "first_frame": 494,
+        "last_frame": 5902,
+        "inactive_type0_records": 2200
+      },
+      "evidence": [
+        "mod/GAME/th37/runtime.lua",
+        "mod/GAME/th37/catalogue.lua",
+        "macos/lua/threat_capture_geometry.lua",
+        "tools/threat_v2/test_spring_geometry.lua"
+      ],
+      "source_review": "实际运行库几何测试、来源时间窗/节点及原生记录全部通过；不补默认半径，不计分。",
+      "source_hashes": {
+        "mod/GAME/th37/runtime.lua": "b5ba530e0bcc2bc43c60cf531c4c4c2a0b169b22fd106a8b8da804010e39a837",
+        "mod/GAME/th37/catalogue.lua": "445b68b5cca87444781e4bac4c313e54a1762ffa54a3b60da62fa411dbfeb85f",
+        "macos/lua/threat_capture_geometry.lua": "c4a0c7d0639a9c85b1fa7d082af1db938cda7358e76eef80e01bd384fc7833f2",
+        "tools/threat_v2/test_spring_geometry.lua": "31d77f0666f2d378a6f4732054e4cc97abe27fd10b8f09e05e6758a4fa2b1d6d"
+      },
+      "validation_fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+      "compatible_current_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19"
+    },
+    {
+      "key": 3900074,
+      "level": 39,
+      "index": 74,
+      "name": "影符「天海激流」",
+      "acceptance": "passed",
+      "expectation": "native_bent_nodes",
+      "repair": "祈华梦未标记曲线直接读取正式节点和包络；判定开关遵从原frame的self.colli",
+      "native_validation": {
+        "key": 3900074,
+        "integrity_passed": true,
+        "errors": [],
+        "records": 15692445,
+        "active_records": 1232689,
+        "active_roles": {
+          "0": 1217135,
+          "2": 15554
+        },
+        "first_active_bullet": 294,
+        "last_active_bullet": 3138,
+        "frames": 3173,
+        "last_frame": 3172,
+        "acceptance": "passed",
+        "curve_objects": 312,
+        "curve_records": 14375392,
+        "active_curve_records": 0,
+        "parts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "source_constructor_test": "test_capture_geometry.lua",
+        "note": "节点激活取原frame读取的self.colli与alpha；不把原引擎a=b=0当作无曲线，也不以_colli代替真实开关。"
+      },
+      "validation_fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19",
+      "evidence": [
+        "macos/lua/threat_capture_geometry.lua",
+        "mod/GAME/ports/theis/THlib/laser/bentlaser.lua",
+        "mod/GAME/ports/theis/EISlib/bullet/laser.lua",
+        "tools/threat_v2/theis_curve_capture_20261207.json"
+      ]
+    }
+  ],
+  "full_batch_run_previous_stopped": "/tmp/bossrush-complete-verified-20261207",
+  "full_batch_run": "/tmp/bossrush-complete-current-20261207",
+  "backend_validation": {
+    "spring": {
+      "level": 35,
+      "entries": 121,
+      "all_integrity_passed": true,
+      "unexpected_no_attack": [],
+      "fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966"
+    }
+  },
+  "compatibility": "tools/threat_v2/capture_compatibility_20261207.json",
+  "full_sampled": 1219,
+  "full_integrity_passed": 1219,
+  "full_independent_audit_passed": 1219,
+  "missing_entries": [],
+  "failed_entries": [],
+  "no_active_attack": [
+    3000089,
+    3000103,
+    3500003,
+    3500009,
+    3500019,
+    3500028,
+    3500041,
+    3500044,
+    3500052,
+    3500069,
+    3500095,
+    3500100,
+    3500119,
+    3500121,
+    3700032,
+    3700060,
+    3700062,
+    3700070,
+    3700072,
+    3700095,
+    3700097
+  ],
+  "unexpected_no_attack": [],
+  "full_report": "tools/threat_v2/complete_capture_20261207.json"
+}

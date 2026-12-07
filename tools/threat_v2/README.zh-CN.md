@@ -1,0 +1,107 @@
+# 威胁度采样修复
+
+当前已完成1219/1219项完整采样与原始流独立验收，含1197个移植条目及22张原创卡，排除文花帖；缺项0、不完整0。21个无激活攻击条目均已按来源确认过渡/演出，单列而不记零分。修复与169项专项通过后才补采；实际结果见[完整采样验收报告](../../威胁度完整采样验收报告.md)及`complete_capture_20261207.json`。
+
+691项完整旧记录经限定源码变更、对象源回调与逐文件SHA-256证明兼容后复用；528项来自曲线识别修复后的版本。实际采样指纹与原始值均保留。评分仍停用，V2.1调参已撤回；R=1+min(U/28,3)及其余权重不变。U查自机附近来弹的实测速度方向，不使用发弹源空间散布。
+
+## 验收顺序
+
+1. 核对原始脚本，区分等待/过渡条目与漏掉的攻击；不通过补弹、默认半径或拉高权重掩盖问题。
+2. 修复采样环境、时钟、判定几何和生命周期；必要的移植运行时修复必须有原作证据。
+3. 形状和时序测试通过后，仅用明确的采样键逐项做 Mac 原生专项验收。
+4. 47项及新增手写入口的来源核对、原生文件完整性和语义检查均通过，且源码指纹一致，或有明确限定变更及逐文件哈希的兼容证明后，才允许全量重采。发现一项缺漏即停止整批，禁止继续给缺漏数据计分。
+
+`capture_repairs_20261207.json` 保存 47 项矩阵。`capture_complete.py` 不指定 `--keys` 时检查门槛；`run_all.py` 旧入口停用。`score_all.py` 旧评分入口停用，尚未让新几何数据进入原来的圆化评分器。
+
+## 新采样口径（schema 4）
+
+`macos/lua/threat_capture.lua` 进入正式符卡练习，不射击，使用隔离的 `BOSSRUSH_MAC_DATA`，在卡的 init 开始计时、自然 del 结束。去掉 1800 帧上限；诊断探针截断显式标为未完成。关闭受击回调，不重写自机的 protect/death 状态，避免“弹幕结界”等读取无敌状态的脚本被永久冻结。
+
+每宿主碰撞前采一次；雪莲华的每个 120Hz 源 tick 另采，保留其两个半帧。普通弹保留实际圆/椭圆/旋转框；激光保留端部长度、宽度、节点、活跃标志和包络。复合形状共用对象 ID，以 part 区分，不能在评分时把每个节点当作独立子弹重复累加。
+
+20 个 float32 字段：`frame,id,part,shape,x,y,a,b,rot,group,color,active,role,source_tick,aux0,aux1,aux2,aux3,previous_x,previous_y`。
+
+| shape | 原始几何和字段含义 |
+| --- | --- |
+| 0/1/2 | 圆/椭圆/旋转框；x/y 中心，a/b 半轴或半边长，rot 角度 |
+| 3 | 锥端直线光；a/b=l1/l2，aux0=l3、aux1=宽度 |
+| 4 | 胶囊；x/y 起点，a/b 终点，aux0 半径 |
+| 5 | 曲线节点圆；part 节点序号，a/b 半径；原包络参数存 aux 与末两列 |
+| 6 | MHJ 手动扫掠椭圆；a/b 含原作固定自机半径的半轴，aux0投影比例、aux1原弹型，末两列上一位置；投影在线段外时回退当前端点，不能按无限直线计算 |
+| 8 | 夏夜祭自定义体术；a/b=region×width/height，rot 保留原作角度，aux0 标记等比缩放；非等比原算法对距离加目标半径后判定 |
+| 9 | 永夜篇实体框；x/y 为宿主坐标，a/b 为原坐标中截断后的 left/top，rot 为原坐标角度；aux0/1 为整数宽高，aux2 为内部命中区比例，aux3 为投影比例；末两列上一位置。外框推挤不能视为全框致死 |
+| 10 | 与该对象关联的遮罩；role=4，不是攻击弹；aux0 类型、aux1 顺序、aux2 圆形标志，保留前八个遮罩的组合顺序 |
+| 11 | 永夜抄火花的旋转长框；x/y为中心，a=295、b=外判定宽度/2、rot=朝向，source_tick为原回调timer，aux0为内框宽度。直接在原spark_hit调用处采集，保留移动前的真实原点；不把四个动画层重复当成四束激光 |
+| 12 | 栖霞园EIS激光；a/b=l1/l2，aux0=l3，aux1/2为实际端部/中部半宽（含原贴图判定倍率）。中段以一半长度为界线性增减，保留w0与w1两档；GHOST组也必须采集 |
+| 13 | 雪莲华太阳力场；a/b为原float32横纵缩放，aux0为原半径6.4，末两列为原Unity坐标。判定为横纵边界与横轴半径圆的交集，按原函数float32顺序还原；不替换为椭圆 |
+| 14 | 祈华梦4道中激光圈；a/b为内外半径，按原代码与自机半径相加减后比较到圆心距离；不受宿主colli开关控制 |
+
+妖妖梦拖尾/灵体保存真正参与判定的1、2、8、14…历史节点，每个节点是全尺寸除以3后的轴对齐框；共用父对象ID。人偶的体术开关独立于可受弹开关。永夜抄卫星斩在原`contact_box`调用处记录斩击宽高，避免GHOST组漏采。
+
+`frames.f32.gz` 每帧另存 12 项：时间、宿主记录增量、累计活跃记录数、对象数、自机 x/y/a/b、protect/death/hit、实际宿主 tick；逻辑帧与宿主 tick 分开保留缓速时间。`objects.jsonl.gz` 记录引擎分配代号与源函数位置。身份按原生 uid 区分，出生动画或脚本重置 timer 不产生新子弹，复用 Lua 表也不合并两个不同分配的对象。`capture.json` 的自然结束和几何状态必须再经过 `capture_audit.py` 核对文件字节数、逐帧连续性、记录总数和对象清单。即使通过文件核对，也必须确认该攻击应出现的弹/光实际出现；不能只看 complete=true。
+
+祈华梦未标记曲线的专项见`validate_theis_curve.py`与`theis_curve_capture_20261207.json`；复用证明由`capture_reuse.py`核对，不能改写旧记录指纹。最终目录检查用`report_capture.py --run-dir /tmp/bossrush-complete-current-20261207 --compatibility-file tools/threat_v2/capture_compatibility_20261207.json --output tools/threat_v2/complete_capture_20261207.json`，逐流重读，不计分。
+
+专项验证入口：`test_capture_geometry.lua`、`test_capture_audit.py`、`check_stage_scheduler.lua`、`tools/th38-tests/check_emitter_end_tick.lua`。所有结果仍是固定站位、固定种子下的观测；不外推为路线反馈或随机范围已覆盖。
+
+## 历史入口与旧数据（已停用）
+
+# 威胁度 V2 的全目录观测
+
+本目录保留旧五卡原型，并增加当前练习目录的 Mac 原生采样与批量处理。2026-12-07 的结果见[原作实测报告](../../威胁度V2全目录实测报告.md)、[原作1197条CSV](reference_cards_20261207.csv)和[全量JSON](all_cards_20261207.json)。跑批范围固定为游戏内容提交 `07e07abe` 下的 1219 个条目，排除文花帖；报告只分析原作1197条，原创试验场22张仅保留在全量原始输出中，不纳入本轮结论。它不是全游戏难度排名器。
+
+**采样缺漏尚未补齐，暂停参数校准。** V2.1配置和调参结论已撤回；全量旧数据目前仅作缺漏诊断，不是完整实测。当前工作是补齐时段、实际判定与各后端弹体，继续使用旧参数。
+
+## 固定口径
+
+`model.py` 的 `Parameters` 和计算公式沿用原 V2。该历史版本只增加 gzip 轨迹读取。新采样器 `macos/lua/threat_v2_export.lua` 观察正式符卡练习：不射击，自机固定 (0,−176)，不让受击消弹改变弹场；按卡 init 计时，每两宿主逻辑帧记录，最多 1800 帧，卡时限更短时相应截断。卡前加载不消费采样时间，自然结算后自动返回标题。
+
+种子基数是 20260916，每条卡 init 时使用“基数 + 原练习注册索引 × 7919”。一次固定种子不提供随机坏波范围。长卡只有前 30 秒窗口，不证明后续阶段。
+
+评分只分析 y=−176、x∈[−184,184] 的板底线。微避限制 |x|≤24；择位使用全宽。参考半径 0.75、移速 4、前视 120 帧、反应与重规划间隔各 12 帧等均未调参。原生轨迹差分用于速度；圆弹使用半径，普通弹统一取大半轴圆近似，直线激光取矩形；普通矩形弹的角部未覆盖，不能称为完整原生判定。曲线及缺失尺寸另列覆盖状态。路线改变不会反馈到发弹逻辑，因此自机狙、Boss 游走等结果是中央弹场下的条件估计。
+
+## 复现
+
+需要现有 Mac 构建环境、Python NumPy/Matplotlib 与 Clang。先通过正式管线更新应用资源，再执行采样；不要在采样进程运行时更新应用包。
+
+```sh
+python3 macos/build.py --update-assets
+
+python3 tools/threat_v2/run_all.py \
+  --run-dir /tmp/bossrush-threat-all-20261207 --workers 3
+
+python3 tools/threat_v2/score_all.py \
+  --run-dir /tmp/bossrush-threat-all-20261207 \
+  --output tools/threat_v2/all_cards_20261207.json --workers 4
+
+python3 tools/threat_v2/verify_acceleration.py \
+  --run-dir /tmp/bossrush-threat-all-20261207 \
+  --output tools/threat_v2/acceleration_parity_20261207.json
+
+python3 tools/threat_v2/report_all.py \
+  --run-dir /tmp/bossrush-threat-all-20261207
+```
+
+采样进程各用独立 `BOSSRUSH_MAC_DATA`，不接触源码目录的玩家数据。已关闭并写好元数据的轨迹会压缩为 `.f32.gz`；完成元数据用于续跑。诊断模式只在显式设置 `BOSSRUSH_MAC_TEST=threat-v2` 时启用。该历史版本曾允许采样同时计分；现已停用，不能按此方式重跑。
+
+这批旧轨迹约4.6GB，已随过期试跑原始流清理；`/tmp/bossrush-threat-all-20261207`仅保留元数据和日志，旧JSON/CSV与图表仅作历史诊断。当前有效验收记录在`/tmp/bossrush-backend-verified-168-20261207`，完整重采在`/tmp/bossrush-complete-current-20261207`。不使用旧流补默认尺寸或重算分数。
+
+## 数据与覆盖状态
+
+每条轨迹由原生浮点记录构成，每行十个 float32：`frame,id,x,y,a,b,rot_deg,kind,group,color`。`kind=0` 为圆、`kind=1` 为矩形。加载时按对象身份差分加入 vx/vy。元数据记录最后一帧、记录数、缺失尺寸数、未覆盖几何数和结束原因。采样键是“level×100000+练习注册索引”，与原卡号 `id` 区分。
+
+| 状态 | 含义 |
+| --- | --- |
+| `ok` | 满足本采集器及 V2 字段要求，给出三策略读数；不代表二维机制完整覆盖 |
+| `sampled_curve` | 雪莲华曲线光使用原碰撞节点；相邻节点会重复累加压力，分数不宜与普通弹直接比较 |
+| `partial_geometry` | 存在当前采集器未覆盖的几何，只有已记录子集的分数 |
+| `unknown_collision` | 判定尺寸缺失，拒绝评分 |
+| `no_active_geometry` | 窗口内没有可评分弹体记录，不把它解释为零威胁 |
+| `no_supported_geometry` | 窗口内只有未覆盖几何，没有可评分的子集 |
+| `runtime_error` | 采样发生运行异常或卡片未启动；本轮没有此状态 |
+
+`radius_coverage=1` 只表示参与计算的记录有尺寸，不能替代上述几何覆盖状态。CSV 的 `frames` 是实际采样帧数；`collision_fraction` 是保守扫掠占用比例，不是原生死亡率。P10 是第 10 百分位；`movement_per_second` 采用全采样时长，不是必须移动的下界。各卡的评分统计从中央首次 F>0.1 起，同一卡三种策略使用同一窗口。
+
+`accelerated.py` 缓存相同可见弹集合的压力场，`path_dp.cpp` 实现与原 Python 相同的动态规划，关闭浮点乘加融合以保持相同择路。`verify_acceleration.py` 对随机障碍场和真实轨迹逐值核对路线及全部策略分量。评分器没有读取卡名、原作排名或原创/移植标签来改变权重。
+
+旧五卡的 `run.py` / `trace.lua` 使用 Lua 模拟；本轮全目录使用 Mac 原生流程，不能把两套采样及不同种子的数值混在一个排行榜里。

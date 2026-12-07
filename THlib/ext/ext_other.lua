@@ -242,7 +242,8 @@ end
 function ext.GetFakeFPS()
     local player = player
     local v = lstg.var
-    return ext.time_slow_level[Forbid(lstg.var.timeslow or 1, 1, 4)] *
+    -- 移植脚本也使用1.5倍缓速；整数档仍与原表的1、1/2、1/3、1/4相同。
+    return (1 / Forbid(lstg.var.timeslow or 1, 1, 4)) *
             ((IsValid(player) and player.camera and player.camera.fpsing) and (player.camera.fps / 60) or 1) *
             ((v.CYFPS or 60) / 60)
 end

@@ -235,6 +235,11 @@ local function texture(p,index)
     cache[index]={name,profile}
     return name,profile
 end
+-- 诊断读取与正式投影/判定共用弹型入口，保留type取整、最小值与原运行时回退规则。
+function R.weaponProfile(s)
+    local _,profile=texture(s.pattern,s.type)
+    return profile
+end
 function R.loadPattern(id)
     if not R.patterns[id] then
         local p=dofile('mod/GAME/th37/patterns/'..id..'.lua');R.patterns[id]=p

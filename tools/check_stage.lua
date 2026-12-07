@@ -781,7 +781,11 @@ task.New = function(obj, fn)
     tasks[#tasks + 1] = { co = co, obj = obj, wait = 0 }
     return co
 end
-task.Wait = function(n) coroutine.yield(math.max(0, math.floor(n or 1))) end
+task.Wait = function(n)
+    n = math.max(0, math.floor(n or 1))
+    -- 真正的Ltask.Wait(0)直接返回，不让零等待平白占用一帧。
+    if n > 0 then coroutine.yield(n) end
+end
 task.Wait2 = task.Wait
 task.GetSelf = function() return current_task and current_task.obj or nil end
 task.Do = function() end
@@ -1275,7 +1279,9 @@ local function step_tasks()
             if coroutine.status(t.co) == "dead" then
                 table.remove(tasks, i)
             else
-                t.wait = delay or 0
+                -- 本次yield已经跨到下一帧；再跳过n帧会把Wait(n)变成n+1帧。
+                -- 同时覆盖MoveTo等直接yield(n)的桩件，以及裸yield()的一帧等待。
+                t.wait = math.max(0, (delay or 1) - 1)
             end
         end
     end

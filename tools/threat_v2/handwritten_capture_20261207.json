@@ -1,0 +1,174 @@
+{
+  "fingerprint": "5e334c6ffdae7a735fb57f7cf4396e7c571fe91970d29913b4c8613ddf39f966",
+  "score_ready": false,
+  "rows": [
+    {
+      "key": 2900011,
+      "integrity_passed": true,
+      "acceptance": "passed",
+      "shape": 11,
+      "records": 1253,
+      "objects": 11,
+      "first_frame": 209,
+      "last_frame": 2161,
+      "callback_timer": [
+        59,
+        178
+      ],
+      "half_width": 144
+    },
+    {
+      "key": 2900013,
+      "integrity_passed": true,
+      "acceptance": "passed",
+      "shape": 2,
+      "records": 10712,
+      "objects": 171,
+      "first_frame": 260,
+      "last_frame": 9441,
+      "half_sizes": [
+        [
+          5.333333492279053,
+          341.3333435058594
+        ],
+        [
+          8.0,
+          0.3333333432674408
+        ]
+      ]
+    },
+    {
+      "key": 2900104,
+      "integrity_passed": true,
+      "acceptance": "passed",
+      "shape": 11,
+      "records": 2280,
+      "objects": 12,
+      "first_frame": 301,
+      "last_frame": 2950,
+      "callback_timer": [
+        120,
+        309
+      ],
+      "half_width": 80
+    },
+    {
+      "key": 2900106,
+      "integrity_passed": true,
+      "acceptance": "passed",
+      "shape": 11,
+      "records": 1080,
+      "objects": 9,
+      "first_frame": 301,
+      "last_frame": 3796,
+      "callback_timer": [
+        120,
+        239
+      ],
+      "half_width": 120
+    },
+    {
+      "key": 3200001,
+      "integrity_passed": true,
+      "acceptance": "passed",
+      "shape": 2,
+      "records": 13677,
+      "objects": 47,
+      "first_frame": 1,
+      "last_frame": 972,
+      "parts": [
+        1,
+        2,
+        8,
+        14
+      ]
+    },
+    {
+      "key": 3200059,
+      "integrity_passed": true,
+      "acceptance": "passed",
+      "shape": 2,
+      "records": 66728,
+      "objects": 152,
+      "first_frame": 260,
+      "last_frame": 3902,
+      "parts": [
+        1,
+        2,
+        8,
+        14
+      ]
+    },
+    {
+      "key": 3200081,
+      "integrity_passed": true,
+      "acceptance": "passed",
+      "shape": 2,
+      "records": 34482,
+      "objects": 14,
+      "first_frame": 240,
+      "last_frame": 2702
+    },
+    {
+      "key": 3500001,
+      "integrity_passed": true,
+      "acceptance": "passed",
+      "shape": 6,
+      "records": 1421424,
+      "objects": 8180,
+      "first_frame": 494,
+      "last_frame": 5902,
+      "inactive_type0_records": 2200
+    },
+    {
+      "key": 3600041,
+      "integrity_passed": true,
+      "acceptance": "passed",
+      "shape": 13,
+      "records": 1001,
+      "objects": 1,
+      "first_frame": 185,
+      "last_frame": 685
+    },
+    {
+      "key": 3600047,
+      "integrity_passed": true,
+      "acceptance": "passed",
+      "shape": 13,
+      "records": 13509,
+      "objects": 9,
+      "first_frame": 210,
+      "last_frame": 960
+    },
+    {
+      "key": 3900071,
+      "integrity_passed": true,
+      "acceptance": "passed",
+      "shape": 14,
+      "records": 10354,
+      "objects": 4,
+      "first_frame": 5172,
+      "last_frame": 8698
+    },
+    {
+      "key": 4100144,
+      "integrity_passed": true,
+      "acceptance": "passed",
+      "shape": 12,
+      "records": 3008,
+      "objects": 32,
+      "first_frame": 606,
+      "last_frame": 721
+    },
+    {
+      "key": 4100221,
+      "integrity_passed": true,
+      "acceptance": "passed",
+      "shape": 12,
+      "records": 10839,
+      "objects": 223,
+      "first_frame": 925,
+      "last_frame": 4373
+    }
+  ]
+}

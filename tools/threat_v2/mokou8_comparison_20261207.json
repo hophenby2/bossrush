@@ -1,0 +1,211 @@
+{
+  "card_id": 391,
+  "policy": "centre_micro",
+  "parameters": {
+    "player_radius": 0.75,
+    "y": -176,
+    "x_step": 2,
+    "speed": 4,
+    "horizon": 120,
+    "reaction": 12,
+    "decision": 12,
+    "comfort": 3,
+    "timing_error": 3,
+    "reading_span": 28,
+    "kinetic_range": 16,
+    "kinetic_weight": 1.5
+  },
+  "old_source_commit": "c02cb6d7",
+  "native_attack_source_commit": "07e07abe",
+  "old_five_seed_median": 330.55944527727814,
+  "old_same_base_seed_reproduced_exactly": true,
+  "old": {
+    "seed_base": 20260916,
+    "registry_index": 45,
+    "seed_argument": 20617271,
+    "rng": "32-bit LCG with multiplicative seed pre-mixing",
+    "input_radius": 3,
+    "score": 331.69219851546734,
+    "meta": {
+      "id": "391",
+      "index": "45",
+      "name": "非符八",
+      "spell": "false",
+      "seconds": "60",
+      "sample": "2",
+      "seed_base": "20260916",
+      "last_frame": "1800",
+      "records": "240883",
+      "unknown_radius": "0",
+      "object_records": "240883",
+      "bullet_records": "0",
+      "laser_records": "0"
+    },
+    "metrics": {
+      "score": 331.69219851546734,
+      "base_pressure": 2.043708820926262,
+      "cadence": 0.65295334283962,
+      "flow": 2.210537731849525,
+      "overlap": 1.3578288338065578,
+      "collision_fraction": 0.0,
+      "clearance_p10": 7.517835851462289,
+      "gap_p10": 30.0,
+      "movement_per_second": 83.53333333333333,
+      "large_relocations": 0
+    },
+    "reading_factor": 1.1437500034059798,
+    "score_parts": {
+      "100RA": 233.74919708952433,
+      "150K": 97.94300142594301
+    }
+  },
+  "native": {
+    "seed_base": 20260916,
+    "registry_index": 48,
+    "seed_argument": 20641028,
+    "rng": "engine Rand()",
+    "input_radius": 2,
+    "score": 315.49265558284736,
+    "meta": {
+      "id": "391",
+      "index": "48",
+      "name": "永夜抄EX关底8非",
+      "spell": "false",
+      "seconds": "60.000",
+      "sample": "2",
+      "seed_base": "20260916",
+      "last_frame": "1800",
+      "records": "236771",
+      "unknown_radius": "0",
+      "unsupported_geometry": "0",
+      "laser_records": "0",
+      "ended": "window"
+    },
+    "metrics": {
+      "score": 315.49265558284736,
+      "base_pressure": 1.9026486349884277,
+      "cadence": 0.5596473779609735,
+      "flow": 2.060263475071298,
+      "overlap": 1.2714021486121951,
+      "collision_fraction": 0.0,
+      "clearance_p10": 7.987026778842659,
+      "gap_p10": 38.0,
+      "movement_per_second": 89.26666666666667,
+      "large_relocations": 0
+    },
+    "reading_factor": 1.2169643129621233,
+    "score_parts": {
+      "100RA": 231.54554888870135,
+      "150K": 83.94710669414603
+    }
+  },
+  "radius_only_controls": {
+    "old_positions_radius_2": {
+      "card": 391,
+      "name": "非符八",
+      "frames": 1800,
+      "active_from": 426,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 364.22645397132516,
+          "base_pressure": 2.2315077899504554,
+          "cadence": 0.726651664904632,
+          "flow": 2.3439919018118047,
+          "overlap": 1.3216191971253002,
+          "collision_fraction": 0.03784570596797671,
+          "clearance_p10": 2.269256567658285,
+          "gap_p10": 32.0,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 305.42493793630194,
+          "base_pressure": 1.8896597213985558,
+          "cadence": 0.5953007110515189,
+          "flow": 2.051232052717072,
+          "overlap": 1.2527753047837606,
+          "collision_fraction": 0.0,
+          "clearance_p10": 9.185984145455231,
+          "gap_p10": 38.0,
+          "movement_per_second": 85.93333333333334,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 249.49357372511906,
+          "base_pressure": 1.4583833829138015,
+          "cadence": 0.5512731587175372,
+          "flow": 1.6177514055722304,
+          "overlap": 0.8110552974324348,
+          "collision_fraction": 0.0,
+          "clearance_p10": 7.093680304007268,
+          "gap_p10": 24.0,
+          "movement_per_second": 60.4,
+          "large_relocations": 1
+        }
+      },
+      "scatter": 4.025000095367432,
+      "reading_factor": 1.1437500034059798
+    },
+    "native_positions_radius_3": {
+      "card": 2900048,
+      "name": "永夜抄EX关底8非",
+      "frames": 1800,
+      "active_from": 408,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 409.87489865934066,
+          "base_pressure": 2.4677541276453536,
+          "cadence": 0.7303868533893564,
+          "flow": 2.499231337274108,
+          "overlap": 1.456810375016356,
+          "collision_fraction": 0.06321839080459771,
+          "clearance_p10": 1.8701380031591786,
+          "gap_p10": 26.0,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 343.1330302764274,
+          "base_pressure": 2.049254282138799,
+          "cadence": 0.6249739821443613,
+          "flow": 2.2086580897863177,
+          "overlap": 1.3785354757518022,
+          "collision_fraction": 0.0,
+          "clearance_p10": 7.265014893972185,
+          "gap_p10": 32.0,
+          "movement_per_second": 85.13333333333334,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 277.85170840502695,
+          "base_pressure": 1.543838495696574,
+          "cadence": 0.599813819873607,
+          "flow": 1.7003770943754268,
+          "overlap": 0.8656349502019401,
+          "collision_fraction": 0.0,
+          "clearance_p10": 6.727025322259809,
+          "gap_p10": 20.0,
+          "movement_per_second": 64.93333333333334,
+          "large_relocations": 3
+        }
+      },
+      "scatter": 6.075000762939453,
+      "reading_factor": 1.2169643129621233
+    }
+  },
+  "notes": [
+    "半径改写仅在隔离的离线记录中进行，未改变游戏参数或全量结果。",
+    "坐标、速度和原有采样帧保留；重跑同一V2规划和评分，统计起点仍由原有F>0.1规则自动确定。",
+    "该实验隔离尺寸的作用；两种记录还存在随机流、代码版本及执行器差异，不能将剩余分差全归因于某一项。",
+    "本轮不是与旧结果输入一致的同条件复测。"
+  ],
+  "geometry_caveat": {
+    "old_input": "circle radius 3 from generic square style",
+    "native_actual_shape": "axis-aligned rectangle with halfwidths a=b=2",
+    "native_v2_record_shape": "circle radius 2, kind=0",
+    "rect_corners_covered": false,
+    "circumscribed_circle_radius": 2.8284271247461903
+  }
+}

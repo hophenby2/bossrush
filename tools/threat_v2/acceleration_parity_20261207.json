@@ -1,0 +1,23 @@
+{
+  "random_dp_fields": 20,
+  "native_cases": [
+    {
+      "key": 10000001,
+      "name": "星潮「三臂银河的潮汐」",
+      "exact_policy_metrics": true,
+      "exact_routes": true
+    },
+    {
+      "key": 10000022,
+      "name": "冰海「冰面下的游鱼」",
+      "exact_policy_metrics": true,
+      "exact_routes": true
+    },
+    {
+      "key": 2900131,
+      "name": "萤符「地上的彗星」",
+      "exact_policy_metrics": true,
+      "exact_routes": true
+    }
+  ]
+}

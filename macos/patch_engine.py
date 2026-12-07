@@ -10,6 +10,10 @@ def replace(path,before,after):
  if before not in s:raise RuntimeError('补丁上下文不匹配：'+path)
  p.write_text(s.replace(before,after))
 replace('CMakeLists.txt','include(CocosBuildSet)','enable_language(OBJC OBJCXX)\ninclude(CocosBuildSet)')
+# 诊断采样读取引擎分配代号；timer会被出生动画/脚本重置，不能充当对象身份。
+# 复用现有只读FFI接口，不增加游戏对象属性或修改游戏状态。
+replace('android/object_access.inc', 'case 18: return object->colli;',
+        'case 18: return object->colli;\n    case 19: return object->uid;')
 replace('CMakeSources.cmake','${RUNTIME_SRC_ROOT}/proj.ios_mac/mac/main.mm','"'+str(root/'native/main.mm')+'"')
 replace('frameworks/LSTG/AppFrame.cpp','if (pos == root.size() - postfix.size())','if (false && pos == root.size() - postfix.size())')
 replace('CMakeLists.txt','LINK_FLAGS "-pagezero_size 10000 -image_base 100000000"','LINK_FLAGS ""')

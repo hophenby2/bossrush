@@ -150,6 +150,8 @@ function Card.createFullCard(name,kind,times,hp,drop,prepare,practice,main,finis
     card.phase_name=title
     function card:before()
         R.scope=self
+        -- 原作脚本里的_boss必须指向本作实际Boss，不能继承宿主隐藏练习载体。
+        E._boss=self
         self.protect=true
         if R.practice then practice(self) else prepare(self) end
         if valid(self) then self.protect=false end

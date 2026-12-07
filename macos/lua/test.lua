@@ -2,6 +2,7 @@
 local T={}
 function T.install()
     local mode=os.getenv('BOSSRUSH_MAC_TEST')
+    if mode=='threat-v2' then return dofile('macos/threat_v2_export.lua').install() end
     if mode=='math-report' then return dofile('macos/math_report_export.lua').install() end
     if mode=='math-stage' then return dofile('macos/stagetest_test.lua').install() end
     if mode=='boss-feedback' then return dofile('macos/boss_feedback_test.lua').install() end
@@ -18,6 +19,7 @@ function T.install()
     if mode=='th38-force-field' then return dofile('macos/th38_force_field_test.lua').install() end
     if mode=='th07-white-phase' then return dofile('macos/th07_white_phase_test.lua').install() end
     if mode=='reported-cards' then return dofile('macos/reported_cards_test.lua').install() end
+    if mode=='threat-capture' then return dofile('macos/threat_capture.lua').install() end
     if mode=='practice-players' then return dofile('macos/practice_players_test.lua').install() end
     if mode=='original-sounds' then return dofile('macos/original_sounds_test.lua').install() end
     if mode=='starlit-perf' then return dofile('macos/starlit_perf.lua').install() end

@@ -54,6 +54,11 @@ local function new(class,...)
     return o
 end
 env.New,api.New=new,new
+-- 原作四道中会枚举敌组清场；宿主隐藏练习载体也在NONTJT组，必须隔离。
+env.ObjList=dofile('mod/GAME/ports/owned_objects.lua')(ObjList,
+    function(o)return o.theis_port_object end,
+    {[GROUP.ENEMY]=true,[GROUP.NONTJT]=true,[GROUP.ENEMY_BULLET]=true,[GROUP.INDES]=true,[GROUP.LASER]=true})
+api.ObjList=env.ObjList
 env.GROUP_GHOST,env.GROUP_ENEMY,env.GROUP_NONTJT=GROUP.GHOST,GROUP.ENEMY,GROUP.NONTJT
 env.GROUP_PLAYER,env.GROUP_PLAYER_BULLET=GROUP.PLAYER,GROUP.PLAYER_BULLET
 env.GROUP_ENEMY_BULLET,env.GROUP_INDES,env.GROUP_ITEM=GROUP.ENEMY_BULLET,GROUP.INDES,GROUP.ITEM

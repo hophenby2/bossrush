@@ -584,7 +584,9 @@ end
 emit=function(e)
     local c=e.c;local t=c.time-e.birth-e.a2_7
     if e.host and not e.host.alive then bulletPool.unpin(e.host);e.host=nil;e.alive=false;return end
-    if t>=e.a2_8 then if e.host then bulletPool.unpin(e.host);e.host=nil;e.alive=false end;return end
+    -- Basic/Basic_zi 在结束 tick 调用 Destroy 后仍会完成当次 FixedUpdate。
+    -- 不能提前跳过这一拍：a2_8=1、a5_1=0 的单发器恰好在此时发射。
+    if t>e.a2_8 then if e.host then bulletPool.unpin(e.host);e.host=nil end;e.alive=false;return end
     if t<0 then return end
     if e.host then e.x,e.y=e.host.x,e.host.y
     else

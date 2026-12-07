@@ -1,0 +1,61 @@
+{
+  "fingerprint": "c8216a120837394617127c967668618a92212a02b0da6624e20518b91d8ffc19",
+  "score_ready": false,
+  "rows": [
+    {
+      "key": 3900074,
+      "integrity_passed": true,
+      "errors": [],
+      "records": 15692445,
+      "active_records": 1232689,
+      "active_roles": {
+        "0": 1217135,
+        "2": 15554
+      },
+      "first_active_bullet": 294,
+      "last_active_bullet": 3138,
+      "frames": 3173,
+      "last_frame": 3172,
+      "acceptance": "passed",
+      "curve_objects": 312,
+      "curve_records": 14375392,
+      "active_curve_records": 0,
+      "parts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "source_constructor_test": "test_capture_geometry.lua",
+      "note": "节点激活取原frame读取的self.colli与alpha；不把原引擎a=b=0当作无曲线，也不以_colli代替真实开关。"
+    }
+  ]
+}

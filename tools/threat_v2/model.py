@@ -1,7 +1,9 @@
 """板底弹隙与有限前视的威胁原型；读取 trace.lua 的实际逐帧轨迹。"""
 from dataclasses import dataclass
 from pathlib import Path
+import gzip
 import numpy as np
+from local_reading import local_direction_spread
 
 BARRIER=1e6
 
@@ -22,7 +24,11 @@ class Parameters:
 
 def load_trace(folder: Path, card: int):
     meta=dict(line.split('\t',1) for line in (folder/f'{card}.meta.tsv').read_text().splitlines())
-    data=np.fromfile(folder/f'{card}.f32',dtype='<f4').reshape(-1,10)
+    source=folder/f'{card}.f32'
+    if source.exists():data=np.fromfile(source,dtype='<f4').reshape(-1,10)
+    else:
+        with gzip.open(source.with_suffix('.f32.gz'),'rb') as stream:
+            data=np.frombuffer(stream.read(),dtype='<f4').reshape(-1,10).copy()
     assert len(data)==int(meta['records']) and len(data)>0
     assert int(meta['unknown_radius'])==0,'判定尺寸缺失，拒绝给出可信分数'
     step=int(meta['sample']);times=np.arange(step,int(meta['last_frame'])+1,step)
@@ -142,13 +148,15 @@ def measure(folder,card,p=Parameters()):
     first=np.flatnonzero(flow[:,np.argmin(abs(x))]>.1)
     begin=int(first[0]) if len(first) else 0
     result={'card':card,'name':meta['name'],'frames':len(frames)*dt,'active_from':begin*dt,'radius_coverage':1.,'policies':{}}
-    scatter=emission_scatter(frames)
-    reading_factor=1+min(scatter/p.reading_span,3)
-    result['scatter']=scatter;result['reading_factor']=reading_factor
+    result['reading_measure']='自机周围32像素表面余量内的实测来弹方向圆周标准差，单位度'
     for name,macro in [('fixed_centre',None),('centre_micro',False),('sparse_route',True)]:
         route_=np.full(len(frames),np.argmin(abs(x)),dtype=int) if macro is None else route(frames,born,dt,x,p,macro)
         take=(np.arange(len(frames)),route_)
         f,c,o,w,k=[arr[take][begin:] for arr in (flow,clearance,overlap,width,cadence)]
+        angles=[local_direction_spread(rows,x[route_[t]],p.y,32) for t,rows in enumerate(frames) if t>=begin]
+        measured=[v for v in angles if v is not None]
+        reading_burden=float(np.mean(measured)) if measured else None
+        reading_factor=1+min(reading_burden/p.reading_span,3) if reading_burden is not None else 1.
         movement=np.abs(np.diff(x[route_]))
         # 分数仍在成功路线处评估余量和重叠；避开碰撞不会把威胁度直接归零。
         base=.7*np.mean(f)+.35*np.mean(o)+np.mean((12/(w+12))**2)+2*np.mean(c<=0)
@@ -158,7 +166,9 @@ def measure(folder,card,p=Parameters()):
         result['policies'][name]={'score':float(score),'base_pressure':float(base),'cadence':float(k.mean()),'flow':float(f.mean()),'overlap':float(o.mean()),
             'collision_fraction':float(np.mean(c<=0)),'clearance_p10':float(np.percentile(c,10)),
             'gap_p10':float(np.percentile(w,10)),'movement_per_second':float(movement.sum()/(len(frames)*dt/60)),
-            'large_relocations':int(np.sum(np.diff(np.r_[False,wide].astype(int))==1))}
+            'large_relocations':int(np.sum(np.diff(np.r_[False,wide].astype(int))==1)),
+            'reading_burden_degrees':reading_burden,'reading_factor':reading_factor,
+            'reading_measured_frames':len(measured)}
         result[name+'_route']=x[route_]
     result['field']={'x':x,'flow':flow,'clearance':clearance,'dt':dt}
     return result

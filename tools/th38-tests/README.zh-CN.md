@@ -1,5 +1,17 @@
 # TH38：东方雪莲华原生对象接入初版
 
+## 2026-12-07：到期 tick 的单发子发射器
+
+`Basic.cs:1448`、`Basic_zi.cs:358` 在到期 tick 调用 Unity `Destroy`，但仍执行当次
+`FixedUpdate` 的事件及发弹。此前运行时在 `t>=a2_8` 提前返回，使持续 1 tick 且首拍
+不发弹的发射器完全不发弹。现保留到期 tick，到下一 tick 再回收，未改原表的延迟、
+间隔、发数或运动参数。实际 `EXA/boss1/1` 中导弹在源 tick 570 出生，核弹发射器
+`birth=571`、延迟 120 tick，第一批在 tick 691 生成两颗攻击核弹和一颗子发弹母体。
+
+专项入口 `tools/th38-tests/check_emitter_end_tick.lua` 覆盖实际表和清场；同时复核
+`check_motion.lua`、`check_blood_rain.lua`，保留首敌 400 tick、血雨首轮 215 tick 的时刻。
+这些是 Lua 逻辑测试，不代替 Mac 原生采样验收。
+
 ## 2026-12-06：四面反色刀芯与双子星复活粒子
 
 四面刀弹由宽的普通红色底刀与窄的反色刀芯叠放。此前后端漏读`a9_5`，

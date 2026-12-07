@@ -5,6 +5,8 @@ local imageScales={}
 local E=setmetatable({}, {__index=_G})
 R.env=E
 E._G=E
+-- 道中用_boss判断原作Boss是否在场，不能继承宿主的隐藏练习载体。
+E._boss=false
 E._connect=function(owner,child,damage,onDeath,deathAttack)
     object.Connect(owner,child,damage,onDeath)
     if IsValid(owner) and IsValid(child) and onDeath then
@@ -107,7 +109,12 @@ function E.New(class,...)
     if not class then error(debug.traceback('栖霞园对象类为空',2),2) end
     compile(class)
     local o=New(class,...)
-    if class.th43_source_laser then o.IsLaser=true end
+    -- Class按创建时复制父类字段；之后给父类加的显示标记不会自动传到lead/revive子类。
+    local ancestor=class
+    while ancestor do
+        if ancestor.th43_source_laser then o.IsLaser=true;break end
+        ancestor=ancestor.base
+    end
     if o.group==GROUP.ENEMY or o.group==GROUP.NONTJT then
         (NativeActorCollision or dofile('THlib/native_actor_collision.lua')).preserve(o)
     end
@@ -141,6 +148,7 @@ function R.clear(scope)
     for _,o in ipairs(objects) do
         if valid(o) then object.RawDel(o) end
     end
+    if not scope or not valid(E._boss) then E._boss=false end
 end
 local function image(name) return name:sub(1,5)=='th43/' and name or 'th43/'..name end
 local function asset(path)
@@ -636,6 +644,7 @@ end
 function R.reset(diff,practice)
     R.prepareSounds()
     R.sourceScale=nil
+    E._boss=false
     E.difficulty=diff
     R.practice=practice
     lstg.var.coun_num=lstg.var.coun_num or 0

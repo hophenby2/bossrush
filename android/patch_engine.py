@@ -780,6 +780,19 @@ updated = get + 'int GameObjectManager::SetAttr(lua_State* L)' + set_
 if updated != text:
     p.write_text(updated, encoding='utf-8')
 pool = 'frameworks/LSTG/Object/GameObjectPool.cpp'
+# Sub GameObject::isInRect包含四条边；x的严格不等式会删除停在±224的出生母弹。
+# https://github.com/Legacy-LuaSTG-Engine/LuaSTG-Sub/blob/master/LuaSTG/LuaSTG/GameObject/GameObject.hpp
+# 同时覆盖串行组件、批量边界、BoxCheck和曲线使用的IsInBound。
+replace(pool, 'x[i] > l && x[i] < r && y[i] > b && y[i] < t',
+        'x[i] >= l && x[i] <= r && y[i] >= b && y[i] <= t')
+replace(pool, 'x[id] > l && x[id] < r && y[id] > b && y[id] < t',
+        'x[id] >= l && x[id] <= r && y[id] >= b && y[id] <= t')
+replace('frameworks/LSTG/Component/ComponentManager.cpp',
+        'l < PROP(x) && PROP(x) < r && b < PROP(y) && PROP(y) < t',
+        'l <= PROP(x) && PROP(x) <= r && b <= PROP(y) && PROP(y) <= t')
+replace('frameworks/LSTG/Object/GameObjectManager.h',
+        '_boundLeft < x && x < _boundRight && _boundBottom < y && y < _boundTop',
+        '_boundLeft <= x && x <= _boundRight && _boundBottom <= y && y <= _boundTop')
 p = engine / pool
 text = p.read_text(encoding='utf-8-sig')
 if 'if (!obj[i]->androidFrozen)' not in text:

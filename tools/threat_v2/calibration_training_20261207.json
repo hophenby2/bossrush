@@ -1,0 +1,2041 @@
+{
+  "version": "V2.1",
+  "phase": "training",
+  "seeds": [
+    20260916,
+    11111,
+    98765,
+    31415,
+    777
+  ],
+  "legacy_parameters": {
+    "player_radius": 0.75,
+    "y": -176,
+    "x_step": 2,
+    "speed": 4,
+    "horizon": 120,
+    "reaction": 12,
+    "decision": 12,
+    "comfort": 3,
+    "timing_error": 3,
+    "reading_span": 28,
+    "kinetic_range": 16,
+    "kinetic_weight": 1.5
+  },
+  "parameters": {
+    "player_radius": 0.75,
+    "y": -176,
+    "x_step": 2,
+    "speed": 4,
+    "horizon": 120,
+    "reaction": 12,
+    "decision": 12,
+    "comfort": 3,
+    "timing_error": 3,
+    "reading_span": 112,
+    "kinetic_range": 16,
+    "kinetic_weight": 1.5
+  },
+  "config_sha256": "5fc419215c3f60071c9511b64eb622790d09e534337e57b950837e62a55855ef",
+  "selection": "检验reading_span=28/40/56/80/112/160/224/320，选择相邻中位数比均至少1.15的最小值；1.15仅为工程区分阈值，不是实测人类难度比",
+  "baseline_summary": [
+    {
+      "card_id": 391,
+      "name": "妹红八非",
+      "policy": "centre_micro",
+      "count": 5,
+      "median": 310.2781585684969,
+      "min": 305.0348286806902,
+      "max": 322.7599254039405
+    },
+    {
+      "card_id": 3607,
+      "name": "无双风神",
+      "policy": "centre_micro",
+      "count": 5,
+      "median": 475.2716521386618,
+      "min": 451.2206645513348,
+      "max": 527.1391809098986
+    },
+    {
+      "card_id": 3601,
+      "name": "光学·水迷彩",
+      "policy": "centre_micro",
+      "count": 5,
+      "median": 127.47173235173415,
+      "min": 104.17223750605262,
+      "max": 130.2707028945506
+    },
+    {
+      "card_id": 3606,
+      "name": "二百十日",
+      "policy": "centre_micro",
+      "count": 5,
+      "median": 77.53570798149292,
+      "min": 75.27888432785198,
+      "max": 81.3960726329718
+    },
+    {
+      "card_id": 3600,
+      "name": "风神之神德",
+      "policy": "sparse_route",
+      "count": 5,
+      "median": 35.82581831020365,
+      "min": 33.41839937649877,
+      "max": 38.085343578724164
+    }
+  ],
+  "calibrated_summary": [
+    {
+      "card_id": 391,
+      "name": "妹红八非",
+      "policy": "centre_micro",
+      "count": 5,
+      "median": 279.84120460650917,
+      "min": 274.85520798307095,
+      "max": 291.37310110961073
+    },
+    {
+      "card_id": 3607,
+      "name": "无双风神",
+      "policy": "centre_micro",
+      "count": 5,
+      "median": 226.73651348846096,
+      "min": 218.00292934275643,
+      "max": 249.99282334539487
+    },
+    {
+      "card_id": 3601,
+      "name": "光学·水迷彩",
+      "policy": "centre_micro",
+      "count": 5,
+      "median": 126.71273937968928,
+      "min": 103.60136504136244,
+      "max": 129.50568528043613
+    },
+    {
+      "card_id": 3606,
+      "name": "二百十日",
+      "policy": "centre_micro",
+      "count": 5,
+      "median": 77.53570798149292,
+      "min": 75.27888432785198,
+      "max": 81.3960726329718
+    },
+    {
+      "card_id": 3600,
+      "name": "风神之神德",
+      "policy": "sparse_route",
+      "count": 5,
+      "median": 32.859610768954205,
+      "min": 30.610932014274372,
+      "max": 34.99024704454274
+    }
+  ],
+  "candidates": [
+    {
+      "reading_span": 28,
+      "medians": [
+        310.2781585684969,
+        475.2716521386618,
+        127.47173235173415,
+        77.53570798149292,
+        35.82581831020365
+      ],
+      "adjacent_ratios": [
+        0.6528438150524754,
+        3.7284474241492185,
+        1.644039058522049,
+        2.164241087534622
+      ],
+      "separated": false
+    },
+    {
+      "reading_span": 40,
+      "medians": [
+        298.1033769837018,
+        377.30525647303097,
+        127.1681351629162,
+        77.53570798149292,
+        34.63933529370388
+      ],
+      "adjacent_ratios": [
+        0.7900854066288622,
+        2.966979550259677,
+        1.6401234795362944,
+        2.2383717044243046
+      ],
+      "separated": false
+    },
+    {
+      "reading_span": 56,
+      "medians": [
+        289.98685592717175,
+        309.64169936075666,
+        126.96573703703757,
+        77.53570798149292,
+        33.848346616037354
+      ],
+      "adjacent_ratios": [
+        0.9365239130447818,
+        2.4387815688450667,
+        1.6375130935457913,
+        2.2906793309885476
+      ],
+      "separated": false
+    },
+    {
+      "reading_span": 80,
+      "medians": [
+        283.8994651347742,
+        259.8745319751544,
+        126.8139384426286,
+        77.53570798149292,
+        33.255105107787465
+      ],
+      "adjacent_ratios": [
+        1.0924482017418955,
+        2.049258426688824,
+        1.6355553040529138,
+        2.331543013626985
+      ],
+      "separated": false
+    },
+    {
+      "reading_span": 112,
+      "medians": [
+        279.84120460650917,
+        226.73651348846096,
+        126.71273937968928,
+        77.53570798149292,
+        32.859610768954205
+      ],
+      "adjacent_ratios": [
+        1.2342132297132231,
+        1.7893742539102933,
+        1.6342501110576624,
+        2.3596051860343015
+      ],
+      "separated": true
+    },
+    {
+      "reading_span": 160,
+      "medians": [
+        276.79750921031035,
+        201.88299962344084,
+        126.6368400824848,
+        77.53570798149292,
+        32.56299001482926
+      ],
+      "adjacent_ratios": [
+        1.3710788413417805,
+        1.5941885433333975,
+        1.6332712163112237,
+        2.3810991541680595
+      ],
+      "separated": true
+    },
+    {
+      "reading_span": 224,
+      "medians": [
+        274.76837894617785,
+        185.31399038009414,
+        126.58624055101515,
+        77.53570798149292,
+        32.36524284541263
+      ],
+      "adjacent_ratios": [
+        1.482717944730484,
+        1.463934702329763,
+        1.6326186198135981,
+        2.3956473415580333
+      ],
+      "separated": true
+    },
+    {
+      "reading_span": 320,
+      "medians": [
+        273.2465312480785,
+        172.8872334475841,
+        126.5482909024129,
+        77.53570798149292,
+        32.216932468350166
+      ],
+      "adjacent_ratios": [
+        1.5804899286037872,
+        1.3661759650385579,
+        1.6321291724403786,
+        2.406675683902054
+      ],
+      "separated": true
+    }
+  ],
+  "median_ordered": true,
+  "each_seed": [
+    {
+      "seed_base": 20260916,
+      "scores": [
+        284.5321415404535,
+        225.06225297041388,
+        128.26054810992838,
+        75.27888432785198,
+        34.99024704454274
+      ],
+      "ordered": true
+    },
+    {
+      "seed_base": 11111,
+      "scores": [
+        291.37310110961073,
+        218.00292934275643,
+        129.50568528043613,
+        80.52998871270657,
+        34.49214675491951
+      ],
+      "ordered": true
+    },
+    {
+      "seed_base": 98765,
+      "scores": [
+        276.30487793412857,
+        249.99282334539487,
+        109.31742712690884,
+        77.53570798149292,
+        30.610932014274372
+      ],
+      "ordered": true
+    },
+    {
+      "seed_base": 31415,
+      "scores": [
+        274.85520798307095,
+        226.73651348846096,
+        103.60136504136244,
+        75.36954721990415,
+        32.859610768954205
+      ],
+      "ordered": true
+    },
+    {
+      "seed_base": 777,
+      "scores": [
+        279.84120460650917,
+        234.29459711470798,
+        126.71273937968928,
+        81.3960726329718,
+        32.66849290183617
+      ],
+      "ordered": true
+    }
+  ],
+  "rows": [
+    {
+      "mode": "native",
+      "seed_base": 20260916,
+      "card_id": 391,
+      "meta": {
+        "id": "391",
+        "index": "48",
+        "name": "永夜抄EX关底8非",
+        "spell": "false",
+        "seconds": "60.000",
+        "sample": "2",
+        "seed_base": "20260916",
+        "last_frame": "1800",
+        "records": "236771",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "0",
+        "ended": "window"
+      },
+      "card": 391,
+      "name": "永夜抄EX关底8非",
+      "frames": 1800,
+      "active_from": 410,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 378.4062781911553,
+          "base_pressure": 2.2657120087340425,
+          "cadence": 0.6845147492216646,
+          "flow": 2.341876240245076,
+          "overlap": 1.3537641214629452,
+          "collision_fraction": 0.0460431654676259,
+          "clearance_p10": 2.8681006134091125,
+          "gap_p10": 30.80000000000001,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 315.49265558284736,
+          "base_pressure": 1.9026486349884277,
+          "cadence": 0.5596473779609735,
+          "flow": 2.060263475071298,
+          "overlap": 1.2714021486121951,
+          "collision_fraction": 0.0,
+          "clearance_p10": 7.987026778842659,
+          "gap_p10": 38.0,
+          "movement_per_second": 89.26666666666667,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 257.6818011079439,
+          "base_pressure": 1.4349766799005628,
+          "cadence": 0.553668401138388,
+          "flow": 1.5898391885572918,
+          "overlap": 0.804207791593613,
+          "collision_fraction": 0.0,
+          "clearance_p10": 7.736604135456051,
+          "gap_p10": 24.0,
+          "movement_per_second": 64.8,
+          "large_relocations": 3
+        }
+      },
+      "scatter": 6.075000762939453,
+      "reading_factor": 1.2169643129621233,
+      "calibrated_policy": "centre_micro",
+      "calibrated_reading_factor": 1.054241078240531,
+      "calibrated_score": 284.5321415404535
+    },
+    {
+      "mode": "native",
+      "seed_base": 20260916,
+      "card_id": 3607,
+      "meta": {
+        "id": "3607",
+        "index": "15",
+        "name": "「无双风神」",
+        "spell": "true",
+        "seconds": "18.000",
+        "sample": "2",
+        "seed_base": "20260916",
+        "last_frame": "1080",
+        "records": "130568",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "1791",
+        "ended": "window"
+      },
+      "card": 3607,
+      "name": "「无双风神」",
+      "frames": 1080,
+      "active_from": 306,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 864.8269911902055,
+          "base_pressure": 2.0576869762236463,
+          "cadence": 0.27834800467164633,
+          "flow": 1.8698350220647824,
+          "overlap": 1.201351398856449,
+          "collision_fraction": 0.09819121447028424,
+          "clearance_p10": 0.24033046500551353,
+          "gap_p10": 5.200000000000003,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 462.17832690501297,
+          "base_pressure": 1.0723184010831397,
+          "cadence": 0.22167310981171384,
+          "flow": 1.1305370361091456,
+          "overlap": 0.7052731987909441,
+          "collision_fraction": 0.0,
+          "clearance_p10": 4.817289627120482,
+          "gap_p10": 28.0,
+          "movement_per_second": 53.111111111111114,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 236.55197217154304,
+          "base_pressure": 0.5405322473847216,
+          "cadence": 0.1355938214510294,
+          "flow": 0.5917273494587727,
+          "overlap": 0.28233189002486037,
+          "collision_fraction": 0.0,
+          "clearance_p10": 7.00984869388658,
+          "gap_p10": 34.0,
+          "movement_per_second": 73.55555555555556,
+          "large_relocations": 2
+        }
+      },
+      "scatter": 88.34034729003906,
+      "reading_factor": 4,
+      "calibrated_policy": "centre_micro",
+      "calibrated_reading_factor": 1.7887531008039201,
+      "calibrated_score": 225.06225297041388
+    },
+    {
+      "mode": "native",
+      "seed_base": 20260916,
+      "card_id": 3601,
+      "meta": {
+        "id": "3601",
+        "index": "2",
+        "name": "光学「Hydro-Camouflage」（水迷彩）",
+        "spell": "true",
+        "seconds": "45.000",
+        "sample": "2",
+        "seed_base": "20260916",
+        "last_frame": "1800",
+        "records": "751156",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "0",
+        "ended": "window"
+      },
+      "card": 3601,
+      "name": "光学「Hydro-Camouflage」（水迷彩）",
+      "frames": 1800,
+      "active_from": 280,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 228.8289602947952,
+          "base_pressure": 1.949557701020419,
+          "cadence": 0.21284162966828596,
+          "flow": 1.6082687879242263,
+          "overlap": 1.1030785455030152,
+          "collision_fraction": 0.13157894736842105,
+          "clearance_p10": -0.5329345354667048,
+          "gap_p10": 0.0,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 129.00938909364922,
+          "base_pressure": 0.9997941389438242,
+          "cadence": 0.18687680369537127,
+          "flow": 1.0129403303212503,
+          "overlap": 0.6974174438711188,
+          "collision_fraction": 0.0,
+          "clearance_p10": 5.022207348254094,
+          "gap_p10": 24.0,
+          "movement_per_second": 38.666666666666664,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 81.60626366591474,
+          "base_pressure": 0.5994043654691108,
+          "cadence": 0.14044817211596589,
+          "flow": 0.6023291211653842,
+          "overlap": 0.3759636783917053,
+          "collision_fraction": 0.0,
+          "clearance_p10": 7.21793283887192,
+          "gap_p10": 23.80000000000001,
+          "movement_per_second": 54.0,
+          "large_relocations": 5
+        }
+      },
+      "scatter": 0.2796248644590378,
+      "reading_factor": 1.0099866023021085,
+      "calibrated_policy": "centre_micro",
+      "calibrated_reading_factor": 1.002496650575527,
+      "calibrated_score": 128.26054810992838
+    },
+    {
+      "mode": "native",
+      "seed_base": 20260916,
+      "card_id": 3606,
+      "meta": {
+        "id": "3606",
+        "index": "13",
+        "name": "风神「二百十日」",
+        "spell": "true",
+        "seconds": "60.000",
+        "sample": "2",
+        "seed_base": "20260916",
+        "last_frame": "1800",
+        "records": "837680",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "0",
+        "ended": "window"
+      },
+      "card": 3606,
+      "name": "风神「二百十日」",
+      "frames": 1800,
+      "active_from": 372,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 125.46167249800115,
+          "base_pressure": 0.9788815605275107,
+          "cadence": 0.1838234429683338,
+          "flow": 0.9109858129704272,
+          "overlap": 0.5639114164268481,
+          "collision_fraction": 0.04201680672268908,
+          "clearance_p10": 3.216463803663638,
+          "gap_p10": 36.0,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 75.27888432785198,
+          "base_pressure": 0.5369603555506974,
+          "cadence": 0.14388565848521492,
+          "flow": 0.5690490228249613,
+          "overlap": 0.3471766742727215,
+          "collision_fraction": 0.0,
+          "clearance_p10": 8.216970178295878,
+          "gap_p10": 48.0,
+          "movement_per_second": 33.733333333333334,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 40.46864108659462,
+          "base_pressure": 0.27338396117024283,
+          "cadence": 0.08753496646380224,
+          "flow": 0.29290852003426693,
+          "overlap": 0.1499417038187481,
+          "collision_fraction": 0.0,
+          "clearance_p10": 11.41131999460987,
+          "gap_p10": 50.599999999999994,
+          "movement_per_second": 57.13333333333333,
+          "large_relocations": 11
+        }
+      },
+      "scatter": 0.0,
+      "reading_factor": 1.0,
+      "calibrated_policy": "centre_micro",
+      "calibrated_reading_factor": 1.0,
+      "calibrated_score": 75.27888432785198
+    },
+    {
+      "mode": "native",
+      "seed_base": 20260916,
+      "card_id": 3600,
+      "meta": {
+        "id": "3600",
+        "index": "1",
+        "name": "「风神之神德」",
+        "spell": "true",
+        "seconds": "150.000",
+        "sample": "2",
+        "seed_base": "20260916",
+        "last_frame": "1800",
+        "records": "963831",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "0",
+        "ended": "window"
+      },
+      "card": 3600,
+      "name": "「风神之神德」",
+      "frames": 1800,
+      "active_from": 468,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 231.8626239922259,
+          "base_pressure": 1.6731900135303084,
+          "cadence": 0.2514515486028459,
+          "flow": 1.5828419656292336,
+          "overlap": 1.0646782801369095,
+          "collision_fraction": 0.05405405405405406,
+          "clearance_p10": 0.9870697464558984,
+          "gap_p10": 8.0,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 98.23218322717563,
+          "base_pressure": 0.6372616660198057,
+          "cadence": 0.16192626268477053,
+          "flow": 0.6932538724168125,
+          "overlap": 0.38948131508455863,
+          "collision_fraction": 0.0,
+          "clearance_p10": 6.93966992175201,
+          "gap_p10": 72.0,
+          "movement_per_second": 38.53333333333333,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 38.085343578724164,
+          "base_pressure": 0.2573973398869835,
+          "cadence": 0.0547920947407817,
+          "flow": 0.28451292493633024,
+          "overlap": 0.1285890960997804,
+          "collision_fraction": 0.0,
+          "clearance_p10": 15.188403243469017,
+          "gap_p10": 52.0,
+          "movement_per_second": 67.13333333333334,
+          "large_relocations": 6
+        }
+      },
+      "scatter": 4.489178895950317,
+      "reading_factor": 1.1603278177125114,
+      "calibrated_policy": "sparse_route",
+      "calibrated_reading_factor": 1.040081954428128,
+      "calibrated_score": 34.99024704454274
+    },
+    {
+      "mode": "native",
+      "seed_base": 11111,
+      "card_id": 391,
+      "meta": {
+        "id": "391",
+        "index": "48",
+        "name": "永夜抄EX关底8非",
+        "spell": "false",
+        "seconds": "60.000",
+        "sample": "2",
+        "seed_base": "11111",
+        "last_frame": "1800",
+        "records": "236647",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "0",
+        "ended": "window"
+      },
+      "card": 391,
+      "name": "永夜抄EX关底8非",
+      "frames": 1800,
+      "active_from": 432,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 387.954480341079,
+          "base_pressure": 2.311373280806655,
+          "cadence": 0.7111240307315748,
+          "flow": 2.3895483982932166,
+          "overlap": 1.3904826141600677,
+          "collision_fraction": 0.04532163742690058,
+          "clearance_p10": 2.4977478143528593,
+          "gap_p10": 32.0,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 322.7599254039405,
+          "base_pressure": 1.928847273201996,
+          "cadence": 0.5868406601642308,
+          "flow": 2.0781451803472,
+          "overlap": 1.305142970316034,
+          "collision_fraction": 0.0,
+          "clearance_p10": 9.367717451819622,
+          "gap_p10": 34.0,
+          "movement_per_second": 77.33333333333333,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 261.1838169204085,
+          "base_pressure": 1.4692548511179955,
+          "cadence": 0.5492049825121785,
+          "flow": 1.632993918375952,
+          "overlap": 0.8307104980522608,
+          "collision_fraction": 0.0,
+          "clearance_p10": 7.646288058022072,
+          "gap_p10": 26.0,
+          "movement_per_second": 82.4,
+          "large_relocations": 3
+        }
+      },
+      "scatter": 6.075000286102295,
+      "reading_factor": 1.2169642959322249,
+      "calibrated_policy": "centre_micro",
+      "calibrated_reading_factor": 1.054241073983056,
+      "calibrated_score": 291.37310110961073
+    },
+    {
+      "mode": "native",
+      "seed_base": 11111,
+      "card_id": 3607,
+      "meta": {
+        "id": "3607",
+        "index": "15",
+        "name": "「无双风神」",
+        "spell": "true",
+        "seconds": "18.000",
+        "sample": "2",
+        "seed_base": "11111",
+        "last_frame": "1080",
+        "records": "133399",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "1791",
+        "ended": "window"
+      },
+      "card": 3607,
+      "name": "「无双风神」",
+      "frames": 1080,
+      "active_from": 274,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 740.7679286519391,
+          "base_pressure": 1.7606439205653122,
+          "cadence": 0.2434024028387614,
+          "flow": 1.5969239631212582,
+          "overlap": 1.067696468418571,
+          "collision_fraction": 0.0794044665012407,
+          "clearance_p10": 0.7676939123003766,
+          "gap_p10": 16.400000000000006,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 451.2206645513348,
+          "base_pressure": 1.0482833816954273,
+          "cadence": 0.21271541248775888,
+          "flow": 1.0931661017583463,
+          "overlap": 0.7195799371988542,
+          "collision_fraction": 0.0,
+          "clearance_p10": 4.938283741036781,
+          "gap_p10": 28.400000000000006,
+          "movement_per_second": 55.22222222222222,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 265.8838277236969,
+          "base_pressure": 0.6103691357765327,
+          "cadence": 0.14490782275389205,
+          "flow": 0.6458726718692184,
+          "overlap": 0.3689602422810719,
+          "collision_fraction": 0.0,
+          "clearance_p10": 7.161187222095549,
+          "gap_p10": 34.0,
+          "movement_per_second": 69.77777777777777,
+          "large_relocations": 5
+        }
+      },
+      "scatter": 86.8270492553711,
+      "reading_factor": 4,
+      "calibrated_policy": "centre_micro",
+      "calibrated_reading_factor": 1.7752415112086704,
+      "calibrated_score": 218.00292934275643
+    },
+    {
+      "mode": "native",
+      "seed_base": 11111,
+      "card_id": 3601,
+      "meta": {
+        "id": "3601",
+        "index": "2",
+        "name": "光学「Hydro-Camouflage」（水迷彩）",
+        "spell": "true",
+        "seconds": "45.000",
+        "sample": "2",
+        "seed_base": "11111",
+        "last_frame": "1800",
+        "records": "750620",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "0",
+        "ended": "window"
+      },
+      "card": 3601,
+      "name": "光学「Hydro-Camouflage」（水迷彩）",
+      "frames": 1800,
+      "active_from": 280,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 235.98973234404104,
+          "base_pressure": 2.015425406235839,
+          "cadence": 0.2162297875277306,
+          "flow": 1.7265998211052265,
+          "overlap": 1.1789403494821107,
+          "collision_fraction": 0.1118421052631579,
+          "clearance_p10": -0.20104105548190063,
+          "gap_p10": 0.0,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 130.2707028945506,
+          "base_pressure": 1.021392731964901,
+          "cadence": 0.1807427080838304,
+          "flow": 1.0268189750193408,
+          "overlap": 0.721333323943947,
+          "collision_fraction": 0.0,
+          "clearance_p10": 4.755606646931245,
+          "gap_p10": 22.0,
+          "movement_per_second": 40.53333333333333,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 74.17583710193324,
+          "base_pressure": 0.5450724635074748,
+          "cadence": 0.12749499329610875,
+          "flow": 0.535710600675038,
+          "overlap": 0.34005393502934206,
+          "collision_fraction": 0.0,
+          "clearance_p10": 8.09817984812317,
+          "gap_p10": 24.0,
+          "movement_per_second": 58.8,
+          "large_relocations": 4
+        }
+      },
+      "scatter": 0.2796246409416199,
+      "reading_factor": 1.0099865943193436,
+      "calibrated_policy": "centre_micro",
+      "calibrated_reading_factor": 1.002496648579836,
+      "calibrated_score": 129.50568528043613
+    },
+    {
+      "mode": "native",
+      "seed_base": 11111,
+      "card_id": 3606,
+      "meta": {
+        "id": "3606",
+        "index": "13",
+        "name": "风神「二百十日」",
+        "spell": "true",
+        "seconds": "60.000",
+        "sample": "2",
+        "seed_base": "11111",
+        "last_frame": "1800",
+        "records": "837413",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "0",
+        "ended": "window"
+      },
+      "card": 3606,
+      "name": "风神「二百十日」",
+      "frames": 1800,
+      "active_from": 344,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 148.92435482083934,
+          "base_pressure": 1.1833969748123498,
+          "cadence": 0.2038977155973623,
+          "flow": 1.0970863969258984,
+          "overlap": 0.6960589279408939,
+          "collision_fraction": 0.050824175824175824,
+          "clearance_p10": 2.0031676515365384,
+          "gap_p10": 28.0,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 80.52998871270657,
+          "base_pressure": 0.6073045357042829,
+          "cadence": 0.13199690094852184,
+          "flow": 0.6355255394170065,
+          "overlap": 0.4142304420662307,
+          "collision_fraction": 0.0,
+          "clearance_p10": 7.093686806543942,
+          "gap_p10": 42.0,
+          "movement_per_second": 33.06666666666667,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 44.02493609146661,
+          "base_pressure": 0.3074476626190414,
+          "cadence": 0.08853446553041647,
+          "flow": 0.3256883166687539,
+          "overlap": 0.17941646494277042,
+          "collision_fraction": 0.0,
+          "clearance_p10": 11.757345837639196,
+          "gap_p10": 50.0,
+          "movement_per_second": 64.2,
+          "large_relocations": 6
+        }
+      },
+      "scatter": 0.0,
+      "reading_factor": 1.0,
+      "calibrated_policy": "centre_micro",
+      "calibrated_reading_factor": 1.0,
+      "calibrated_score": 80.52998871270657
+    },
+    {
+      "mode": "native",
+      "seed_base": 11111,
+      "card_id": 3600,
+      "meta": {
+        "id": "3600",
+        "index": "1",
+        "name": "「风神之神德」",
+        "spell": "true",
+        "seconds": "150.000",
+        "sample": "2",
+        "seed_base": "11111",
+        "last_frame": "1800",
+        "records": "963899",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "0",
+        "ended": "window"
+      },
+      "card": 3600,
+      "name": "「风神之神德」",
+      "frames": 1800,
+      "active_from": 468,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 212.5102032565565,
+          "base_pressure": 1.5024231615925203,
+          "cadence": 0.25453796459210887,
+          "flow": 1.3961554086728902,
+          "overlap": 0.879284856332282,
+          "collision_fraction": 0.06606606606606606,
+          "clearance_p10": 0.5885599370493257,
+          "gap_p10": 12.0,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 92.68166846216661,
+          "base_pressure": 0.6096931560780127,
+          "cadence": 0.14625074976199381,
+          "flow": 0.6637772337816478,
+          "overlap": 0.37450657867146314,
+          "collision_fraction": 0.0,
+          "clearance_p10": 7.495832578733588,
+          "gap_p10": 70.0,
+          "movement_per_second": 40.46666666666667,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 37.72680004219301,
+          "base_pressure": 0.26901256269886886,
+          "cadence": 0.043417818150720794,
+          "flow": 0.29676611852245405,
+          "overlap": 0.1447676755608934,
+          "collision_fraction": 0.0,
+          "clearance_p10": 16.54217817059011,
+          "gap_p10": 64.0,
+          "movement_per_second": 67.73333333333333,
+          "large_relocations": 8
+        }
+      },
+      "scatter": 4.4890241622924805,
+      "reading_factor": 1.1603222915104456,
+      "calibrated_policy": "sparse_route",
+      "calibrated_reading_factor": 1.0400805728776115,
+      "calibrated_score": 34.49214675491951
+    },
+    {
+      "mode": "native",
+      "seed_base": 98765,
+      "card_id": 391,
+      "meta": {
+        "id": "391",
+        "index": "48",
+        "name": "永夜抄EX关底8非",
+        "spell": "false",
+        "seconds": "60.000",
+        "sample": "2",
+        "seed_base": "98765",
+        "last_frame": "1800",
+        "records": "235887",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "0",
+        "ended": "window"
+      },
+      "card": 391,
+      "name": "永夜抄EX关底8非",
+      "frames": 1800,
+      "active_from": 412,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 371.1664958585044,
+          "base_pressure": 2.2435527040343968,
+          "cadence": 0.6542276144886566,
+          "flow": 2.3295615513747707,
+          "overlap": 1.3728771773627777,
+          "collision_fraction": 0.03890489913544669,
+          "clearance_p10": 3.6363900997261376,
+          "gap_p10": 30.0,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 307.0111107735526,
+          "base_pressure": 1.8870221761597137,
+          "cadence": 0.5157816624778836,
+          "flow": 2.0285920250361205,
+          "overlap": 1.2874194468380367,
+          "collision_fraction": 0.0,
+          "clearance_p10": 9.487527550562842,
+          "gap_p10": 34.0,
+          "movement_per_second": 80.46666666666667,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 243.74881416032554,
+          "base_pressure": 1.34400547901677,
+          "cadence": 0.534587640068373,
+          "flow": 1.5087949863507366,
+          "overlap": 0.7216177406129078,
+          "collision_fraction": 0.0,
+          "clearance_p10": 8.385092949265063,
+          "gap_p10": 26.0,
+          "movement_per_second": 66.0,
+          "large_relocations": 3
+        }
+      },
+      "scatter": 6.075000286102295,
+      "reading_factor": 1.2169642959322249,
+      "calibrated_policy": "centre_micro",
+      "calibrated_reading_factor": 1.054241073983056,
+      "calibrated_score": 276.30487793412857
+    },
+    {
+      "mode": "native",
+      "seed_base": 98765,
+      "card_id": 3607,
+      "meta": {
+        "id": "3607",
+        "index": "15",
+        "name": "「无双风神」",
+        "spell": "true",
+        "seconds": "18.000",
+        "sample": "2",
+        "seed_base": "98765",
+        "last_frame": "1080",
+        "records": "135349",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "1791",
+        "ended": "window"
+      },
+      "card": 3607,
+      "name": "「无双风神」",
+      "frames": 1080,
+      "active_from": 330,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 888.6558754192649,
+          "base_pressure": 2.1270054326024797,
+          "cadence": 0.2523580158551534,
+          "flow": 1.9155050413520125,
+          "overlap": 1.3108327451144353,
+          "collision_fraction": 0.096,
+          "clearance_p10": 0.33456168913713513,
+          "gap_p10": 6.799999999999997,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 527.1391809098986,
+          "base_pressure": 1.2329355791193912,
+          "cadence": 0.22643299508094789,
+          "flow": 1.2922852211345321,
+          "overlap": 0.8377520828190829,
+          "collision_fraction": 0.0,
+          "clearance_p10": 3.7517403966902023,
+          "gap_p10": 30.0,
+          "movement_per_second": 47.111111111111114,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 305.6937416305997,
+          "base_pressure": 0.7166668977267687,
+          "cadence": 0.126846550265948,
+          "flow": 0.7660251505016423,
+          "overlap": 0.40433988935572673,
+          "collision_fraction": 0.0,
+          "clearance_p10": 5.935869448393782,
+          "gap_p10": 30.0,
+          "movement_per_second": 65.55555555555556,
+          "large_relocations": 1
+        }
+      },
+      "scatter": 84.23995208740234,
+      "reading_factor": 4,
+      "calibrated_policy": "centre_micro",
+      "calibrated_reading_factor": 1.7521424293518066,
+      "calibrated_score": 249.99282334539487
+    },
+    {
+      "mode": "native",
+      "seed_base": 98765,
+      "card_id": 3601,
+      "meta": {
+        "id": "3601",
+        "index": "2",
+        "name": "光学「Hydro-Camouflage」（水迷彩）",
+        "spell": "true",
+        "seconds": "45.000",
+        "sample": "2",
+        "seed_base": "98765",
+        "last_frame": "1800",
+        "records": "759275",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "0",
+        "ended": "window"
+      },
+      "card": 3601,
+      "name": "光学「Hydro-Camouflage」（水迷彩）",
+      "frames": 1800,
+      "active_from": 280,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 258.11478119384594,
+          "base_pressure": 2.277374339687449,
+          "cadence": 0.18735356068140582,
+          "flow": 1.788937442995874,
+          "overlap": 1.243145268378633,
+          "collision_fraction": 0.18026315789473685,
+          "clearance_p10": -1.2558320642945173,
+          "gap_p10": 0.0,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 109.9438037888574,
+          "base_pressure": 0.8362930167317104,
+          "cadence": 0.1698622215539217,
+          "flow": 0.849094379501492,
+          "overlap": 0.5658442831449751,
+          "collision_fraction": 0.0,
+          "clearance_p10": 6.033295925996728,
+          "gap_p10": 23.80000000000001,
+          "movement_per_second": 42.2,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 60.34115100400301,
+          "base_pressure": 0.40557129599746594,
+          "cadence": 0.12919330181259858,
+          "flow": 0.42314034067398987,
+          "overlap": 0.19717436161905244,
+          "collision_fraction": 0.0,
+          "clearance_p10": 7.25298674017714,
+          "gap_p10": 30.0,
+          "movement_per_second": 46.4,
+          "large_relocations": 1
+        }
+      },
+      "scatter": 0.2796236276626587,
+      "reading_factor": 1.0099865581308092,
+      "calibrated_policy": "centre_micro",
+      "calibrated_reading_factor": 1.0024966395327024,
+      "calibrated_score": 109.31742712690884
+    },
+    {
+      "mode": "native",
+      "seed_base": 98765,
+      "card_id": 3606,
+      "meta": {
+        "id": "3606",
+        "index": "13",
+        "name": "风神「二百十日」",
+        "spell": "true",
+        "seconds": "60.000",
+        "sample": "2",
+        "seed_base": "98765",
+        "last_frame": "1800",
+        "records": "836204",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "0",
+        "ended": "window"
+      },
+      "card": 3606,
+      "name": "风神「二百十日」",
+      "frames": 1800,
+      "active_from": 338,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 155.0341853277118,
+          "base_pressure": 1.2489568803055788,
+          "cadence": 0.20092331531435945,
+          "flow": 1.1342454658838508,
+          "overlap": 0.7295750951975936,
+          "collision_fraction": 0.060191518467852256,
+          "clearance_p10": 1.5383662911451825,
+          "gap_p10": 24.0,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 77.53570798149292,
+          "base_pressure": 0.5701587601733541,
+          "cadence": 0.13679887976105007,
+          "flow": 0.6023440363869019,
+          "overlap": 0.37999681126312146,
+          "collision_fraction": 0.0,
+          "clearance_p10": 7.626005202725096,
+          "gap_p10": 50.0,
+          "movement_per_second": 30.8,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 44.01880817899098,
+          "base_pressure": 0.3047250997525847,
+          "cadence": 0.09030865469155006,
+          "flow": 0.32499264795128174,
+          "overlap": 0.17579423129474891,
+          "collision_fraction": 0.0,
+          "clearance_p10": 10.950822193920187,
+          "gap_p10": 50.0,
+          "movement_per_second": 50.733333333333334,
+          "large_relocations": 3
+        }
+      },
+      "scatter": 0.0,
+      "reading_factor": 1.0,
+      "calibrated_policy": "centre_micro",
+      "calibrated_reading_factor": 1.0,
+      "calibrated_score": 77.53570798149292
+    },
+    {
+      "mode": "native",
+      "seed_base": 98765,
+      "card_id": 3600,
+      "meta": {
+        "id": "3600",
+        "index": "1",
+        "name": "「风神之神德」",
+        "spell": "true",
+        "seconds": "150.000",
+        "sample": "2",
+        "seed_base": "98765",
+        "last_frame": "1800",
+        "records": "963754",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "0",
+        "ended": "window"
+      },
+      "card": 3600,
+      "name": "「风神之神德」",
+      "frames": 1800,
+      "active_from": 468,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 228.17435461727192,
+          "base_pressure": 1.6154556543169416,
+          "cadence": 0.27152894526809546,
+          "flow": 1.5017568971689865,
+          "overlap": 0.9652069208718635,
+          "collision_fraction": 0.06756756756756757,
+          "clearance_p10": 0.7834049631870519,
+          "gap_p10": 8.0,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 92.84793870732847,
+          "base_pressure": 0.6031131477759855,
+          "cadence": 0.15244894221917288,
+          "flow": 0.6584045788327276,
+          "overlap": 0.36932823450886554,
+          "collision_fraction": 0.0,
+          "clearance_p10": 7.284956223766859,
+          "gap_p10": 76.0,
+          "movement_per_second": 39.333333333333336,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 33.41839937649877,
+          "base_pressure": 0.23348446811147525,
+          "cadence": 0.042177751660346985,
+          "flow": 0.2593505477042968,
+          "overlap": 0.1155772340099143,
+          "collision_fraction": 0.0,
+          "clearance_p10": 16.159811430109862,
+          "gap_p10": 60.0,
+          "movement_per_second": 60.8,
+          "large_relocations": 5
+        }
+      },
+      "scatter": 4.48904013633728,
+      "reading_factor": 1.1603228620120458,
+      "calibrated_policy": "sparse_route",
+      "calibrated_reading_factor": 1.0400807155030114,
+      "calibrated_score": 30.610932014274372
+    },
+    {
+      "mode": "native",
+      "seed_base": 31415,
+      "card_id": 391,
+      "meta": {
+        "id": "391",
+        "index": "48",
+        "name": "永夜抄EX关底8非",
+        "spell": "false",
+        "seconds": "60.000",
+        "sample": "2",
+        "seed_base": "31415",
+        "last_frame": "1800",
+        "records": "233561",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "0",
+        "ended": "window"
+      },
+      "card": 391,
+      "name": "永夜抄EX关底8非",
+      "frames": 1800,
+      "active_from": 426,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 376.52769618609403,
+          "base_pressure": 2.204313278162821,
+          "cadence": 0.7218042952178,
+          "flow": 2.3225265827858284,
+          "overlap": 1.301130027680829,
+          "collision_fraction": 0.036390101892285295,
+          "clearance_p10": 2.7468527002983523,
+          "gap_p10": 32.0,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 305.0348286806902,
+          "base_pressure": 1.8546598761359934,
+          "cadence": 0.5288623120239901,
+          "flow": 2.0198665811919065,
+          "overlap": 1.2177888727514266,
+          "collision_fraction": 0.0,
+          "clearance_p10": 9.285000549132564,
+          "gap_p10": 40.0,
+          "movement_per_second": 88.93333333333334,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 229.37826754036746,
+          "base_pressure": 1.3000499933361271,
+          "cadence": 0.47444551515093364,
+          "flow": 1.460447591085471,
+          "overlap": 0.6688817069653366,
+          "collision_fraction": 0.0,
+          "clearance_p10": 8.81081558684468,
+          "gap_p10": 22.0,
+          "movement_per_second": 58.266666666666666,
+          "large_relocations": 1
+        }
+      },
+      "scatter": 6.074999809265137,
+      "reading_factor": 1.2169642789023263,
+      "calibrated_policy": "centre_micro",
+      "calibrated_reading_factor": 1.0542410697255815,
+      "calibrated_score": 274.85520798307095
+    },
+    {
+      "mode": "native",
+      "seed_base": 31415,
+      "card_id": 3607,
+      "meta": {
+        "id": "3607",
+        "index": "15",
+        "name": "「无双风神」",
+        "spell": "true",
+        "seconds": "18.000",
+        "sample": "2",
+        "seed_base": "31415",
+        "last_frame": "1080",
+        "records": "133213",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "1791",
+        "ended": "window"
+      },
+      "card": 3607,
+      "name": "「无双风神」",
+      "frames": 1080,
+      "active_from": 318,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 763.5744008080314,
+          "base_pressure": 1.8356168786474127,
+          "cadence": 0.2589758782405553,
+          "flow": 1.706898449308731,
+          "overlap": 1.1067680154252248,
+          "collision_fraction": 0.07086614173228346,
+          "clearance_p10": 0.9569145518366766,
+          "gap_p10": 12.0,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 475.2716521386618,
+          "base_pressure": 1.1240297585293388,
+          "cadence": 0.20992327612528963,
+          "flow": 1.1880512566534134,
+          "overlap": 0.7369733398775303,
+          "collision_fraction": 0.0,
+          "clearance_p10": 4.328069105817922,
+          "gap_p10": 28.0,
+          "movement_per_second": 50.77777777777778,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 262.4287426124663,
+          "base_pressure": 0.6122882055383781,
+          "cadence": 0.13792351959884322,
+          "flow": 0.6736573831969542,
+          "overlap": 0.2982734825612808,
+          "collision_fraction": 0.0,
+          "clearance_p10": 6.154201398724817,
+          "gap_p10": 30.0,
+          "movement_per_second": 61.0,
+          "large_relocations": 3
+        }
+      },
+      "scatter": 82.54803848266602,
+      "reading_factor": 3.9481442315237865,
+      "calibrated_policy": "centre_micro",
+      "calibrated_reading_factor": 1.7370360578809465,
+      "calibrated_score": 226.73651348846096
+    },
+    {
+      "mode": "native",
+      "seed_base": 31415,
+      "card_id": 3601,
+      "meta": {
+        "id": "3601",
+        "index": "2",
+        "name": "光学「Hydro-Camouflage」（水迷彩）",
+        "spell": "true",
+        "seconds": "45.000",
+        "sample": "2",
+        "seed_base": "31415",
+        "last_frame": "1800",
+        "records": "760318",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "0",
+        "ended": "window"
+      },
+      "card": 3601,
+      "name": "光学「Hydro-Camouflage」（水迷彩）",
+      "frames": 1800,
+      "active_from": 280,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 221.5968193041743,
+          "base_pressure": 1.8955655080953693,
+          "cadence": 0.200981679931283,
+          "flow": 1.4793218668335917,
+          "overlap": 0.9441903730154424,
+          "collision_fraction": 0.16578947368421051,
+          "clearance_p10": -0.7933826695477049,
+          "gap_p10": 0.0,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 104.17223750605262,
+          "base_pressure": 0.7621882153070884,
+          "cadence": 0.18128168459393476,
+          "flow": 0.779197106630932,
+          "overlap": 0.5108916401140515,
+          "collision_fraction": 0.0,
+          "clearance_p10": 6.811542251933658,
+          "gap_p10": 32.0,
+          "movement_per_second": 38.53333333333333,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 65.40297610133543,
+          "base_pressure": 0.4759367761513435,
+          "cadence": 0.11556001140883095,
+          "flow": 0.4946910286958266,
+          "overlap": 0.2862725592225973,
+          "collision_fraction": 0.0,
+          "clearance_p10": 7.504367858242508,
+          "gap_p10": 38.0,
+          "movement_per_second": 62.86666666666667,
+          "large_relocations": 6
+        }
+      },
+      "scatter": 0.27962347865104675,
+      "reading_factor": 1.009986552808966,
+      "calibrated_policy": "centre_micro",
+      "calibrated_reading_factor": 1.0024966382022416,
+      "calibrated_score": 103.60136504136244
+    },
+    {
+      "mode": "native",
+      "seed_base": 31415,
+      "card_id": 3606,
+      "meta": {
+        "id": "3606",
+        "index": "13",
+        "name": "风神「二百十日」",
+        "spell": "true",
+        "seconds": "60.000",
+        "sample": "2",
+        "seed_base": "31415",
+        "last_frame": "1800",
+        "records": "838710",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "0",
+        "ended": "window"
+      },
+      "card": 3606,
+      "name": "风神「二百十日」",
+      "frames": 1800,
+      "active_from": 340,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 146.12948072805355,
+          "base_pressure": 1.1723394064576216,
+          "cadence": 0.19263693388194253,
+          "flow": 1.1010827604389315,
+          "overlap": 0.7113905936871476,
+          "collision_fraction": 0.045205479452054796,
+          "clearance_p10": 1.967005510643726,
+          "gap_p10": 36.0,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 75.36954721990415,
+          "base_pressure": 0.5642691937638374,
+          "cadence": 0.1262841856234694,
+          "flow": 0.5952037765837548,
+          "overlap": 0.3765653589681448,
+          "collision_fraction": 0.0,
+          "clearance_p10": 6.6677652700501415,
+          "gap_p10": 50.0,
+          "movement_per_second": 36.06666666666667,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 51.43887490475074,
+          "base_pressure": 0.3610817913968329,
+          "cadence": 0.10220463843378302,
+          "flow": 0.38277357692355213,
+          "overlap": 0.2261332869796404,
+          "collision_fraction": 0.0,
+          "clearance_p10": 10.909003151910191,
+          "gap_p10": 56.0,
+          "movement_per_second": 54.266666666666666,
+          "large_relocations": 10
+        }
+      },
+      "scatter": 0.0,
+      "reading_factor": 1.0,
+      "calibrated_policy": "centre_micro",
+      "calibrated_reading_factor": 1.0,
+      "calibrated_score": 75.36954721990415
+    },
+    {
+      "mode": "native",
+      "seed_base": 31415,
+      "card_id": 3600,
+      "meta": {
+        "id": "3600",
+        "index": "1",
+        "name": "「风神之神德」",
+        "spell": "true",
+        "seconds": "150.000",
+        "sample": "2",
+        "seed_base": "31415",
+        "last_frame": "1800",
+        "records": "963871",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "0",
+        "ended": "window"
+      },
+      "card": 3600,
+      "name": "「风神之神德」",
+      "frames": 1800,
+      "active_from": 468,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 197.94331694839818,
+          "base_pressure": 1.3862577947777224,
+          "cadence": 0.24728925852804212,
+          "flow": 1.2981486291199293,
+          "overlap": 0.8048178813219494,
+          "collision_fraction": 0.06006006006006006,
+          "clearance_p10": 1.7866692970620823,
+          "gap_p10": 43.0,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 78.31011388464775,
+          "base_pressure": 0.5190958638014816,
+          "cadence": 0.12052339024550922,
+          "flow": 0.5668395387573546,
+          "overlap": 0.3114235050809859,
+          "collision_fraction": 0.0,
+          "clearance_p10": 9.626518982854133,
+          "gap_p10": 72.0,
+          "movement_per_second": 45.2,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 35.82581831020365,
+          "base_pressure": 0.2466943132943223,
+          "cadence": 0.04800962394959218,
+          "flow": 0.2758492292768492,
+          "overlap": 0.1288102666821029,
+          "collision_fraction": 0.0,
+          "clearance_p10": 16.50660968672776,
+          "gap_p10": 66.0,
+          "movement_per_second": 73.53333333333333,
+          "large_relocations": 10
+        }
+      },
+      "scatter": 4.488892078399658,
+      "reading_factor": 1.1603175742285592,
+      "calibrated_policy": "sparse_route",
+      "calibrated_reading_factor": 1.0400793935571397,
+      "calibrated_score": 32.859610768954205
+    },
+    {
+      "mode": "native",
+      "seed_base": 777,
+      "card_id": 391,
+      "meta": {
+        "id": "391",
+        "index": "48",
+        "name": "永夜抄EX关底8非",
+        "spell": "false",
+        "seconds": "60.000",
+        "sample": "2",
+        "seed_base": "777",
+        "last_frame": "1800",
+        "records": "233855",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "0",
+        "ended": "window"
+      },
+      "card": 391,
+      "name": "永夜抄EX关底8非",
+      "frames": 1800,
+      "active_from": 410,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 376.8597110368634,
+          "base_pressure": 2.238102706403925,
+          "cadence": 0.6966040427736241,
+          "flow": 2.347027528211378,
+          "overlap": 1.3360813028335696,
+          "collision_fraction": 0.03741007194244604,
+          "clearance_p10": 2.237477600394306,
+          "gap_p10": 30.0,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 310.2781585684969,
+          "base_pressure": 1.870474047062834,
+          "cadence": 0.5509876571970878,
+          "flow": 2.025084160254552,
+          "overlap": 1.250944201672947,
+          "collision_fraction": 0.0,
+          "clearance_p10": 8.96823150477713,
+          "gap_p10": 36.80000000000001,
+          "movement_per_second": 81.73333333333333,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 248.61302685796693,
+          "base_pressure": 1.3968309402769883,
+          "cadence": 0.5241579403980173,
+          "flow": 1.5601261689005663,
+          "overlap": 0.781621130935515,
+          "collision_fraction": 0.0,
+          "clearance_p10": 8.245249574724415,
+          "gap_p10": 30.0,
+          "movement_per_second": 78.13333333333334,
+          "large_relocations": 1
+        }
+      },
+      "scatter": 6.074999809265137,
+      "reading_factor": 1.2169642789023263,
+      "calibrated_policy": "centre_micro",
+      "calibrated_reading_factor": 1.0542410697255815,
+      "calibrated_score": 279.84120460650917
+    },
+    {
+      "mode": "native",
+      "seed_base": 777,
+      "card_id": 3607,
+      "meta": {
+        "id": "3607",
+        "index": "15",
+        "name": "「无双风神」",
+        "spell": "true",
+        "seconds": "18.000",
+        "sample": "2",
+        "seed_base": "777",
+        "last_frame": "1080",
+        "records": "135111",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "1791",
+        "ended": "window"
+      },
+      "card": 3607,
+      "name": "「无双风神」",
+      "frames": 1080,
+      "active_from": 352,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 770.337285037204,
+          "base_pressure": 1.8661660286145851,
+          "cadence": 0.25245332328991577,
+          "flow": 1.704338435791097,
+          "overlap": 1.1284790052705216,
+          "collision_fraction": 0.07967032967032966,
+          "clearance_p10": 0.3495931313379715,
+          "gap_p10": 12.0,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 491.43166086603384,
+          "base_pressure": 1.1721366525325596,
+          "cadence": 0.20912384851784496,
+          "flow": 1.2106125615556675,
+          "overlap": 0.8169275503095013,
+          "collision_fraction": 0.0,
+          "clearance_p10": 3.707330435262265,
+          "gap_p10": 24.0,
+          "movement_per_second": 44.888888888888886,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 205.6567801062609,
+          "base_pressure": 0.475610032345792,
+          "cadence": 0.12653377738136512,
+          "flow": 0.5167876973160457,
+          "overlap": 0.22307834581811234,
+          "collision_fraction": 0.0,
+          "clearance_p10": 7.609431810180645,
+          "gap_p10": 32.0,
+          "movement_per_second": 66.0,
+          "large_relocations": 3
+        }
+      },
+      "scatter": 81.89986801147461,
+      "reading_factor": 3.9249952861240933,
+      "calibrated_policy": "centre_micro",
+      "calibrated_reading_factor": 1.7312488215310233,
+      "calibrated_score": 234.29459711470798
+    },
+    {
+      "mode": "native",
+      "seed_base": 777,
+      "card_id": 3601,
+      "meta": {
+        "id": "3601",
+        "index": "2",
+        "name": "光学「Hydro-Camouflage」（水迷彩）",
+        "spell": "true",
+        "seconds": "45.000",
+        "sample": "2",
+        "seed_base": "777",
+        "last_frame": "1800",
+        "records": "752097",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "0",
+        "ended": "window"
+      },
+      "card": 3601,
+      "name": "光学「Hydro-Camouflage」（水迷彩）",
+      "frames": 1800,
+      "active_from": 280,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 241.87969705706078,
+          "base_pressure": 2.0936751573524686,
+          "cadence": 0.2028088060060614,
+          "flow": 1.758712547387201,
+          "overlap": 1.2410177149977346,
+          "collision_fraction": 0.12368421052631579,
+          "clearance_p10": -0.6718059256865772,
+          "gap_p10": 0.0,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 127.47173235173415,
+          "base_pressure": 1.013352980930746,
+          "cadence": 0.167496290861776,
+          "flow": 1.023379032651862,
+          "overlap": 0.7199679743887786,
+          "collision_fraction": 0.0,
+          "clearance_p10": 3.022548334186937,
+          "gap_p10": 29.80000000000001,
+          "movement_per_second": 39.2,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 79.58750779157577,
+          "base_pressure": 0.5785114996204854,
+          "cadence": 0.14105749387097985,
+          "flow": 0.5818674321707002,
+          "overlap": 0.33924701578586464,
+          "collision_fraction": 0.0,
+          "clearance_p10": 6.805116112270184,
+          "gap_p10": 22.0,
+          "movement_per_second": 64.13333333333334,
+          "large_relocations": 4
+        }
+      },
+      "scatter": 0.2796235680580139,
+      "reading_factor": 1.009986556002072,
+      "calibrated_policy": "centre_micro",
+      "calibrated_reading_factor": 1.0024966390005179,
+      "calibrated_score": 126.71273937968928
+    },
+    {
+      "mode": "native",
+      "seed_base": 777,
+      "card_id": 3606,
+      "meta": {
+        "id": "3606",
+        "index": "13",
+        "name": "风神「二百十日」",
+        "spell": "true",
+        "seconds": "60.000",
+        "sample": "2",
+        "seed_base": "777",
+        "last_frame": "1800",
+        "records": "831082",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "0",
+        "ended": "window"
+      },
+      "card": 3606,
+      "name": "风神「二百十日」",
+      "frames": 1800,
+      "active_from": 344,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 165.06249436941852,
+          "base_pressure": 1.3367296342683765,
+          "cadence": 0.2092635396172057,
+          "flow": 1.258504332476573,
+          "overlap": 0.8270275011882392,
+          "collision_fraction": 0.04807692307692308,
+          "clearance_p10": 1.6764856914079327,
+          "gap_p10": 24.0,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 81.3960726329718,
+          "base_pressure": 0.5934291895517946,
+          "cadence": 0.1470210245186156,
+          "flow": 0.6319101763416924,
+          "overlap": 0.38768108253507744,
+          "collision_fraction": 0.0,
+          "clearance_p10": 6.642044532240866,
+          "gap_p10": 50.0,
+          "movement_per_second": 27.533333333333335,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 44.041790201036655,
+          "base_pressure": 0.31888418730475915,
+          "cadence": 0.08102247647040493,
+          "flow": 0.3358288283088592,
+          "overlap": 0.18248654721166743,
+          "collision_fraction": 0.0,
+          "clearance_p10": 10.271246268801324,
+          "gap_p10": 43.400000000000006,
+          "movement_per_second": 63.0,
+          "large_relocations": 8
+        }
+      },
+      "scatter": 0.0,
+      "reading_factor": 1.0,
+      "calibrated_policy": "centre_micro",
+      "calibrated_reading_factor": 1.0,
+      "calibrated_score": 81.3960726329718
+    },
+    {
+      "mode": "native",
+      "seed_base": 777,
+      "card_id": 3600,
+      "meta": {
+        "id": "3600",
+        "index": "1",
+        "name": "「风神之神德」",
+        "spell": "true",
+        "seconds": "150.000",
+        "sample": "2",
+        "seed_base": "777",
+        "last_frame": "1800",
+        "records": "963922",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "0",
+        "ended": "window"
+      },
+      "card": 3600,
+      "name": "「风神之神德」",
+      "frames": 1800,
+      "active_from": 468,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 214.55658615963654,
+          "base_pressure": 1.5041434916877157,
+          "cadence": 0.26685023719484025,
+          "flow": 1.4089614359634324,
+          "overlap": 0.8986330774832251,
+          "collision_fraction": 0.06006006006006006,
+          "clearance_p10": 1.325435695487129,
+          "gap_p10": 9.0,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 89.24326740222965,
+          "base_pressure": 0.5843079371059139,
+          "cadence": 0.14296495207437165,
+          "flow": 0.6391083823725126,
+          "overlap": 0.3522897543018355,
+          "collision_fraction": 0.0,
+          "clearance_p10": 7.768112838389447,
+          "gap_p10": 72.0,
+          "movement_per_second": 43.0,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 35.664910570881304,
+          "base_pressure": 0.24920024557285161,
+          "cadence": 0.04499774969912864,
+          "flow": 0.28161290089205,
+          "overlap": 0.12885131437492367,
+          "collision_fraction": 0.0,
+          "clearance_p10": 16.2422496630347,
+          "gap_p10": 77.0,
+          "movement_per_second": 71.86666666666666,
+          "large_relocations": 8
+        }
+      },
+      "scatter": 4.489010810852051,
+      "reading_factor": 1.1603218146732874,
+      "calibrated_policy": "sparse_route",
+      "calibrated_reading_factor": 1.040080453668322,
+      "calibrated_score": 32.66849290183617
+    }
+  ],
+  "source_hashes": {
+    "tools/check_stage.lua": "6a340ae4e666772b41567738bc894b85226c3eca558b35ba5fa3ce3718d1b73e",
+    "THlib/lib/Ltask.lua": "c058fc34dcfd9edd076790a5908e3297efe46af0b3fc5b186f5dd8bec79e2acf",
+    "tools/threat_v2/model.py": "bb24f3d1fbed0eec4ab1416a1c8aa91627785eeade3b08f488628a611fae377b",
+    "macos/lua/threat_v2_export.lua": "42499d5cbd22f632af6d51c891986e6f0e1f3ca6d742b1f36787941a51a07952",
+    "mod/GAME/th31.lua": "6a3fa3cd65880cb571e96fecee964f4c845612bd8165d046a1ade5d19fc8bc0e",
+    "mod/GAME/th35.lua": "4d153852c389a4a83a29dd338918107a8e3cf092a180091dc864de3d0bfd93e6"
+  }
+}
