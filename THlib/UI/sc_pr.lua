@@ -16,6 +16,8 @@ stage.group.DefStageValue(name .. '@' .. name, 'init', function(self)
     if class._bg ~= nil then
         background.Create(class._bg)
     end
+    self.practice_cleanup=nil
+    if class.prepare_practice then self.practice_cleanup=class.prepare_practice(self,entry.card) end
     task.New(self, function()
         task.Wait(10)
         if not GameContent.ports[self.level] and GetMusicState(bgm) ~= "playing" then
@@ -71,4 +73,9 @@ stage.group.DefStageValue(name .. '@' .. name, 'init', function(self)
         task.Wait(30)
         stage.group.FinishStage()
     end)
+end)
+
+-- 自定义练习准备函数返回的清理器与场景退出绑定，涵盖重试和返回标题。
+stage.group.DefStageValue(name .. '@' .. name, 'del', function(self)
+    if self.practice_cleanup then self.practice_cleanup();self.practice_cleanup=nil end
 end)

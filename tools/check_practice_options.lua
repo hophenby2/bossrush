@@ -1,6 +1,7 @@
 -- 使用真实注册与菜单初始化；全部存档状态只在内存中构造。
 local f=assert(io.open('tools/sequence_registry.lua','rb'));local setup=f:read('*a');f:close()
 assert(loadstring(setup:sub(1,assert(setup:find('for _,id in ipairs({3400',1,true))-1)))()
+dofile('tools/stagetest-tests/register.lua')
 local C=dofile('mod/sequence_catalog.lua');OriginalSequence={catalog=C}
 local P=dofile('mod/original_practice.lua')
 lstg.var.__sequence_version=nil
@@ -10,9 +11,12 @@ for _,work in ipairs(P.stages) do
  local seen={}
  for _,entry in ipairs(chapters) do
   assert(not seen[entry.key]);seen[entry.key]=true
-  for _,player in ipairs({'reimu_player','marisa_player'}) do
+  if entry.math_cards then
+   assert(work.level==100 and #entry.math_cards>0)
+  else for _,player in ipairs({'reimu_player','marisa_player'}) do
    local list=C.chapters(entry.route,player,entry.chapter)
    assert(#list==1 and list[1].name==entry.chapter and #list[1].units>0,entry.key)
+  end
   end
   count=count+1
  end
@@ -32,4 +36,8 @@ assert(b.diffpos==7 and b.pos==6,'下一次练习没有恢复最后位置')
 scoredata.menu_sc_pr={pos=99999,diffpos=99999,card_id=-1}
 local c={};sc_pr_menu.init(c,function() end)
 assert(c.diffpos==#c.difficulty and c.pos==#c.spell,'旧游标或删除的卡必须夹在有效范围')
-print(('十二作 %d 个独立关卡、原作分支与符卡选项记忆通过'):format(count))
+assert(P.allowed(100) and #P.cards(100)==12 and #P.chapters(100)==5)
+scoredata.menu_sc_pr={level=100,card_id=910012,pos=1}
+local mathMenu={};sc_pr_menu.init(mathMenu,function() end)
+assert(mathMenu.diffpos==13 and mathMenu.pos==12 and #mathMenu.spell==12,'实验符卡分类和稳定选卡记忆')
+print(('十二作与原创试验场 %d 个独立关卡、原作分支与符卡选项记忆通过'):format(count))

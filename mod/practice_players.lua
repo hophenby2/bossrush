@@ -17,12 +17,13 @@ function P.resolve(level,key)
     error('练习机体不属于当前作品：'..tostring(level)..'/'..tostring(key))
 end
 function P.default(level,previous)
-    local first
+    local first,project
     for _,m in ipairs(P.candidates(level)) do
         if m.key==previous then return m.key end
         if not first and m.kind~='project' then first=m.key end
+        if not project and m.kind=='project' then project=m.key end
     end
-    return assert(first,'练习缺少原作机体：'..tostring(level))
+    return assert(first or project,'练习缺少机体：'..tostring(level))
 end
 function P.route(level,group)
     local chapter

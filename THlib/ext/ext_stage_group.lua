@@ -274,7 +274,8 @@ end
 
 ---@param sc_pr boolean @是否符卡练习（符卡练习时自机无敌）
 function stg.PracticeStart(stagename, sc_pr, machine, loadout)
-    if not dofile('mod/original_practice.lua').canStart(stagename,sc_pr) then return false end
+    local catalog=dofile('mod/original_practice.lua')
+    if not catalog.canStart(stagename,sc_pr) then return false end
     lstg.var.__miss_protect_version=2
     lstg.var.__sequence_version,lstg.var.sequence_run=nil,nil
     lstg.var.sequence_practice_chapter=nil
@@ -290,9 +291,19 @@ function stg.PracticeStart(stagename, sc_pr, machine, loadout)
     lstg.var.__rogue_music_version=nil
     local practice=dofile('mod/practice_players.lua')
     local level=sc_pr and lstg.var.sc_group[1] or NativePlayers.practiceLevel(stagename)
-    if not level then for _,entry in ipairs(dofile('mod/original_practice.lua').stages) do
-        if stagename==entry.code..'@BossRush' then level=entry.level;break end
+    if not level then for _,entry in ipairs(catalog.stages) do
+        if stagename==(entry.stageName or entry.code..'@BossRush') then level=entry.level;break end
     end end
+    -- 录像在stage.Set前保存实验版本；从实验场切回原作时清掉旧标记。
+    if level==100 then
+        lstg.var.__math_stage_version=StageTest.version
+        if sc_pr then
+            local unit=_sc_pr_table[level][lstg.var.sc_group[2]]
+            lstg.var.math_stage_cards={unit.sc_group[1].card.math_index}
+        end
+    else
+        lstg.var.__math_stage_version,lstg.var.math_stage_cards=nil,nil
+    end
     local key=machine or practice.default(level,lstg.var.practice_player)
     practice.configure(level,key,loadout)
     lstg.var.is_practice = true

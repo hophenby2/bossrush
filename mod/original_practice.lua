@@ -12,7 +12,9 @@ local P={stages={
     {code='TH41',level=39,title='祈华梦原作'},
     {code='TH42',level=40,title='Like Dreamer'},
     {code='TH43',level=41,title='栖霞园原作'},
+    {code='stagetest',level=100,title='数学符卡试验场',stageName='stagetest@MathTest'},
 }}
+-- 练习目录包含原创试验关；原作路线与随机卡池仍由各自目录控制。
 function P.allowed(level)
     for _,entry in ipairs(P.stages) do if entry.level==level then return true end end
     return false
@@ -22,12 +24,14 @@ function P.canStart(name,spell)
         local group=lstg.var.sc_group
         return name=='Spell Practice@Spell Practice' and type(group)=='table' and P.allowed(group[1])
     end
-    for _,entry in ipairs(P.stages) do if name==entry.code..'@BossRush' then return true end end
+    for _,entry in ipairs(P.stages) do if name==(entry.stageName or entry.code..'@BossRush') then return true end end
     return false
 end
 function P.cards(level)
     local rows={}
-    if OriginalStageFlow then rows=OriginalStageFlow.units(level)
+    if level==100 then
+        for index,unit in ipairs(_sc_pr_table[level] or {}) do rows[#rows+1]={index=index,unit=unit} end
+    elseif OriginalStageFlow then rows=OriginalStageFlow.units(level)
     else for index,unit in ipairs(_sc_pr_table[level] or {}) do rows[#rows+1]={index=index,unit=unit} end end
     local out={}
     for _,row in ipairs(rows) do
@@ -41,6 +45,7 @@ function P.cards(level)
     return out
 end
 function P.chapters(level)
+    if level==100 then return dofile('mod/GAME/stagetest_patterns.lua').chapters() end
     local out,seen={},{}
     local catalog=OriginalSequence.catalog
     for _,route in ipairs(catalog.entries) do if route.level==level then

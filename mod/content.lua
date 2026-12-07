@@ -9,6 +9,21 @@ function C.supportsRecord(record)
     if not ok or type(v)~='table' then return false end
     if v.current_system and v.current_system~='' then return false end
     local native=v.__native_player_version~=nil
+    local group=v.sc_group
+    local mathStage=record.stageName=='stagetest@MathTest'
+    local mathSpell=record.stageName=='Spell Practice@Spell Practice' and type(group)=='table' and group[1]==100
+    if mathStage or mathSpell then
+        local cards=v.math_stage_cards
+        if native or v.__math_stage_version~=4 or type(cards)~='table' or #cards<1 or #cards>12 then return false end
+        for _,id in ipairs(cards) do
+            if type(id)~='number' or id%1~=0 or id<1 or id>12 then return false end
+        end
+        if mathSpell then
+            local unit=_sc_pr_table[100] and _sc_pr_table[100][group[2]]
+            if #cards~=1 or not unit or unit.sc_group[1].card.math_index~=cards[1] then return false end
+        end
+        return v.sequence_player==nil and v.__sequence_system_version==nil
+    end
     if native and (not NativePlayers or not NativePlayers.enabled(v)) then return false end
     if names[record.stageName] then
         return not native or v.native_player_level==NativePlayers.practiceLevel(record.stageName)

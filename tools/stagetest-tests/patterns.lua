@@ -1,0 +1,164 @@
+-- luajit tools/stagetest-tests/patterns.lua；核对发射节拍、几何关系与长期叠波/回收。
+local M=dofile('mod/GAME/stagetest_patterns.lua')
+local pi=math.pi
+local function near(a,b,msg) assert(math.abs(a-b)<1e-7,(msg or '')..': '..a..' / '..b) end
+local function batch(id,frames,px,py)
+    local s=M.new(id);local shots={}
+    for _=1,frames or M.catalog[id].cycle do
+        M.step(s,px or -48,py or -176,function(b) shots[#shots+1]=b end)
+    end
+    return shots,s
+end
+local counts={972,1024,1620,648,720,768,1440,192,864,1296,1296,1008}
+for id=1,12 do
+    local shots,state=batch(id)
+    assert(#shots==counts[id],'一轮发数不符：'..id..' / '..#shots)
+    for _,b in ipairs(shots) do
+        assert(b.kind~='formation' and b.kind~='jelly','残留预描轮廓')
+        local x,y=M.sample(b,b.born)
+        assert(x>=-192 and x<=192 and y>=-224 and y<=224,'出生点越界：'..id)
+        for t=b.born,b.born+700,7 do
+            local a,c=M.sample(b,t)
+            assert(a==a and c==c and math.abs(a)<1e6 and math.abs(c)<1e6,'非有限轨迹')
+        end
+    end
+    assert(state.spawned==#shots)
+end
+-- 三臂枪：同一细流的三档速度比；6帧、6°步进；末拍到下一轮首拍间隔90帧。
+do
+    local shots=batch(1,301)
+    near(shots[1].born,0);near(shots[28].born,6)
+    near(shots[973].born,300);near(shots[972].born,210)
+    local b,c=shots[1],shots[28]
+    near(math.atan2(c.vy,c.vx)-math.atan2(b.vy,b.vx),6*pi/180)
+end
+-- 双焦散：不同拍、不同出膛点在共同的T192到达已锁定焦点。
+do
+    local shots=batch(2)
+    for _,b in ipairs(shots) do
+        local x,y=M.sample(b,192);near(x,b.focus_x);near(y,-16);near(b.arrival,192)
+    end
+    near(shots[#shots].born,120)
+end
+-- 开普勒等面积；每六颗彗星的速度与加速度成比例，飞行中始终共线。
+for t=0,359 do
+    local x,y,e,dx,dy=M.kepler(t)
+    near(e-.5*math.sin(e),-pi/2+2*pi*t/360)
+    near((x*dy-(y-112)*dx)/2,96*96*math.sqrt(.75)*pi/360)
+end
+do
+    local shots=batch(3)
+    for j=2,6 do
+        local x,y=M.sample(shots[j],180);local a,b=M.sample(shots[1],180)
+        near((x-shots[j].x)*(b-shots[1].y)-(y-shots[j].y)*(a-shots[1].x),0)
+    end
+end
+-- 等角涡在释放帧保持位置和离散速度连续；下一波反向但旧波不改参数。
+do
+    local shots=batch(5,301)
+    assert(shots[1].hand==1 and shots[721].hand==-1)
+    for i=1,720 do
+        local b=shots[i];local x,y=M.sample(b,b.born+179)
+        local nx,ny=M.sample(b,b.born+180);local xx,yy=M.sample(b,b.born+181)
+        near(nx-x,xx-nx);near(ny-y,yy-ny)
+    end
+end
+-- 同拍同分支的16颗水母弹是真正的平移圆；后拍速度更大，制造追叠。
+do
+    local shots=batch(6)
+    for i=1,16 do
+        local x,y=M.sample(shots[i],160)
+        near(x-shots[i].x,shots[1].vx*160);near(y-shots[i].y,shots[1].vy*160)
+    end
+    assert(math.abs(shots[33].vy)>math.abs(shots[1].vy))
+end
+-- 反射在真实版边发生，保留越界余量，y位移连续。
+do
+    local b=batch(9)[1]
+    local hit=(-184-b.x)/b.vx
+    local x,y=M.sample(b,hit);near(x,-184)
+    local xl,yl=M.sample(b,hit-.25);local xr,yr=M.sample(b,hit+.25)
+    near(xl,xr);near(yr-yl,b.vy*.5)
+end
+-- 六重花序：同拍轮廓转60°后回到同一集合，单弹始终匀速直线。
+do
+    local shots=batch(10);local a=pi/3
+    for i=1,60 do
+        local b,c=shots[i],shots[i+12]
+        local x,y=M.sample(b,80);local nx,ny=M.sample(c,80)
+        local cy=112-1.35*80
+        near(nx,x*math.cos(a)-(y-cy)*math.sin(a))
+        near(ny-cy,x*math.sin(a)+(y-cy)*math.cos(a))
+        local ax,ay=M.sample(b,79);local xx,yy=M.sample(b,81)
+        near(xx-x,x-ax);near(yy-y,y-ay)
+    end
+end
+-- 分叉不瞬移；被Bomb清掉的母弹不在60帧后复活成子弹。
+do
+    local shots=batch(12)
+    for _,child in ipairs(shots) do
+        if child.generation and child.generation>0 then
+            local found=false
+            for _,parent in ipairs(shots) do
+                if parent.family==child.family and parent.generation==child.generation-1
+                    and child.born==parent.born+60 then
+                    local x,y=M.sample(parent,child.born)
+                    if math.abs(x-child.x)<1e-7 and math.abs(y-child.y)<1e-7 then found=true end
+                end
+            end
+            assert(found,'分叉位置不连续')
+        end
+    end
+    local state=M.new(12)
+    for t=0,299 do M.step(state,0,-176,function(b) if b.generation==0 then b.dead=true end end) end
+    near(state.spawned,144,'已消母弹复活')
+end
+-- 持续45秒，按运行时边界回收；核查叠波确实发生且对象数不持续累积。
+for id=1,12 do
+    local s=M.new(id);local live={};local peak,lower,total,samples,overlap=0,0,0,0,false
+    for t=0,2699 do
+        M.step(s,0,-176,function(b) live[#live+1]=b end)
+        local visible,low,old,new=0,0,false,false
+        local start=t-t%M.catalog[id].cycle
+        for i=#live,1,-1 do
+            local b=live[i];local x,y,_,done=M.sample(b,t)
+            if done or x< -216 or x>216 or y< -248 or y>248 then
+                b.dead=true;table.remove(live,i)
+            elseif t-b.born>=12 and x>=-192 and x<=192 and y>=-224 and y<=224 then
+                visible=visible+1
+                if y< -96 then low=low+1 end
+                if b.born<start then old=true else new=true end
+            end
+        end
+        peak=math.max(peak,#live)
+        if t>=720 then
+            total=total+visible;lower=lower+low;samples=samples+1
+            overlap=overlap or old and new
+        end
+    end
+    assert(peak<2500,'对象数量超出构图预算：'..id)
+    assert(lower/samples>25,'下半场长期缺少弹幕：'..id)
+    assert(overlap,'新旧波没有实际交叠：'..id)
+    print(('卡%02d 屏内均值%.0f 下半场均值%.0f 对象峰值%d'):format(id,total/samples,lower/samples,peak))
+end
+local P=dofile('mod/original_practice.lua');local C=dofile('mod/content.lua')
+assert(P.canStart('stagetest@MathTest',false) and P.allowed(100))
+local chapters=P.chapters(100)
+assert(#chapters==5 and #chapters[1].math_cards==12)
+for i=2,5 do
+    assert(#chapters[i].math_cards==3)
+    for _,id in ipairs(chapters[i].math_cards) do assert(M.catalog[id].theme==i-1) end
+end
+assert(not C.levels[100] and #C.stages==12)
+DeSerialize=function(v)return v end
+local record={stageName='stagetest@MathTest',stageExtendInfo={__math_stage_version=4,math_stage_cards={1,12}}}
+assert(C.supportsRecord(record))
+_sc_pr_table={[100]={}}
+for i=1,12 do _sc_pr_table[100][i]={sc_group={{card={math_index=i}}}} end
+record.stageName='Spell Practice@Spell Practice'
+record.stageExtendInfo.sc_group={100,12};record.stageExtendInfo.math_stage_cards={12}
+assert(C.supportsRecord(record))
+record.stageExtendInfo.math_stage_cards={1};assert(not C.supportsRecord(record))
+record.stageExtendInfo.math_stage_cards={12}
+record.stageExtendInfo.__math_stage_version=3;assert(not C.supportsRecord(record))
+print('stagetest：节拍、会聚、等面积、共线、平移圆、六重对称、释放/分叉连续性、消弹与长期叠波通过')

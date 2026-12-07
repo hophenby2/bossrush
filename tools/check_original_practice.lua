@@ -35,6 +35,7 @@ dofile('mod/GAME/th39.lua')
 dofile('mod/GAME/th40.lua')
 dofile('tools/native-ports/register.lua')
 dofile('tools/th43_registry.lua')
+dofile('tools/stagetest-tests/register.lua')
 local F=OriginalStageFlow
 local legacy,hosts={},{}
 for level=29,33 do
@@ -79,6 +80,11 @@ local env=setmetatable({stg=group,lstg=state,setting={},GameNet=false,AndroidInp
     GameDrops={VERSION=7},stage={stages={menu={},['TH34@BossRush']={group={title='menu'}},
         ['Spell Practice@Spell Practice']={group={title='menu'}}}}},{__index=_G})
 env.dofile=function(path)
+    -- 本段只检查PracticeStart的许可与录像初态；机体选择由选项/原生检查覆盖。
+    if path=='mod/practice_players.lua' then
+        return {default=function() return 'project:reimu_player' end,
+            configure=function(_,key) state.var.practice_player=key end}
+    end
     local chunk=assert(loadfile(path));setfenv(chunk,env);return chunk()
 end
 env.stage.Set=function(mode,name) snapshot={mode=mode,name=name} end
@@ -90,7 +96,9 @@ local entry=assert(loadstring(entrySource:sub(first,last-1)));setfenv(entry,env)
 check(group.PracticeStart('TH06@BossRush',false)==false and not snapshot,'范围外整关不能写入录像')
 check(state.var.rogue_run=='原状态','拒绝练习不得污染当前状态')
 check(group.PracticeStart('Spell Practice@Spell Practice',true)==false and not snapshot,'范围外符卡不能绕过入口')
+state.var.__math_stage_version,state.var.math_stage_cards=4,{1}
 group.PracticeStart('TH34@BossRush',false)
+check(state.var.__math_stage_version==nil and state.var.math_stage_cards==nil,'原作练习清理实验标记')
 check(snapshot.name=='TH34@BossRush','整关练习使用当前入口')
 state.var.sc_group={32,legacy[32][1].index}
 group.PracticeStart('Spell Practice@Spell Practice',true)
@@ -104,9 +112,9 @@ check(snapshot.name=='Spell Practice@Spell Practice','永夜篇练习入口')
 state.var.sc_group={41,1}
 group.PracticeStart('Spell Practice@Spell Practice',true)
 check(snapshot.name=='Spell Practice@Spell Practice','栖霞园练习入口')
-local expected={137,105,85,129,80,121,91,123,90,128,111,#TH43.units()}
+local expected={137,105,85,129,80,121,91,123,90,117,111,#TH43.units(),12}
 for i,entry in ipairs(catalog.stages) do
-    local units=F.units(entry.level)
+    local units=entry.level==100 and catalog.cards(100) or F.units(entry.level)
     check(#units==expected[i],'原作条目覆盖数：'..entry.code)
     for _,row in ipairs(units) do
         check(_sc_pr_table[entry.level][row.index]==row.unit,'显示顺序保留真实注册索引')
@@ -139,19 +147,21 @@ ui={version='test',menu={}}
 dofile('THlib/UI/menu.lua')
 stage_selects={}
 for level=1,41 do stage_selects[level]={id=level,title='旧关卡'} end
+stage_selects[100]={id=100,title='数学符卡试验场'}
 local menu={pos=35}
 stage_select.fresh(menu)
-check(menu.stage_count==12 and menu.pos==12,'关卡练习包含全部移植作品并夹住旧游标')
+check(menu.stage_count==13 and menu.pos==13,'关卡练习包含全部移植作品并夹住旧游标')
 for i,entry in ipairs(catalog.stages) do check(menu.stage_selects[i].id==entry.level,'关卡入口按五作顺序排列') end
 dofile('THlib/UI/menus/scpr_menu.lua')
 local spellMenu={}
 KeyCodeToName=function() return {} end
 sc_pr_menu.TweakCard(spellMenu,false,false)
-check(#spellMenu.spells==13 and #spellMenu.spells[13]==748+#TH39.units()+90+128+111+#TH43.units(),'符卡练习包含全部作品和汇总页')
+-- 汇总页按练习候选计数，排除空过渡、低难度分支和祈华梦占位阶段。
+check(#spellMenu.spells==14 and #spellMenu.spells[14]==1294,'符卡练习包含全部作品和汇总页')
 for tab,entry in ipairs(catalog.stages) do
     local rows=spellMenu.spells[tab]
     for i,row in ipairs(rows) do
-        check(row[4]==entry.level and row[1]==F.units(entry.level)[i].index,'练习视图映射真实关卡与索引')
+        check(row[4]==entry.level and row[1]==catalog.cards(entry.level)[i].index,'练习视图映射真实关卡与索引')
     end
 end
 -- 执行整关调度器：宿主存活时必须等待，全部阶段及多Boss配对按列表完整出场。

@@ -155,9 +155,13 @@ function stage_menu:init()
                 rows[#rows+1]={chapter.title,function()
                     scoredata.practice_chapters=scoredata.practice_chapters or {}
                     scoredata.practice_chapters[tostring(entry.id)]=selected.key
-                    selectNativePractice(selector,OriginalSequence.catalog.get(selected.route),function(id,loadout)
-                        OriginalSequence.start(selected.route,id,loadout,selected.chapter)
-                    end)
+                    if selected.math_cards then
+                        selectNativePractice(selector,entry.id,function(id) StageTest.start(selected.math_cards,id) end)
+                    else
+                        selectNativePractice(selector,OriginalSequence.catalog.get(selected.route),function(id,loadout)
+                            OriginalSequence.start(selected.route,id,loadout,selected.chapter)
+                        end)
+                    end
                 end,'',key=chapter.key}
             end
             rows[#rows+1]={'返回',back,'Back',key='back'}
