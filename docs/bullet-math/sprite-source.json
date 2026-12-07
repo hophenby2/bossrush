@@ -1,25 +1,277 @@
 {
-  "atlas": "THlib/bullet/img/v3_10/bullet2.png",
-  "registration": "THlib/bullet/bulletStyle.lua:200",
-  "name": "grain_a",
-  "first_cell_xywh": [
-    160,
-    0,
-    16,
-    16
+  "policy": "各弹型实际原作贴图，运行时ANM缩放、角度、图层；仅关键弹调色，其余去色",
+  "images": [
+    {
+      "path": "Resources/Original/7/etama_0.png",
+      "rect": [
+        97,
+        64,
+        14,
+        16
+      ]
+    },
+    {
+      "path": "Resources/Original/7/etama_0.png",
+      "rect": [
+        177,
+        64,
+        14,
+        16
+      ]
+    },
+    {
+      "path": "Resources/Original/7/etama_0.png",
+      "rect": [
+        161,
+        209,
+        30,
+        30
+      ]
+    },
+    {
+      "path": "Resources/Original/7/etama_0.png",
+      "rect": [
+        97,
+        209,
+        30,
+        30
+      ]
+    },
+    {
+      "path": "Resources/Original/7/etama_0.png",
+      "rect": [
+        129,
+        64,
+        14,
+        16
+      ]
+    },
+    {
+      "path": "Resources/Original/7/etama_0.png",
+      "rect": [
+        161,
+        64,
+        14,
+        16
+      ]
+    },
+    {
+      "path": "Resources/Original/10/bullet_0.png",
+      "rect": [
+        33,
+        112,
+        14,
+        16
+      ]
+    },
+    {
+      "path": "Resources/Original/10/bullet_0.png",
+      "rect": [
+        97,
+        112,
+        14,
+        16
+      ]
+    },
+    {
+      "path": "Resources/Original/10/bullet_0.png",
+      "rect": [
+        65,
+        112,
+        14,
+        16
+      ]
+    },
+    {
+      "path": "Resources/Original/10/bullet_0.png",
+      "rect": [
+        33,
+        209,
+        30,
+        30
+      ]
+    },
+    {
+      "path": "Resources/Original/10/bullet_0.png",
+      "rect": [
+        97,
+        209,
+        30,
+        30
+      ]
+    },
+    {
+      "path": "Resources/Original/10/bullet_0.png",
+      "rect": [
+        32,
+        97,
+        16,
+        14
+      ]
+    },
+    {
+      "path": "Resources/Original/6/etama3_0.png",
+      "rect": [
+        32,
+        48,
+        16,
+        16
+      ]
+    },
+    {
+      "path": "Resources/Original/6/etama4_0.png",
+      "rect": [
+        64,
+        0,
+        64,
+        64
+      ]
+    },
+    {
+      "path": "Resources/Original/6/etama3_0.png",
+      "rect": [
+        16,
+        48,
+        16,
+        16
+      ]
+    },
+    {
+      "path": "Resources/Original/6/etama3_0.png",
+      "rect": [
+        33,
+        225,
+        30,
+        30
+      ]
+    },
+    {
+      "path": "Resources/Original/8/etama_0.png",
+      "rect": [
+        33,
+        64,
+        14,
+        16
+      ]
+    },
+    {
+      "path": "Resources/Original/8/etama_0.png",
+      "rect": [
+        97,
+        64,
+        14,
+        16
+      ]
+    },
+    {
+      "path": "Resources/Original/8/etama_0.png",
+      "rect": [
+        32,
+        112,
+        32,
+        32
+      ]
+    },
+    {
+      "path": "Resources/Original/8/etama_5.png",
+      "rect": [
+        16,
+        96,
+        16,
+        16
+      ]
+    },
+    {
+      "path": "Resources/Original/8/etama_1.png",
+      "rect": [
+        0,
+        0,
+        64,
+        64
+      ]
+    },
+    {
+      "path": "Resources/Original/8/etama_0.png",
+      "rect": [
+        96,
+        48,
+        16,
+        16
+      ]
+    },
+    {
+      "path": "Resources/Original/8/etama_0.png",
+      "rect": [
+        33,
+        209,
+        30,
+        30
+      ]
+    },
+    {
+      "path": "Resources/Original/8/etama_0.png",
+      "rect": [
+        176,
+        240,
+        16,
+        16
+      ]
+    },
+    {
+      "path": "Resources/Original/8/etama_0.png",
+      "rect": [
+        97,
+        209,
+        30,
+        30
+      ]
+    },
+    {
+      "path": "Resources/ports/theis/res/bullet/bullet_1024.png",
+      "rect": [
+        234,
+        144,
+        50,
+        36
+      ]
+    },
+    {
+      "path": "Resources/ports/theis/res/bullet/bullet_1024.png",
+      "rect": [
+        234,
+        252,
+        50,
+        36
+      ]
+    },
+    {
+      "path": "Resources/ports/theis/res/bullet/bullet_512_2.png",
+      "rect": [
+        224,
+        128,
+        32,
+        32
+      ]
+    },
+    {
+      "path": "Resources/ports/theis/res/bullet/bullet_512_2.png",
+      "rect": [
+        224,
+        224,
+        32,
+        32
+      ]
+    }
   ],
-  "row_step": 16,
-  "color_slots": {
-    "blue": 5,
-    "orange": 14,
-    "green": 9,
-    "gray": 15
-  },
-  "game_units_per_texel": 1,
-  "center": [
-    8,
-    8
-  ],
-  "rotation": "atan2(dy,dx)，贴图原长轴沿+x；两端对称，不另加指向标记",
-  "atlas_sha256": "dd171066b3d86ecdc16671dc40cc53bca2d128ce9cdedd692c3983206d7bbf06"
+  "atlas_sha256": {
+    "Resources/Original/10/bullet_0.png": "84b7aa8225fa15963ffe369b9e39259a241eba9102410ed38d9f934ba2a60001",
+    "Resources/Original/6/etama3_0.png": "00c559b7efab256a3f83e35514c4b008830171b4533cb8e96987e1d7f29294d9",
+    "Resources/Original/6/etama4_0.png": "dc4498259da6a33f8e57c0a82e18ab45f31955a07602cf24979ef9a900130228",
+    "Resources/Original/7/etama_0.png": "1c0f54363e15965c139b00821ddaef8e664378c3f1faf1b09935cf36e7dfa51e",
+    "Resources/Original/8/etama_0.png": "b4d2188e7fffae24fd946a1d36a5b77348e5e8c42d86955c821b48621308c9f2",
+    "Resources/Original/8/etama_1.png": "b62233af5c111195f867af661af9d6809771038b3603ee73146178fc72b24522",
+    "Resources/Original/8/etama_5.png": "c3a0ea57b58b86228e0b98676680eeb6add0cf8475f2596e5290fe0c3a351e4f",
+    "Resources/ports/theis/res/bullet/bullet_1024.png": "450d336394ade161d1881e3798abaef065b84e596a48ba13fa699c91ce2988fe",
+    "Resources/ports/theis/res/bullet/bullet_512_2.png": "9fd874eef9d9d0aaba52566560d1c5051ebd29de5c9b3c06b355bb3779f75336"
+  }
 }
