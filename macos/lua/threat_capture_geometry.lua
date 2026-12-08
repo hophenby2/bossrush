@@ -263,6 +263,9 @@ function G.object(o,emit,issue,sourceTick,contactPrepared,volumeContext)
         vx,vy,known=o.ex_vx,o.ex_vy,1
     elseif role==0 and type(o.th06_vx)=='number' and type(o.th06_vy)=='number' then
         vx,vy,known=attr(o,'vx'),attr(o,'vy'),1
+    elseif role==0 and o.tb and type(attr(o,'vx'))=='number' and type(attr(o,'vy'))=='number' then
+        -- TH10写回引擎的速度包含本帧出生半速、DECEL及已执行的变换。
+        vx,vy,known=attr(o,'vx'),attr(o,'vy'),1
     end
     emit(o,0,shape,x,y,a,b,rot,active,role,sourceTick or (mhj and (mhj.controller and mhj.controller.time or mhj.age)) or (s and s.c.time),
         vx,vy,known,manualContact)

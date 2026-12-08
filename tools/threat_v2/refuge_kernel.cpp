@@ -202,18 +202,31 @@ struct Frame {
   for(const auto &s:v){if(s.hit(x,y)){if(s.row.v[14]==1)++value;else value=0;}}
   return value==0;
  }
+ bool shapeHit(const Shape&s,Point p,const Point*previous=nullptr)const{
+  bool contact=s.hit(p.x,p.y);
+  if(s.type==9){auto context=volumeContexts.find(s.id);if(context!=volumeContexts.end())contact=volumeContact(s.row,context->second,p,previous);}
+  return contact&&(s.type!=9||!masked(s.id,p.x,p.y));
+ }
+ bool knownShapeHit(const Shape&s,Point p,int maximumId,const std::vector<Row>*warnings,const Point*previous=nullptr)const{
+  if(!shapeHit(s,p,previous))return false;
+  if(s.id<=maximumId)return true;
+  if(warnings&&s.type==3)for(const auto&w:*warnings){
+   double dx=s.row.v[4]-w.v[4],dy=s.row.v[5]-w.v[5];
+   if(std::abs(std::remainder(s.row.v[8]-w.v[8],360.))<.001&&std::abs(-dx*s.si+dy*s.co)<.001&&Shape(w).hit(p.x,p.y))return true;
+  }
+  return false;
+ }
+ bool guardedShapeHit(const Shape&s,Point p,double margin,int maximumId=INT32_MAX,const std::vector<Row>*warnings=nullptr)const{
+  if(knownShapeHit(s,p,maximumId,warnings))return true;
+  if(margin>0)for(int dx=-1;dx<=1;++dx)for(int dy=-1;dy<=1;++dy)if(dx||dy)
+   if(knownShapeHit(s,{p.x+dx*margin,p.y+dy*margin},maximumId,warnings))return true;
+  return false;
+ }
  int hit(Point p,int maximumId=std::numeric_limits<int>::max(),const std::vector<Row>* warnings=nullptr,bool physicalOnly=false,const Point* previous=nullptr)const{
   for(int i:cells[celly(p.y)*NX+cellx(p.x)]){const auto&s=shapes[i];
    if(physicalOnly&&s.id<0)continue;
-   bool known=s.id<=maximumId;
    // 明确预警后新建的光柱拥有新的对象ID，但不是未见的随机攻击。
-   if(!known&&warnings&&s.type==3)for(const auto&w:*warnings){
-    double dx=s.row.v[4]-w.v[4],dy=s.row.v[5]-w.v[5];
-    if(std::abs(std::remainder(double(s.row.v[8])-w.v[8],360.))<.001&&std::abs(-dx*s.si+dy*s.co)<.001&&Shape(w).hit(p.x,p.y)){known=true;break;}
-   }
-   bool contact=s.hit(p.x,p.y);
-   if(s.type==9){auto context=volumeContexts.find(s.id);if(context!=volumeContexts.end())contact=volumeContact(s.row,context->second,p,previous);}
-   if(known&&contact&&(s.type!=9||!masked(s.id,p.x,p.y)))return i;
+   if(knownShapeHit(s,p,maximumId,warnings,previous))return i;
   }return -1;
  }
  // 规划用的站位误差验收，与真实自机碰撞分开。中心和八个固定偏移均需安全。
@@ -231,6 +244,23 @@ struct Frame {
    if(sign<0)lo=y;else hi=y;
   }
   return true;
+ }
+ double clearance(Point p,double limit=1e99)const{
+  double best=limit;
+  auto check=[&](const Shape&s){if(s.id<0||(s.type==9&&masked(s.id,p.x,p.y)))return;
+   const auto*v=s.row.v;double d;
+   if(s.type==0||s.type==5)d=std::max(0.,std::hypot(p.x-v[4],p.y-v[5])-std::abs(v[6]));
+   else if(s.type==2){
+    double dx=p.x-v[4],dy=p.y-v[5],x=std::abs(dx*s.co+dy*s.si),y=std::abs(-dx*s.si+dy*s.co);
+    d=std::hypot(std::max(0.,x-std::abs(v[6])),std::max(0.,y-std::abs(v[7])));
+   }else if(s.type==4)d=std::max(0.,seg(p.x,p.y,v[4],v[5],v[6],v[7])-std::abs(v[14]));
+   else d=std::hypot(std::max({0.,s.x0-p.x,p.x-s.x1}),std::max({0.,s.y0-p.y,p.y-s.y1}));
+   best=std::min(best,d);
+  };
+  if(limit<1e90)for(int y=celly(p.y-limit);y<=celly(p.y+limit);++y)
+   for(int x=cellx(p.x-limit);x<=cellx(p.x+limit);++x)for(int i:cells[y*NX+x])check(shapes[i]);
+  else for(const auto&s:shapes)check(s);
+  return best;
  }
 };
 struct Capture {
@@ -292,74 +322,6 @@ struct Capture {
 };
 bool inside(Point p){return p.x>=-184&&p.x<=184&&p.y>=-208&&p.y<=192;}
 double length(Point p,Point q){return std::hypot(p.x-q.x,p.y-q.y);}
-Point clampWorld(Point p){return {std::clamp(p.x,-184.,184.),std::clamp(p.y,-208.,192.)};}
-// 慢速意图由实际2像素按键脉冲执行；不是假设玩家可以任意降低自身移速。
-struct MotionRule {
- Point anchor{0,-176},velocity{0,0};int start=0;
- Point at(int t)const{double age=t-start;
-  return clampWorld({anchor.x+2*std::round(velocity.x*age/2),anchor.y+2*std::round(velocity.y*age/2)});}
-};
-struct MotionPlan {
- int begin=0;std::vector<Point> prefix;MotionRule rule;
- Point at(int t)const{int k=t-begin;return k>=0&&k<int(prefix.size())?prefix[k]:rule.at(t);}
-};
-// 局部安全区的空间表示。半径=低速2×反应12，网格0.5；不是单个站位。
-// 同一区域内允许移动；只有区域内所有可达位置都被排除，才确认关闭。
-struct RefugeRegion {
- static constexpr int N=97;static constexpr double step=.5;
- double x0=0,y0=0;std::vector<unsigned char> domain,reachable;
- RefugeRegion(Point p):x0(p.x-24),y0(p.y-24),domain(N*N,1),reachable(N*N,0){
-  for(int y=0;y<N;++y)for(int x=0;x<N;++x)if(!inside(point(x,y)))domain[y*N+x]=0;
- }
- Point point(int x,int y)const{return {x0+x*step,y0+y*step};}
- bool contains(Point p)const{
-  int x=int(std::round((p.x-x0)/step)),y=int(std::round((p.y-y0)/step));
-  return x>=0&&x<N&&y>=0&&y<N&&domain[y*N+x];
- }
- int size()const{return std::count(domain.begin(),domain.end(),1);}
- void seed(Point p){
-  reachable.assign(N*N,0);
-  for(int y=0;y<N;++y)for(int x=0;x<N;++x)if(domain[y*N+x]&&length(point(x,y),p)<=step*.72)reachable[y*N+x]=1;
- }
- void filter(std::vector<unsigned char>& bits,const Frame& f,double margin,int maximumId=INT32_MAX,const std::vector<Row>* warnings=nullptr)const{
-  // 按形状包围盒光栅化，再执行正式几何；排除虚构的环壳。
-  for(const auto&s:f.shapes){if(s.id<0||(s.id>maximumId&&!warnings))continue;
-   int xl=std::max(0,int(std::ceil((s.x0-margin-x0)/step))),xr=std::min(N-1,int(std::floor((s.x1+margin-x0)/step)));
-   int yl=std::max(0,int(std::ceil((s.y0-margin-y0)/step))),yr=std::min(N-1,int(std::floor((s.y1+margin-y0)/step)));
-   for(int y=yl;y<=yr;++y)for(int x=xl;x<=xr;++x){int i=y*N+x;if(!bits[i])continue;Point p=point(x,y);
-    if(f.guardedHit(p,margin,maximumId,warnings,true)>=0)bits[i]=0;
-   }
-  }
- }
- bool advance(const Frame& f,double margin,bool canMove,int maximumId,const std::vector<Row>* warnings=nullptr){
-  std::vector<unsigned char> next(N*N,0);
-  if(canMove){
-   // 精确的欧氏移速盘；用逐行前缀和做膨胀，不允许对角线超速。
-   std::vector<int> prefix(N*(N+1),0);
-   for(int y=0;y<N;++y)for(int x=0;x<N;++x)prefix[y*(N+1)+x+1]=prefix[y*(N+1)+x]+reachable[y*N+x];
-   for(int y=0;y<N;++y)for(int dy=-9;dy<=9;++dy){int yy=y+dy;if(yy<0||yy>=N)continue;
-    int dx=int(std::floor(std::sqrt(81-dy*dy))),base=yy*(N+1);
-    for(int x=0;x<N;++x)if(domain[y*N+x]&&!next[y*N+x]&&prefix[base+std::min(N,x+dx+1)]>prefix[base+std::max(0,x-dx)])next[y*N+x]=1;
-   }
-  }else next=reachable;
-  filter(next,f,margin,maximumId,warnings);reachable.swap(next);
-  return std::find(reachable.begin(),reachable.end(),1)!=reachable.end();
- }
- void component(Point p){
-  int sx=int(std::round((p.x-x0)/step)),sy=int(std::round((p.y-y0)/step));
-  std::vector<unsigned char> kept(N*N,0);std::vector<int> todo;
-  if(sx>=0&&sx<N&&sy>=0&&sy<N&&domain[sy*N+sx]){todo.push_back(sy*N+sx);kept[sy*N+sx]=1;}
-  for(size_t k=0;k<todo.size();++k){int i=todo[k],x=i%N,y=i/N;
-   for(int dy=-1;dy<=1;++dy)for(int dx=-1;dx<=1;++dx){int xx=x+dx,yy=y+dy;
-    if(xx<0||xx>=N||yy<0||yy>=N)continue;int j=yy*N+xx;if(domain[j]&&!kept[j]){kept[j]=1;todo.push_back(j);}}}
-  domain.swap(kept);
- }
-};
-RefugeRegion regionFor(const Capture& c,Point p,int arrive,const RefugeRegion* parent=nullptr){
- RefugeRegion region=parent?*parent:RefugeRegion(p);
- for(int k=std::max(36,arrive);k<c.count();++k)region.filter(region.domain,c.frame(k),c.margin);
- region.component(p);region.seed(p);return region;
-}
 // 择位的二维后备空间：同一预测窗口内始终可停留的局部点集占比。
 // 24=低速2×反应12，仅为比较站位周围空间的观察尺度，不用于定义区域身份或计分。
 struct HoldingStrip {
@@ -371,7 +333,7 @@ struct HoldingStrip {
    for(const auto&s:f.shapes){if(s.id<0)continue;
     int xl=std::max(0,int(std::ceil((s.x0-c.margin+184)/step))),xr=std::min(W-1,int(std::floor((s.x1+c.margin+184)/step)));
     int yl=std::max(0,int(std::ceil((s.y0-c.margin-y0)/step))),yr=std::min(H-1,int(std::floor((s.y1+c.margin-y0)/step)));
-    for(int yy=yl;yy<=yr;++yy)for(int xx=xl;xx<=xr;++xx)if(free[yy*W+xx]&&f.guardedHit({-184+xx*step,y0+yy*step},c.margin)>=0)free[yy*W+xx]=0;
+    for(int yy=yl;yy<=yr;++yy)for(int xx=xl;xx<=xr;++xx)if(free[yy*W+xx]&&f.guardedShapeHit(s,{-184+xx*step,y0+yy*step},c.margin))free[yy*W+xx]=0;
    }
   }
   auto sums=[&](const std::vector<unsigned char>&bits){std::vector<int> out(W+1,0);
@@ -388,15 +350,31 @@ struct Event {int depart,arrive,deadline,life;Point p,q;bool follow;double gap,r
  std::array<double,2> traversalEdges{32,32};std::vector<Row> warnings;std::vector<int> rings;bool envelopeClosure=false;
  int streamContacts=0,intruderContacts=0;double streamSpan=0;
  int earlyTolerance=0;
- int reactionWait=12;
+ int reactionWait=12,areaEpoch=-1,areaHorizon=0;
  int kind=0,causeId=-1,causePart=-1,visible=-1;bool executed=false;
- double cellX0=0,cellY=0;int cellW=1,cellH=1,cellLive=0;std::vector<unsigned char> stationaryCell;
- void seedCell(double lo,double hi,double bottom,double top){
+ double cellX0=0,cellY=0,cellAngle=0,cellCo=1,cellSi=0;int cellW=1,cellH=1,cellLive=0;std::vector<unsigned char> stationaryCell;
+ std::vector<unsigned char> areaBaseline,componentMask;int areaBefore=0,maxAreaLost=0,areaLossTick=-1;
+ Point cellPoint(int x,int y)const{double u=cellX0+.5*x,v=cellY+.5*y;return {cellCo*u-cellSi*v,cellSi*u+cellCo*v};}
+ std::array<int,4> cellBounds(const Shape&s,double margin)const{
+  double lo=1e99,hi=-1e99,bottom=1e99,top=-1e99;
+  for(double x:{s.x0-margin,s.x1+margin})for(double y:{s.y0-margin,s.y1+margin}){
+   double u=cellCo*x+cellSi*y,v=-cellSi*x+cellCo*y;
+   lo=std::min(lo,u);hi=std::max(hi,u);bottom=std::min(bottom,v);top=std::max(top,v);
+  }
+  return {std::max(0,int(std::ceil((lo-cellX0)/.5))),std::min(cellW-1,int(std::floor((hi-cellX0)/.5))),
+          std::max(0,int(std::ceil((bottom-cellY)/.5))),std::min(cellH-1,int(std::floor((top-cellY)/.5)))};
+ }
+ void seedCell(double lo,double hi,double bottom,double top,double angle=0,const std::vector<unsigned char>*mask=nullptr,bool materialize=true){
+  cellAngle=angle;cellCo=std::cos(angle);cellSi=std::sin(angle);
   cellX0=lo;cellY=bottom;cellW=std::max(1,int(std::round((hi-lo)/.5))+1);
   cellH=std::max(1,int(std::round((top-bottom)/.5))+1);
-  stationaryCell.assign(cellW*cellH,0);regionBefore=int(stationaryCell.size());
-  int xx=std::clamp(int(std::round((p.x-cellX0)/.5)),0,cellW-1);
-  int yy=std::clamp(int(std::round((p.y-cellY)/.5)),0,cellH-1);
+  regionBefore=cellW*cellH;
+  if(mask)regionBefore=std::count(mask->begin(),mask->end(),1);
+  if(!materialize)return;
+  stationaryCell.assign(cellW*cellH,0);
+  if(mask)componentMask=*mask;
+  int xx=std::clamp(int(std::round((cellCo*p.x+cellSi*p.y-cellX0)/.5)),0,cellW-1);
+  int yy=std::clamp(int(std::round((-cellSi*p.x+cellCo*p.y-cellY)/.5)),0,cellH-1);
   stationaryCell[yy*cellW+xx]=1;cellLive=1;
  }
  bool survives(const Frame&f,double margin,int now){
@@ -408,33 +386,66 @@ struct Event {int depart,arrive,deadline,life;Point p,q;bool follow;double gap,r
     int dx=int(std::floor(std::sqrt(16-dy*dy))),base=yy*(cellW+1);
     for(int x=0;x<cellW;++x)if(!next[y*cellW+x]&&prefix[base+std::min(cellW,x+dx+1)]>prefix[base+std::max(0,x-dx)])next[y*cellW+x]=1;
    }
+   if(!componentMask.empty())for(size_t i=0;i<next.size();++i)next[i]=next[i]&&componentMask[i];
    stationaryCell.swap(next);cellLive=std::count(stationaryCell.begin(),stationaryCell.end(),1);
   }
   for(const auto&s:f.shapes){if(s.id<0||(s.id>maximumId&&warnings.empty()))continue;
-   int xl=std::max(0,int(std::ceil((s.x0-margin-cellX0)/.5))),xr=std::min(cellW-1,int(std::floor((s.x1+margin-cellX0)/.5)));
-   int yl=std::max(0,int(std::ceil((s.y0-margin-cellY)/.5))),yr=std::min(cellH-1,int(std::floor((s.y1+margin-cellY)/.5)));
+   auto b=cellBounds(s,margin);int xl=b[0],xr=b[1],yl=b[2],yr=b[3];
    for(int yy=yl;yy<=yr;++yy)for(int xx=xl;xx<=xr;++xx){int i=yy*cellW+xx;
-    if(stationaryCell[i]&&f.guardedHit({cellX0+.5*xx,cellY+.5*yy},margin,maximumId,&warnings,true)>=0){
+    if(stationaryCell[i]&&f.guardedShapeHit(s,cellPoint(xx,yy),margin,maximumId,&warnings)){
      stationaryCell[i]=0;--cellLive;
     }
    }
-  }return cellLive>0;
+  }
+  for(int y=0;y<cellH;++y)for(int x=0;x<cellW;++x)if(stationaryCell[y*cellW+x]&&!inside(cellPoint(x,y))){stationaryCell[y*cellW+x]=0;--cellLive;}
+  return cellLive>0;
  }
- bool modeEvent=false,oldMode=false;MotionPlan oldPlan,newPlan;
+ std::vector<unsigned char> occupied(const Frame&f,double margin,bool causal=false)const{
+  Frame filtered;const Frame* field=&f;
+  if(causal){
+   for(const auto&s:f.shapes)if(s.id==causeId)filtered.add(s.row,0);
+   filtered.masks=f.masks;filtered.volumeContexts=f.volumeContexts;field=&filtered;
+  }
+  std::vector<unsigned char> bits(cellW*cellH,0);
+  for(const auto&s:field->shapes){if(s.id<0||(s.id>maximumId&&warnings.empty()))continue;
+   auto b=cellBounds(s,margin);int xl=b[0],xr=b[1],yl=b[2],yr=b[3];
+   for(int yy=yl;yy<=yr;++yy)for(int xx=xl;xx<=xr;++xx){int i=yy*cellW+xx;
+    if(!bits[i]&&field->guardedShapeHit(s,cellPoint(xx,yy),margin,maximumId,&warnings))bits[i]=1;
+   }
+  }
+  for(int y=0;y<cellH;++y)for(int x=0;x<cellW;++x)if(!inside(cellPoint(x,y)))bits[y*cellW+x]=1;
+  return bits;
+ }
+ void baseline(const Frame&f,double margin){
+  if(stationaryCell.empty())return;
+  areaBaseline=occupied(f,margin);areaBefore=0;
+  for(size_t i=0;i<areaBaseline.size();++i){auto&b=areaBaseline[i];b=!b&&(componentMask.empty()||componentMask[i]);areaBefore+=b;}
+ }
+ void measureArea(const Frame&f,double margin,int now){
+  auto bits=occupied(f,margin,true);int lost=0;
+  for(size_t i=0;i<bits.size();++i)lost+=bits[i]&&areaBaseline[i];
+  if(lost>maxAreaLost){maxAreaLost=lost;areaLossTick=now;}
+ }
  std::vector<Point> recordedPath;
- Point oldPose(int t)const{return (modeEvent||oldMode)?oldPlan.at(t):p;}
+ // 改向/停步前已经选定的走法；不能用“立即停在当前点”冒充继续旧走法。
+ int oldPathStart=0;std::vector<Point> oldPath;
+ Point oldPose(int t)const{
+  if(oldPath.empty())return p;
+  return oldPath[std::clamp(t-oldPathStart,0,int(oldPath.size())-1)];
+ }
  Point pose(int t,int shift=0)const{
-  if(modeEvent){int when=depart+shift;
-   if(t<=when)return oldPlan.at(t);
-   MotionRule r=newPlan.rule;r.anchor=oldPlan.at(when);r.start=when;return r.at(t);}
+  if(t<=depart+shift&&!oldPath.empty())return oldPose(t);
+  Point origin=oldPath.empty()?p:oldPose(depart+shift);
+  Point offset{origin.x-p.x,origin.y-p.y};
   if(!recordedPath.empty()){
    int age=t-(depart+shift);if(age<=0)return p;
-   return age<=int(recordedPath.size())?recordedPath[age-1]:q;
+   Point result=age<=int(recordedPath.size())?recordedPath[age-1]:q;
+   return {result.x+offset.x,result.y+offset.y};
   }
   double f=std::clamp(double(t-depart-shift)/std::max(1,arrive-depart),0.,1.);
-  return {p.x+(q.x-p.x)*f,p.y+(q.y-p.y)*f};
+  return {origin.x+(q.x-p.x)*f,origin.y+(q.y-p.y)*f};
  }
- std::shared_ptr<RefugeRegion> oldRegion;int regionClosed=-1,regionBefore=0,regionAfter=0,decision=0;
+ int regionClosed=-1,regionBefore=0,regionAfter=0,decision=0;
  bool streamSelection()const{return streamContacts>0&&intruderContacts==0&&!envelopeClosure;}
 };
 struct Run {std::vector<Point> route;std::vector<Event> events;std::vector<int> failures;};
@@ -494,17 +505,40 @@ struct Driver {
  std::unordered_map<int,Ring> knownRings;std::vector<Ring> rings,ringSamples;
  Point position{0,-176};std::vector<Row> observed;std::unordered_map<int64_t,Motion> history;
  Point setupGoal{0,-176};bool setupComplete=false,setupAbandoned=false;int setupFrames=0;
- bool preferReserve=true;
- struct Cell {double lo=0,hi=0,bottom=-176,top=-176;bool valid=false;
-  bool contains(Point p)const{return valid&&p.y>=bottom-.01&&p.y<=top+.01&&p.x>=lo-.01&&p.x<=hi+.01;}
+ bool preferReserve=true,areaDiagnostics=false;
+ struct Cell {double lo=0,hi=0,bottom=-176,top=-176;bool valid=false;double angle=0;
+  int w=0,h=0,horizon=0;std::vector<unsigned char> mask;
+  double area()const{return mask.empty()?(hi-lo+.5)*(top-bottom+.5):.25*std::count(mask.begin(),mask.end(),1);}
+  bool contains(Point p)const{double co=std::cos(angle),si=std::sin(angle),u=co*p.x+si*p.y,v=-si*p.x+co*p.y;
+   if(!(valid&&inside(p)&&v>=bottom-.01&&v<=top+.01&&u>=lo-.01&&u<=hi+.01))return false;
+   if(mask.empty())return true;int x=std::clamp(int(std::round((u-lo)/.5)),0,w-1),y=std::clamp(int(std::round((v-bottom)/.5)),0,h-1);
+   return mask[y*w+x];}
  }cell;
- int areaFollowingFrames=0;bool areaFollowing=false;
- std::vector<std::array<double,8>> areaProofs;
- std::vector<Point> insideContinuation(const Capture&c,Point p,int reaction)const{
-  if(!cell.contains(p))return {};
-  struct Node {Point p;double distance,clearance;int parent;};
-  std::vector<std::vector<Node>> layers(1);layers[0].push_back({p,0,0,-1});
-  for(int t=1;t<c.count();++t){
+ int areaFollowingFrames=0,cellEpoch=0;bool areaFollowing=false;
+ std::vector<std::array<double,10>> areaProofs;
+ struct MaskProof{std::array<double,5> header;std::vector<uint32_t> runs;};std::vector<MaskProof> maskProofs;
+ std::vector<Point> insideContinuation(const Capture&c,Point p,int reaction,bool global=false)const{
+  if(!global&&!cell.contains(p))return {};
+  struct Node {Point p;double distance,clearance,gap,timeCost;int parent;int direction=4,changes=0,holding=0;};
+  std::vector<std::vector<Node>> layers(1);layers[0].push_back({p,0,0,8,0,-1});
+  if(!commands.empty()){
+   const auto&last=commands.back();double dx=last.q.x-last.p.x,dy=last.q.y-last.p.y;
+   auto sign=[](double d){return d>1e-6?1:d< -1e-6?-1:0;};
+   layers[0][0].direction=(sign(dy)+1)*3+sign(dx)+1;
+  }
+  int end=c.count()-1;
+  auto order=[&](const Node&a,const Node&b){
+   if(a.changes!=b.changes)return a.changes<b.changes;
+   bool ah=a.holding>=12,bh=b.holding>=12;if(ah!=bh)return ah;
+   bool ar=a.distance<=24,br=b.distance<=24;if(ar!=br)return ar;
+   if(std::abs(a.gap-b.gap)>1e-9)return a.gap>b.gap;
+   if(std::abs(a.distance-b.distance)>1e-9)return a.distance<b.distance;
+   double ag=c.frame(end).clearance(a.p,24),bg=c.frame(end).clearance(b.p,24);
+   if(std::abs(ag-bg)>1e-9)return ag>bg;
+   if(std::abs(a.timeCost-b.timeCost)>1e-9)return a.timeCost<b.timeCost;
+   return a.clearance<b.clearance;
+  };
+  for(int t=1;t<=end;++t){
    std::vector<Node> next;std::unordered_map<int64_t,size_t> where;
    for(int i=0;i<int(layers.back().size());++i){const auto&before=layers.back()[i];
     for(int dy=-1;dy<=1;++dy)for(int dx=-1;dx<=1;++dx){
@@ -512,62 +546,94 @@ struct Driver {
      double scale=(dx&&dy)?std::sqrt(2.):2.;
      Point q{before.p.x+dx*scale,before.p.y+dy*scale};
      // 网格化只压缩等价搜索状态，正式判定始终使用此条路径的浮点位置。
-     if(!cell.contains(q)||c.frame(t).guardedHit(q,margin)>=0)continue;
+     if(!(global?inside(q):cell.contains(q))||c.frame(t).guardedHit(q,margin)>=0)continue;
      double cost=before.distance+length(before.p,q);
-     int64_t key=(int64_t(std::llround((q.x+184)*2))<<16)+int64_t(std::llround((q.y+208)*2));
-     auto found=where.find(key);if(found!=where.end()&&next[found->second].distance<=cost)continue;
-     Node n{q,cost,0,i};
+     int direction=(dy+1)*3+dx+1,changes=before.changes+((dx||dy)&&direction!=before.direction);
+     int holding=(dx||dy)?0:std::min(12,before.holding+1);
+     double gap=(dx||dy)?c.frame(t).clearance(q,8):std::min(before.gap,c.frame(t).clearance(q,8));
+     double timeCost=before.timeCost+length(before.p,q)*(end+1-t);
+     double flow=before.clearance+localEntryFlow(q);
+     int64_t key=((int64_t(std::llround((q.x+184)*2))<<16)+int64_t(std::llround((q.y+208)*2)))*117+direction*13+holding;
+     auto found=where.find(key);if(found!=where.end()){
+      const auto&old=next[found->second];
+      if(old.changes<changes||(old.changes==changes&&
+        (old.distance<cost-1e-9||(std::abs(old.distance-cost)<=1e-9&&
+         (old.gap>gap+1e-9||(std::abs(old.gap-gap)<=1e-9&&
+          (old.timeCost<timeCost-1e-9||(std::abs(old.timeCost-timeCost)<=1e-9&&old.clearance<=flow))))))))continue;
+     }
+     Node n{q,cost,flow,gap,timeCost,i,direction,changes,holding};
      if(found==where.end()){where[key]=next.size();next.push_back(n);}else next[found->second]=n;
     }
    }
    if(next.empty())return {};
-   std::stable_sort(next.begin(),next.end(),[](const Node&a,const Node&b){return a.distance<b.distance;});
-   if(next.size()>192)next.resize(192);
+   // 先减少新的运动/改向段，再比较位移；保持同一方向的持续跟随不重复计次。
+   // 整个既有预测窗口都要通过，不能仅把下一次近身来弹推到36帧之外。
+   std::stable_sort(next.begin(),next.end(),[](const Node&a,const Node&b){
+    if(a.changes!=b.changes)return a.changes<b.changes;
+    if(std::abs(a.distance-b.distance)>1e-9)return a.distance<b.distance;
+    if(std::abs(a.gap-b.gap)>1e-9)return a.gap>b.gap;
+    if(std::abs(a.timeCost-b.timeCost)>1e-9)return a.timeCost<b.timeCost;
+    return a.clearance<b.clearance;
+   });
+   if(next.size()>512)next.resize(512);
    layers.push_back(std::move(next));
   }
-  int i=0;std::vector<Point> path(c.count()-1);
-  for(int t=c.count()-1;t>=1;--t){const auto&n=layers[t][i];path[t-1]=n.p;i=n.parent;}
+  int i=0;for(int j=1;j<int(layers.back().size());++j)if(order(layers.back()[j],layers.back()[i]))i=j;
+  std::vector<Point> path(end);
+  for(int t=end;t>=1;--t){const auto&n=layers[t][i];path[t-1]=n.p;i=n.parent;}
   return path;
  }
- // 当前可持续自由集中的一个二维内接区域。全部格点都需通过同一未来窗口，
- // 最大矩形只用于可复核的区域证书，不把矩形外的地方伪造成障碍。
- Cell stationaryRegion(const Capture&c,Point p,int arrive)const{
-  struct Span{double lo,hi,y;};std::vector<Span> rows;
-  int H=c.count()-1;
-  auto row=[&](double y){Span s{p.x,p.x,y};
-   for(int sign:{-1,1})for(double x=p.x+sign*.5;x>=-184&&x<=184;x+=sign*.5){
-    if(c.life({x,y},arrive,H-arrive)!=H-arrive)break;if(sign<0)s.lo=x;else s.hi=x;
-   }return s;};
-  rows.push_back(row(p.y));
-  int down=0;
-  for(double y=p.y-.5;y>=-208;y-=.5){
-   if(c.life({p.x,y},arrive,H-arrive)!=H-arrive)break;rows.push_back(row(y));++down;
-  }
-  std::reverse(rows.begin()+1,rows.end());
-  // 顺序恢复为从下到上；中心行始终位于down。
-  if(down){Span center=rows.front();rows.erase(rows.begin());rows.insert(rows.begin()+down,center);}
-  for(double y=p.y+.5;y<=192;y+=.5){
-   if(c.life({p.x,y},arrive,H-arrive)!=H-arrive)break;rows.push_back(row(y));
-  }
-  Cell best;double area=-1;
-  double baseLo=-184,baseHi=184;
-  for(int low=down;low>=0;--low){
-   baseLo=std::max(baseLo,rows[low].lo);baseHi=std::min(baseHi,rows[low].hi);
-   double lo=baseLo,hi=baseHi;
-   for(int high=down;high<int(rows.size());++high){
-    lo=std::max(lo,rows[high].lo);hi=std::min(hi,rows[high].hi);
-    double a=(hi-lo+.5)*(rows[high].y-rows[low].y+.5);
-    if(a>area){area=a;best={lo,hi,rows[low].y,rows[high].y,true};}
+ // 预测窗口内可持续停留的实际自由分量；保留弯曲、倾斜和带凹槽的形状。
+ // 不用最大内接矩形的面积代替整片区域，也不把矩形外的同一通道丢掉。
+ Cell stationaryRegion(const Capture&c,Point p,int arrive,int end=-1)const{
+  const double step=.5;
+  double x0=p.x+std::ceil((-184-p.x)/step)*step,y0=p.y+std::ceil((-208-p.y)/step)*step;
+  int w=int(std::floor((184-x0)/step))+1,h=int(std::floor((192-y0)/step))+1;
+  std::vector<unsigned char> free(w*h,1);
+  int H=end<0?c.count()-1:std::min(end,c.count()-1);
+  std::unordered_map<int64_t,Row> previousGeometry;
+  for(int t=arrive;t<H;++t){if(t<c.immune)continue;const auto&f=c.frame(t);
+   for(const auto&s:f.shapes){if(s.id<0)continue;
+    // 求各帧占用的并集时，完全未变的判定只须栅格化一次。体积推挤依赖帧上下文，不缓存。
+    if(s.type!=9){int64_t id=int64_t(s.id)*65536+s.part;auto old=previousGeometry.find(id);bool same=old!=previousGeometry.end();
+     if(same)for(int k=3;k<20;++k)if(k!=13&&old->second.v[k]!=s.row.v[k]){same=false;break;}
+     if(same)continue;previousGeometry[id]=s.row;
+    }
+    int xl=std::max(0,int(std::ceil((s.x0-c.margin-x0)/step))),xr=std::min(w-1,int(std::floor((s.x1+c.margin-x0)/step)));
+    int yl=std::max(0,int(std::ceil((s.y0-c.margin-y0)/step))),yr=std::min(h-1,int(std::floor((s.y1+c.margin-y0)/step)));
+    for(int y=yl;y<=yr;++y)for(int x=xl;x<=xr;++x)if(free[y*w+x]&&
+      f.guardedShapeHit(s,{x0+x*step,y0+y*step},c.margin))free[y*w+x]=0;
    }
   }
-  return best;
+  int sx=int(std::round((p.x-x0)/step)),sy=int(std::round((p.y-y0)/step));
+  if(sx<0||sx>=w||sy<0||sy>=h||!free[sy*w+sx])return {};
+  std::vector<int> queue{sy*w+sx};free[queue[0]]=2;int lx=sx,rx=sx,by=sy,ty=sy;
+  for(size_t at=0;at<queue.size();++at){int x=queue[at]%w,y=queue[at]/w;
+   lx=std::min(lx,x);rx=std::max(rx,x);by=std::min(by,y);ty=std::max(ty,y);
+   for(int dy=-1;dy<=1;++dy)for(int dx=-1;dx<=1;++dx){if(!dx&&!dy)continue;
+    int xx=x+dx,yy=y+dy;if(xx<0||xx>=w||yy<0||yy>=h||free[yy*w+xx]!=1)continue;
+    if(dx&&dy&&(!free[y*w+xx]||!free[yy*w+x]))continue;
+    free[yy*w+xx]=2;queue.push_back(yy*w+xx);
+   }
+  }
+  Cell result{x0+lx*step,x0+rx*step,y0+by*step,y0+ty*step,true,0};
+  result.horizon=H-arrive;
+  result.w=rx-lx+1;result.h=ty-by+1;result.mask.resize(result.w*result.h);
+  for(int y=0;y<result.h;++y)for(int x=0;x<result.w;++x)result.mask[y*result.w+x]=free[(by+y)*w+lx+x]==2;
+  return result;
  }
- bool motionModel=false,cruising=false;MotionPlan cruise;int cruiseEvent=-1;
+
  int queueKind=0,queueEvent=-1;
  struct Command{int tick,kind,event;Point p,q;};std::vector<Command> commands;
  // 已观察来弹进入邻域的累计通量，按游戏坐标8像素网格存储；没有发弹源信息。
  static constexpr int FLOW_W=47,FLOW_H=51;
  std::array<double,FLOW_W*FLOW_H> entryFlow{};
+ std::deque<std::pair<int,std::array<double,FLOW_W*FLOW_H>>> flowHistory;
+ int firstReflectionPrediction=-1;
+ struct ReflectionNotice{Row birth;int tick,visible,parent;};
+ std::vector<ReflectionNotice> reflectionNotices;
+ std::vector<std::array<int,7>> lateDiagnostics;
+ std::vector<std::array<int,7>> identityDiagnostics;
  double localEntryFlow(Point p)const{
   double gx=std::clamp((p.x+184)/8,0.,46.),gy=std::clamp((p.y+208)/8,0.,50.);
   int x=int(gx),y=int(gy),xx=std::min(46,x+1),yy=std::min(50,y+1);double a=gx-x,b=gy-y;
@@ -602,19 +668,9 @@ struct Driver {
    return path;
   }return {};
  }
- int planLife(const Capture&c,const MotionPlan& plan)const{
-  Point old=plan.at(tick);
-  for(int k=1;k<c.count();++k){Point q=plan.at(tick+k);
-   if(length(old,q)>4.50001)return k;
-   if(k>=c.immune&&c.frame(k).guardedHit(q,c.margin,INT32_MAX,nullptr,true,&old)>=0)return k;
-   old=q;
-  }return c.count()-1;
- }
- Event baseEvent(const Capture&c,Point p,Point q,int reaction,int life,int move,
-                 const MotionPlan* old=nullptr){
+ Event baseEvent(const Capture&c,Point p,Point q,int reaction,int life,int move){
   Event e{tick+reaction,tick+reaction+move,tick+life,life,p,q,false,0,0};
   e.reactionWait=reaction;e.decision=tick;
-  if(old){e.oldMode=true;e.oldPlan=*old;}
   for(const auto&r:observed){
    e.maximumId=std::max(e.maximumId,r.v[1]>0?int(r.v[1]):0);
    if(r.v[12]==3&&r.v[3]==3&&r.v[17]==1)e.warnings.push_back(r);
@@ -631,86 +687,91 @@ struct Driver {
   e.reading=count?180/pi*std::sqrt(-2*std::log(std::clamp(std::hypot(sx,sy)/count,1e-12,1.))):0;
   return e;
  }
- // 保留一种可持续的按键节奏。若当前节奏仍安全，就不因下一个候选点更优而换向。
- // 只在原节奏即将撞到已见攻击时，寻找新的恒定意图；每3帧重新核对新观测。
- bool continueMotion(Capture& c,Point p){
-  MotionPlan old;
-  if(cruising&&length(cruise.at(tick),p)<.01)old=cruise;
-  else{cruising=false;old.rule={p,{0,0},tick};}
-  int life=planLife(c,old),H=c.count()-1;
-  if(cruising&&life>36){
-   queue.clear();for(int k=1;k<=3;++k)queue.push_back(old.at(tick+k));
-   queueKind=3;queueEvent=cruiseEvent;return true;
+ void recordAreaProof(int reaction,bool sameArea,int horizon){
+  areaProofs.push_back({double(tick),double(reaction),sameArea?cell.lo:-184.,sameArea?cell.hi:184.,
+    sameArea?cell.bottom:-208.,sameArea?cell.top:192.,double(horizon),double(horizon),sameArea?cell.angle:0.,
+    sameArea&&!cell.mask.empty()?1.:0.});
+  if(sameArea&&!cell.mask.empty()){
+   MaskProof proof{{double(tick),cell.lo,cell.bottom,double(cell.w),double(cell.h)},{}};
+   for(uint32_t at=0;at<cell.mask.size();){if(!cell.mask[at]){++at;continue;}
+    uint32_t begin=at;while(at<cell.mask.size()&&cell.mask[at])++at;proof.runs.push_back(begin);proof.runs.push_back(at-begin);}
+   maskProofs.push_back(std::move(proof));
   }
-  if(life>36)return false;
-  int hit=c.frame(life).guardedHit(old.at(tick+life),margin),visible=tick;
-  // 连续光墙交给法向/转动通道跟随；不为躲一束扫过的激光持续横移。
-  if(hit>=0&&c.frame(life).shapes[hit].type>=3&&c.frame(life).shapes[hit].type!=6)return false;
-  if(hit>=0){const auto&s=c.frame(life).shapes[hit];
-   auto seen=phaseStart.find(int64_t(s.id)*65536+s.part);if(seen!=phaseStart.end())visible=seen->second;}
-  int reaction=std::clamp(visible+12-tick,0,12);
-  if(life<=reaction)return false;
-  MotionPlan best;bool found=false;double bestSpeed=1e99,bestFlow=1e99,bestGap=-1;
-  for(double v:{-.125,.125,-.25,.25,-.5,.5,-1.,1.,-1.5,1.5,-2.,2.}){
-   MotionPlan plan;plan.begin=tick;
-   for(int k=0;k<=reaction;++k)plan.prefix.push_back(old.at(tick+k));
-   plan.rule={old.at(tick+reaction),{v,0},tick+reaction};
-   if(planLife(c,plan)!=H)continue;
-   double gap=0;double original=c.margin;
-   for(double m:{2.,4.,8.}){c.margin=m;bool safe=planLife(c,plan)==H;c.margin=original;if(!safe)break;gap=m;}
-   double flow=localEntryFlow(plan.at(tick+H));
-   // 先保留较宽的路线束，再选最低输入频率；流量只在同档节奏之间择位。
-   if(!found||gap>bestGap||(gap==bestGap&&(std::abs(v)<bestSpeed||
-      (std::abs(v)==bestSpeed&&flow<bestFlow)))){
-    found=true;best=plan;bestSpeed=std::abs(v);bestFlow=flow;bestGap=gap;
+ }
+ void seedArea(Event&e,const Capture&c,Point p)const{
+  if(!interruptedPlan.empty()){
+   e.oldPathStart=std::max(0,tick-120);
+   for(int at=e.oldPathStart;at<=tick;++at)e.oldPath.push_back({trajectory[at][1],trajectory[at][2]});
+   e.oldPath.insert(e.oldPath.end(),interruptedPlan.begin(),interruptedPlan.end());
+   e.deadline=tick+interruptedLife;e.visible=interruptedVisible;
+  }
+  if(cell.contains(p)){
+   e.seedCell(cell.lo,cell.hi,cell.bottom,cell.top,cell.angle,&cell.mask,areaDiagnostics);
+   e.areaEpoch=cellEpoch;e.areaHorizon=cell.horizon;
+  }else{
+   // 尚未建立持久区域时，保留实际当前自由分量；不能虚构一个1格区域。
+   Cell before=stationaryRegion(c,p,0,1);
+   e.seedCell(before.lo,before.hi,before.bottom,before.top,before.angle,&before.mask,areaDiagnostics);
+   e.areaEpoch=tick;e.areaHorizon=1;
+  }
+ }
+ void measureEarly(Event&e,const Capture&c)const{
+  e.earlyTolerance=0;
+  int visible=e.visible;
+  if(visible<0){visible=e.decision;int life=std::clamp(e.deadline-tick,0,c.count()-1);
+   int hit=c.frame(life).guardedHit(e.p,margin);
+   if(hit>=0){const auto&s=c.frame(life).shapes[hit];auto seen=phaseStart.find(int64_t(s.id)*65536+s.part);
+    if(seen!=phaseStart.end())visible=seen->second;}e.visible=visible;}
+  int atOrigin=e.decision;
+  if(!e.oldPath.empty())atOrigin=e.oldPathStart;
+  else for(int k=e.decision-1;k>=std::max(0,e.decision-120);--k){
+   if(std::hypot(trajectory[k][1]-e.p.x,trajectory[k][2]-e.p.y)>.01)break;atOrigin=k;}
+  int first=std::max(atOrigin,visible+12);
+  for(int advance=1;advance<=std::min(120,e.depart-first);++advance){
+   bool safe=true;
+   for(int absolute=e.depart-advance+1;absolute<=e.arrive-advance+12&&safe;++absolute){
+    int relative=absolute-tick;const Frame*f=nullptr;
+    if(relative>=0&&relative<c.count())f=&c.frame(relative);
+    else for(const auto&past:recent)if(past.first==absolute){f=&past.second;break;}
+    if(!f){safe=false;break;}
+    Point q=e.pose(absolute,-advance),old=e.pose(absolute-1,-advance);
+    if(!inside(q)||((relative<0||relative>=c.immune)&&f->guardedHit(q,margin,e.maximumId,&e.warnings,true,&old)>=0))safe=false;
    }
+   if(!safe)break;e.earlyTolerance=advance;
   }
-  if(!found)return false;
-  int escape=std::min(H,life+12);
-  for(int k=reaction+1;k<escape;++k){
-   Point q=best.at(tick+k);int end=std::min(H,life+12);
-   if(c.life(q,k,end-k)==end-k){escape=k;break;}
-  }
-  Event e=baseEvent(c,p,best.at(tick+escape),reaction,life,std::max(1,escape-reaction),&old);
-  e.kind=3;e.modeEvent=true;e.newPlan=best;e.visible=visible;e.gap=bestGap*2;
-  e.newPlan.rule=best.rule;
-  if(hit>=0){e.causeId=c.frame(life).shapes[hit].id;e.causePart=c.frame(life).shapes[hit].part;}
-  // 提前窗口沿原节奏重算，不要求此前自机停在同一个坐标。
-  int earliest=std::max(old.rule.start,visible+12);
-  for(int a=1;a<=std::min(120,e.depart-earliest);++a){
-   bool safe=true;for(int t=e.depart-a+1;t<=std::min(tick+H,e.arrive+12-a);++t){
-    const Frame*f=nullptr;if(t>=tick)f=&c.frame(t-tick);
-    else for(const auto&past:recent)if(past.first==t){f=&past.second;break;}
-    Point q=e.pose(t,-a);
-    if(!f||!inside(q)||f->guardedHit(q,margin,e.maximumId,&e.warnings)>=0){safe=false;break;}
-   }
-   if(!safe)break;e.earlyTolerance=a;
-  }
-  events.push_back(e);cruiseEvent=int(events.size())-1;cruise=best;cruising=true;
-  queue.clear();for(int k=1;k<=3;++k)queue.push_back(best.at(tick+k));
-  queueKind=3;queueEvent=cruiseEvent;return true;
  }
  std::deque<std::pair<int,Frame>> recent;
- std::shared_ptr<RefugeRegion> region;bool queuedFollow=false;Point previousPose{0,-176};
+ bool queuedFollow=false;Point previousPose{0,-176};
  struct Phase{size_t begin,end;Point p;bool vulnerable;};std::vector<Phase> phases;
  std::vector<Point> queue;std::vector<Event> events;std::vector<std::array<double,3>> trajectory;
+ bool continuingGoal=false;std::vector<Point> goalTail;int goalKind=0,goalEvent=-1;
+ std::vector<Point> interruptedPlan;int interruptedLife=0,interruptedVisible=-1;
  std::vector<int> hitFrames;std::vector<std::pair<int,int>> hitIds;
  std::vector<std::array<double,24>> hitGeometry;
  std::vector<std::array<double,24>> hitContexts;
  struct Snapshot{int tick;Point p;std::vector<Row> rows;};std::vector<Snapshot> snapshots;
  struct Hint{double ax,ay,remaining,activation,vx,vy;};std::unordered_map<int,Hint> hints;
+ struct TH10VectorHint{double vx,vy,ax,ay,remaining,spawn,spawnVx,spawnVy,accelStart;};
+ std::unordered_map<int,TH10VectorHint> th10Hints;
  struct LaserHint{double x,y,len,maximum,angle,speed,childSpeed,initial,width;int kind,pending;};
  std::unordered_map<int,LaserHint> laserHints;
  struct PhaseLaserHint{double x,y,angle,length,width,age,start,active,despawn,rotationLeft;};
  std::unordered_map<int,PhaseLaserHint> phaseLasers;
  std::unordered_map<int64_t,int> phaseStart;
+ int visibleSince(const Shape&s)const{
+  if(s.id<0)for(const auto&r:rings)if(s.id==-r.key-1)return r.birth;
+  auto seen=phaseStart.find(int64_t(s.id)*65536+s.part);
+  return seen==phaseStart.end()?tick:seen->second;
+ }
  void observe(const Row* r,int n){observed.insert(observed.end(),r,r+n);}
  void observeAt(const Row*r,int n,Point p,bool vulnerable){size_t begin=observed.size();observe(r,n);phases.push_back({begin,observed.size(),p,vulnerable});}
  void step(double x,double y,double* output){
   Point p{x,y};Frame actual;
-  if(region&&queuedFollow){region->x0+=p.x-previousPose.x;region->y0+=p.y-previousPose.y;}
+  if(cell.valid&&queuedFollow){double dx=p.x-previousPose.x,dy=p.y-previousPose.y;
+   double co=std::cos(cell.angle),si=std::sin(cell.angle),u=co*dx+si*dy,v=-si*dx+co*dy;
+   cell.lo+=u;cell.hi+=u;cell.bottom+=v;cell.top+=v;
+  }
   previousPose=p;
-  if(!region){region=std::make_shared<RefugeRegion>(p);region->seed(p);}
   if(phases.empty())for(const auto&r:observed)actual.add(r,level);
   else for(const auto&phase:phases)if(phase.vulnerable)for(size_t i=phase.begin;i<phase.end;++i)actual.add(observed[i],level);
   for(const auto&r:observed){int64_t key=int64_t(r.v[1])*65536+int64_t(r.v[2]);
@@ -722,7 +783,16 @@ struct Driver {
     if(before>1e-6&&after>1e-6){double dot=(r.v[14]*old->second.row.v[14]+r.v[15]*old->second.row.v[15])/(before*after);
      if(dot<std::cos(20*pi/180))phaseStart[key]=tick;}
    }
+   if(r.v[3]==3&&r.v[12]==1)for(const auto&notice:reflectionNotices){
+    const auto&b=notice.birth;
+    if(int(r.v[1])==notice.parent||tick!=notice.tick)continue;
+    if(std::hypot(r.v[4]-b.v[4],r.v[5]-b.v[5])>.01||
+       std::abs(r.v[7]-b.v[7])>.01||std::abs(std::remainder(r.v[8]-b.v[8],360.))>.001)continue;
+    phaseStart[key]=std::min(phaseStart[key],notice.visible);
+   }
   }
+  reflectionNotices.erase(std::remove_if(reflectionNotices.begin(),reflectionNotices.end(),
+    [&](const ReflectionNotice&n){return n.tick<tick;}),reflectionNotices.end());
   // 用实测点集识别完整扩张弹环；只用于安全区的环内外身份，不补进真实碰撞。
   struct Moving {Row row;double vx=0,vy=0,vr=0;};std::unordered_map<int64_t,Moving> motion;
   for(const auto &r:observed){
@@ -737,6 +807,7 @@ struct Driver {
   }
   // 三角核的正增量量测“进入”，静止不重复计数；高速经过也不会因停留短而漏掉。
   // 仅用于择位的经验预期；评分仍须另行验证真实安全区关闭。
+  std::array<double,FLOW_W*FLOW_H> newFlow{};
   for(const auto&entry:motion){const auto&r=entry.second.row;
    if(r.v[2]!=0||r.v[12]!=0||r.v[11]!=1||r.v[3]>2)continue;
    auto before=history.find(entry.first);bool known=before!=history.end()&&before->second.row.v[11]==1;
@@ -747,8 +818,13 @@ struct Driver {
    for(int yy=yl;yy<=yr;++yy)for(int xx=xl;xx<=xr;++xx){double qx=-184+8*xx,qy=-208+8*yy;
     auto weight=[&](double x,double y){return std::max(0.,1-std::abs(x-qx)/rx)*std::max(0.,1-std::abs(y-qy)/ry);};
     double delta=weight(r.v[4],r.v[5])-(known?weight(oldx,oldy):0);
-    if(delta>0)entryFlow[yy*FLOW_W+xx]+=delta;
+    if(delta>0){entryFlow[yy*FLOW_W+xx]+=delta;newFlow[yy*FLOW_W+xx]+=delta;}
    }
+  }
+  flowHistory.emplace_back(tick,std::move(newFlow));
+  while(!flowHistory.empty()&&flowHistory.front().first<=tick-120){
+   for(size_t i=0;i<entryFlow.size();++i)entryFlow[i]=std::max(0.,entryFlow[i]-flowHistory.front().second[i]);
+   flowHistory.pop_front();
   }
   struct Stream {bool stable=false;double span=0;};
   // 局部速度与法向坐标共同识别沿固定直线通过的弹列，不使用颜色、卡名或发射源。
@@ -829,7 +905,10 @@ struct Driver {
      auto born=phaseStart.find(key);if(born!=phaseStart.end())e.warning=tick-born->second;
      if(s.id>e.maximumId)for(const auto&w:e.warnings){int64_t warningKey=int64_t(w.v[1])*65536+int64_t(w.v[2]);auto seen=phaseStart.find(warningKey);
       if(seen!=phaseStart.end())e.warning=std::max(e.warning,tick-seen->second);}
+     if(!e.areaBaseline.empty())for(const auto&past:recent)
+      if(past.first>=std::max(e.decision,e.closed-12)&&past.first<e.closed)e.measureArea(past.second,margin,past.first);
     }}
+   if(!e.areaBaseline.empty()&&e.closed>=0&&tick>=e.closed&&tick<=e.closed+12)e.measureArea(actual,margin,tick);
    if(tick>=e.depart&&tick<=e.depart+120&&e.closed>=0){
     // 检查局部所有接触者：平行弹列后还有横切孤立弹时，不能被边界标签遮掉。
     std::vector<int> nearby;
@@ -852,8 +931,8 @@ struct Driver {
    if(tick>e.depart&&tick<=e.arrive+132){
     for(int delay=1;delay<=e.delayTolerance;++delay){
      if(tick>e.arrive+delay+12)continue;
-     Point delayed=e.pose(tick,delay);
-     if(actual.guardedHit(delayed,margin,e.maximumId,&e.warnings)>=0){e.delayTolerance=delay-1;break;}
+     Point delayed=e.pose(tick,delay),before=e.pose(tick-1,delay);
+     if(!inside(delayed)||actual.guardedHit(delayed,margin,e.maximumId,&e.warnings,true,&before)>=0){e.delayTolerance=delay-1;break;}
     }
    }
    if(tick>=e.depart&&tick<=e.arrive){
@@ -910,8 +989,8 @@ struct Driver {
    std::vector<std::vector<Row>> reflected(H+1);std::vector<Row> reflectionWarnings;
    for(const auto&entry:laserHints){int id=entry.first;const auto&hint=entry.second;
     auto found=motion.find(int64_t(id)*65536);if(found==motion.end())continue;
-    struct Segment{double x,y,len,maximum,angle,speed,width;int id,pending,kind;};
-    std::vector<Segment> segments{{hint.x,hint.y,hint.len,hint.maximum,hint.angle,hint.speed,hint.width,id,hint.pending,hint.kind}};
+    struct Segment{double x,y,len,maximum,angle,speed,width;int id,pending,kind,birth;};
+    std::vector<Segment> segments{{hint.x,hint.y,hint.len,hint.maximum,hint.angle,hint.speed,hint.width,id,hint.pending,hint.kind,-1}};
     auto geometry=[&](const Segment&s){Row r=found->second.row;
      r.v[1]=s.id;r.v[4]=float(s.x+std::cos(s.angle)*s.len*.1);r.v[5]=float(s.y+std::sin(s.angle)*s.len*.1);
      r.v[6]=r.v[14]=0;r.v[7]=s.len*.8;r.v[8]=double(float(s.angle))*180/pi;r.v[15]=s.width;r.v[11]=s.len>16&&s.width>0?1:0;return r;};
@@ -923,7 +1002,9 @@ struct Driver {
        if(s.kind!=0x8000000&&(hy>224||(hy<=-224&&s.kind==0x400)))angles.push_back(-s.angle);
        if(!angles.empty()){s.pending=0;for(double angle:angles){
         Segment child{double(float(hx)),double(float(hy)),hint.initial,hint.maximum,angle,hint.childSpeed,hint.width,
-                      0x10000000+id*4+int(segments.size()),0,0};
+                      0x10000000+id*4+int(segments.size()),0,0,k};
+        auto parentSeen=phaseStart.find(int64_t(id)*65536);
+        if(parentSeen!=phaseStart.end())phaseStart[int64_t(child.id)*65536]=parentSeen->second;
         Row warning=geometry(child);warning.v[1]=id;warning.v[11]=0;warning.v[12]=3;
         warning.v[7]=hint.maximum+H*hint.childSpeed;reflectionWarnings.push_back(warning);
         segments.push_back(child);
@@ -932,10 +1013,18 @@ struct Driver {
      }
      for(auto&s:segments){if(s.len<s.maximum)s.len=std::min(s.maximum,s.len+s.speed);
       else{s.x=float(s.x+std::cos(s.angle)*s.speed);s.y=float(s.y+std::sin(s.angle)*s.speed);}
-      Row r=geometry(s);if(s.id==id)laserParents[id].push_back(r);else reflected[k].push_back(r);
+      Row r=geometry(s);if(s.id==id)laserParents[id].push_back(r);else{
+       reflected[k].push_back(r);
+       if(k==s.birth){bool known=false;
+        for(const auto&n:reflectionNotices)if(n.parent==id&&n.tick==tick+k&&
+          std::abs(std::remainder(n.birth.v[8]-r.v[8],360.))<.001){known=true;break;}
+        if(!known)reflectionNotices.push_back({r,tick+k,phaseStart[int64_t(s.id)*65536],id});
+       }
+      }
      }
     }
    }
+   for(const auto&rows:reflected)if(!rows.empty()&&firstReflectionPrediction<0)firstReflectionPrediction=tick;
    auto appendForecast=[&](int begin,int end){for(int k=begin;k<end;++k){forecast.starts.push_back(forecast.rows.size());
     for(const auto &entry:motion){const auto&m=entry.second;Row r=m.row;
      auto phaseLaser=phaseLasers.find(int(r.v[1]));
@@ -961,10 +1050,20 @@ struct Driver {
      auto laser=laserParents.find(int(r.v[1]));
      if(laser!=laserParents.end()&&r.v[2]==0){forecast.rows.push_back(laser->second[k]);continue;}
      double dx=m.vx*k,dy=m.vy*k;
+     auto th10=th10Hints.find(int(r.v[1]));
      auto hi=hints.find(int(r.v[1]));
-     if(hi!=hints.end()&&r.v[12]==0){
+     if(th10!=th10Hints.end()&&r.v[12]==0){
+      const auto&h=th10->second;
+      double full=h.spawn>0?std::max(0.,k-h.spawn+1):k;
+      double spawn=std::min(double(k),h.spawn),dt=std::max(0.,k-h.accelStart+1);
+      double n=std::min(dt,h.remaining),integral=n*dt-n*(n-1)/2;
+      dx=h.vx*full+h.spawnVx*spawn+h.ax*integral;
+      dy=h.vy*full+h.spawnVy*spawn+h.ay*integral;
+      if(h.spawn>0&&k>=h.spawn)r.v[11]=1;
+     }else if(hi!=hints.end()&&r.v[12]==0){
       const auto&h=hi->second;double dt=k;
-      if(h.activation>0){double spawn=std::min(dt,h.activation);dt=std::max(0.,dt-h.activation+1);dx=m.vx*spawn+h.vx*dt;dy=m.vy*spawn+h.vy*dt;
+      if(h.activation>0){double spawn=std::min(dt,h.activation);dt=std::max(0.,dt-h.activation+1);
+       dx=m.vx*spawn+h.vx*dt;dy=m.vy*spawn+h.vy*dt;
        if(k>=h.activation)r.v[11]=1;
       }
       double accelerated=std::clamp(dt,0.,h.remaining);
@@ -996,7 +1095,7 @@ struct Driver {
    if(laneCandidate)for(int k=0;k<=H;++k)for(const auto&r:rings)forecast.barriers[k].push_back(r.at(k));
    bool laneFollowing=false;
    bool wantSetup=!setupComplete&&!setupAbandoned&&length(p,setupGoal)>.01;
-   int initialForecast=laneCandidate||wantSetup||motionModel?H+1:39;
+   int initialForecast=laneCandidate||wantSetup||areaFollowing||continuingGoal||(cell.valid&&tick-cellEpoch>=H)?H+1:39;
    appendForecast(0,initialForecast);forecast.starts.push_back(forecast.rows.size());
    for(int k=0;k<=H;++k)for(const auto&r:reflected[k])forecast.barriers[k].push_back(r);
    // 粗粒度初始择位从实际起点步行到达；不是瞬移，也不是按卡名指定安定点。
@@ -1014,7 +1113,51 @@ struct Driver {
      }else setupAbandoned=true;
     }
    }else if(!wantSetup&&length(p,setupGoal)<=.01)setupComplete=true;
-   if(!setupMoving){
+   bool resumingGoal=false;
+   if(!setupMoving&&continuingGoal){
+    if(goalTail.empty()){
+     if(goalEvent>=0)measureEarly(events[goalEvent],forecast);
+     continuingGoal=false;
+     if(forecast.life(p,0,H)==H){cell=stationaryRegion(forecast,p,0,H);cellEpoch=tick;}
+    }else{
+     bool safe=true;Point before=p;int invalidAt=-1,invalidHit=-1;
+     // 已选动作与到达后的12帧停留足够安全，就继续执行；不能因落点在
+     // 两秒末尾才有来弹，提前中断眼前仍安全的移动。
+     int validationEnd=std::min(H,int(goalTail.size())+12);
+     for(int k=1;k<=validationEnd&&safe;++k){Point q=goalTail[std::min(k-1,int(goalTail.size())-1)];
+      int hit=k>=forecast.immune?forecast.frame(k).guardedHit(q,margin,INT32_MAX,nullptr,true,&before):-1;
+      if(!inside(q)||length(before,q)>4.5001||(goalKind==6&&!cell.contains(q))||
+        hit>=0){safe=false;invalidAt=k;invalidHit=hit;}
+      before=q;
+     }
+     int wait=0,visible=tick;
+     if(!safe&&invalidHit>=0){const auto&s=forecast.frame(invalidAt).shapes[invalidHit];
+      visible=visibleSince(s);
+      wait=std::clamp(visible+12-tick,0,12);
+     }
+     // 对新出现的威胁，反应期间沿原定路线走，不能瞬间停车来偷掉反应时间。
+     if(!safe&&wait>0&&invalidAt>wait){
+      int n=std::min({3,wait,int(goalTail.size())});
+      queue.assign(goalTail.begin(),goalTail.begin()+n);goalTail.erase(goalTail.begin(),goalTail.begin()+n);
+      queueKind=goalKind;queueEvent=goalEvent;queuedFollow=false;resumingGoal=true;
+      if(goalKind==6||goalKind==7)recordAreaProof(wait,goalKind==6,invalidAt-1);
+     }
+     if(safe){int n=std::min(3,int(goalTail.size()));queue.assign(goalTail.begin(),goalTail.begin()+n);
+      goalTail.erase(goalTail.begin(),goalTail.begin()+n);queueKind=goalKind;queueEvent=goalEvent;
+      queuedFollow=false;resumingGoal=true;
+      if(goalKind==6||goalKind==7)recordAreaProof(0,goalKind==6,validationEnd);
+     }else if(!resumingGoal){
+      if(wait>0){++late;lateDiagnostics.push_back({tick,3,invalidAt,wait,-1,-1,visible});}
+      interruptedPlan=goalTail;interruptedLife=invalidAt;interruptedVisible=visible;
+      if(goalEvent>=0){auto&e=events[goalEvent];e.arrive=std::max(e.depart,tick);e.q=p;e.recordedPath.clear();
+       for(int at=e.depart+1;at<=tick;++at)e.recordedPath.push_back({trajectory[at][1],trajectory[at][2]});
+       e.earlyTolerance=0;if(e.executed)measureEarly(e,forecast);
+      }
+      continuingGoal=false;goalTail.clear();
+     }
+    }
+   }
+   if(!setupMoving&&!resumingGoal){
    if(laneCandidate){
     double lo,hi;bool ok=forecast.frame(0).verticalBand(p,margin,ceiling,lo,hi)&&hi-lo>=1;
     Point q=p;std::vector<Point> path;int wait=laneActive?0:12;
@@ -1034,8 +1177,33 @@ struct Driver {
     if(ok){int n=laneActive?12:24;queue.assign(path.begin(),path.begin()+n);followingFrames+=n-wait;laneFollowing=true;}
    }
    laneActive=laneFollowing;
-   if(laneFollowing){queuedFollow=true;queueKind=2;cruising=false;}
-   else if(!cruising&&forecast.unmaskedLife(p,39)==39){queue.assign(3,p);}
+   if(laneCandidate&&!laneFollowing){
+    // 环形轮廓只能辅助连续通道的跟随。跟随不可用时回到真实弹体，
+    // 不能把离散弹之间的安全空隙补成迫使自机行动的实心墙。
+    int identity=forecast.frame(0).guardedHit(p,margin);
+    if(identity>=0&&forecast.frame(0).shapes[identity].id<0){
+     const auto&s=forecast.frame(0).shapes[identity];int contact=H,react=0;
+     for(int k=0;k<H;++k)if(k>=forecast.immune){int h=forecast.frame(k).guardedHit(p,margin,INT32_MAX,nullptr,true);
+      if(h>=0){contact=k;react=std::clamp(visibleSince(forecast.frame(k).shapes[h])+12-tick,0,12);break;}}
+     if(contact>react)identityDiagnostics.push_back({tick,4,s.id,0,contact,react,visibleSince(s)});
+    }
+    for(auto&rows:forecast.barriers)rows.erase(std::remove_if(rows.begin(),rows.end(),[](const Row&r){return r.v[1]<0;}),rows.end());
+    forecast.cache.clear();
+   }
+   if(laneFollowing){queuedFollow=true;queueKind=2;}
+   else if(forecast.unmaskedLife(p,39)==39){
+    if(forecast.count()>H&&forecast.life(p,0,H)==H){
+     cell=stationaryRegion(forecast,p,0,H);cellEpoch=tick;areaFollowing=false;}
+    queue.assign(3,p);
+    if(!interruptedPlan.empty()){
+     // 停步也可能是必须做的避弹操作。确认对象是“继续原路线会碰到什么”，
+     // 而不是远处某块自由空间是否被占据。
+     Event e=baseEvent(forecast,p,p,0,interruptedLife,0);e.kind=1;
+     seedArea(e,forecast,p);e.baseline(forecast.frame(0),margin);measureEarly(e,forecast);
+     e.executed=length(p,interruptedPlan.front())>.01;
+     events.push_back(e);queueEvent=int(events.size())-1;queueKind=1;
+    }
+   }
    else {
    if(initialForecast==39){forecast.starts.pop_back();appendForecast(39,H+1);forecast.starts.push_back(forecast.rows.size());}
    int life=forecast.life(p,0,H);
@@ -1076,39 +1244,80 @@ struct Driver {
      }
     }
    }
-   if(following){queuedFollow=true;queueKind=2;cruising=false;}
-   else if(cell.contains(p)&&life>0&&life<=36){
+   // 先在原区域的剩余自由部分中延续；旧站位失效不等于原区域失效。
+   auto planContinuation=[&](bool global){
     int reaction=12;int hit=forecast.frame(life).guardedHit(p,margin);
-    if(hit>=0){const auto&s=forecast.frame(life).shapes[hit];auto seen=phaseStart.find(int64_t(s.id)*65536+s.part);
-     if(seen!=phaseStart.end())reaction=std::clamp(seen->second+12-tick,0,12);}
-    auto path=insideContinuation(forecast,p,reaction);
-    if(path.size()>=3){queue.assign(path.begin(),path.begin()+3);queueKind=6;queuedFollow=false;
-     areaFollowingFrames+=3;areaFollowing=true;
-     areaProofs.push_back({double(tick),double(reaction),cell.lo,cell.hi,cell.bottom,cell.top,double(forecast.count()-1),double(path.size())});
+    if(hit>=0)reaction=std::clamp(visibleSince(forecast.frame(life).shapes[hit])+12-tick,0,12);
+    bool sameArea=!global&&cell.contains(p);
+    auto path=(global||sameArea)?insideContinuation(forecast,p,reaction,global):std::vector<Point>{};
+    if(path.size()>=3){
+     int n=3;
+     bool moved=false;for(int k=0;k<3;++k)moved=moved||length(path[k],p)>.01;
+     if(moved)while(n<12&&forecast.life(path[n-1],n,12)<12)++n;
+     queue.assign(path.begin(),path.begin()+n);queueKind=sameArea?6:7;queuedFollow=false;
+     areaFollowingFrames+=n;areaFollowing=true;
+     recordAreaProof(reaction,sameArea,int(path.size()));
+     int first=0;while(first<n&&length(path[first],p)<.01)++first;
+     if(first<n){
+      int goalEnd=int(path.size());
+      while(goalEnd>1&&length(path[goalEnd-2],path.back())<.01)--goalEnd;
+      bool stableGoal=int(path.size())-goalEnd>=12;
+      int intendedEnd=stableGoal?std::max(n,goalEnd):n;
+      Event e=baseEvent(forecast,p,path[intendedEnd-1],first,life,std::max(1,intendedEnd-first));
+      e.kind=queueKind;e.recordedPath.assign(path.begin()+first,path.begin()+intendedEnd);
+      e.warnings.insert(e.warnings.end(),reflectionWarnings.begin(),reflectionWarnings.end());
+      seedArea(e,forecast,p);
+      e.baseline(forecast.frame(0),margin);
+      measureEarly(e,forecast);
+      events.push_back(e);queueEvent=int(events.size())-1;
+      if(stableGoal&&intendedEnd>n){
+       goalTail.assign(path.begin()+n,path.begin()+intendedEnd);
+       continuingGoal=true;goalKind=queueKind;goalEvent=queueEvent;
+      }
+     }
+     // 暂时不能原地停12帧不代表整个区域消失。沿已验证路径继续，
+     // 到达可停留部分后才用新弹场重建区域，禁止退化成虚构的单点安全区。
+     if(moved&&!sameArea&&forecast.life(path[n-1],n,H-n)==H-n){
+      cell=stationaryRegion(forecast,path[n-1],n,H);cellEpoch=tick;
+     }
     }
-   }
+   };
+   if(following){queuedFollow=true;queueKind=2;}
+   else if(life>0&&life<=36&&!cell.valid)planContinuation(true);
    if(!queue.empty()){}
    else if(life>36){
-    if(areaFollowing&&forecast.life(p,0,H)==H){cell=stationaryRegion(forecast,p,0);areaFollowing=false;}
+    if(forecast.count()>H&&forecast.life(p,0,H)==H){
+     cell=stationaryRegion(forecast,p,0,H);cellEpoch=tick;areaFollowing=false;}
     queue.assign(std::min(3,life-36),p);
    }else {
     // 反应延迟从这次威胁首次可见时起算；完成一次移动不能把已付出的12帧重新归零。
     int reaction=12;
     if(life<H){int impending=forecast.frame(life).guardedHit(p,margin);
-     if(impending>=0){const auto&s=forecast.frame(life).shapes[impending];
-      auto seen=phaseStart.find(int64_t(s.id)*65536+s.part);
-      if(seen!=phaseStart.end())reaction=std::clamp(seen->second+12-tick,0,12);
-     }
+     if(impending>=0)reaction=std::clamp(visibleSince(forecast.frame(life).shapes[impending])+12-tick,0,12);
     }
-    if(life<=reaction){reaction=0;++late;}
+    auto markLate=[&](int reason){int hit=forecast.frame(std::min(life,H-1)).guardedHit(p,margin),id=-1,part=-1,seen=-1;
+     if(hit>=0){const auto&s=forecast.frame(std::min(life,H-1)).shapes[hit];id=s.id;part=s.part;seen=visibleSince(s);}
+     if(id< -1){
+      int physicalLife=H,physicalReaction=0,physicalHit=-1;
+      for(int k=0;k<H;++k)if(k>=forecast.immune){int h=forecast.frame(k).guardedHit(p,margin,INT32_MAX,nullptr,true);
+       if(h>=0){physicalLife=k;physicalHit=h;physicalReaction=std::clamp(visibleSince(forecast.frame(k).shapes[h])+12-tick,0,12);break;}}
+      identityDiagnostics.push_back({tick,reason,id,life,physicalLife,physicalReaction,seen});
+      if(physicalLife>physicalReaction)return;
+      const auto&s=forecast.frame(physicalLife).shapes[physicalHit];id=s.id;part=s.part;seen=visibleSince(s);
+      lateDiagnostics.push_back({tick,reason,physicalLife,physicalReaction,id,part,seen});++late;return;
+     }
+     lateDiagnostics.push_back({tick,reason,life,reaction,id,part,seen});++late;};
+    if(life<=reaction){markLate(1);reaction=0;}
     Point best=p;int bestMove=0,bestStay=-1;double bestLength=1e99;
+    auto chooseStationary=[&](bool sameAreaOnly){
+     best=p;bestMove=0;bestStay=-1;bestLength=1e99;
     std::vector<Point> candidates;
     for(double dy=-16;dy<=16;dy+=.5)for(double dx=-24;dx<=24;dx+=.5){Point q{p.x+dx,p.y+dy};if(inside(q))candidates.push_back(q);}
     for(double yy=-208;yy<=192;yy+=8)for(double xx=-184;xx<=184;xx+=8)candidates.push_back({xx,yy});
     std::stable_sort(candidates.begin(),candidates.end(),[&](Point a,Point b){
      bool aa=cell.contains(a),bb=cell.contains(b);if(aa!=bb)return aa;
      return length(p,a)<length(p,b);});
-    for(Point q:candidates){double d=length(p,q);if(d<.2)continue;
+    for(Point q:candidates){if(sameAreaOnly&&!cell.contains(q))continue;double d=length(p,q);if(d<.2)continue;
      int move=std::max(1,int(std::ceil(d/2)));
      if(move>life-reaction-6)move=std::max(1,int(std::ceil(d/4.5)));
      int arrival=move+reaction;if(arrival>=H-12)continue;
@@ -1131,14 +1340,20 @@ struct Driver {
       if(!safe&&open){bands.push_back({lo,xx-.5});open=false;}
      }
      HoldingStrip holding(forecast,p.y);
-     struct Site {Point p;double flow,reserve,width;};std::vector<Site> sites;
+     struct Site {Point p;double flow,reserve,width,efficiency;};std::vector<Site> sites;
      double reach=4.5*(life-reaction-1);
      for(auto band:bands){
       double left=std::max(band.lo,p.x-reach),right=std::min(band.hi,p.x+reach);
-      for(double xx=left;xx<=right+.001;xx+=.5)if(std::abs(xx-p.x)>.2)sites.push_back({{xx,p.y},localEntryFlow({xx,p.y}),holding.reserve(xx),band.hi-band.lo});
+      for(double xx=left;xx<=right+.001;xx+=.5)if(std::abs(xx-p.x)>.2&&(!sameAreaOnly||cell.contains({xx,p.y}))){
+       double d=std::abs(xx-p.x),reserve=holding.reserve(xx);int travel=int(std::ceil(d/2));
+       if(travel>life-reaction-1)travel=int(std::ceil(d/4.5));
+       // 比较可持续后备空间与到达它所需的操作时间；12是既有反应时间。
+       // 不因远处略宽就跑过去，也不把当前区域的可用性当成禁止择位的墙。
+       sites.push_back({{xx,p.y},localEntryFlow({xx,p.y}),reserve,band.hi-band.lo,reserve/(1+travel/12.)});
+      }
      }
      std::stable_sort(sites.begin(),sites.end(),[&](Site a,Site b){
-      bool aa=cell.contains(a.p),bb=cell.contains(b.p);if(aa!=bb)return aa;
+      if(std::abs(a.efficiency-b.efficiency)>1e-9)return a.efficiency>b.efficiency;
       if(std::abs(a.reserve-b.reserve)>1e-9)return a.reserve>b.reserve;
       if(a.width!=b.width)return a.width>b.width;
       if(std::abs(a.flow-b.flow)>1e-9)return a.flow<b.flow;
@@ -1161,7 +1376,7 @@ struct Driver {
      std::stable_sort(centers.begin(),centers.end(),[&](Point a,Point b){return length(p,a)<length(p,b);});
      bool centered=false;double requested=forecast.margin;
      for(double comfort:{8.,4.,2.}){if(comfort<=margin)continue;
-      for(Point q:centers){double d=length(p,q);int move=std::max(1,int(std::ceil(d/2)));
+      for(Point q:centers){if(sameAreaOnly&&!cell.contains(q))continue;double d=length(p,q);int move=std::max(1,int(std::ceil(d/2)));
        if(d<.2)continue;
        if(move>life-reaction-6)move=std::max(1,int(std::ceil(d/4.5)));
        int arrive=move+reaction;if(arrive>=H-12)continue;
@@ -1172,37 +1387,63 @@ struct Driver {
       }if(centered)break;
      }
     }
+
+    };
+    bool sameArea=cell.contains(p);
+    chooseStationary(false);
+    if(sameArea&&bestStay<H){
+     planContinuation(false);
+     if(queue.empty())chooseStationary(false);
+    }
+    bool earlierContinuation=!queue.empty();
     // 固定站位找不到长寿命，不代表必须离开当前高度：先检验随时间移动的横向通道。
     // 只执行3帧后重新观察，不能把未来两秒的整条路线盲目提交。
     bool horizontalFallback=false;
     bool worseObservedFlow=localEntryFlow(best)>localEntryFlow(p)+1e-9;
-    if(bestStay>0&&bestLength>24&&(std::abs(best.y-p.y)>16||worseObservedFlow)){
+    if(!earlierContinuation&&bestStay>0&&bestLength>24&&(std::abs(best.y-p.y)>16||worseObservedFlow)){
      auto path=horizontalContinuation(forecast,p,reaction);
      if(path.size()>=3){queue.assign(path.begin(),path.begin()+3);horizontalFallback=true;queuedFollow=false;
       horizontalFallbackFrames+=3;Point old=p;
       for(auto q:queue){if(length(old,q)>.01)++horizontalFallbackMovingFrames;old=q;}
       bool moving=false;old=p;for(auto q:queue){moving=moving||length(old,q)>.01;old=q;}
       if(moving){
-       Event e=baseEvent(forecast,p,path.back(),reaction,life,std::max(1,H-reaction),cruising?&cruise:nullptr);
-       e.kind=4;e.recordedPath=path;e.warnings.insert(e.warnings.end(),reflectionWarnings.begin(),reflectionWarnings.end());
-       if(cell.contains(p))e.seedCell(cell.lo,cell.hi,cell.bottom,cell.top);else e.seedCell(p.x,p.x,p.y,p.y);
+       Event e=baseEvent(forecast,p,path.back(),reaction,life,std::max(1,H-reaction));
+       e.kind=4;e.recordedPath.assign(path.begin(),path.begin()+3);e.warnings.insert(e.warnings.end(),reflectionWarnings.begin(),reflectionWarnings.end());
+       seedArea(e,forecast,p);
+       e.baseline(forecast.frame(0),margin);
+       measureEarly(e,forecast);
        events.push_back(e);queueEvent=int(events.size())-1;queueKind=4;
       }
-      cruising=false;
+
      }
     }
-    if(horizontalFallback){}
-    else if(bestStay<0){queue.assign(1,p);++late;}
+    if(!earlierContinuation&&!horizontalFallback&&bestStay<H)planContinuation(true);
+    if(earlierContinuation||horizontalFallback||!queue.empty()){}
+    else if(bestStay<0){queue.assign(1,p);markLate(2);}
     else {
      queuedFollow=false;
-     queue.assign(reaction,p);
+     // 持续落点已选好时，等到确需出发再动。保留既定的3帧迟按容错；
+     // 不因为查询窗口固定为36帧，就总在碰撞前36帧抢先移动。
+     int departure=reaction;
+     if(bestStay==H){
+      int runStart=-1;
+      int last=std::min(life-1,H-bestMove-13);
+      for(int start=reaction;start<=last+1;++start){
+       bool safe=start<=last&&forecast.path(p,best,start,bestMove);
+       if(safe&&runStart<0)runStart=start;
+       if(!safe&&runStart>=0){int end=start-1;
+        if(end-runStart>=3)departure=std::max(departure,end-3);
+        runStart=-1;}
+      }
+     }
+     queue.assign(departure,p);
      for(int k=1;k<=bestMove;++k){double f=double(k)/bestMove;queue.push_back({p.x+(best.x-p.x)*f,p.y+(best.y-p.y)*f});}
      // 事件仅在真的将失去原站位时产生；没有离散边界弹速度/弹数的持续加分。
-     Event e{tick+reaction,tick+reaction+bestMove,tick+life,bestStay,p,best,false,0,0};
-     if(cruising){e.oldMode=true;e.oldPlan=cruise;}cruising=false;e.kind=1;
+     Event e{tick+departure,tick+departure+bestMove,tick+life,bestStay,p,best,false,0,0};
+     e.kind=1;
      e.reactionWait=reaction;
      e.decision=tick;
-     if(cell.contains(p))e.seedCell(cell.lo,cell.hi,cell.bottom,cell.top);else e.seedCell(p.x,p.x,p.y,p.y);
+     seedArea(e,forecast,p);
      // U取已见弹体在本次接触时刻的局部来向；已确定的加速不能因起步v=0而漏掉。
      // 仍不含未来新生弹或尚未选择的随机角，也不读取发弹源位置。
      double sx=0,sy=0;int count=0;std::unordered_map<int,bool> used;
@@ -1219,44 +1460,26 @@ struct Driver {
      }
      e.reading=count?180/pi*std::sqrt(-2*std::log(std::clamp(std::hypot(sx,sy)/count,1e-12,1.))):0;
      // 目标区沿水平/竖直截面的最小通行宽度；只在事件时用于次要精度因子。
-     int arrive=bestMove+reaction;double widths[2]={0,0};
+     int arrive=bestMove+departure;double widths[2]={0,0};
      for(int axis=0;axis<2;++axis)for(int sign:{-1,1})for(double d=.25;d<=64;d+=.25){Point q=best;if(axis)q.y+=sign*d;else q.x+=sign*d;
       if(!inside(q)||forecast.life(q,arrive,H-arrive)<H-arrive)break;widths[axis]+=.25;}
      for(const auto&entry:motion)e.maximumId=std::max(e.maximumId,entry.second.row.v[1]>0?int(entry.second.row.v[1]):0);
      for(const auto&entry:motion){const auto&r=entry.second.row;if(r.v[12]==3&&r.v[3]==3&&r.v[17]==1)e.warnings.push_back(r);}
      e.warnings.insert(e.warnings.end(),reflectionWarnings.begin(),reflectionWarnings.end());
+     e.baseline(forecast.frame(0),margin);
      if(laneCandidate)for(const auto&r:rings)e.rings.push_back(r.key);
      // 操作窗口包含可提前出发的时间。只测“晚一帧”会把已经选得很晚的简单动作
      // 误称为一帧精度；提前路线使用实际过去帧与已见弹体核对，不读取未来随机数。
-     int visible=tick,impending=life<H?forecast.frame(life).guardedHit(p,margin):-1;
-     if(impending>=0){const auto&s=forecast.frame(life).shapes[impending];
-      auto seen=phaseStart.find(int64_t(s.id)*65536+s.part);if(seen!=phaseStart.end())visible=seen->second;
-     }
-     int atOrigin=tick;
-     for(int k=tick-1;k>=0&&k>=tick-120;--k){
-      if(std::hypot(trajectory[k][1]-p.x,trajectory[k][2]-p.y)>.01)break;atOrigin=k;
-     }
-     int first=std::max(atOrigin,visible+12);
-     for(int advance=1;advance<=std::min(120,e.depart-first);++advance){
-      bool safe=true;int depart=e.depart-advance;
-      for(int k=1;k<=bestMove+12&&safe;++k){
-       int absolute=depart+k,relative=absolute-tick;const Frame* f=nullptr;
-       if(relative>=0&&relative<forecast.count())f=&forecast.frame(relative);
-       else for(const auto&past:recent)if(past.first==absolute){f=&past.second;break;}
-       if(!f){safe=false;break;}
-       double frac=std::clamp(double(k)/bestMove,0.,1.),before=std::clamp(double(k-1)/bestMove,0.,1.);
-       Point q{p.x+(best.x-p.x)*frac,p.y+(best.y-p.y)*frac},old{p.x+(best.x-p.x)*before,p.y+(best.y-p.y)*before};
-       if(absolute>=tick+forecast.immune&&f->guardedHit(q,margin,e.maximumId,&e.warnings,true,&old)>=0)safe=false;
-       if(absolute<tick&&f->guardedHit(q,margin,e.maximumId,&e.warnings,true,&old)>=0)safe=false;
-      }
-      if(!safe)break;e.earlyTolerance=advance;
-     }
+     measureEarly(e,forecast);
      // 新的持续可停留区：当前落点所在的完整横向连通分量。
      // 这只是该高度的切片；不存在持续分量时保留单点事件，不伪称宽安全区。
-     cell=bestStay==H?stationaryRegion(forecast,best,arrive):Cell();
-     e.regionAfter=cell.valid?(int(std::round((cell.hi-cell.lo)/.5))+1)*(int(std::round((cell.top-cell.bottom)/.5))+1):0;
+     Cell landing=stationaryRegion(forecast,best,arrive,bestStay==H?H:std::min(H,arrive+bestStay));
+     e.regionAfter=landing.valid?int(std::round(landing.area()/.25)):0;
      e.gap=std::min(widths[0],widths[1]);events.push_back(e);
      queueKind=1;queueEvent=int(events.size())-1;
+     if(queue.size()>3){goalTail.assign(queue.begin()+3,queue.end());queue.resize(3);
+      continuingGoal=true;goalKind=1;goalEvent=queueEvent;
+     }else{cell=std::move(landing);cellEpoch=tick;}
     }
    }
   }
@@ -1266,7 +1489,7 @@ struct Driver {
   Point next=queue.front();queue.erase(queue.begin());distance+=length(p,next);position=next;
   commands.push_back({tick,queueKind,queueEvent,p,next});
   if(queueEvent>=0&&tick>=events[queueEvent].depart&&length(p,next)>.01)events[queueEvent].executed=true;
-  output[0]=next.x;output[1]=next.y;observed.clear();phases.clear();hints.clear();laserHints.clear();phaseLasers.clear();++tick;
+  output[0]=next.x;output[1]=next.y;observed.clear();phases.clear();hints.clear();th10Hints.clear();laserHints.clear();phaseLasers.clear();interruptedPlan.clear();++tick;
   recent.emplace_back(tick-1,std::move(actual));while(recent.size()>120)recent.pop_front();
  }
 };
@@ -1278,10 +1501,13 @@ void refuge_reset(int level){refuge::driver=refuge::Driver();refuge::driver.leve
  if(const char*value=std::getenv("BOSSRUSH_REFUGE_AREA_X"))refuge::driver.setupGoal.x=std::atof(value);
  if(const char*value=std::getenv("BOSSRUSH_REFUGE_AREA_Y"))refuge::driver.setupGoal.y=std::atof(value);
  if(const char*value=std::getenv("BOSSRUSH_REFUGE_TARGET_POLICY"))refuge::driver.preferReserve=std::string(value)!="nearest";
+ if(const char*value=std::getenv("BOSSRUSH_REFUGE_AREA_DIAGNOSTICS"))refuge::driver.areaDiagnostics=std::string(value)=="1";
  if(!refuge::inside(refuge::driver.setupGoal))throw std::runtime_error("初始择位超出实际可动范围");}
 void refuge_observe(const double* rows,int n){refuge::driver.observe(reinterpret_cast<const refuge::Row*>(rows),n);}
 void refuge_observe_at(const double* rows,int n,double x,double y,int vulnerable){refuge::driver.observeAt(reinterpret_cast<const refuge::Row*>(rows),n,{x,y},vulnerable!=0);}
 void refuge_hint(int id,double ax,double ay,double remaining,double activation,double vx,double vy){refuge::driver.hints[id]={ax,ay,remaining,activation,vx,vy};}
+void refuge_th10_vector_hint(int id,double vx,double vy,double ax,double ay,double remaining,double spawn,double spawnVx,double spawnVy,double accelStart){
+ refuge::driver.th10Hints[id]={vx,vy,ax,ay,remaining,spawn,spawnVx,spawnVy,accelStart};}
 void refuge_laser_hint(int id,double x,double y,double len,double maximum,double angle,double speed,double childSpeed,double initial,double width,int kind,int pending){
  refuge::driver.laserHints[id]={x,y,len,maximum,angle,speed,childSpeed,initial,width,kind,pending};}
 void refuge_phase_laser_hint(int id,double x,double y,double angle,double length,double width,double age,double start,double active,double despawn,double rotationLeft){
@@ -1291,13 +1517,21 @@ void refuge_protect(double frames){refuge::driver.protection=frames;}
 void refuge_finish(const char* prefix){
  using namespace refuge;auto&d=driver;
  std::ofstream route(std::string(prefix)+".route.tsv");route<<std::setprecision(17)<<"frame\tx\ty\n";for(auto p:d.trajectory)route<<p[0]<<'\t'<<p[1]<<'\t'<<p[2]<<'\n';
- std::ofstream events(std::string(prefix)+".events.tsv");events<<"depart\tarrive\tdeadline\tpredicted_life\tx0\ty0\tx1\ty1\tgap\tU\tactual_closure\tactual_gap\tdelay_tolerance\twarning\ttraversal_gap\tpoint_closure\tenvelope_closure\tstream_selection\tstream_contacts\tintruder_contacts\tstream_span\tearly_tolerance\tregion_closure_tick\tregion_before_cells\tregion_after_cells\tregion_window_complete\treaction_wait\tkind\texecuted\tcause_id\tcause_part\told_vx\told_vy\tnew_vx\tnew_vy\n";
- events<<std::setprecision(17);for(auto e:d.events)if(e.depart<d.tick)events<<e.depart<<'\t'<<e.arrive<<'\t'<<e.deadline<<'\t'<<e.life<<'\t'<<e.p.x<<'\t'<<e.p.y<<'\t'<<e.q.x<<'\t'<<e.q.y<<'\t'<<e.gap<<'\t'<<e.reading<<'\t'<<e.closed<<'\t'<<std::min(e.edges[0]+e.edges[1],e.edges[2]+e.edges[3])<<'\t'<<e.delayTolerance<<'\t'<<e.warning<<'\t'<<e.traversalEdges[0]+e.traversalEdges[1]<<'\t'<<e.pointClosed<<'\t'<<e.envelopeClosure<<'\t'<<e.streamSelection()<<'\t'<<e.streamContacts<<'\t'<<e.intruderContacts<<'\t'<<e.streamSpan<<'\t'<<e.earlyTolerance<<'\t'<<e.regionClosed<<'\t'<<e.regionBefore<<'\t'<<e.regionAfter<<'\t'<<(!e.stationaryCell.empty()&&d.tick>e.decision+120)<<'\t'<<e.reactionWait<<'\t'<<e.kind<<'\t'<<e.executed<<'\t'<<e.causeId<<'\t'<<e.causePart<<'\t'<<e.oldPlan.rule.velocity.x<<'\t'<<e.oldPlan.rule.velocity.y<<'\t'<<e.newPlan.rule.velocity.x<<'\t'<<e.newPlan.rule.velocity.y<<'\n';
+ std::ofstream events(std::string(prefix)+".events.tsv");events<<"depart\tarrive\tdeadline\tpredicted_life\tx0\ty0\tx1\ty1\tgap\tU\tactual_closure\tactual_gap\tdelay_tolerance\twarning\ttraversal_gap\tpoint_closure\tenvelope_closure\tstream_selection\tstream_contacts\tintruder_contacts\tstream_span\tearly_tolerance\tregion_closure_tick\tregion_before_cells\tregion_after_cells\tregion_window_complete\treaction_wait\tkind\texecuted\tcause_id\tcause_part\tarea_before_cells\tmax_area_lost_cells\tarea_loss_tick\tcell_u0\tcell_v0\tcell_width\tcell_height\tcell_angle_radians\tarea_epoch\tarea_horizon\n";
+ events<<std::setprecision(17);for(auto e:d.events)if(e.depart<d.tick)events<<e.depart<<'\t'<<e.arrive<<'\t'<<e.deadline<<'\t'<<e.life<<'\t'<<e.p.x<<'\t'<<e.p.y<<'\t'<<e.q.x<<'\t'<<e.q.y<<'\t'<<e.gap<<'\t'<<e.reading<<'\t'<<e.closed<<'\t'<<std::min(e.edges[0]+e.edges[1],e.edges[2]+e.edges[3])<<'\t'<<e.delayTolerance<<'\t'<<e.warning<<'\t'<<e.traversalEdges[0]+e.traversalEdges[1]<<'\t'<<e.pointClosed<<'\t'<<e.envelopeClosure<<'\t'<<e.streamSelection()<<'\t'<<e.streamContacts<<'\t'<<e.intruderContacts<<'\t'<<e.streamSpan<<'\t'<<e.earlyTolerance<<'\t'<<e.regionClosed<<'\t'<<e.regionBefore<<'\t'<<e.regionAfter<<'\t'<<(!e.stationaryCell.empty()&&d.tick>e.decision+120)<<'\t'<<e.reactionWait<<'\t'<<e.kind<<'\t'<<e.executed<<'\t'<<e.causeId<<'\t'<<e.causePart<<'\t'<<e.areaBefore<<'\t'<<e.maxAreaLost<<'\t'<<e.areaLossTick<<'\t'<<e.cellX0<<'\t'<<e.cellY<<'\t'<<e.cellW<<'\t'<<e.cellH<<'\t'<<e.cellAngle<<'\t'<<e.areaEpoch<<'\t'<<e.areaHorizon<<'\n';
  std::ofstream commands(std::string(prefix)+".commands.tsv");commands<<std::setprecision(17)<<"tick\tkind\tevent\tx\ty\tnext_x\tnext_y\n";
  for(const auto&c:d.commands)commands<<c.tick<<'\t'<<c.kind<<'\t'<<c.event<<'\t'<<c.p.x<<'\t'<<c.p.y<<'\t'<<c.q.x<<'\t'<<c.q.y<<'\n';
- std::ofstream areas(std::string(prefix)+".continuations.tsv");areas<<std::setprecision(17)<<"tick\treaction\tleft\tright\tbottom\ttop\thorizon\tvalidated_frames\n";
+ std::ofstream areas(std::string(prefix)+".continuations.tsv");areas<<std::setprecision(17)<<"tick\treaction\tleft\tright\tbottom\ttop\thorizon\tvalidated_frames\tangle_radians\tcomponent_mask\n";
  for(const auto&p:d.areaProofs){for(size_t i=0;i<p.size();++i){if(i)areas<<'\t';areas<<p[i];}areas<<'\n';}
+ gzFile masks=gzopen((std::string(prefix)+".region_masks.bin.gz").c_str(),"wb3");
+ gzwrite(masks,"RFGMASK1",8);
+ for(const auto&p:d.maskProofs){gzwrite(masks,p.header.data(),sizeof(p.header));uint32_t n=p.runs.size()/2;
+  gzwrite(masks,&n,sizeof(n));gzwrite(masks,p.runs.data(),p.runs.size()*sizeof(uint32_t));}gzclose(masks);
  std::ofstream hits(std::string(prefix)+".hits.tsv");hits<<"frame\tobject_id\n";for(auto h:d.hitIds)hits<<h.first<<'\t'<<h.second<<'\n';
+ std::ofstream notices(std::string(prefix)+".late.tsv");notices<<"frame\treason\tlife\treaction\tobject_id\tpart\tvisible\n";
+ for(const auto&n:d.lateDiagnostics){for(int i=0;i<7;++i){if(i)notices<<'\t';notices<<n[i];}notices<<'\n';}
+ std::ofstream identities(std::string(prefix)+".identity.tsv");identities<<"frame\treason\tidentity_id\tidentity_contact\tphysical_contact\tphysical_reaction\tvisible\n";
+ for(const auto&n:d.identityDiagnostics){for(int i=0;i<7;++i){if(i)identities<<'\t';identities<<n[i];}identities<<'\n';}
  std::ofstream geometry(std::string(prefix)+".hit_geometry.tsv");geometry<<std::setprecision(17);for(auto row:d.hitGeometry){for(auto v:row)geometry<<v<<'\t';geometry<<'\n';}
  std::ofstream contexts(std::string(prefix)+".hit_context.tsv");contexts<<std::setprecision(17);for(auto row:d.hitContexts){for(auto v:row)contexts<<v<<'\t';contexts<<'\n';}
  std::ofstream rings(std::string(prefix)+".rings.tsv");rings<<std::setprecision(17)<<"frame\tkey\tbirth\tpoints\tx\ty\tradius\tradial_speed\thalf_width\trms\n";
@@ -1306,7 +1540,7 @@ void refuge_finish(const char* prefix){
  for(int y=0;y<Driver::FLOW_H;++y)for(int x=0;x<Driver::FLOW_W;++x)flow<<-184+8*x<<'\t'<<-208+8*y<<'\t'<<d.entryFlow[y*Driver::FLOW_W+x]<<'\n';
  gzFile snapshots=gzopen((std::string(prefix)+".snapshots.f64.gz").c_str(),"wb3");
  for(const auto&s:d.snapshots){double header[]={double(s.tick),s.p.x,s.p.y,double(s.rows.size())};gzwrite(snapshots,header,sizeof(header));gzwrite(snapshots,s.rows.data(),unsigned(s.rows.size()*sizeof(Row)));}gzclose(snapshots);
- std::ofstream meta(std::string(prefix)+".refuge.json");meta<<"{\"frames\":"<<d.tick<<",\"events\":"<<d.events.size()<<",\"collision_frames\":"<<d.collisions<<",\"margin_violation_frames\":"<<d.marginCollisions<<",\"late_notices\":"<<d.late<<",\"decisions\":"<<d.decisions<<",\"following_frames\":"<<d.followingFrames<<",\"distance\":"<<d.distance<<",\"position_margin\":"<<d.margin<<",\"setup_goal\":["<<d.setupGoal.x<<','<<d.setupGoal.y<<"],\"setup_frames\":"<<d.setupFrames<<",\"setup_complete\":"<<d.setupComplete<<",\"setup_abandoned\":"<<d.setupAbandoned<<",\"horizontal_fallback_frames\":"<<d.horizontalFallbackFrames<<",\"horizontal_fallback_moving_frames\":"<<d.horizontalFallbackMovingFrames<<",\"target_policy\":\""<<(d.preferReserve?"reserve":"nearest")<<"\"}";
+ std::ofstream meta(std::string(prefix)+".refuge.json");meta<<"{\"frames\":"<<d.tick<<",\"events\":"<<d.events.size()<<",\"collision_frames\":"<<d.collisions<<",\"margin_violation_frames\":"<<d.marginCollisions<<",\"late_notices\":"<<d.late<<",\"decisions\":"<<d.decisions<<",\"following_frames\":"<<d.followingFrames<<",\"distance\":"<<d.distance<<",\"position_margin\":"<<d.margin<<",\"first_reflection_prediction\":"<<d.firstReflectionPrediction<<",\"setup_goal\":["<<d.setupGoal.x<<','<<d.setupGoal.y<<"],\"setup_frames\":"<<d.setupFrames<<",\"setup_complete\":"<<d.setupComplete<<",\"setup_abandoned\":"<<d.setupAbandoned<<",\"horizontal_fallback_frames\":"<<d.horizontalFallbackFrames<<",\"horizontal_fallback_moving_frames\":"<<d.horizontalFallbackMovingFrames<<",\"target_policy\":\""<<(d.preferReserve?"reserve":"nearest")<<"\"}";
 }
 int refuge_hit(const float* row,double x,double y){refuge::Row r;std::copy(row,row+20,r.v);return refuge::Shape(r).hit(x,y);}
 int refuge_hit64(const double* row,double x,double y){return refuge::Shape(*reinterpret_cast<const refuge::Row*>(row)).hit(x,y);}

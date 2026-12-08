@@ -20,7 +20,8 @@ function T.install()
           void refuge_protect(double);
           void refuge_laser_hint(int,double,double,double,double,double,double,double,double,double,int,int);
           void refuge_phase_laser_hint(int,double,double,double,double,double,double,double,double,double,double);
-          void refuge_hint(int,double,double,double,double,double,double);]]
+          void refuge_hint(int,double,double,double,double,double,double);
+          void refuge_th10_vector_hint(int,double,double,double,double,double,double,double,double,double);]]
         refuge=ffi.load(refugePath);refugeNext=ffi.new('double[2]',{0,-176})
     end
     local P=dofile('mod/original_practice.lua')
@@ -145,6 +146,46 @@ function T.install()
                 remaining=math.max(0,(o.ex_vec_n or 0)-(o.ex_vec_t or 0))
             end
             refuge.refuge_hint(id,o.ex_vax or 0,o.ex_vay or 0,remaining,-1,o.ex_vx or 0,o.ex_vy or 0)
+        elseif refuge and part==0 and role==0 and o.tb and not o.tb.dead then
+            local b=o.tb
+            local ax,ay,remaining=0,0,0
+            local vx,vy=b.vx,-b.vy
+            local spawn=math.max(0,b.spawn)
+            local spawnVx,spawnVy=b.vx*.5,-b.vy*.5
+            local accelStart=spawn>0 and spawn or 1
+            -- 只读已经安装的状态；不推进程序，不消费随机数，也不预读未来自机狙角。
+            local plain=not b.af.dir and not b.af.bounce and not b.af.state8
+            if plain and b.af.decel and not b.af.vec and not b.af.polar then
+                remaining=math.max(0,17-b.st.decel.t)
+                ax,ay=-.3125*math.cos(b.angle),.3125*math.sin(b.angle)
+                if spawn>0 then
+                    local before=b.speed+5+.3125
+                    vx,vy=before*math.cos(b.angle),-before*math.sin(b.angle)
+                end
+            elseif plain and b.af.vec and not b.af.decel and not b.af.polar then
+                local v=b.st.vec
+                ax,ay,remaining=v.vx,-v.vy,math.max(0,v.i0-v.t)
+            elseif plain and b.af.polar and b.st.polar.v1==0 and not b.af.vec and not b.af.decel then
+                local v=b.st.polar
+                ax,ay=v.v0*math.cos(b.angle),-v.v0*math.sin(b.angle)
+                remaining=math.max(0,v.i0-v.t)
+            elseif plain and (b.af.wait or next(b.af)==nil) and not b.af.decel and not b.af.vec and not b.af.polar then
+                -- WAIT后的确定向量/无转角极坐标加速已经保存在该弹的程序中。
+                -- AIMED/STATE8等仍需未来读取自机的变换不在这里预知。
+                local nextRecord=b.tp[b.ti+1]
+                local angle
+                if nextRecord and nextRecord.k==32 and nextRecord.f1==0 then angle=b.angle
+                elseif nextRecord and nextRecord.k==16 and nextRecord.f1<990 then
+                    angle=nextRecord.f1<=-990 and b.angle or nextRecord.f1
+                end
+                if angle then
+                    ax,ay=nextRecord.f0*math.cos(angle),-nextRecord.f0*math.sin(angle)
+                    remaining=math.max(0,nextRecord.i0)
+                    accelStart=(spawn>0 and spawn or 1)+(b.af.wait and b.st.wait.t+1 or 0)
+                end
+            end
+            -- 首次激活的实际位移含半速+全速；未来基准取transform速度，不能继续外推这个和。
+            refuge.refuge_th10_vector_hint(id,vx,vy,ax,ay,remaining,spawn,spawnVx,spawnVy,accelStart)
         end
         local values={f,id,part,shape,x,y,a,b,rot,GetAttr(o,'group'),o._index or o.index or o.t10_color or 0,
             active and 1 or 0,role,tick or -1,u0 or 0,u1 or 0,u2 or 0,u3 or 0,px or x,py or y}
@@ -511,7 +552,7 @@ function T.install()
         end
         current={spec=spec,records=0,active=0,objects=0,zero=0,sourceTicks=0,shapes={},issues={},sampled_frames=0,
             fingerprint=fingerprint,seed=seed,observation_only=not refuge,score_ready=false,
-            kinematics=1,visible_attack_warnings=1,manual_classes={}}
+            kinematics=2,visible_attack_warnings=1,manual_classes={}}
         current.headless=os.getenv('BOSSRUSH_MAC_HEADLESS')=='1'
         current.window_state=lstg.MacWindowState()
         if current.headless then
@@ -520,7 +561,7 @@ function T.install()
         local geometryPath=assert(os.getenv('BOSSRUSH_MAC_DATA'))..'/bossrush/User/'..spec.key..'.geometry.f32.gz'
         if refuge then
             refuge.refuge_reset(level);refugeNext[0],refugeNext[1]=0,-176
-            current.policy='refuge-online-2';current.feedback=true;current.live_geometry_encoding='float64'
+            current.policy='refuge-online-4';current.feedback=true;current.live_geometry_encoding='float64'
         else
             file=zlib.gzopen(geometryPath,'wb3')
             assert(file~=nil,'不能打开原始几何文件：'..geometryPath)

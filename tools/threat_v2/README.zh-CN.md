@@ -1,6 +1,32 @@
 # 威胁度采样修复
 
-**当前状态：安全区识别仍是诊断原型，尚不能发布人类难度排序。** 最新[九张样例试跑](../../安全区九张样例试跑报告.md)与[无双风神、正直者走位修复](../../无双风神与正直者走位修复.md)分开报告采样完整性、实际路线、碰撞通过和评分有效性。无碰撞不能证明换区计数正确；固定局部集合只缩不长的问题尚未修好。下文较早的“当前计分入口”等说法仅表示工具路径，不表示方法已经验收。
+**当前状态：安全区识别仍是诊断原型，尚不能发布人类难度排序。** [九张样例试跑](../../安全区九张样例试跑报告.md)与[无双风神、正直者走位修复](../../无双风神与正直者走位修复.md)保留为历史诊断，不代表当前修改已经通过九张、三个种子的验收。无碰撞不能证明必要操作的计数正确。
+
+当前修正明确分开自由空间、自机走法与难度：子弹进入区域只更新实际占用，区域可缩小、分裂，也可在弹体离开后恢复。原走法仍安全时不发起避弹；不能将面积损失乘进分数。原走法可能是原地站立，也可能是已经选定的移动路线，因此必要停步也须检查原路线的真实风险。移动中遇到新威胁，要在12帧反应时间内继续原路线，不能立即停车。每三帧重验剩余路线及到达后的12帧停留；远期来弹不提前打断当前动作。当前模型名为 `causal_required_input_rate`，面积变化只作诊断。
+
+历史事件的逐帧面积/可达性诊断默认不采集；需要排查时可设置 `BOSSRUSH_REFUGE_AREA_DIAGNOSTICS=1`。未采集的面积比例为 `null`，同时记录 `area_diagnostic_events`，不伪装成“区域没有变化”。实际规划仍计算自由分量，保存区域内移动的分量掩码证书并检查真实碰撞；关闭的是不参与控制与计分的旧事件面积复算。
+
+拟合环形轮廓仅辅助通道跟随，不作为普通规划中的实心障碍。原地或原路线能通过真实弹粒之间的空隙，就保留这种走法。轮廓的身份更新另存 `identity.tsv`，并同时记录真实攻击的接触/反应窗口；计分前核对它没有掩盖一次真实反应不足。两段三连狙测试也检查出发时刻：使用已见弹场中的可行窗口，尽可能保留3帧迟按余量，避免过早移位让本波后续自机狙再瞄准新落点。
+
+### 四作全量诊断与难度验收分开
+
+当前要求先跑齐红魔乡、妖妖梦、永夜抄、风神录的全部符卡和非符。运行从实际练习目录发现383条，含52条道中Boss条目，排除杂兵道中。全量诊断使用同版本技术核验；难度参照仍标记为未通过，策略失败保留且不计零分。正式难度验收继续要求三个独立种子和登记的参照条件。
+
+```sh
+python3 tools/threat_v2/validate_refuge.py --technical-only --native-run /path/to/current-reference-run --out tools/threat_v2/refuge_technical_validation_20261208.json
+python3 tools/threat_v2/run_refuge.py --run-dir /path/to/full-run --levels 29,30,32,33 --diagnostic --validation tools/threat_v2/refuge_technical_validation_20261208.json --batch-size 8 --workers 8
+python3 tools/threat_v2/score_refuge.py --run-dir /path/to/full-run
+python3 tools/threat_v2/plot_refuge.py --data tools/threat_v2/refuge_four_20261208.json
+python3 tools/threat_v2/plot_refuge.py --data tools/threat_v2/refuge_four_20261208.json --keys 3300013,3300015,2900043,3300001,2900048 --out tools/threat_v2/figures/refuge_additional_reference_timeline.png
+python3 tools/threat_v2/validate_refuge.py --technical-only --native-run /path/to/full-run --out tools/threat_v2/refuge_technical_validation_final_20261208.json
+python3 tools/threat_v2/archive_refuge.py --run-dir /path/to/full-run
+```
+
+`--diagnostic`只将难度参照验收与全目录执行分开，继续要求当前源码和内核指纹、正式判定逐点对照、完整生命周期、逐帧采样、原生/几何接触一致及指令反馈。每卡没有有效判定记录时标为无可用分数；累计活跃计数按帧文件的float32存储精度核对，元数据保留精确整数。采样缺口会停止运行，走法失败则完整执行并保留失败事实。
+
+当前全量结果见[完整报告](../../安全区换位全目录报告.md)及 `refuge_four_20261208.json`。`archive_refuge.py`将逐卡记录按作品分卷，归档内附文件哈希并重新逐文件读取核对；图与分数可以用提交中的记录复查，不依赖临时运行目录长期存在。归档保留关键帧，完整逐弹坐标是在运行时核对，没有逐帧落盘。
+
+离线复查时，将该轮全部分卷解压到同一个新目录，再以该目录作为 `score_refuge.py --run-dir`。目录内的 `plan.json` 和各作品逐卡文件足以重算；计划中原来的临时路径仅保留为运行来源。重新绘图前将重算 JSON 的 `run_dir` 设为解压目录（评分器会自动写入）。原生重跑另需当前 Mac 构建；归档不包含安装包或玩家存档。
 
 择位默认使用`--target-policy reserve`：在可达且通过正式几何检查的横向通道中，比较已观察弹体进入邻域的累计通量、二维持久后备空间与通道宽度；`nearest`保留为对照。进入量只用于选择站位，不进入难度公式、不读取发弹源位置、不对静止弹重复累计。默认从实际`(0,-176)`起步，没有边缘加分或卡名分支。`--start-area`仅用于比较粗粒度开局区域，记录实际步行过程，恢复/纳入结果时禁止混用不同开局和择位策略。
 

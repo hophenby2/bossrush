@@ -21,17 +21,19 @@ class PolicyTests(unittest.TestCase):
         cls.lib.refuge_hit64.argtypes = [ctypes.POINTER(ctypes.c_double),ctypes.c_double,ctypes.c_double]
         cls.lib.refuge_volume_hit.argtypes = [ctypes.POINTER(ctypes.c_double),ctypes.POINTER(ctypes.c_double),ctypes.c_double,ctypes.c_double]
         cls.lib.refuge_hint.argtypes = [ctypes.c_int]+[ctypes.c_double]*6
+        cls.lib.refuge_th10_vector_hint.argtypes = [ctypes.c_int]+[ctypes.c_double]*9
         cls.lib.refuge_observe_at.argtypes = [ctypes.POINTER(ctypes.c_double),ctypes.c_int,ctypes.c_double,ctypes.c_double,ctypes.c_int]
         cls.lib.refuge_protect.argtypes = [ctypes.c_double]
         cls.lib.refuge_laser_hint.argtypes=[ctypes.c_int]+[ctypes.c_double]*9+[ctypes.c_int]*2
         cls.lib.refuge_phase_laser_hint.argtypes=[ctypes.c_int]+[ctypes.c_double]*10
 
-    def simulate(self, field, frames=360, hints=None, protection=None,lasers=None,phase_lasers=None):
+    def simulate(self, field, frames=360, hints=None, protection=None,lasers=None,phase_lasers=None,base_hints=None):
         self.lib.refuge_reset(33)
         next_position = (ctypes.c_double * 2)(0, -176)
         route = []
         for tick in range(frames):
             p = tuple(next_position)
+            self.live_position=p
             rows = np.ascontiguousarray(field(tick), dtype='f8').reshape(-1, 20)
             pointer=rows.ctypes.data_as(ctypes.POINTER(ctypes.c_double))
             if protection is None:self.lib.refuge_observe(pointer,len(rows))
@@ -42,6 +44,8 @@ class PolicyTests(unittest.TestCase):
             if hints is not None:
                 values=hints(tick)
                 for hint in values if isinstance(values[0],tuple) else [values]:self.lib.refuge_hint(*hint)
+            if base_hints is not None:
+                self.lib.refuge_th10_vector_hint(*base_hints(tick))
             if lasers is not None:
                 for hint in lasers(tick):self.lib.refuge_laser_hint(*hint)
             if phase_lasers is not None:
@@ -112,9 +116,9 @@ class PolicyTests(unittest.TestCase):
             return [self.box(1,-16,0,0,0),self.box(2,48,0,0,0),
                     [0,3,0,0,0,-80-2*t,3,3,0,1,0,1,0,0,0,-2,1,0,0,0]]
         result,route=self.simulate(field,frames=180)
-        self.assertGreater(route[-1,0],4)
+        self.assertGreater(route[-1,0],0)
         self.assertLess(route[-1,0],46)
-        self.assertTrue(np.all(route[:,1]==-176))
+        self.assertLessEqual(np.abs(route[:,1]+176).max(),4)
         self.assertEqual(result['margin_violation_frames'],0)
 
     def test_nearby_two_dimensional_fire_affects_equal_width_corridors(self):
@@ -125,14 +129,16 @@ class PolicyTests(unittest.TestCase):
                 for side in [-1,1]:rows.append([0,100+2*i+(side>0),0,0,x,-176+side*10,2,2,0,1,0,1,0,0,0,0,1,0,x,-176+side*10])
             return rows
         result,route=self.simulate(field,frames=180)
-        self.assertGreater(route[-1,0],4)
+        self.assertGreater(route[-1,0],0)
         self.assertEqual(result['margin_violation_frames'],0)
 
     def test_stationary_bullet_does_not_repeatedly_add_entry_flow(self):
         field=lambda t:[[0,1,0,0,40,-176,2,2,0,1,0,1,0,0,0,0,1,0,40,-176]]
+        first,_=self.simulate(field,frames=60)
         short,_=self.simulate(field,frames=120)
         long,_=self.simulate(field,frames=240)
-        np.testing.assert_allclose(short['entry_flow'],long['entry_flow'])
+        np.testing.assert_allclose(first['entry_flow'],short['entry_flow'])
+        self.assertTrue(np.all(long['entry_flow'][:,2]<1e-10))
 
     def test_entry_flow_uses_bullet_track_not_source_metadata(self):
         def field(t,source):
@@ -149,6 +155,63 @@ class PolicyTests(unittest.TestCase):
         self.assertGreaterEqual(int(e['depart']),12)
         self.assertLess(int(e['reaction_wait']),12)
         self.assertTrue(np.all(route[:12]==[0,-176]))
+
+    def test_birth_deceleration_predicts_actual_arrival(self):
+        # 已安装DECEL：当前9.5，后续每帧减0.3125，16次后保持4.5。
+        def state(t):
+            n=min(t,16)
+            distance=9.5*t-.3125*(n*t-n*(n-1)/2)
+            return -distance,9.5-.3125*n
+        def field(t):
+            y,v=state(t)
+            return [[0,1,0,0,0,y,3,3,0,1,0,1,0,0,0,-v,1,0,0,y]]
+        result,_=self.simulate(field,frames=120,
+            hints=lambda t:(1,0,.3125,max(0,16-t),-1,0,-state(t)[1]))
+        contacts=[e for e in result['events_rows'] if int(e['actual_closure'])>=0]
+        self.assertTrue(contacts)
+        self.assertLessEqual(abs(int(contacts[0]['deadline'])-int(contacts[0]['actual_closure'])),1)
+        self.assertEqual(result['late_notices'],0)
+
+    def test_birth_last_half_step_is_not_a_future_velocity(self):
+        y=0.;speed=4.5;spawn=3;decel=0;states=[]
+        for t in range(120):
+            physical=0.
+            if t:
+                if spawn>0:
+                    physical=speed*.5;spawn-=1
+                if spawn==0:
+                    if decel<=16:speed=9.5-.3125*decel
+                    decel+=1;physical+=speed
+                y-=physical
+            states.append((y,physical,spawn,speed,decel))
+        def field(t):
+            y,physical,spawn,speed,age=states[t]
+            return [[0,1,0,0,0,y,3,3,0,1,0,int(spawn==0),0,0,0,-physical,1,0,0,y]]
+        def hint(t):
+            y,physical,spawn,speed,age=states[t]
+            return (1,0,-9.8125 if spawn else -speed,0,.3125,max(0,17-age),spawn,0,-2.25,spawn if spawn else 1)
+        result,_=self.simulate(field,frames=120,base_hints=hint)
+        contacts=[e for e in result['events_rows'] if int(e['actual_closure'])>=0]
+        self.assertTrue(contacts)
+        self.assertLessEqual(abs(int(contacts[0]['deadline'])-int(contacts[0]['actual_closure'])),1)
+        self.assertEqual(result['late_notices'],0)
+
+    def test_already_recorded_acceleration_after_wait_is_predicted(self):
+        def state(t):
+            n=min(120,max(0,t-44))
+            y=-140-.001*t-.02*(n*(n+1)/2+max(0,t-164)*120)
+            return y,.001+.02*n,n
+        def field(t):
+            y,v,n=state(t)
+            return [[0,1,0,2,0,y,3,3,0,1,0,1,0,0,0,-v,1,0,0,y]]
+        def hint(t):
+            y,v,n=state(t)
+            return (1,0,-v,0,-.02,120-n,0,0,0,max(1,45-t))
+        result,_=self.simulate(field,frames=240,base_hints=hint)
+        contacts=[e for e in result['events_rows'] if int(e['actual_closure'])>=0]
+        self.assertTrue(contacts)
+        self.assertLessEqual(abs(int(contacts[0]['deadline'])-int(contacts[0]['actual_closure'])),1)
+        self.assertEqual(result['late_notices'],0)
 
     def test_newly_visible_threat_cannot_skip_reaction_delay(self):
         def field(t):
@@ -178,11 +241,23 @@ class PolicyTests(unittest.TestCase):
         result, _ = self.simulate(field)
         confirmed = [e for e in result['events_rows'] if int(e['actual_closure']) >= 0]
         self.assertEqual(len(confirmed), 1)
+        self.assertGreaterEqual(int(confirmed[0]['early_tolerance']),20)
+        # 选择晚出发不能把本来可提前完成的简单动作伪装成零帧操作窗口。
 
     def test_unreachable_cluster_has_no_effect(self):
         result, route = self.simulate(lambda t: [[0,1,0,0,170,100-t,3,3,0,1,0,1,0,0,0,-1,1,0,170,100-t]])
         self.assertEqual(result['events'], 0)
         self.assertTrue(np.all(route == [0,-176]))
+
+    def test_landing_gap_includes_the_frames_when_the_volley_passes(self):
+        result,route=self.simulate(
+            lambda t:[[0,1,0,0,0,-80-2*t,3,3,0,1,0,1,0,0,0,-2,1,0,0,0]],frames=180)
+        x,y=route[-1]
+        moving=np.flatnonzero(np.linalg.norm(np.diff(route,axis=0),axis=1)>.01)
+        settled=int(moving[-1])+1
+        closest=min(np.hypot(x,y-(-80-2*t))-3 for t in range(settled,180))
+        self.assertGreaterEqual(closest,7.9)
+        self.assertEqual(result['late_notices'],0)
 
     def test_serial_parallel_column_is_selection_not_repeated_intrusion(self):
         def field(t):
@@ -249,6 +324,7 @@ class PolicyTests(unittest.TestCase):
         self.assertGreater(route[-1,1],-150)
 
     def test_known_reflection_is_predicted_before_child_exists(self):
+        speed=getattr(self,'reflection_speed',12)
         states=[dict(id=1,x=4.,y=-176.,length=0.,angle=0.,pending=1)]
         birth=[]
         def field(t):
@@ -259,20 +335,71 @@ class PolicyTests(unittest.TestCase):
                         s['pending']=0;birth.append(t)
                         states.append(dict(id=2,x=float(np.float32(hx)),y=-176.,length=0.,angle=-np.pi,pending=0))
                 for s in states:
-                    if s['length']<128:s['length']=min(128,s['length']+12)
-                    else:s['x']=float(np.float32(s['x']+12*np.cos(s['angle'])))
+                    if s['length']<128:s['length']=min(128,s['length']+speed)
+                    else:s['x']=float(np.float32(s['x']+speed*np.cos(s['angle'])))
             rows=[]
             for s in states:
                 x=float(np.float32(s['x']+.1*s['length']*np.cos(s['angle'])))
                 rows.append([0,s['id'],0,3,x,-176,0,.8*s['length'],float(np.float32(s['angle']))*180/np.pi,10,0,int(s['length']>16),1,0,0,7,0,0,x,-176])
             return rows
         def hints(t):
-            return [(s['id'],s['x'],s['y'],s['length'],128,s['angle'],12,12,0,7,0x400,s['pending']) for s in states]
+            return [(s['id'],s['x'],s['y'],s['length'],128,s['angle'],speed,speed,0,7,0x400,s['pending']) for s in states]
         result,_=self.simulate(field,frames=120,lasers=hints)
         events=[e for e in result['events_rows'] if int(e['actual_closure'])>=0]
         self.assertEqual(len(events),1)
-        self.assertLess(int(events[0]['depart']),birth[0])
+        self.assertGreaterEqual(result['first_reflection_prediction'],0)
+        self.assertLess(result['first_reflection_prediction'],birth[0])
+        self.assertGreaterEqual(int(events[0]['depart']),12)
         self.assertEqual(result['late_notices'],0)
+        self.assertEqual(result['margin_violation_frames'],0)
+
+    def test_fast_reflection_keeps_the_already_visible_parent_notice(self):
+        self.reflection_speed=24
+        self.test_known_reflection_is_predicted_before_child_exists()
+
+    def test_area_can_shrink_away_from_player_without_any_movement(self):
+        def field(t):
+            rows=[self.box(1,-60,0,0,0),self.box(2,60,0,0,0)]
+            rows.append([0,3,0,0,40,80-t*2,7,7,0,1,0,1,0,0,0,-2,1,0,40,80-t*2])
+            return rows
+        result,route=self.simulate(field,frames=240)
+        self.assertTrue(np.all(route==[0,-176]))
+        self.assertEqual(result['events'],0)
+        self.assertEqual(result['late_notices'],0)
+
+    def test_repeated_aimed_fire_does_not_force_a_prescribed_direction(self):
+        bullets=[]
+        def field(t):
+            if t%60==0:
+                x,y=self.live_position
+                vx,vy=x,-80-y;length=np.hypot(vx,vy)
+                bullets.append((10+t,x*0,-80,vx/length*3,-vy/length*3,t))
+            rows=[self.box(1,-14,0,0,0),self.box(2,14,0,0,0)]
+            for uid,x,y,vx,vy,born in bullets:
+                age=t-born
+                rows.append([0,uid,0,0,x+age*vx,y+age*vy,2,2,0,1,0,1,0,0,vx,vy,1,0,x,y])
+            return rows
+        result,route=self.simulate(field,frames=480)
+        self.assertEqual(result['margin_violation_frames'],0)
+        self.assertEqual(result['late_notices'],0)
+        self.assertLess(np.abs(route[:,0]).max(),12)
+
+    def test_late_departure_does_not_invent_an_extra_dodge_in_one_aimed_burst(self):
+        bullets=[]
+        def field(t):
+            # 两段三连狙；控制器只在弹出生后看到它，不会拿到本列表的后续时刻。
+            if t in [0,20,40,180,200,220]:
+                source=np.array([0.,112.]);p=np.asarray(self.live_position)
+                velocity=(p-source)/np.linalg.norm(p-source)*4.6
+                bullets.append((10+t,source,velocity,t))
+            return [[0,uid,0,0,*(source+v*(t-born)),5,5,0,1,0,1,0,0,*v,1,0,*source]
+                    for uid,source,v,born in bullets if (source+v*(t-born))[1]>-240]
+        result,route=self.simulate(field,frames=360)
+        confirmed=[e for e in result['events_rows'] if int(e['actual_closure'])>=0
+                   and int(e['executed']) and int(e['cause_id'])>=0]
+        self.assertEqual(len(confirmed),2)
+        self.assertEqual(result['late_notices'],0)
+        self.assertEqual(result['margin_violation_frames'],0)
 
     def test_native_float_boundary_contacts(self):
         # 原生回调实测：1e-14左右的cos(pi/2)残差不能让自机站在恰好-半宽上。

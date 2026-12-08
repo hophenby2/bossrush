@@ -6,6 +6,7 @@ import json
 import math
 import hashlib
 import gzip
+import struct
 from pathlib import Path
 import numpy as np
 
@@ -22,6 +23,20 @@ PARAMETERS.update({'ring_initial_min_points':32,'ring_tracking_min_points':8,'ri
                    'ring_max_gap_to_median':1.6,'ring_max_angular_gap_degrees':20,
                    'ring_envelope_role':'identity within continuous laser lanes only; ordinary point fields retain actual holes',
                    'th10_laser_forecast':'visible constant growth/motion and at most one deterministic reflection'})
+PARAMETERS.update({'continuation_horizon_frames':120,'continuation_beam_size':512,
+                   'planning_preference':'hold; when current policy becomes unsafe choose a reachable persistent destination; otherwise continue inside the old component before global continuation',
+                   'persistent_destination_efficiency':'free fraction / (1 + actual travel frames / 12)',
+                   'landing_gap_window':'minimum clearance while actually standing at the planned destination',
+                   'goal_execution':'recheck every three frames; finish the chosen destination unless new geometry invalidates it',
+                   'static_departure':'latest feasible start retaining the declared three-frame late-input tolerance; no future births are read',
+                   'goal_validation':'remaining chosen path plus 12 frames at destination; a later threat does not cancel the current action',
+                   'reaction_while_moving':'continue the existing chosen route during the 12-frame reaction latency',
+                   'defensive_stop':'count only if continuing the old chosen route actually meets a known attack',
+                   'continuation_preference':'fewest new movement/direction segments, then nearby clearance and distance',
+                   'area_refresh_window_frames':120,'area_grid':.5,
+                   'area_geometry':'connected free-component mask; holes and concave boundaries retained',
+                   'entry_flow_memory_frames':120,'causal_area_contact_window_frames':12,
+                   'intrusion_without_player_threat':'updates available geometry only; no move or event'})
 
 
 def event_weight(event):
@@ -38,12 +53,80 @@ def event_weight(event):
     # 弹列标签只说明运动规律，不能推出原安全通道仍可用，不据此改变分数。
     return reading*(1+precision+time)
 
+def combine_encounters(events):
+    """同一弹体一次经过不能随3帧规划分段被重复计数；回返后的独立经过保留。"""
+    groups=[]
+    recent={}
+    for event in sorted(events,key=lambda e:int(e['actual_closure'])):
+        identity=(int(event.get('cause_id',-1)),int(event.get('cause_part',-1)))
+        contact=int(event['actual_closure'])
+        group=recent.get(identity) if identity[0]>=0 else None
+        if group is None or contact-group['last_contact']>PARAMETERS['reaction_frames']:
+            group={'last_contact':contact,'members':[]}
+            groups.append(group);recent[identity]=group
+        group['members'].append(event);group['last_contact']=contact
+    result=[]
+    for group in groups:
+        members=group['members']
+        representative=max(members,key=event_weight).copy()
+        representative['encounter_members']=len(members)
+        representative['encounter_first_depart']=min(int(e['depart']) for e in members)
+        representative['encounter_last_arrive']=max(int(e['arrive']) for e in members)
+        representative['encounter_last_contact']=group['last_contact']
+        result.append(representative)
+    return result
+
+
+def confirmed_encounters(events):
+    """区域缩小不计次；必须有实际执行及旧走法遇到真实攻击的证据。"""
+    return combine_encounters([e for e in events if int(e['actual_closure'])>=0
+                               and int(e['executed']) and int(e['cause_id'])>=0])
+
+
+def read_region_masks(path):
+    with gzip.open(path,'rb') as stream:
+        payload=stream.read()
+    assert payload[:8]==b'RFGMASK1','区域掩码格式错误'
+    offset=8;masks={}
+    while offset<len(payload):
+        assert offset+44<=len(payload),'区域掩码头被截断'
+        tick,x0,y0,w,h,n=struct.unpack_from('<5dI',payload,offset);offset+=44
+        assert w>=1 and h>=1 and offset+n*8<=len(payload),'区域掩码数据被截断'
+        runs=np.frombuffer(payload,dtype='<u4',count=n*2,offset=offset).reshape(-1,2);offset+=n*8
+        assert n==0 or np.all((runs[:,1]>0)&(runs[:,0]+runs[:,1]<=int(w*h)))
+        assert int(tick) not in masks
+        masks[int(tick)]=(x0,y0,int(w),int(h),runs)
+    assert offset==len(payload)
+    return masks
+
+
+def expected_capture_spec(spec):
+    # 旧专项计划附带历史统计；只将攻击身份字段与原生目录逐项核对。
+    expected={k:spec[k] for k in ['key','level','index','name','work','chapter','role','id','spell'] if k in spec}
+    if 'declared_duration' in spec:
+        assert 'duration' not in spec or spec['duration']==spec['declared_duration'],'计划中的声明时长冲突'
+        expected['declared_duration']=spec['declared_duration']
+    elif 'duration' in spec:
+        expected['declared_duration']=spec['duration']
+    return expected
+
 
 def read_card(base,spec,include_events=False):
     key=spec['key'];folder=base/str(spec['level'])/'bossrush/User'
     capture=json.loads((folder/f'{key}.capture.json').read_text())
     result=json.loads((folder/f'{key}.refuge.json').read_text())
+    with (folder/f'{key}.identity.tsv').open() as stream:
+        identity_notices=list(csv.DictReader(stream,delimiter='\t'))
+    harmless_identity_notices=sum(int(e['physical_contact'])>int(e['physical_reaction']) for e in identity_notices)
+    with (folder/f'{key}.late.tsv').open() as stream:
+        late_notices=list(csv.DictReader(stream,delimiter='\t'))
+    assert len(late_notices)==result['late_notices'],f'{key}: 紧急反应计数与逐次记录不一致'
+    assert all(int(e['object_id'])>=-1 for e in late_notices),f'{key}: 把虚拟区域边界当成了真实攻击'
+    late_ticks={int(e['frame']) for e in late_notices}
+    assert all(int(e['physical_contact'])>int(e['physical_reaction']) or int(e['frame']) in late_ticks
+               for e in identity_notices),f'{key}: 区域身份更新掩盖了真实攻击的反应不足'
     assert capture['complete'] and capture['geometry_complete'] and capture['lifecycle_complete'],key
+    assert capture['spec']==expected_capture_spec(spec),f'{key}: 采样条目与运行清单不一致'
     assert capture['feedback'] and not capture['observation_only'],key
     assert capture.get('live_geometry_encoding')=='float64',f'{key}: 手写几何未保留Lua双精度'
     assert capture['sampled_frames']==result['frames'],f'{key}: 帧状态和策略帧数不同'
@@ -52,17 +135,29 @@ def read_card(base,spec,include_events=False):
     assert len(states)==result['frames'] and np.isfinite(states).all(),key
     assert np.all(np.diff(states[:,11])==1),f'{key}: 宿主帧有缺口'
     assert int(np.sum(states[:,1],dtype=np.float64))==capture['records'],f'{key}: 几何记录数不闭合'
+    assert states[-1,2]==np.float32(capture['active']),f'{key}: 活跃判定记录数不闭合'
+    assert sum(capture['shapes'].values())==capture['records'],f'{key}: 判定形状计数不闭合'
     with (folder/f'{key}.events.tsv').open() as stream:events=list(csv.DictReader(stream,delimiter='\t'))
     assert all('executed' in e and 'kind' in e for e in events),f'{key}: 缺少完整动作分类'
     for event in events:
+        event['area_diagnostics_collected']=int(event['area_before_cells'])>0
         verified=max(0,result['frames']-1-int(event['arrive'])-12)
         event['verified_delay_tolerance']=min(float(event['delay_tolerance']),verified)
         event['delay_right_censored']=float(event['delay_tolerance'])>=min(120,verified)
     contacted=[e for e in events if int(e['actual_closure'])>=0]
     selections=[e for e in contacted if int(e.get('stream_selection',0))]
-    confirmed=[e for e in events if int(e['region_closure_tick'])>=0 and int(e['executed'])]
+    confirmed=[e for e in events if int(e['actual_closure'])>=0 and int(e['executed']) and int(e['cause_id'])>=0]
+    identity_transitions=[e for e in events if int(e['actual_closure'])>=0 and int(e['executed']) and int(e['cause_id'])<0]
+    for e in confirmed:
+        before=int(e['area_before_cells']);lost=int(e['max_area_lost_cells'])
+        assert 0<=lost<=before,f'{key}: 安全区面积记录不闭合'
+        e['area_loss_fraction']=lost/before if before else None
+    input_adjustments=len(confirmed)
+    confirmed=confirmed_encounters(events)
     seconds=result['frames']/60
+    # 区域面积只描述可走范围，不能充当难度乘数。主量是必要输入调整的频率。
     weights=[event_weight(e) for e in confirmed]
+    effective_events=len(confirmed)
     raw=100*sum(weights)/seconds
     native=capture.get('native_collision_frames',0)
     assert native==result['collision_frames'],f'{key}: 原生和几何接触不一致'
@@ -79,38 +174,64 @@ def read_card(base,spec,include_events=False):
     feedback_error=np.linalg.norm(commands[:-1,5:7]-route[1:,1:3],axis=1)
     assert np.max(feedback_error,initial=0)<1e-4,f'{key}: 实际走位没有执行规划指令'
     moving=np.linalg.norm(commands[:,5:7]-commands[:,3:5],axis=1)>.01
-    classified=np.isin(commands[:,1],[1,2,3,4,5,6])
-    event_move=np.isin(commands[:,1],[1,3,4])
+    classified=np.isin(commands[:,1],[1,2,3,4,5,6,7])
+    event_move=np.isin(commands[:,1],[1,3,4,6,7])
     assert np.all(commands[event_move&moving,2]>=0),f'{key}: 移动事件丢失'
     with (folder/f'{key}.continuations.tsv').open() as stream:
         proofs=list(csv.DictReader(stream,delimiter='\t'))
+    masks={}
+    if any(int(p.get('component_mask',0)) for p in proofs):
+        masks=read_region_masks(folder/f'{key}.region_masks.bin.gz')
     certified=np.zeros(len(commands),dtype=bool)
+    proof_starts={int(p['tick']) for p in proofs}
     for proof in proofs:
-        begin=int(proof['tick']);end=min(len(commands),begin+3)
-        assert int(proof['validated_frames'])==int(proof['horizon'])==120
+        begin=int(proof['tick']);end=begin
+        while end<len(commands) and end<begin+12 and commands[end,1] in [6,7] and (end==begin or end not in proof_starts):
+            end+=1
+        assert int(proof['validated_frames'])==int(proof['horizon']) and int(proof['horizon'])>=end-begin
         point=commands[begin:end,5:7]
+        angle=float(proof.get('angle_radians',0));co,si=math.cos(angle),math.sin(angle)
+        point=np.column_stack((co*point[:,0]+si*point[:,1],-si*point[:,0]+co*point[:,1]))
         assert np.all((point[:,0]>=float(proof['left'])-.01)&(point[:,0]<=float(proof['right'])+.01))
         assert np.all((point[:,1]>=float(proof['bottom'])-.01)&(point[:,1]<=float(proof['top'])+.01))
+        if int(proof.get('component_mask',0)):
+            x0,y0,w,h,runs=masks[begin]
+            indices=np.floor((point[:,1]-y0)/.5+.5).astype(int)*w+np.floor((point[:,0]-x0)/.5+.5).astype(int)
+            run=np.searchsorted(runs[:,0],indices,side='right')-1
+            assert np.all(run>=0),f'{key}: 移动离开了原自由分量'
+            assert np.all(indices<runs[run,0]+runs[run,1]),f'{key}: 移动越过分量孔洞'
         certified[begin:end]=True
-    assert np.all(certified[commands[:,1]==6]),f'{key}: 区域内延续移动缺证书'
+    assert np.all(certified[np.isin(commands[:,1],[6,7])]),f'{key}: 最小移动规划缺证书'
     unclassified=int(np.count_nonzero(moving&~classified))
-    score_eligible=valid and unclassified==0
+    score_eligible=valid and unclassified==0 and capture['active']>0
     profile=np.zeros(result['frames'])
     for e,w in zip(confirmed,weights):profile[min(len(profile)-1,int(e['depart']))]+=w
     window=min(600,len(profile))
     cumulative=np.cumsum(np.r_[0.,profile])
     sums=(cumulative[window:]-cumulative[:-window])*100*60/window
-    row={**spec,'status':('valid' if score_eligible else 'movement_classification_pending') if valid else 'policy_failed','seconds':seconds,
+    status=('no_active_geometry' if capture['active']==0 else 'valid' if score_eligible else 'movement_classification_pending') if valid else 'policy_failed'
+    row={**spec,'status':status,'seconds':seconds,
          'geometry_route_valid':valid,'score_eligible':score_eligible,
          'unclassified_horizontal_moving_frames':unclassified,
          'moving_frames':int(np.count_nonzero(moving)),
          'command_feedback_error_max':float(np.max(feedback_error,initial=0)),
          'host_frames':result['frames'],'geometry_records':capture['records'],
+         'active_geometry_records':capture['active'],'capture_shapes':capture['shapes'],'lifecycle_end':capture['ended'],
          'source_ticks':capture['sourceTicks'],'seed':capture['seed']+spec['index']*7919,
-         'moves':len(events),'confirmed_switches':len(confirmed),
+         'moves':len(events),'executed_moves':sum(int(e['executed']) for e in events),
+         'confirmed_switches':len(confirmed),
+         'confirmed_input_adjustments':input_adjustments,
+         'region_identity_transitions':len(identity_transitions),
+         'unestablished_area_actions':sum(int(e.get('area_horizon',0))==1 for e in confirmed),
          'stream_selections':len(selections),'old_point_contacts':len(contacted),
          'old_point_diagnostic_load':100*sum(event_weight(e) for e in contacted)/seconds,
-         'score_kind':'confirmed_stationary_component_closures',
+         'score_kind':'causal_required_input_rate',
+         'effective_switch_hz':effective_events/seconds,
+         'old_component_viability_losses':sum(int(e['region_closure_tick'])>=0 for e in confirmed)
+             if any(e['area_diagnostics_collected'] for e in confirmed) else None,
+         'area_loss_fraction_mean':float(np.mean([e['area_loss_fraction'] for e in confirmed if e['area_loss_fraction'] is not None]))
+             if any(e['area_loss_fraction'] is not None for e in confirmed) else None,
+         'area_diagnostic_events':sum(e['area_loss_fraction'] is not None for e in confirmed),
          'region_window_complete_actions':sum(int(e['region_window_complete']) for e in events),
          'timing_right_censored_events':sum(e['delay_right_censored'] for e in contacted),
          'point_closures':sum(int(e['point_closure'])>=0 for e in confirmed),
@@ -119,9 +240,11 @@ def read_card(base,spec,include_events=False):
          'following_frames':result['following_frames'],'distance':result['distance'],
          'geometry_hit_frames':result['collision_frames'],'native_hit_frames':native,
          'late_notices':result['late_notices'],'score':raw if score_eligible else None,
+         'identity_boundary_notices':len(identity_notices),'identity_notices_without_physical_urgency':harmless_identity_notices,
          'player_death_frames':death_frames,'player_hit_state_frames':state_hit_frames,
          'observed_action_load':raw,'sustained_10s_p90':float(np.percentile(sums,90)) if valid else None,
-         'event_weight_mean':float(np.mean([event_weight(e) for e in confirmed])) if confirmed else None,
+         'event_weight_mean':sum(weights)/effective_events if effective_events else None,
+         'event_weight_mean_unweighted':float(np.mean([event_weight(e) for e in confirmed])) if confirmed else None,
          'refuge_width_median':float(np.median([float(e['actual_gap']) for e in confirmed])) if confirmed else None,
          'traversal_width_median':float(np.median([float(e['traversal_gap']) for e in confirmed])) if confirmed else None,
          'effective_width_median':float(np.median([min(float(e['actual_gap']),float(e['traversal_gap'])) for e in confirmed])) if confirmed else None,
@@ -129,80 +252,102 @@ def read_card(base,spec,include_events=False):
          'reading_median':float(np.median([float(e['U']) for e in confirmed])) if confirmed else None,
          'engine_displacements':int(np.sum(np.linalg.norm(np.diff(route[:,1:],axis=0),axis=1)>4.5001)),
          'capture_fingerprint':capture['fingerprint']}
-    if include_events:row['events']=events
+    if include_events:
+        row['events']=events
+        row['encounters']=confirmed
     return row
 
 
 def report(data,path):
-    valid=[r for r in data['rows'] if r['status']=='valid']
-    failed=[r for r in data['rows'] if r['status']!='valid']
-    text=['# 安全区换位：全目录原生运行结果','',
-          '本表以实际必须换位的频率为主量。旧版 F/O/K 密度压力分不再用于本表。',
-          '**当前策略尚未通过全部主参照，不能据此发布统一的人类难度排名。** 全目录执行用于查明新模型的有效范围和失败条目；没有用降低碰撞、反应或容错要求使结果通过。',
-          '这里的分数是本策略在本机体、种子和完整超时窗口下的动作负担，不是全角色的人类难度排名。',
-          '规划要求中心及周围八个±1坐标偏移均安全，并优先落在较宽区域内部；实际碰撞框不变。',
-          '策略一旦命中、失去站位容错或使用少于12帧的紧急反应，本表不给它一个“低难度分”；状态列保留失败事实。','',
-          f"目录 {len(data['rows'])} 条，完整运行 {len(data['rows'])} 条；零命中且满足反应约束 {len(valid)} 条，策略未解 {len(failed)} 条。",
-          '包含符卡、关底非符、道中Boss非符及alternate分支；排除道中杂兵和文花帖。','',
-          '分数定义和原生参照见[安全区方法说明](安全区换位方法与参照分析.md)。',
-          '“确认/动作”先列旧站位邻域被已见攻击侵入，或已观测闭合弹环经过该处、改变环内外身份的换位数，再列实际发起的动作数；预测错报不计分。逐卡数据另存中心点真实被侵入的次数和环壳确认标记。拟合环壳不当作真实碰撞。',
-          '“跟随”是同一持续通道的跟随规划所覆盖的帧数，不计作被迫切换；末段队列可能超出自然结卡时刻，不能直接当成精确的已执行移动时长。',
-          '“缝宽”取停留区较小横/竖截面宽度与整段移动可用路线束宽度的较小值，单位为游戏坐标；仅在发生换位时修饰分数。','']
+    rows=data['rows'];valid=[r for r in rows if r['score_eligible']];failed=[r for r in rows if not r['score_eligible']]
+    def number(value,digits=2):return '—' if value is None else f'{value:.{digits}f}'
+    def name(value):return value.replace('|','\\|')
+    def status(row):
+        return {'valid':'路线约束通过','policy_failed':'走法未通过',
+                'movement_classification_pending':'移动归类未完成','no_active_geometry':'无有效判定记录'}.get(row['status'],row['status'])
+    works={}
+    for row in rows:works.setdefault(row['level'],[]).append(row)
+    order=[level for level in [30,32,29,33] if level in works]+sorted(set(works)-{29,30,32,33})
     imported=sum(len(run['cards']) for run in data.get('adopted_runs',[]))
-    if imported:text.extend([f'其中{imported}项来自本版已自然结束的完整原生专项，余下{len(data["rows"])-imported}项追加运行。两部分使用相同采样/内核指纹、机体、种子基数和站位容错；专项中的策略失败同样全部纳入。源计划与逐文件SHA-256保存在全量JSON，不使用旧版固定自机几何，也不拼接未完成的半段轨迹。',''])
-    text.extend(['## 极限安定点的处理','',
-        '手长足长大人先前的板底路线只移动3坐标，最近离激光边缘0.05794坐标；整条路线向左或右偏移0.25，都会出现313个接触帧。该路线已废弃，不能用来证明通常躲法只需三次动作。',
-        '当前规划检查中心与周围八个±1坐标偏移，并在可达候选中优先选较宽的停留区域。1坐标是统一的操作容错条件，实际自机和攻击判定均未改动；不是按卡名指定走位。',
-        '0.5、1、2三档专项及修复前的失败记录见[安定点敏感性数据](tools/threat_v2/refuge_stable_point_audit_20261208.json)。最终修复区分闭合弹环内外的通道身份，并预测可见激光已经确定的一次反射；手长足长大人的三个完整独立种子均为16次换区，原生/几何碰撞、容错失效和紧急反应均为0，见[两波实战录像与走法验收](手长足长大人录像与走法修复.md)。',
-        '宽而稳定的普通安全区继续保留。规避的是依赖极限坐标的路线，不能把所有能长时间停留的区域都删除。',''])
-    checks=[3000021,3300003,3300024,3000005,3300015,2900105,2900117,3800053,3800047,
-            3700027,2900068,2900043,2900094,2900114,2900072]
-    text.extend(['## 重点复核','',
-                 '下面先给出此前指出异常的条目。没有命中不等于找到了最简走法；次数是这条实际路线的记录，不宣称是所有路线的理论最小值。',
-                 '如状态为策略未解，分数留空；不能用未解路线解释该卡比另一张容易或更难。','',
-                 '| 条目 | 确认/动作 | 次/秒 | 单次权重均值 | 跟随帧 | 有效缝宽 | 分数 | 状态 |',
-                 '| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |'])
-    for key in checks:
-        r=next((r for r in data['rows'] if r['key']==key),None)
-        if r is None:continue
-        width='—' if r['effective_width_median'] is None else f"{r['effective_width_median']:.2f}"
-        score='—' if r['score'] is None else f"{r['score']:.2f}"
-        weight='—' if r['event_weight_mean'] is None else f"{r['event_weight_mean']:.2f}"
-        text.append(f"| {r['name']} | {r['confirmed_switches']}/{r['moves']} | {r['switch_hz']:.3f} | {weight} | {r['following_frames']} | {width} | {score} | {'有效' if r['status']=='valid' else '策略未解'} |")
-    selected={r['key']:r for r in data['rows']}
+    text=['# 四作符卡与非符：完整运行报告' if set(works)=={29,30,32,33} else '# 符卡与非符：完整运行报告','',
+          f"实际练习目录 {data['expected']} 条，已从 init 运行至自然结卡 {data['completed']} 条；缺失 {len(data['missing_keys'])} 条、重复 {len(data['duplicate_keys'])} 条。",
+          f'路线约束通过 {len(valid)} 条，未取得可用分数 {len(failed)} 条。失败项仍完整运行并列入本报告，分数以“—”表示。',
+          '范围含关底符卡、关底非符、道中 Boss 非符及实际目录中的 alternate 条目；排除杂兵道中和文花帖。','',
+          '**这是当前算法的全目录诊断结果，难度参照尚未验收通过。分数表示本策略的操作负担，不作为已经校准的人类难度排名。**','',
+          '## 覆盖与采样核对','',
+          '| 作品 | 目录/完成 | 路线约束通过 | 未评分 | 宿主帧总数 | 几何记录总数 |',
+          '| --- | ---: | ---: | ---: | ---: | ---: |']
+    for level in order:
+        group=works[level];good=sum(r['score_eligible'] for r in group)
+        text.append(f"| {name(group[0]['work'])} | {len(group)}/{len(group)} | {good} | {len(group)-good} | {sum(r['host_frames'] for r in group):,} | {sum(r['geometry_records'] for r in group):,} |")
+    text.extend(['',
+        '每条核对自然结束、无未适配几何、连续宿主帧、记录总数、实际指令与下一帧坐标反馈、原生/几何接触的逐帧时刻，以及区域内移动的掩码证书。原生碰撞与几何记录不一致时停止采样，不补默认半径或缺失帧。',
+        '运行均为无头模式，逐卡核对开始和结束时窗口不可见、未获焦点。判定以 float64 实时传入内核；保存完整逐帧状态、指令、自机轨迹、事件和关键帧快照。在线模式不落盘全时段的逐弹坐标，快照不能冒充完整弹体轨迹。',
+        f'本轮新执行 {len(rows)-imported} 条；另有 {imported} 条来自刚完成的同版本完整样例。复用条目逐文件保留哈希，源码、内核、种子、起点和策略一致；不拼接半段路线。','',
+        '## 计分与判定','',
+        '安全区按真实攻击覆盖更新，可缩小、分裂或恢复。区域其他部分被占而原走法仍安全时，不产生一次避弹。拟合环形轮廓只辅助跟随，不把弹粒之间的真实空隙补成实心墙。面积损失不参与乘分。',
+        '必要操作以继续原走法后来确实接触已见真实攻击为证据；原走法包括原地站立和已经选定的移动路线，必要停步也记录。同一弹体一次经过产生的重规划分段合并。环形身份变化与真实攻击分别核对。',
+        '`T = 100 × 必要操作频率 × 平均单次修饰量`；单次修饰量为 `R(1+P+C)`，其中 `R=1+min(U/28,3)`，U 来自自机附近的速度角散布，P 取实际通行宽度，C 取实际反应及提前/延迟窗口。没有发射源散布项或安全区面积乘数。',
+        '规划参数：预测 120 帧、反应 12 帧、每 3 帧重验；低速 2、高速 4.5 游戏坐标/帧。测试宿主为点判定，自机周围八个 ±1 坐标偏移另作操作容错检查；实际原生接触和容错失效分开统计。静态落点在可行出发窗口内尽量保留 3 帧迟按余量，避免固定提前 36 帧移动。',
+        '确认存在原生命中、容错失效、反应不足、死亡/受击状态或未归类移动时，不给本条路线有效分数。普通宽安全区保留；连续跟随单列，不能把每一帧位置变化算作一次新避弹。',
+        '完整方法见[安全区方法说明](安全区换位方法与参照分析.md)。面积/可达性旧事件诊断默认未采集，相应统计为 null，不解释为面积没有变化。','',
+        '## 九张参照','',
+        '| 条目 | 必要操作 | 次/秒 | 平均修饰量 | 执行事件 | 分数 | 路线检查 |',
+        '| --- | ---: | ---: | ---: | ---: | ---: | --- |'])
+    keys=[3300003,3000005,3300013,3000021,3300024,3300015,2900043,3300001,2900048]
+    selected={r['key']:r for r in rows}
+    for key in keys:
+        if key not in selected:continue
+        r=selected[key]
+        text.append(f"| {name(r['name'])} | {r['confirmed_switches']} | {r['switch_hz']:.3f} | {number(r['event_weight_mean'])} | {r['executed_moves']} | {number(r['score'])} | {status(r)} |")
     if all(k in selected for k in [3000005,3300003]):
         red,nitori=selected[3000005],selected[3300003]
         if red['score'] is not None and nitori['score'] is not None and red['score']<nitori['score']:
-            text.extend(['',
-                f"本实验仍把红色幻想乡排在荷取一非之下：前者频率 {red['switch_hz']:.3f}、单次权重 {red['event_weight_mean']:.2f}，后者频率 {nitori['switch_hz']:.3f}、单次权重 {nitori['event_weight_mean']:.2f}。这是公式 `100×频率×平均单次权重` 的直接结果，不能宣布人类体感排序已经校准。",
-                '这套点判定宿主、单种子和局部走位策略尚未覆盖手操精度、记忆路线与所有持续区域的识别。表中的“有效”只证明本条路线通过了明确的碰撞和反应约束；不证明它是最简路线，也不证明分数能代替真人通关难度。'])
-    text.extend(['','![四张主参照的实际自机坐标与确认换位时刻](tools/threat_v2/figures/refuge_reference_timeline.png)','',
-                 '图中曲线是自机的游戏坐标，不是子弹轨迹。红色竖线表示确认过的离开时刻；浅灰竖线为未确认动作。',
-                 '全体结果也保留未确认动作数，便于发现局部预测造成的多余走位。',''])
-    works={}
-    for r in data['rows']:works.setdefault(r['work'],[]).append(r)
-    for work,rows in works.items():
-        text.extend([f'## {work}','',
-                     '| 键 | 条目 | 秒 | 确认/动作 | 次/秒 | 跟随帧 | 缝宽中位数 | 分数 | 原生/几何命中帧 | 状态 |',
-                     '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |'])
-        for r in rows:
-            width='—' if r['effective_width_median'] is None else f"{r['effective_width_median']:.2f}"
-            score='—' if r['score'] is None else f"{r['score']:.2f}"
-            status='有效' if r['status']=='valid' else f"策略未解；紧急反应 {r['late_notices']} 次，容错失效 {r['margin_violation_frames']} 帧，死亡/受击状态 {r['player_death_frames']}/{r['player_hit_state_frames']} 帧"
-            name=r['name'].replace('|','\\|')
-            text.append(f"| {r['key']} | {name} | {r['seconds']:.2f} | {r['confirmed_switches']}/{r['moves']} | {r['switch_hz']:.3f} | {r['following_frames']} | {width} | {score} | {r['native_hit_frames']}/{r['geometry_hit_frames']} | {status} |")
-        text.append('')
-    path.write_text('\n'.join(text)+'\n')
+            text.extend(['',f"本轮红色幻想乡为 {red['score']:.2f}，荷取一非为 {nitori['score']:.2f}，仍与给定的体感参照不符。该偏差保留在结果中，没有通过调系数改写排序。路线约束通过不表示难度模型通过。"])
+    text.extend(['',
+        '![四张参照的实际自机坐标](tools/threat_v2/figures/refuge_reference_timeline.png)','',
+        '![其余五张参照的实际自机坐标](tools/threat_v2/figures/refuge_additional_reference_timeline.png)','',
+        '曲线为实际 x(t)、y(t)。红线为已执行且继续原走法后来会遇险的必要操作，灰线为其他已执行事件；不表示整片安全区关闭。','',
+        '## 未取得有效分数的条目',''])
+    if not failed:text.append('本轮全部路线均满足已声明的物理、反应和归类约束。')
+    else:
+        text.extend(['| 键 | 条目 | 原生/几何接触帧 | 容错失效帧 | 反应不足次数 | 状态 |',
+                     '| --- | --- | ---: | ---: | ---: | --- |'])
+        for r in failed:
+            text.append(f"| {r['key']} | {name(r['name'])} | {r['native_hit_frames']}/{r['geometry_hit_frames']} | {r['margin_violation_frames']} | {r['late_notices']} | {status(r)} |")
+    for level in order:
+        group=works[level]
+        text.extend(['',f"## {group[0]['work']}",'',
+            '| 键 | 条目 | 秒 | 必要操作/执行事件 | 次/秒 | 跟随帧 | 有效缝宽 | 分数 | 命中/容错/反应 | 状态 |',
+            '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |'])
+        for r in group:
+            text.append(f"| {r['key']} | {name(r['name'])} | {r['seconds']:.2f} | {r['confirmed_switches']}/{r['executed_moves']} | {r['switch_hz']:.3f} | {r['following_frames']} | {number(r['effective_width_median'])} | {number(r['score'])} | {r['native_hit_frames']}/{r['margin_violation_frames']}/{r['late_notices']} | {status(r)} |")
+    text.extend(['','## 数据与复现','',
+        f"逐卡数据：[{Path(data['data_path']).name}]({data['data_path']})。其中包括全部 383 条清单、缺失/重复检查、策略失败、原始计数、版本指纹与执行批次。" if len(rows)==383 else
+        f"逐卡数据：[{Path(data['data_path']).name}]({data['data_path']})。",'',
+        f"种子基数 `{data['seed_base']}`，每卡实际种子为基数加 `index×7919`；本轮每卡一个种子。",'',
+        f"采样/内核指纹：`{data['fingerprint']}`。",'',
+        '可复现命令和技术验收入口见[工具说明](tools/threat_v2/README.zh-CN.md)。全量执行与难度参照验收分别记录；后者未通过不能标成已通过。',''])
+    path.write_text('\n'.join(text))
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run-dir',type=Path,required=True)
-    parser.add_argument('--out',type=Path,default=HERE/'refuge_all_20261208.json')
+    parser.add_argument('--out',type=Path,default=HERE/'refuge_four_20261208.json')
+    parser.add_argument('--report',type=Path,default=HERE.parents[1]/'安全区换位全目录报告.md')
     args=parser.parse_args()
     plan=json.loads((args.run_dir/'plan.json').read_text())
-    rows=[read_card(args.run_dir,r,r['key'] in {3000021,3300003,3300024,3000005}) for r in plan['cards']]
+    expected_keys=[r['key'] for r in plan['cards']]
+    assert len(set(expected_keys))==len(expected_keys),'运行清单中条目重复'
+    references={3300003,3000005,3300013,3000021,3300024,3300015,2900043,3300001,2900048}
+    rows=[read_card(args.run_dir,r,r['key'] in references) for r in plan['cards']]
     assert all(r['capture_fingerprint']==plan['fingerprint'] for r in rows),'同一报告混入不同源码采样'
+    missing=sorted(set(expected_keys)-{r['key'] for r in rows});assert not missing,missing
+    for spec in plan['cards']:
+        capture=json.loads((args.run_dir/str(spec['level'])/'bossrush/User'/f"{spec['key']}.capture.json").read_text())
+        for field in ['window_state','final_window_state']:
+            state=capture[field];assert state['visible'] is False and state['focused'] is False and state['activation_policy']==2
     by_key={key:b['id'] for b in plan.get('batches',[]) for key in b['keys']}
     for row in rows:row['execution_batch']=by_key.get(row['key'])
     for imported in plan.get('adopted_runs',[]):
@@ -210,7 +355,12 @@ def main():
         for row in rows:
             if row['key'] in keys:row['execution_batch']='complete-native-validation';row['source_run']=imported['source_run']
     assert plan['position_margin']==PARAMETERS['position_margin']
-    data={'method':'refuge-online-3','parameters':PARAMETERS,'score_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'expected':len(plan['cards']),
+    data={'method':'causal_required_input_rate','parameters':PARAMETERS,'score_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'expected':len(plan['cards']),
+          'expected_keys':expected_keys,'completed_keys':[r['key'] for r in rows],'missing_keys':missing,'duplicate_keys':[],
+          'seed_base':plan['seed_base'],'diagnostic':plan.get('diagnostic',False),'validation':plan.get('validation'),
+          'coverage_verified':True,'native_geometry_agreement_verified':True,'headless_verified':True,
+          'all_routes_valid':all(r['score_eligible'] for r in rows),'difficulty_acceptance_passed':False,
+          'data_path':str(args.out.resolve().relative_to(HERE.parents[1])),
           'completed':len(rows),'run_dir':str(args.run_dir.resolve()),'fingerprint':plan['fingerprint'],
           'batch_size':plan.get('batch_size',0),'runner_sha256':plan.get('runner_sha256'),
           'execution_attempts':plan.get('execution_attempts',[]),'resumed_current_run':plan.get('resumed_current_run',False),
@@ -219,7 +369,7 @@ def main():
           'execution_batches':plan.get('batches',[]),
           'rows':rows}
     args.out.write_text(json.dumps(data,ensure_ascii=False,indent=2,allow_nan=False)+'\n')
-    report(data,HERE.parents[1]/'安全区换位全目录报告.md')
+    report(data,args.report)
     print('完整汇总',len(rows),'策略未解',sum(r['status']!='valid' for r in rows))
 
 

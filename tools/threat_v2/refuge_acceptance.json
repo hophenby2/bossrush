@@ -1,5 +1,5 @@
 {
-  "model": "persistent_control_tube",
+  "model": "causal_required_input_rate",
   "scope": "nine reference boss attacks; no card-name branches or score coefficient fitting",
   "technical": {
     "seeds_per_card": 3,
@@ -25,17 +25,21 @@
     "nitori_median_relative_to_scarlet_max": 0.2,
     "rainbow_median_relative_to_scarlet_max": 0.5,
     "hands_median_relative_to_scarlet_max": 0.6,
-    "scarlet_typhoon_median_ratio_range": [0.5, 2],
+    "scarlet_typhoon_median_ratio_range": [
+      0.5,
+      2
+    ],
     "mokou_and_shintoku_above_nitori_and_rainbow": true,
     "musou_three_seed_final_abs_x_min": 120,
     "honest_max_y": -100
   },
-  "frozen_score": "100 * confirmed_changes_per_second * mean(R * (1 + P + C)); R = 1 + min(U/28, 3); U is local velocity angular spread",
+  "frozen_score": "100 * sum(R * (1+P+C)) / seconds over executed required input changes confirmed against the old chosen route; area changes are diagnostics only; R/P/C coefficients unchanged",
   "counterexamples": [
     "stationary parallel corridor: zero forced changes, independent of along-wall bullet speed",
     "coherently translating corridor: follow without repeated changes",
     "isolated transverse intruder: one real change, not erased by arbitrary free-space reachability",
     "horizontal fallback: every executed move has a recorded command and event or continuation certificate",
     "a three-speed aimed volley is not automatically a persistent corridor"
-  ]
+  ],
+  "method_revision_reason": "User corrected that intrusion shrinks an area instead of necessarily threatening the player. Geometry updates do not generate actions or scores. Area loss is not a difficulty multiplier. While moving, compare with the already chosen old route; continue it through reaction latency and count an actually required stop or turn."
 }

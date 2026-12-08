@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from run_refuge import final_batch_complete,adopt_complete_run
+from run_refuge import final_batch_complete,adopt_complete_run,require_validation
 
 
 class ResumeTests(unittest.TestCase):
@@ -23,8 +23,9 @@ class ResumeTests(unittest.TestCase):
         (self.folder/f'{key}.capture.json').write_text(json.dumps(meta))
         (self.folder/f'{key}.refuge.json').write_text(json.dumps(result))
         (self.folder/f'{key}.hits.tsv').write_text('frame\tobject_id\n')
-        for suffix in ['route.tsv','events.tsv']:(self.folder/f'{key}.{suffix}').write_text('header\n')
+        for suffix in ['route.tsv','events.tsv','commands.tsv','continuations.tsv','identity.tsv']:(self.folder/f'{key}.{suffix}').write_text('header\n')
         with gzip.open(self.folder/f'{key}.frames.f32.gz','wb') as f:f.write(bytes(96))
+        with gzip.open(self.folder/f'{key}.region_masks.bin.gz','wb') as f:f.write(b'RFGMASK1')
 
     def check(self,fingerprint='current',seed=17):
         return final_batch_complete(self.root,self.batch,fingerprint,seed,1)
@@ -47,6 +48,11 @@ class ResumeTests(unittest.TestCase):
     def test_truncated_state_file_is_rejected(self):
         for key in self.batch['keys']:self.write_card(key)
         with gzip.open(self.folder/'3300001.frames.f32.gz','wb') as f:f.write(bytes(48))
+        with self.assertRaises(AssertionError):self.check()
+
+    def test_truncated_region_mask_is_rejected(self):
+        for key in self.batch['keys']:self.write_card(key)
+        with gzip.open(self.folder/'3300001.region_masks.bin.gz','wb') as f:f.write(b'RFGMASK1'+b'x')
         with self.assertRaises(AssertionError):self.check()
 
     def test_resume_rejects_different_initial_area(self):
@@ -86,6 +92,16 @@ class ResumeTests(unittest.TestCase):
         expected,destination=self.prepare_adoption()
         with self.assertRaises(AssertionError):
             adopt_complete_run(self.root,destination,expected,'current',17,1,[168,-176])
+
+    def test_diagnostic_requires_current_technical_validation_without_claiming_ranking(self):
+        gate={'kernel_sha256':'kernel','source_fingerprint':'source','sampling_passed':True,
+              'technical_passed':True,'geometry_oracle_points':650480,'passed':False,
+              'sample_reference_passed':False,'audited_levels':[29,30,33]}
+        require_validation(gate,'source:kernel',[29,30,32,33],diagnostic=True)
+        with self.assertRaises(AssertionError):require_validation(gate,'source:kernel',[29,30,32,33])
+        with self.assertRaises(AssertionError):require_validation(gate,'old:kernel',[29],diagnostic=True)
+        with self.assertRaises(AssertionError):require_validation({**gate,'technical_passed':False},'source:kernel',[29],diagnostic=True)
+        with self.assertRaises(AssertionError):require_validation({**gate,'geometry_oracle_points':1},'source:kernel',[29],diagnostic=True)
 
 
 if __name__=='__main__':unittest.main()

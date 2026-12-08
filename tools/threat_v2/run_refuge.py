@@ -33,6 +33,19 @@ def build(folder):
     return library
 
 
+def require_validation(gate,fingerprint,scope,diagnostic=False):
+    source,kernel=fingerprint.rsplit(':',1)
+    assert gate['kernel_sha256']==kernel,'先验证本版内核再全目录运行'
+    assert gate['source_fingerprint']==source,'原生采样源码变化，需重新验收'
+    if diagnostic:
+        assert gate.get('sampling_passed') and gate.get('technical_passed'),'本版采样和物理约束技术核验尚未通过'
+        assert gate.get('geometry_oracle_points',0)>=650480,'缺少正式判定逐点对照'
+    else:
+        assert gate['passed'] and gate.get('sample_reference_passed'),'安全区难度参照验证尚未通过'
+        assert set(scope)<=set(gate.get('audited_levels',[])),'指定作品未通过本版专项验收'
+        assert len({r['seed'] for r in gate.get('hands_normal_route_validation',[])})>=3,'先完成三个种子的正常通道验收'
+
+
 def final_batch_complete(folder,batch,fingerprint,seed,margin,start_area=None,target_policy=None):
     """同一运行恢复时，只跳过已经完整迁入汇总目录且仍通过审计的整批。"""
     target=folder/str(batch['level'])/'bossrush/User'
@@ -50,7 +63,9 @@ def final_batch_complete(folder,batch,fingerprint,seed,margin,start_area=None,ta
         lines=(target/f'{key}.hits.tsv').read_text().splitlines()
         assert meta.get('native_collision_ticks',[])==[int(line.split()[0]) for line in lines[1:] if line.strip()]
         with gzip.open(target/f'{key}.frames.f32.gz','rb') as stream:assert len(stream.read())==result['frames']*48
-        for suffix in ['route.tsv','events.tsv']:assert (target/f'{key}.{suffix}').exists()
+        for suffix in ['route.tsv','events.tsv','commands.tsv','continuations.tsv','region_masks.bin.gz','identity.tsv']:assert (target/f'{key}.{suffix}').exists()
+        from score_refuge import read_region_masks
+        read_region_masks(target/f'{key}.region_masks.bin.gz')
     return True
 
 
@@ -74,7 +89,9 @@ def adopt_complete_run(source,destination,expected,fingerprint,seed,margin,start
         lines=(src/f'{key}.hits.tsv').read_text().splitlines()
         assert meta.get('native_collision_ticks',[])==[int(line.split()[0]) for line in lines[1:] if line.strip()]
         with gzip.open(src/f'{key}.frames.f32.gz','rb') as stream:assert len(stream.read())==result['frames']*48
-        for suffix in ['route.tsv','events.tsv']:assert (src/f'{key}.{suffix}').exists()
+        for suffix in ['route.tsv','events.tsv','commands.tsv','continuations.tsv','region_masks.bin.gz','identity.tsv']:assert (src/f'{key}.{suffix}').exists()
+        from score_refuge import read_region_masks
+        read_region_masks(src/f'{key}.region_masks.bin.gz')
         dst.mkdir(parents=True,exist_ok=True);hashes={}
         for path in sorted(src.glob(f'{key}.*'),key=lambda p:p.name.endswith('.capture.json')):
             digest=hashlib.sha256(path.read_bytes()).hexdigest();target=dst/path.name
@@ -120,6 +137,8 @@ def main():
     parser.add_argument('--target-policy',choices=['nearest','reserve'],default='reserve',help='同档寿命候选按最近距离或持久通道宽度择位')
     parser.add_argument('--batch-size',type=int,default=0,help='每个独立进程的条目上限；0表示每作品一个进程')
     parser.add_argument('--adopt-native-run',action='append',type=Path,help='纳入同版、同种子、完整结束且判定一致的专项观测；保留源文件哈希')
+    parser.add_argument('--diagnostic',action='store_true',help='技术核验后执行全目录诊断，保留策略失败；不将其宣称为难度排序验收通过')
+    parser.add_argument('--validation',type=Path,default=HERE/'refuge_validation.json')
     args = parser.parse_args()
     start_area=list(map(float,args.start_area.split(',')))
     assert len(start_area)==2 and -184<=start_area[0]<=184 and -208<=start_area[1]<=192
@@ -137,17 +156,18 @@ def main():
     verify_app()
     fingerprint = source_fingerprint() + ':' + hashlib.sha256((HERE / 'refuge_kernel.cpp').read_bytes()).hexdigest()
     rows = selected()
+    validation=None
     if args.keys:
         keys = set(map(int, args.keys.split(',')))
         rows = [r for r in rows if r['key'] in keys]
         assert {r['key'] for r in rows} == keys
     else:
-        gate = json.loads((HERE / 'refuge_validation.json').read_text())
-        assert gate['kernel_sha256'] == hashlib.sha256((HERE / 'refuge_kernel.cpp').read_bytes()).hexdigest(), '先验证本版内核再全目录运行'
-        assert gate['source_fingerprint'] == source_fingerprint(), '原生采样源码变化，需重新验收'
-        assert gate['passed'], '安全区验证尚未通过'
-        assert set(scope)<=set(gate.get('audited_levels',[])),'指定作品未通过本版专项验收'
-        assert len({r['seed'] for r in gate.get('hands_normal_route_validation',[])})>=3, '先完成手长足长大人三个种子的正常通道验收'
+        gate = json.loads(args.validation.read_text())
+        require_validation(gate,fingerprint,scope,args.diagnostic)
+        validation={'path':str(args.validation.resolve()),'sha256':hashlib.sha256(args.validation.read_bytes()).hexdigest(),
+                    'mode':gate.get('validation_mode','difficulty_reference'),'technical_passed':gate.get('technical_passed',False),
+                    'difficulty_acceptance_passed':bool(gate.get('sample_reference_passed')),
+                    'reference_levels':gate.get('audited_levels',[])}
         rows = discover(folder, fingerprint,scope)
     previous_path=folder/'plan.json';previous=json.loads(previous_path.read_text()) if previous_path.exists() else None
     adopt_paths=args.adopt_native_run or [Path(p['source_run']) for p in (previous or {}).get('adopted_runs',[])]
@@ -165,7 +185,7 @@ def main():
             batch_id=f'{level}_{begin:04d}'
             base=folder/'batches'/batch_id if args.batch_size else folder
             batches.append({'id':batch_id,'level':level,'keys':keys[begin:begin+size],'base':str(base)})
-    plan = {'fingerprint': fingerprint, 'method': 'refuge-online-3', 'cards': rows,'position_margin':args.position_margin,'seed_base':args.seed_base,
+    plan = {'fingerprint': fingerprint, 'method': 'refuge-online-4', 'cards': rows,'position_margin':args.position_margin,'seed_base':args.seed_base,
             'runner_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             'batch_size':args.batch_size,'batches':batches,
             'excluded': 'role=road及文花帖', 'raw_capture_reused': bool(adopted),'adopted_runs':adopted,
@@ -173,6 +193,7 @@ def main():
             'start_area':start_area,
             'target_policy':args.target_policy,
             'levels':sorted({r['level'] for r in rows}),
+            'diagnostic':args.diagnostic,'validation':validation,
             'platform': 'macOS arm64 原生调度，真实站位反馈，关闭受击后消弹'}
     attempts=[]
     if previous is not None:
@@ -181,6 +202,7 @@ def main():
         assert previous.get('adopted_runs',[])==adopted,'恢复运行的专项来源不同'
         assert previous.get('start_area',[0,-176])==start_area,'恢复运行的初始择位不同'
         assert previous.get('target_policy','nearest')==args.target_policy,'恢复运行的择位策略不同'
+        assert previous.get('diagnostic',False)==args.diagnostic,'恢复运行的诊断模式不同'
         attempts=previous.get('execution_attempts',[{'runner_sha256':previous['runner_sha256'],
                      'scheduled_batch_ids':[b['id'] for b in previous['batches']]}])
     completed_batches=[b for b in batches if args.batch_size and final_batch_complete(folder,b,fingerprint,args.seed_base,args.position_margin,start_area,args.target_policy)]
