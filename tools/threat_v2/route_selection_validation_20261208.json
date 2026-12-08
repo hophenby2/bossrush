@@ -1,0 +1,333 @@
+{
+  "kind": "route_regression_not_difficulty_validation",
+  "musou_before": {
+    "run_dir": "/tmp/bossrush-refuge-v29-20261208-musou-center",
+    "key": 3300015,
+    "seed_base": 20260916,
+    "actual_seed": 20379701,
+    "fingerprint": "a8b2801c5b523cdf22c36eeb1ac96d4c98c41e1f4c3937c674006002706fb70f:9cdbc615e57d8d19f8e10a4cad2003e3dd2a11a1bc1f32de204c311da49e9440",
+    "seconds": 18.05,
+    "frames": 1083,
+    "events": 8,
+    "collision_frames": 0,
+    "margin_violation_frames": 0,
+    "late_notices": 0,
+    "decisions": 326,
+    "following_frames": 0,
+    "distance": 77.5942,
+    "position_margin": 1,
+    "setup_goal": [
+      0,
+      -176
+    ],
+    "setup_frames": 0,
+    "setup_complete": 1,
+    "setup_abandoned": 0,
+    "x_range": [
+      0.0,
+      32.5
+    ],
+    "y_range": [
+      -178.0,
+      -162.5
+    ],
+    "final_position": [
+      32.5,
+      -174.0
+    ],
+    "route_sha256": "73d9ba65b22a55c456ceb4e49cb0624dc51cbc47949a2571edeff4dfd0365093"
+  },
+  "musou_after": [
+    {
+      "run_dir": "/tmp/bossrush-refuge-v35-20261208-samples9",
+      "key": 3300015,
+      "seed_base": 20260916,
+      "actual_seed": 20379701,
+      "fingerprint": "a8b2801c5b523cdf22c36eeb1ac96d4c98c41e1f4c3937c674006002706fb70f:22351b4f2f1c24f68a532d9e53d826a444e243e2d117964cce4ba82414fcc202",
+      "seconds": 18.05,
+      "frames": 1083,
+      "events": 5,
+      "collision_frames": 0,
+      "margin_violation_frames": 0,
+      "late_notices": 0,
+      "decisions": 352,
+      "following_frames": 0,
+      "distance": 196.5,
+      "position_margin": 1,
+      "setup_goal": [
+        0,
+        -176
+      ],
+      "setup_frames": 0,
+      "setup_complete": 1,
+      "setup_abandoned": 0,
+      "horizontal_fallback_frames": 0,
+      "horizontal_fallback_moving_frames": 0,
+      "target_policy": "reserve",
+      "x_range": [
+        -184.0,
+        0.0
+      ],
+      "y_range": [
+        -176.0,
+        -176.0
+      ],
+      "final_position": [
+        -175.5,
+        -176.0
+      ],
+      "route_sha256": "23538b0792d267c7693fd2b036faa9f23fb30b3011be8c56020ca3eba7d32bec",
+      "entry_flow_sha256": "1d54d9bcc17ee4685942f6c6eb0bb9d2883cc433fcdd76bf349b087295179849"
+    },
+    {
+      "run_dir": "/tmp/bossrush-refuge-v35-20261208-musou11111",
+      "key": 3300015,
+      "seed_base": 11111,
+      "actual_seed": 129896,
+      "fingerprint": "a8b2801c5b523cdf22c36eeb1ac96d4c98c41e1f4c3937c674006002706fb70f:22351b4f2f1c24f68a532d9e53d826a444e243e2d117964cce4ba82414fcc202",
+      "seconds": 18.05,
+      "frames": 1083,
+      "events": 5,
+      "collision_frames": 0,
+      "margin_violation_frames": 0,
+      "late_notices": 0,
+      "decisions": 343,
+      "following_frames": 0,
+      "distance": 223.607,
+      "position_margin": 1,
+      "setup_goal": [
+        0,
+        -176
+      ],
+      "setup_frames": 0,
+      "setup_complete": 1,
+      "setup_abandoned": 0,
+      "horizontal_fallback_frames": 3,
+      "horizontal_fallback_moving_frames": 0,
+      "target_policy": "reserve",
+      "x_range": [
+        -184.0,
+        0.0
+      ],
+      "y_range": [
+        -176.0,
+        -168.5
+      ],
+      "final_position": [
+        -161.5,
+        -168.5
+      ],
+      "route_sha256": "27ae18122643f31be32fe39322dec3c42048f49ef3f06b4a7fc351dc7783cb59",
+      "entry_flow_sha256": "c7ec699d60cb6790cbe0eff6953f8fc290222ba26ff123a8dee94143cabf90f9"
+    },
+    {
+      "run_dir": "/tmp/bossrush-refuge-v35-20261208-musou424242",
+      "key": 3300015,
+      "seed_base": 424242,
+      "actual_seed": 543027,
+      "fingerprint": "a8b2801c5b523cdf22c36eeb1ac96d4c98c41e1f4c3937c674006002706fb70f:22351b4f2f1c24f68a532d9e53d826a444e243e2d117964cce4ba82414fcc202",
+      "seconds": 18.05,
+      "frames": 1083,
+      "events": 7,
+      "collision_frames": 0,
+      "margin_violation_frames": 0,
+      "late_notices": 0,
+      "decisions": 345,
+      "following_frames": 0,
+      "distance": 217.536,
+      "position_margin": 1,
+      "setup_goal": [
+        0,
+        -176
+      ],
+      "setup_frames": 0,
+      "setup_complete": 1,
+      "setup_abandoned": 0,
+      "horizontal_fallback_frames": 6,
+      "horizontal_fallback_moving_frames": 0,
+      "target_policy": "reserve",
+      "x_range": [
+        -178.5,
+        0.0
+      ],
+      "y_range": [
+        -180.0,
+        -176.0
+      ],
+      "final_position": [
+        -164.5,
+        -180.0
+      ],
+      "route_sha256": "8e0b01c05febc06c265aae5ccbc60c1b09a3284ded840b290c281217d810b9c3",
+      "entry_flow_sha256": "e5e58bac4afd8d0f58e4f258e0cf8be18c5e176ade52af432b73e5fbf55e5166"
+    }
+  ],
+  "honest_before": {
+    "run_dir": "/tmp/bossrush-refuge-v27-20261208-samples9",
+    "key": 2900043,
+    "seed_base": 20260916,
+    "actual_seed": 20601433,
+    "fingerprint": "38c93a55c34026e8c46af1118cd854a5572e7bf584207596665e27f5fb32beaf:519c1af7f50a8ba41774539d331a0125fb6ef7eeb8d36cc97c82993e79ed12c9",
+    "seconds": 70.05,
+    "frames": 4203,
+    "events": 133,
+    "collision_frames": 63,
+    "margin_violation_frames": 122,
+    "late_notices": 52,
+    "decisions": 639,
+    "following_frames": 180,
+    "distance": 6702.96,
+    "position_margin": 1,
+    "x_range": [
+      -180.5,
+      184.0
+    ],
+    "y_range": [
+      -184.0,
+      192.0
+    ],
+    "final_position": [
+      -127.5,
+      126.5
+    ],
+    "route_sha256": "fc33d083eea616444810503458b6195cee7c07b36002821d3f4c8b125e03c919"
+  },
+  "honest_after": [
+    {
+      "run_dir": "/tmp/bossrush-refuge-v28-20261208-honest",
+      "key": 2900043,
+      "seed_base": 20260916,
+      "actual_seed": 20601433,
+      "fingerprint": "a8b2801c5b523cdf22c36eeb1ac96d4c98c41e1f4c3937c674006002706fb70f:a23efd5e54ef1ffa2b66cbd2f66b2b32ea58fa22518264bc5081b04bc4f03e45",
+      "seconds": 70.05,
+      "frames": 4203,
+      "events": 31,
+      "collision_frames": 0,
+      "margin_violation_frames": 0,
+      "late_notices": 0,
+      "decisions": 1172,
+      "following_frames": 420,
+      "distance": 326.266,
+      "position_margin": 1,
+      "x_range": [
+        -33.228126525878906,
+        18.095684051513672
+      ],
+      "y_range": [
+        -208.0,
+        -175.807861328125
+      ],
+      "final_position": [
+        -20.686115264892578,
+        -202.13624572753906
+      ],
+      "route_sha256": "2970074ac0139575a8b046f3ffbc15863399e57f59bf43923b218e93363dbb4f"
+    },
+    {
+      "run_dir": "/tmp/bossrush-refuge-v28-20261208-honest-seed11111",
+      "key": 2900043,
+      "seed_base": 11111,
+      "actual_seed": 351628,
+      "fingerprint": "a8b2801c5b523cdf22c36eeb1ac96d4c98c41e1f4c3937c674006002706fb70f:a23efd5e54ef1ffa2b66cbd2f66b2b32ea58fa22518264bc5081b04bc4f03e45",
+      "seconds": 70.05,
+      "frames": 4203,
+      "events": 31,
+      "collision_frames": 0,
+      "margin_violation_frames": 0,
+      "late_notices": 0,
+      "decisions": 1172,
+      "following_frames": 420,
+      "distance": 326.266,
+      "position_margin": 1,
+      "x_range": [
+        -33.228126525878906,
+        18.095684051513672
+      ],
+      "y_range": [
+        -208.0,
+        -175.807861328125
+      ],
+      "final_position": [
+        -20.686115264892578,
+        -202.13624572753906
+      ],
+      "route_sha256": "2970074ac0139575a8b046f3ffbc15863399e57f59bf43923b218e93363dbb4f"
+    },
+    {
+      "run_dir": "/tmp/bossrush-refuge-v28-20261208-honest-seed424242",
+      "key": 2900043,
+      "seed_base": 424242,
+      "actual_seed": 764759,
+      "fingerprint": "a8b2801c5b523cdf22c36eeb1ac96d4c98c41e1f4c3937c674006002706fb70f:a23efd5e54ef1ffa2b66cbd2f66b2b32ea58fa22518264bc5081b04bc4f03e45",
+      "seconds": 70.05,
+      "frames": 4203,
+      "events": 31,
+      "collision_frames": 0,
+      "margin_violation_frames": 0,
+      "late_notices": 0,
+      "decisions": 1172,
+      "following_frames": 420,
+      "distance": 326.266,
+      "position_margin": 1,
+      "x_range": [
+        -33.228126525878906,
+        18.095684051513672
+      ],
+      "y_range": [
+        -208.0,
+        -175.807861328125
+      ],
+      "final_position": [
+        -20.686115264892578,
+        -202.13624572753906
+      ],
+      "route_sha256": "2970074ac0139575a8b046f3ffbc15863399e57f59bf43923b218e93363dbb4f"
+    }
+  ],
+  "honest_current": {
+    "run_dir": "/tmp/bossrush-refuge-v35-20261208-samples9",
+    "key": 2900043,
+    "seed_base": 20260916,
+    "actual_seed": 20601433,
+    "fingerprint": "a8b2801c5b523cdf22c36eeb1ac96d4c98c41e1f4c3937c674006002706fb70f:22351b4f2f1c24f68a532d9e53d826a444e243e2d117964cce4ba82414fcc202",
+    "seconds": 70.05,
+    "frames": 4203,
+    "events": 29,
+    "collision_frames": 0,
+    "margin_violation_frames": 0,
+    "late_notices": 0,
+    "decisions": 1180,
+    "following_frames": 876,
+    "distance": 381.887,
+    "position_margin": 1,
+    "setup_goal": [
+      0,
+      -176
+    ],
+    "setup_frames": 0,
+    "setup_complete": 1,
+    "setup_abandoned": 0,
+    "horizontal_fallback_frames": 12,
+    "horizontal_fallback_moving_frames": 4,
+    "target_policy": "reserve",
+    "x_range": [
+      -8.846435546875,
+      30.68759536743164
+    ],
+    "y_range": [
+      -176.0,
+      -165.6539764404297
+    ],
+    "final_position": [
+      -1.0,
+      -166.1062469482422
+    ],
+    "route_sha256": "91391c0c2cf4b5416b14b91a9d4b7b320fa0e81c5e610a94e09c85a85791db6f",
+    "entry_flow_sha256": "ae2bc65ada9f09a43ac5215892820b2bcebb66901a74e033c40b4756e6fd4dbe"
+  },
+  "figures": [
+    "/Users/happyelements/origin/Boss Rush HD-theis-dreamer/tools/threat_v2/figures/musou_target_selection_v35.png",
+    "/Users/happyelements/origin/Boss Rush HD-theis-dreamer/tools/threat_v2/figures/honest_phase_prediction_fix.png"
+  ],
+  "score_validated": false
+}

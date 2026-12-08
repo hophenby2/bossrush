@@ -1,15 +1,53 @@
 -- 只导出实际碰撞几何，不作圆化、不计算威胁分。复合激光的所有节点共用父对象ID。
-local G={shapes={circle=0,ellipse=1,box=2,taper=3,capsule=4,node=5,swept=6,point=7,summerActor=8,volume=9,mask=10,spark=11,eisLaser=12,forceField=13,annulus=14}}
+local G={shapes={circle=0,ellipse=1,box=2,taper=3,capsule=4,node=5,swept=6,point=7,summerActor=8,volume=9,mask=10,spark=11,eisLaser=12,forceField=13,annulus=14,volumeContext=15}}
 local abs,sqrt,cos,sin=math.abs,math.sqrt,cos,sin
 local function on(v) return v and 1 or 0 end
 local function attr(o,k) return GetAttr(o,k) end
 local function enabled(o) return attr(o,'colli') and o.status~='del' and o.status~='kill' end
+-- TH10的NONTJT载体在interaction.frame内另做体术；不能据宿主分组排除这次检查。
+-- 必须在frame入口、contact_timer递减前取样，保持Lua双精度AABB比较。
+function G.th10Contact(o,emit)
+    local target=o.th10_boss or o
+    if type(target.hp)~='number' or o.t10_ecl_birth or bit.band(o.t10_flags or 0,18)~=0
+        or (o.t10_contact_timer or 0)>0 or target.IsBoss and not target.is_combat then return end
+    local box=target._original_contact_box or target._original_damage_box
+    if box then emit(target,16,2,target.x,target.y,box[1]/2,box[2]/2,0,true,2,nil,0,0,0,4) end
+end
+function G.th07Contact(o,emit)
+    if o.th07_trail then return end
+    local box=o.th07_contact_box
+    if box then emit(o,16,2,o.x,o.y,box[1]/3,box[2]/3,0,true,2,nil,0,0,0,4) end
+    if o.th07_source_kind=='spirit' then
+        local h=o.th07_source_history
+        for _,i in ipairs({1,2,8,14}) do
+            local p=h and h[i]
+            if p then emit(o,i,2,p.x,p.y,8/3,8/3,0,true,2,nil,0,0,0,4) end
+        end
+    end
+end
+function G.th07Trail(o,emit,tick)
+    local tr=o.th07_trail
+    if not tr then return end
+    local function node(i)
+        local p=tr.history[i]
+        if p then emit(o,i,2,p.x,p.y,tr.width/3,tr.height/3,0,true,2,tick,0,0,0,4) end
+    end
+    node(1)
+    for i=2,tr.collision_count,6 do node(i) end
+end
 -- ExIns9/25在移动前直接判定：必须在调用处记下真正使用的原点，不能用帧末头位置反推。
 function G.spark(o,x,y,outer,inner,timer,emit)
     local angle=o.rot
     emit(o,1,11,x+295*cos(angle),y+295*sin(angle),295,outer/2,angle,true,1,timer,inner)
 end
 local function springObject(o) return TH37 and TH37.runtime and TH37.runtime.objects[o] end
+local floatBox=require('ffi').new('float[1]')
+local function f32(x)floatBox[0]=x;return floatBox[0]end
+local sourceRadians=f32(.0174532924)
+local function springTrig(a)
+    local angle=f32(f32(a)*sourceRadians)
+    return f32(math.cos(angle)),f32(math.sin(angle))
+end
 local function masks(o,emit,tick)
     local s=o.mhj;local c=s.controller
     if springObject(o) or not c.emitters then return end
@@ -28,9 +66,21 @@ local function masks(o,emit,tick)
         end
     end end
 end
-function G.object(o,emit,issue,sourceTick)
+function G.object(o,emit,issue,sourceTick,contactPrepared,volumeContext)
     -- ObjList包含等待AfterFrame释放的实例；其原作状态可能已归还对象池，已不参与判定。
-    if o.status=='del' or o.status=='kill' then return end
+    if o.status=='del' or o.status=='kill' then
+        -- 正式引擎碰撞仍会检查标记删除、尚未AfterFrame释放的普通弹。
+        -- 原作状态已退役，不再读控制器；这次检查使用引擎此刻保留的碰撞框。
+        local group=attr(o,'group')
+        if contactPrepared and group~=GROUP.ENEMY and group~=GROUP.NONTJT and not o.IsLaser then
+            local rect=attr(o,'rect')
+            emit(o,0,(rect==true or rect==1) and 2 or (rect==2 or rect=='ellipse') and 1 or 0,
+                attr(o,'x'),attr(o,'y'),attr(o,'a'),attr(o,'b'),attr(o,'rot'),attr(o,'colli'),0,sourceTick)
+        end
+        return
+    end
+    -- 自机正式colli在非战斗Boss上直接返回。结卡后后端状态已释放，遗留外接框不再是障碍。
+    if o.IsBoss and not o.is_combat then return end
     local group=attr(o,'group')
     local visualSpark=o.th08_spark_script~=nil
     local role=(group==GROUP.ENEMY or group==GROUP.NONTJT) and 2 or (not visualSpark and (o.IsLaser or group==GROUP.LASER)) and 1 or 0
@@ -89,10 +139,13 @@ function G.object(o,emit,issue,sourceTick)
         local live=not c.effectLayer and not mhj.dis and mhj.age<=mhj.life and mhj.wscale>=.5 and mhj.alpha>(spring and 95 or 99) and mhj.rlongs>0
         local dir=mhj.sonspeedd
         local scale=spring and 1 or 2/3
-        local x,y
-        if spring then x=mhj.fx+mhj.rlongs*cos(dir)/2+(c.positionx or 0)-317;y=227-mhj.fy-mhj.rlongs*sin(dir)/2-(c.positiony or 0)
-        else x=(mhj.fx+mhj.rlongs*cos(dir)/2-481)*scale;y=(360-mhj.fy-mhj.rlongs*sin(dir)/2)*scale end
-        emit(o,0,1,x,y,mhj.rlongs*3/8*scale,mhj.wscale*1.5*scale,-mhj.head,live,1,sourceTick or c.time)
+        local x,y;local dc,ds,hc,hs
+        if spring then dc,ds=springTrig(dir);hc,hs=springTrig(mhj.head)
+        else dc,ds=cos(dir),sin(dir);hc,hs=cos(mhj.head),sin(mhj.head) end
+        -- 春雪beam.frame的正式椭圆使用源坐标；positionx/y只平移显示，不进入该判定。
+        if spring then x=mhj.fx+mhj.rlongs*dc/2-317;y=227-mhj.fy-mhj.rlongs*ds/2
+        else x=(mhj.fx+mhj.rlongs*dc/2-481)*scale;y=(360-mhj.fy-mhj.rlongs*ds/2)*scale end
+        emit(o,0,1,x,y,mhj.rlongs*3/8*scale,mhj.wscale*1.5*scale,-mhj.head,live,1,sourceTick or c.time,hc,-hs,0,2)
         return
     end
     if not visualSpark and (o.IsLaser or group==GROUP.LASER) then
@@ -115,7 +168,9 @@ function G.object(o,emit,issue,sourceTick)
                 issue(o,'直线激光缺少长度/宽度字段');return
             end
             local summer=o.run and (o.mode=='laser' or o.mode=='ray')
-            emit(o,0,3,b.x,b.y,l1,l2,b.rot,b.colli and (summer or (b.alpha or 1)>.999),1,sourceTick,l3,w)
+            local theis=_editor_class and _editor_class.TH41 and _editor_class.TH41.source
+            local dead=o.theis_port_object and theis and o.class==theis.laser_death_ef
+            emit(o,0,3,b.x,b.y,l1,l2,b.rot,not dead and b.colli and (summer or (b.alpha or 1)>.999),1,sourceTick,l3,w)
         end
         if o.t10_len then
             local width=o.w0*.5
@@ -138,7 +193,7 @@ function G.object(o,emit,issue,sourceTick)
         local w,h=trail and trail.width or 8,trail and trail.height or 8
         local function node(i)
             local p=history[i]
-            if p then emit(o,i,2,p.x,p.y,w/3,h/3,0,true,2,sourceTick) end
+            if p then emit(o,i,2,p.x,p.y,w/3,h/3,0,true,2,sourceTick,0,0,0,4) end
         end
         node(1)
         for i=2,trail and trail.collision_count or 14,6 do node(i) end
@@ -150,22 +205,37 @@ function G.object(o,emit,issue,sourceTick)
     local rect=attr(o,'rect')
     local shape=(rect==true or rect==1) and 2 or (rect==2 or rect=='ellipse') and 1 or 0
     local active=enabled(o)
-    if o.th07_doll then
+    -- 使魔落位后的光柱预告属于已见信息，不能等激光对象出生才让规划器看见。
+    -- 使用现有Sub65状态：120帧结束位移、180帧发光；不修改攻击或消费随机数。
+    if o.f_lf0 and o.f_color and o.f_t and not o.f_move and o.f_t<=180 then
+        emit(o,15,3,x,y,0,2400,-math.deg(o.f_lf0),false,3,sourceTick,
+            0,8,math.max(0,180-o.f_t),1)
+    end
+    if o.th07_doll or o.th07_contact_box then
         -- 人偶可受弹与体术开关独立，不可受弹不等于没有体术。
         local box=o.th07_contact_box
         emit(o,0,2,x,y,box and box[1]/3 or 0,box and box[2]/3 or 0,0,
-            box~=nil and o.status~='del' and o.status~='kill',2,sourceTick)
+            box~=nil and o.status~='del' and o.status~='kill',2,sourceTick,0,0,0,4)
         return
     end
     local actor=o._original_actor
     local originalGame=o._original_collision_game or actor and actor.game
+    -- 正式调度没有PLAYER--NONTJT，colli只表示可受弹；所有作品都不能把该受弹框当自机障碍。
+    if role==2 and group==GROUP.NONTJT then active=false end
     if originalGame then shape,rot=2,0 end
+    local manualContact=0
     if role==2 then
         local contact=o.native_actor_collision and o.native_actor_collision.contact
         local box=o._original_contact_box
         local native=o.native_actor_collision
         if native and native.contactTest then
             local summer=o.th38_run and o.th38_run.host or o.run and o.mode=='enemy' and o
+            -- 夏夜祭结卡先清owner.th38_run，正式contactTest闭包仍持有末次host。
+            -- 读取该闭包实际保留的对象，不能把它误判成未知体术或用外接圆代替。
+            if not summer then for i=1,100 do
+                local name,value=debug.getupvalue(native.contactTest,i);if not name then break end
+                if type(value)=='table' and value.th38_host and value.owner==o then summer=value;break end
+            end end
             if not summer then issue(o,'未适配的自定义体术判定');return end
             -- 原 BaseObject.HitCheck 的非等比缩放分支含目标半径，不能只导出外接圆。
             emit(o,0,8,x,y,summer.region*summer.width,summer.region*summer.height,
@@ -176,39 +246,64 @@ function G.object(o,emit,issue,sourceTick)
             a,b,shape,rot=contact[1],contact[2],contact[3]=='box' and 2 or 1,
                 o.native_actor_collision.keepRotation and rot or 0
             if o.native_actor_collision.noContact then active=false end
+            if not o.native_actor_collision.keepRotation then manualContact=3 end
         elseif box then a,b,shape,rot=box[1]/2,box[2]/2,2,0
         elseif originalGame==6 or originalGame==7 or originalGame==8 then
             local damage=o._original_damage_box
-            a,b=(damage and damage[1]/2 or a)/1.5,(damage and damage[2]/2 or b)/1.5
+            if damage then a,b=damage[1]/3,damage[2]/3
+            elseif not contactPrepared then a,b=a/1.5,b/1.5 end
+            -- 正式宿主碰撞入口已经执行OriginalCollision.begin；没有独立damage框时，
+            -- 当前a/b正是缩小后的体术框，不能再除一次1.5。
         end
     end
     -- 未挂弹幕控制器的小怪仍有本体与age，不能为读取时钟而要求它必须发弹。
-    emit(o,0,shape,x,y,a,b,rot,active,role,sourceTick or (mhj and (mhj.controller and mhj.controller.time or mhj.age)) or (s and s.c.time))
+    -- 标准弹的aux空位保存物理速度。位置传送/绕屏不等于沿跳转连线运动。
+    local vx,vy,known=0,0,0
+    if role==0 and type(o.ex_vx)=='number' and type(o.ex_vy)=='number' then
+        vx,vy,known=o.ex_vx,o.ex_vy,1
+    elseif role==0 and type(o.th06_vx)=='number' and type(o.th06_vy)=='number' then
+        vx,vy,known=attr(o,'vx'),attr(o,'vy'),1
+    end
+    emit(o,0,shape,x,y,a,b,rot,active,role,sourceTick or (mhj and (mhj.controller and mhj.controller.time or mhj.age)) or (s and s.c.time),
+        vx,vy,known,manualContact)
     if mhj and mhj.is_projectile and role==0 then
         local spring=springObject(o)
         local runtime=spring and TH37.runtime or TH39.runtime
         local profile=runtime.weaponProfile(mhj)
         if not profile then issue(o,'原作弹型判定表缺失');return end
         local c=mhj.controller;local scale=spring and 1 or 2/3
-        local px,py
+        local px,py,sx,sy=x,y,x,y
         if spring then
-            px,py=(mhj.previousX or mhj.fx)+(c.positionx or 0)-317,227-(mhj.previousY or mhj.fy)-(c.positiony or 0)
+            px,py=(mhj.previousX or mhj.fx)-317,227-(mhj.previousY or mhj.fy)
+            sx,sy=mhj.fx-317,227-mhj.fy
         else px,py=((mhj.previousX or mhj.fx)-481)*scale,(360-(mhj.previousY or mhj.fy))*scale end
         local heading=spring and (mhj.head or 0) or mhj.Withspeedd and math.deg(math.atan2(mhj.my or 0,mhj.mx or 0))+90 or mhj.head or 0
         local live=not c.effectLayer and not c.friendly and not mhj.dis and mhj.age>(mhj.Mist and 15 or 0)
             and mhj.alpha>(spring and 95 or 99)
             and (not spring or mhj.type>0)
         if spring or profile[7]>0 then
-            emit(o,1,6,x,y,abs((profile[7]+1)*mhj.hscale)*scale,abs((profile[7]+1)*mhj.wscale)*scale,
-                -heading,live and mhj.wscale>0 and mhj.hscale>0,role,sourceTick or c.time,scale,mhj.type,nil,nil,px,py)
+            local armed=spring or c.sweepPlayer~=nil
+            local nonzero=spring and mhj.wscale>0 and mhj.hscale>0 or not spring and mhj.wscale~=0 and mhj.hscale~=0
+            local endpointRadius=not spring and ((profile[7]+1)*math.max(abs(mhj.wscale),abs(mhj.hscale))+(c.sweepPadding or 0))*scale or 0
+            emit(o,1,6,sx,sy,abs((profile[7]+1)*mhj.hscale)*scale,abs((profile[7]+1)*mhj.wscale)*scale,
+                -heading,live and armed and nonzero,role,sourceTick or c.time,scale,mhj.type,endpointRadius,not spring and 1 or 0,px,py)
         end
         if not spring and profile[13] and profile[13]>0 and profile[14]>0 then
             local function trunc(v)return v<0 and math.ceil(v) or math.floor(v)end
             local ws,hs=mhj.wscale,mhj.hscale
             local left=trunc((profile[11]+(ws>0 and 0 or profile[13])-profile[5])*ws)
             local top=trunc((profile[12]+(hs>0 and 0 or profile[14])-profile[6])*hs)
-            emit(o,2,9,x,y,left,top,heading+90,live,role,sourceTick or c.time,
+            local volumeHeading=mhj.Withspeedd and math.deg(math.atan2(mhj.my or 0,mhj.mx or 0)) or mhj.head or 0
+            emit(o,2,9,x,y,left,top,volumeHeading+90,live,role,sourceTick or c.time,
                 trunc(profile[13]*abs(ws)),trunc(profile[14]*abs(hs)),profile[15]/100,scale,px,py)
+            if volumeContext and player then
+                -- 源VolumeJudge还使用上一帧自机位置和实体位移；被推出版边同样致死。
+                -- 这是判定上下文，不是新增弹体。13列改存下边界；18/19列存左右边界。
+                local w=lstg.world
+                emit(o,202,15,player.__collision_previous_x or player.x,player.__collision_previous_y or player.y,
+                    mhj.previousX or mhj.fx,mhj.previousY or mhj.fy,mhj.fx,false,4,w.pb+16,
+                    mhj.fy,player.native_level==37 and 1 or 0,0,w.pt-32,w.pl+8,w.pr-8)
+            end
         end
         masks(o,emit,sourceTick or c.time)
     end

@@ -49,7 +49,7 @@ def require_completed(meta):
         raise RuntimeError(f"{meta['spec']['key']}: 发现采样缺口，停止本批；原因 {meta.get('ended')}；未适配 {len(meta.get('issues', {}))} 项")
 
 
-def capture(level, base, fingerprint, keys=None, probe=None, stop=None):
+def capture(level, base, fingerprint, keys=None, probe=None, stop=None, seed=20260916):
     data = base / str(level)
     data.mkdir(parents=True, exist_ok=True)
     folder = data / 'bossrush/User'
@@ -59,8 +59,11 @@ def capture(level, base, fingerprint, keys=None, probe=None, stop=None):
         if previous.get('fingerprint') != fingerprint:
             raise RuntimeError(f'{level}: 目录中的旧采样源码不同，请使用新的隔离目录')
         require_selection(previous, keys, probe)
+        if previous.get('seed_base')!=seed:
+            raise RuntimeError(f'{level}: 隔离目录中的种子基数不同，请使用新的目录')
     env = dict(os.environ, BOSSRUSH_MAC_DATA=str(data), BOSSRUSH_MAC_TEST='threat-capture',
-               BOSSRUSH_CAPTURE_LEVEL=str(level), BOSSRUSH_CAPTURE_SEED='20260916',
+               BOSSRUSH_MAC_HEADLESS=os.getenv('BOSSRUSH_MAC_HEADLESS','1'),
+               BOSSRUSH_CAPTURE_LEVEL=str(level), BOSSRUSH_CAPTURE_SEED=str(seed),
                BOSSRUSH_CAPTURE_FINGERPRINT=fingerprint)
     if keys:
         env['BOSSRUSH_CAPTURE_KEYS'] = ','.join(map(str, keys))

@@ -1,0 +1,41 @@
+{
+  "model": "persistent_control_tube",
+  "scope": "nine reference boss attacks; no card-name branches or score coefficient fitting",
+  "technical": {
+    "seeds_per_card": 3,
+    "complete_natural_lifecycle": true,
+    "native_and_geometry_hit_frames": 0,
+    "margin_violation_frames": 0,
+    "late_notices": 0,
+    "unclassified_moving_frames": 0,
+    "position_margin": 1,
+    "reaction_frames": 12,
+    "geometry_oracle_points_minimum": 650480
+  },
+  "qualitative_constraints_from_user": [
+    "Nitori first nonspell is very easy, near zero",
+    "Rainbow Bell is easy",
+    "Hands and Feet follows a slow vertical corridor, with few forced changes",
+    "Scarlet Gensokyo and Two Hundred Ten Days have comparable difficulty",
+    "Mokou eighth nonspell and Shintoku must not disappear into unexplained zero scores",
+    "Musou naturally reaches the less dense side, without a card-specific edge preference",
+    "Honest Man must not flee vertically because of incorrectly activated warning geometry"
+  ],
+  "operational_interpretation_not_user_supplied_exact_numbers": {
+    "nitori_median_relative_to_scarlet_max": 0.2,
+    "rainbow_median_relative_to_scarlet_max": 0.5,
+    "hands_median_relative_to_scarlet_max": 0.6,
+    "scarlet_typhoon_median_ratio_range": [0.5, 2],
+    "mokou_and_shintoku_above_nitori_and_rainbow": true,
+    "musou_three_seed_final_abs_x_min": 120,
+    "honest_max_y": -100
+  },
+  "frozen_score": "100 * confirmed_changes_per_second * mean(R * (1 + P + C)); R = 1 + min(U/28, 3); U is local velocity angular spread",
+  "counterexamples": [
+    "stationary parallel corridor: zero forced changes, independent of along-wall bullet speed",
+    "coherently translating corridor: follow without repeated changes",
+    "isolated transverse intruder: one real change, not erased by arbitrary free-space reachability",
+    "horizontal fallback: every executed move has a recorded command and event or continuation certificate",
+    "a three-speed aimed volley is not automatically a persistent corridor"
+  ]
+}

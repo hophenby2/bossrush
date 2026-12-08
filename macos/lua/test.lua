@@ -2,6 +2,7 @@
 local T={}
 function T.install()
     local mode=os.getenv('BOSSRUSH_MAC_TEST')
+    if mode=='replay-probe' then return dofile('macos/replay_probe.lua').install() end
     if mode=='threat-v2' then return dofile('macos/threat_v2_export.lua').install() end
     if mode=='math-report' then return dofile('macos/math_report_export.lua').install() end
     if mode=='math-stage' then return dofile('macos/stagetest_test.lua').install() end

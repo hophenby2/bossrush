@@ -129,6 +129,18 @@ if mark not in s:
  s+='\n'+mark+'\ntarget_sources(${APP_NAME} PRIVATE "'+str(root/'native/read_texture.mm')+'")\n'
  s+='target_include_directories(${APP_NAME} PRIVATE "'+str(root/'native')+'")\n';p.write_text(s)
 replace('frameworks/cocos2d-x/cocos/platform/mac/CCGLViewImpl-mac.mm','#import <Cocoa/Cocoa.h>','#import <Cocoa/Cocoa.h>\n#define GLFW_EXPOSE_NATIVE_COCOA\n#include "glfw3native.h"')
+replace('frameworks/cocos2d-x/cocos/platform/mac/CCGLViewImpl-mac.mm','#include "glfw3native.h"','#include "glfw3native.h"\n#include <cstdlib>\n#include <cstring>')
+replace('frameworks/cocos2d-x/cocos/platform/mac/CCGLViewImpl-mac.mm',
+        '    _mainWindow = glfwCreateWindow(neededWidth, neededHeight, _viewName.c_str(), _monitor, nullptr);',
+        '''    // 原生采样保留图形上下文和资源加载，但不显示窗口、不抢焦点。
+    const char* headlessValue=std::getenv("BOSSRUSH_MAC_HEADLESS");
+    const bool headless=headlessValue && std::strcmp(headlessValue,"1")==0;
+    if(headless) {
+        glfwWindowHint(GLFW_VISIBLE,GLFW_FALSE);
+        glfwWindowHint(GLFW_FOCUSED,GLFW_FALSE);
+        glfwWindowHint(GLFW_FOCUS_ON_SHOW,GLFW_FALSE);
+    }
+    _mainWindow = glfwCreateWindow(neededWidth, neededHeight, _viewName.c_str(), _monitor, nullptr);''')
 replace('frameworks/cocos2d-x/cocos/platform/mac/CCGLViewImpl-mac.mm','''        int frameWidth  = width / _frameZoomFactor;
         int frameHeight = height / _frameZoomFactor;
         setFrameSize(frameWidth, frameHeight);''','''        // 通知参数是窗口点坐标；游戏使用Retina像素。这里只更新映射，不能再次调整窗口。

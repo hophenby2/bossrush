@@ -1,0 +1,96 @@
+{
+  "key": 3300024,
+  "name": "土著神「手长足长大人」",
+  "baseline_point_route": {
+    "frames": 6303,
+    "moves": 3,
+    "native_hits": 0,
+    "total_distance": 3,
+    "nearest_laser_margin": 0.05794354628872922,
+    "nearest_frame": 4821,
+    "position": [
+      0,
+      -178
+    ],
+    "laser_id": 21896,
+    "shifted_route_contacts": {
+      "x+0.25": 313,
+      "x-0.25": 313,
+      "y+0.25": 527,
+      "y-0.25": 0
+    },
+    "recording": "/tmp/bossrush-hands-audit-20261208/live.f64.gz"
+  },
+  "centered_policy_sensitivity": [
+    {
+      "frames": 6303,
+      "events": 41,
+      "collision_frames": 0,
+      "margin_violation_frames": 0,
+      "late_notices": 16,
+      "decisions": 1846,
+      "following_frames": 588,
+      "distance": 808.022,
+      "position_margin": 0.5,
+      "margin": 0.5,
+      "range_min": [
+        -18.227235794067383,
+        -176.0
+      ],
+      "range_max": [
+        9.272764205932617,
+        -35.5
+      ],
+      "native_hit_frames": 0,
+      "capture_fingerprint": "2aeaead9c57cc0f1af309201364c97568d3079879235b0a41846de4fae387b46:39bb844e0856c1cdfc1949ebf058fb69e216129762fafcc5ccfeeb0e0ede00c6",
+      "run_dir": "/tmp/bossrush-hands-centered05-20261208"
+    },
+    {
+      "frames": 6303,
+      "events": 26,
+      "collision_frames": 0,
+      "margin_violation_frames": 0,
+      "late_notices": 6,
+      "decisions": 2015,
+      "following_frames": 48,
+      "distance": 250.383,
+      "position_margin": 1,
+      "margin": 1,
+      "range_min": [
+        -8.5,
+        -176.0
+      ],
+      "range_max": [
+        28.692564010620117,
+        0.5
+      ],
+      "native_hit_frames": 0,
+      "capture_fingerprint": "2aeaead9c57cc0f1af309201364c97568d3079879235b0a41846de4fae387b46:39bb844e0856c1cdfc1949ebf058fb69e216129762fafcc5ccfeeb0e0ede00c6",
+      "run_dir": "/tmp/bossrush-hands-centered1-20261208"
+    },
+    {
+      "frames": 6303,
+      "events": 210,
+      "collision_frames": 997,
+      "margin_violation_frames": 1269,
+      "late_notices": 1114,
+      "decisions": 1655,
+      "following_frames": 132,
+      "distance": 5989.29,
+      "position_margin": 2,
+      "margin": 2,
+      "range_min": [
+        -141.9027862548828,
+        -208.0
+      ],
+      "range_max": [
+        184.0,
+        32.0
+      ],
+      "native_hit_frames": 997,
+      "capture_fingerprint": "2aeaead9c57cc0f1af309201364c97568d3079879235b0a41846de4fae387b46:39bb844e0856c1cdfc1949ebf058fb69e216129762fafcc5ccfeeb0e0ede00c6",
+      "run_dir": "/tmp/bossrush-hands-centered2-20261208"
+    }
+  ],
+  "interpretation": "站位扰动不改变原生判定；容错失效与真实命中分别记录。任何失败不能标成低难度。"
+}

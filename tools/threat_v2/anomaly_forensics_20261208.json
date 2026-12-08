@@ -1,0 +1,1495 @@
+{
+  "date": "2026-12-08",
+  "scope": "已有轨迹与源码的归因核查；未启动游戏、未全量重算、未重规划、未输出修正难度",
+  "historical": [
+    {
+      "work": "永夜抄原作",
+      "role": "boss",
+      "chapter": "EX",
+      "parts": 1,
+      "duration": 4200,
+      "id": 377,
+      "spell": true,
+      "index": 43,
+      "key": 2900043,
+      "name": "灭罪「正直者之死」",
+      "level": 29,
+      "meta": {
+        "id": "377",
+        "index": "43",
+        "name": "灭罪「正直者之死」",
+        "spell": "true",
+        "seconds": "70.000",
+        "sample": "2",
+        "seed_base": "20260916",
+        "last_frame": "1800",
+        "records": "669180",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "401",
+        "ended": "window"
+      },
+      "status": "ok",
+      "card": 2900043,
+      "frames": 1800,
+      "active_from": 198,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 3257.6377386131535,
+          "base_pressure": 8.010454946775337,
+          "cadence": 0.3563717326867893,
+          "flow": 6.878986631865544,
+          "overlap": 5.900714158258601,
+          "collision_fraction": 0.37453183520599254,
+          "clearance_p10": -2.749999999999983,
+          "gap_p10": 0.0,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 2709.4338466598633,
+          "base_pressure": 6.640268175897721,
+          "cadence": 0.3555105086718308,
+          "flow": 6.529912785926534,
+          "overlap": 5.714133203846126,
+          "collision_fraction": 0.004993757802746567,
+          "clearance_p10": 1.2811288741492586,
+          "gap_p10": 22.0,
+          "movement_per_second": 69.73333333333333,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 2709.4338466598633,
+          "base_pressure": 6.640268175897721,
+          "cadence": 0.3555105086718308,
+          "flow": 6.529912785926534,
+          "overlap": 5.714133203846126,
+          "collision_fraction": 0.004993757802746567,
+          "clearance_p10": 1.2811288741492586,
+          "gap_p10": 22.0,
+          "movement_per_second": 69.73333333333333,
+          "large_relocations": 0
+        }
+      },
+      "scatter": 84.48902893066406,
+      "reading_factor": 4
+    },
+    {
+      "work": "永夜抄原作",
+      "role": "boss",
+      "chapter": "6B",
+      "parts": 1,
+      "duration": 1200,
+      "id": 395,
+      "spell": true,
+      "index": 68,
+      "key": 2900068,
+      "name": "「永夜归返　-寅时四刻-」",
+      "level": 29,
+      "meta": {
+        "id": "395",
+        "index": "68",
+        "name": "「永夜归返　-寅时四刻-」",
+        "spell": "true",
+        "seconds": "20.000",
+        "sample": "2",
+        "seed_base": "20260916",
+        "last_frame": "1200",
+        "records": "524367",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "0",
+        "ended": "window"
+      },
+      "status": "ok",
+      "card": 2900068,
+      "frames": 1200,
+      "active_from": 254,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 1529.3250337152117,
+          "base_pressure": 9.544709953424846,
+          "cadence": 0.4614109611158391,
+          "flow": 7.650682590189521,
+          "overlap": 6.403664026248632,
+          "collision_fraction": 0.6490486257928119,
+          "clearance_p10": -12.664408641559373,
+          "gap_p10": 0.0,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 1141.9500589062063,
+          "base_pressure": 6.984483344408437,
+          "cadence": 0.4899359238324155,
+          "flow": 6.839481031285623,
+          "overlap": 6.0605210995540615,
+          "collision_fraction": 0.0,
+          "clearance_p10": 3.2520425181653803,
+          "gap_p10": 12.0,
+          "movement_per_second": 12.8,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 563.0006860951415,
+          "base_pressure": 3.3809697201867253,
+          "cadence": 0.3052854033907675,
+          "flow": 3.3193591201042705,
+          "overlap": 2.8305951203657735,
+          "collision_fraction": 0.0,
+          "clearance_p10": 2.415123639434852,
+          "gap_p10": 10.0,
+          "movement_per_second": 55.1,
+          "large_relocations": 1
+        }
+      },
+      "scatter": 14.833333969116211,
+      "reading_factor": 1.529761927468436
+    },
+    {
+      "work": "永夜抄原作",
+      "role": "mid",
+      "chapter": "6A",
+      "parts": 1,
+      "duration": 2490,
+      "id": 421,
+      "spell": true,
+      "index": 72,
+      "key": 2900072,
+      "name": "天丸「壶中的天地」",
+      "level": 29,
+      "meta": {
+        "id": "421",
+        "index": "72",
+        "name": "天丸「壶中的天地」",
+        "spell": "true",
+        "seconds": "41.500",
+        "sample": "2",
+        "seed_base": "20260916",
+        "last_frame": "1800",
+        "records": "415301",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "0",
+        "ended": "window"
+      },
+      "status": "ok",
+      "card": 2900072,
+      "frames": 1800,
+      "active_from": 424,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 254.0931600146478,
+          "base_pressure": 0.6094298526066543,
+          "cadence": 0.0688081264799071,
+          "flow": 0.44432150704116596,
+          "overlap": 0.2276945930055725,
+          "collision_fraction": 0.06831395348837209,
+          "clearance_p10": 0.5928249333631197,
+          "gap_p10": 38.80000000000001,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 115.56877748947369,
+          "base_pressure": 0.2747940336677277,
+          "cadence": 0.03767442681588406,
+          "flow": 0.28222609029671886,
+          "overlap": 0.18065942765096252,
+          "collision_fraction": 0.0,
+          "clearance_p10": 6.112843618127725,
+          "gap_p10": 60.0,
+          "movement_per_second": 45.86666666666667,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 901.5668813798809,
+          "base_pressure": 2.1750606646742603,
+          "cadence": 0.21028410340117853,
+          "flow": 2.0888713633821734,
+          "overlap": 1.760805853424765,
+          "collision_fraction": 0.01308139534883721,
+          "clearance_p10": 8.463113705200982,
+          "gap_p10": 14.0,
+          "movement_per_second": 38.13333333333333,
+          "large_relocations": 2
+        }
+      },
+      "scatter": 85.98804473876953,
+      "reading_factor": 4
+    },
+    {
+      "work": "永夜抄原作",
+      "role": "boss",
+      "chapter": "4A",
+      "parts": 1,
+      "duration": 3000,
+      "id": 441,
+      "spell": true,
+      "index": 94,
+      "key": 2900094,
+      "name": "大结界「博丽弹幕结界」",
+      "level": 29,
+      "meta": {
+        "id": "441",
+        "index": "94",
+        "name": "大结界「博丽弹幕结界」",
+        "spell": "true",
+        "seconds": "50.000",
+        "sample": "2",
+        "seed_base": "20260916",
+        "last_frame": "1800",
+        "records": "689302",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "0",
+        "ended": "window"
+      },
+      "status": "ok",
+      "card": 2900094,
+      "frames": 1800,
+      "active_from": 472,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 4735.720942762904,
+          "base_pressure": 18.73824643960212,
+          "cadence": 6.738093812938735,
+          "flow": 19.663117942944734,
+          "overlap": 12.843957467773734,
+          "collision_fraction": 0.14156626506024098,
+          "clearance_p10": -0.8342074258727855,
+          "gap_p10": 0.0,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 4099.07626105046,
+          "base_pressure": 16.703068085222288,
+          "cadence": 5.190972314317183,
+          "flow": 17.904421668275035,
+          "overlap": 11.79059892830854,
+          "collision_fraction": 0.0,
+          "clearance_p10": 2.985546803607269,
+          "gap_p10": 20.0,
+          "movement_per_second": 73.73333333333333,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 3224.293309543326,
+          "base_pressure": 12.475965259902313,
+          "cadence": 4.961170854293798,
+          "flow": 13.717988719284783,
+          "overlap": 7.9655393658221705,
+          "collision_fraction": 0.0,
+          "clearance_p10": 2.448008993446434,
+          "gap_p10": 12.0,
+          "movement_per_second": 79.26666666666667,
+          "large_relocations": 1
+        }
+      },
+      "scatter": 27.66166114807129,
+      "reading_factor": 1.9879164695739746
+    },
+    {
+      "work": "永夜抄原作",
+      "role": "boss",
+      "chapter": "4B",
+      "parts": 1,
+      "duration": 3300,
+      "id": 451,
+      "spell": true,
+      "index": 105,
+      "key": 2900105,
+      "name": "光击「Shoot the Moon」（射月）",
+      "level": 29,
+      "meta": {
+        "id": "451",
+        "index": "105",
+        "name": "光击「Shoot the Moon」（射月）",
+        "spell": "true",
+        "seconds": "55.000",
+        "sample": "2",
+        "seed_base": "20260916",
+        "last_frame": "1800",
+        "records": "231833",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "3710",
+        "ended": "window"
+      },
+      "status": "ok",
+      "card": 2900105,
+      "frames": 1800,
+      "active_from": 268,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 1167.0308805355057,
+          "base_pressure": 9.404143825808088,
+          "cadence": 1.0017797209799055,
+          "flow": 8.184438347899162,
+          "overlap": 4.58070446506987,
+          "collision_fraction": 0.6892950391644909,
+          "clearance_p10": -2.7499938796005146,
+          "gap_p10": 0.0,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 1135.8675181839399,
+          "base_pressure": 5.651385430784512,
+          "cadence": 3.4989800113338405,
+          "flow": 6.3854185066635,
+          "overlap": 2.941313919250583,
+          "collision_fraction": 0.0391644908616188,
+          "clearance_p10": 2.0235001843917644,
+          "gap_p10": 22.0,
+          "movement_per_second": 32.266666666666666,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 1054.7520845725844,
+          "base_pressure": 4.949144391778967,
+          "cadence": 3.4643797671602305,
+          "flow": 5.631893460206417,
+          "overlap": 2.505632107360191,
+          "collision_fraction": 0.033942558746736295,
+          "clearance_p10": 2.8770718543109814,
+          "gap_p10": 35.0,
+          "movement_per_second": 65.73333333333333,
+          "large_relocations": 8
+        }
+      },
+      "scatter": 2.273239493370056,
+      "reading_factor": 1.0811871247632163
+    },
+    {
+      "work": "永夜抄原作",
+      "role": "boss",
+      "chapter": "5",
+      "parts": 1,
+      "duration": 4620,
+      "id": 456,
+      "spell": true,
+      "index": 114,
+      "key": 2900114,
+      "name": "狂视「狂视调律(Illusion Seeker)」（幻觉追迹者）",
+      "level": 29,
+      "meta": {
+        "id": "456",
+        "index": "114",
+        "name": "狂视「狂视调律(Illusion Seeker)」（幻觉追迹者）",
+        "spell": "true",
+        "seconds": "77.000",
+        "sample": "2",
+        "seed_base": "20260916",
+        "last_frame": "1800",
+        "records": "318161",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "0",
+        "ended": "window"
+      },
+      "status": "ok",
+      "card": 2900114,
+      "frames": 1800,
+      "active_from": 336,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 5030.464127553223,
+          "base_pressure": 12.472739741206915,
+          "cadence": 0.2757882071363796,
+          "flow": 11.70776353991381,
+          "overlap": 11.459664048116112,
+          "collision_fraction": 0.0778688524590164,
+          "clearance_p10": 0.5337558771352928,
+          "gap_p10": 10.0,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 4827.040579664183,
+          "base_pressure": 11.965376764122489,
+          "cadence": 0.27259916010124435,
+          "flow": 11.410047077543672,
+          "overlap": 11.213991538223723,
+          "collision_fraction": 0.006830601092896175,
+          "clearance_p10": 3.701614398267329,
+          "gap_p10": 24.200000000000017,
+          "movement_per_second": 25.133333333333333,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 3340.870935615764,
+          "base_pressure": 8.248599238745475,
+          "cadence": 0.2762082674504955,
+          "flow": 7.86900757708882,
+          "overlap": 7.654377210603651,
+          "collision_fraction": 0.004098360655737705,
+          "clearance_p10": 2.5862915132731463,
+          "gap_p10": 20.0,
+          "movement_per_second": 63.8,
+          "large_relocations": 9
+        }
+      },
+      "scatter": 109.34461975097656,
+      "reading_factor": 4
+    },
+    {
+      "index": 5,
+      "spell": true,
+      "level": 30,
+      "id": 369,
+      "name": "「红色幻想乡」（Lunatic）",
+      "chapter": "6",
+      "duration": 8400,
+      "key": 3000005,
+      "work": "红魔乡原作",
+      "role": "boss",
+      "parts": 1,
+      "meta": {
+        "id": "369",
+        "index": "5",
+        "name": "「红色幻想乡」（Lunatic）",
+        "spell": "true",
+        "seconds": "140.000",
+        "sample": "2",
+        "seed_base": "20260916",
+        "last_frame": "1800",
+        "records": "270071",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "0",
+        "ended": "window"
+      },
+      "status": "ok",
+      "card": 3000005,
+      "frames": 1800,
+      "active_from": 178,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 154.39751271271655,
+          "base_pressure": 0.3584014375048783,
+          "cadence": 0.0735795847384347,
+          "flow": 0.2253761468329976,
+          "overlap": 0.04909446907324671,
+          "collision_fraction": 0.05795314426633785,
+          "clearance_p10": 1.9035189041451304,
+          "gap_p10": 48.0,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 33.50383417681964,
+          "base_pressure": 0.07232717054487861,
+          "cadence": 0.030486439725787923,
+          "flow": 0.0797104988000272,
+          "overlap": 0.020052113157338607,
+          "collision_fraction": 0.0,
+          "clearance_p10": 8.863122941975206,
+          "gap_p10": 74.0,
+          "movement_per_second": 24.333333333333332,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 10.238050875618214,
+          "base_pressure": 0.022942925882558137,
+          "cadence": 0.007072536817299728,
+          "flow": 0.02338696956519239,
+          "overlap": 0.003647723753095279,
+          "collision_fraction": 0.0,
+          "clearance_p10": 10.768703998844193,
+          "gap_p10": 98.0,
+          "movement_per_second": 38.2,
+          "large_relocations": 6
+        }
+      },
+      "scatter": 116.66194152832031,
+      "reading_factor": 4
+    },
+    {
+      "index": 27,
+      "chapter": "3",
+      "level": 37,
+      "spell": true,
+      "duration": 3480,
+      "parts": 1,
+      "id": 39026,
+      "work": "幕华祭永夜篇",
+      "role": "boss",
+      "key": 3700027,
+      "name": "脱兔「跃兔连影」",
+      "meta": {
+        "id": "39026",
+        "index": "27",
+        "name": "脱兔「跃兔连影」",
+        "spell": "true",
+        "seconds": "58.000",
+        "sample": "2",
+        "seed_base": "20260916",
+        "last_frame": "1800",
+        "records": "253297",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "0",
+        "ended": "window"
+      },
+      "status": "ok",
+      "card": 3700027,
+      "frames": 1800,
+      "active_from": 376,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 72109.02426350316,
+          "base_pressure": 175.0122136994874,
+          "cadence": 14.027591891387958,
+          "flow": 167.9732830367557,
+          "overlap": 160.69729919166596,
+          "collision_fraction": 0.37640449438202245,
+          "clearance_p10": -2.264961626237413,
+          "gap_p10": 0.0,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 70960.83506621329,
+          "base_pressure": 171.57316225231372,
+          "cadence": 15.543801101918719,
+          "flow": 165.42148885912542,
+          "overlap": 158.41412716861865,
+          "collision_fraction": 0.06460674157303371,
+          "clearance_p10": 0.1589226312714411,
+          "gap_p10": 4.0,
+          "movement_per_second": 73.06666666666666,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 39346.230076886204,
+          "base_pressure": 95.21091360438493,
+          "cadence": 8.412430900881548,
+          "flow": 92.33383499977538,
+          "overlap": 86.82980326407296,
+          "collision_fraction": 0.026685393258426966,
+          "clearance_p10": 0.90123053692368,
+          "gap_p10": 8.0,
+          "movement_per_second": 30.266666666666666,
+          "large_relocations": 1
+        }
+      },
+      "scatter": 132.3526153564453,
+      "reading_factor": 4
+    },
+    {
+      "id": 68047,
+      "work": "夏夜祭原作",
+      "role": "boss",
+      "parts": 1,
+      "chapter": "6",
+      "key": 3800047,
+      "spell": true,
+      "index": 47,
+      "name": "耀星「白夜永昼之光」",
+      "level": 38,
+      "duration": 3600,
+      "meta": {
+        "id": "68047",
+        "index": "47",
+        "name": "耀星「白夜永昼之光」",
+        "spell": "true",
+        "seconds": "60.000",
+        "sample": "2",
+        "seed_base": "20260916",
+        "last_frame": "1800",
+        "records": "212120",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "165224",
+        "ended": "window"
+      },
+      "status": "ok",
+      "card": 3800047,
+      "frames": 1800,
+      "active_from": 252,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 60678.85262714487,
+          "base_pressure": 511.5374059993228,
+          "cadence": 5.124338639144441,
+          "flow": 486.99857248112954,
+          "overlap": 483.94089051054834,
+          "collision_fraction": 0.4095607235142119,
+          "clearance_p10": -1.4499926882770864,
+          "gap_p10": 0.0,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 45572.345296513064,
+          "base_pressure": 382.7918007800612,
+          "cadence": 4.937081169442921,
+          "flow": 365.31791719462166,
+          "overlap": 362.8244753371079,
+          "collision_fraction": 0.00516795865633075,
+          "clearance_p10": 3.6175645322787204,
+          "gap_p10": 12.0,
+          "movement_per_second": 20.466666666666665,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 5588.886685715071,
+          "base_pressure": 46.697088014981,
+          "cadence": 0.7988028376909497,
+          "flow": 44.750692279017464,
+          "overlap": 43.67627550656027,
+          "collision_fraction": 0.012919896640826873,
+          "clearance_p10": 4.511424995605921,
+          "gap_p10": 16.0,
+          "movement_per_second": 19.6,
+          "large_relocations": 1
+        }
+      },
+      "scatter": 4.793020248413086,
+      "reading_factor": 1.1711792945861816
+    },
+    {
+      "id": 68053,
+      "work": "夏夜祭原作",
+      "role": "boss",
+      "parts": 1,
+      "chapter": "6",
+      "key": 3800053,
+      "spell": true,
+      "index": 53,
+      "name": "「流星神话」",
+      "level": 38,
+      "duration": 7200,
+      "meta": {
+        "id": "68053",
+        "index": "53",
+        "name": "「流星神话」",
+        "spell": "true",
+        "seconds": "120.000",
+        "sample": "2",
+        "seed_base": "20260916",
+        "last_frame": "1800",
+        "records": "186902",
+        "unknown_radius": "0",
+        "unsupported_geometry": "0",
+        "laser_records": "0",
+        "ended": "window"
+      },
+      "status": "ok",
+      "card": 3800053,
+      "frames": 1800,
+      "active_from": 308,
+      "radius_coverage": 1.0,
+      "policies": {
+        "fixed_centre": {
+          "score": 86.25983029798971,
+          "base_pressure": 0.6084890126238458,
+          "cadence": 0.1694061935707008,
+          "flow": 0.5598444825655358,
+          "overlap": 0.18907122814027813,
+          "collision_fraction": 0.04691689008042895,
+          "clearance_p10": 2.1396659128842175,
+          "gap_p10": 66.0,
+          "movement_per_second": 0.0,
+          "large_relocations": 0
+        },
+        "centre_micro": {
+          "score": 28.409676361599388,
+          "base_pressure": 0.1801602581744625,
+          "cadence": 0.06929100362768761,
+          "flow": 0.21566917716549597,
+          "overlap": 0.06246551251386333,
+          "collision_fraction": 0.0,
+          "clearance_p10": 11.143812035650457,
+          "gap_p10": 82.0,
+          "movement_per_second": 72.73333333333333,
+          "large_relocations": 0
+        },
+        "sparse_route": {
+          "score": 15.351531910453684,
+          "base_pressure": 0.10870916351616886,
+          "cadence": 0.029870770392245324,
+          "flow": 0.12823761235429681,
+          "overlap": 0.02954593060051574,
+          "collision_fraction": 0.0,
+          "clearance_p10": 15.060796646520611,
+          "gap_p10": 72.0,
+          "movement_per_second": 79.93333333333334,
+          "large_relocations": 8
+        }
+      },
+      "scatter": 0.0,
+      "reading_factor": 1.0
+    }
+  ],
+  "field_reconstruction": {
+    "3700027": {
+      "records": 253297,
+      "historical_records": 253297,
+      "historical_central_mean_F": 165.42148885912542,
+      "stable_uid_any_central_route_mean_F_lower_bound": 0.7010441201218689,
+      "stable_uid_any_central_route_mean_F_upper_bound": 2.0563963109807077,
+      "stable_uid_centre_fixed_mean_F": 1.3259503409923221,
+      "historical_central_mean_K": 15.543801101918719,
+      "stable_uid_any_central_route_mean_K_upper_bound": 0.7152883436300614,
+      "stable_uid_max_observed_speed": 7.930032730102539,
+      "gaps": 0,
+      "worst_F": 5.227445010947943,
+      "worst_frame": 564,
+      "worst_x": 22,
+      "record_counts_match": true,
+      "interpretation": "同一口径复原"
+    },
+    "3800047": {
+      "records": 212120,
+      "historical_records": 212120,
+      "historical_central_mean_F": 365.31791719462166,
+      "stable_uid_any_central_route_mean_F_lower_bound": 342.3016391615355,
+      "stable_uid_any_central_route_mean_F_upper_bound": 487.7477985511355,
+      "stable_uid_centre_fixed_mean_F": 486.99857278922616,
+      "historical_central_mean_K": 4.937081169442921,
+      "stable_uid_any_central_route_mean_K_upper_bound": 5.2091685320209775,
+      "stable_uid_max_observed_speed": 17.000030517578125,
+      "gaps": 0,
+      "worst_F": 3692.6017921137245,
+      "worst_frame": 1628,
+      "worst_x": 0,
+      "record_counts_match": true,
+      "interpretation": "同一口径复原"
+    },
+    "3800053": {
+      "records": 186902,
+      "historical_records": 186902,
+      "historical_central_mean_F": 0.21566917716549597,
+      "stable_uid_any_central_route_mean_F_lower_bound": 0.1670876516376969,
+      "stable_uid_any_central_route_mean_F_upper_bound": 1.0648548285681032,
+      "stable_uid_centre_fixed_mean_F": 0.5598444825655358,
+      "historical_central_mean_K": 0.06929100362768761,
+      "stable_uid_any_central_route_mean_K_upper_bound": 0.3080407393841577,
+      "stable_uid_max_observed_speed": 4.860012531280518,
+      "gaps": 0,
+      "worst_F": 2.490623393160135,
+      "worst_frame": 828,
+      "worst_x": 24,
+      "record_counts_match": true,
+      "interpretation": "同一口径复原"
+    },
+    "2900043": {
+      "records": 669180,
+      "historical_records": 669180,
+      "historical_central_mean_F": 6.529912785926534,
+      "stable_uid_any_central_route_mean_F_lower_bound": 6.374616581192351,
+      "stable_uid_any_central_route_mean_F_upper_bound": 15.430460116542545,
+      "stable_uid_centre_fixed_mean_F": 6.878986654806106,
+      "historical_central_mean_K": 0.3555105086718308,
+      "stable_uid_any_central_route_mean_K_upper_bound": 0.3584386681796013,
+      "stable_uid_max_observed_speed": 6.500009536743164,
+      "gaps": 0,
+      "worst_F": 17.354406465954625,
+      "worst_frame": 364,
+      "worst_x": -24,
+      "record_counts_match": true,
+      "interpretation": "同一口径复原"
+    },
+    "2900068": {
+      "records": 524367,
+      "historical_records": 524367,
+      "historical_central_mean_F": 6.839481031285623,
+      "stable_uid_any_central_route_mean_F_lower_bound": 6.603655756184324,
+      "stable_uid_any_central_route_mean_F_upper_bound": 7.804805173613206,
+      "stable_uid_centre_fixed_mean_F": 7.650682590189521,
+      "historical_central_mean_K": 0.4899359238324155,
+      "stable_uid_any_central_route_mean_K_upper_bound": 0.5465328696540244,
+      "stable_uid_max_observed_speed": 4.583333969116211,
+      "gaps": 0,
+      "worst_F": 24.574421904877124,
+      "worst_frame": 952,
+      "worst_x": 14,
+      "record_counts_match": true,
+      "interpretation": "同一口径复原"
+    },
+    "2900094": {
+      "records": 689302,
+      "historical_records": 689302,
+      "historical_central_mean_F": 17.904421668275035,
+      "stable_uid_any_central_route_mean_F_lower_bound": 17.100757041905215,
+      "stable_uid_any_central_route_mean_F_upper_bound": 22.604966212712345,
+      "stable_uid_centre_fixed_mean_F": 19.663117942944734,
+      "historical_central_mean_K": 5.190972314317183,
+      "stable_uid_any_central_route_mean_K_upper_bound": 17.07121147228831,
+      "stable_uid_max_observed_speed": 63.91162872314453,
+      "gaps": 0,
+      "worst_F": 50.457438145805995,
+      "worst_frame": 1608,
+      "worst_x": 24,
+      "record_counts_match": true,
+      "interpretation": "同一口径复原"
+    },
+    "2900114": {
+      "records": 318161,
+      "historical_records": 318161,
+      "historical_central_mean_F": 11.410047077543672,
+      "stable_uid_any_central_route_mean_F_lower_bound": 11.35532309710259,
+      "stable_uid_any_central_route_mean_F_upper_bound": 12.016319325036703,
+      "stable_uid_centre_fixed_mean_F": 11.70776353991381,
+      "historical_central_mean_K": 0.27259916010124435,
+      "stable_uid_any_central_route_mean_K_upper_bound": 0.28250957815780664,
+      "stable_uid_max_observed_speed": 162.00491333007812,
+      "gaps": 5654,
+      "worst_F": 1482.7455452134855,
+      "worst_frame": 1440,
+      "worst_x": -12,
+      "record_counts_match": true,
+      "interpretation": "同一口径复原"
+    },
+    "3000005": {
+      "records": 270071,
+      "historical_records": 270071,
+      "historical_central_mean_F": 0.0797104988000272,
+      "stable_uid_any_central_route_mean_F_lower_bound": 0.06106399317331431,
+      "stable_uid_any_central_route_mean_F_upper_bound": 0.45033681145124665,
+      "stable_uid_centre_fixed_mean_F": 0.2253761468329976,
+      "historical_central_mean_K": 0.030486439725787923,
+      "stable_uid_any_central_route_mean_K_upper_bound": 0.13469592237522274,
+      "stable_uid_max_observed_speed": 4.000006675720215,
+      "gaps": 0,
+      "worst_F": 2.2490363296742966,
+      "worst_frame": 196,
+      "worst_x": 18,
+      "record_counts_match": true,
+      "interpretation": "同一口径复原"
+    },
+    "2900105": {
+      "records": 221452,
+      "historical_records": 231833,
+      "historical_central_mean_F": 6.3854185066635,
+      "stable_uid_any_central_route_mean_F_lower_bound": 5.494219945827719,
+      "stable_uid_any_central_route_mean_F_upper_bound": 8.66307701473025,
+      "stable_uid_centre_fixed_mean_F": 8.355108553592437,
+      "historical_central_mean_K": 3.4989800113338405,
+      "stable_uid_any_central_route_mean_K_upper_bound": 7.489685059999244,
+      "stable_uid_max_observed_speed": 15.00004768371582,
+      "gaps": 0,
+      "worst_F": 17.311638992706378,
+      "worst_frame": 1070,
+      "worst_x": 0,
+      "record_counts_match": false,
+      "interpretation": "采样集合有差异，仅用于当前完整样本的机制诊断，不声称精确复原旧值"
+    },
+    "2900072": {
+      "records": 416068,
+      "historical_records": 415301,
+      "historical_central_mean_F": 0.28222609029671886,
+      "stable_uid_any_central_route_mean_F_lower_bound": 0.13174112686738015,
+      "stable_uid_any_central_route_mean_F_upper_bound": 1.0408000032369538,
+      "stable_uid_centre_fixed_mean_F": 0.4771519782535057,
+      "historical_central_mean_K": 0.03767442681588406,
+      "stable_uid_any_central_route_mean_K_upper_bound": 0.08659928319109388,
+      "stable_uid_max_observed_speed": 3.000009298324585,
+      "gaps": 0,
+      "worst_F": 2.860468109335876,
+      "worst_frame": 1764,
+      "worst_x": 22,
+      "record_counts_match": false,
+      "interpretation": "采样集合有差异，仅用于当前完整样本的机制诊断，不声称精确复原旧值"
+    }
+  },
+  "laser-axis-audit": {
+    "note": "单项消融只定位激光轴向速度的影响，不作为修复后的难度分数；未重规划路线",
+    "laser_records": 165224,
+    "axis_speed_percentiles": [
+      8.499998092651367,
+      17.000001907348633,
+      17.000009536743164,
+      17.000030517578125
+    ],
+    "normal_speed_percentiles": [
+      1.6689300537109375e-06,
+      6.198883056640625e-06,
+      1.621246337890625e-05,
+      5.14984130859375e-05
+    ],
+    "mean_F_at_fixed_centre_before": 486.99857278922616,
+    "mean_F_at_fixed_centre_axis_projection_ablation": 7.112119659079529,
+    "central_any_route_F_upper_bound_after_axis_ablation": 7.133000725310835,
+    "frame1628_records": 450,
+    "frame1628_lasers": 450,
+    "frame1628_samples": [
+      {
+        "x": -24.0,
+        "all_clearance": 13.598453677362613,
+        "F_before": 2603.000611800114,
+        "F_axis_projection_ablation": 0.0
+      },
+      {
+        "x": -22.0,
+        "all_clearance": 12.35274843043726,
+        "F_before": 2687.3740830907163,
+        "F_axis_projection_ablation": 0.0
+      },
+      {
+        "x": -20.0,
+        "all_clearance": 11.107043183511905,
+        "F_before": 2774.223673354247,
+        "F_axis_projection_ablation": 0.0
+      },
+      {
+        "x": -18.0,
+        "all_clearance": 9.861337936586551,
+        "F_before": 2863.5837534895536,
+        "F_axis_projection_ablation": 0.0
+      },
+      {
+        "x": -16.0,
+        "all_clearance": 8.615632689661197,
+        "F_before": 2955.4785069511404,
+        "F_axis_projection_ablation": 0.0482190750483117
+      },
+      {
+        "x": -14.0,
+        "all_clearance": 7.369927442735843,
+        "F_before": 3049.922355076144,
+        "F_axis_projection_ablation": 0.4750930816172131
+      },
+      {
+        "x": -12.0,
+        "all_clearance": 6.124222195810489,
+        "F_before": 3146.919801228056,
+        "F_axis_projection_ablation": 1.4411929887149129
+      },
+      {
+        "x": -10.0,
+        "all_clearance": 4.878516948885135,
+        "F_before": 3246.4715719447245,
+        "F_axis_projection_ablation": 5.159957600550153
+      },
+      {
+        "x": -8.0,
+        "all_clearance": 3.632811701959781,
+        "F_before": 3348.573116315904,
+        "F_axis_projection_ablation": 9.163597628970267
+      },
+      {
+        "x": -6.0,
+        "all_clearance": 2.387106455034427,
+        "F_before": 3453.1628295980076,
+        "F_axis_projection_ablation": 16.338925470579518
+      },
+      {
+        "x": -4.0,
+        "all_clearance": 1.1414012081090732,
+        "F_before": 3559.985918932618,
+        "F_axis_projection_ablation": 29.24660231705964
+      },
+      {
+        "x": -2.0,
+        "all_clearance": -0.10430403881628081,
+        "F_before": 3668.4478141635755,
+        "F_axis_projection_ablation": 52.48642607482512
+      },
+      {
+        "x": 0.0,
+        "all_clearance": -1.350000018085666,
+        "F_before": 3692.6017921137245,
+        "F_axis_projection_ablation": 60.728631683139184
+      },
+      {
+        "x": 2.0,
+        "all_clearance": -0.104285515016727,
+        "F_before": 3658.5210080097117,
+        "F_axis_projection_ablation": 52.13622363233017
+      },
+      {
+        "x": 4.0,
+        "all_clearance": 1.141419731908627,
+        "F_before": 3541.353284296876,
+        "F_axis_projection_ablation": 28.804049059806704
+      },
+      {
+        "x": 6.0,
+        "all_clearance": 2.387124978833981,
+        "F_before": 3427.1299218609347,
+        "F_axis_projection_ablation": 15.96305710621956
+      },
+      {
+        "x": 8.0,
+        "all_clearance": 3.632830225759335,
+        "F_before": 3316.1055628011904,
+        "F_axis_projection_ablation": 8.858817294410608
+      },
+      {
+        "x": 10.0,
+        "all_clearance": 4.878535472684689,
+        "F_before": 3208.323030596856,
+        "F_axis_projection_ablation": 4.940162933245915
+      },
+      {
+        "x": 12.0,
+        "all_clearance": 6.124240719610043,
+        "F_before": 3103.739581279856,
+        "F_axis_projection_ablation": 1.3124641227705178
+      },
+      {
+        "x": 14.0,
+        "all_clearance": 7.369945966535397,
+        "F_before": 3002.341002754665,
+        "F_axis_projection_ablation": 0.3970194657767068
+      },
+      {
+        "x": 16.0,
+        "all_clearance": 8.615651213460751,
+        "F_before": 2904.0863858447988,
+        "F_axis_projection_ablation": 0.04014261442408405
+      },
+      {
+        "x": 18.0,
+        "all_clearance": 9.861356460386105,
+        "F_before": 2808.922622241162,
+        "F_axis_projection_ablation": 0.0
+      },
+      {
+        "x": 20.0,
+        "all_clearance": 11.107061707311459,
+        "F_before": 2716.7852396898356,
+        "F_axis_projection_ablation": 0.0
+      },
+      {
+        "x": 22.0,
+        "all_clearance": 12.352766954236813,
+        "F_before": 2627.59084630081,
+        "F_axis_projection_ablation": 0.0
+      },
+      {
+        "x": 24.0,
+        "all_clearance": 13.598472201162167,
+        "F_before": 2541.250463346065,
+        "F_axis_projection_ablation": 0.0
+      }
+    ]
+  },
+  "discontinuities-audit": {
+    "2900094": {
+      "note": "仅更换速度解释的因果诊断；保留旧位置、旧圆近似、旧核及相同时间窗，不计算修正难度，不规划路线",
+      "full_frame_jump_count": 16339,
+      "old_even_row_speed_over10": 10623,
+      "bounded_physical_speed_max": 1.70002019405365,
+      "fixed_mean_F_before": 19.663117942944734,
+      "fixed_mean_F_velocity_ablation": 0.8843774700032917,
+      "fixed_mean_K_before": 6.738093812938735,
+      "fixed_mean_K_velocity_ablation": 0.09881667615509176,
+      "largest_delta_frame": 1782,
+      "largest_delta": 45.1801076652871
+    },
+    "2900114": {
+      "note": "仅更换速度解释的因果诊断；保留旧位置、旧圆近似、旧核及相同时间窗，不计算修正难度，不规划路线",
+      "full_frame_jump_count": 1317,
+      "old_even_row_speed_over10": 5742,
+      "bounded_physical_speed_max": 1.9500007629394531,
+      "fixed_mean_F_before": 11.707763539913817,
+      "fixed_mean_F_velocity_ablation": 0.4839050308916745,
+      "fixed_mean_K_before": 0.2757882071363796,
+      "fixed_mean_K_velocity_ablation": 0.03752403702240824,
+      "largest_delta_frame": 1440,
+      "largest_delta": 1473.3942102074882
+    }
+  },
+  "families-audit": {
+    "2900043": {
+      "familiar_even_fan": {
+        "records": 513438,
+        "objects": 26112,
+        "fixed_mean_F": 5.138119075462052,
+        "minimum_sampled_or_old_swept_clearance": 49.72667655213172
+      },
+      "boss_odd_fan": {
+        "records": 155341,
+        "objects": 2370,
+        "fixed_mean_F": 1.7166891402957096,
+        "minimum_sampled_or_old_swept_clearance": -2.749999999999983
+      },
+      "rotating_laser": {
+        "records": 401,
+        "objects": 6,
+        "fixed_mean_F": 0.024178439048343197,
+        "minimum_sampled_or_old_swept_clearance": -1.901672590758949
+      },
+      "even_fan_whole_line_centre_miss_min": 52.47666506825766,
+      "even_fan_box_circumscribed_surface_lower_bound": 48.89823794351147
+    },
+    "2900068": {
+      "returning_64_rings": {
+        "records": 520505,
+        "objects": 9866,
+        "fixed_mean_F": 6.551610256580077,
+        "minimum_sampled_or_old_swept_clearance": -2.200472407918028
+      },
+      "large_reaiming_balls": {
+        "records": 3862,
+        "objects": 49,
+        "fixed_mean_F": 1.0990723336094435,
+        "minimum_sampled_or_old_swept_clearance": -12.74995402331943
+      }
+    }
+  },
+  "scarlet-audit": {
+    "wake_events_first1800": {
+      "280": 446,
+      "281": 5,
+      "291": 2,
+      "440": 95,
+      "441": 2,
+      "451": 2,
+      "461": 1,
+      "680": 139,
+      "681": 1,
+      "691": 1,
+      "880": 181,
+      "881": 3,
+      "891": 1,
+      "901": 1,
+      "1130": 438,
+      "1131": 1,
+      "1280": 100,
+      "1281": 3,
+      "1291": 3,
+      "1301": 1,
+      "1520": 127,
+      "1521": 4,
+      "1531": 1,
+      "1541": 1,
+      "1720": 163,
+      "1721": 3,
+      "1731": 3,
+      "1741": 1
+    },
+    "awakened_bullets_first1800": 1729,
+    "already_visible120_frames_before_wake": 528,
+    "visible120_and_within64_of_centre": 0,
+    "examples": [
+      {
+        "id": 1462,
+        "wake_frame": 1130,
+        "visible_active_since": 1021.0,
+        "frame_before_wake100": 1030,
+        "stationary_xy": [
+          -18.359682083129883,
+          -104.68173217773438
+        ],
+        "at_wake_minus1": [
+          -18.359682083129883,
+          -104.68173217773438
+        ],
+        "after10": [
+          -17.97401237487793,
+          -104.14613342285156
+        ]
+      },
+      {
+        "id": 1417,
+        "wake_frame": 1130,
+        "visible_active_since": 1011.0,
+        "frame_before_wake100": 1030,
+        "stationary_xy": [
+          -11.554924011230469,
+          -65.2647705078125
+        ],
+        "at_wake_minus1": [
+          -11.554924011230469,
+          -65.2647705078125
+        ],
+        "after10": [
+          -12.018803596496582,
+          -65.7342529296875
+        ]
+      }
+    ],
+    "F_family_at_fixed_centre": {
+      "large": 0.10974368570082671,
+      "small_waiting": 0.0005141719130823077,
+      "small_moving": 0.11511828921908854
+    },
+    "coverage_local_counts": [
+      {
+        "start": 178,
+        "end": 1800,
+        "mean_local32": 2.8041871921182264,
+        "max_local32": 10
+      },
+      {
+        "start": 1802,
+        "end": 3600,
+        "mean_local32": 3.1855555555555557,
+        "max_local32": 12
+      },
+      {
+        "start": 3602,
+        "end": 5400,
+        "mean_local32": 3.818888888888889,
+        "max_local32": 10
+      },
+      {
+        "start": 5402,
+        "end": 7200,
+        "mean_local32": 3.911111111111111,
+        "max_local32": 18
+      },
+      {
+        "start": 7202,
+        "end": 8400,
+        "mean_local32": 3.165,
+        "max_local32": 12
+      }
+    ]
+  },
+  "scarlet-route-audit": {
+    "centre_micro": {
+      "source": "直接读取历史已保存路线，不重新规划",
+      "absolute_mean_K": 0.030487426841589775,
+      "relative_velocity_only_mean_K": 0.09494802285269778,
+      "travel": 730.0,
+      "commands_per_second": 6.466666666666667,
+      "margin_p10": 8.863122941975206
+    },
+    "sparse_route": {
+      "source": "直接读取历史已保存路线，不重新规划",
+      "absolute_mean_K": 0.007143764180623114,
+      "relative_velocity_only_mean_K": 0.07734467137283238,
+      "travel": 1146.0,
+      "commands_per_second": 7.566666666666666,
+      "margin_p10": 10.768703998844193
+    }
+  },
+  "shoot-axis-audit": {
+    "note": "单项消融只定位激光轴向速度的影响，不作为修复后的难度分数；未重规划路线",
+    "laser_records": 3710,
+    "axis_speed_percentiles": [
+      15.0,
+      15.00001049041748,
+      15.00002670288086,
+      15.00004768371582
+    ],
+    "normal_speed_percentiles": [
+      9.350478649139404e-07,
+      4.0531158447265625e-06,
+      8.073747158050533e-06,
+      4.3272972106933594e-05
+    ],
+    "mean_F_at_fixed_centre_before": 8.355108553592437,
+    "mean_F_at_fixed_centre_axis_projection_ablation": 1.7077316722723608,
+    "central_any_route_F_upper_bound_after_axis_ablation": 1.7083961665880043,
+    "frame1070_records": 310,
+    "frame1070_lasers": 6,
+    "frame1070_samples": [
+      {
+        "x": -24.0,
+        "all_clearance": 15.848036407153359,
+        "F_before": 14.314917543758368,
+        "F_axis_projection_ablation": 0.0
+      },
+      {
+        "x": -22.0,
+        "all_clearance": 17.847512482325783,
+        "F_before": 14.315326990708579,
+        "F_axis_projection_ablation": 0.040200826427095764
+      },
+      {
+        "x": -20.0,
+        "all_clearance": 17.296294713088674,
+        "F_before": 14.41175932556324,
+        "F_axis_projection_ablation": 0.15170097936659888
+      },
+      {
+        "x": -18.0,
+        "all_clearance": 15.29716887417748,
+        "F_before": 14.48729867521181,
+        "F_axis_projection_ablation": 0.21761325847410254
+      },
+      {
+        "x": -16.0,
+        "all_clearance": 13.29826087219902,
+        "F_before": 14.612117633802727,
+        "F_axis_projection_ablation": 0.3080962420192046
+      },
+      {
+        "x": -14.0,
+        "all_clearance": 11.299663685342354,
+        "F_before": 14.768453026712676,
+        "F_axis_projection_ablation": 0.40533003928850664
+      },
+      {
+        "x": -12.0,
+        "all_clearance": 9.301531949105113,
+        "F_before": 15.002642336368064,
+        "F_axis_projection_ablation": 0.555552631999679
+      },
+      {
+        "x": -10.0,
+        "all_clearance": 7.304143174302565,
+        "F_before": 15.28148560593101,
+        "F_axis_projection_ablation": 0.7254216207408516
+      },
+      {
+        "x": -8.0,
+        "all_clearance": 5.308049864480145,
+        "F_before": 15.630751105034697,
+        "F_axis_projection_ablation": 0.9540279840075205
+      },
+      {
+        "x": -6.0,
+        "all_clearance": 3.314531331234268,
+        "F_before": 16.05672994834146,
+        "F_axis_projection_ablation": 1.2331781845021033
+      },
+      {
+        "x": -4.0,
+        "all_clearance": 1.3273659287088373,
+        "F_before": 16.558524138894665,
+        "F_axis_projection_ablation": 1.5745037030093307
+      },
+      {
+        "x": -2.0,
+        "all_clearance": -0.6354585448212937,
+        "F_before": 17.060020252824632,
+        "F_axis_projection_ablation": 1.9129621969645787
+      },
+      {
+        "x": 0.0,
+        "all_clearance": -2.1863882411243702,
+        "F_before": 17.311638992706378,
+        "F_axis_projection_ablation": 2.0971317783191896
+      },
+      {
+        "x": 2.0,
+        "all_clearance": -2.7544981613450545,
+        "F_before": 16.777731010004047,
+        "F_axis_projection_ablation": 1.9813369902800648
+      },
+      {
+        "x": 4.0,
+        "all_clearance": -4.749795593290855,
+        "F_before": 16.39903785498529,
+        "F_axis_projection_ablation": 1.6334596202405234
+      },
+      {
+        "x": 6.0,
+        "all_clearance": -2.754906974763344,
+        "F_before": 16.063675049037318,
+        "F_axis_projection_ablation": 1.316082413226571
+      },
+      {
+        "x": 8.0,
+        "all_clearance": -0.7596095428175431,
+        "F_before": 15.79617552007371,
+        "F_axis_projection_ablation": 1.0537732405013975
+      },
+      {
+        "x": 10.0,
+        "all_clearance": 1.2356878891282577,
+        "F_before": 15.403779812326432,
+        "F_axis_projection_ablation": 0.7937569425477136
+      },
+      {
+        "x": 12.0,
+        "all_clearance": 3.2309853210740584,
+        "F_before": 14.96249350357169,
+        "F_axis_projection_ablation": 0.5814349306682784
+      },
+      {
+        "x": 14.0,
+        "all_clearance": 5.226282753019859,
+        "F_before": 14.583175757069522,
+        "F_axis_projection_ablation": 0.429589290202241
+      },
+      {
+        "x": 16.0,
+        "all_clearance": 7.22158018496566,
+        "F_before": 14.226311013208562,
+        "F_axis_projection_ablation": 0.28775592002445666
+      },
+      {
+        "x": 18.0,
+        "all_clearance": 9.21687761691146,
+        "F_before": 13.95695258897445,
+        "F_axis_projection_ablation": 0.20858348585910488
+      },
+      {
+        "x": 20.0,
+        "all_clearance": 11.212175048857262,
+        "F_before": 13.712763240226407,
+        "F_axis_projection_ablation": 0.14435070448906012
+      },
+      {
+        "x": 22.0,
+        "all_clearance": 13.207472480803062,
+        "F_before": 13.411877450209587,
+        "F_axis_projection_ablation": 0.0
+      },
+      {
+        "x": 24.0,
+        "all_clearance": 15.202769912748863,
+        "F_before": 13.278485443071409,
+        "F_axis_projection_ablation": 0.0
+      }
+    ]
+  },
+  "identity_fixture": {
+    "synthetic_fixture": true,
+    "method": "执行实际旧record函数与实际SourcePool，原生分配API用只更新uid/坐标的替身",
+    "same_lua_table": true,
+    "first_native_uid": 1001,
+    "second_native_uid": 1002,
+    "first_old_id": 1,
+    "second_old_id": 1,
+    "false_speed": 160,
+    "old_capped_speed": 20,
+    "limitation": "不等于历史原始文件中已恢复的某个坏ID"
+  },
+  "unclosed_record_set_difference": {
+    "2900105": {
+      "historical_ordinary": 228123,
+      "current_comparable_ordinary": 217742,
+      "historical_lasers": 3710,
+      "current_comparable_lasers": 3710
+    },
+    "2900072": {
+      "historical_ordinary": 415301,
+      "current_comparable_ordinary": 416068
+    },
+    "status": "旧逐对象文件已清理，记录差异尚未逐对象闭合；未将差异当成难度差或缺弹证据"
+  },
+  "current_capture_semantic_defect": {
+    "description": "G.object将TH08 GROUP.NONTJT可受自机弹的使魔colli当成自机接触判定；正式碰撞调度没有PLAYER-NONTJT这一对",
+    "2900105_active_NONTJT_records": 69731,
+    "evidence": [
+      "THlib/ext/ext.lua:263-271",
+      "mod/GAME/th31_combat.lua:375-385",
+      "macos/lua/threat_capture_geometry.lua:155-188"
+    ],
+    "status": "本次只报告未修改；覆盖验收不等于接触语义正确",
+    "2900072_active_NONTJT_records": 45758
+  },
+  "source_sha256": {
+    "macos/lua/threat_v2_export.lua": "0e8d36ba67a6ba652c3aa773bf66c76b6dcdbe7a5daa037aac7e857204a05912",
+    "macos/lua/threat_capture.lua": "64e6f51f781e606dca99deff2953361d9b4b1b1083dbc2a89640565aa2db7dd9",
+    "macos/lua/threat_capture_geometry.lua": "32af3d24d70bd2819dd792995e7db0f09e05f66644e92588a3819eff52c4866a",
+    "tools/threat_v2/model.py": "c911536d26cf7152c4ce5690bd372f94d22b31c2e720dc43443b94e96cbf0574",
+    "tools/threat_v2/complete_model.py": "81cf6bc9f78d1454aa43eaf9dac025fc23ed113f9cdf0435aad56ec8eef20c89",
+    "tools/threat_v2/complete_kernel.cpp": "2969250dd503924d9dedf108b2bb71e7c3d7d0242e1abe7e5735723198082294",
+    "mod/GAME/th31.lua": "6a3fa3cd65880cb571e96fecee964f4c845612bd8165d046a1ade5d19fc8bc0e",
+    "mod/GAME/th31_combat.lua": "2f0a6a0a05b9788eb4e555cc25c3d0a35aebe9a42cca8ddd4f20424d8e14e8ca",
+    "mod/GAME/th32.lua": "1200aeecb44472cec8e1ee6f79f9d96da8707de31ad2b17839238a0fc17d74ed",
+    "mod/GAME/th39/runtime.lua": "3d9e41cc7653873f9f5e978cee7ec4ee4010ba2980dce41fb710f3109390e2ac",
+    "mod/GAME/th40/phases.lua": "f1fc0195c1f0fd75b804c36f31541bda9d7f4d2be6ed3947f205a593f34567e6"
+  }
+}

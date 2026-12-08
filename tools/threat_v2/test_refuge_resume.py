@@ -1,0 +1,91 @@
+"""恢复运行只能保留同版、同种子、完整迁入并通过接触核对的批次。"""
+import gzip
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from run_refuge import final_batch_complete,adopt_complete_run
+
+
+class ResumeTests(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory();self.root=Path(self.temp.name)
+        self.batch={'id':'33_0000','level':33,'keys':[3300001,3300002]}
+        self.folder=self.root/'33/bossrush/User';self.folder.mkdir(parents=True)
+
+    def tearDown(self):self.temp.cleanup()
+
+    def write_card(self,key):
+        meta={'spec':{'key':key,'level':33},'complete':True,'geometry_complete':True,'lifecycle_complete':True,
+              'fingerprint':'current','seed':17,'sampled_frames':2,'feedback':True,'observation_only':False,
+              'live_geometry_encoding':'float64','ended':'card_end'}
+        result={'frames':2,'position_margin':1,'collision_frames':0}
+        (self.folder/f'{key}.capture.json').write_text(json.dumps(meta))
+        (self.folder/f'{key}.refuge.json').write_text(json.dumps(result))
+        (self.folder/f'{key}.hits.tsv').write_text('frame\tobject_id\n')
+        for suffix in ['route.tsv','events.tsv']:(self.folder/f'{key}.{suffix}').write_text('header\n')
+        with gzip.open(self.folder/f'{key}.frames.f32.gz','wb') as f:f.write(bytes(96))
+
+    def check(self,fingerprint='current',seed=17):
+        return final_batch_complete(self.root,self.batch,fingerprint,seed,1)
+
+    def test_absent_batch_must_run(self):self.assertFalse(self.check())
+
+    def test_partial_destination_cannot_masquerade_as_whole_batch(self):
+        self.write_card(3300001)
+        with self.assertRaises(AssertionError):self.check()
+
+    def test_complete_current_batch_can_resume(self):
+        for key in self.batch['keys']:self.write_card(key)
+        self.assertTrue(self.check())
+
+    def test_other_version_or_seed_is_rejected(self):
+        for key in self.batch['keys']:self.write_card(key)
+        with self.assertRaises(AssertionError):self.check('old')
+        with self.assertRaises(AssertionError):self.check(seed=18)
+
+    def test_truncated_state_file_is_rejected(self):
+        for key in self.batch['keys']:self.write_card(key)
+        with gzip.open(self.folder/'3300001.frames.f32.gz','wb') as f:f.write(bytes(48))
+        with self.assertRaises(AssertionError):self.check()
+
+    def test_resume_rejects_different_initial_area(self):
+        for key in self.batch['keys']:self.write_card(key)
+        with self.assertRaises(AssertionError):
+            final_batch_complete(self.root,self.batch,'current',17,1,[168,-176])
+
+    def prepare_adoption(self):
+        for key in self.batch['keys']:self.write_card(key)
+        expected={k:{'key':k,'level':33} for k in self.batch['keys']}
+        plan={'fingerprint':'current','seed_base':17,'position_margin':1,'runner_sha256':'test',
+              'cards':list(expected.values())}
+        (self.root/'plan.json').write_text(json.dumps(plan))
+        return expected,self.root/'consolidated'
+
+    def test_adoption_keeps_full_payload_and_provenance(self):
+        expected,destination=self.prepare_adoption()
+        proof=adopt_complete_run(self.root,destination,expected,'current',17,1)
+        self.assertEqual([r['key'] for r in proof['cards']],self.batch['keys'])
+        for key in self.batch['keys']:
+            self.assertEqual((self.folder/f'{key}.capture.json').read_bytes(),
+                             (destination/f'33/bossrush/User/{key}.capture.json').read_bytes())
+
+    def test_adoption_rejects_old_version_and_modified_destination(self):
+        expected,destination=self.prepare_adoption()
+        with self.assertRaises(AssertionError):adopt_complete_run(self.root,destination,expected,'old',17,1)
+        adopt_complete_run(self.root,destination,expected,'current',17,1)
+        (destination/'33/bossrush/User/3300001.events.tsv').write_text('changed')
+        with self.assertRaises(AssertionError):adopt_complete_run(self.root,destination,expected,'current',17,1)
+
+    def test_adoption_cannot_include_missing_or_partial_card(self):
+        expected,destination=self.prepare_adoption()
+        (self.folder/'3300002.capture.json').unlink()
+        with self.assertRaises(FileNotFoundError):adopt_complete_run(self.root,destination,expected,'current',17,1)
+
+    def test_adoption_cannot_mix_initial_area_strategies(self):
+        expected,destination=self.prepare_adoption()
+        with self.assertRaises(AssertionError):
+            adopt_complete_run(self.root,destination,expected,'current',17,1,[168,-176])
+
+
+if __name__=='__main__':unittest.main()

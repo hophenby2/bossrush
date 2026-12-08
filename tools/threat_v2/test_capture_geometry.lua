@@ -4,23 +4,48 @@ sin=function(a)return math.sin(a*math.pi/180)end
 GROUP={ENEMY=2,NONTJT=6,ENEMY_BULLET=1,INDES=5,LASER=10}
 GetAttr=function(o,k)return o.engine and o.engine[k]~=nil and o.engine[k] or o[k]end
 local G=dofile('macos/lua/threat_capture_geometry.lua')
-local function collect(o)
+local function collect(o,contactPrepared,volumeContext)
     local rows={}
     G.object(o,function(_,part,shape,x,y,a,b,rot,active,role,tick,u0,u1,u2,u3,px,py)
         rows[#rows+1]={part=part,shape=shape,x=x,y=y,a=a,b=b,rot=rot,active=not not active,
             role=role,tick=tick,u0=u0,u1=u1,u2=u2,u3=u3,px=px,py=py}
-    end,function(_,message)error(message)end)
+    end,function(_,message)error(message)end,nil,contactPrepared,volumeContext)
     return rows
 end
 local function near(a,b)assert(math.abs(a-b)<1e-7,('%s ~= %s'):format(tostring(a),tostring(b)))end
 assert(#collect({status='del',IsLaser=true,group=10})==0,'已经退役的池化激光被当作缺字段攻击')
 assert(#collect({status='kill',IsBentLaser=true,group=10})==0,'已击杀对象仍要求读取已归还的曲线状态')
+do
+    local retired={status='del',group=1,x=0,y=-176,a=4.6,b=9.6,rot=30,rect=false,colli=true,
+        run=nil,th38_removed=true}
+    local row=collect(retired,true)[1]
+    assert(row.shape==0 and row.active and row.a==4.6,'AfterFrame前仍碰撞的退役普通弹被漏采')
+    assert(#collect(retired)==0,'正式碰撞入口外不应重读退役原作状态')
+end
 local base={group=1,a=3,b=7,rect=2,rot=35,x=5,y=-50,colli=true}
 local row=collect(base)[1];assert(row.shape==1 and row.a==3 and row.b==7 and row.rot==35)
+do
+    local r=collect({group=1,a=2,b=2,x=190,y=-176,rot=0,rect=true,colli=true,ex_vx=-.6,ex_vy=0})[1]
+    near(r.u0,-.6);near(r.u1,0);assert(r.u2==1,'绕屏弹必须记录物理速度')
+    local fam={group=GROUP.NONTJT,a=8,b=8,x=20,y=-224,rot=0,colli=true,
+        _original_collision_game=8,f_t=120,f_lf0=-math.pi/2,f_color=6}
+    local r=collect(fam)
+    assert(#r==2 and r[1].role==3 and not r[1].active and r[1].u2==60)
+    assert(not r[2].active,'能受自机弹的NONTJT使魔不应有体术判定')
+    for _,game in ipairs({6,7,10})do
+        fam._original_collision_game=game
+        assert(not collect(fam)[2].active,'PLAYER--NONTJT未配对，不应按作品特判为可碰撞')
+    end
+end
 -- TH06体术要取ECL受弹框的2/3，与贴图重写后的引擎a/b无关。
 base.group=2;base._original_collision_game=6;base._original_damage_box={30,60}
 row=collect(base)[1];near(row.a,10);near(row.b,20);assert(row.shape==2 and row.rot==0)
 base._original_contact_box={16,12};row=collect(base)[1];near(row.a,8);near(row.b,6)
+do
+    local boss={group=2,colli=true,a=16,b=56/3,x=0,y=100,rot=0,rect=true,_original_collision_game=6}
+    local actual=collect(boss,true)[1];near(actual.a,16);near(actual.b,56/3)
+    assert(actual.shape==2,'正式入口已换好的体术框不能再次缩小')
+end
 -- ASL固定激光：原判定函数与导出的有向线段在任意点上等距。
 local F=dofile('mod/GAME/th38/fixed_laser.lua')
 local s={kind='beam',beamMode=1,x=4.5,y=-4.8,direction=37,lineLength=2,lineRadius=.06,
@@ -40,6 +65,13 @@ near(curves[1].a,2*.03*48)
 -- TH40激光本身的alpha不控制判定；运行时只在调用THlib时临时设为1。
 row=collect({group=10,IsLaser=true,run={},mode='ray',colli=true,alpha=0,x=1,y=2,rot=45,l1=0,l2=100,l3=0,w=6})[1]
 assert(row.active and row.shape==3)
+do
+    local death={};_editor_class={TH41={source={laser_death_ef=death}}}
+    local o={group=GROUP.GHOST,IsLaser=true,theis_port_object=true,class=death,colli=true,alpha=1,
+        x=1,y=2,rot=45,l1=0,l2=100,l3=0,w=6}
+    assert(not collect(o)[1].active,'祈华梦laser_death_ef只有消退任务，不应当作活动激光')
+    _editor_class=nil
+end
 local bent={group=10,IsBentLaser=true,IsLaser=true,run={},mode='bend',alpha=0,_colli=true,
     data={active={true,false,true},envelope={0,1,1,2},raw={getNodeCount=function()return 3 end,
     getNodePosition=function(_,i)return {x=i,y=0}end,getNodeWidth=function()return 8 end}}}
@@ -91,12 +123,29 @@ for x=-30,50,2 do for y=-20,60,2 do
 end end
 -- MHJ的扫掠与引擎端点分别记录；速度不能只由最后端点推测。
 TH37={runtime={objects={}}};TH39={runtime={weaponProfile=function(s)return s.profile end}}
+do
+    local state={controller={time=20,positionx=40,positiony=-30},age=20,life=100,
+        fx=317,fy=227,rlongs=100,sonspeedd=0,head=0,wscale=1,alpha=100}
+    local beam={group=10,IsLaser=true,colli=false,mhj=state}
+    TH37.runtime.objects[beam]=state
+    local r=collect(beam)[1];near(r.x,50);near(r.y,0);near(r.a,37.5);near(r.b,1.5)
+    assert(r.active,'春雪显示位移不能平移正式beam椭圆')
+end
 local mhj={group=1,x=0,y=0,a=2,b=3,rot=90,rect=2,colli=true,
     mhj={is_projectile=true,fx=481,fy=360,previousX=451,previousY=350,
         wscale=2,hscale=3,head=40,alpha=100,age=20,profile={0,0,10,10,5,5,2,0,0,0,0,0,0,0,0},
-        controller={time=20,emitters={},offsetx=0,offsety=0}}}
+        controller={time=20,emitters={},offsetx=0,offsety=0,sweepPlayer={},sweepPadding=0}}}
 local all=collect(mhj);assert(#all==2 and all[1].shape==1 and all[2].shape==6)
 near(all[2].a,6);near(all[2].b,4);near(all[2].px,-20);near(all[2].py,20/3)
+near(all[2].u2,6);assert(all[2].u3==1,'永夜扫掠须保留端点排除区')
+do
+    TH37.runtime.weaponProfile=function(s)return s.profile end
+    TH37.runtime.objects[mhj]=mhj.mhj;mhj.mhj.type=1
+    mhj.mhj.controller.positionx,mhj.mhj.controller.positiony=40,-30
+    local r=collect(mhj)[2];near(r.x,164);near(r.y,-133);near(r.px,134);near(r.py,-123)
+    assert(r.shape==6,'春雪扫掠原点不能加入显示平移')
+    TH37.runtime.objects[mhj]=nil
+end
 -- 零半径弹也可能有实体碰撞矩形；内外框、移动推挤所需历史位置均不可丢失。
 local p=mhj.mhj.profile;p[7]=0;p[11],p[12],p[13],p[14],p[15]=-3,-4,20,30,75
 local c=mhj.mhj.controller
@@ -108,10 +157,35 @@ all=collect(mhj);assert(#all==3 and all[2].shape==9 and all[3].shape==10)
 assert(all[2].a==-16 and all[2].b==-27 and all[2].u0==40 and all[2].u1==90 and all[2].u2==.75)
 assert(all[3].part==101 and all[3].u0==1 and not all[3].active and all[3].role==4)
 near(all[3].a,20/3);near(all[3].b,40/3)
+mhj.mhj.Withspeedd=true;mhj.mhj.mx=cos(40);mhj.mhj.my=sin(40)
+all=collect(mhj);near(all[2].rot,130) -- VolumeJudge用atan2(my,mx)+90，不能再加一次随速贴图的90度。
+do
+    local oldPlayer,oldLstg=player,lstg
+    player={x=7,y=9,__collision_previous_x=3,__collision_previous_y=4,native_level=37}
+    lstg={world={pl=-192,pr=192,pb=-224,pt=224}}
+    local rows=collect(mhj,false,true);local context
+    for _,r in ipairs(rows)do if r.shape==15 then context=r end end
+    assert(context and context.part==202 and context.role==4 and not context.active)
+    near(context.x,3);near(context.y,4);near(context.a,451);near(context.b,350)
+    near(context.rot,481);near(context.u0,360);near(context.u1,1);near(context.u2,0)
+    near(context.tick,-208);near(context.u3,192);near(context.px,-184);near(context.py,184)
+    player.__collision_previous_x,player.__collision_previous_y,player.native_level=nil,nil,nil
+    for _,r in ipairs(collect(mhj,false,true))do if r.shape==15 then near(r.x,7);near(r.y,9);near(r.u1,0)end end
+    player,lstg=oldPlayer,oldLstg
+end
 -- 未知手写体术必须拒收，不能沿用外接框伪装成已适配。
 local ok=pcall(collect,{group=2,x=0,y=0,a=10,b=10,rot=0,colli=true,
     native_actor_collision={contactTest=function()end}})
 assert(not ok,'未知手写判定被静默近似')
+local endedBoss={group=2,colli=true,a=20,b=20,x=0,y=100,rot=0,IsBoss=true,is_combat=false,
+    native_actor_collision={contactTest=function()error('非战斗Boss不应执行体术')end}}
+assert(#collect(endedBoss)==0,'结卡后已释放后端的非战斗Boss仍被当成障碍')
+endedBoss.is_combat=true
+local retainedHost={th38_host=true,owner=endedBoss,run={time=1202},age=1202,region=20,width=1,height=1,
+    angle=90,direction=0,follow=false,x=0,y=100}
+endedBoss.native_actor_collision.contactTest=function(_,p)return actorHit(retainedHost,p)end
+local retained=collect(endedBoss)[1]
+assert(retained.shape==8 and retained.a==20 and retained.tick==1202,'结卡瞬间体术应取闭包保留的原作host')
 -- 原ExIns火花直接使用旋转后坐标加自机A/B，不能当普通激光/圆角矩形。
 LoadTexture=function()end;LoadImage=function()end
 IsValid=function(o)return o~=nil end
