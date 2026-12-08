@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 from complete_model import Kernel,build,CompleteParameters,connected_width,summary,cost
 from relative_motion import relative_cadence
+from reachability import filter_unreachable
 
 
 def primitive(ident=1,shape=2,x=0,y=0,a=4,b=1,angle=0,part=0,role=0):
@@ -15,7 +16,7 @@ def primitive(ident=1,shape=2,x=0,y=0,a=4,b=1,angle=0,part=0,role=0):
 class CompleteModelTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.temp=tempfile.TemporaryDirectory();cls.kernel=Kernel(build(Path(cls.temp.name)/'kernel.dylib'))
+        cls.temp=tempfile.TemporaryDirectory();cls.library=build(Path(cls.temp.name)/'kernel.dylib');cls.kernel=Kernel(cls.library)
     @classmethod
     def tearDownClass(cls):cls.temp.cleanup()
     def test_actual_rectangle_corner_and_rotation(self):
@@ -87,3 +88,42 @@ class CompleteModelTests(unittest.TestCase):
         normal=np.array([[0.,1.],[0.,1.]])
         result=relative_cadence(np.zeros((2,2)),np.array([[4.5,0.],[0.,2.]]),[4,4],normals=normal)
         np.testing.assert_allclose(result,[0,.25])
+    def filtered(self,rows,old=None):
+        rows=np.asarray(rows,dtype=np.float32);old=rows.copy() if old is None else np.asarray(old,dtype=np.float32)
+        return filter_unreachable([(rows,old,np.ones(len(rows),dtype=np.float32))],self.library,CompleteParameters(y=0,player_radius=0))
+    def test_harmless_laser_outside_domain_is_removed_even_if_aabb_overlaps(self):
+        row=primitive(shape=3,x=-204,y=118.26,a=0,b=640,angle=-10);row[14:16]=[0,8]
+        old=row.copy();old[4]-=60;old[5]+=60*np.tan(np.deg2rad(10))
+        # 延长轴线会在屏外越过y=0，激光的包围框也覆盖y=0；真实多边形不会碰到控制器横线。
+        frames,audit,_=self.filtered([row],[old])
+        self.assertEqual(len(frames[0][0]),0);self.assertEqual(audit['removed_objects'],1)
+        field=self.kernel.field(frames[0],np.array([0.]),CompleteParameters(y=0,player_radius=0))
+        self.assertEqual(field[0,0],0);self.assertEqual(field[0,2],0);self.assertEqual(field[0,3],0)
+    def test_future_returning_bullet_retains_entire_trace(self):
+        far=primitive(shape=0,y=30,a=1);near=far.copy();near[5]=0
+        frames=[(far[None,:],far[None,:],np.ones(1,dtype=np.float32)),(near[None,:],far[None,:],np.ones(1,dtype=np.float32))]
+        selected,audit,_=filter_unreachable(frames,self.library,CompleteParameters(y=0,player_radius=0))
+        self.assertEqual([len(f[0]) for f in selected],[1,1]);self.assertEqual(audit['removed_parts'],0)
+    def test_fast_crossing_between_samples_is_conservatively_kept(self):
+        row=primitive(shape=0,y=-10,a=1);old=row.copy();old[5]=10
+        selected,audit,_=self.filtered([row],[old])
+        self.assertEqual(len(selected[0][0]),1);self.assertEqual(audit['removed_parts'],0)
+    def test_tiny_off_grid_collision_is_kept(self):
+        row=primitive(shape=0,x=.251,y=0,a=.001)
+        selected,_,_=self.filtered([row]);self.assertEqual(len(selected[0][0]),1)
+    def test_harmless_part_does_not_remove_dangerous_part_in_same_parent(self):
+        safe=primitive(shape=0,y=20,a=1);danger=safe.copy();danger[2]=1;danger[5]=0
+        selected,audit,_=self.filtered([safe,danger])
+        self.assertEqual(selected[0][0][:,2].tolist(),[1]);self.assertEqual(audit['removed_parts'],1)
+        self.assertEqual(audit['removed_objects'],0)
+    def test_rotating_shape_is_kept_by_conservative_envelope(self):
+        row=primitive(shape=2,y=8,a=10,b=1);old=row.copy();old[8]=180
+        selected,_,_=self.filtered([row],[old]);self.assertEqual(len(selected[0][0]),1)
+    def test_filter_preserves_every_actual_collision_on_the_domain(self):
+        random=np.random.default_rng(20261208)
+        rows=np.array([primitive(i+1,shape=i%2*2,x=random.uniform(-220,220),y=random.uniform(-30,30),a=random.uniform(.01,10),b=random.uniform(.01,10),angle=random.uniform(0,360)) for i in range(300)])
+        old=rows.copy();old[:,4:6]-=random.uniform(-12,12,(len(rows),2))
+        selected,_,_=self.filtered(rows,old);p=CompleteParameters(y=0,player_radius=0);x=np.arange(-184,184.01,.25)
+        full=self.kernel.field((rows,old,np.ones(len(rows),dtype=np.float32)),x,p)
+        reduced=self.kernel.field(selected[0],x,p)
+        np.testing.assert_array_equal(full[:,1]<=0,reduced[:,1]<=0)

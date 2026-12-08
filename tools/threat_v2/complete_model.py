@@ -8,6 +8,7 @@ import json
 import subprocess
 import numpy as np
 from model import BARRIER
+from reachability import filter_unreachable
 
 HERE=Path(__file__).resolve().parent
 
@@ -65,7 +66,7 @@ class Kernel:
 
 def build(library):
     library=Path(library);library.parent.mkdir(parents=True,exist_ok=True)
-    subprocess.run(['clang++','-O3','-ffp-contract=off','-std=c++17','-dynamiclib',str(HERE/'complete_kernel.cpp'),str(HERE/'path_dp.cpp'),'-o',str(library)],check=True)
+    subprocess.run(['clang++','-O3','-ffp-contract=off','-std=c++17','-dynamiclib',str(HERE/'complete_kernel.cpp'),str(HERE/'reachability.cpp'),str(HERE/'path_dp.cpp'),'-o',str(library)],check=True)
     return library
 
 
@@ -165,15 +166,17 @@ def summary(values,width,p):
         'gap_p10':float(np.percentile(width,10)),'moving_neighbours_mean':float(count.mean())}
 
 
-def measure(base,key,library,p=CompleteParameters(),out=None):
+def measure(base,key,library,p=CompleteParameters(),out=None,active_from=None):
     kernel=Kernel(library);meta,states,frames,born=load_complete(base,key)
     assert np.all(np.diff(states[:,11])==1),'本次标定仅含60Hz普通速度条目；不能把缓速时钟混入'
     born-=states[0,11]
+    frames,audit,removed=filter_unreachable(frames,library,p)
     x=np.arange(-184,184+p.x_step/2,p.x_step,dtype=np.float64)
     actual=np.asarray([kernel.field(frame,x,p) for frame in frames])
     widths=np.asarray([connected_width(row[:,1],x) for row in actual])
-    centre=int(np.argmin(abs(x)));first=np.flatnonzero(actual[:,centre,0]>.1);begin=int(first[0]) if len(first) else 0
-    result={'key':key,'spec':meta['spec'],'frames':len(states),'active_from':begin,'parameters':asdict(p),'policies':{},'sensitivity':{}}
+    centre=int(np.argmin(abs(x)));first=np.flatnonzero(actual[:,centre,0]>.1)
+    begin=(int(first[0]) if len(first) else 0) if active_from is None else int(active_from)
+    result={'key':key,'spec':meta['spec'],'frames':len(states),'active_from':begin,'parameters':asdict(p),'reachability':audit,'policies':{},'sensitivity':{}}
     arrays={'x':x,'times':states[:,11],'flow':actual[:,:,0],'margin':actual[:,:,1],'overlap':actual[:,:,2],'cadence':actual[:,:,3],'reading':actual[:,:,4],'gap':widths}
     for name,macro in [('fixed_centre',None),('centre_micro',False),('sparse_route',True)]:
         route=np.full(len(states),centre,dtype=int) if macro is None else plan(frames,born,x,p,kernel,actual,macro)
@@ -189,5 +192,6 @@ def measure(base,key,library,p=CompleteParameters(),out=None):
     if out is not None:
         out=Path(out);out.mkdir(parents=True,exist_ok=True)
         np.savez_compressed(out/f'{key}.npz',**{k:v.astype(np.float32) for k,v in arrays.items()})
+        (out/f'{key}.reachability.json').write_text(json.dumps({'audit':audit,'removed_parts':removed},ensure_ascii=False,indent=2,allow_nan=False)+'\n')
         (out/f'{key}.json').write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+'\n')
     return result

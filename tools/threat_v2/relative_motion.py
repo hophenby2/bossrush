@@ -5,6 +5,7 @@ from dataclasses import asdict
 from pathlib import Path
 import numpy as np
 from complete_model import HERE,CompleteParameters,load_complete,summary
+from reachability import filter_unreachable
 
 POLICIES=['fixed_centre','centre_micro','sparse_route']
 
@@ -22,6 +23,8 @@ def process(base,key,scores,library,out,stamp,selection=None,selection_hash=None
     meta,states,frames,born=load_complete(base,key)
     old=json.loads((scores/f'{key}.json').read_text());arrays=np.load(scores/f'{key}.npz')
     p=CompleteParameters(**(selection or old['parameters']));x=arrays['x'].astype(float);begin=old['active_from']
+    frames,audit,_=filter_unreachable(frames,library,p)
+    assert audit==old['reachability'],'相对速度与场计算必须采用相同的可达性筛选'
     assert all(getattr(p,k)==v for k,v in old['parameters'].items() if k not in {'reading_span','kinetic_weight','sustained_window'}), '场或规划参数变化后必须重算路线'
     routes=np.stack([arrays[name+'_route'] for name in POLICIES],axis=1)
     dt=np.r_[1,np.diff(states[:,11])];motion=np.zeros((*routes.shape,2));motion[:,:,0]=np.vstack([np.zeros((1,3)),np.diff(routes,axis=0)])/dt[:,None]
@@ -31,7 +34,7 @@ def process(base,key,scores,library,out,stamp,selection=None,selection_hash=None
     for t,(rows,previous,elapsed) in enumerate(frames):
         lib.complete_nearest_velocity(rows,previous,elapsed,len(rows),np.ascontiguousarray(routes[t],dtype=np.float64),3,p.y,p.player_radius,measured[t])
     result={'key':key,'spec':meta['spec'],'parameters':asdict(p),'frames':len(frames),'active_from':begin,
-        'absolute_baseline':old['policies'],'policies':{},'sensitivity':{},'motion_code_sha256':stamp,
+        'absolute_baseline':old['policies'],'reachability':audit,'policies':{},'sensitivity':{},'motion_code_sha256':stamp,
         'frozen_parameters_sha256':selection_hash,
         'source_score_sha256':hashlib.sha256((scores/f'{key}.json').read_bytes()).hexdigest()}
     archive={'routes':routes,'nearest_margin':measured[:,:,0],'nearest_velocity':measured[:,:,1:3],'surface_normals':measured[:,:,3:5],'player_velocity':motion,'times':states[:,11]}
@@ -64,8 +67,8 @@ def main():
     selected=json.loads(a.parameters.read_text())['parameters'] if a.parameters else None
     selection_hash=hashlib.sha256(a.parameters.read_bytes()).hexdigest() if a.parameters else None
     a.output_dir.mkdir(parents=True,exist_ok=True);library=a.output_dir/'motion.dylib'
-    subprocess.run(['clang++','-O3','-ffp-contract=off','-std=c++17','-dynamiclib',str(HERE/'complete_motion.cpp'),'-o',str(library)],check=True)
-    stamp=hashlib.sha256(b''.join((HERE/name).read_bytes() for name in ['complete_motion.cpp','relative_motion.py','complete_kernel.cpp'])).hexdigest()
+    subprocess.run(['clang++','-O3','-ffp-contract=off','-std=c++17','-dynamiclib',str(HERE/'complete_motion.cpp'),str(HERE/'reachability.cpp'),'-o',str(library)],check=True)
+    stamp=hashlib.sha256(b''.join((HERE/name).read_bytes() for name in ['complete_motion.cpp','relative_motion.py','complete_kernel.cpp','reachability.py','reachability.cpp','complete_model.py'])).hexdigest()
     rows=[]
     with ProcessPoolExecutor(max_workers=a.workers) as pool:
         futures={}
