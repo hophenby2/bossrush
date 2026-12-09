@@ -1,0 +1,4500 @@
+{
+  "format": 1,
+  "games": {
+    "2": {
+      "repository": "https://github.com/N0zoM1z0/th02.git",
+      "commit": "b54e333d5f9594928fceaf7150483399f9c8a0b0",
+      "branch": "main",
+      "members": {
+        "a1/ALL.PI": {
+          "archive": "東方封魔.録",
+          "size": 7341,
+          "sha256": "2cb0d5bd6d0d9a8a05a84c38c4ff07ce4a2d1557705ba80c495f671dd6060e3f"
+        },
+        "a1/BOMB1.BFT": {
+          "archive": "東方封魔.録",
+          "size": 5264,
+          "sha256": "e35dcf00b16f5e7312d04134d8a523b5269363f56a1f3ff6225e5f877be437e3"
+        },
+        "a1/BOMB1.PI": {
+          "archive": "東方封魔.録",
+          "size": 3793,
+          "sha256": "c0e739ac5b397a0c1d3a5434f02b2cb1f03031d71ba87a9035b2ad9eafa04fb3"
+        },
+        "a1/BOMB2.PI": {
+          "archive": "東方封魔.録",
+          "size": 10522,
+          "sha256": "68bd1e37eb9509f9b51aba9dd98d66c3ae6eec2bb75d12860cefd0a28b5f3c4d"
+        },
+        "a1/BOMB3.PI": {
+          "archive": "東方封魔.録",
+          "size": 7101,
+          "sha256": "5474ea7cbd331c9341f720bfb5011b7f8c29ddb65819fb587eb7fb93c0604d49"
+        },
+        "a1/BOMBS.BFT": {
+          "archive": "東方封魔.録",
+          "size": 1112,
+          "sha256": "14ddfc8c8d04115e588afaf5c7ea3cb9f89a1785af06f3da004b87e5fa97b9c1"
+        },
+        "a1/BOSS1.M": {
+          "archive": "東方封魔.録",
+          "size": 2066,
+          "sha256": "c3baf374aef5763106da5eb9afa4ed2a8d52d8c955dcfc24de8942dea4b57d89"
+        },
+        "a1/BOSS1.MMD": {
+          "archive": "東方封魔.録",
+          "size": 2920,
+          "sha256": "5f3b463b6ded98d5b52e4a799422f899fbbddaa26c61a2ed0d6f934d8c182232"
+        },
+        "a1/BOSS2.M": {
+          "archive": "東方封魔.録",
+          "size": 2106,
+          "sha256": "97c1bd6d79afaecb80346f8059c9ccc1421bac412ef360c292c96e972fe79a1d"
+        },
+        "a1/BOSS2.MMD": {
+          "archive": "東方封魔.録",
+          "size": 2315,
+          "sha256": "153c16d6b0b83a347aeb77489f4f42aeeea2f30fde94180679f3e7274702ad3a"
+        },
+        "a1/BOSS3.M": {
+          "archive": "東方封魔.録",
+          "size": 4080,
+          "sha256": "b3aaccd06ad5430f89d4d9b3488cce4b1c810b9d9d8010c58d210396298a2670"
+        },
+        "a1/BOSS3.MMD": {
+          "archive": "東方封魔.録",
+          "size": 4843,
+          "sha256": "ba5ef85d6b1eca0a310e7d586503dd4aba954819b5547d120995d4c0ca2219b4"
+        },
+        "a1/BOSS4.M": {
+          "archive": "東方封魔.録",
+          "size": 3076,
+          "sha256": "d533c3e139b3a019194557384dd304fd9fd7248e9e4e9d2f08d3d93286dd742b"
+        },
+        "a1/BOSS4.MMD": {
+          "archive": "東方封魔.録",
+          "size": 2639,
+          "sha256": "4e233e9bd85e0878945cf4dedab3057371414ef337dacc7710a7a3b2a321a9f5"
+        },
+        "a1/BOSS5.M": {
+          "archive": "東方封魔.録",
+          "size": 3851,
+          "sha256": "47a8a83a4fd0bbb1d1f9a63df0226f2a97ee885599ee2e53fc56f7ae995444c6"
+        },
+        "a1/BOSS5.MMD": {
+          "archive": "東方封魔.録",
+          "size": 6818,
+          "sha256": "d4fca74a1df27fc555d9dddfc4af2b1ad431fedaa1c0071c968ab1d217a00a10"
+        },
+        "a1/BUT.PI": {
+          "archive": "東方封魔.録",
+          "size": 1218,
+          "sha256": "0457e36cffcc542833079a58c1654730650388b9125134a580e42d30af559d4d"
+        },
+        "a1/DEMO1.REC": {
+          "archive": "東方封魔.録",
+          "size": 14000,
+          "sha256": "420233da2d030226471d27b1411a791713fb5313bb28a8f67c14b3285dc3d58f"
+        },
+        "a1/DEMO2.REC": {
+          "archive": "東方封魔.録",
+          "size": 14000,
+          "sha256": "21eb02164011ad513c53c849ef9e247c95c8acc0fc3f2a87da4f4d7f3c5f7dda"
+        },
+        "a1/DEMO3.REC": {
+          "archive": "東方封魔.録",
+          "size": 14000,
+          "sha256": "d11be53ea58633b3e3221d8a002bfd5ce30c1c89a052366a840e08d4d933a272"
+        },
+        "a1/ED01.PI": {
+          "archive": "東方封魔.録",
+          "size": 19420,
+          "sha256": "edab172a8e575e5a002d56bb717bbf50225c7aee91444e3a8989c9561dee7865"
+        },
+        "a1/ED02.PI": {
+          "archive": "東方封魔.録",
+          "size": 13717,
+          "sha256": "4051e1f106f5356ba160f47310cb87e187b3b6cd68c6a9925e0080d9ebe49a45"
+        },
+        "a1/ED03.PI": {
+          "archive": "東方封魔.録",
+          "size": 20738,
+          "sha256": "acb37e600027af560c9acfa8c39a400c26aec937168e467e7b5e276a34bae4b5"
+        },
+        "a1/ED03A.RGB": {
+          "archive": "東方封魔.録",
+          "size": 48,
+          "sha256": "394c5d37b4625fee0f103025ece768ce7ae4b118905e6f5bec2ee3ebf8e243d2"
+        },
+        "a1/ED04.PI": {
+          "archive": "東方封魔.録",
+          "size": 11029,
+          "sha256": "3696c3925a0896d21ca2570ab3eb849ee86ece72e7b4ae893a87a61812c2738d"
+        },
+        "a1/ED05.PI": {
+          "archive": "東方封魔.録",
+          "size": 12354,
+          "sha256": "a847495bb37ba9f9de5e168d0ea63b184fa6243e120bbf931423f15e8504268b"
+        },
+        "a1/ED06.PI": {
+          "archive": "東方封魔.録",
+          "size": 16291,
+          "sha256": "f05686ec4253781ad05f3a1494537b564c602a9c18d182d849c90032c67fedff"
+        },
+        "a1/ED06A.RGB": {
+          "archive": "東方封魔.録",
+          "size": 48,
+          "sha256": "2865cc7b55037dc9fb94c2754b4b200b6ba2215fd75ed623e1fa9ca13caa330f"
+        },
+        "a1/ED06B.RGB": {
+          "archive": "東方封魔.録",
+          "size": 48,
+          "sha256": "dc98608f9278993610fd11e6d74c1f6e44b4c952b6c491451aec679aeb4bafcc"
+        },
+        "a1/ED06C.RGB": {
+          "archive": "東方封魔.録",
+          "size": 48,
+          "sha256": "b39cc5fcae9b76f9a34a6d851de87e7de51b7aeacaf6f64c4c2196ba22d8bbd5"
+        },
+        "a1/ED07.PI": {
+          "archive": "東方封魔.録",
+          "size": 14672,
+          "sha256": "bd3df42ad753c66a81e6650bc59112d2b799949b9470e8798b8e75454833cda6"
+        },
+        "a1/ED07A.RGB": {
+          "archive": "東方封魔.録",
+          "size": 48,
+          "sha256": "b39cc5fcae9b76f9a34a6d851de87e7de51b7aeacaf6f64c4c2196ba22d8bbd5"
+        },
+        "a1/ED07B.RGB": {
+          "archive": "東方封魔.録",
+          "size": 48,
+          "sha256": "6b1d422f516a0249f26e95c108fc9ad7c5950b5a45a4996f489569821b33ede7"
+        },
+        "a1/ED08.PI": {
+          "archive": "東方封魔.録",
+          "size": 26588,
+          "sha256": "217e403f7fea5fdf97ba78803bb02ad5d9526bfe671ed9f184c2233f2b4f2aff"
+        },
+        "a1/ED08A.RGB": {
+          "archive": "東方封魔.録",
+          "size": 48,
+          "sha256": "c94360ab24fea49fc4f7dfbad146401cc24fe5dc6fdda4f7f13c514522ce4b6f"
+        },
+        "a1/ED08B.RGB": {
+          "archive": "東方封魔.録",
+          "size": 48,
+          "sha256": "37481bb16cc2ebffdbebba754e4b67a7e325172784e48638568a88f602be2cf4"
+        },
+        "a1/ED08C.RGB": {
+          "archive": "東方封魔.録",
+          "size": 48,
+          "sha256": "23e577eee0e5449d3c49addeb26ae96073f56ed6020708ce619210b64158b939"
+        },
+        "a1/ED09.PI": {
+          "archive": "東方封魔.録",
+          "size": 11998,
+          "sha256": "35ba9ed5166317be0908ff00f53659d58c8000ec1f7dd167b4240a5f45adfb1d"
+        },
+        "a1/END1.M": {
+          "archive": "東方封魔.録",
+          "size": 1203,
+          "sha256": "35a3fba0d8eefa525fb78c1906fd719dd4c4b6d99db0621ae64d5e89c14a78cd"
+        },
+        "a1/END1.MMD": {
+          "archive": "東方封魔.録",
+          "size": 1117,
+          "sha256": "4fc15bb9aff36975783357c26f4f030796c8cec07ab21c2e1d8d0f9ea301f2e9"
+        },
+        "a1/END1.TXT": {
+          "archive": "東方封魔.録",
+          "size": 2346,
+          "sha256": "be641e539ed46b93e3498e4109b34c5111f3d5e2005ac4174016b72c2c956aa7"
+        },
+        "a1/END2.TXT": {
+          "archive": "東方封魔.録",
+          "size": 4324,
+          "sha256": "d503e8993fdd115b35f970ca83818d7dedc70880351ecc312cf40b322262a17a"
+        },
+        "a1/END3.TXT": {
+          "archive": "東方封魔.録",
+          "size": 552,
+          "sha256": "16d60ff7ee23fbbf86122f93a3f59da1417662c5fcb093aacc6dd7da1f37158b"
+        },
+        "a1/ENDFT.BFT": {
+          "archive": "東方封魔.録",
+          "size": 15440,
+          "sha256": "aaefe0932ad470a3810e07881db9ffd81e85f27b5f6aa3a007398a67da0e7b71"
+        },
+        "a1/ENDING.M": {
+          "archive": "東方封魔.録",
+          "size": 2908,
+          "sha256": "b1d263cff1489c49ef6a668bbb87a2c7f6213b27837f47c1e52c99b48403cf27"
+        },
+        "a1/ENDING.MMD": {
+          "archive": "東方封魔.録",
+          "size": 10571,
+          "sha256": "11d5162032f93a103aba78e1ae1bc1cb35553a6edd06abe8250f263fa9cf8eb5"
+        },
+        "a1/EXTRA.PI": {
+          "archive": "東方封魔.録",
+          "size": 1270,
+          "sha256": "f97a892c6d01e9c03a986d92a93a17b049fc453a75825e5935ffb2d3f15a227f"
+        },
+        "a1/EYE.PI": {
+          "archive": "東方封魔.録",
+          "size": 2080,
+          "sha256": "1d129c328ba61cfae6a7fe0de6a14e64d15cd1c8ba784d8b81fa914ea43668fa"
+        },
+        "a1/GMINIT.MMD": {
+          "archive": "東方封魔.録",
+          "size": 408,
+          "sha256": "a87c7fcc5fba0bf8614be4f79058b372730f6641a1d701bfd1633f5b7ea17f48"
+        },
+        "a1/HUUMA.EFC": {
+          "archive": "東方封魔.録",
+          "size": 1127,
+          "sha256": "8bb2e609a0b8789728c431000b2d17de9e15969177e525ed4cd104928aedc830"
+        },
+        "a1/MIKO.BFT": {
+          "archive": "東方封魔.録",
+          "size": 7760,
+          "sha256": "e62cca542491b6b411573be97c98fb14a903823e2b222857ff1d8877b2bc67d6"
+        },
+        "a1/MIKO16.BFT": {
+          "archive": "東方封魔.録",
+          "size": 10321,
+          "sha256": "7276ec62a91ebb8498b2922338810b3a7511a206c865db69c7257b9facdc3d09"
+        },
+        "a1/MIKO32.BFT": {
+          "archive": "東方封魔.録",
+          "size": 19536,
+          "sha256": "64b7eaea29171c8722a5fb82edf65fa41e435a05fb3ac39a675d0705aedb93f8"
+        },
+        "a1/MIKOFT.BFT": {
+          "archive": "東方封魔.録",
+          "size": 8224,
+          "sha256": "95589207a23b99b0560e282bb14b9a9967c5d529c47c736578662697e3649cd1"
+        },
+        "a1/MIKO_K.MPN": {
+          "archive": "東方封魔.録",
+          "size": 32822,
+          "sha256": "9320f30dc60712a3dde594a9f59a75bbd3ac72802abea0abbaef1534c37c47f1"
+        },
+        "a1/MIMA.BFT": {
+          "archive": "東方封魔.録",
+          "size": 32848,
+          "sha256": "262bd65dcc794120654929793cca66edc4044aeec06abe0e13da7c57b2dd78bd"
+        },
+        "a1/MIMA.M": {
+          "archive": "東方封魔.録",
+          "size": 3546,
+          "sha256": "4f15eae02b63d6dc254d498f9f5872912943e30dca08621443d689162e0c52d4"
+        },
+        "a1/MIMA.MMD": {
+          "archive": "東方封魔.録",
+          "size": 5137,
+          "sha256": "15c470c271ce33008ba746092663f88f3293d3aedd8e35c73a4a281c54cabc41"
+        },
+        "a1/MIMA1.BFT": {
+          "archive": "東方封魔.録",
+          "size": 27728,
+          "sha256": "a365784bf3afb093012e8ddc24643ff1ffe97d443aa897832bd53c8de65c2c82"
+        },
+        "a1/MIMA2.BFT": {
+          "archive": "東方封魔.録",
+          "size": 9296,
+          "sha256": "a4b0bd7a654ba89488ef989ce35fd0b3e2418fec140785df5f441b8b25eae16f"
+        },
+        "a1/MUSIC.TXT": {
+          "archive": "東方封魔.録",
+          "size": 12600,
+          "sha256": "9b0e7725e52d5279be358e14d7cc11396a7a77060a129c080f20ae160cba55e0"
+        },
+        "a1/OP.M": {
+          "archive": "東方封魔.録",
+          "size": 2941,
+          "sha256": "65308fa8ff99b7f6c42e5f87eeb1d5c8a58c1e9f98e93484dc84b7db009a5e99"
+        },
+        "a1/OP.MMD": {
+          "archive": "東方封魔.録",
+          "size": 3994,
+          "sha256": "4dafe853009cbb1c2d218144635e2c9ec1906391fbc56eae8478933ad1e3f515"
+        },
+        "a1/OP.PI": {
+          "archive": "東方封魔.録",
+          "size": 11849,
+          "sha256": "33f1b6824d059b9b44c93e7a97864a657142bbbafb15cc52d17b2e4440da7ddc"
+        },
+        "a1/OP.RGB": {
+          "archive": "東方封魔.録",
+          "size": 48,
+          "sha256": "940636cf77c1789e9bfafbd8d43589fa5f824345dd8c63014ddd107306f1c795"
+        },
+        "a1/OP2.PI": {
+          "archive": "東方封魔.録",
+          "size": 14297,
+          "sha256": "5b265d3d814ca3e4ad69864ffd0604a1951d78fe71faa5254907e096dc84287a"
+        },
+        "a1/OP3.PI": {
+          "archive": "東方封魔.録",
+          "size": 13512,
+          "sha256": "47285606193c39cb862511372797acb1ca3fdc9a9db1b0ee49a04d879983325a"
+        },
+        "a1/OPA.PI": {
+          "archive": "東方封魔.録",
+          "size": 9566,
+          "sha256": "29fd078fe8c4385e613a243d9ce0f712d554b08a6ab13307766ff09c30ff94f8"
+        },
+        "a1/OPB.PI": {
+          "archive": "東方封魔.録",
+          "size": 9116,
+          "sha256": "4b9bff8bfdb1d3d27ce88e5e8ecb5ea071bdbdc0f91523fea25e16989d66be30"
+        },
+        "a1/OPC.PI": {
+          "archive": "東方封魔.録",
+          "size": 8509,
+          "sha256": "9c7ab8806dc9b5c11477fc53118799582e6f0832ea63e5440d8943171be3eba2"
+        },
+        "a1/OP_H.BFT": {
+          "archive": "東方封魔.録",
+          "size": 2080,
+          "sha256": "6a982c932baf750867afd0035fcff42236cde5473dbfbab9d10b93955d35508c"
+        },
+        "a1/OP_H.RGB": {
+          "archive": "東方封魔.録",
+          "size": 48,
+          "sha256": "a44f530d2f8a7a3aa7e9c85e463f63f05cdea3593af15ad6b575f94a5a71085a"
+        },
+        "a1/STAGE0.BBT": {
+          "archive": "東方封魔.録",
+          "size": 12368,
+          "sha256": "59d9c8aad9ca267cd86b42beed9c1340bd80fa46076f9b5f5842e39e8526e003"
+        },
+        "a1/STAGE0.BFT": {
+          "archive": "東方封魔.録",
+          "size": 10320,
+          "sha256": "2ef2c03acda46e2c61956071adb734ef542437491825e1c4043ac8cbed3a3e07"
+        },
+        "a1/STAGE0.BMT": {
+          "archive": "東方封魔.録",
+          "size": 6224,
+          "sha256": "4fb282215066e8f92a542024fb86862bc28ab6baa30996a71723d003deeaab50"
+        },
+        "a1/STAGE0.DT1": {
+          "archive": "東方封魔.録",
+          "size": 5478,
+          "sha256": "c58cfd055ef69330bef4fce93f8c77be61a9045e76f1ed849180ab5529d6613f"
+        },
+        "a1/STAGE0.M": {
+          "archive": "東方封魔.録",
+          "size": 2322,
+          "sha256": "9e21a9a19fa3ff697945a8e10edd18a6081f1669d3efb25b3bf932c07f4d1b12"
+        },
+        "a1/STAGE0.MAP": {
+          "archive": "東方封魔.録",
+          "size": 3082,
+          "sha256": "b0842b4ac0c1236eec1d93d40423d76d9faad220ec4364713597b0758dd3b6e4"
+        },
+        "a1/STAGE0.MMD": {
+          "archive": "東方封魔.録",
+          "size": 4501,
+          "sha256": "01297b936c6b766b3780b652cfefcfed677f7fc34e0399f43a3c2710a094dd0b"
+        },
+        "a1/STAGE0.MPN": {
+          "archive": "東方封魔.録",
+          "size": 11830,
+          "sha256": "9a2a61058406a8e907b5a7f6e72c460700feb8c8c54e5ff492c14a8018e1ae3a"
+        },
+        "a1/STAGE0.TXT": {
+          "archive": "東方封魔.録",
+          "size": 1920,
+          "sha256": "d186f0432d3d283eed0f76f43dcb2c7dd485824db4a7d5c2576ef77c98c79dbc"
+        },
+        "a1/STAGE1.BBT": {
+          "archive": "東方封魔.録",
+          "size": 18512,
+          "sha256": "80c844ea9bf4c29df177fb6f78dfd5ac53e8885649af5ce58eba429c68b24638"
+        },
+        "a1/STAGE1.BFT": {
+          "archive": "東方封魔.録",
+          "size": 4176,
+          "sha256": "5136680505ad087d98c2224a5abf285c6cebb1bade322acc2392b246f178438b"
+        },
+        "a1/STAGE1.BMT": {
+          "archive": "東方封魔.録",
+          "size": 10320,
+          "sha256": "f44f6e14d76756e80e28a6cd534ae9917096453fbf69945cf24e0f82618ea1d4"
+        },
+        "a1/STAGE1.DT1": {
+          "archive": "東方封魔.録",
+          "size": 4806,
+          "sha256": "c82c6a0fbd7ef4abdeb4f19e8dab58906c259a6e0c7c5f7f533e148f8d9f6f46"
+        },
+        "a1/STAGE1.M": {
+          "archive": "東方封魔.録",
+          "size": 2819,
+          "sha256": "c495961a0a1dd6ac351f67252c427a1e32eadddf32f723af74484818d7ae66ee"
+        },
+        "a1/STAGE1.MAP": {
+          "archive": "東方封魔.録",
+          "size": 3082,
+          "sha256": "1ebcf8936f0a7d27db49d5ab96f0f8abbb8c50c0137c1bc380e6f42646d7a622"
+        },
+        "a1/STAGE1.MMD": {
+          "archive": "東方封魔.録",
+          "size": 2950,
+          "sha256": "bcb4c0a78f47f648ad98d699d8e8f5e8868e2a5b28abe1520b6d258d2290f8d7"
+        },
+        "a1/STAGE1.MPN": {
+          "archive": "東方封魔.録",
+          "size": 12342,
+          "sha256": "b1631fd762323458fb1e0645bbfaf44fe5fb310c85b628cbdfb8b955c3109144"
+        },
+        "a1/STAGE1.TXT": {
+          "archive": "東方封魔.録",
+          "size": 2800,
+          "sha256": "162da24837600ebbb054745a72375df62757cee8936d36e8eb72aec27d5546f1"
+        },
+        "a1/STAGE2.BBT": {
+          "archive": "東方封魔.録",
+          "size": 8272,
+          "sha256": "9d3a7f7c264ecee044914147f458f2c097a86deca698ea77ee89ae3a7e50a1b3"
+        },
+        "a1/STAGE2.BFT": {
+          "archive": "東方封魔.録",
+          "size": 8272,
+          "sha256": "8fcfd05406ee13768f168ea2622d374412caf1166036f6473ab6ebbde701197b"
+        },
+        "a1/STAGE2.BMT": {
+          "archive": "東方封魔.録",
+          "size": 4176,
+          "sha256": "33b9d98fbfe7e2b361ff8c901b8523f6003eb80b6fbb1d92340b15e2d5777236"
+        },
+        "a1/STAGE2.DT1": {
+          "archive": "東方封魔.録",
+          "size": 7518,
+          "sha256": "e6968f19760261e4bbb195f191692c944c609f3f8e9754acc1ae458b01708acd"
+        },
+        "a1/STAGE2.M": {
+          "archive": "東方封魔.録",
+          "size": 1782,
+          "sha256": "3afeec0b5540b0ac4df255638922c77889fa7058d27e49b2dc2d1e6136a430da"
+        },
+        "a1/STAGE2.MAP": {
+          "archive": "東方封魔.録",
+          "size": 3082,
+          "sha256": "0ef1b365a478aafa6d00681420520f54aaa3b87f48aaf37dd7f5a7b8c435d092"
+        },
+        "a1/STAGE2.MMD": {
+          "archive": "東方封魔.録",
+          "size": 3664,
+          "sha256": "70135b66f76f127144ea74b7af63c270b85acfecbba91c71cc23d13e966a8529"
+        },
+        "a1/STAGE2.MPN": {
+          "archive": "東方封魔.録",
+          "size": 10038,
+          "sha256": "1c9d212753e3082cb01406a75a40f09481a36e7fb65398ff2afafc1ef4e0cff2"
+        },
+        "a1/STAGE2.TXT": {
+          "archive": "東方封魔.録",
+          "size": 880,
+          "sha256": "07108c5b4496a3901dbe0da60bb044f95ac5603fc9288050c9f374aed4d35faa"
+        },
+        "a1/STAGE2_B.BBT": {
+          "archive": "東方封魔.録",
+          "size": 14416,
+          "sha256": "9d993587ce9b683c82275a06514e932079590b525e49fabe5bcc49e4ba599e90"
+        },
+        "a1/STAGE3.BBT": {
+          "archive": "東方封魔.録",
+          "size": 592,
+          "sha256": "d33ab0d89e28c21e2c6efbd57ee6bf598abf25cb816689f82e448ef853131216"
+        },
+        "a1/STAGE3.BFT": {
+          "archive": "東方封魔.録",
+          "size": 10320,
+          "sha256": "9891d7302e660bee5eb7bda0e17b6015a44a1b6769614f8e2e4b0eba72306546"
+        },
+        "a1/STAGE3.BMT": {
+          "archive": "東方封魔.録",
+          "size": 6224,
+          "sha256": "228e2d780ef8c312a17a67a3ac03a43be1f211f857c93602747a582195e39b9e"
+        },
+        "a1/STAGE3.DT1": {
+          "archive": "東方封魔.録",
+          "size": 14025,
+          "sha256": "71b696a01c42d55112220e1620b35d9bb51adde0bf7a2cd0602fec014c2900a2"
+        },
+        "a1/STAGE3.M": {
+          "archive": "東方封魔.録",
+          "size": 4073,
+          "sha256": "46664afd7b473092841dd962d17df4883d5346ce0c946930824fd049fab976e5"
+        },
+        "a1/STAGE3.MAP": {
+          "archive": "東方封魔.録",
+          "size": 3082,
+          "sha256": "5dea08a3f6fe03e2fccbf6770d531f724034c2b19bc3c7dffda2df6ce6cdf1f0"
+        },
+        "a1/STAGE3.MMD": {
+          "archive": "東方封魔.録",
+          "size": 4279,
+          "sha256": "9aab5990925bdec6242c3057b8aa047231ce841959a127853c5f109e517143c1"
+        },
+        "a1/STAGE3.MPN": {
+          "archive": "東方封魔.録",
+          "size": 12086,
+          "sha256": "1ab458211a780c9176c0e6489bdadcde868d0c17789b1eb687ab51687c428fa6"
+        },
+        "a1/STAGE3.TXT": {
+          "archive": "東方封魔.録",
+          "size": 4160,
+          "sha256": "8dd9dfe08ce64c648643c47a96581f7bfa9cb762f262d01219b8feb27e119a79"
+        },
+        "a1/STAGE3_B.BFT": {
+          "archive": "東方封魔.録",
+          "size": 23120,
+          "sha256": "a280b22b173292288dd38b5106bad580f3ce7415b496e319dcd996e6e8be7964"
+        },
+        "a1/STAGE3_B.BTT": {
+          "archive": "東方封魔.録",
+          "size": 2128,
+          "sha256": "e7fdfa201c90552c1a9150c2fc0c788c5e76f6b9f04c5b1a10f18a9e73d7f863"
+        },
+        "a1/STAGE4.BBT": {
+          "archive": "東方封魔.録",
+          "size": 112,
+          "sha256": "b01669ee2e1d604a2cc02acd4eb50d115418d47a3f7e0bc04b835d0860899d59"
+        },
+        "a1/STAGE4.BFT": {
+          "archive": "東方封魔.録",
+          "size": 8272,
+          "sha256": "e2faa8d0d5f8f052ca7ecd92461fb7179385983235cc4d9650a15789e5006605"
+        },
+        "a1/STAGE4.BMT": {
+          "archive": "東方封魔.録",
+          "size": 112,
+          "sha256": "0dd74c8c7b501259bb735f3d5f1c1c42b910028dcb77543f51045d6551211bd7"
+        },
+        "a1/STAGE4.DT1": {
+          "archive": "東方封魔.録",
+          "size": 4214,
+          "sha256": "d86d472a84ad6b373c2195f26e87b303aaf83e787655513555da48028522bb36"
+        },
+        "a1/STAGE4.M": {
+          "archive": "東方封魔.録",
+          "size": 4674,
+          "sha256": "41b189dc062ab3376468f325fe2207a979c837b401c5a9a3f9251bf4e2067708"
+        },
+        "a1/STAGE4.MAP": {
+          "archive": "東方封魔.録",
+          "size": 3082,
+          "sha256": "3080adc9335f3b5ecd2d307bfe29e5b6c13e87d4f4e0af2efb6aa06210737017"
+        },
+        "a1/STAGE4.MMD": {
+          "archive": "東方封魔.録",
+          "size": 2020,
+          "sha256": "55f213a8d76ee7904ef18965ad9e74a3ac1961328b2a7c3b8419e3fc1d6af085"
+        },
+        "a1/STAGE4.MPN": {
+          "archive": "東方封魔.録",
+          "size": 5942,
+          "sha256": "e7dbf03ec2a6d22c5b8224648ca922791bf2c2014925b171b4ef3268ddedb974"
+        },
+        "a1/STAGE4.TXT": {
+          "archive": "東方封魔.録",
+          "size": 4560,
+          "sha256": "d96ada7d47521af734bd7331cb495de2e713bc0b81beff97feb1fdd868189139"
+        },
+        "a1/STAGE5.BBT": {
+          "archive": "東方封魔.録",
+          "size": 112,
+          "sha256": "b01669ee2e1d604a2cc02acd4eb50d115418d47a3f7e0bc04b835d0860899d59"
+        },
+        "a1/STAGE5.BFT": {
+          "archive": "東方封魔.録",
+          "size": 16464,
+          "sha256": "92f97b748bcd72516036fadd5636efec38260685090a310eca5553876453f01e"
+        },
+        "a1/STAGE5.BMT": {
+          "archive": "東方封魔.録",
+          "size": 112,
+          "sha256": "0dd74c8c7b501259bb735f3d5f1c1c42b910028dcb77543f51045d6551211bd7"
+        },
+        "a1/STAGE5.DT1": {
+          "archive": "東方封魔.録",
+          "size": 12360,
+          "sha256": "fb2e735dacbba93469351369e9b479ece5828ce7e5ed5859c684383ca9016e30"
+        },
+        "a1/STAGE5.M": {
+          "archive": "東方封魔.録",
+          "size": 4051,
+          "sha256": "8e1def06c11b66dd4ada1faf2b08ae0b81cc360c4a6e60b86f546add7a0c01ba"
+        },
+        "a1/STAGE5.MAP": {
+          "archive": "東方封魔.録",
+          "size": 3082,
+          "sha256": "c6c474304d453598c6348264d7ac2c537af4e2b7f57ff3937413a85cdcad84d5"
+        },
+        "a1/STAGE5.MMD": {
+          "archive": "東方封魔.録",
+          "size": 6823,
+          "sha256": "1e24f10fe5479be157382a4e41db7c026d4fe81fdf08df18e60d21d8272cb38e"
+        },
+        "a1/STAGE5.MPN": {
+          "archive": "東方封魔.録",
+          "size": 3254,
+          "sha256": "e87893971fba8f098610c00e26763258b6cec8d9a313da5974ef6eab955f7fcd"
+        },
+        "a1/STAGE5.TXT": {
+          "archive": "東方封魔.録",
+          "size": 2480,
+          "sha256": "cf3aa52e598c130ed87b703b05592df64fa8aad313ae1e530bed932a506ffbb6"
+        },
+        "a1/STAGE5B1.BFT": {
+          "archive": "東方封魔.録",
+          "size": 24656,
+          "sha256": "cbc0472ecd3ccc0917018e4cb6fc58c0f94ed25570ba92b2b575e90820c5dbce"
+        },
+        "a1/STAGE5B2.BFT": {
+          "archive": "東方封魔.録",
+          "size": 18512,
+          "sha256": "b334803d48261db6f1f48bae88ffa07821a6f9e68431ed6f0ff12247d2545da5"
+        },
+        "a1/TS1.PI": {
+          "archive": "東方封魔.録",
+          "size": 6692,
+          "sha256": "129b2d9dbad7060e54d3e3dfc3e7e05b6f2d1337099f7800f6752a297189a72b"
+        },
+        "a1/TS2.PI": {
+          "archive": "東方封魔.録",
+          "size": 4689,
+          "sha256": "911fab6ca0ef4abe357f5ac035fdff09c931c6ce3620526b45a637bf99c4f17d"
+        },
+        "a1/TS3.PI": {
+          "archive": "東方封魔.録",
+          "size": 3524,
+          "sha256": "83d747180cdbc7711f23295df6d9ff7071c98f44961075ced65abdb0c3eaa215"
+        },
+        "a1/TSELECT.PI": {
+          "archive": "東方封魔.録",
+          "size": 29035,
+          "sha256": "3e935b53d10ac427583fe5bdc61bf29f5ec3440b87fa8fee9cd933c8ab47ce43"
+        }
+      },
+      "exported": {
+        "a1/BOMB1.BFT": "bfnt",
+        "a1/BOMBS.BFT": "bfnt",
+        "a1/ENDFT.BFT": "bfnt",
+        "a1/MIKO.BFT": "bfnt",
+        "a1/MIKO16.BFT": "bfnt",
+        "a1/MIKO32.BFT": "bfnt",
+        "a1/MIKOFT.BFT": "bfnt",
+        "a1/MIMA.BFT": "bfnt",
+        "a1/MIMA1.BFT": "bfnt",
+        "a1/MIMA2.BFT": "bfnt",
+        "a1/OP_H.BFT": "bfnt",
+        "a1/STAGE0.BBT": "bfnt",
+        "a1/STAGE0.BFT": "bfnt",
+        "a1/STAGE0.BMT": "bfnt",
+        "a1/STAGE1.BBT": "bfnt",
+        "a1/STAGE1.BFT": "bfnt",
+        "a1/STAGE1.BMT": "bfnt",
+        "a1/STAGE2.BBT": "bfnt",
+        "a1/STAGE2.BFT": "bfnt",
+        "a1/STAGE2.BMT": "bfnt",
+        "a1/STAGE2_B.BBT": "bfnt",
+        "a1/STAGE3.BBT": "bfnt",
+        "a1/STAGE3.BFT": "bfnt",
+        "a1/STAGE3.BMT": "bfnt",
+        "a1/STAGE3_B.BFT": "bfnt",
+        "a1/STAGE3_B.BTT": "bfnt",
+        "a1/STAGE4.BBT": "bfnt",
+        "a1/STAGE4.BFT": "bfnt",
+        "a1/STAGE4.BMT": "bfnt",
+        "a1/STAGE5.BBT": "bfnt",
+        "a1/STAGE5.BFT": "bfnt",
+        "a1/STAGE5.BMT": "bfnt",
+        "a1/STAGE5B1.BFT": "bfnt",
+        "a1/STAGE5B2.BFT": "bfnt"
+      }
+    },
+    "4": {
+      "repository": "https://github.com/N0zoM1z0/th04.git",
+      "commit": "8468c6ff9d80b2d4b9afe419c05900f412f10c93",
+      "branch": "port/modern-64",
+      "members": {
+        "a1/BB0.BB": {
+          "archive": "東方幻想.郷",
+          "size": 2048,
+          "sha256": "aa3960318a4f6131d1259c3edb6dc6b2ec9ee7f6ff12b787031334e186ec67d3"
+        },
+        "a1/BB0.CDG": {
+          "archive": "東方幻想.郷",
+          "size": 52624,
+          "sha256": "c4eb46ef76aeb1aa1fa38f4650e43a9ddc8bfffbdb6fdf3708cee5e7863e329d"
+        },
+        "a1/BB1.BB": {
+          "archive": "東方幻想.郷",
+          "size": 2048,
+          "sha256": "589f1b12e93ebf43808cfc1b3d9270ab3a92cba275048dd9cd288e2c09f9b751"
+        },
+        "a1/BB1.CDG": {
+          "archive": "東方幻想.郷",
+          "size": 52624,
+          "sha256": "8b907ddf7b792bd288d0451922fbd5a1c74f2bf4495386e02d3f17ea9ac1342f"
+        },
+        "a1/BSS0.CD2": {
+          "archive": "東方幻想.郷",
+          "size": 40976,
+          "sha256": "3421f966c6912e3167b85a5428a8f69fa9cd4244da9b153496ee60220c0cea4c"
+        },
+        "a1/BSS1.CD2": {
+          "archive": "東方幻想.郷",
+          "size": 40976,
+          "sha256": "7eadef5ec0d869463a1ad9f963fc0518d7670586eb9efda621afcb388fbcebbf"
+        },
+        "a1/BSS2.CD2": {
+          "archive": "東方幻想.郷",
+          "size": 40976,
+          "sha256": "7ff241a9fa0aa80a6a23a70428616dde47aa1eab232560ba98e7b8fa6a5c61fe"
+        },
+        "a1/BSS4.CD2": {
+          "archive": "東方幻想.郷",
+          "size": 40976,
+          "sha256": "f1938e658ef7560a3874a0c140bad650a6b8fae1733353809aa0a3d42835a9f6"
+        },
+        "a1/BSS5.CD2": {
+          "archive": "東方幻想.郷",
+          "size": 20496,
+          "sha256": "61fea31c6cfa0f06d274c09fc81947e364ba39ef9a9e1d27e70b2fbecef47bda"
+        },
+        "a1/BSS6.CD2": {
+          "archive": "東方幻想.郷",
+          "size": 10256,
+          "sha256": "883e5686a652527ce46aac9f935d3aea0f32f7a326ad321dd8fc73554f423dee"
+        },
+        "a1/BSS7.CD2": {
+          "archive": "東方幻想.郷",
+          "size": 30736,
+          "sha256": "0bec0e69efcd29379a6734604f22732c2b1519e853fb44c8a9265aadcda964eb"
+        },
+        "a1/BSS8.CD2": {
+          "archive": "東方幻想.郷",
+          "size": 10256,
+          "sha256": "812a8ae584b0395b45f41d9c69422a62d792abf072027aa49cac5cfb3c137f1a"
+        },
+        "a1/DEMO1.REC": {
+          "archive": "東方幻想.郷",
+          "size": 8000,
+          "sha256": "27698341889f48abbb5ba13117315d112e73dfdcf002167af2c9deb86c3d454b"
+        },
+        "a1/DEMO2.REC": {
+          "archive": "東方幻想.郷",
+          "size": 8000,
+          "sha256": "cfa34a84070ab283cf129ad3f82efc434319c069c70e2cddafd0ef62076ac97b"
+        },
+        "a1/DEMO3.REC": {
+          "archive": "東方幻想.郷",
+          "size": 8000,
+          "sha256": "f17cb6f6e47700ae6b075ef0f0d3a3cf9af6d3726dd4946e5c1baf907176937d"
+        },
+        "a1/DEMO4.REC": {
+          "archive": "東方幻想.郷",
+          "size": 8000,
+          "sha256": "e560ce77732cc336b7f117a7c1de1551f75eaa40be032beffb9d2d40e54f3318"
+        },
+        "a1/EYE.RGB": {
+          "archive": "東方幻想.郷",
+          "size": 48,
+          "sha256": "00b6a1caf1608cb6b7393facd9453358d9d477599117828ee8086a323455455d"
+        },
+        "a1/EYE0.CDG": {
+          "archive": "東方幻想.郷",
+          "size": 33808,
+          "sha256": "9749f8fe0a4b4542e42010122d92e5c6dde6fb02f274c63e2daa79310d2ed198"
+        },
+        "a1/EYE1.CDG": {
+          "archive": "東方幻想.郷",
+          "size": 33809,
+          "sha256": "11b679c82d316f9d0d9b847c53dde003bda500948ea46235b8410512ffb50c36"
+        },
+        "a1/EYE2.CDG": {
+          "archive": "東方幻想.郷",
+          "size": 33808,
+          "sha256": "2795acfa282b7c4a50f654906241a8fc72402eb31229f1b6587976ed87349b5c"
+        },
+        "a1/EYE3.CDG": {
+          "archive": "東方幻想.郷",
+          "size": 33808,
+          "sha256": "a95484fc6e0c9f93c452595e2323ddbca8bf674918ec7ed0d3ab2582d17c017b"
+        },
+        "a1/EYE4.CDG": {
+          "archive": "東方幻想.郷",
+          "size": 33809,
+          "sha256": "af318b3c9e2315c890de2939a47f70d8c0cde59930fa5b52cd99ee4564533a93"
+        },
+        "a1/GAMEFT.BFT": {
+          "archive": "東方幻想.郷",
+          "size": 8224,
+          "sha256": "84ef72a47f5dd84407f548cb2e0faa6966e08a5a1813f04ba5f07ae6a06ec03e"
+        },
+        "a1/KAO0.CD2": {
+          "archive": "東方幻想.郷",
+          "size": 61456,
+          "sha256": "3a8b677d21d86da281512735ec58d9764df9fa082db5409d76ca9beda43c4d50"
+        },
+        "a1/KAO1.CD2": {
+          "archive": "東方幻想.郷",
+          "size": 51216,
+          "sha256": "7cd48ad154f1748ed0fdc808d620aa2cd502eb1ad529f933ea84f8c92f706ebe"
+        },
+        "a1/KAO2.CD2": {
+          "archive": "東方幻想.郷",
+          "size": 30736,
+          "sha256": "a8be75dcab51b3a34f084b20eb74d62f48db8edc56460efa2681b3ff27ecd895"
+        },
+        "a1/KAO3.CD2": {
+          "archive": "東方幻想.郷",
+          "size": 40976,
+          "sha256": "c45b3dcedf48ed8665b8b889947034be77826b7063a57e6a53353cb8f392ea72"
+        },
+        "a1/MARI.BFT": {
+          "archive": "東方幻想.郷",
+          "size": 2384,
+          "sha256": "05d44f3aa9d32c8ca51358dc75415faf7a2e2589c9e33bc5d891fe949e98a193"
+        },
+        "a1/MIKO.BFT": {
+          "archive": "東方幻想.郷",
+          "size": 2384,
+          "sha256": "40064d9801e2be9fb8997d2df55dc8b85c46a38c5a6d8198d98c48221161589f"
+        },
+        "a1/MIKO.EFC": {
+          "archive": "東方幻想.郷",
+          "size": 1045,
+          "sha256": "63c27c6cd39567910e8b1ff16fee60be889b67aa04dfde3695e6212d531497c7"
+        },
+        "a1/MIKO.EFS": {
+          "archive": "東方幻想.郷",
+          "size": 8284,
+          "sha256": "12045fed57d7c5a07da0047ae13c6607cbc78155cfbf5baa719fc310131de607"
+        },
+        "a1/MIKO16.BFT": {
+          "archive": "東方幻想.郷",
+          "size": 12880,
+          "sha256": "67a0385ae96c46cd7fd22bf3339bb39690405a527e4668fda8acd139167c42b4"
+        },
+        "a1/MIKO32.BFT": {
+          "archive": "東方幻想.郷",
+          "size": 12368,
+          "sha256": "483ba77c9b928ad46b00d59a2d74076d4add602ae587683919816b621cf71f2c"
+        },
+        "a1/MIKOD.BFT": {
+          "archive": "東方幻想.郷",
+          "size": 1232,
+          "sha256": "9c2dd3a4d9dbe478b7e9c8edae771cf507ce738873c2d0398187b3c559e5da92"
+        },
+        "a1/ST00.BB": {
+          "archive": "東方幻想.郷",
+          "size": 2048,
+          "sha256": "ab216423c78fcd363203737798f30774f302451f2c02baa77184d7ba4a259d1a"
+        },
+        "a1/ST00.BB1": {
+          "archive": "東方幻想.郷",
+          "size": 3152,
+          "sha256": "dbb7b5e1edc1538b261ed858f77e0930abfc29d1a69974eb8d47eaa72cfd95b6"
+        },
+        "a1/ST00.BB2": {
+          "archive": "東方幻想.郷",
+          "size": 20560,
+          "sha256": "aa569a617f3ff413f9b42a6ce67b19747e8b8acce0d282f8f826a644382b4d4f"
+        },
+        "a1/ST00.BFT": {
+          "archive": "東方幻想.郷",
+          "size": 6225,
+          "sha256": "3eb2ab9e0437211008e863b4bf77b1368613e12929c8460d57bad7a61aee78ce"
+        },
+        "a1/ST00.BMT": {
+          "archive": "東方幻想.郷",
+          "size": 12368,
+          "sha256": "52dd3406fa1ef7e554e20c9742a433dbddf74570bd6112b2a1eae2e0f7159639"
+        },
+        "a1/ST00.M26": {
+          "archive": "東方幻想.郷",
+          "size": 3976,
+          "sha256": "6a5d5f5cd75c7ea47f87add1eb87c34ddc23bb96e10191e93eb396752875d7cf"
+        },
+        "a1/ST00.M86": {
+          "archive": "東方幻想.郷",
+          "size": 5150,
+          "sha256": "81cb6a7b813c08affd9c08be554b75cd0d99d062e07143549b9b6152847f01ab"
+        },
+        "a1/ST00.MAP": {
+          "archive": "東方幻想.郷",
+          "size": 2888,
+          "sha256": "b4db6fb890a4d6ac5ada1bd05df497e9aa81b9fbf8ae3da82eaff08dd47a486f"
+        },
+        "a1/ST00.MPN": {
+          "archive": "東方幻想.郷",
+          "size": 8246,
+          "sha256": "5f1c828881249ba508e86e0f52b1f3ab0a1d1b123e3df6146d4224c6860dc5d1"
+        },
+        "a1/ST00.STD": {
+          "archive": "東方幻想.郷",
+          "size": 2792,
+          "sha256": "77dc598c4d2426f680f06186eadc9a5b2df2bd906c9f718a337692031798d94e"
+        },
+        "a1/ST00B.M26": {
+          "archive": "東方幻想.郷",
+          "size": 4500,
+          "sha256": "ea989f03652e83a61da1b1db00071c7abc6b34cbe2db574439098319e51fe0b2"
+        },
+        "a1/ST00B.M86": {
+          "archive": "東方幻想.郷",
+          "size": 4854,
+          "sha256": "d497e49fbd26a169112cdddc50973936ff502f622c31643f94f50623334e3b7f"
+        },
+        "a1/ST00BK.CDG": {
+          "archive": "東方幻想.郷",
+          "size": 24592,
+          "sha256": "2dac76e292159869296b0a23edfeeb585137400dee40daf64f1e7df96df0bb8b"
+        },
+        "a1/ST01.BB": {
+          "archive": "東方幻想.郷",
+          "size": 2048,
+          "sha256": "ef5a33ae15f5b7ff217a846cf990be23cdc47900abf64f6b286bcfa1639184ce"
+        },
+        "a1/ST01.BFT": {
+          "archive": "東方幻想.郷",
+          "size": 9296,
+          "sha256": "6dde4e549a30f97e3d4cb74735c415d12c35fe4c33faf9e7bd0081bdf67164e6"
+        },
+        "a1/ST01.BMT": {
+          "archive": "東方幻想.郷",
+          "size": 32848,
+          "sha256": "30b9e02d2dc84f8ac0da213b0b981ca177830a32f3fcefe18368c76eeae4bc6c"
+        },
+        "a1/ST01.M26": {
+          "archive": "東方幻想.郷",
+          "size": 2627,
+          "sha256": "00a8ffe94bf77e74697d4892c2bba8146d2f5d4e5f663451a2e486553673ab05"
+        },
+        "a1/ST01.M86": {
+          "archive": "東方幻想.郷",
+          "size": 3535,
+          "sha256": "6a51d200d9efe653c8e74041a08d475eece444deab9ebe70a1484ec99d0daa33"
+        },
+        "a1/ST01.MAP": {
+          "archive": "東方幻想.郷",
+          "size": 4168,
+          "sha256": "517332a6ba411935aa601dd36d37a2b95e42a3d88c42d3a2fa713b6ef42a5a1a"
+        },
+        "a1/ST01.MPN": {
+          "archive": "東方幻想.郷",
+          "size": 9654,
+          "sha256": "3870012b55e46195addd7f376d406eef068393e2acb062dda6ba1595201d7758"
+        },
+        "a1/ST01.STD": {
+          "archive": "東方幻想.郷",
+          "size": 3691,
+          "sha256": "6da0b91c1f64efb0273bb91c9eb80c70da93ba073c0fdbe0b29feeb137e72e8f"
+        },
+        "a1/ST01B.M26": {
+          "archive": "東方幻想.郷",
+          "size": 2975,
+          "sha256": "e7957afba2d22e73d68e9241c02cb2ff864f8222bbcc27ccd5c4454508fdfd58"
+        },
+        "a1/ST01B.M86": {
+          "archive": "東方幻想.郷",
+          "size": 4064,
+          "sha256": "3d9c071e1f6169f048a75e8ab74c16026a136f94743e4f74138d50e9ce2762d1"
+        },
+        "a1/ST01BK.CDG": {
+          "archive": "東方幻想.郷",
+          "size": 21520,
+          "sha256": "df2c9ad4b7e0a79314df63b1667c6a2d3fb5b64822635f98a091f10e5c1c8eee"
+        },
+        "a1/ST02.BB": {
+          "archive": "東方幻想.郷",
+          "size": 2048,
+          "sha256": "cf2d871be7ca0de57defd6a15fa31ad67b3d405f6c36ac08ac73a074383742a3"
+        },
+        "a1/ST02.BB1": {
+          "archive": "東方幻想.郷",
+          "size": 3152,
+          "sha256": "e2f88865114b4afd0f2eeb7eca11753f874fe192f17d15a9d53c1d18cbd96fed"
+        },
+        "a1/ST02.BB2": {
+          "archive": "東方幻想.郷",
+          "size": 24656,
+          "sha256": "47b8ac6b6a40dc79324d340eb0418c88d5b04262ed7dc0521a7cbefe85655677"
+        },
+        "a1/ST02.BFT": {
+          "archive": "東方幻想.郷",
+          "size": 8272,
+          "sha256": "91fc6729cf34c418bc586976d8412c75d202d4afa02111866f0fd9c6e08fa5fa"
+        },
+        "a1/ST02.BMT": {
+          "archive": "東方幻想.郷",
+          "size": 8272,
+          "sha256": "48c0f75714256c9ae39053a7604543b2756647d2025199c871c23b2838ffdb1a"
+        },
+        "a1/ST02.M26": {
+          "archive": "東方幻想.郷",
+          "size": 3520,
+          "sha256": "e47225519da53badde97be0d970056f9f093f4eb42ef34d850d958bdfeee8197"
+        },
+        "a1/ST02.M86": {
+          "archive": "東方幻想.郷",
+          "size": 4352,
+          "sha256": "60e0e4e9742db3d97bd02238f2602ad7f671c71077479d71593e69710be8f130"
+        },
+        "a1/ST02.MAP": {
+          "archive": "東方幻想.郷",
+          "size": 4488,
+          "sha256": "21d7d90085fd9be498477b2a7a03f3980cecffff5182998dbd3ab969162032c5"
+        },
+        "a1/ST02.MPN": {
+          "archive": "東方幻想.郷",
+          "size": 10806,
+          "sha256": "425fe25a725b203c2da975b19a4458a5358787aff41e0d3ed3bdc1b049d2ea8c"
+        },
+        "a1/ST02.STD": {
+          "archive": "東方幻想.郷",
+          "size": 6584,
+          "sha256": "a5c3694a3eada40caf2decbba738986155dff803d469badddedd4fd152770765"
+        },
+        "a1/ST02B.M26": {
+          "archive": "東方幻想.郷",
+          "size": 3323,
+          "sha256": "84d251f4289686682f9586bd89ce9bd10e3c03b38eeb391ec673570edcc41f19"
+        },
+        "a1/ST02B.M86": {
+          "archive": "東方幻想.郷",
+          "size": 4377,
+          "sha256": "8d77e5c41d514ee87f14f82b5da78688a20c7453d09c3ccd38a25500b4f2b616"
+        },
+        "a1/ST02BK.CDG": {
+          "archive": "東方幻想.郷",
+          "size": 21520,
+          "sha256": "0f29c7f4fa0764ea52f4474fe2c22abf4db7b98ea6fbf0b821845ef9d88ecfd5"
+        },
+        "a1/ST03.BB": {
+          "archive": "東方幻想.郷",
+          "size": 2048,
+          "sha256": "cfe8db72763655edc01e3e0e70ef480c3aee08527949ca4c2f1062e0eb087719"
+        },
+        "a1/ST03.BBT": {
+          "archive": "東方幻想.郷",
+          "size": 24656,
+          "sha256": "50341361fb016152e14a851f8c077c9a259157b5455abaab80340000aae0bed5"
+        },
+        "a1/ST03.BFT": {
+          "archive": "東方幻想.郷",
+          "size": 14416,
+          "sha256": "bc1ca0125c6a2da7fb3d93d2c99f27df130a7e663f4de37e4ad40c240935dc2b"
+        },
+        "a1/ST03.BMT": {
+          "archive": "東方幻想.郷",
+          "size": 16464,
+          "sha256": "f3f464c0d4c71dde06f9e8aedf92cc0b97021c50d7b0eee1266a5584824f5d88"
+        },
+        "a1/ST03.M26": {
+          "archive": "東方幻想.郷",
+          "size": 5642,
+          "sha256": "34f155750970a2a3b405339efa5ec2722b28e67a2ea89aa82c0d161dc4e28866"
+        },
+        "a1/ST03.M86": {
+          "archive": "東方幻想.郷",
+          "size": 7552,
+          "sha256": "ea83e639019f869738fc0e814e282bba52ae38b5d219171f6936ca4fceaea0d3"
+        },
+        "a1/ST03.MAP": {
+          "archive": "東方幻想.郷",
+          "size": 4488,
+          "sha256": "0da389950fdd6a954d7a37f6c3ba61d0727e3a731eab47e066d7787d921ad8d0"
+        },
+        "a1/ST03.MPN": {
+          "archive": "東方幻想.郷",
+          "size": 11446,
+          "sha256": "358d62bf244738fa251a347357f1dc6a6b30c92f3364c222d9889497c6a67fbe"
+        },
+        "a1/ST03.STD": {
+          "archive": "東方幻想.郷",
+          "size": 5431,
+          "sha256": "1a90307d778d602d455b3dae61e8b8b6f85a884122b8f12627bcbd8fda57391e"
+        },
+        "a1/ST03B.BB": {
+          "archive": "東方幻想.郷",
+          "size": 1640,
+          "sha256": "e2e1041f1ec0b0c1a08b28a6a3bf725c9b46bf1615168f053d37f7db638fa657"
+        },
+        "a1/ST03B.BBT": {
+          "archive": "東方幻想.郷",
+          "size": 4176,
+          "sha256": "7de3f1be49cc001d0068dc34052b72ea7d826b86a0a88d19109eeb3477c7fc93"
+        },
+        "a1/ST03B.M26": {
+          "archive": "東方幻想.郷",
+          "size": 2743,
+          "sha256": "91362634abe1d33d8fe3a18d13327b7cef51b04ea18221aa5cc5dc7c105a2cfc"
+        },
+        "a1/ST03B.M86": {
+          "archive": "東方幻想.郷",
+          "size": 3675,
+          "sha256": "3eee37c71991f708dddc0c790e0c1850e57445d0d24beab90e33ad3f16d095e7"
+        },
+        "a1/ST03B21.BBT": {
+          "archive": "東方幻想.郷",
+          "size": 16464,
+          "sha256": "922d22aa92c5c25ca884269b557cac09c8ef492c79cb2abaf1295dc8cfe73418"
+        },
+        "a1/ST03B22.BBT": {
+          "archive": "東方幻想.郷",
+          "size": 2128,
+          "sha256": "5dc1e27d7473845399c7187fd03a946e633772e7e87f90651326c9a1e432c682"
+        },
+        "a1/ST03BK.CDG": {
+          "archive": "東方幻想.郷",
+          "size": 32784,
+          "sha256": "f76f753bcfbb652cbdbd2f21846b962a9b1f7ab9cb9f5be860f36594e37e4351"
+        },
+        "a1/ST03BK2.CDG": {
+          "archive": "東方幻想.郷",
+          "size": 32784,
+          "sha256": "e2631c2ed38ca20356a4d16daea56a0337cd9c30adc34a58716c2f79914151bc"
+        },
+        "a1/ST03C.M26": {
+          "archive": "東方幻想.郷",
+          "size": 3177,
+          "sha256": "79bbfee8fe2aa7699f556ea50b0c3189e422ecb1e2e1ac6340567a66742e10e4"
+        },
+        "a1/ST03C.M86": {
+          "archive": "東方幻想.郷",
+          "size": 4323,
+          "sha256": "a561de5e6c15921c6f4470992d44ec81fbb036b9a5b2dc082c366a6eef039681"
+        },
+        "a1/ST04.BB": {
+          "archive": "東方幻想.郷",
+          "size": 2079,
+          "sha256": "b1618544ca8b33e21700f0519ed2ac2d9a99567d6508338180c791133cbccb4e"
+        },
+        "a1/ST04.BB1": {
+          "archive": "東方幻想.郷",
+          "size": 2128,
+          "sha256": "f137c9a526a11665b690f6c45ecbd613a1c857749f71a1d4b1cbc982ce4e7385"
+        },
+        "a1/ST04.BB2": {
+          "archive": "東方幻想.郷",
+          "size": 18512,
+          "sha256": "4e039ecb8ed916ba1ee8909815977588fd0e943f25558912d944bc940ccc69f0"
+        },
+        "a1/ST04.BFT": {
+          "archive": "東方幻想.郷",
+          "size": 6224,
+          "sha256": "465f183c0511841b9a50149038f24d08df248e43ceb59e5e89a3e1a2deb62011"
+        },
+        "a1/ST04.CDG": {
+          "archive": "東方幻想.郷",
+          "size": 3856,
+          "sha256": "3b28e36f05f1d94256fb2ba10c56569d363d06086a29cb82fbb4f522dec10983"
+        },
+        "a1/ST04.M26": {
+          "archive": "東方幻想.郷",
+          "size": 3844,
+          "sha256": "2685a7eb67da74299188acda9524b1cf545b7b02db1a4a51fbf54f909b2e490a"
+        },
+        "a1/ST04.M86": {
+          "archive": "東方幻想.郷",
+          "size": 5218,
+          "sha256": "5591141ef48d7c46f22ce4d2a9fb1abb1778acfceb6b7e30ad903556c7962ed4"
+        },
+        "a1/ST04.MAP": {
+          "archive": "東方幻想.郷",
+          "size": 4808,
+          "sha256": "0a85a07ca4fa10345b6a45c1d53f7b1abbbbb1ba65dbc756f55f11329ac586e3"
+        },
+        "a1/ST04.MPN": {
+          "archive": "東方幻想.郷",
+          "size": 10806,
+          "sha256": "214c868d066e53f0a881befce520e44dbcb3b506328f827c721c8ff0f575a12d"
+        },
+        "a1/ST04.STD": {
+          "archive": "東方幻想.郷",
+          "size": 2135,
+          "sha256": "7603cc2460767b9e134b6d8e480ddce4f4e78230ae8ca12feb4f1acb1af54634"
+        },
+        "a1/ST04B.M26": {
+          "archive": "東方幻想.郷",
+          "size": 5187,
+          "sha256": "8e4b021b09e2c48e8c68bb24d2df16031666700dbc6076580e994dac5b0cc28a"
+        },
+        "a1/ST04B.M86": {
+          "archive": "東方幻想.郷",
+          "size": 6917,
+          "sha256": "ae0f560937d51b8f16a1178ac68d5555fad102447b0dcd8687bdd344505ab180"
+        },
+        "a1/ST04BK.CDG": {
+          "archive": "東方幻想.郷",
+          "size": 36880,
+          "sha256": "fcdaef3134c88b1c485cdbab26a4f4b5995be8a39f98d0a1d091527e0a14364e"
+        },
+        "a1/ST05.BB": {
+          "archive": "東方幻想.郷",
+          "size": 2048,
+          "sha256": "d24db7d73fb2c8baef2baf16b227130c3c9e526b247d170612174a00d345da8f"
+        },
+        "a1/ST05.BB1": {
+          "archive": "東方幻想.郷",
+          "size": 18512,
+          "sha256": "902862ebb3fabb29c68eb279176244a8c1fe086e9e260e35b4e767cc31b59e9c"
+        },
+        "a1/ST05.BB2": {
+          "archive": "東方幻想.郷",
+          "size": 13904,
+          "sha256": "089c8924754ab055126c1edba14814594c04b48a70e43d09d14ef511ec8d096e"
+        },
+        "a1/ST05.BB3": {
+          "archive": "東方幻想.郷",
+          "size": 18512,
+          "sha256": "15f2041c6a8f57477de3acc7947e54cdec38262a78c429838d80c0a9b92f6de0"
+        },
+        "a1/ST05.BB4": {
+          "archive": "東方幻想.郷",
+          "size": 18512,
+          "sha256": "1e913ef1f4b0fa16c8039448e960fec8a0c55a4e89a93ec506ae6d1d4e737009"
+        },
+        "a1/ST05.BB5": {
+          "archive": "東方幻想.郷",
+          "size": 18512,
+          "sha256": "5e5f19b0b92df20f3ff41984ef37183b5c5d5e98575b87c40f787ed4fcb9da30"
+        },
+        "a1/ST05.BB6": {
+          "archive": "東方幻想.郷",
+          "size": 18512,
+          "sha256": "d2a757fe2982b0ebaf099b494c07b589f013f706483f296c425a54dd553aaad6"
+        },
+        "a1/ST05.BB7": {
+          "archive": "東方幻想.郷",
+          "size": 18512,
+          "sha256": "10791ad227e169a7d5dba154aca0b34e1181c985f02a921f69141d5195449aed"
+        },
+        "a1/ST05.BB9": {
+          "archive": "東方幻想.郷",
+          "size": 4176,
+          "sha256": "3ce74b1e6fa7f297755e0cda4f00d04fb0dbfc343d6ee6626da7494279cec85b"
+        },
+        "a1/ST05.BFT": {
+          "archive": "東方幻想.郷",
+          "size": 8272,
+          "sha256": "d97b3c5ae67792b34a0dbc69d8efb96c341343b30f5279ab78a6af461d6a95b6"
+        },
+        "a1/ST05.M26": {
+          "archive": "東方幻想.郷",
+          "size": 2598,
+          "sha256": "47d7efb16859aa84e024b51937c12b6359caa6ef23ba7160ac1ad155f8db7085"
+        },
+        "a1/ST05.M86": {
+          "archive": "東方幻想.郷",
+          "size": 3354,
+          "sha256": "7e049cf5ee425238ed5b571a9b0afc1d3e50d048cbf37bbea20a7bd608ce054a"
+        },
+        "a1/ST05.MAP": {
+          "archive": "東方幻想.郷",
+          "size": 2568,
+          "sha256": "7f2b8ea90c10c031d04120e569a698780e84f3c71619e2e3e1e37f9272434a60"
+        },
+        "a1/ST05.MPN": {
+          "archive": "東方幻想.郷",
+          "size": 1846,
+          "sha256": "92309f3aea095635515051a2624a137361fdc6bac80d12d297ba1a25645117d3"
+        },
+        "a1/ST05.STD": {
+          "archive": "東方幻想.郷",
+          "size": 2560,
+          "sha256": "b4c54d1f35e0dd0ec5f4205eff82db4805265003512174c21da3af063ac6f2e2"
+        },
+        "a1/ST05B.M26": {
+          "archive": "東方幻想.郷",
+          "size": 5652,
+          "sha256": "3d14c16a33f46ffd40d813ef9a587b4738eb1baa15aacc44077274b8a7d891b1"
+        },
+        "a1/ST05B.M86": {
+          "archive": "東方幻想.郷",
+          "size": 8099,
+          "sha256": "b025833624ae638448ec5da45d9e49a56dad9d3e73d96c24687e40702e185c9a"
+        },
+        "a1/ST06.BB": {
+          "archive": "東方幻想.郷",
+          "size": 2048,
+          "sha256": "8ce561c1c1d93c142c527022c528bb5b7defbf0a53268ff37e3bfde5a235628d"
+        },
+        "a1/ST06.BB1": {
+          "archive": "東方幻想.郷",
+          "size": 24656,
+          "sha256": "de36186b88c277a10c55986a095b9028c90d58c6e6221b7a0675ca10d4d1aa8f"
+        },
+        "a1/ST06.BB2": {
+          "archive": "東方幻想.郷",
+          "size": 18512,
+          "sha256": "99577537ed06cc9e4423b72a1260ccd418ed88fd345f3c277429278453c83916"
+        },
+        "a1/ST06.BB3": {
+          "archive": "東方幻想.郷",
+          "size": 4688,
+          "sha256": "e80e448ce9818105cf1a2c940b69c07cae3c4bc85ce373e7484d47767b2701d8"
+        },
+        "a1/ST06.BFT": {
+          "archive": "東方幻想.郷",
+          "size": 12368,
+          "sha256": "8f071323153b93e59ae3f73e3f54815c4eefdd2d859bacce4c6b9f9f91fb86cc"
+        },
+        "a1/ST06.M26": {
+          "archive": "東方幻想.郷",
+          "size": 3630,
+          "sha256": "cb7c9fe5f9a947a25e8117febfffab519f7c607afbae8f47f0f4a2e4ceea7302"
+        },
+        "a1/ST06.M86": {
+          "archive": "東方幻想.郷",
+          "size": 5099,
+          "sha256": "125ea19abf7909096df0ac77538f9424eee6fd5fe59e245dfd08b2897963fa2c"
+        },
+        "a1/ST06.MAP": {
+          "archive": "東方幻想.郷",
+          "size": 6408,
+          "sha256": "d78b8e65dc2e5cc2549f8e8a5ce09852c6ea33897a9a508cdebfa50ae0b0a151"
+        },
+        "a1/ST06.MPN": {
+          "archive": "東方幻想.郷",
+          "size": 8246,
+          "sha256": "3d1fe92d482cf1434eff58f6b6960d85e832ba0d9c26ba0b80ad0162c55e3779"
+        },
+        "a1/ST06.STD": {
+          "archive": "東方幻想.郷",
+          "size": 3891,
+          "sha256": "e446dac5f042103d185b949d9d5567fe668c4d1762c124d008b8692de9d4be71"
+        },
+        "a1/ST06B.BB": {
+          "archive": "東方幻想.郷",
+          "size": 2048,
+          "sha256": "5976c5f243dca924ac9584280bcaa78a630c9a566a93c19cabfe51ed878fa02e"
+        },
+        "a1/ST06B.M26": {
+          "archive": "東方幻想.郷",
+          "size": 2834,
+          "sha256": "6d837ce58825fe8289a3d7cc1d164e1066236beb1037485fe28988832a601dd5"
+        },
+        "a1/ST06B.M86": {
+          "archive": "東方幻想.郷",
+          "size": 3601,
+          "sha256": "d4a60728d74842b36e9199b796c1a9f07a8d9977e75f0e0a37a45bf1892a4631"
+        },
+        "a1/ST06BK.CDG": {
+          "archive": "東方幻想.郷",
+          "size": 36880,
+          "sha256": "4ab9c75471ee96bbfc5c408cf4d1b955853eb2a335035bd9b5af24652d11d2a5"
+        },
+        "a1/ST06BK2.CDG": {
+          "archive": "東方幻想.郷",
+          "size": 36880,
+          "sha256": "d0bda3fd4f73c7e8b6bad1abe13b734d3a74e7c1f69c6b7f7411215184a263ea"
+        },
+        "a1/ST06C.M26": {
+          "archive": "東方幻想.郷",
+          "size": 3729,
+          "sha256": "88dbc3c37cd5fdee4636952f87eae1e0e9eabf40a2bd3e4c0287da0d96f69d08"
+        },
+        "a1/ST06C.M86": {
+          "archive": "東方幻想.郷",
+          "size": 4853,
+          "sha256": "dbc638fed816cb2f38c0dcef470b689ff3061148a72139b9deb93ef42ba56861"
+        },
+        "a1/ST10.M26": {
+          "archive": "東方幻想.郷",
+          "size": 2588,
+          "sha256": "447dbd21ce8a8563d11f9443af96107e03f74ce80f36885916b71a8db430b89d"
+        },
+        "a1/ST10.M86": {
+          "archive": "東方幻想.郷",
+          "size": 3419,
+          "sha256": "5833aa3b8fb67bbf249ed9964aa88bc651aa76445a599eea70d91044c04b693f"
+        },
+        "a1/ST10.MPN": {
+          "archive": "東方幻想.郷",
+          "size": 8246,
+          "sha256": "ff0f18fa46c445e874cf3c5aa2d9815d9d2389a562c0a2a47c555855efd70138"
+        },
+        "a1/TXT.BB": {
+          "archive": "東方幻想.郷",
+          "size": 2048,
+          "sha256": "759cd4842048f866bcc7575e675892f6346b0336e352525a3c81b488cf1c0205"
+        },
+        "a1/TXT2.BB": {
+          "archive": "東方幻想.郷",
+          "size": 2048,
+          "sha256": "10fb2e81761b955ba543fbf4c2ec5c9cf02b2f53bd7d3639be3cd74067a416ec"
+        },
+        "a1/_DM00.TXT": {
+          "archive": "東方幻想.郷",
+          "size": 1259,
+          "sha256": "619b3663b5b4c4f88b9f838359fc19d89b52234da6437c199178ee4cccb045ed"
+        },
+        "a1/_DM01.TXT": {
+          "archive": "東方幻想.郷",
+          "size": 703,
+          "sha256": "deb045299947007d78a14c4b722b4113f540583f4f00ad2de85fc4eb6d2ff9b9"
+        },
+        "a1/_DM02.TXT": {
+          "archive": "東方幻想.郷",
+          "size": 1249,
+          "sha256": "d1cddfaadf00a8d10d28f3b32bb42d39bc1b8eeb94dd924831ad2d06e939931c"
+        },
+        "a1/_DM03.TXT": {
+          "archive": "東方幻想.郷",
+          "size": 865,
+          "sha256": "7627623099a62424bd8179cfce7410bda8b7dd76ebec86c17c1e119bc94f893f"
+        },
+        "a1/_DM04.TXT": {
+          "archive": "東方幻想.郷",
+          "size": 1559,
+          "sha256": "67fef1f2be7cc16640ba393043c0d60973881c49d9cd5af7c1743bfc5cbba240"
+        },
+        "a1/_DM04B.TXT": {
+          "archive": "東方幻想.郷",
+          "size": 659,
+          "sha256": "1182f079dad762c0190c66fe65f228cc4be614d6876b2aa5ea47ca09be3ace86"
+        },
+        "a1/_DM05.TXT": {
+          "archive": "東方幻想.郷",
+          "size": 1048,
+          "sha256": "d13e5d6fbbb83298ea1974440546dcad5e94b805444c657e2ce6158a090b302b"
+        },
+        "a1/_DM06.TXT": {
+          "archive": "東方幻想.郷",
+          "size": 1965,
+          "sha256": "7eef461e7c1016590a90458ba167e2f92aadf34109f3492d85bcdf9d50b21a79"
+        },
+        "a1/_DM10.TXT": {
+          "archive": "東方幻想.郷",
+          "size": 859,
+          "sha256": "db76ccc2cdff805b9ef8adc758692dcab0f4d914bb08f02c8841c7eec49479f4"
+        },
+        "a1/_DM11.TXT": {
+          "archive": "東方幻想.郷",
+          "size": 700,
+          "sha256": "c776d61bf89e9da2814ce6df63695949bb79831c69a569269e32572ab70defed"
+        },
+        "a1/_DM12.TXT": {
+          "archive": "東方幻想.郷",
+          "size": 1173,
+          "sha256": "e2693718aa89d163830e1ae751a110d193358b1547d49779addd75a018073b65"
+        },
+        "a1/_DM13.TXT": {
+          "archive": "東方幻想.郷",
+          "size": 842,
+          "sha256": "ead9c1f8c5d889e0f2601661b446e7b225f6be303258dadaa8adb771080d9830"
+        },
+        "a1/_DM14.TXT": {
+          "archive": "東方幻想.郷",
+          "size": 1423,
+          "sha256": "4d264f5db670d6d971336adc96bd9213573368b46787cd528a9f8602301b6ddf"
+        },
+        "a1/_DM14B.TXT": {
+          "archive": "東方幻想.郷",
+          "size": 538,
+          "sha256": "9235e43bfeb5c1f738a7e61f31e74d0c5ad02601cdebb8ee9eae56e97a95c6c7"
+        },
+        "a1/_DM15.TXT": {
+          "archive": "東方幻想.郷",
+          "size": 914,
+          "sha256": "df0d5a2f25551381be4eefaa75084e78f6ec98a235826b6103fbd4fe4ebf6788"
+        },
+        "a1/_DM16.TXT": {
+          "archive": "東方幻想.郷",
+          "size": 1678,
+          "sha256": "51ff466eb73e92d152a09a8edfd328279883c78a7e61c5d9cb97a383a61df326"
+        },
+        "a2/CAR.CD2": {
+          "archive": "幻想郷ED.DAT",
+          "size": 656,
+          "sha256": "ec821112f1d816dd34d8ad2c92d55c76e31a2583f9333f5d025580786d929643"
+        },
+        "a2/CONG00.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 12684,
+          "sha256": "e562e2cb6585e767e5d4eb7c90e3a6486fec3868da8ad30e1db4cf8cbfae895a"
+        },
+        "a2/CONG01.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 15094,
+          "sha256": "d4d8e02f431d307bd9fb9466e3b7b56d6b52b54b745761ffa943bc8ca1178672"
+        },
+        "a2/CONG02.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 12593,
+          "sha256": "b65fcd2d91d40c1cfb058593478ecc278dd99a95449d4d25ccef4bffcc3e3fc8"
+        },
+        "a2/CONG03.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 13390,
+          "sha256": "10d6d6343c8fec915a613086c8b0c38e65010824e92d39c6d2a541dc270caa9e"
+        },
+        "a2/CONG04.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 12790,
+          "sha256": "6fa847bbda21b620d86f430c9fa0353f8d759253715be541ee96a676a1057f80"
+        },
+        "a2/CONG10.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 12639,
+          "sha256": "ddf4a4739aeca95a14ff8fe48f035e822c22c350277f1dd0f25f4cd2f0e44906"
+        },
+        "a2/CONG11.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 13288,
+          "sha256": "14de6cce78d0b2597faba4d6ccbdb4c188b7be688204837f96883ccbba45025a"
+        },
+        "a2/CONG12.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 12324,
+          "sha256": "8cd828c500354255e159efda0fb757223c76d341815b08b58a2a57eaf12e32ab"
+        },
+        "a2/CONG13.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 11793,
+          "sha256": "5361236d9a859d9e5b77575f830ac3a9b90a8a9190ada2e125ee9762f1356915"
+        },
+        "a2/CONG14.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 13559,
+          "sha256": "232aafb809a7f3c054cbc197fb1a2267adbb297cecd780ec8794d5910b80b93c"
+        },
+        "a2/ED00.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 74,
+          "sha256": "70e9bf7e4b4c84901b1c56e649be828f4d0ef2d914a1f05cb7edc8827413d658"
+        },
+        "a2/ED01.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 20632,
+          "sha256": "bf6b66adc92007f67f3873114dcd5863793d2b25978c6e9d39d05b4799be63de"
+        },
+        "a2/ED02.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 38518,
+          "sha256": "6f646b785a52cc36ecc192fa5a99c8334dd4c2ce92730926d90b036a25b28709"
+        },
+        "a2/ED03.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 22571,
+          "sha256": "73bb821f5c013dedca782a891bd53908a07e5860bfb2c9b4d300cfba9e6d477a"
+        },
+        "a2/ED04.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 25772,
+          "sha256": "4fdee5fec132574af1b69302458fe87dcb1bf8362729e43f41cf97d0374c8f84"
+        },
+        "a2/ED05.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 18419,
+          "sha256": "2eefae86f4510af275e878f7b1572f33b95d890977f65fa84c52c612b2a2a5b6"
+        },
+        "a2/ED06.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 30294,
+          "sha256": "8bf266845a61970dd3c9e7164988b28026a23297793c1d8f5f8b00323fd4dc72"
+        },
+        "a2/ED07.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 38348,
+          "sha256": "f31e9a5022907501678979ca4fecc2e4ebadb3aeb8eece1d3fb944895f0de4df"
+        },
+        "a2/ED08.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 33501,
+          "sha256": "895dfac2826d411c150539ef97671b6a2de27ba9b53e23d1e92525efc5487ffa"
+        },
+        "a2/ED09.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 34808,
+          "sha256": "9ba7c836c4797fb2866f7e7cc07a1ce150a87e155a8822e4ee5c6be438701538"
+        },
+        "a2/ED10.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 40296,
+          "sha256": "a55067815941da92f8d3b62e569529a65e77f86c54a04d827c8b7fa9f185f121"
+        },
+        "a2/ED11.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 37489,
+          "sha256": "4def80bd2c04bb770630decba54ab3cf348e11d1eb53239048d4ba74d0570a48"
+        },
+        "a2/ED12.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 20578,
+          "sha256": "ed9542bd333076da30b587f31c542f2b8f8db8c8f9145cdd60834f2588f525b2"
+        },
+        "a2/ED13.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 20631,
+          "sha256": "229db47f6b52987acbef8eae9a5f9c58ebb5bc3cdb4b09641fea7a5a0b9743ef"
+        },
+        "a2/ED14.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 31735,
+          "sha256": "7126781eb3d51c1ed142aa5885af2282bf7176205afe70f1ca47541536b3900f"
+        },
+        "a2/ED15.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 32253,
+          "sha256": "0172a7ced06020aa60d91f91c4c3a15aed7ef674c7bdbc888d58877dc305f902"
+        },
+        "a2/ED16.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 25820,
+          "sha256": "bfa3cdca785468a43c6ce0773c4f4a06a4517cc7441be2dcf274725cf2b4d80d"
+        },
+        "a2/END1.M26": {
+          "archive": "幻想郷ED.DAT",
+          "size": 717,
+          "sha256": "2e26e2cdc984a690281c746f24b466d2995d6c47724578a84dc798b27850c30a"
+        },
+        "a2/END1.M86": {
+          "archive": "幻想郷ED.DAT",
+          "size": 895,
+          "sha256": "07c705cac24d31c58b1f52f157777947d0a392d3b88796c34dd6c2dd8530cb89"
+        },
+        "a2/END2.M26": {
+          "archive": "幻想郷ED.DAT",
+          "size": 1029,
+          "sha256": "c2ad1110b81fa242d575c7ad2c4432b57f30c0212a7fa48f33c79acb772c7d80"
+        },
+        "a2/END2.M86": {
+          "archive": "幻想郷ED.DAT",
+          "size": 1210,
+          "sha256": "5d1a0ea53feec993509ec6a75ed943b29a6751f5d3d5fa68ffa44eb212ba1b78"
+        },
+        "a2/GAMEFT.BFT": {
+          "archive": "幻想郷ED.DAT",
+          "size": 8224,
+          "sha256": "c183f29372cf0aa0894254dd2d32d7d894959ddf7318942031c334d4ebd7f7f9"
+        },
+        "a2/HI01.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 6319,
+          "sha256": "ceadba6b8bfa48a713307b036a02a3bee69d059b4e7843d3fc79d5d38b2ed79b"
+        },
+        "a2/HI_M.BFT": {
+          "archive": "幻想郷ED.DAT",
+          "size": 5200,
+          "sha256": "af63e32e1fb64effa9667676f2aad8c60fa24569a54f0e42343ed1981ff4e943"
+        },
+        "a2/LOGO.M26": {
+          "archive": "幻想郷ED.DAT",
+          "size": 521,
+          "sha256": "1e572f2677129bdc16bc79323c2e8369ca1c958d9c2685e3c48e21e74c2e66f7"
+        },
+        "a2/LOGO.M86": {
+          "archive": "幻想郷ED.DAT",
+          "size": 521,
+          "sha256": "1e572f2677129bdc16bc79323c2e8369ca1c958d9c2685e3c48e21e74c2e66f7"
+        },
+        "a2/MIKO.EFC": {
+          "archive": "幻想郷ED.DAT",
+          "size": 1044,
+          "sha256": "8b313b87b27741d09c7f83b35e6a98ae0769dbe52ea281b425d4c7f7acb7ad69"
+        },
+        "a2/MIKO.EFS": {
+          "archive": "幻想郷ED.DAT",
+          "size": 8284,
+          "sha256": "12045fed57d7c5a07da0047ae13c6607cbc78155cfbf5baa719fc310131de607"
+        },
+        "a2/MS.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 5682,
+          "sha256": "143e2dd7f97ab4f7d789edd8f6d78a30a2030caf55d04dda34ac3f8f4e1b5033"
+        },
+        "a2/MSWIN.BFT": {
+          "archive": "幻想郷ED.DAT",
+          "size": 1232,
+          "sha256": "f8cf81d5a6c6bc4b48e174f078bf804ec0b8c8fe4c0c1536d38b75d350c150d4"
+        },
+        "a2/MUSIC.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 5586,
+          "sha256": "cf40b5519d26e2b5637a9a6531ecf7491d39dea150c8d77c50a979451e582345"
+        },
+        "a2/NAME.M26": {
+          "archive": "幻想郷ED.DAT",
+          "size": 1575,
+          "sha256": "7398fd6fb04660a726e0430737cbb4d48b05f9a2f6fea0645a617a7b1e59ccf8"
+        },
+        "a2/NAME.M86": {
+          "archive": "幻想郷ED.DAT",
+          "size": 2605,
+          "sha256": "a84b983142d25355733a92d0b41fbdaf992d24f7233ec447e17182a201f41f56"
+        },
+        "a2/OP.M26": {
+          "archive": "幻想郷ED.DAT",
+          "size": 2840,
+          "sha256": "2d2eb4170154dd1694d2a0add916ad34c69c8586f2f03d4808c0376fbc05b544"
+        },
+        "a2/OP.M86": {
+          "archive": "幻想郷ED.DAT",
+          "size": 3711,
+          "sha256": "09fa2fd5b755ce2e1702df1a0ffc196c4e6955a8a9a40d8a92f8616bdce45b71"
+        },
+        "a2/OP0B.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 2106,
+          "sha256": "b549684d0a4bcd58c177ac44106fa7e2dac0c4b836d52b6c4ee6d10687c1f7db"
+        },
+        "a2/OP1.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 18129,
+          "sha256": "f3438aa39f584145562c6c5416e97ae6b13e0313936fb8d1b5f9a3cf64746cf8"
+        },
+        "a2/OP1B.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 4134,
+          "sha256": "c50206362b419f66c5fb7035eeed4589174f149db4747f6fde1d8c468b6944d3"
+        },
+        "a2/OP2B.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 4172,
+          "sha256": "3fb54f3ad924f9e44a5291cba3ae67a21e87d3eb2bbed42130bd49229ad5945b"
+        },
+        "a2/OP3B.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 4058,
+          "sha256": "1d60ade6c054856a7dc3efee5a8db47cfbef1b794c2d6939318a69eb36d0f27b"
+        },
+        "a2/OP4B.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 2707,
+          "sha256": "f0baf0d0264d7e525bb53435b53d18b5ecb8d1fe33604ecef55b3d4ee52f16f3"
+        },
+        "a2/OP5B.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 1447,
+          "sha256": "aeb548b1ca85ce7cfae936980dfb1c8b7f11c678a1ec4842de4e6bc96c278056"
+        },
+        "a2/OPS.RGB": {
+          "archive": "幻想郷ED.DAT",
+          "size": 48,
+          "sha256": "ecb5e5266cc8841b6540fea8d62024183acec73f35f7fdb62593eb3329b54972"
+        },
+        "a2/SCNUM.BFT": {
+          "archive": "幻想郷ED.DAT",
+          "size": 1312,
+          "sha256": "d761102ebdcf59f46fdd4cbecb539cf406fdc3769adfd231c966dd71db14e843"
+        },
+        "a2/SCNUM2.BFT": {
+          "archive": "幻想郷ED.DAT",
+          "size": 2641,
+          "sha256": "5c43dbd845fb14eb4aaaca136e1e55da217127593b47ddabca254d27ba8f6d96"
+        },
+        "a2/SFF1.CDG": {
+          "archive": "幻想郷ED.DAT",
+          "size": 11536,
+          "sha256": "4e93b5736d60a61cbe2582b330a5d5be5390e772c430b8d1233a794d94fedb29"
+        },
+        "a2/SFF1.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 29004,
+          "sha256": "dfded5b8199944984e8480e56f73514811a35cb3fb52d25da23f012a24c311b0"
+        },
+        "a2/SFF1B.CDG": {
+          "archive": "幻想郷ED.DAT",
+          "size": 9104,
+          "sha256": "2bcfb615e0c9c9146fc845df3606a208eca8b1d1ded9bb9e885bc3f2676f8346"
+        },
+        "a2/SFF2.CDG": {
+          "archive": "幻想郷ED.DAT",
+          "size": 8856,
+          "sha256": "5aa9f927bf46c8efbf5c7239a2f7e491124e70b409930211f7a17dcb2c8c7aa3"
+        },
+        "a2/SFF2.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 29519,
+          "sha256": "2d233e81067da17bbb96855fd1f9dc7398dd16cff3834fefe4641037d40d4301"
+        },
+        "a2/SFF2B.CDG": {
+          "archive": "幻想郷ED.DAT",
+          "size": 8336,
+          "sha256": "bd433729ba9be252d728d84abd0bba9dc537b96bdce7b936067ffea095fde505"
+        },
+        "a2/SFF3.CDG": {
+          "archive": "幻想郷ED.DAT",
+          "size": 7416,
+          "sha256": "e308932c02cb9f108c60749ac8f8e5bd37420c179b6f17321743431883c15d6b"
+        },
+        "a2/SFF3B.CDG": {
+          "archive": "幻想郷ED.DAT",
+          "size": 7216,
+          "sha256": "64ba1b5f922b255e00c15423d4dd4905645206e6ac92e1e008dcdc33ddf22ff3"
+        },
+        "a2/SFF4.CDG": {
+          "archive": "幻想郷ED.DAT",
+          "size": 5136,
+          "sha256": "a28212629c8269a3111d37d7a508d3fefef76a9229ef3e8c794178ae4c445e50"
+        },
+        "a2/SFF4B.CDG": {
+          "archive": "幻想郷ED.DAT",
+          "size": 5136,
+          "sha256": "3dca4d567378a4c286b38fdfa58b3e81e0a964ad9c268767591902493f47dd4d"
+        },
+        "a2/SFF5.CDG": {
+          "archive": "幻想郷ED.DAT",
+          "size": 10256,
+          "sha256": "7f9a45dc520c794215ae9be55d975274c4a7d20494de3240300413e56d1ae91d"
+        },
+        "a2/SFF5B.CDG": {
+          "archive": "幻想郷ED.DAT",
+          "size": 10256,
+          "sha256": "46cfe645a30588f673a40799593fcd5d24f703e2eef69df43a5f3ba913ce96a3"
+        },
+        "a2/SFF6.CDG": {
+          "archive": "幻想郷ED.DAT",
+          "size": 8976,
+          "sha256": "2a59c68bac0acbc015f57a8d670098cc9e840b29809384c485e2b4bc9436713c"
+        },
+        "a2/SFF6B.CDG": {
+          "archive": "幻想郷ED.DAT",
+          "size": 8976,
+          "sha256": "f45fc19eb640e7876b44d80a564bdb70a2001c55e068f308177e92dfe3040d74"
+        },
+        "a2/SFF7.CDG": {
+          "archive": "幻想郷ED.DAT",
+          "size": 3856,
+          "sha256": "049b4aab719232b6d56db14cf8b73b607da3f7c139cedcba9de7dd62cde9d7ae"
+        },
+        "a2/SFF7B.CDG": {
+          "archive": "幻想郷ED.DAT",
+          "size": 3856,
+          "sha256": "41f7c76f0d7e7e64438b9b3b6b521c7665c76fffd8c6504338a6a1416b5926c9"
+        },
+        "a2/SFF8.CDG": {
+          "archive": "幻想郷ED.DAT",
+          "size": 2576,
+          "sha256": "3f3d5220079982b7171efd00343c8d213a72156d1194cf8e0a977db6cb000f1d"
+        },
+        "a2/SFF8B.CDG": {
+          "archive": "幻想郷ED.DAT",
+          "size": 2064,
+          "sha256": "89c5075d685d10c41025748b364bd4ac47a44d81469619fb8820afa272906bc8"
+        },
+        "a2/SFF9.CDG": {
+          "archive": "幻想郷ED.DAT",
+          "size": 2576,
+          "sha256": "051bb5dc50f8d4aaf82432ba85c801a6ea4586c88e1109f8953e7254e723051a"
+        },
+        "a2/SFF9B.CDG": {
+          "archive": "幻想郷ED.DAT",
+          "size": 2064,
+          "sha256": "0d3cd90d8d91ac04decc4261b2d1c5a0b05f8773e9d1de167c0fbbade1e10e3e"
+        },
+        "a2/SFT1.CD2": {
+          "archive": "幻想郷ED.DAT",
+          "size": 1936,
+          "sha256": "46f68c77349cae3c342a6d1338fe3400c2606e944149b05630db82c8401a0d83"
+        },
+        "a2/SFT2.CD2": {
+          "archive": "幻想郷ED.DAT",
+          "size": 4816,
+          "sha256": "a839528475c4314a6d2a61f32206189108abe91a7a5394e1ad504eb1f84544d3"
+        },
+        "a2/SL.CD2": {
+          "archive": "幻想郷ED.DAT",
+          "size": 62480,
+          "sha256": "548caadc411507124372241d41d7211dd9ef4aecdf35dde81620304518a3060d"
+        },
+        "a2/SLB1.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 23626,
+          "sha256": "82849501b3fa17a6f14eb767f2214a6e6d162657504c96601eb8c7305b8ea4d5"
+        },
+        "a2/ST00.M26": {
+          "archive": "幻想郷ED.DAT",
+          "size": 3976,
+          "sha256": "6a5d5f5cd75c7ea47f87add1eb87c34ddc23bb96e10191e93eb396752875d7cf"
+        },
+        "a2/ST00.M86": {
+          "archive": "幻想郷ED.DAT",
+          "size": 5150,
+          "sha256": "81cb6a7b813c08affd9c08be554b75cd0d99d062e07143549b9b6152847f01ab"
+        },
+        "a2/ST00B.M26": {
+          "archive": "幻想郷ED.DAT",
+          "size": 4500,
+          "sha256": "ea989f03652e83a61da1b1db00071c7abc6b34cbe2db574439098319e51fe0b2"
+        },
+        "a2/ST00B.M86": {
+          "archive": "幻想郷ED.DAT",
+          "size": 4854,
+          "sha256": "d497e49fbd26a169112cdddc50973936ff502f622c31643f94f50623334e3b7f"
+        },
+        "a2/ST01.M26": {
+          "archive": "幻想郷ED.DAT",
+          "size": 2627,
+          "sha256": "00a8ffe94bf77e74697d4892c2bba8146d2f5d4e5f663451a2e486553673ab05"
+        },
+        "a2/ST01.M86": {
+          "archive": "幻想郷ED.DAT",
+          "size": 3535,
+          "sha256": "6a51d200d9efe653c8e74041a08d475eece444deab9ebe70a1484ec99d0daa33"
+        },
+        "a2/ST01B.M26": {
+          "archive": "幻想郷ED.DAT",
+          "size": 2975,
+          "sha256": "e7957afba2d22e73d68e9241c02cb2ff864f8222bbcc27ccd5c4454508fdfd58"
+        },
+        "a2/ST01B.M86": {
+          "archive": "幻想郷ED.DAT",
+          "size": 4064,
+          "sha256": "3d9c071e1f6169f048a75e8ab74c16026a136f94743e4f74138d50e9ce2762d1"
+        },
+        "a2/ST02.M26": {
+          "archive": "幻想郷ED.DAT",
+          "size": 3520,
+          "sha256": "e47225519da53badde97be0d970056f9f093f4eb42ef34d850d958bdfeee8197"
+        },
+        "a2/ST02.M86": {
+          "archive": "幻想郷ED.DAT",
+          "size": 4352,
+          "sha256": "60e0e4e9742db3d97bd02238f2602ad7f671c71077479d71593e69710be8f130"
+        },
+        "a2/ST02B.M26": {
+          "archive": "幻想郷ED.DAT",
+          "size": 3323,
+          "sha256": "84d251f4289686682f9586bd89ce9bd10e3c03b38eeb391ec673570edcc41f19"
+        },
+        "a2/ST02B.M86": {
+          "archive": "幻想郷ED.DAT",
+          "size": 4377,
+          "sha256": "8d77e5c41d514ee87f14f82b5da78688a20c7453d09c3ccd38a25500b4f2b616"
+        },
+        "a2/ST03.M26": {
+          "archive": "幻想郷ED.DAT",
+          "size": 5642,
+          "sha256": "34f155750970a2a3b405339efa5ec2722b28e67a2ea89aa82c0d161dc4e28866"
+        },
+        "a2/ST03.M86": {
+          "archive": "幻想郷ED.DAT",
+          "size": 7552,
+          "sha256": "ea83e639019f869738fc0e814e282bba52ae38b5d219171f6936ca4fceaea0d3"
+        },
+        "a2/ST03B.M26": {
+          "archive": "幻想郷ED.DAT",
+          "size": 2743,
+          "sha256": "91362634abe1d33d8fe3a18d13327b7cef51b04ea18221aa5cc5dc7c105a2cfc"
+        },
+        "a2/ST03B.M86": {
+          "archive": "幻想郷ED.DAT",
+          "size": 3675,
+          "sha256": "3eee37c71991f708dddc0c790e0c1850e57445d0d24beab90e33ad3f16d095e7"
+        },
+        "a2/ST03C.M26": {
+          "archive": "幻想郷ED.DAT",
+          "size": 3177,
+          "sha256": "79bbfee8fe2aa7699f556ea50b0c3189e422ecb1e2e1ac6340567a66742e10e4"
+        },
+        "a2/ST03C.M86": {
+          "archive": "幻想郷ED.DAT",
+          "size": 4323,
+          "sha256": "a561de5e6c15921c6f4470992d44ec81fbb036b9a5b2dc082c366a6eef039681"
+        },
+        "a2/ST04.M26": {
+          "archive": "幻想郷ED.DAT",
+          "size": 3844,
+          "sha256": "2685a7eb67da74299188acda9524b1cf545b7b02db1a4a51fbf54f909b2e490a"
+        },
+        "a2/ST04.M86": {
+          "archive": "幻想郷ED.DAT",
+          "size": 5218,
+          "sha256": "5591141ef48d7c46f22ce4d2a9fb1abb1778acfceb6b7e30ad903556c7962ed4"
+        },
+        "a2/ST04B.M26": {
+          "archive": "幻想郷ED.DAT",
+          "size": 5187,
+          "sha256": "8e4b021b09e2c48e8c68bb24d2df16031666700dbc6076580e994dac5b0cc28a"
+        },
+        "a2/ST04B.M86": {
+          "archive": "幻想郷ED.DAT",
+          "size": 6917,
+          "sha256": "ae0f560937d51b8f16a1178ac68d5555fad102447b0dcd8687bdd344505ab180"
+        },
+        "a2/ST05.M26": {
+          "archive": "幻想郷ED.DAT",
+          "size": 2598,
+          "sha256": "47d7efb16859aa84e024b51937c12b6359caa6ef23ba7160ac1ad155f8db7085"
+        },
+        "a2/ST05.M86": {
+          "archive": "幻想郷ED.DAT",
+          "size": 3354,
+          "sha256": "7e049cf5ee425238ed5b571a9b0afc1d3e50d048cbf37bbea20a7bd608ce054a"
+        },
+        "a2/ST05B.M26": {
+          "archive": "幻想郷ED.DAT",
+          "size": 5652,
+          "sha256": "3d14c16a33f46ffd40d813ef9a587b4738eb1baa15aacc44077274b8a7d891b1"
+        },
+        "a2/ST05B.M86": {
+          "archive": "幻想郷ED.DAT",
+          "size": 8099,
+          "sha256": "b025833624ae638448ec5da45d9e49a56dad9d3e73d96c24687e40702e185c9a"
+        },
+        "a2/ST06.M26": {
+          "archive": "幻想郷ED.DAT",
+          "size": 3630,
+          "sha256": "cb7c9fe5f9a947a25e8117febfffab519f7c607afbae8f47f0f4a2e4ceea7302"
+        },
+        "a2/ST06.M86": {
+          "archive": "幻想郷ED.DAT",
+          "size": 5099,
+          "sha256": "125ea19abf7909096df0ac77538f9424eee6fd5fe59e245dfd08b2897963fa2c"
+        },
+        "a2/ST06B.M26": {
+          "archive": "幻想郷ED.DAT",
+          "size": 2834,
+          "sha256": "6d837ce58825fe8289a3d7cc1d164e1066236beb1037485fe28988832a601dd5"
+        },
+        "a2/ST06B.M86": {
+          "archive": "幻想郷ED.DAT",
+          "size": 3601,
+          "sha256": "d4a60728d74842b36e9199b796c1a9f07a8d9977e75f0e0a37a45bf1892a4631"
+        },
+        "a2/ST06C.M26": {
+          "archive": "幻想郷ED.DAT",
+          "size": 3729,
+          "sha256": "88dbc3c37cd5fdee4636952f87eae1e0e9eabf40a2bd3e4c0287da0d96f69d08"
+        },
+        "a2/ST06C.M86": {
+          "archive": "幻想郷ED.DAT",
+          "size": 4853,
+          "sha256": "dbc638fed816cb2f38c0dcef470b689ff3061148a72139b9deb93ef42ba56861"
+        },
+        "a2/ST10.M26": {
+          "archive": "幻想郷ED.DAT",
+          "size": 2588,
+          "sha256": "447dbd21ce8a8563d11f9443af96107e03f74ce80f36885916b71a8db430b89d"
+        },
+        "a2/ST10.M86": {
+          "archive": "幻想郷ED.DAT",
+          "size": 3419,
+          "sha256": "5833aa3b8fb67bbf249ed9964aa88bc651aa76445a599eea70d91044c04b693f"
+        },
+        "a2/STAFF.M26": {
+          "archive": "幻想郷ED.DAT",
+          "size": 3255,
+          "sha256": "30b3da00e227a372078445cc9472ebe1bf4879d05616dff74259fe532646511d"
+        },
+        "a2/STAFF.M86": {
+          "archive": "幻想郷ED.DAT",
+          "size": 4695,
+          "sha256": "edc7513f8fde1cf6f1d56f964781f07cb72d12e67fb581a4511558f723a6b68a"
+        },
+        "a2/UDE.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 22147,
+          "sha256": "3890c791fa601859b2ad60e7bebda054f808a42f19f5f0943b4d6fd19dc52ab2"
+        },
+        "a2/ZUN00.PI": {
+          "archive": "幻想郷ED.DAT",
+          "size": 5380,
+          "sha256": "09c1c0a8254b6fe785fd27fe2b6fa6dc8db5c44eb7a7a628190258c95fd10155"
+        },
+        "a2/ZUN01.BFT": {
+          "archive": "幻想郷ED.DAT",
+          "size": 1104,
+          "sha256": "2f901e391745b789885472782ff1864b954faba18035713250b04b69d98bbe2a"
+        },
+        "a2/ZUN02.BFT": {
+          "archive": "幻想郷ED.DAT",
+          "size": 1104,
+          "sha256": "21334d3b1e765c21f2c7c0c7b2c855f582e24fee091b488c31876e4834d5d728"
+        },
+        "a2/ZUN03.BFT": {
+          "archive": "幻想郷ED.DAT",
+          "size": 1104,
+          "sha256": "8ecb4ca04eabd4ae229d1449fb98f7960fe7f371ea77f57ec1680badc9ccb60d"
+        },
+        "a2/ZUN04.BFT": {
+          "archive": "幻想郷ED.DAT",
+          "size": 1104,
+          "sha256": "bd4d397189bb545d98a310411439b1bc5762c2b37d5c6acce0da27ba34d60114"
+        },
+        "a2/_ED000.TXT": {
+          "archive": "幻想郷ED.DAT",
+          "size": 3079,
+          "sha256": "4c76de772238b087a687c4157ce52748c6f485fce383b7c6fcf9571c2056fe37"
+        },
+        "a2/_ED001.TXT": {
+          "archive": "幻想郷ED.DAT",
+          "size": 1103,
+          "sha256": "eb22d73d73713e38638b821e7aca49652518b28c196f8f95a859d4094636b808"
+        },
+        "a2/_ED010.TXT": {
+          "archive": "幻想郷ED.DAT",
+          "size": 3912,
+          "sha256": "49d44aa5602fb933defcd550e6182107d974134af640c67e8bd3bb58df399c2b"
+        },
+        "a2/_ED011.TXT": {
+          "archive": "幻想郷ED.DAT",
+          "size": 1103,
+          "sha256": "2faeee6b76d65d088d3e9d032645c68911b4e1bcd202ce3db193f2544cee28bd"
+        },
+        "a2/_ED100.TXT": {
+          "archive": "幻想郷ED.DAT",
+          "size": 2622,
+          "sha256": "ed599ba7af68e3f444ac96c936b6adccd88569d90998b6ec264b5565f414a12a"
+        },
+        "a2/_ED101.TXT": {
+          "archive": "幻想郷ED.DAT",
+          "size": 1027,
+          "sha256": "08a649f824075afb71dda2b2c92b8a6492dc71e4510c7b5e0b18a109c4fd6a50"
+        },
+        "a2/_ED110.TXT": {
+          "archive": "幻想郷ED.DAT",
+          "size": 2345,
+          "sha256": "a2b48286c17878ccdfe6e682794a1ea960a9e4e764563ca35110cbd6cdfc0a22"
+        },
+        "a2/_ED111.TXT": {
+          "archive": "幻想郷ED.DAT",
+          "size": 1026,
+          "sha256": "797b8def99c3b17f01b1e968d59b77c50b37835861091af0bff039b1b01bd5de"
+        },
+        "a2/_MUSIC.TXT": {
+          "archive": "幻想郷ED.DAT",
+          "size": 17600,
+          "sha256": "a1609758086b590b0b7df4e79bd18199da70201421e4cc4d431c153cb7e6cded"
+        },
+        "a2/_UDE.TXT": {
+          "archive": "幻想郷ED.DAT",
+          "size": 780,
+          "sha256": "936f0a265e46e116f46ff0d975445cfaba49a39c6951b4ab070807e83ca805ca"
+        }
+      },
+      "exported": {
+        "a1/GAMEFT.BFT": "bfnt",
+        "a1/MARI.BFT": "bfnt",
+        "a1/MIKO.BFT": "bfnt",
+        "a1/MIKO16.BFT": "bfnt",
+        "a1/MIKO32.BFT": "bfnt",
+        "a1/MIKOD.BFT": "bfnt",
+        "a1/ST00.BB1": "bfnt",
+        "a1/ST00.BB2": "bfnt",
+        "a1/ST00.BFT": "bfnt",
+        "a1/ST00.BMT": "bfnt",
+        "a1/ST00.STD": "std",
+        "a1/ST01.BFT": "bfnt",
+        "a1/ST01.BMT": "bfnt",
+        "a1/ST01.STD": "std",
+        "a1/ST02.BB1": "bfnt",
+        "a1/ST02.BB2": "bfnt",
+        "a1/ST02.BFT": "bfnt",
+        "a1/ST02.BMT": "bfnt",
+        "a1/ST02.STD": "std",
+        "a1/ST03.BBT": "bfnt",
+        "a1/ST03.BFT": "bfnt",
+        "a1/ST03.BMT": "bfnt",
+        "a1/ST03.STD": "std",
+        "a1/ST03B.BBT": "bfnt",
+        "a1/ST03B21.BBT": "bfnt",
+        "a1/ST03B22.BBT": "bfnt",
+        "a1/ST04.BB1": "bfnt",
+        "a1/ST04.BB2": "bfnt",
+        "a1/ST04.BFT": "bfnt",
+        "a1/ST04.STD": "std",
+        "a1/ST05.BB1": "bfnt",
+        "a1/ST05.BB2": "bfnt",
+        "a1/ST05.BB3": "bfnt",
+        "a1/ST05.BB4": "bfnt",
+        "a1/ST05.BB5": "bfnt",
+        "a1/ST05.BB6": "bfnt",
+        "a1/ST05.BB7": "bfnt",
+        "a1/ST05.BB9": "bfnt",
+        "a1/ST05.BFT": "bfnt",
+        "a1/ST05.STD": "std",
+        "a1/ST06.BB1": "bfnt",
+        "a1/ST06.BB2": "bfnt",
+        "a1/ST06.BB3": "bfnt",
+        "a1/ST06.BFT": "bfnt",
+        "a1/ST06.STD": "std",
+        "a2/GAMEFT.BFT": "bfnt",
+        "a2/HI_M.BFT": "bfnt",
+        "a2/MSWIN.BFT": "bfnt",
+        "a2/SCNUM.BFT": "bfnt",
+        "a2/SCNUM2.BFT": "bfnt",
+        "a2/ZUN01.BFT": "bfnt",
+        "a2/ZUN02.BFT": "bfnt",
+        "a2/ZUN03.BFT": "bfnt",
+        "a2/ZUN04.BFT": "bfnt"
+      }
+    },
+    "5": {
+      "repository": "https://github.com/N0zoM1z0/th05.git",
+      "commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+      "branch": "main",
+      "members": {
+        "a1/CAR.CD2": {
+          "archive": "怪綺談1.DAT",
+          "size": 656,
+          "sha256": "ec821112f1d816dd34d8ad2c92d55c76e31a2583f9333f5d025580786d929643"
+        },
+        "a1/CONG1.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 19207,
+          "sha256": "ea852b8e6502c9953fa81dc93f861ff3898e28a731376a5e995e9dd9f1959816"
+        },
+        "a1/ED00.M": {
+          "archive": "怪綺談1.DAT",
+          "size": 1043,
+          "sha256": "37b85fdb13ba39caf47b422fa7499330ab8d882a694e9c322e6b695f59b8778e"
+        },
+        "a1/ED00.M2": {
+          "archive": "怪綺談1.DAT",
+          "size": 1655,
+          "sha256": "5fac32002a817fa0e5b243ce49c23ba4197cee8446af257d1cac79fb9b6e7f7a"
+        },
+        "a1/ED01.M": {
+          "archive": "怪綺談1.DAT",
+          "size": 1079,
+          "sha256": "582434185cb30e0dec09a1081e393ee8e03e7a9aa2b8f035c69f7ff4bfd83fa3"
+        },
+        "a1/ED01.M2": {
+          "archive": "怪綺談1.DAT",
+          "size": 1521,
+          "sha256": "9bda1761ea3d82964600670e81fc15ad565870861a748defdf321f211edd8fa1"
+        },
+        "a1/ED01.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 9609,
+          "sha256": "752189fed2eb79aea87f530b496297526525c0f71246bbbabc62bf62ec867ef8"
+        },
+        "a1/ED02.M": {
+          "archive": "怪綺談1.DAT",
+          "size": 1528,
+          "sha256": "232841654d3d6535a826f3aac17158cf480ad743e0a81b7a40b8a9e9a2755d66"
+        },
+        "a1/ED02.M2": {
+          "archive": "怪綺談1.DAT",
+          "size": 2628,
+          "sha256": "193e6d62c6f4cfdf0c6359ff97e58ae1e6e4a58bb6247df289c68df5d7aa9ddb"
+        },
+        "a1/ED02.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 14607,
+          "sha256": "f52cae26afd4eb409b20025d64f368203a55441040ae8340af95f260d74a258f"
+        },
+        "a1/ED03.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 13886,
+          "sha256": "c1d1d8bf54581d5e1e038af938a7c681079bd4d075284d730668b10917f6fcc1"
+        },
+        "a1/ED04.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 35595,
+          "sha256": "d8338bbcd698916c332e9ca51ae8b457fb2808fb8260190d5dac815243488fd3"
+        },
+        "a1/ED05.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 9443,
+          "sha256": "e7a21feed99b38a648f3022288536a8fb6fac0511bb1716567c7ba02163ad38f"
+        },
+        "a1/ED06.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 10296,
+          "sha256": "c2da5838cd9ff57ed6f1076e6f4b3587ca4fb8c9f66afb315ec98adca09c9fd7"
+        },
+        "a1/ED07.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 31733,
+          "sha256": "42c35310d71c3f6031698efbda96ac07c16665d91f3465468d0f677e42feeb61"
+        },
+        "a1/ED08.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 31200,
+          "sha256": "6f9adb8154619e2c016752e75bfb30a16e635be42707b05ec54300f9e931f942"
+        },
+        "a1/ED09.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 16380,
+          "sha256": "e8dbfad3c0b3eb90431f1e81c35531c37fb63427fbb205150849df0853cee9f4"
+        },
+        "a1/ED10.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 11640,
+          "sha256": "65f90ef1984c28d317caba6ee61c86faf59965ffd75778e2bca5b19d62546710"
+        },
+        "a1/ED11.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 16052,
+          "sha256": "1b291fda88bc21f9bcffd2ef3dbe6eebc573e7818d740d314eeb44883aad75f9"
+        },
+        "a1/ED12.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 25608,
+          "sha256": "8ab15d3cd01b879952ce086e51cf9c5969be212af79a16c75f0fde3cf8f29b10"
+        },
+        "a1/ED13.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 7404,
+          "sha256": "0760faf7711175ff124de6706d7232b3e2377cfea0018cfc7b69c18464eea9d5"
+        },
+        "a1/ED14.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 20638,
+          "sha256": "194cb4580bba41c643a181ad060684a040b6a47eb8c45f562554ac9dbe917776"
+        },
+        "a1/ED15.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 22462,
+          "sha256": "b1d4f1ede64cccfa274fbc0038bb47c23bb6ad6bddee753a45703e823bb4d91f"
+        },
+        "a1/ED16.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 3609,
+          "sha256": "718844ca2cde9de80195d157de001e9208ad8c9f1cd3eb30785b34030e164bc1"
+        },
+        "a1/EDBK0.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 22091,
+          "sha256": "5f54e457f0884e157d9806c2d087a3e21c219729bc2394d2f10832439ff493f8"
+        },
+        "a1/EDBK1.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 41373,
+          "sha256": "7080cbe0b83054a9892094866184c67b39f0725fac45d41f2080e8e54adbc8eb"
+        },
+        "a1/EDBK2.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 43495,
+          "sha256": "f61363878e7735d736b1080df88b5da88cf312a72110b7f920b3d75da0893214"
+        },
+        "a1/EXED.M": {
+          "archive": "怪綺談1.DAT",
+          "size": 3011,
+          "sha256": "60384410fd3523044bbe50878e1dc223a5ecf5dc3de350345164301893dde4ea"
+        },
+        "a1/EXED.M2": {
+          "archive": "怪綺談1.DAT",
+          "size": 4634,
+          "sha256": "f7ec0fdb7511bc8423cfb4f405256f963d76405d0c6b65ac61a2dcf81cbd6e46"
+        },
+        "a1/EXED01.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 9097,
+          "sha256": "86c5c436aae11d26dee66a5f702dd3f2ec4079d024d45574ae2955848b31057a"
+        },
+        "a1/EXED02.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 14119,
+          "sha256": "cc122b6a7116a73a06a3ebdabbfa8c180a911c6e96f2d29999ab7a60b3f7ad0a"
+        },
+        "a1/EXED03.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 13337,
+          "sha256": "26af1829f044ce2c4c57b67ea0299a2203ce8e9725378a13e0fbbe9943b81066"
+        },
+        "a1/EXED04.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 35582,
+          "sha256": "70854d254209d23d4972ac4457a0ecfa178075278e610c2d128c9fc5e7badee0"
+        },
+        "a1/EXED05.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 9155,
+          "sha256": "c1afb572125c13a4d0efffee9afa01e83fff45344ffd2257852d295f8718fea5"
+        },
+        "a1/EXED06.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 9702,
+          "sha256": "6530e5185faf1d40dcc97d20a7e78e47961b61238997d25203034fb5df23a608"
+        },
+        "a1/EXED07.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 31684,
+          "sha256": "92115cae146a0d75a250848ce10a83aaa18d348f6366c486964538f0b619945e"
+        },
+        "a1/EXED08.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 30883,
+          "sha256": "6049a65b64cdaf4aff0acf131337b6c3e81de99426b6dbf3e1eedd50711a1df5"
+        },
+        "a1/EXED09.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 15396,
+          "sha256": "acfb0e1dc3b0e520a884e4adea2ef81a1ec263033def9779080d3b66057e4b26"
+        },
+        "a1/EXED10.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 10741,
+          "sha256": "70cedbe29814fca78ec012c415786efa492d519ec4c50564557d7e63298932d6"
+        },
+        "a1/EXED11.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 15654,
+          "sha256": "a9da8979197b9f29915562d81112d19632e2a2ea3b2d327297049273c8b49cb7"
+        },
+        "a1/EXED12.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 25078,
+          "sha256": "ffc6d5957ec120cdd74f44fd73fc63db5b167fe3967b5d58e1aaa84db11aae73"
+        },
+        "a1/EXED13.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 7399,
+          "sha256": "ee43a8f386e36f84639d8393b0a0de83c65e024e5e37dd6b342c9fd14b386c7d"
+        },
+        "a1/EXED14.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 19702,
+          "sha256": "21745370e5b39eeb84023c49d4b31e5557a462e37bdf99cb4fa7f2fa942c12c2"
+        },
+        "a1/EXED15.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 22186,
+          "sha256": "2d55d11a794eff850684436d94c01b32899e64a9a33b13bd2cb4c489bd05c739"
+        },
+        "a1/EXED16.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 24433,
+          "sha256": "385a14186fe38d5ba45dc42d366dcb9d8d44744440421dc0e1cca26cb922e4aa"
+        },
+        "a1/HI01.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 5427,
+          "sha256": "f5db4b0d2b09ffe633b321f8d86213f0917fd6af67647c8740ab935fa3126e28"
+        },
+        "a1/HI_M.BFT": {
+          "archive": "怪綺談1.DAT",
+          "size": 5200,
+          "sha256": "af63e32e1fb64effa9667676f2aad8c60fa24569a54f0e42343ed1981ff4e943"
+        },
+        "a1/LOGO.M": {
+          "archive": "怪綺談1.DAT",
+          "size": 521,
+          "sha256": "1e572f2677129bdc16bc79323c2e8369ca1c958d9c2685e3c48e21e74c2e66f7"
+        },
+        "a1/MIKO.EFC": {
+          "archive": "怪綺談1.DAT",
+          "size": 1046,
+          "sha256": "a84a089bfc47ec2fe8702b181e6bffcf70cca7db5a41a7d5039e05c2e75b2e6a"
+        },
+        "a1/MIKO.EFS": {
+          "archive": "怪綺談1.DAT",
+          "size": 8284,
+          "sha256": "12045fed57d7c5a07da0047ae13c6607cbc78155cfbf5baa719fc310131de607"
+        },
+        "a1/MS.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 15420,
+          "sha256": "cfbba1cbf05d9a986a71f805b37bb3c02696857d9feaae94f0008595be7b4f8a"
+        },
+        "a1/MSWIN.BFT": {
+          "archive": "怪綺談1.DAT",
+          "size": 1232,
+          "sha256": "aed3ebcdd6d23816ee0c12510b5582bd569256a9f78d0e17b0dddd2a414dc717"
+        },
+        "a1/MUSIC.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 14451,
+          "sha256": "f574a7d200836fa9efe8332e0e6e1fe4e0cd31832f583aa736d5bc4b736fe69b"
+        },
+        "a1/NAME.M": {
+          "archive": "怪綺談1.DAT",
+          "size": 1544,
+          "sha256": "151ee4c4c5031f12246214450e573d1aa24347a2556c235c3e4439845e6dd119"
+        },
+        "a1/NAME.M2": {
+          "archive": "怪綺談1.DAT",
+          "size": 2439,
+          "sha256": "f9975584b51fe83c90e407a96426b346559e95f50c40339575c91b559342374f"
+        },
+        "a1/OP.M": {
+          "archive": "怪綺談1.DAT",
+          "size": 2950,
+          "sha256": "f17abaa2231230fc09cf858b5ef51d583e1876e6e7160805856659c71f7f83ff"
+        },
+        "a1/OP.M2": {
+          "archive": "怪綺談1.DAT",
+          "size": 4901,
+          "sha256": "2d12cca02d136a770d35a0bd06ecf54e70ee5a596c025ab5e1c61189222fa67b"
+        },
+        "a1/OP1.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 24894,
+          "sha256": "41674c47d165e4da0fdba36c4caa72899adc4df406a882319aab6d808c4a0eb6"
+        },
+        "a1/OP2A.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 534,
+          "sha256": "846f1120fd8eebbeb8b44689280a8460cc88130f2463eec7cf895372fe921d6c"
+        },
+        "a1/OP2B.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 786,
+          "sha256": "2e76fdd936d7541d323f56be376494a1f7ab8613c95889b81349ed6844347fe7"
+        },
+        "a1/OP2C.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 986,
+          "sha256": "3d9c02dff914a54ef0596c8d4b8858497a5b7074a7b4f095a985e7a9ae06df3d"
+        },
+        "a1/OP2D.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 987,
+          "sha256": "a01e1d2da44cf62da48cf9098e71c285e94f8de515dff599f1bc9395a8c97f9f"
+        },
+        "a1/OP2E.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 854,
+          "sha256": "1d1f779f7c269b003d62ccc13c2b39e0264b9ed4fc711e6d7aed9a967a52fbf8"
+        },
+        "a1/OP2F.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 827,
+          "sha256": "71e3a8ae957c64306c59b68ab55be428dab733aa03dbea84d0e8162985faa087"
+        },
+        "a1/OP2G.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 751,
+          "sha256": "da9e75f08b5a4bdf997e1e548387bbc5061eb3053c68c8c0567ef2236df02819"
+        },
+        "a1/OP2H.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 683,
+          "sha256": "77e479407c7e3eb37176d6ff47ef95874293b024b72824679b37457167827fa6"
+        },
+        "a1/SCNUM.BFT": {
+          "archive": "怪綺談1.DAT",
+          "size": 2593,
+          "sha256": "f39647b35c676a93adb7c54734967d3dccab6fbdc23b2575a95efd24af9d49b3"
+        },
+        "a1/SCNUM2.BFT": {
+          "archive": "怪綺談1.DAT",
+          "size": 2641,
+          "sha256": "5c43dbd845fb14eb4aaaca136e1e55da217127593b47ddabca254d27ba8f6d96"
+        },
+        "a1/SCTM0.BFT": {
+          "archive": "怪綺談1.DAT",
+          "size": 4128,
+          "sha256": "5b037d56eb229230d4d7d66eb45c38e7c6f041706479db8a55734e2b5584d348"
+        },
+        "a1/SCTM1.BFT": {
+          "archive": "怪綺談1.DAT",
+          "size": 544,
+          "sha256": "b2aacb87f6855fd179feff7483679b9811c8f3e8d4a45bc5000a3b0089ca7361"
+        },
+        "a1/SFT1.CD2": {
+          "archive": "怪綺談1.DAT",
+          "size": 1936,
+          "sha256": "46f68c77349cae3c342a6d1338fe3400c2606e944149b05630db82c8401a0d83"
+        },
+        "a1/SFT2.CD2": {
+          "archive": "怪綺談1.DAT",
+          "size": 4816,
+          "sha256": "a839528475c4314a6d2a61f32206189108abe91a7a5394e1ad504eb1f84544d3"
+        },
+        "a1/SL00.CDG": {
+          "archive": "怪綺談1.DAT",
+          "size": 17936,
+          "sha256": "fb55617a75b5c37006cc24a77911ffaf171aa6cb23da9cb5695d33cea583430b"
+        },
+        "a1/SL01.CDG": {
+          "archive": "怪綺談1.DAT",
+          "size": 17936,
+          "sha256": "4b69e122098ac61860f9bf2521c171c52517baae35d0936c497507f6b18e98fa"
+        },
+        "a1/SL02.CDG": {
+          "archive": "怪綺談1.DAT",
+          "size": 17936,
+          "sha256": "f2edb1fdbe594c6db3dfe12090b9bdc720fa31af295ca2cd1d675d2aa784a261"
+        },
+        "a1/SL03.CDG": {
+          "archive": "怪綺談1.DAT",
+          "size": 17936,
+          "sha256": "76e014d08029fd99f467729585bb195718372b95700e7298d27957463acc6a13"
+        },
+        "a1/SL04.CDG": {
+          "archive": "怪綺談1.DAT",
+          "size": 17936,
+          "sha256": "1e102a4eb393115366ad417f837970148e5e74671415f0179e9b00475cf96a77"
+        },
+        "a1/SLB1.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 44720,
+          "sha256": "b88ab82f707a20cc76f043c94664354181eb713811e8449a737791884211c416"
+        },
+        "a1/SLCL.CDG": {
+          "archive": "怪綺談1.DAT",
+          "size": 656,
+          "sha256": "cf5ecbcea6f6e0fb1fbd66174f8bcadc5a8d4c786e983e872f9e8977eddf28b0"
+        },
+        "a1/STAFF.M": {
+          "archive": "怪綺談1.DAT",
+          "size": 2745,
+          "sha256": "89fd5975f146988b485fd1c2310377aa1c807b7416fa068821fe766fc3386e14"
+        },
+        "a1/STAFF.M2": {
+          "archive": "怪綺談1.DAT",
+          "size": 4545,
+          "sha256": "b29f54c147b9c5da1983d4210e29af7059d784c098e31c9d44180c082d506846"
+        },
+        "a1/STF00.BFT": {
+          "archive": "怪綺談1.DAT",
+          "size": 2128,
+          "sha256": "5389250ac279fd54f1281c7ed410713739e355bd804c72f87097d1baf9ca37d6"
+        },
+        "a1/STF00.CDG": {
+          "archive": "怪綺談1.DAT",
+          "size": 7696,
+          "sha256": "39c45e59338c465b2eee7d06d753b9f933e424a0851eeaf2801ebc7d245feb78"
+        },
+        "a1/STF01.BFT": {
+          "archive": "怪綺談1.DAT",
+          "size": 336,
+          "sha256": "ad275ce318d2a9acd0e8672952cc579587a0337cec292f3f087c4c3dde527933"
+        },
+        "a1/STF01.CDG": {
+          "archive": "怪綺談1.DAT",
+          "size": 3856,
+          "sha256": "b3ea4f93cf1a654a732a270b98327c52648115914de593cb0a04538a664737d7"
+        },
+        "a1/STF02.CDG": {
+          "archive": "怪綺談1.DAT",
+          "size": 2576,
+          "sha256": "0e1b176008cc1701acd000572c0751977074ac11b84d63c84617fd30ad6132ed"
+        },
+        "a1/STF03.CDG": {
+          "archive": "怪綺談1.DAT",
+          "size": 7696,
+          "sha256": "d8a0de68f536417ceabb2f8595ae50bbd02a41fb64f47745eb13d337cfd3bf23"
+        },
+        "a1/STF04.CDG": {
+          "archive": "怪綺談1.DAT",
+          "size": 9616,
+          "sha256": "1029df57632006925f717e86bbc6fca6dd4d17ba816691eab580bd17d7cde0d6"
+        },
+        "a1/STF05.CDG": {
+          "archive": "怪綺談1.DAT",
+          "size": 3856,
+          "sha256": "f0f9cdf7cd276aa3316c55a608b7e9d24a31fd0fdba8d3f37a6f77568cf678fb"
+        },
+        "a1/STF06.CDG": {
+          "archive": "怪綺談1.DAT",
+          "size": 2576,
+          "sha256": "931c240ffa8e0bab1a9ba4994d0334650fa7c37f62539cf737317df86a53b7ff"
+        },
+        "a1/STF07.CDG": {
+          "archive": "怪綺談1.DAT",
+          "size": 12816,
+          "sha256": "1f5d7c7361089161cd215b5865ce44f8c6a748b5ef5a409a2b8e299fbd8842b0"
+        },
+        "a1/STF08.CDG": {
+          "archive": "怪綺談1.DAT",
+          "size": 17616,
+          "sha256": "08ea98b2ee8fc3400b4669f9c461c560f85be668aae0846c1c37527679e5ef07"
+        },
+        "a1/STF09.CDG": {
+          "archive": "怪綺談1.DAT",
+          "size": 3216,
+          "sha256": "ef00b8c88b23830383a8d6797bd6dd828297dccad16866db888a72c6f1f35cec"
+        },
+        "a1/STF10.CDG": {
+          "archive": "怪綺談1.DAT",
+          "size": 4496,
+          "sha256": "abdbcd6252881ca814625f26023716aa86c7b10b15838cc66ad790acf402422d"
+        },
+        "a1/UDE.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 5657,
+          "sha256": "a12b975e2a7113e7001777572e6c7e122c7f72229a171e9e210b1f5f7c5c78ed"
+        },
+        "a1/WHITE.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 74,
+          "sha256": "70e9bf7e4b4c84901b1c56e649be828f4d0ef2d914a1f05cb7edc8827413d658"
+        },
+        "a1/ZUN00.PI": {
+          "archive": "怪綺談1.DAT",
+          "size": 5380,
+          "sha256": "09c1c0a8254b6fe785fd27fe2b6fa6dc8db5c44eb7a7a628190258c95fd10155"
+        },
+        "a1/ZUN01.BFT": {
+          "archive": "怪綺談1.DAT",
+          "size": 1104,
+          "sha256": "2f901e391745b789885472782ff1864b954faba18035713250b04b69d98bbe2a"
+        },
+        "a1/ZUN02.BFT": {
+          "archive": "怪綺談1.DAT",
+          "size": 1104,
+          "sha256": "21334d3b1e765c21f2c7c0c7b2c855f582e24fee091b488c31876e4834d5d728"
+        },
+        "a1/ZUN03.BFT": {
+          "archive": "怪綺談1.DAT",
+          "size": 1104,
+          "sha256": "8ecb4ca04eabd4ae229d1449fb98f7960fe7f371ea77f57ec1680badc9ccb60d"
+        },
+        "a1/ZUN04.BFT": {
+          "archive": "怪綺談1.DAT",
+          "size": 1104,
+          "sha256": "bd4d397189bb545d98a310411439b1bc5762c2b37d5c6acce0da27ba34d60114"
+        },
+        "a1/_ED00.TXT": {
+          "archive": "怪綺談1.DAT",
+          "size": 912,
+          "sha256": "341e705cebb849cad74511ac2328081b85ac32c6779f402b72fc25ec08f01f00"
+        },
+        "a1/_ED01.TXT": {
+          "archive": "怪綺談1.DAT",
+          "size": 1266,
+          "sha256": "f00232e832ab5d04835e7951c7a8603ddb0b89be0a12bf6d0a28eb016e58c6e7"
+        },
+        "a1/_ED02.TXT": {
+          "archive": "怪綺談1.DAT",
+          "size": 1155,
+          "sha256": "3815eac7cee6a22cd485d620e5f31c0c3a9047d1ebc300be0bf81e54837113a8"
+        },
+        "a1/_ED03.TXT": {
+          "archive": "怪綺談1.DAT",
+          "size": 1021,
+          "sha256": "baee26f1f0e52ce379255390340e3d972a9a0d143b13efad9cc1b2ec3ee9db04"
+        },
+        "a1/_ED10.TXT": {
+          "archive": "怪綺談1.DAT",
+          "size": 3152,
+          "sha256": "d091c516105ccdc300130ff0d718970cfdeba273eed45d5e9fd186cea646df7f"
+        },
+        "a1/_ED11.TXT": {
+          "archive": "怪綺談1.DAT",
+          "size": 2409,
+          "sha256": "281c169176070f86c28b2930a7aba7b98e2cd597e518e12720859ef0893a6554"
+        },
+        "a1/_ED12.TXT": {
+          "archive": "怪綺談1.DAT",
+          "size": 2164,
+          "sha256": "4ffc4c37a4d4caacf2f27a0beece802fe9b80b7eae138a5deed3102734fd1766"
+        },
+        "a1/_ED13.TXT": {
+          "archive": "怪綺談1.DAT",
+          "size": 2196,
+          "sha256": "40a3f1fb18cabd7c7edf731559a70af4e7747a7e1c6b4a511d50cf92e4ff8c85"
+        },
+        "a1/_ED20.TXT": {
+          "archive": "怪綺談1.DAT",
+          "size": 774,
+          "sha256": "ae2299eefe2b657f2c12a3dbcf53dfe23457cbf42c37af443020d515afb06984"
+        },
+        "a1/_ED21.TXT": {
+          "archive": "怪綺談1.DAT",
+          "size": 785,
+          "sha256": "9c46e79e7fcb62ef988b6029ad1ac61ca711ef83a4f0af78a24d66262836288c"
+        },
+        "a1/_ED22.TXT": {
+          "archive": "怪綺談1.DAT",
+          "size": 894,
+          "sha256": "9e97835c09d2661f6b56621b3f46da9ce51a2e7efc89f47e8d6abbbeb065e5ca"
+        },
+        "a1/_ED23.TXT": {
+          "archive": "怪綺談1.DAT",
+          "size": 753,
+          "sha256": "1e320be38eb6f842f9ce0ed329253b59840f249c231b1ecafa425eef5157e9d9"
+        },
+        "a1/_UDE.TXT": {
+          "archive": "怪綺談1.DAT",
+          "size": 1050,
+          "sha256": "11b9eee294d5533e9f0fc52e386801647317b929cad3464a1c9a6d273cb14073"
+        },
+        "a2/BB0.BB": {
+          "archive": "怪綺談2.DAT",
+          "size": 2048,
+          "sha256": "aa3960318a4f6131d1259c3edb6dc6b2ec9ee7f6ff12b787031334e186ec67d3"
+        },
+        "a2/BB0.CDG": {
+          "archive": "怪綺談2.DAT",
+          "size": 53008,
+          "sha256": "8076ede4e14ac6f4934f45987ea8b0b82f773edada47e4a6720c46eabf88f048"
+        },
+        "a2/BB1.BB": {
+          "archive": "怪綺談2.DAT",
+          "size": 2048,
+          "sha256": "589f1b12e93ebf43808cfc1b3d9270ab3a92cba275048dd9cd288e2c09f9b751"
+        },
+        "a2/BB1.CDG": {
+          "archive": "怪綺談2.DAT",
+          "size": 41232,
+          "sha256": "72154a56a9656ac41fa17955c4a2acffae00e5897d83f20bc617d3b4dee281e8"
+        },
+        "a2/BB2.BB": {
+          "archive": "怪綺談2.DAT",
+          "size": 2048,
+          "sha256": "de2a59a04ff1b6d5170ad207c55c4a86e6b67b5aaa69580b47c4457809497e54"
+        },
+        "a2/BB2.CDG": {
+          "archive": "怪綺談2.DAT",
+          "size": 43536,
+          "sha256": "6a24795dbfaa640bca6a318d9be06accd882a71b93e026a452344be87e803af4"
+        },
+        "a2/BB3.BB": {
+          "archive": "怪綺談2.DAT",
+          "size": 2048,
+          "sha256": "aa3960318a4f6131d1259c3edb6dc6b2ec9ee7f6ff12b787031334e186ec67d3"
+        },
+        "a2/BB3.CDG": {
+          "archive": "怪綺談2.DAT",
+          "size": 47120,
+          "sha256": "d61924f39024a52c524814bfd125f81a6e9c534cdeb16e3bf681f006e5ee51fb"
+        },
+        "a2/BOMB0.BFT": {
+          "archive": "怪綺談2.DAT",
+          "size": 2128,
+          "sha256": "be9b825aa04ab2b85049d786e66174fcc65f87e62fe12fec2200ca651212150d"
+        },
+        "a2/BOMB1.BFT": {
+          "archive": "怪綺談2.DAT",
+          "size": 2128,
+          "sha256": "0b0356b47b646ea055d701502185383f8460eb572e59ac64cc05369247a73b42"
+        },
+        "a2/BOMB3.BFT": {
+          "archive": "怪綺談2.DAT",
+          "size": 2128,
+          "sha256": "b169ff810dd33f06dcab917a90e6677a8f3a872807bf5aee68b852ee40455eb6"
+        },
+        "a2/BSS0.CD2": {
+          "archive": "怪綺談2.DAT",
+          "size": 40976,
+          "sha256": "6890c833f80918f9b864b3541da0b71795a76f3ff369f358c07e28d0f32e62da"
+        },
+        "a2/BSS1.CD2": {
+          "archive": "怪綺談2.DAT",
+          "size": 40976,
+          "sha256": "3f21fc4a8d2950f1302b56989535b16a570f52fb47157d96d9418a7ca89d1af2"
+        },
+        "a2/BSS2.CD2": {
+          "archive": "怪綺談2.DAT",
+          "size": 30736,
+          "sha256": "bfdcce9e37f042001c9dec7f9118120b58514c8047431d9c73236fecd82d0167"
+        },
+        "a2/BSS3.CD2": {
+          "archive": "怪綺談2.DAT",
+          "size": 61456,
+          "sha256": "195bd74f66049774abc63e117ffbc8c4a7c16d892cdbc1257e4411ea3a669774"
+        },
+        "a2/BSS4.CD2": {
+          "archive": "怪綺談2.DAT",
+          "size": 61456,
+          "sha256": "519b19a309b74fed36587833f1a27ca42a7482e67f8691b0c4402870ef46b2d3"
+        },
+        "a2/BSS5.CD2": {
+          "archive": "怪綺談2.DAT",
+          "size": 61456,
+          "sha256": "519b19a309b74fed36587833f1a27ca42a7482e67f8691b0c4402870ef46b2d3"
+        },
+        "a2/BSS6.CD2": {
+          "archive": "怪綺談2.DAT",
+          "size": 40976,
+          "sha256": "595647a5c1a9318b041d6a66e0cf3aeac258de4d7971a98417e06c80cfae7f34"
+        },
+        "a2/DEMO0.REC": {
+          "archive": "怪綺談2.DAT",
+          "size": 10000,
+          "sha256": "9df353322655dec818449d1960d31ade380564d453d894a441ba0a4d91cc15b1"
+        },
+        "a2/DEMO1.REC": {
+          "archive": "怪綺談2.DAT",
+          "size": 10000,
+          "sha256": "9259388bf7efdb8887392ed77bf9af548e65694c4bb751328cc942edf429deea"
+        },
+        "a2/DEMO2.REC": {
+          "archive": "怪綺談2.DAT",
+          "size": 10000,
+          "sha256": "dcd38d303d31444d8aaffa967531b55f511b08a706d2ca3b08626daf0fc3d42d"
+        },
+        "a2/DEMO3.REC": {
+          "archive": "怪綺談2.DAT",
+          "size": 10000,
+          "sha256": "2eb257ea0226ea2ba6a5b797374621d1ce8a1c096a11340cbb832a0c7b491451"
+        },
+        "a2/DEMO4.REC": {
+          "archive": "怪綺談2.DAT",
+          "size": 40000,
+          "sha256": "6ac78318757d3e19c66f049c1679b8551d5731351fb9c8095e346a284a9bf7ff"
+        },
+        "a2/DEMO5.REC": {
+          "archive": "怪綺談2.DAT",
+          "size": 40000,
+          "sha256": "b21b749896118852f336b2059cee8bf3e767be3471d3d00ba8e548b12e3570cd"
+        },
+        "a2/EYE.CDG": {
+          "archive": "怪綺談2.DAT",
+          "size": 18736,
+          "sha256": "e1173d07264218656bda4849d68ebc5465059abcb8f080cbe7018f5ab3b75533"
+        },
+        "a2/EYE.RGB": {
+          "archive": "怪綺談2.DAT",
+          "size": 48,
+          "sha256": "296b5fc179ebeb567164dc9a99647bc74493147e5918fd33712bb38ff88b46f4"
+        },
+        "a2/KAO0.CD2": {
+          "archive": "怪綺談2.DAT",
+          "size": 51216,
+          "sha256": "2a6e5213bd99287bae63090b7803d7dc15d0739ff129d360f483840ba80c1862"
+        },
+        "a2/KAO1.CD2": {
+          "archive": "怪綺談2.DAT",
+          "size": 51216,
+          "sha256": "202abb3c0afd05f6344f947ffbb300000f899ceaa214dc7aff335cf6a93577fb"
+        },
+        "a2/KAO2.CD2": {
+          "archive": "怪綺談2.DAT",
+          "size": 51216,
+          "sha256": "7b91581206d8f9c1e0f5581a5cc7981c1c7561b55316e3d20c37b77b19b89cc7"
+        },
+        "a2/KAO3.CD2": {
+          "archive": "怪綺談2.DAT",
+          "size": 40976,
+          "sha256": "eb3d85789f02ac574421858cc42081fe20ed1c98976dd66e9f1f724eabd79b1b"
+        },
+        "a2/LS00.BB": {
+          "archive": "怪綺談2.DAT",
+          "size": 2048,
+          "sha256": "77aa0211d7feb32fed6d5cca9a1c98342b68cbe92e22c5c2076cfd9a0b6e7eec"
+        },
+        "a2/MARI.BFT": {
+          "archive": "怪綺談2.DAT",
+          "size": 2384,
+          "sha256": "05d44f3aa9d32c8ca51358dc75415faf7a2e2589c9e33bc5d891fe949e98a193"
+        },
+        "a2/MARI16.BFT": {
+          "archive": "怪綺談2.DAT",
+          "size": 2129,
+          "sha256": "df1bc20b0c52d75cf9b6571c7b0807fa7f94437c7fcab33faef7b2b576f94077"
+        },
+        "a2/MIKO.EFC": {
+          "archive": "怪綺談2.DAT",
+          "size": 1046,
+          "sha256": "a84a089bfc47ec2fe8702b181e6bffcf70cca7db5a41a7d5039e05c2e75b2e6a"
+        },
+        "a2/MIKO.EFS": {
+          "archive": "怪綺談2.DAT",
+          "size": 8284,
+          "sha256": "12045fed57d7c5a07da0047ae13c6607cbc78155cfbf5baa719fc310131de607"
+        },
+        "a2/MIKO16.BFT": {
+          "archive": "怪綺談2.DAT",
+          "size": 18384,
+          "sha256": "2189ec034ef9aac0d99e80d8037e2e529551c7a90ce7088e36ce4b269d023e02"
+        },
+        "a2/MIKO32.BFT": {
+          "archive": "怪綺談2.DAT",
+          "size": 8272,
+          "sha256": "e9b8952da9df40c95ed5ee6c7bb785170144221fbff92481fbecbe79fc040a0c"
+        },
+        "a2/MIKOD.BFT": {
+          "archive": "怪綺談2.DAT",
+          "size": 1232,
+          "sha256": "9c2dd3a4d9dbe478b7e9c8edae771cf507ce738873c2d0398187b3c559e5da92"
+        },
+        "a2/MIMA.BFT": {
+          "archive": "怪綺談2.DAT",
+          "size": 2384,
+          "sha256": "ab707be8f5c63f2e02fc6b9ebcdb329ad6e1ccda95096ccff0d52f691eea4694"
+        },
+        "a2/MIMA16.BFT": {
+          "archive": "怪綺談2.DAT",
+          "size": 2128,
+          "sha256": "287436d9c1e3e6e9f3ae4c2a408108948dec880d4bce0a4f5dad2da67b42d7a1"
+        },
+        "a2/REIMU.BFT": {
+          "archive": "怪綺談2.DAT",
+          "size": 2384,
+          "sha256": "40064d9801e2be9fb8997d2df55dc8b85c46a38c5a6d8198d98c48221161589f"
+        },
+        "a2/REIMU16.BFT": {
+          "archive": "怪綺談2.DAT",
+          "size": 2128,
+          "sha256": "cf7a7d86dd577fd6c5c57e38905438f262695aba519409090196228f439e259f"
+        },
+        "a2/ST00.BB": {
+          "archive": "怪綺談2.DAT",
+          "size": 2048,
+          "sha256": "4b2f45a9589baa218cbd5333134b0f15d46d026f4d9b3f72a733c8cc70759ac4"
+        },
+        "a2/ST00.BB1": {
+          "archive": "怪綺談2.DAT",
+          "size": 24656,
+          "sha256": "b4d71636244fcc5b71db9001273c6098416361deb8c30818c19b7b9a8983a9a2"
+        },
+        "a2/ST00.BFT": {
+          "archive": "怪綺談2.DAT",
+          "size": 14416,
+          "sha256": "36dd22949a3730fe2341db293e8b04a4129ba0e81d90e2f4fcdb739b24688b53"
+        },
+        "a2/ST00.BMT": {
+          "archive": "怪綺談2.DAT",
+          "size": 16464,
+          "sha256": "3255d44e54ddc62c5ed9612308bd7d6d7c21f08f75ed57585fc0febbd9481201"
+        },
+        "a2/ST00.M": {
+          "archive": "怪綺談2.DAT",
+          "size": 5672,
+          "sha256": "76d007479480737ad6deee51cac786c10eacd776c280c446c13ab215878e76f0"
+        },
+        "a2/ST00.M2": {
+          "archive": "怪綺談2.DAT",
+          "size": 8030,
+          "sha256": "7e0e398a72a5c95beb964de8861f03326498369f9e435dc98bd68c3b4e523b97"
+        },
+        "a2/ST00.MAP": {
+          "archive": "怪綺談2.DAT",
+          "size": 5128,
+          "sha256": "e3d643efe6ac850cace85fdae1eee0e2b74dc5dd4d572ba187559e79ab11b9b9"
+        },
+        "a2/ST00.MPN": {
+          "archive": "怪綺談2.DAT",
+          "size": 12214,
+          "sha256": "2d007f60739f47980ca7fe75e9b9222d60d2468b74a87c314c2a89734bd79859"
+        },
+        "a2/ST00.STD": {
+          "archive": "怪綺談2.DAT",
+          "size": 3909,
+          "sha256": "c81a705bd4b54c92fbf2c1dccf2652b90d7383364422fd81a0fe64c5397d3729"
+        },
+        "a2/ST00B.M": {
+          "archive": "怪綺談2.DAT",
+          "size": 3354,
+          "sha256": "27d9880b232d6dfea88be232fe5718282fafa64182308d384bede2a7031241e7"
+        },
+        "a2/ST00B.M2": {
+          "archive": "怪綺談2.DAT",
+          "size": 4359,
+          "sha256": "6896f49bb1badba29235d458efc415768261554fd255bc561077cbf1bf4aabb6"
+        },
+        "a2/ST00BK.CDG": {
+          "archive": "怪綺談2.DAT",
+          "size": 30736,
+          "sha256": "7cea702cc9181d101d7a1d21d227b35a071ab051c68ce305908303c11ccdef00"
+        },
+        "a2/ST01.BB": {
+          "archive": "怪綺談2.DAT",
+          "size": 2048,
+          "sha256": "5c1de0936beceea515d828c6cdac41c5ed07855042d71e517c27e9fcbc334781"
+        },
+        "a2/ST01.BB1": {
+          "archive": "怪綺談2.DAT",
+          "size": 24656,
+          "sha256": "b593e2fcf1b894362c917501b4cf79d0e34be845e1e3dfdcb1237a8e8fcce06f"
+        },
+        "a2/ST01.BFT": {
+          "archive": "怪綺談2.DAT",
+          "size": 11344,
+          "sha256": "0e38e72e68acad2cde2e323af5d981eb3b5df0ce42807d0f88c49d2558656954"
+        },
+        "a2/ST01.BMT": {
+          "archive": "怪綺談2.DAT",
+          "size": 16464,
+          "sha256": "09bea96c034fe2df58433d9eb046f603a4143ae0da12a31838c03053d757b426"
+        },
+        "a2/ST01.M": {
+          "archive": "怪綺談2.DAT",
+          "size": 2537,
+          "sha256": "3bb003de880a29b0cdfe63274edff510714baf5c624206b62e3b6d9ea205e9e7"
+        },
+        "a2/ST01.M2": {
+          "archive": "怪綺談2.DAT",
+          "size": 3238,
+          "sha256": "beddc9cc4016de4fae0c1c0c913396bedadba00ddbbb7f0d56cf911fc8be715f"
+        },
+        "a2/ST01.MAP": {
+          "archive": "怪綺談2.DAT",
+          "size": 5128,
+          "sha256": "c590979c287ba2adcdd18ab252ec3975549dd8e20b179341b63f467914bc3b81"
+        },
+        "a2/ST01.MPN": {
+          "archive": "怪綺談2.DAT",
+          "size": 12214,
+          "sha256": "bcb3eec4445f344e870a3107060977871dd88b177de1b238a40ea8b7a9006193"
+        },
+        "a2/ST01.STD": {
+          "archive": "怪綺談2.DAT",
+          "size": 4386,
+          "sha256": "3748a9abeca1c984563b524af5cd61070c6cc587fe19d485272d44f193783372"
+        },
+        "a2/ST01B.M": {
+          "archive": "怪綺談2.DAT",
+          "size": 2884,
+          "sha256": "cc5c727cc90de82dd99613e8145a856c8bc5079b37d48da1e2da8bce0fa86ed9"
+        },
+        "a2/ST01B.M2": {
+          "archive": "怪綺談2.DAT",
+          "size": 3610,
+          "sha256": "45f1e66f43ae0689a0dbfe88d927a76e39ed258aaeff66b8ad68d2478b3cd3b9"
+        },
+        "a2/ST01BK.CDG": {
+          "archive": "怪綺談2.DAT",
+          "size": 36880,
+          "sha256": "02e5d3f1eb174d283a41ad85734fe7dc3a32c5269488bd3751bb9f82e173277d"
+        },
+        "a2/ST02.BB": {
+          "archive": "怪綺談2.DAT",
+          "size": 2048,
+          "sha256": "78d76561011d250a94e3b83610d66c4c281d2b9f139f5ad3196e2de2483665a5"
+        },
+        "a2/ST02.BB1": {
+          "archive": "怪綺談2.DAT",
+          "size": 20560,
+          "sha256": "40a307a0184ec01c23c4adc4dd2c7db06623d4aa8414824239b2cab7f42f83ad"
+        },
+        "a2/ST02.BB2": {
+          "archive": "怪綺談2.DAT",
+          "size": 3152,
+          "sha256": "d34a3ed67ac661e0e420dc97d08e458469e165ac6c37c4c1a63e98c31b530bc0"
+        },
+        "a2/ST02.BB3": {
+          "archive": "怪綺談2.DAT",
+          "size": 3152,
+          "sha256": "1e54503e69c9fe3ce7d19c806b6a09ce8cae9a64f110c7f3cefb739b8aa47638"
+        },
+        "a2/ST02.BFT": {
+          "archive": "怪綺談2.DAT",
+          "size": 14416,
+          "sha256": "5d811a8219543477a8672bacd45f1ffb42394d4077b49fef001dd49ea14de70b"
+        },
+        "a2/ST02.BMT": {
+          "archive": "怪綺談2.DAT",
+          "size": 24656,
+          "sha256": "3c3249388722d7ddc21cf26d6ebf8f7ce5fd3646f0d30be593b3940d4abc9d50"
+        },
+        "a2/ST02.M": {
+          "archive": "怪綺談2.DAT",
+          "size": 4142,
+          "sha256": "696d8fbe94008b4fcf81109e1681fc3032d59a7ac379461f032808acf8e7401b"
+        },
+        "a2/ST02.M2": {
+          "archive": "怪綺談2.DAT",
+          "size": 5485,
+          "sha256": "caf1a6f54faccfc21176bfc40892d163ea71e089abae533b62c9a2887ae7cfee"
+        },
+        "a2/ST02.MAP": {
+          "archive": "怪綺談2.DAT",
+          "size": 7688,
+          "sha256": "9f3c6d552eb1851135ea6300c515afce876bb1b2f94f80ab4ffd550871263381"
+        },
+        "a2/ST02.MPN": {
+          "archive": "怪綺談2.DAT",
+          "size": 10806,
+          "sha256": "dffa71bbac74e56e6342f726a0de3c58725342e1161815ed0dec7f0526855252"
+        },
+        "a2/ST02.STD": {
+          "archive": "怪綺談2.DAT",
+          "size": 3252,
+          "sha256": "9db5e3ca9770b6caaab998083ece7fa4d44438b6cb21d27cc246961e90be26d5"
+        },
+        "a2/ST02B.M": {
+          "archive": "怪綺談2.DAT",
+          "size": 2548,
+          "sha256": "97f9258093be444f2eae5268ccffb885bda09c9d1cf563fac68291aa858bcc69"
+        },
+        "a2/ST02B.M2": {
+          "archive": "怪綺談2.DAT",
+          "size": 3066,
+          "sha256": "6fb63bc74bbc30442b8114e18610c77e6ea6f2cd18b78b675130117843a665cf"
+        },
+        "a2/ST02BK.CDG": {
+          "archive": "怪綺談2.DAT",
+          "size": 31312,
+          "sha256": "6121d9167364b18afdd9b7054ef0235e2f2f2949ba98afc67a276d2f1b9793e4"
+        },
+        "a2/ST03.BB": {
+          "archive": "怪綺談2.DAT",
+          "size": 2048,
+          "sha256": "14c9daca8808bfc0ae3f05687316274e4f98d330ce53b6f4c1a0450576d9ea91"
+        },
+        "a2/ST03.BB1": {
+          "archive": "怪綺談2.DAT",
+          "size": 32848,
+          "sha256": "fd16faf88480dd73abd14a8f0db3edd2e25ee8828f1e175ef5ea8037db545db7"
+        },
+        "a2/ST03.BB2": {
+          "archive": "怪綺談2.DAT",
+          "size": 32848,
+          "sha256": "5840255ad08a2accb8aa6e18e6ebb0dab6f62fddcb1536a78dd608cc567ab609"
+        },
+        "a2/ST03.BB3": {
+          "archive": "怪綺談2.DAT",
+          "size": 8272,
+          "sha256": "8fda761d0bbd683e35e6350b39f4ac3c4e0f56c090e18c18de034c53e69a7858"
+        },
+        "a2/ST03.BFT": {
+          "archive": "怪綺談2.DAT",
+          "size": 14416,
+          "sha256": "18f766dcf61124d92bdd844d8ef5b3345d23b734e9271040a8964edd335cbfd5"
+        },
+        "a2/ST03.BMT": {
+          "archive": "怪綺談2.DAT",
+          "size": 16464,
+          "sha256": "aec229c2282efc0592851c829b0762b95f3d2b9b4b9780804431d2bada25e49c"
+        },
+        "a2/ST03.M": {
+          "archive": "怪綺談2.DAT",
+          "size": 3854,
+          "sha256": "a02cf0b0494467937bf5fc00e169c3280c56deea09f933082fc9b74db9321fa9"
+        },
+        "a2/ST03.M2": {
+          "archive": "怪綺談2.DAT",
+          "size": 5119,
+          "sha256": "2dd85daf9227f9ebaa1f2e3573ed1e36371826e38df352cead94ee5c291f0771"
+        },
+        "a2/ST03.MAP": {
+          "archive": "怪綺談2.DAT",
+          "size": 4488,
+          "sha256": "26151a1f3eaf0a85e7ad56c49aa0f409e4dfc657877d9e3c52e21b52de8fa6c1"
+        },
+        "a2/ST03.MPN": {
+          "archive": "怪綺談2.DAT",
+          "size": 12342,
+          "sha256": "a71b4223257a8c2072c8a19e2236a3526d4bfe009d966e8a2b9a120689218f2a"
+        },
+        "a2/ST03.STD": {
+          "archive": "怪綺談2.DAT",
+          "size": 5881,
+          "sha256": "8baec960a37cd284aed510b56447f82d19fa1240a04928dbb0e0f25c6d7111b9"
+        },
+        "a2/ST03B.M": {
+          "archive": "怪綺談2.DAT",
+          "size": 2310,
+          "sha256": "9ef6d14ba6d5322feac47e0fff8be9a28f92376f5cb769ff06b99559820f99b7"
+        },
+        "a2/ST03B.M2": {
+          "archive": "怪綺談2.DAT",
+          "size": 3095,
+          "sha256": "410b3fbd0f1f0769c90d1ef013543836889abb9fa2fd230e1737bc94f3498aa3"
+        },
+        "a2/ST03BK.CDG": {
+          "archive": "怪綺談2.DAT",
+          "size": 32784,
+          "sha256": "4d382b965d3c527929fb0bb135471555454d6adc83cdc20bc29ed907d871f186"
+        },
+        "a2/ST03C.M": {
+          "archive": "怪綺談2.DAT",
+          "size": 2234,
+          "sha256": "13ad3067169b8c9e75d4a9d617c528e378cecea980e5905787f785d5af372ef4"
+        },
+        "a2/ST03C.M2": {
+          "archive": "怪綺談2.DAT",
+          "size": 2656,
+          "sha256": "d9f0e27290868e6cf2ec7feb754ea3c39b9e6219c9a5c45a9723d910eca88c93"
+        },
+        "a2/ST03D.M": {
+          "archive": "怪綺談2.DAT",
+          "size": 2497,
+          "sha256": "3c75cfd4566c28bed3af161ab4e5853108af632b77e2eddda2c0c5896a5d64d1"
+        },
+        "a2/ST03D.M2": {
+          "archive": "怪綺談2.DAT",
+          "size": 3111,
+          "sha256": "5c92a3fa1b46c846d13bfc330962319cd063ce33515e37e0568f68b289041170"
+        },
+        "a2/ST04.BB": {
+          "archive": "怪綺談2.DAT",
+          "size": 2048,
+          "sha256": "118e03f7d2153086a1f0bc3372f59f3ca28720fb3a196d73c36c79b42a055b2d"
+        },
+        "a2/ST04.BB1": {
+          "archive": "怪綺談2.DAT",
+          "size": 26704,
+          "sha256": "26151f3a26ef2c82f0a4fee26dcc683c91ed62675051798623f3a3b19f7e82bc"
+        },
+        "a2/ST04.BB2": {
+          "archive": "怪綺談2.DAT",
+          "size": 18512,
+          "sha256": "e2517d3279987da3b121bff1e420ba416d57754eb41e1a300c4b4aea37d0d5d0"
+        },
+        "a2/ST04.BFT": {
+          "archive": "怪綺談2.DAT",
+          "size": 16464,
+          "sha256": "b0a11f7602ed8cc7d7ec88fdc18496138d0009a4371cdd38b1a6654c4cb6991e"
+        },
+        "a2/ST04.BMT": {
+          "archive": "怪綺談2.DAT",
+          "size": 16464,
+          "sha256": "cc63de1b6032e4ac16d723c82eeac8a2ad2a161dc21d314642e7495798a17e7a"
+        },
+        "a2/ST04.M": {
+          "archive": "怪綺談2.DAT",
+          "size": 4017,
+          "sha256": "b9bb6c4d885143d5b10a2d8089a30c013e444e4954b9d60c6b26506587bc7aed"
+        },
+        "a2/ST04.M2": {
+          "archive": "怪綺談2.DAT",
+          "size": 5571,
+          "sha256": "25088af6900cf1e1c72c7240fefe0247eba0fa96c0b276a07cb894045f76e265"
+        },
+        "a2/ST04.MAP": {
+          "archive": "怪綺談2.DAT",
+          "size": 4488,
+          "sha256": "04b4a059a193b237c7ab9f694fe56ec9946ae11558875a8fc1fa7a11be2f6872"
+        },
+        "a2/ST04.MPN": {
+          "archive": "怪綺談2.DAT",
+          "size": 12854,
+          "sha256": "ada5da7baa2024ab3ce9b79ca7a8d5036858c4debd0d0f6f4812e2abd5dc296b"
+        },
+        "a2/ST04.STD": {
+          "archive": "怪綺談2.DAT",
+          "size": 4547,
+          "sha256": "99491d7832cb8a180267fc8576857cb613a22ff672345b1b0e4ccb7c21379dd3"
+        },
+        "a2/ST04B.M": {
+          "archive": "怪綺談2.DAT",
+          "size": 3480,
+          "sha256": "966deee81de81c017171f5a4cf9fe59f0f588254eb9219a05081efeaeebd08be"
+        },
+        "a2/ST04B.M2": {
+          "archive": "怪綺談2.DAT",
+          "size": 4825,
+          "sha256": "cbe7a57e730bd76a32043d12c683904d417ca3cab7922c8a2b91bb73e4b1aecf"
+        },
+        "a2/ST04BK.CDG": {
+          "archive": "怪綺談2.DAT",
+          "size": 36880,
+          "sha256": "154b1ac1eb643c7d6432cabdaffa74cfe0f4706fbd0bf9b3a46ba732133347a5"
+        },
+        "a2/ST05.BB": {
+          "archive": "怪綺談2.DAT",
+          "size": 2048,
+          "sha256": "eadbb79bf703d944342dc0d751811bede3de72122dbe119b83e65873a8e1c21d"
+        },
+        "a2/ST05.BB1": {
+          "archive": "怪綺談2.DAT",
+          "size": 8272,
+          "sha256": "7adff7cbbcbac7ad1ed68f65674019d9ccc496fdb1b40c8f881e7eddb31f3aa3"
+        },
+        "a2/ST05.BB2": {
+          "archive": "怪綺談2.DAT",
+          "size": 24656,
+          "sha256": "a7ac12bf2325ab15d7245a3c5280e6124049403b43b7df367f435b0308931cb6"
+        },
+        "a2/ST05.BB3": {
+          "archive": "怪綺談2.DAT",
+          "size": 24656,
+          "sha256": "1c2d5e4bb1c0c73a203e3a31277f3161ab39654b4a33faefb8312a01781387ac"
+        },
+        "a2/ST05.BB4": {
+          "archive": "怪綺談2.DAT",
+          "size": 4176,
+          "sha256": "ee1562bf5f74b673940792a0f754387a5d752e2d945ebcbcc04347b33735ac6c"
+        },
+        "a2/ST05.M": {
+          "archive": "怪綺談2.DAT",
+          "size": 1056,
+          "sha256": "704263e358bb30ee844a8be7faed4bf0a97bf6210737539d5aa1498ffb987f43"
+        },
+        "a2/ST05.M2": {
+          "archive": "怪綺談2.DAT",
+          "size": 1340,
+          "sha256": "9a925d1e48e6135f0cf8bcc75cbbab57d9e0434c41b603b6ba32a3da1d860c97"
+        },
+        "a2/ST05.MAP": {
+          "archive": "怪綺談2.DAT",
+          "size": 4488,
+          "sha256": "04b4a059a193b237c7ab9f694fe56ec9946ae11558875a8fc1fa7a11be2f6872"
+        },
+        "a2/ST05.STD": {
+          "archive": "怪綺談2.DAT",
+          "size": 1250,
+          "sha256": "c2abde1ccceb53956bd8036733894aae79efce36f4cbd7c8629d853911f633b0"
+        },
+        "a2/ST05B.M": {
+          "archive": "怪綺談2.DAT",
+          "size": 3306,
+          "sha256": "f5a5a9a7a493ba0ae7e589b8d177d6fe8389c2f02863a82bc721ced171c98eb7"
+        },
+        "a2/ST05B.M2": {
+          "archive": "怪綺談2.DAT",
+          "size": 4238,
+          "sha256": "d85f593668fba3a19313a807d4a98c77812c5d5132723ae5954313ea617c5c68"
+        },
+        "a2/ST05BK.CDG": {
+          "archive": "怪綺談2.DAT",
+          "size": 36880,
+          "sha256": "4e3ddb08cf7003a4840e60ed647d3efdf4b4498193b5b19848a0ff15a657fa5e"
+        },
+        "a2/ST05BK2.CDG": {
+          "archive": "怪綺談2.DAT",
+          "size": 24592,
+          "sha256": "0daa76d085535b6a7a453f13101d1e857dcb75969cc74f31bc162eae524689ad"
+        },
+        "a2/ST06.BB1": {
+          "archive": "怪綺談2.DAT",
+          "size": 32848,
+          "sha256": "f876bb51429cdf52ed0f4aa257615a0cc2bb0a25f201dc4fb999d0d7433e3b92"
+        },
+        "a2/ST06.BB2": {
+          "archive": "怪綺談2.DAT",
+          "size": 16464,
+          "sha256": "53f2fd51f8beae89c2d9615b4e4200ba273e7dcd253826b87040abb754cb1f06"
+        },
+        "a2/ST06.BFT": {
+          "archive": "怪綺談2.DAT",
+          "size": 20560,
+          "sha256": "28a8adaaf9416da0dc104e28aaeb2efc21da79fe901c4cac19aa9035161d292b"
+        },
+        "a2/ST06.BMT": {
+          "archive": "怪綺談2.DAT",
+          "size": 8272,
+          "sha256": "f7cc98cc782eb5e4d270d0e597036778dd4528ca7dfc3098f796f470b7b19fba"
+        },
+        "a2/ST06.M": {
+          "archive": "怪綺談2.DAT",
+          "size": 4100,
+          "sha256": "72ce6a4eb7397126fefa063b9457de61899fa153c79a9761fa01d53438f974fa"
+        },
+        "a2/ST06.M2": {
+          "archive": "怪綺談2.DAT",
+          "size": 5985,
+          "sha256": "21b6dafa63605955f4192afe811434b2b04d72b63fcdc64b777dbedcf534c0b8"
+        },
+        "a2/ST06.MAP": {
+          "archive": "怪綺談2.DAT",
+          "size": 7688,
+          "sha256": "a287d0e56b02aaf41e72f1cb9268806a904feb94e7ca235ba73d7220a25cb498"
+        },
+        "a2/ST06.MPN": {
+          "archive": "怪綺談2.DAT",
+          "size": 11830,
+          "sha256": "d8c7468efb6cb0b83dabdf9fddf99462fdbcfb43031475399737650d5f51272b"
+        },
+        "a2/ST06.STD": {
+          "archive": "怪綺談2.DAT",
+          "size": 4263,
+          "sha256": "c37026e2001f4df58b51b7f5512d6b580834225d56781c172d00b7a4d67d1225"
+        },
+        "a2/ST06B.M": {
+          "archive": "怪綺談2.DAT",
+          "size": 2912,
+          "sha256": "4f5f33f750128f1233bcac2dd2763471d60a15f8a762d262dd0a4fb50e5a2b4e"
+        },
+        "a2/ST06B.M2": {
+          "archive": "怪綺談2.DAT",
+          "size": 3898,
+          "sha256": "59a4025582c7fd0573cc101af8aecfb1aa575e64e936af3b22b6c15416db6d00"
+        },
+        "a2/ST06_16.BFT": {
+          "archive": "怪綺談2.DAT",
+          "size": 18384,
+          "sha256": "e8b1a49bf61d7a22cfa261729d150634da8cb3808b67f769e854f46afedf6fc8"
+        },
+        "a2/TXT1.BB": {
+          "archive": "怪綺談2.DAT",
+          "size": 2048,
+          "sha256": "759cd4842048f866bcc7575e675892f6346b0336e352525a3c81b488cf1c0205"
+        },
+        "a2/TXT2.BB": {
+          "archive": "怪綺談2.DAT",
+          "size": 2048,
+          "sha256": "10fb2e81761b955ba543fbf4c2ec5c9cf02b2f53bd7d3639be3cd74067a416ec"
+        },
+        "a2/YUKA.BFT": {
+          "archive": "怪綺談2.DAT",
+          "size": 2384,
+          "sha256": "94a3d31170bda74c64ac4a60bec21e685f8a02fbb797ea15ed73292243dc3d2b"
+        },
+        "a2/YUKA16.BFT": {
+          "archive": "怪綺談2.DAT",
+          "size": 2129,
+          "sha256": "b8094b97a1b5c16d995f8584448a60cb91ed8f9ae4e86c97b71fa51f3453528d"
+        },
+        "a2/_DM00.TX2": {
+          "archive": "怪綺談2.DAT",
+          "size": 2148,
+          "sha256": "86b259cc043380dab28e6059dc8572f896942184f6b65102e0412f486ef02f5e"
+        },
+        "a2/_DM01.TX2": {
+          "archive": "怪綺談2.DAT",
+          "size": 2061,
+          "sha256": "88b8f1f2525e01f77be3fec9cf39d5b7b7cc695f8d073125b3791fd25070efb7"
+        },
+        "a2/_DM02.TX2": {
+          "archive": "怪綺談2.DAT",
+          "size": 2146,
+          "sha256": "3ab02a2c3e5be48853f3ae69a70e157240f69172ec82b4f0d8bc1c687497859a"
+        },
+        "a2/_DM03.TX2": {
+          "archive": "怪綺談2.DAT",
+          "size": 2510,
+          "sha256": "7c5722b2dd2a9f31397fed126fe444bf73b0cb81dc050b59d05e8edc4cbd07f6"
+        },
+        "a2/_DM04.TX2": {
+          "archive": "怪綺談2.DAT",
+          "size": 4993,
+          "sha256": "d4e0deb9e4acd727eaad1a1a0cc2f340c7e6b9eec3c715dad7f9d8080200be95"
+        },
+        "a2/_DM05.TX2": {
+          "archive": "怪綺談2.DAT",
+          "size": 3970,
+          "sha256": "a8c059596600a149c3bd4f45a8f3e06edb9d6f75e96b94a9c144d671895cb823"
+        },
+        "a2/_DM06.TX2": {
+          "archive": "怪綺談2.DAT",
+          "size": 2414,
+          "sha256": "3489376aa851e880038a09538af936570d1e066c5ba4af8843e90792ad056143"
+        },
+        "a2/_DM08.TX2": {
+          "archive": "怪綺談2.DAT",
+          "size": 1366,
+          "sha256": "9463580f8b4b80c48c0c53f6eafd13599f20152a1a4a2a0f03963474d0fcf416"
+        },
+        "a2/_DM09.TX2": {
+          "archive": "怪綺談2.DAT",
+          "size": 1146,
+          "sha256": "ac0771e392f48aa4cd53c2d2d7e031dc2d1867d8a4a1729dbfbf700cb4d87319"
+        },
+        "a3/ED00.M": {
+          "archive": "MUSIC.DAT",
+          "size": 1043,
+          "sha256": "37b85fdb13ba39caf47b422fa7499330ab8d882a694e9c322e6b695f59b8778e"
+        },
+        "a3/ED00.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 1655,
+          "sha256": "5fac32002a817fa0e5b243ce49c23ba4197cee8446af257d1cac79fb9b6e7f7a"
+        },
+        "a3/ED01.M": {
+          "archive": "MUSIC.DAT",
+          "size": 1079,
+          "sha256": "582434185cb30e0dec09a1081e393ee8e03e7a9aa2b8f035c69f7ff4bfd83fa3"
+        },
+        "a3/ED01.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 1521,
+          "sha256": "9bda1761ea3d82964600670e81fc15ad565870861a748defdf321f211edd8fa1"
+        },
+        "a3/ED02.M": {
+          "archive": "MUSIC.DAT",
+          "size": 1528,
+          "sha256": "232841654d3d6535a826f3aac17158cf480ad743e0a81b7a40b8a9e9a2755d66"
+        },
+        "a3/ED02.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 2628,
+          "sha256": "193e6d62c6f4cfdf0c6359ff97e58ae1e6e4a58bb6247df289c68df5d7aa9ddb"
+        },
+        "a3/EXED.M": {
+          "archive": "MUSIC.DAT",
+          "size": 3011,
+          "sha256": "60384410fd3523044bbe50878e1dc223a5ecf5dc3de350345164301893dde4ea"
+        },
+        "a3/EXED.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 4634,
+          "sha256": "f7ec0fdb7511bc8423cfb4f405256f963d76405d0c6b65ac61a2dcf81cbd6e46"
+        },
+        "a3/G_END1.M": {
+          "archive": "MUSIC.DAT",
+          "size": 717,
+          "sha256": "2e26e2cdc984a690281c746f24b466d2995d6c47724578a84dc798b27850c30a"
+        },
+        "a3/G_END1.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 895,
+          "sha256": "07c705cac24d31c58b1f52f157777947d0a392d3b88796c34dd6c2dd8530cb89"
+        },
+        "a3/G_END2.M": {
+          "archive": "MUSIC.DAT",
+          "size": 1029,
+          "sha256": "c2ad1110b81fa242d575c7ad2c4432b57f30c0212a7fa48f33c79acb772c7d80"
+        },
+        "a3/G_END2.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 1210,
+          "sha256": "5d1a0ea53feec993509ec6a75ed943b29a6751f5d3d5fa68ffa44eb212ba1b78"
+        },
+        "a3/G_NAME.M": {
+          "archive": "MUSIC.DAT",
+          "size": 1575,
+          "sha256": "7398fd6fb04660a726e0430737cbb4d48b05f9a2f6fea0645a617a7b1e59ccf8"
+        },
+        "a3/G_NAME.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 2605,
+          "sha256": "a84b983142d25355733a92d0b41fbdaf992d24f7233ec447e17182a201f41f56"
+        },
+        "a3/G_NG00.M": {
+          "archive": "MUSIC.DAT",
+          "size": 6018,
+          "sha256": "2684f96b4d8720a5d7aa0c064b1d94785f71de481f4b9fab00a053cde2ea0188"
+        },
+        "a3/G_NG00.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 5109,
+          "sha256": "2e4e3f88381f5872b297a83b0f6f13a0657f045ee0149ecab0134d435e4b4bbd"
+        },
+        "a3/G_NG01.M": {
+          "archive": "MUSIC.DAT",
+          "size": 4215,
+          "sha256": "cc06deced8932c14b7a50f759c903ccfe1f1d64db81040b62ed4528e7e096818"
+        },
+        "a3/G_NG01.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 5147,
+          "sha256": "812f6a88aa857aeb0c755b03025058795d4747d0564a3fb2683db30ad6f5efb4"
+        },
+        "a3/G_NG02.M": {
+          "archive": "MUSIC.DAT",
+          "size": 3612,
+          "sha256": "62c9a4d6fbe6c8f85afb442356a164138111965448504e9d8d15a0600ec9787d"
+        },
+        "a3/G_NG02.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 4410,
+          "sha256": "f92321e6a763da102f2af03cf0c69e4c6027d1e1175f5c3943253a33af91626e"
+        },
+        "a3/G_NG03.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2719,
+          "sha256": "ca570dbca2172c2bf455f4563b74ae78176a12a01a2d497ed87f0335c33bf171"
+        },
+        "a3/G_NG03.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 3521,
+          "sha256": "edf354d6c194fbac5f95ddd036f0d2037a1fca858e8199323977951f88ff5628"
+        },
+        "a3/G_NG04.M": {
+          "archive": "MUSIC.DAT",
+          "size": 5573,
+          "sha256": "f07dfdae03d16c07d7c7ce065befcb902aa8cf877a992b1047ccb66e32228972"
+        },
+        "a3/G_NG04.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 7947,
+          "sha256": "2418eab1ca43148aa64342628f689e7fbb7d96b47ffeff323ee3f3ef8a67eff6"
+        },
+        "a3/G_NG05.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2092,
+          "sha256": "f6fbbdc67c12d0c9f82d6213528ee06c5cfde8fe9a1c5a7ff88253ad2520be54"
+        },
+        "a3/G_NG05.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 3441,
+          "sha256": "74c4bc3e6afe01b24c6f360d5634f3ae56bdd6d949e845d43e7ff41cc0590843"
+        },
+        "a3/G_OP.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2840,
+          "sha256": "2d2eb4170154dd1694d2a0add916ad34c69c8586f2f03d4808c0376fbc05b544"
+        },
+        "a3/G_OP.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 3711,
+          "sha256": "09fa2fd5b755ce2e1702df1a0ffc196c4e6955a8a9a40d8a92f8616bdce45b71"
+        },
+        "a3/G_ST00.M": {
+          "archive": "MUSIC.DAT",
+          "size": 3976,
+          "sha256": "6a5d5f5cd75c7ea47f87add1eb87c34ddc23bb96e10191e93eb396752875d7cf"
+        },
+        "a3/G_ST00.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 5150,
+          "sha256": "81cb6a7b813c08affd9c08be554b75cd0d99d062e07143549b9b6152847f01ab"
+        },
+        "a3/G_ST00B.M": {
+          "archive": "MUSIC.DAT",
+          "size": 4500,
+          "sha256": "ea989f03652e83a61da1b1db00071c7abc6b34cbe2db574439098319e51fe0b2"
+        },
+        "a3/G_ST00B.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 4854,
+          "sha256": "d497e49fbd26a169112cdddc50973936ff502f622c31643f94f50623334e3b7f"
+        },
+        "a3/G_ST01.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2627,
+          "sha256": "00a8ffe94bf77e74697d4892c2bba8146d2f5d4e5f663451a2e486553673ab05"
+        },
+        "a3/G_ST01.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 3535,
+          "sha256": "6a51d200d9efe653c8e74041a08d475eece444deab9ebe70a1484ec99d0daa33"
+        },
+        "a3/G_ST01B.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2975,
+          "sha256": "e7957afba2d22e73d68e9241c02cb2ff864f8222bbcc27ccd5c4454508fdfd58"
+        },
+        "a3/G_ST01B.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 4064,
+          "sha256": "3d9c071e1f6169f048a75e8ab74c16026a136f94743e4f74138d50e9ce2762d1"
+        },
+        "a3/G_ST02.M": {
+          "archive": "MUSIC.DAT",
+          "size": 3520,
+          "sha256": "e47225519da53badde97be0d970056f9f093f4eb42ef34d850d958bdfeee8197"
+        },
+        "a3/G_ST02.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 4352,
+          "sha256": "60e0e4e9742db3d97bd02238f2602ad7f671c71077479d71593e69710be8f130"
+        },
+        "a3/G_ST02B.M": {
+          "archive": "MUSIC.DAT",
+          "size": 3323,
+          "sha256": "84d251f4289686682f9586bd89ce9bd10e3c03b38eeb391ec673570edcc41f19"
+        },
+        "a3/G_ST02B.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 4377,
+          "sha256": "8d77e5c41d514ee87f14f82b5da78688a20c7453d09c3ccd38a25500b4f2b616"
+        },
+        "a3/G_ST03.M": {
+          "archive": "MUSIC.DAT",
+          "size": 5642,
+          "sha256": "34f155750970a2a3b405339efa5ec2722b28e67a2ea89aa82c0d161dc4e28866"
+        },
+        "a3/G_ST03.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 7552,
+          "sha256": "ea83e639019f869738fc0e814e282bba52ae38b5d219171f6936ca4fceaea0d3"
+        },
+        "a3/G_ST03B.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2743,
+          "sha256": "91362634abe1d33d8fe3a18d13327b7cef51b04ea18221aa5cc5dc7c105a2cfc"
+        },
+        "a3/G_ST03B.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 3675,
+          "sha256": "3eee37c71991f708dddc0c790e0c1850e57445d0d24beab90e33ad3f16d095e7"
+        },
+        "a3/G_ST03C.M": {
+          "archive": "MUSIC.DAT",
+          "size": 3177,
+          "sha256": "79bbfee8fe2aa7699f556ea50b0c3189e422ecb1e2e1ac6340567a66742e10e4"
+        },
+        "a3/G_ST03C.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 4323,
+          "sha256": "a561de5e6c15921c6f4470992d44ec81fbb036b9a5b2dc082c366a6eef039681"
+        },
+        "a3/G_ST04.M": {
+          "archive": "MUSIC.DAT",
+          "size": 3844,
+          "sha256": "2685a7eb67da74299188acda9524b1cf545b7b02db1a4a51fbf54f909b2e490a"
+        },
+        "a3/G_ST04.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 5218,
+          "sha256": "5591141ef48d7c46f22ce4d2a9fb1abb1778acfceb6b7e30ad903556c7962ed4"
+        },
+        "a3/G_ST04B.M": {
+          "archive": "MUSIC.DAT",
+          "size": 5187,
+          "sha256": "8e4b021b09e2c48e8c68bb24d2df16031666700dbc6076580e994dac5b0cc28a"
+        },
+        "a3/G_ST04B.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 6917,
+          "sha256": "ae0f560937d51b8f16a1178ac68d5555fad102447b0dcd8687bdd344505ab180"
+        },
+        "a3/G_ST05.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2598,
+          "sha256": "47d7efb16859aa84e024b51937c12b6359caa6ef23ba7160ac1ad155f8db7085"
+        },
+        "a3/G_ST05.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 3354,
+          "sha256": "7e049cf5ee425238ed5b571a9b0afc1d3e50d048cbf37bbea20a7bd608ce054a"
+        },
+        "a3/G_ST05B.M": {
+          "archive": "MUSIC.DAT",
+          "size": 5652,
+          "sha256": "3d14c16a33f46ffd40d813ef9a587b4738eb1baa15aacc44077274b8a7d891b1"
+        },
+        "a3/G_ST05B.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 8099,
+          "sha256": "b025833624ae638448ec5da45d9e49a56dad9d3e73d96c24687e40702e185c9a"
+        },
+        "a3/G_ST06.M": {
+          "archive": "MUSIC.DAT",
+          "size": 3630,
+          "sha256": "cb7c9fe5f9a947a25e8117febfffab519f7c607afbae8f47f0f4a2e4ceea7302"
+        },
+        "a3/G_ST06.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 5099,
+          "sha256": "125ea19abf7909096df0ac77538f9424eee6fd5fe59e245dfd08b2897963fa2c"
+        },
+        "a3/G_ST06B.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2834,
+          "sha256": "6d837ce58825fe8289a3d7cc1d164e1066236beb1037485fe28988832a601dd5"
+        },
+        "a3/G_ST06B.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 3601,
+          "sha256": "d4a60728d74842b36e9199b796c1a9f07a8d9977e75f0e0a37a45bf1892a4631"
+        },
+        "a3/G_ST06C.M": {
+          "archive": "MUSIC.DAT",
+          "size": 3729,
+          "sha256": "88dbc3c37cd5fdee4636952f87eae1e0e9eabf40a2bd3e4c0287da0d96f69d08"
+        },
+        "a3/G_ST06C.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 4853,
+          "sha256": "dbc638fed816cb2f38c0dcef470b689ff3061148a72139b9deb93ef42ba56861"
+        },
+        "a3/G_ST10.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2588,
+          "sha256": "447dbd21ce8a8563d11f9443af96107e03f74ce80f36885916b71a8db430b89d"
+        },
+        "a3/G_ST10.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 3419,
+          "sha256": "5833aa3b8fb67bbf249ed9964aa88bc651aa76445a599eea70d91044c04b693f"
+        },
+        "a3/G_STAFF.M": {
+          "archive": "MUSIC.DAT",
+          "size": 3255,
+          "sha256": "30b3da00e227a372078445cc9472ebe1bf4879d05616dff74259fe532646511d"
+        },
+        "a3/G_STAFF.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 4695,
+          "sha256": "edc7513f8fde1cf6f1d56f964781f07cb72d12e67fb581a4511558f723a6b68a"
+        },
+        "a3/H_END.M": {
+          "archive": "MUSIC.DAT",
+          "size": 1212,
+          "sha256": "6c90887c12d632cce23d26826c87fe6e12dc17511a1bfd5c452cea9e0e8ff296"
+        },
+        "a3/H_NG00.M": {
+          "archive": "MUSIC.DAT",
+          "size": 3059,
+          "sha256": "60b82b045385261a41ef7247b2e01bfaf61f12cccf434f600468a90972ad09b4"
+        },
+        "a3/H_NG01.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2552,
+          "sha256": "b532f59a14ec6803b902c6ee639e7c28ff0a5b12736cc6ddd43207bec9675197"
+        },
+        "a3/H_NG02.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2251,
+          "sha256": "7c8bda7fdbb496292c1e1d942e7eb3e8614af7fcb2302b55baf7325954efd063"
+        },
+        "a3/H_OP.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2950,
+          "sha256": "b52919dfb2490ce6d68fb7312248d8d49cb2fc1f5874a60d746bb5ae78399bd9"
+        },
+        "a3/H_ST00.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2331,
+          "sha256": "61cac6a8b307a4b682ce87f2a110eed2f12c143f0a4cb943d0539184f28309d8"
+        },
+        "a3/H_ST00B.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2075,
+          "sha256": "a179c6b159a3feda1aa0e91b4697d37168fc46bbdbcf9ccb86a5255137667c7f"
+        },
+        "a3/H_ST01.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2828,
+          "sha256": "2d08c117025b6e1ac2379095ee707b007a8ecad56c2f96cbc85470761fa1198b"
+        },
+        "a3/H_ST01B.M": {
+          "archive": "MUSIC.DAT",
+          "size": 3085,
+          "sha256": "a171f6408b73d89deedd27c084086b6c7d5b7f10777acf99862d3cc92a8b86e1"
+        },
+        "a3/H_ST02.M": {
+          "archive": "MUSIC.DAT",
+          "size": 1779,
+          "sha256": "6c39a5606b033de590ec8df8bbbd60552078ce131ad59e3e431ec7b5bd4a0a6b"
+        },
+        "a3/H_ST02B.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2115,
+          "sha256": "5e7c4592c68d77fcc91e6dfcaedf6d3f1aadbaa829fc3c59d32247e9194d3ae4"
+        },
+        "a3/H_ST03.M": {
+          "archive": "MUSIC.DAT",
+          "size": 4102,
+          "sha256": "c3d3021ef977da0e19369f5146cb009ecb28fef59dbad64dbf65966383200ac0"
+        },
+        "a3/H_ST03B.M": {
+          "archive": "MUSIC.DAT",
+          "size": 4091,
+          "sha256": "76df1c8d539a1a43eafac992ecdc4a2339a13e354f93c2b39d0fe67042c6b73a"
+        },
+        "a3/H_ST04.M": {
+          "archive": "MUSIC.DAT",
+          "size": 4681,
+          "sha256": "42d4d1a4e06a7d68e5e995c00984437902cb9c344ac1d45b6dfd4e01483f27ea"
+        },
+        "a3/H_ST04B.M": {
+          "archive": "MUSIC.DAT",
+          "size": 3555,
+          "sha256": "4d4160512e71e47475a3efe9084e19e38da09d26ddc89016e857e73e18e93e50"
+        },
+        "a3/H_ST05.M": {
+          "archive": "MUSIC.DAT",
+          "size": 4056,
+          "sha256": "1a744f2f8873e721eacca00b5e063d4ef5e502bcdbbff5f70e52eb77fadeb02a"
+        },
+        "a3/H_ST05B.M": {
+          "archive": "MUSIC.DAT",
+          "size": 3860,
+          "sha256": "4abe83fb1a17b4989c0e6b391ccfda2c9ab44b32250c3970c0d50119924bf08c"
+        },
+        "a3/H_STAFF.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2925,
+          "sha256": "8686b89db2b4de853c086bfdb440282d30f7e7e3c0d76e099b54c2dde9b84d08"
+        },
+        "a3/NAME.M": {
+          "archive": "MUSIC.DAT",
+          "size": 1544,
+          "sha256": "151ee4c4c5031f12246214450e573d1aa24347a2556c235c3e4439845e6dd119"
+        },
+        "a3/NAME.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 2439,
+          "sha256": "f9975584b51fe83c90e407a96426b346559e95f50c40339575c91b559342374f"
+        },
+        "a3/OP.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2950,
+          "sha256": "f17abaa2231230fc09cf858b5ef51d583e1876e6e7160805856659c71f7f83ff"
+        },
+        "a3/OP.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 4901,
+          "sha256": "2d12cca02d136a770d35a0bd06ecf54e70ee5a596c025ab5e1c61189222fa67b"
+        },
+        "a3/R_00.M": {
+          "archive": "MUSIC.DAT",
+          "size": 1484,
+          "sha256": "e6bbb413b1ec7f7386107c6b165227bcb419d8c43101ab59ec8f2da4dd5caf2c"
+        },
+        "a3/R_00.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 2144,
+          "sha256": "578a29744f1f2add0bee8093c40c2906a8b47c11826d55c0a63f75ef17c96161"
+        },
+        "a3/R_01.M": {
+          "archive": "MUSIC.DAT",
+          "size": 1804,
+          "sha256": "6295c6fc14fdff36af2ca2629d74ca474177e372339e504e0981be75a650825b"
+        },
+        "a3/R_01.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 2351,
+          "sha256": "8e04f9323bc2d9238e61ae4791e03c8ee56d7898f6b08c81a893914292690969"
+        },
+        "a3/R_02.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2022,
+          "sha256": "abc15f74ba2efb4fc17f4d4ff61a63b1a5878fb7b1a62383c4d5df3a49eb6e88"
+        },
+        "a3/R_02.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 2372,
+          "sha256": "9f9c7ef05319e5861110c705705968470c0f8f93cc411e89d5a4bc4182b909ba"
+        },
+        "a3/R_03.M": {
+          "archive": "MUSIC.DAT",
+          "size": 1526,
+          "sha256": "9441070c756d47eeb0dcac4251d0f16fce7b1e60ffbb4c5f490b90357658942c"
+        },
+        "a3/R_03.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 2415,
+          "sha256": "0df281ec21a42405f7b1f7e5027e93156636cdac2ab3449abfa937ab09760475"
+        },
+        "a3/R_04.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2710,
+          "sha256": "22f2048105ec8bb8cb91ee28bf33f012d96aaa7630146283bbc4649662cbcfd1"
+        },
+        "a3/R_04.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 3186,
+          "sha256": "7435dc97764b8b542aa4c8a6185b6f4705cf6547908e181332001054a0ed6645"
+        },
+        "a3/R_05.M": {
+          "archive": "MUSIC.DAT",
+          "size": 1977,
+          "sha256": "bb53d987f083f6281e3f14828687cf9dfbc7839633018500e707304473bfa84e"
+        },
+        "a3/R_05.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 3153,
+          "sha256": "3a94de1a9a3e16f6e57f97d0059bbf51cac76560020851c9b620396a1f59864f"
+        },
+        "a3/R_06.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2079,
+          "sha256": "1ed0590a71e6c0af7dfb3bf610f8943abfb80fffe63807a699cd14453e6f925d"
+        },
+        "a3/R_06.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 3099,
+          "sha256": "3255252d9d6700521d1ff4fc314fa8682d2e00cd556a0d5b5cf3fc1f8a1b2ea1"
+        },
+        "a3/R_07.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2692,
+          "sha256": "d8fe8a115b370749419b9e19e09403a9ea3e06663ddf78828b6f290d24097f36"
+        },
+        "a3/R_07.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 4038,
+          "sha256": "05fa23adc007e6b28e538c770b3786e512176f24b1d4c624399c29e77f857a6f"
+        },
+        "a3/R_08.M": {
+          "archive": "MUSIC.DAT",
+          "size": 3035,
+          "sha256": "9a719a06c1652fc49ced9265f207a96c7fc1a19fcc58f279eb290608ca016190"
+        },
+        "a3/R_08.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 4232,
+          "sha256": "80f62fb83ee491ddec44581e81c19acc48c9bad20f0517675a24ef20c9cf744f"
+        },
+        "a3/R_09.M": {
+          "archive": "MUSIC.DAT",
+          "size": 3085,
+          "sha256": "afc068491822566fb5784d79e6ef8d6c654eca4d663daf9f3a3c9dbb801ea218"
+        },
+        "a3/R_09.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 3863,
+          "sha256": "acfe0a83365b6868cc21234bc4dc71492abf0f525d460086c01247e00da03244"
+        },
+        "a3/R_10.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2606,
+          "sha256": "6fa9d8d8ce1da3b3b38b4b506c4209e341409c9d5cafe8ab809d21b43419dd35"
+        },
+        "a3/R_10.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 3414,
+          "sha256": "0c27fd3c4336b66aac1693fdb4aa1cc08ff7e9b1cb619175cf30732d7d60a39d"
+        },
+        "a3/R_11.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2522,
+          "sha256": "28e3e2fd3d8c0a16786f09cd96ab2597264808d6a7e8d204fccfee77e2eaa49e"
+        },
+        "a3/R_11.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 3715,
+          "sha256": "4ffc4f23c52ad79f566d3a41295909206d0c4a9b8209f340511a9340da4122df"
+        },
+        "a3/R_12.M": {
+          "archive": "MUSIC.DAT",
+          "size": 4162,
+          "sha256": "94712071ab5d9518256008a5b650eb7f94891008c5b438bea9074be792fc1b40"
+        },
+        "a3/R_12.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 5748,
+          "sha256": "0954eaaca7b9cf0c56f5a440eff6e8bbb6f24fe701d61144a2c23c717382b2d6"
+        },
+        "a3/R_13.M": {
+          "archive": "MUSIC.DAT",
+          "size": 683,
+          "sha256": "bbecb6ab1af41c0012b7db79c9e06f57b1943b9be231ca5c222754579c4a3f80"
+        },
+        "a3/R_13.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 961,
+          "sha256": "c644a92bd496b477bb156e7152083a0df3e1980aee7fb9d06b925587e07f079d"
+        },
+        "a3/ST00.M": {
+          "archive": "MUSIC.DAT",
+          "size": 5672,
+          "sha256": "76d007479480737ad6deee51cac786c10eacd776c280c446c13ab215878e76f0"
+        },
+        "a3/ST00.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 8030,
+          "sha256": "7e0e398a72a5c95beb964de8861f03326498369f9e435dc98bd68c3b4e523b97"
+        },
+        "a3/ST00B.M": {
+          "archive": "MUSIC.DAT",
+          "size": 3354,
+          "sha256": "27d9880b232d6dfea88be232fe5718282fafa64182308d384bede2a7031241e7"
+        },
+        "a3/ST00B.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 4359,
+          "sha256": "6896f49bb1badba29235d458efc415768261554fd255bc561077cbf1bf4aabb6"
+        },
+        "a3/ST01.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2537,
+          "sha256": "3bb003de880a29b0cdfe63274edff510714baf5c624206b62e3b6d9ea205e9e7"
+        },
+        "a3/ST01.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 3238,
+          "sha256": "beddc9cc4016de4fae0c1c0c913396bedadba00ddbbb7f0d56cf911fc8be715f"
+        },
+        "a3/ST01B.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2884,
+          "sha256": "cc5c727cc90de82dd99613e8145a856c8bc5079b37d48da1e2da8bce0fa86ed9"
+        },
+        "a3/ST01B.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 3610,
+          "sha256": "45f1e66f43ae0689a0dbfe88d927a76e39ed258aaeff66b8ad68d2478b3cd3b9"
+        },
+        "a3/ST02.M": {
+          "archive": "MUSIC.DAT",
+          "size": 4142,
+          "sha256": "696d8fbe94008b4fcf81109e1681fc3032d59a7ac379461f032808acf8e7401b"
+        },
+        "a3/ST02.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 5485,
+          "sha256": "caf1a6f54faccfc21176bfc40892d163ea71e089abae533b62c9a2887ae7cfee"
+        },
+        "a3/ST02B.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2548,
+          "sha256": "97f9258093be444f2eae5268ccffb885bda09c9d1cf563fac68291aa858bcc69"
+        },
+        "a3/ST02B.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 3066,
+          "sha256": "6fb63bc74bbc30442b8114e18610c77e6ea6f2cd18b78b675130117843a665cf"
+        },
+        "a3/ST03.M": {
+          "archive": "MUSIC.DAT",
+          "size": 3854,
+          "sha256": "a02cf0b0494467937bf5fc00e169c3280c56deea09f933082fc9b74db9321fa9"
+        },
+        "a3/ST03.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 5119,
+          "sha256": "2dd85daf9227f9ebaa1f2e3573ed1e36371826e38df352cead94ee5c291f0771"
+        },
+        "a3/ST03B.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2310,
+          "sha256": "9ef6d14ba6d5322feac47e0fff8be9a28f92376f5cb769ff06b99559820f99b7"
+        },
+        "a3/ST03B.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 3095,
+          "sha256": "410b3fbd0f1f0769c90d1ef013543836889abb9fa2fd230e1737bc94f3498aa3"
+        },
+        "a3/ST03C.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2234,
+          "sha256": "13ad3067169b8c9e75d4a9d617c528e378cecea980e5905787f785d5af372ef4"
+        },
+        "a3/ST03C.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 2656,
+          "sha256": "d9f0e27290868e6cf2ec7feb754ea3c39b9e6219c9a5c45a9723d910eca88c93"
+        },
+        "a3/ST03D.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2497,
+          "sha256": "3c75cfd4566c28bed3af161ab4e5853108af632b77e2eddda2c0c5896a5d64d1"
+        },
+        "a3/ST03D.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 3111,
+          "sha256": "5c92a3fa1b46c846d13bfc330962319cd063ce33515e37e0568f68b289041170"
+        },
+        "a3/ST04.M": {
+          "archive": "MUSIC.DAT",
+          "size": 4017,
+          "sha256": "170a935a73d460f7654332e2ccf1e6f707123362c81f96a84d74c2ca12f42efa"
+        },
+        "a3/ST04.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 5571,
+          "sha256": "25088af6900cf1e1c72c7240fefe0247eba0fa96c0b276a07cb894045f76e265"
+        },
+        "a3/ST04B.M": {
+          "archive": "MUSIC.DAT",
+          "size": 3480,
+          "sha256": "966deee81de81c017171f5a4cf9fe59f0f588254eb9219a05081efeaeebd08be"
+        },
+        "a3/ST04B.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 4825,
+          "sha256": "cbe7a57e730bd76a32043d12c683904d417ca3cab7922c8a2b91bb73e4b1aecf"
+        },
+        "a3/ST05.M": {
+          "archive": "MUSIC.DAT",
+          "size": 1056,
+          "sha256": "704263e358bb30ee844a8be7faed4bf0a97bf6210737539d5aa1498ffb987f43"
+        },
+        "a3/ST05.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 1340,
+          "sha256": "9a925d1e48e6135f0cf8bcc75cbbab57d9e0434c41b603b6ba32a3da1d860c97"
+        },
+        "a3/ST05B.M": {
+          "archive": "MUSIC.DAT",
+          "size": 3306,
+          "sha256": "f5a5a9a7a493ba0ae7e589b8d177d6fe8389c2f02863a82bc721ced171c98eb7"
+        },
+        "a3/ST05B.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 4238,
+          "sha256": "d85f593668fba3a19313a807d4a98c77812c5d5132723ae5954313ea617c5c68"
+        },
+        "a3/ST06.M": {
+          "archive": "MUSIC.DAT",
+          "size": 4100,
+          "sha256": "72ce6a4eb7397126fefa063b9457de61899fa153c79a9761fa01d53438f974fa"
+        },
+        "a3/ST06.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 5985,
+          "sha256": "21b6dafa63605955f4192afe811434b2b04d72b63fcdc64b777dbedcf534c0b8"
+        },
+        "a3/ST06B.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2912,
+          "sha256": "4f5f33f750128f1233bcac2dd2763471d60a15f8a762d262dd0a4fb50e5a2b4e"
+        },
+        "a3/ST06B.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 3898,
+          "sha256": "59a4025582c7fd0573cc101af8aecfb1aa575e64e936af3b22b6c15416db6d00"
+        },
+        "a3/STAFF.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2745,
+          "sha256": "89fd5975f146988b485fd1c2310377aa1c807b7416fa068821fe766fc3386e14"
+        },
+        "a3/STAFF.M2": {
+          "archive": "MUSIC.DAT",
+          "size": 4545,
+          "sha256": "b29f54c147b9c5da1983d4210e29af7059d784c098e31c9d44180c082d506846"
+        },
+        "a3/Y_00MM.M": {
+          "archive": "MUSIC.DAT",
+          "size": 3989,
+          "sha256": "26562a7398a553e6c13623c0393da1ae786d69301f1bbccbaae51fbd85759c1f"
+        },
+        "a3/Y_01MM.M": {
+          "archive": "MUSIC.DAT",
+          "size": 4865,
+          "sha256": "54a07e1a23064a26861302625098efd155dbc5692b65e00ad28a4716710faa72"
+        },
+        "a3/Y_02MM.M": {
+          "archive": "MUSIC.DAT",
+          "size": 4911,
+          "sha256": "37b0aad8aec9143aa31da55489ef3fe33c6ae0d28d38bcf9ab6747c80fde5972"
+        },
+        "a3/Y_03MM.M": {
+          "archive": "MUSIC.DAT",
+          "size": 4913,
+          "sha256": "53ec094a55b1601d858b442a423bca3a9f5ab3d1850206cef91c9196cf1bb691"
+        },
+        "a3/Y_04MM.M": {
+          "archive": "MUSIC.DAT",
+          "size": 4883,
+          "sha256": "71cd3814a93c9d6bbd28d443b85b85d7fb7146f095586d02cd8d9ba8e99c6a23"
+        },
+        "a3/Y_05MM.M": {
+          "archive": "MUSIC.DAT",
+          "size": 4745,
+          "sha256": "99cdb116c06b6782f61ca8c1e1b714887e015f7cd904f71972604cc0b30a4bc4"
+        },
+        "a3/Y_06MM.M": {
+          "archive": "MUSIC.DAT",
+          "size": 7443,
+          "sha256": "35ab682f2ffd04c1819aff370544b4d5f92855a34241005e0bd38a207c5b2a90"
+        },
+        "a3/Y_07MM.M": {
+          "archive": "MUSIC.DAT",
+          "size": 4061,
+          "sha256": "a60273ce3f315f598b86886cd429d0c7b9c3faf2f13a56a2b5b40a8623cfe095"
+        },
+        "a3/Y_08MM.M": {
+          "archive": "MUSIC.DAT",
+          "size": 4572,
+          "sha256": "8462f132b8ad58eb5de10d75075ecbe1b3512352cf366851d89e8b396d442ab1"
+        },
+        "a3/Y_DEC.M": {
+          "archive": "MUSIC.DAT",
+          "size": 3376,
+          "sha256": "7aded34c6f6ffc5e3a2fce34f697be9adb661a55738279f216f382958d1f5fae"
+        },
+        "a3/Y_DEMO1.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2322,
+          "sha256": "ae3e390040ee57289576a297f658e657c2c24fe16a666ba31dcf762f31512234"
+        },
+        "a3/Y_DEMO2.M": {
+          "archive": "MUSIC.DAT",
+          "size": 1148,
+          "sha256": "cf2f44462c5872706d592573ecc86912800a18ddc3db1fd2fe55bb17694651cf"
+        },
+        "a3/Y_DEMO3.M": {
+          "archive": "MUSIC.DAT",
+          "size": 1293,
+          "sha256": "94bf981b633e62b30cd31acb5a4290fd3fc4f8d7c5b43d75aae0a99cbf3c7ab0"
+        },
+        "a3/Y_DEMO4.M": {
+          "archive": "MUSIC.DAT",
+          "size": 830,
+          "sha256": "a96b9fd67f72f54d38d04d39ae21e37e6bd5a0ce8151cfc49dd87c0922d980fb"
+        },
+        "a3/Y_DEMO5.M": {
+          "archive": "MUSIC.DAT",
+          "size": 1202,
+          "sha256": "bbf72c1ae37f1d5deb01f6b37484fcf91ebcc1aa2090101360fd9935002339a3"
+        },
+        "a3/Y_ED.M": {
+          "archive": "MUSIC.DAT",
+          "size": 3387,
+          "sha256": "16f2e0ca81be9e6d3b782b0f85b0e9794931560fb20aa5456891d7f6a04bca10"
+        },
+        "a3/Y_NG00.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2671,
+          "sha256": "4ceed1ecfe61fbdace03a87fe141ac053751d1b5dcceae2bfebcc147174bef60"
+        },
+        "a3/Y_NG01.M": {
+          "archive": "MUSIC.DAT",
+          "size": 4155,
+          "sha256": "95a62fa91bfa97223c6a354aa1e844a04ff6e4144356ef9232e40d949c48be1f"
+        },
+        "a3/Y_NG02.M": {
+          "archive": "MUSIC.DAT",
+          "size": 3851,
+          "sha256": "eb6e9e3f5eec1edeee8b4f0acf07da3e8e0cac7b099e31d968633825a17f1e81"
+        },
+        "a3/Y_OP.M": {
+          "archive": "MUSIC.DAT",
+          "size": 4431,
+          "sha256": "209902b5d35f65d3be2fc2156c92c9032dc3cb72756c4d110c2ccb22633381a3"
+        },
+        "a3/Y_OVER.M": {
+          "archive": "MUSIC.DAT",
+          "size": 517,
+          "sha256": "723d710c8ca4fb7a5c0d04c374f400a58765b4ff09715aa6453ce1a468d19b11"
+        },
+        "a3/Y_SCORE.M": {
+          "archive": "MUSIC.DAT",
+          "size": 992,
+          "sha256": "c815e7c4bcc6ec3e08dcac7dc8447135d5933049d3b9c3fea78ec50fdd323fc6"
+        },
+        "a3/Y_SELECT.M": {
+          "archive": "MUSIC.DAT",
+          "size": 2437,
+          "sha256": "041b29a5bb95084d5c267eaffb9c4a2886070a24f16d916d856cfd34c9cabb75"
+        },
+        "a3/Y_WIN.M": {
+          "archive": "MUSIC.DAT",
+          "size": 897,
+          "sha256": "342b7a60c8801fd87974a58e5ba26fc0d337c0cfa364d197583eabc5474b8fbe"
+        },
+        "a3/_MUSIC0.TXT": {
+          "archive": "MUSIC.DAT",
+          "size": 5600,
+          "sha256": "b12eb59802423114c58794138938e36f1a3ce0b617bf0ded8d3bf9313a957c57"
+        },
+        "a3/_MUSIC1.TXT": {
+          "archive": "MUSIC.DAT",
+          "size": 7200,
+          "sha256": "44f50040cf5ad2b06b9adc506cc4fe1f3abdbd8eedb5fb070dbdfca2f22ff630"
+        },
+        "a3/_MUSIC2.TXT": {
+          "archive": "MUSIC.DAT",
+          "size": 9600,
+          "sha256": "3f785bfde7fc36fd8ad7295cf4c51213ef1b99c4b46e31bbb91e18b204730d05"
+        },
+        "a3/_MUSIC3.TXT": {
+          "archive": "MUSIC.DAT",
+          "size": 11200,
+          "sha256": "ca8d2499bb6598df113936f6aeb45b0d6e79035e2c804c5db7ac71a6f42d05d3"
+        },
+        "a3/_MUSIC4.TXT": {
+          "archive": "MUSIC.DAT",
+          "size": 9200,
+          "sha256": "1924e8bc179916f2dc512c28c6fd1d210032f718f714de8062741ee26dac913d"
+        }
+      },
+      "exported": {
+        "a1/HI_M.BFT": "bfnt",
+        "a1/MSWIN.BFT": "bfnt",
+        "a1/SCNUM.BFT": "bfnt",
+        "a1/SCNUM2.BFT": "bfnt",
+        "a1/SCTM0.BFT": "bfnt",
+        "a1/SCTM1.BFT": "bfnt",
+        "a1/STF00.BFT": "bfnt",
+        "a1/STF01.BFT": "bfnt",
+        "a1/ZUN01.BFT": "bfnt",
+        "a1/ZUN02.BFT": "bfnt",
+        "a1/ZUN03.BFT": "bfnt",
+        "a1/ZUN04.BFT": "bfnt",
+        "a2/BOMB0.BFT": "bfnt",
+        "a2/BOMB1.BFT": "bfnt",
+        "a2/BOMB3.BFT": "bfnt",
+        "a2/MARI.BFT": "bfnt",
+        "a2/MARI16.BFT": "bfnt",
+        "a2/MIKO16.BFT": "bfnt",
+        "a2/MIKO32.BFT": "bfnt",
+        "a2/MIKOD.BFT": "bfnt",
+        "a2/MIMA.BFT": "bfnt",
+        "a2/MIMA16.BFT": "bfnt",
+        "a2/REIMU.BFT": "bfnt",
+        "a2/REIMU16.BFT": "bfnt",
+        "a2/ST00.BB1": "bfnt",
+        "a2/ST00.BFT": "bfnt",
+        "a2/ST00.BMT": "bfnt",
+        "a2/ST01.BB1": "bfnt",
+        "a2/ST01.BFT": "bfnt",
+        "a2/ST01.BMT": "bfnt",
+        "a2/ST02.BB1": "bfnt",
+        "a2/ST02.BB2": "bfnt",
+        "a2/ST02.BB3": "bfnt",
+        "a2/ST02.BFT": "bfnt",
+        "a2/ST02.BMT": "bfnt",
+        "a2/ST03.BB1": "bfnt",
+        "a2/ST03.BB2": "bfnt",
+        "a2/ST03.BB3": "bfnt",
+        "a2/ST03.BFT": "bfnt",
+        "a2/ST03.BMT": "bfnt",
+        "a2/ST04.BB1": "bfnt",
+        "a2/ST04.BB2": "bfnt",
+        "a2/ST04.BFT": "bfnt",
+        "a2/ST04.BMT": "bfnt",
+        "a2/ST05.BB1": "bfnt",
+        "a2/ST05.BB2": "bfnt",
+        "a2/ST05.BB3": "bfnt",
+        "a2/ST05.BB4": "bfnt",
+        "a2/ST06.BB1": "bfnt",
+        "a2/ST06.BB2": "bfnt",
+        "a2/ST06.BFT": "bfnt",
+        "a2/ST06.BMT": "bfnt",
+        "a2/ST06_16.BFT": "bfnt",
+        "a2/YUKA.BFT": "bfnt",
+        "a2/YUKA16.BFT": "bfnt"
+      }
+    }
+  }
+}

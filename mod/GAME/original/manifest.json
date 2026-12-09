@@ -1748,5 +1748,683 @@
       "sprites": 6,
       "scripts": 9
     }
+  },
+  "11": {
+    "bullet": {
+      "source": "th11.dat",
+      "sha256": "945402ba1b86d93a8da5534d575c4e8209710a4d8e3b1d8d3a597aa17d23aac5",
+      "sprites": 389,
+      "scripts": 198
+    },
+    "enemy": {
+      "source": "th11.dat",
+      "sha256": "bee4a0e940e2a7b2fe03914fdcbec26be0c0bc6e8a17e22f4fb1bd8f49e38f66",
+      "sprites": 187,
+      "scripts": 122
+    },
+    "sig": {
+      "source": "th11.dat",
+      "sha256": "5f09d6fbaf02608546678dc9105669884b1297aa78c72b1ec005a31d11610e75",
+      "sprites": 2,
+      "scripts": 2
+    },
+    "st01logo": {
+      "source": "th11.dat",
+      "sha256": "58839230864cf0a6a6a246e5bab21e3456646c570bdfd883ce18459c80d599a8",
+      "sprites": 5,
+      "scripts": 6
+    },
+    "stage01": {
+      "source": "th11.dat",
+      "sha256": "00b5299eda7af270c5f7a4b8410fea4381e4ec4c93c1c16bd7a6499e36610ede",
+      "sprites": 40,
+      "scripts": 48
+    },
+    "stgenm01": {
+      "source": "th11.dat",
+      "sha256": "0187eed57bd84f25df9b6d4eab0ab4dd8d382d5340322117ae2e09ed4a880717",
+      "sprites": 47,
+      "scripts": 12
+    },
+    "st02logo": {
+      "source": "th11.dat",
+      "sha256": "7e60725fe48268caa6dc7974f231955ebd2b31a479404283838db03922a74766",
+      "sprites": 5,
+      "scripts": 6
+    },
+    "stage02": {
+      "source": "th11.dat",
+      "sha256": "d91401872bbe960fd3acc1a4cfa98ec12373842c2c29c40b8b8e71106e5c901c",
+      "sprites": 24,
+      "scripts": 32
+    },
+    "stgenm02": {
+      "source": "th11.dat",
+      "sha256": "9ff6bd88ac28b7fc64efb583f7da27aaf0b2234a834cccffe0745bb7b306d079",
+      "sprites": 38,
+      "scripts": 11
+    },
+    "st03logo": {
+      "source": "th11.dat",
+      "sha256": "5cb6ac788aaadd136073046f18070ff06b91636c53ec416639362f5b274eb6e9",
+      "sprites": 5,
+      "scripts": 6
+    },
+    "stage03": {
+      "source": "th11.dat",
+      "sha256": "4330c704fd3c94a989ec65aaea11707e68556f68293ef6fc1904fb20cca1c464",
+      "sprites": 9,
+      "scripts": 9
+    },
+    "stgenm03": {
+      "source": "th11.dat",
+      "sha256": "6600faa117506dcafb0f29f48ff97d4055d8962b7a80f77f8b7ace38fa26652d",
+      "sprites": 41,
+      "scripts": 13
+    },
+    "st04logo": {
+      "source": "th11.dat",
+      "sha256": "bd8ded07b6672f992ce58c905f1c6160c669a110b82b2c110abc09967f9747e6",
+      "sprites": 5,
+      "scripts": 6
+    },
+    "stage04": {
+      "source": "th11.dat",
+      "sha256": "45d999f43f43f91a874de8da7ed4c3292cec305f2d88da5a21dc47a5a92c4a01",
+      "sprites": 3,
+      "scripts": 7
+    },
+    "stgenm04": {
+      "source": "th11.dat",
+      "sha256": "befea5885ad5414f545b0a9a8fb9f41063a93e3043622c23ea74408949f0156f",
+      "sprites": 50,
+      "scripts": 20
+    },
+    "st05logo": {
+      "source": "th11.dat",
+      "sha256": "46970059307c529a7f7fba0284ee185304f7bf46766fa6b5c40b243677ade457",
+      "sprites": 5,
+      "scripts": 6
+    },
+    "stage05": {
+      "source": "th11.dat",
+      "sha256": "2f1c76d62ebcb2565d48c857fffbc1ba30773d140ac2e325662a07fb0da94e0f",
+      "sprites": 24,
+      "scripts": 32
+    },
+    "stgenm05": {
+      "source": "th11.dat",
+      "sha256": "79f44edfadf6ff7650cc7bdfc88f4c4846490cd0cf26aba8918ee8da7f8aaeae",
+      "sprites": 47,
+      "scripts": 20
+    },
+    "st06logo": {
+      "source": "th11.dat",
+      "sha256": "aefad1e83eeff7dbb52bb9e55a38aa61bd04492bd671d4de6b6bf1fe08c5db2b",
+      "sprites": 5,
+      "scripts": 6
+    },
+    "stage06": {
+      "source": "th11.dat",
+      "sha256": "f530f21b303a4d0be52b2df523fdb10812d708217a09377eabf8a0b370094741",
+      "sprites": 4,
+      "scripts": 4
+    },
+    "stgenm06": {
+      "source": "th11.dat",
+      "sha256": "ea3684d4dd3d28f25e5694c718b0607b4ed56ba1f16bda3620a7f5c55d173acf",
+      "sprites": 100,
+      "scripts": 38
+    },
+    "st07logo": {
+      "source": "th11.dat",
+      "sha256": "291a871924352ed1fed6e9607c5d28713f6d752ae6eeac1dfbe9e3512af5fe09",
+      "sprites": 5,
+      "scripts": 6
+    },
+    "stage07": {
+      "source": "th11.dat",
+      "sha256": "8d3f5d38581cb86207e0c2a00070b138ffc52edd1d0ec015e4189d156f6b268b",
+      "sprites": 3,
+      "scripts": 10
+    },
+    "stgenm07": {
+      "source": "th11.dat",
+      "sha256": "3721212fc29f04ed92947b6a83cd786a3dad67d611aa42b8e5e51c0aa85edbb8",
+      "sprites": 94,
+      "scripts": 24
+    },
+    "e00": {
+      "source": "th11.dat",
+      "sha256": "766412aff3cdd7841c70e21cac4f05aa989e182a489b367db12183dd448f0473",
+      "sprites": 4,
+      "scripts": 6
+    },
+    "e01": {
+      "source": "th11.dat",
+      "sha256": "9b34eceb23de05cae12577fb426074f850b81b3f19a17f7ab47d88c19adb40aa",
+      "sprites": 4,
+      "scripts": 6
+    },
+    "e02": {
+      "source": "th11.dat",
+      "sha256": "acddc2338d4b8ed49486b35cd2cea08bc42792dd476c1313d61fd017ee8fd55c",
+      "sprites": 4,
+      "scripts": 6
+    },
+    "e03": {
+      "source": "th11.dat",
+      "sha256": "d1a28ab13c5fb3f477a7c1bbc204d8ead9782bc3a27a47e364baf3018f877b73",
+      "sprites": 4,
+      "scripts": 6
+    },
+    "e04": {
+      "source": "th11.dat",
+      "sha256": "f7fd595c54388476daed9f6f2d6aa55d7ddc380a045ef6044f0c36e61cb35209",
+      "sprites": 4,
+      "scripts": 6
+    },
+    "e05": {
+      "source": "th11.dat",
+      "sha256": "a425211057d04accd1da91130b6b902a2ce110308b9b0fc79f25e9ec902a6e30",
+      "sprites": 4,
+      "scripts": 6
+    },
+    "e06": {
+      "source": "th11.dat",
+      "sha256": "a536026e0c502b58c79425edc7935f2badc64dba036f6d9cb0ff1127657aca3f",
+      "sprites": 6,
+      "scripts": 9
+    },
+    "e07": {
+      "source": "th11.dat",
+      "sha256": "23f1c6d2555b4e13ba031440b6b1be5fb5d0c385474140d94dbc5a8c0f45eb15",
+      "sprites": 6,
+      "scripts": 9
+    },
+    "e08": {
+      "source": "th11.dat",
+      "sha256": "9d8d9293f3af5d1661d52c4dd635fa905505df16d5543bb4ace9492637fe15e0",
+      "sprites": 6,
+      "scripts": 9
+    },
+    "e09": {
+      "source": "th11.dat",
+      "sha256": "1b4e08606d587f965585c28c25ff76b927d1fed8de600e3da4b0995467bdc685",
+      "sprites": 6,
+      "scripts": 9
+    },
+    "e10": {
+      "source": "th11.dat",
+      "sha256": "b564b53b6334ce15078b363af409c5868775a9e1da6ffedbf3fe3c7027b98946",
+      "sprites": 6,
+      "scripts": 9
+    },
+    "e11": {
+      "source": "th11.dat",
+      "sha256": "38f3d5ad5346528bde7d8ddee811c39ec17f926264295494b11e28963851b6d6",
+      "sprites": 6,
+      "scripts": 9
+    }
+  },
+  "12": {
+    "st01logo": {
+      "source": "th12.dat",
+      "sha256": "88308d540e74ff4de244982181c8c4b100fa833ca01a8acd515da521a3d46bba",
+      "sprites": 6,
+      "scripts": 7
+    },
+    "enemy": {
+      "source": "th12.dat",
+      "sha256": "65770259699b133283db0e19ddf2fdcb4267b8aaa3b2a40a213983b7240d67b2",
+      "sprites": 221,
+      "scripts": 146
+    },
+    "bullet": {
+      "source": "th12.dat",
+      "sha256": "e3204da64932a75f5042b49c2666f7989d400ec8b27ff096381f825da69f92a0",
+      "sprites": 496,
+      "scripts": 234
+    },
+    "st02logo": {
+      "source": "th12.dat",
+      "sha256": "0a5b1e5fb8d6db84a85e10b116490b2218a4f943d2da100b336a80936e36e991",
+      "sprites": 6,
+      "scripts": 7
+    },
+    "st03logo": {
+      "source": "th12.dat",
+      "sha256": "9a8145b25c5504cf34017d4f69e9e5027119143137e880a1eef5f9ab62c81a50",
+      "sprites": 6,
+      "scripts": 7
+    },
+    "st04logo": {
+      "source": "th12.dat",
+      "sha256": "1c5e9edda2d833345eb44bdff6c42c4b8bd982ee74f0cbe048efd93b28a38832",
+      "sprites": 6,
+      "scripts": 7
+    },
+    "stage01": {
+      "source": "th12.dat",
+      "sha256": "a89c779fe8cfbb73dce13c3962cacc1ee12345cf9575ce40eaccb129b78002c7",
+      "sprites": 3,
+      "scripts": 5
+    },
+    "st05logo": {
+      "source": "th12.dat",
+      "sha256": "e19d61fa1ff906aa30519009a736a325c540d07fe00fa7352ba95dfdf55ac0ab",
+      "sprites": 6,
+      "scripts": 7
+    },
+    "stage02": {
+      "source": "th12.dat",
+      "sha256": "7ff68934457461772741d1ae48ffb0f105af2c93b2a0ccdaa40cfdb5aaaa28b4",
+      "sprites": 2,
+      "scripts": 3
+    },
+    "stage05": {
+      "source": "th12.dat",
+      "sha256": "c8c0c2bddb07fcd7d3ea9218a5773776a484cb30c3829312b92a82d3fddcc549",
+      "sprites": 3,
+      "scripts": 5
+    },
+    "stage03": {
+      "source": "th12.dat",
+      "sha256": "07a29aad34b83bd51943970f61022be56dc334752c943bd731e6c3b0f7c29135",
+      "sprites": 5,
+      "scripts": 8
+    },
+    "sig": {
+      "source": "th12.dat",
+      "sha256": "f208d2bf41e5c3481e5c0659522dc662dc834e47116ddb0fa9a72f5ca0407d4a",
+      "sprites": 2,
+      "scripts": 2
+    },
+    "st06logo": {
+      "source": "th12.dat",
+      "sha256": "a9965da1dd6699f8f63749e7086c4ccdec1cae2793af96fbb8eac1d9d6d2685e",
+      "sprites": 6,
+      "scripts": 7
+    },
+    "stgenm01": {
+      "source": "th12.dat",
+      "sha256": "ed4095afed0c2057ae6997ef774f5d298683bf1084274338f80f096560733c4e",
+      "sprites": 35,
+      "scripts": 22
+    },
+    "stage04": {
+      "source": "th12.dat",
+      "sha256": "a6521330dfdc22cd0644cae82777e267e942de0071a13b4857e50c08b19c2f36",
+      "sprites": 9,
+      "scripts": 10
+    },
+    "st07logo": {
+      "source": "th12.dat",
+      "sha256": "7f310439f2824c5e41e8e9e0da9baaa7e43a2cdfc50cb50fd000e36eec387ee8",
+      "sprites": 6,
+      "scripts": 7
+    },
+    "stgenm05m": {
+      "source": "th12.dat",
+      "sha256": "b05348d1f05923e3ef1941a2a1b1dbae966c584470bcfd5e11e46aa4cfe17a7b",
+      "sprites": 41,
+      "scripts": 15
+    },
+    "stage06": {
+      "source": "th12.dat",
+      "sha256": "cf5780eec63d9148136e1de5c081e949b271184b7efc1ed9025637dcb4afa2ec",
+      "sprites": 8,
+      "scripts": 8
+    },
+    "stage07": {
+      "source": "th12.dat",
+      "sha256": "7f1f6d52ab944d3e1d8579a2d9d151e4b86865cd004fca5e0fae8de40d9f1914",
+      "sprites": 2,
+      "scripts": 3
+    },
+    "stgenm02": {
+      "source": "th12.dat",
+      "sha256": "bd932135f073441bde6cd2873616c1b0ebe7ddbde1a46ff82981e9333893f797",
+      "sprites": 47,
+      "scripts": 26
+    },
+    "stgenm03": {
+      "source": "th12.dat",
+      "sha256": "2da79412e5d56f0821ba32cbe9de61657801e475aae56890aa51dbffbab7d950",
+      "sprites": 45,
+      "scripts": 27
+    },
+    "e02": {
+      "source": "th12.dat",
+      "sha256": "4aef6d5e8e18eb2d0913666a35adcc177b9f0d1fb591456e0ab083432fbd715d",
+      "sprites": 4,
+      "scripts": 6
+    },
+    "e00": {
+      "source": "th12.dat",
+      "sha256": "93a775b96f3bc8518c7dfa7b78bc1550d158dc9ca2ddb3297829a9fe3ad4be90",
+      "sprites": 4,
+      "scripts": 6
+    },
+    "stgenm07m": {
+      "source": "th12.dat",
+      "sha256": "919f79de319fbac5c1fca2dea1f81858cfe3dca685d87e9614f3577f701be67d",
+      "sprites": 44,
+      "scripts": 19
+    },
+    "e01": {
+      "source": "th12.dat",
+      "sha256": "6002b328e3a7afd875a42d121c8d5bb6860b264898fc0d2f9c9b1b6ed94b8de1",
+      "sprites": 4,
+      "scripts": 6
+    },
+    "stgenm04": {
+      "source": "th12.dat",
+      "sha256": "489f6557f7edb9983ea399da8194c428724b92f6cbd2f38e7149bf6fd42f910f",
+      "sprites": 74,
+      "scripts": 37
+    },
+    "stgenm05": {
+      "source": "th12.dat",
+      "sha256": "cf50e5a5c32365ca25d3e2946753ec8349c7ba307c5d7d841cab1390a864442d",
+      "sprites": 110,
+      "scripts": 68
+    },
+    "e04": {
+      "source": "th12.dat",
+      "sha256": "e9959b11ef40a7a7a827ddd8f84b98c64392ee7c15925abcc947799203e3fcb0",
+      "sprites": 4,
+      "scripts": 6
+    },
+    "e03": {
+      "source": "th12.dat",
+      "sha256": "39cc3d3647e2790e63cd276268a5f83994352411514f736abba680d54d93b819",
+      "sprites": 4,
+      "scripts": 6
+    },
+    "e05": {
+      "source": "th12.dat",
+      "sha256": "d6b4d1c3b4cc3b8fce60f3f25dcdfaef5226509ec75545271ad429626fc8ea53",
+      "sprites": 4,
+      "scripts": 6
+    },
+    "e07": {
+      "source": "th12.dat",
+      "sha256": "4f67bbfaee9db4d5bf7ac480c45f0eca6d59a8ac5ecf3c976697a6b5239c604a",
+      "sprites": 6,
+      "scripts": 9
+    },
+    "stgenm07": {
+      "source": "th12.dat",
+      "sha256": "b46da4494e7bc593bc3fa43a82e749c14a22bde4d5d28c0be7fe14cd87e059e0",
+      "sprites": 56,
+      "scripts": 54
+    },
+    "e08": {
+      "source": "th12.dat",
+      "sha256": "3ead7b381d9741fb07dce15aebdd257f38c173549a88b79ec28b60bcb39e2397",
+      "sprites": 6,
+      "scripts": 9
+    },
+    "e09": {
+      "source": "th12.dat",
+      "sha256": "6a8fec0d76a1ade9ab6d920a44e5142192fd82fd2c716f0b2ad6b227bf006c80",
+      "sprites": 6,
+      "scripts": 9
+    },
+    "stgenm06": {
+      "source": "th12.dat",
+      "sha256": "b21fd3da91e9a844e9796cba11af660cc3d1750edbe11506f7c2c92e43c453d4",
+      "sprites": 117,
+      "scripts": 83
+    },
+    "e10": {
+      "source": "th12.dat",
+      "sha256": "614cd66c688e7c78230cf74632ba99e02b07fd9e41ad37371d73864f43c94516",
+      "sprites": 6,
+      "scripts": 9
+    },
+    "e06": {
+      "source": "th12.dat",
+      "sha256": "91f3899e4f30bc41402d3776a7e8345ede2553e0f2cd7af973a6104b7b64ee91",
+      "sprites": 8,
+      "scripts": 12
+    },
+    "e11": {
+      "source": "th12.dat",
+      "sha256": "fb56e99e91a8b7659e4fef98927de48369eaaccb5b3b296c31e30b3535e7dad2",
+      "sprites": 6,
+      "scripts": 9
+    }
+  },
+  "16": {
+    "bullet": {
+      "source": "th16.dat",
+      "sha256": "515a3183e8a6e006ff32432fed737b8769525b1adf18d7aaa0589b01aa8a3e77",
+      "sprites": 580,
+      "scripts": 324
+    },
+    "effect": {
+      "source": "th16.dat",
+      "sha256": "0194636b29d8da552c15f0f0200fcc9845bc58fb4fc3c5bfdd886676c42b670e",
+      "sprites": 64,
+      "scripts": 198
+    },
+    "enemy": {
+      "source": "th16.dat",
+      "sha256": "9fab906b103b67bb0f22eba523d1eae70a5260dcfaea4b55b1904f9170e1ba29",
+      "sprites": 220,
+      "scripts": 172
+    },
+    "help": {
+      "source": "th16.dat",
+      "sha256": "2058afc1518fc109741c263de4c75b151524ed620bcdf0b89796348f3cb9f199",
+      "sprites": 10,
+      "scripts": 10
+    },
+    "pl04sub": {
+      "source": "th16.dat",
+      "sha256": "675e07a94a45711d1c98a525aa4c8dc550729b83cedf46d20832dc7578d6a491",
+      "sprites": 7,
+      "scripts": 5
+    },
+    "sig": {
+      "source": "th16.dat",
+      "sha256": "6fbbfe46edba14552f7b4b1c1de43cb3068ba222554bd41868544cfcba01b99e",
+      "sprites": 2,
+      "scripts": 2
+    },
+    "st01logo": {
+      "source": "th16.dat",
+      "sha256": "a5e4d4bb507dc8c548e515d8d4df78eed34cb07a538b5c6c7872ca9686797e89",
+      "sprites": 6,
+      "scripts": 7
+    },
+    "st01enm": {
+      "source": "th16.dat",
+      "sha256": "b6be24c26c9330e403272312e2d90ec1204a764032e1d3ea62478b98e80e3640",
+      "sprites": 40,
+      "scripts": 18
+    },
+    "st01wl": {
+      "source": "th16.dat",
+      "sha256": "2adfa96f9804e07ac41a4492d7397e59f70a167562fe6dd6cdbae217a2445069",
+      "sprites": 4,
+      "scripts": 4
+    },
+    "st02logo": {
+      "source": "th16.dat",
+      "sha256": "cfff08dca2dbe628c6db6177a656a4cd983b87ed3bc13c62499fb88e898564dd",
+      "sprites": 6,
+      "scripts": 7
+    },
+    "st02enm": {
+      "source": "th16.dat",
+      "sha256": "f9c8dcee37661e8517efb1c0068e0c0710443dcfaf28bbe7401edd5ad9635bde",
+      "sprites": 45,
+      "scripts": 20
+    },
+    "st02wl": {
+      "source": "th16.dat",
+      "sha256": "0d829cdcda3ab0e840f4c355df529cc3d197bf285102a32a3bea107e0cdf5e11",
+      "sprites": 5,
+      "scripts": 5
+    },
+    "st03logo": {
+      "source": "th16.dat",
+      "sha256": "7b1874bf8d2ed180d739063d0c1ed6267c7986b2e5ea0505acebbe54a68c1fe6",
+      "sprites": 6,
+      "scripts": 7
+    },
+    "st03enm": {
+      "source": "th16.dat",
+      "sha256": "fee87fa7b6815cf6d982ad46f8fc651b7035dbd3e550fe8250992168017a190b",
+      "sprites": 44,
+      "scripts": 21
+    },
+    "st03wl": {
+      "source": "th16.dat",
+      "sha256": "5b9cf900f76bd73c4632125729663c3db9cd050c8c7f44114b76851c7725438e",
+      "sprites": 4,
+      "scripts": 4
+    },
+    "st04logo": {
+      "source": "th16.dat",
+      "sha256": "b97756947953114a550f7246f41bef9bf39880101ba04ab3c80d52563287dfeb",
+      "sprites": 6,
+      "scripts": 7
+    },
+    "st04enm": {
+      "source": "th16.dat",
+      "sha256": "6ad9d5d71ea7b14380252bb85ab7fcf8029f04f9003b79508e3c5dcb2ed021e7",
+      "sprites": 47,
+      "scripts": 21
+    },
+    "st04wl": {
+      "source": "th16.dat",
+      "sha256": "df93abf6406e3199c40356732fcc9eb968d738bcceddfca97c2e85041b84e112",
+      "sprites": 2,
+      "scripts": 3
+    },
+    "st05logo": {
+      "source": "th16.dat",
+      "sha256": "96e9c7f286c4d1b1aebc20dc66ae531512b53964bc38ce3a9a61af6082b38f10",
+      "sprites": 6,
+      "scripts": 7
+    },
+    "st05enm": {
+      "source": "th16.dat",
+      "sha256": "3fb5e54a3efc3c131fda1aedbaa381fefc318e64ecd279a2a66782acab6f247f",
+      "sprites": 48,
+      "scripts": 22
+    },
+    "st05enm2": {
+      "source": "th16.dat",
+      "sha256": "791912faeccb6728b08f47356978f18ee38adfe04709fa51e94767a2a7c761ec",
+      "sprites": 39,
+      "scripts": 9
+    },
+    "st05wl": {
+      "source": "th16.dat",
+      "sha256": "6ac10562e2a0f902fb2797037fb4a29b283f2e69d71e777abfcc622df4edc107",
+      "sprites": 6,
+      "scripts": 13
+    },
+    "st06logo": {
+      "source": "th16.dat",
+      "sha256": "94199b7614e02103583c584650f22b1bbc6ed250d0ea416ca514d432f22e2365",
+      "sprites": 6,
+      "scripts": 7
+    },
+    "st06enm": {
+      "source": "th16.dat",
+      "sha256": "aefdca019cdd67180deb65d6cebad364a90239f28f19a7a6df1a4187c1756c20",
+      "sprites": 44,
+      "scripts": 23
+    },
+    "st06wl": {
+      "source": "th16.dat",
+      "sha256": "6402691f3e8eddddb2594083614119accc9389fcdb5b7de8b019779889d6badd",
+      "sprites": 20,
+      "scripts": 27
+    },
+    "st07logo": {
+      "source": "th16.dat",
+      "sha256": "f07ae579e916cf13cb2744eeaf4580a2120fb5abb4a85d7b728a02fc1cee0f26",
+      "sprites": 6,
+      "scripts": 7
+    },
+    "st07enm": {
+      "source": "th16.dat",
+      "sha256": "578e88813d2e49f75c25c57223e568a5416bb1d3715a6e7edff8215c59a511f2",
+      "sprites": 42,
+      "scripts": 21
+    },
+    "st07enm2": {
+      "source": "th16.dat",
+      "sha256": "e0442942a2216708b5f0fbe83b7b3b00cc9184a33e31c5b0a748bc7561c2c9bf",
+      "sprites": 42,
+      "scripts": 14
+    },
+    "st07enm3": {
+      "source": "th16.dat",
+      "sha256": "95e59eb1bebdbc16c218d185f3671dc1d339fdaddaa45c75857631ef4cb52360",
+      "sprites": 39,
+      "scripts": 12
+    },
+    "st07wl": {
+      "source": "th16.dat",
+      "sha256": "f88e93622156cecd8d1135146f39228068e10cd03fe67dc105939526fa9cd2c3",
+      "sprites": 6,
+      "scripts": 13
+    },
+    "e01": {
+      "source": "th16.dat",
+      "sha256": "dcc6004d4c49b04313c39b0334097a8ca9d5c0b5331f2d34e0f7e1323dc69c20",
+      "sprites": 6,
+      "scripts": 9
+    },
+    "e02": {
+      "source": "th16.dat",
+      "sha256": "467dc39b42ff29bd1aa3442832c4198c1f63ca1bbedc1896d672a6fb624af77e",
+      "sprites": 6,
+      "scripts": 9
+    },
+    "e03": {
+      "source": "th16.dat",
+      "sha256": "052aeb290ef1988277a4101cdcb435f11ad5a858469d2e6fc8723376fb70c83c",
+      "sprites": 6,
+      "scripts": 9
+    },
+    "e04": {
+      "source": "th16.dat",
+      "sha256": "1894c024224d1e0fb1cbe2671a35969c6b0a18c2f1d17d9b8d11015e255ed48e",
+      "sprites": 6,
+      "scripts": 9
+    },
+    "e05": {
+      "source": "th16.dat",
+      "sha256": "0a04cef35abb0b1118addd7547548ac85cbf414f9c61b8aba81138ed0e830a5a",
+      "sprites": 6,
+      "scripts": 9
+    },
+    "e06": {
+      "source": "th16.dat",
+      "sha256": "992fcc7387d69c0919c136cf58f4690ad51337f6e582339d667eb40ab3bc9e6a",
+      "sprites": 6,
+      "scripts": 9
+    },
+    "e07": {
+      "source": "th16.dat",
+      "sha256": "9f5271462d299dc265f8f130ed00631accbcb0d12d88314ae82d06926adf814d",
+      "sprites": 6,
+      "scripts": 9
+    },
+    "e08": {
+      "source": "th16.dat",
+      "sha256": "f70b4e622eaa3066f0e850b6d62bddf39bff4eb56c016c9b0dd9b7a257316738",
+      "sprites": 6,
+      "scripts": 9
+    }
   }
 }

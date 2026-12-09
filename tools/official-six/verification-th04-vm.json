@@ -1,0 +1,57 @@
+{
+  "scope": "TH04 STD波次及enemy::run_script；每脚本至多600帧；固定输入；不含伤害、子弹飞行、Boss和绘制",
+  "source_commit": "8468c6ff9d80b2d4b9afe419c05900f412f10c93",
+  "runtime_sha256": "a3630cc4bb26da92feba089b5f3a58a4cc54504c2761c3345cc5e803c6d4dd6a",
+  "compiler": "Apple clang version 17.0.0 (clang-1700.6.4.2)",
+  "files": [
+    {
+      "file": "ST00.STD",
+      "rows": 3074,
+      "sha256": "712d84c9cb6fbcb4b3c1a60cd1e64b4d6ab0f83f4e1e128ed9a2d5fce6307171",
+      "input_sha256": "77dc598c4d2426f680f06186eadc9a5b2df2bd906c9f718a337692031798d94e",
+      "lua_data_sha256": "9f14c84135ead3ad2f18492eda96f4e0e0e7735be1dd345ea0ee0f1a2bc91a90"
+    },
+    {
+      "file": "ST01.STD",
+      "rows": 2927,
+      "sha256": "51c1520de8bd32169ec0d4bac41c33396d7e02a42da9e5fd2795a074550a1d8f",
+      "input_sha256": "6da0b91c1f64efb0273bb91c9eb80c70da93ba073c0fdbe0b29feeb137e72e8f",
+      "lua_data_sha256": "87f2ff013726cc3d4c05d0d8e8f3a9da1557a34abba09beb27068fc96791972d"
+    },
+    {
+      "file": "ST02.STD",
+      "rows": 3451,
+      "sha256": "060c8f80fc4648fccefc13aeed55468a7fb9e59dd8af2aacaf6dfe73bbbba467",
+      "input_sha256": "a5c3694a3eada40caf2decbba738986155dff803d469badddedd4fd152770765",
+      "lua_data_sha256": "d3cbc7039ba1a94020c2d81e605590d51632514336fceb6e6b0a1607507f0ad0"
+    },
+    {
+      "file": "ST03.STD",
+      "rows": 3041,
+      "sha256": "b85bf5f9d5cf43aa96aca87bcda6050a4c3c8a60ce8662a276819f5c2b8f2330",
+      "input_sha256": "1a90307d778d602d455b3dae61e8b8b6f85a884122b8f12627bcbd8fda57391e",
+      "lua_data_sha256": "4c7795a75d19f021d7ebbb78c7e35913ddc130486d456fcf514fa245125c2ca0"
+    },
+    {
+      "file": "ST04.STD",
+      "rows": 1615,
+      "sha256": "f920bda52cc848665fd8c140eb8b218b684a26f8cbea0c68e25fc9a2cfc5a7d2",
+      "input_sha256": "7603cc2460767b9e134b6d8e480ddce4f4e78230ae8ca12feb4f1acb1af54634",
+      "lua_data_sha256": "8136f45bd243e695cd6a0767dbcd61f521b8cc4e8b571010f674bc8651d9e8f7"
+    },
+    {
+      "file": "ST05.STD",
+      "rows": 3313,
+      "sha256": "4758f02142971b834a494fabb788d8e576aac0072a8140fd448f6c4d5ffe0bf7",
+      "input_sha256": "b4c54d1f35e0dd0ec5f4205eff82db4805265003512174c21da3af063ac6f2e2",
+      "lua_data_sha256": "5d324fe12b6f047878b284305539ef63bf92e1583d566c193f3c46341d064192"
+    },
+    {
+      "file": "ST06.STD",
+      "rows": 3938,
+      "sha256": "fc2d5235126a2c8c913b758a80a9e7fd3e2509f8e5868f77ae219b40fc620599",
+      "input_sha256": "e446dac5f042103d185b949d9d5567fe668c4d1762c124d008b8692de9d4be71",
+      "lua_data_sha256": "ee5602ef3f1acc4466b205b3b52b5401453d0198a505d3732cfc9c4dd8eaeea5"
+    }
+  ]
+}

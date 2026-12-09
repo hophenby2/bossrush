@@ -18,6 +18,13 @@ def run(args, cwd=None):
         raise RuntimeError(p.stderr.decode('utf-8', 'replace'))
     return p.stdout.decode('utf-8', 'replace')
 
+def tool(directory, name):
+    """沿用 Windows 工具目录，也接受 macOS/Linux 原生 thtk。"""
+    for filename in (name + '.exe', name):
+        path = directory / filename
+        if path.is_file(): return path
+    raise FileNotFoundError(f'{directory}: 缺少 {name} 或 {name}.exe')
+
 def png(target, width, height, rgba):
     def chunk(name, data):
         return struct.pack('>I', len(data)) + name + data + struct.pack('>I', zlib.crc32(name + data) & 0xffffffff)
@@ -198,12 +205,15 @@ def main():
     ap.add_argument('--source', type=Path, default=Path(r'E:\workspace\原作'))
     ap.add_argument('--thtk', type=Path, default=Path(r'E:\workspace\thtkGUI-th20tr\thtk\thtk-th20'))
     ap.add_argument('--cache', type=Path, default=Path(r'E:\workspace\.bossrush-validation\original-anm'))
-    ap.add_argument('--games', default='6,7,8,95,10', help='要导出的作品编号；可单独追加11')
+    ap.add_argument('--games', default='6,7,8,95,10', help='要导出的作品编号；支持单独追加11、12、16')
+    ap.add_argument('--register-core-images', action='store_true', help='登记新增三作已确认的子弹/敌机精灵为核心无损图')
     args = ap.parse_args()
     manifest_path = ROOT/'mod'/'GAME'/'original'/'manifest.json'
     original_manifest = manifest_path.read_bytes().decode('utf-8') if manifest_path.exists() else '{}\n'
     manifest = json.loads(original_manifest)
     requested_games = list(map(int, args.games.split(',')))
+    core_images = set()
+    thdat, thanm = tool(args.thtk, 'thdat'), tool(args.thtk, 'thanm')
     for game in requested_games:
         cache = args.cache / str(game); cache.mkdir(parents=True, exist_ok=True)
         dats = [p for p in args.source.rglob('*') if p.is_file() and
@@ -211,12 +221,12 @@ def main():
         selected = {}
         for dat in dats:
             names = []
-            for line in run([args.thtk/'thdat.exe', '-l', game, dat]).splitlines()[1:]:
+            for line in run([thdat, '-l', game, dat]).splitlines()[1:]:
                 fields = line.split()
                 if fields: names.append(fields[0])
             assets = [n for n in names if n.lower().endswith(('.anm', '.bmp', '.png')) and not n.lower().startswith(('face', 'ascii', 'title', 'staff', 'result', 'slpl', 'player', 'pl00', 'pl01', 'pl02', 'pl03', 'music', 'text', 'front', 'select', 'ending', 'enemy_name'))]
             if not assets: continue
-            run([args.thtk/'thdat.exe', '-C', cache, '-x', game, dat, *assets])
+            run([thdat, '-C', cache, '-x', game, dat, *assets])
             for n in assets:
                 if n.lower().endswith('.anm'): selected[n] = dat
         dest = ROOT/'Resources'/'Original'/str(game); dest.mkdir(parents=True, exist_ok=True)
@@ -225,10 +235,16 @@ def main():
         for n, dat in selected.items():
             archive = Path(n).stem
             path = cache/n
-            decl = run([args.thtk/'thanm.exe', '-l', game, path])
+            decl = run([thanm, '-l', game, path])
             (cache/(archive+'.decl')).write_text(decl, encoding='utf-8')
-            if game != 6: run([args.thtk/'thanm.exe', '-x', game, path], cwd=cache)
+            if game != 6: run([thanm, '-x', game, path], cwd=cache)
             data = parse(decl, cache, dest, game, archive)
+            if args.register_core_images:
+                actor = (game in (11, 12) and (archive in ('bullet', 'enemy') or archive.startswith('stgenm'))
+                         or game == 16 and (archive in ('bullet', 'enemy', 'effect', 'pl04sub')
+                                            or re.fullmatch(r'st\d+enm\d*', archive)))
+                if actor:
+                    core_images.update(f'Resources/Original/{game}/{name}' for name in data['textures'])
             (cache/(archive+'.json')).write_text(json.dumps(data), encoding='utf-8')
             data['game'], data['archive'] = game, archive
             (output/(archive+'.lua')).write_text('-- 原作 ANM 自动导出；由 tools/th3x-tests/export_original_anm.py 生成。\nreturn '+lua(data)+'\n', encoding='utf-8', newline='\n')
@@ -247,6 +263,14 @@ def main():
             prefix = merged.rstrip()[:-1].rstrip()
             merged = prefix + (',' if prefix.strip() != '{' else '') + '\n' + block + '\n}\n'
     manifest_path.write_bytes(merged.encode('utf-8'))
+    if args.register_core_images:
+        core_path = ROOT/'android'/'core_images.json'
+        old_core = json.loads(core_path.read_text(encoding='utf-8'))
+        merged_core = list(old_core)
+        for path in sorted(core_images - set(old_core)):
+            at = next((i for i, known in enumerate(merged_core) if known > path), len(merged_core))
+            merged_core.insert(at, path)
+        core_path.write_text(json.dumps(merged_core, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
 
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
