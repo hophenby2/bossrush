@@ -18,6 +18,7 @@ function T.install()
           void refuge_observe_at(const double*,int,double,double,int);
           void refuge_step(double,double,double*);void refuge_finish(const char*);
           void refuge_protect(double);
+          void refuge_move_rate(double);
           void refuge_laser_hint(int,double,double,double,double,double,double,double,double,double,int,int);
           void refuge_phase_laser_hint(int,double,double,double,double,double,double,double,double,double,double);
           void refuge_hint(int,double,double,double,double,double,double);
@@ -131,62 +132,7 @@ function T.install()
         if count==capacity then flush() end
         local k=count*width
         local id=identity(o,f)
-        if refuge and part==0 and role==0 and o.th06_spawn~=nil then
-            -- 使用已经确定的运动状态；不读取未来随机唤醒角。不改动弹体或消费随机数。
-            local remaining=0
-            if o.th06_flags and bit.band(o.th06_flags,16)~=0 and o.th06_ex then
-                remaining=math.max(0,(o.th06_ex[1] or 0)-(o.th06_tick or 0))
-            end
-            refuge.refuge_hint(id,o.th06_ax or 0,o.th06_ay or 0,remaining,
-                not o.th06_paused and o.th06_spawn or -1,o.th06_vx or 0,o.th06_vy or 0)
-        elseif refuge and part==0 and role==0 and o.ex_spawn~=nil then
-            -- TH08 EX弹使用另一套已安装的向量加速状态；不能按匀速外推。
-            local remaining=0
-            if o.ex_spawn==0 and o.ex_act and bit.band(o.ex_act,16)~=0 then
-                remaining=math.max(0,(o.ex_vec_n or 0)-(o.ex_vec_t or 0))
-            end
-            refuge.refuge_hint(id,o.ex_vax or 0,o.ex_vay or 0,remaining,-1,o.ex_vx or 0,o.ex_vy or 0)
-        elseif refuge and part==0 and role==0 and o.tb and not o.tb.dead then
-            local b=o.tb
-            local ax,ay,remaining=0,0,0
-            local vx,vy=b.vx,-b.vy
-            local spawn=math.max(0,b.spawn)
-            local spawnVx,spawnVy=b.vx*.5,-b.vy*.5
-            local accelStart=spawn>0 and spawn or 1
-            -- 只读已经安装的状态；不推进程序，不消费随机数，也不预读未来自机狙角。
-            local plain=not b.af.dir and not b.af.bounce and not b.af.state8
-            if plain and b.af.decel and not b.af.vec and not b.af.polar then
-                remaining=math.max(0,17-b.st.decel.t)
-                ax,ay=-.3125*math.cos(b.angle),.3125*math.sin(b.angle)
-                if spawn>0 then
-                    local before=b.speed+5+.3125
-                    vx,vy=before*math.cos(b.angle),-before*math.sin(b.angle)
-                end
-            elseif plain and b.af.vec and not b.af.decel and not b.af.polar then
-                local v=b.st.vec
-                ax,ay,remaining=v.vx,-v.vy,math.max(0,v.i0-v.t)
-            elseif plain and b.af.polar and b.st.polar.v1==0 and not b.af.vec and not b.af.decel then
-                local v=b.st.polar
-                ax,ay=v.v0*math.cos(b.angle),-v.v0*math.sin(b.angle)
-                remaining=math.max(0,v.i0-v.t)
-            elseif plain and (b.af.wait or next(b.af)==nil) and not b.af.decel and not b.af.vec and not b.af.polar then
-                -- WAIT后的确定向量/无转角极坐标加速已经保存在该弹的程序中。
-                -- AIMED/STATE8等仍需未来读取自机的变换不在这里预知。
-                local nextRecord=b.tp[b.ti+1]
-                local angle
-                if nextRecord and nextRecord.k==32 and nextRecord.f1==0 then angle=b.angle
-                elseif nextRecord and nextRecord.k==16 and nextRecord.f1<990 then
-                    angle=nextRecord.f1<=-990 and b.angle or nextRecord.f1
-                end
-                if angle then
-                    ax,ay=nextRecord.f0*math.cos(angle),-nextRecord.f0*math.sin(angle)
-                    remaining=math.max(0,nextRecord.i0)
-                    accelStart=(spawn>0 and spawn or 1)+(b.af.wait and b.st.wait.t+1 or 0)
-                end
-            end
-            -- 首次激活的实际位移含半速+全速；未来基准取transform速度，不能继续外推这个和。
-            refuge.refuge_th10_vector_hint(id,vx,vy,ax,ay,remaining,spawn,spawnVx,spawnVy,accelStart)
-        end
+        -- 预测只使用已观测位置与当前速度；不读取加速度、等待结束时刻或未来变换程序。
         local values={f,id,part,shape,x,y,a,b,rot,GetAttr(o,'group'),o._index or o.index or o.t10_color or 0,
             active and 1 or 0,role,tick or -1,u0 or 0,u1 or 0,u2 or 0,u3 or 0,px or x,py or y}
         for i=1,width do
@@ -658,7 +604,9 @@ function T.install()
                 -- 收齐本帧手写/120Hz判定后规划下一帧；不能在碰撞前瞬移躲过本帧的弹。
                 -- 卡片在ObjFrame中途结束时只补状态，不能在清弹前凭空追加一次引擎碰撞。
                 if current.ended and lastSampleTick~=runTick then sample(current.end_frame,true) end
-                flush();refuge.refuge_protect(player.protect or 0);refuge.refuge_step(player.x,player.y,refugeNext)
+                flush();refuge.refuge_protect(player.protect or 0)
+                refuge.refuge_move_rate((player.th08_move_time_scale or 1)*(player.original_bomb_speed or 1))
+                refuge.refuge_step(player.x,player.y,refugeNext)
             end
             if current then
                 if current.ended then finish(current.ended)

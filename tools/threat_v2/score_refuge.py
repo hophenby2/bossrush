@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""以真实来弹迫使原有持续控制方式改变计数；宽度、时间余量、局部U为次要修饰。"""
+"""按峰值连续1秒、2秒的必要操作负担计分；整卡平均只留作历史诊断。"""
 import argparse
 import csv
 import json
@@ -13,10 +13,17 @@ import numpy as np
 HERE=Path(__file__).resolve().parent
 PARAMETERS={'horizon_frames':120,'reaction_frames':12,'holding_decision_frames':3,
             'position_margin':1.,'margin_offsets':'center + eight square offsets',
-            'landing_comfort_preference':[8.,4.,2.],
-            'landing_refinement_radii':[.5,1.,2.,4.],'landing_max_extra_distance':4.,
-            'low_speed':2.,'high_speed':4.5,'local_search_step':.5,
-            'refuge_width_step':.25,'precision_span':12.,'reading_span':28.,
+            'safety_horizon_bands':[15,60,120],
+            'landing_width_window_frames':15,
+            'prediction_model':'constant_velocity_a0_horizon_bands','acceleration_known':False,'acceleration_assumed':0.,'future_trajectory_input':False,
+            'forecast_confidence':'15/60/120-frame time bands; replan every three frames and recheck the next queued input every frame using the observed velocity; no invented speed or heading padding',
+            'movement_profiles':{'29':{'slow':2.,'fast':4.,'top':208.},
+                                 '30':{'slow':2.,'fast':4.,'top':208.},
+                                 '32':{'slow':1.6,'fast':4.,'top':208.},
+                                 '33':{'slow':2.,'fast':4.5,'top':192.}},
+            'input_directions':'8 directions + hold; integer frames, native quantization; source-reported speed scale',
+            'local_search_step':.5,
+            'refuge_width_step':.25,'precision_span':2.,'reading_span':28.,
             'timing_error_frames':3.,'delay_test_limit_frames':120,
             'reading_radius':32.,'follow_max_speed':2.,'player_a':0.,'player_b':0.}
 PARAMETERS.update({'ring_initial_min_points':32,'ring_tracking_min_points':8,'ring_fit_max_rms':.5,
@@ -24,15 +31,19 @@ PARAMETERS.update({'ring_initial_min_points':32,'ring_tracking_min_points':8,'ri
                    'ring_envelope_role':'identity within continuous laser lanes only; ordinary point fields retain actual holes',
                    'th10_laser_forecast':'visible constant growth/motion and at most one deterministic reflection'})
 PARAMETERS.update({'continuation_horizon_frames':120,'continuation_beam_size':512,
-                   'planning_preference':'hold; when current policy becomes unsafe choose a reachable persistent destination; otherwise continue inside the old component before global continuation',
-                   'persistent_destination_efficiency':'free fraction / (1 + actual travel frames / 12)',
-                   'landing_gap_window':'minimum clearance while actually standing at the planned destination',
-                   'goal_execution':'recheck every three frames; finish the chosen destination unless new geometry invalidates it',
-                   'static_departure':'latest feasible start retaining the declared three-frame late-input tolerance; no future births are read',
-                   'goal_validation':'remaining chosen path plus 12 frames at destination; a later threat does not cancel the current action',
+                   'planning_preference':'hold while the current-velocity central forecast has no contact within 60 frames; compare feasible 15/60-frame stops by projected route room and target space throughout residence; no invented uncertainty padding; 120 frames are context',
+                   'persistent_destination_preference':'route length weighted by local projected room plus target-space precision, divided by min(residence,60); space is a primary cost, not a distance tie-break',
+                   'landing_gap_window':'first 15 frames after arrival, cut by the next actually executed relocation; later closure is a separate future action',
+                   'goal_execution':'recheck the full goal every three frames and the next queued ordinary-bullet step every frame; finish the chosen destination unless new geometry invalidates it',
+                   'static_departure':'joint candidate/start/arrival/residence search; compare costs at the selected actual departure, including paths that open after the earliest reaction time; retain three-frame late-input tolerance when available; no future births or scripted accelerations are read',
+                   'goal_validation':'waiting: withdraw a stale plan if updated constant-velocity contact moves later by more than one three-frame observation step; validate remaining path plus 60 frames; moving: plus 15 frames',
                    'reaction_while_moving':'continue the existing chosen route during the 12-frame reaction latency',
                    'defensive_stop':'count only if continuing the old chosen route actually meets a known attack',
-                   'continuation_preference':'fewest new movement/direction segments, then nearby clearance and distance',
+                   'continuation_preference':'actual distance, then direction segments, local clearance and timing',
+                   'route_work':'sum(ds/slow * (2*margin/(instantaneous_transverse_width+2*margin))^2)',
+                   'score_formula':'max_start 100/2 * sum(event_weight for first executed departures in [start,start+120)); also report the independent 60-frame peak; no full-card averaging',
+                   'score_window_frames':120,'reported_peak_windows_frames':[60,120],
+                   'score_event_time':'encounter_first_depart; one confirmed encounter counted once; half-open integer-frame windows',
                    'area_refresh_window_frames':120,'area_grid':.5,
                    'area_geometry':'connected free-component mask; holes and concave boundaries retained',
                    'entry_flow_memory_frames':120,'causal_area_contact_window_frames':12,
@@ -40,18 +51,16 @@ PARAMETERS.update({'continuation_horizon_frames':120,'continuation_beam_size':51
 
 
 def event_weight(event):
-    gap=max(0.,min(float(event['actual_gap']),float(event.get('traversal_gap',event['actual_gap']))))
+    gap=max(0.,float(event['actual_gap']))
     u=max(0.,float(event['U']))
-    move=float(event['arrive'])-float(event['depart'])
-    warning=max(0.,float(event['warning']))
-    available=max(0.,warning-PARAMETERS['reaction_frames']-move)
     delay=max(0.,float(event.get('verified_delay_tolerance',event['delay_tolerance'])))+max(0.,float(event.get('early_tolerance',0)))
     reading=1+min(u/PARAMETERS['reading_span'],3)
     precision=(PARAMETERS['precision_span']/(gap+PARAMETERS['precision_span']))**2
-    time=max((PARAMETERS['reaction_frames']/(available+PARAMETERS['reaction_frames']))**2,
-             (PARAMETERS['timing_error_frames']/(delay+PARAMETERS['timing_error_frames']))**2)
-    # 弹列标签只说明运动规律，不能推出原安全通道仍可用，不据此改变分数。
-    return reading*(1+precision+time)
+    time=(PARAMETERS['timing_error_frames']/(delay+1+PARAMETERS['timing_error_frames']))**2
+    work=float(event.get('verified_route_work_weighted',reading*float(event.get('route_work',0))))
+    # 宽缝内的简单择位可以接近零，不再为每次换位固定加1。
+    # 路程逐帧按可用通道宽度累加；弹速、密度通过实际通道与时机窗口作用。
+    return work+reading*(precision+time)
 
 def combine_encounters(events):
     """同一弹体一次经过不能随3帧规划分段被重复计数；回返后的独立经过保留。"""
@@ -69,6 +78,10 @@ def combine_encounters(events):
     for group in groups:
         members=group['members']
         representative=max(members,key=event_weight).copy()
+        representative['verified_route_work_weighted']=sum(
+            (1+min(max(0.,float(e['U']))/PARAMETERS['reading_span'],3))*float(e.get('route_work',0)) for e in members)
+        representative['encounter_actual_distance']=sum(float(e.get('actual_distance',0)) for e in members)
+        representative['encounter_route_work']=sum(float(e.get('route_work',0)) for e in members)
         representative['encounter_members']=len(members)
         representative['encounter_first_depart']=min(int(e['depart']) for e in members)
         representative['encounter_last_arrive']=max(int(e['arrive']) for e in members)
@@ -81,6 +94,42 @@ def confirmed_encounters(events):
     """区域缩小不计次；必须有实际执行及旧走法遇到真实攻击的证据。"""
     return combine_encounters([e for e in events if int(e['actual_closure'])>=0
                                and int(e['executed']) and int(e['cause_id'])>=0])
+
+
+def encounter_departure(event):
+    return int(event.get('encounter_first_depart',event['depart']))
+
+
+def peak_operations(events,frames,window_frames):
+    """逐帧滑动完整窗口。峰值按负担求最大，另列纯次数峰值，不混用两者。"""
+    assert frames>0 and window_frames>0
+    if frames<window_frames:return None
+    profile=np.zeros(frames);counts=np.zeros(frames,dtype=np.int64)
+    for event in events:
+        tick=encounter_departure(event)
+        assert 0<=tick<frames,'必要操作的实际起步帧不在采样范围内'
+        weight=event_weight(event)
+        assert math.isfinite(weight) and weight>=0,'必要操作负担无效'
+        profile[tick]+=weight;counts[tick]+=1
+    c=np.cumsum(np.r_[0.,profile]);n=np.cumsum(np.r_[0,counts])
+    sums=c[window_frames:]-c[:-window_frames]
+    totals=n[window_frames:]-n[:-window_frames]
+    # 浮点累加误差不能将理论上同分的窗口改成更晚的窗口。
+    maximum=float(sums.max(initial=0.))
+    start=int(np.flatnonzero(np.isclose(sums,maximum,rtol=1e-12,atol=1e-12))[0])
+    end=start+window_frames;indices=[i for i,e in enumerate(events) if start<=encounter_departure(e)<end]
+    total=math.fsum(event_weight(events[i]) for i in indices)
+    seconds=window_frames/60
+    count_start=int(np.argmax(totals));count=int(totals[count_start])
+    return {'window_frames':window_frames,'window_seconds':seconds,
+            'start_frame':start,'end_frame_exclusive':end,
+            'start_seconds':start/60,'end_seconds_exclusive':end/60,
+            'score':100*total/seconds,'weight_sum':total,
+            'necessary_operations':len(indices),'necessary_operations_per_second':len(indices)/seconds,
+            'mean_event_weight':total/len(indices) if indices else None,
+            'encounter_indices':indices,
+            'maximum_count':count,'maximum_count_per_second':count/seconds,
+            'maximum_count_start_frame':count_start,'maximum_count_end_frame_exclusive':count_start+window_frames}
 
 
 def read_region_masks(path):
@@ -115,6 +164,7 @@ def read_card(base,spec,include_events=False):
     key=spec['key'];folder=base/str(spec['level'])/'bossrush/User'
     capture=json.loads((folder/f'{key}.capture.json').read_text())
     result=json.loads((folder/f'{key}.refuge.json').read_text())
+    assert result.get('workload_schema')==1,f'{key}: 缺少逐帧换位负担记录，不能按新公式解释旧采样'
     with (folder/f'{key}.identity.tsv').open() as stream:
         identity_notices=list(csv.DictReader(stream,delimiter='\t'))
     harmless_identity_notices=sum(int(e['physical_contact'])>int(e['physical_reaction']) for e in identity_notices)
@@ -165,7 +215,7 @@ def read_card(base,spec,include_events=False):
     assert capture.get('native_collision_ticks',[])==[int(line.split()[0]) for line in lines[1:] if line.strip()],f'{key}: 接触时刻不一致'
     assert result['position_margin']==PARAMETERS['position_margin'],f'{key}: 混用不同站位容错'
     death_frames=int(np.count_nonzero(states[:,9]));state_hit_frames=int(np.count_nonzero(states[:,10]))
-    valid=result['collision_frames']==native==result['late_notices']==result['margin_violation_frames']==death_frames==state_hit_frames==0
+    valid=result['collision_frames']==native==result['late_notices']==result['margin_violation_frames']==death_frames==state_hit_frames==result.get('illegal_motion_frames',0)==0
     route=np.loadtxt(folder/f'{key}.route.tsv',skiprows=1,ndmin=2)
     commands=np.loadtxt(folder/f'{key}.commands.tsv',skiprows=1,ndmin=2)
     assert len(commands)==len(route)==result['frames'],f'{key}: 指令或位置记录缺帧'
@@ -204,12 +254,12 @@ def read_card(base,spec,include_events=False):
     assert np.all(certified[np.isin(commands[:,1],[6,7])]),f'{key}: 最小移动规划缺证书'
     unclassified=int(np.count_nonzero(moving&~classified))
     score_eligible=valid and unclassified==0 and capture['active']>0
-    profile=np.zeros(result['frames'])
-    for e,w in zip(confirmed,weights):profile[min(len(profile)-1,int(e['depart']))]+=w
-    window=min(600,len(profile))
-    cumulative=np.cumsum(np.r_[0.,profile])
-    sums=(cumulative[window:]-cumulative[:-window])*100*60/window
-    status=('no_active_geometry' if capture['active']==0 else 'valid' if score_eligible else 'movement_classification_pending') if valid else 'policy_failed'
+    peaks={str(window):peak_operations(confirmed,result['frames'],window)
+           for window in PARAMETERS['reported_peak_windows_frames']}
+    primary=peaks[str(PARAMETERS['score_window_frames'])]
+    status=('no_active_geometry' if capture['active']==0 else
+            'insufficient_score_window' if score_eligible and primary is None else
+            'valid' if score_eligible else 'movement_classification_pending') if valid else 'policy_failed'
     row={**spec,'status':status,'seconds':seconds,
          'geometry_route_valid':valid,'score_eligible':score_eligible,
          'unclassified_horizontal_moving_frames':unclassified,
@@ -225,7 +275,8 @@ def read_card(base,spec,include_events=False):
          'unestablished_area_actions':sum(int(e.get('area_horizon',0))==1 for e in confirmed),
          'stream_selections':len(selections),'old_point_contacts':len(contacted),
          'old_point_diagnostic_load':100*sum(event_weight(e) for e in contacted)/seconds,
-         'score_kind':'causal_required_input_rate',
+         'score_kind':'peak_2s_causal_relocation_execution_load',
+         'score_window_frames':PARAMETERS['score_window_frames'],'operation_peaks':peaks,
          'effective_switch_hz':effective_events/seconds,
          'old_component_viability_losses':sum(int(e['region_closure_tick'])>=0 for e in confirmed)
              if any(e['area_diagnostics_collected'] for e in confirmed) else None,
@@ -238,11 +289,14 @@ def read_card(base,spec,include_events=False):
          'margin_violation_frames':result['margin_violation_frames'],'position_margin':result['position_margin'],
          'unconfirmed_moves':len(events)-len(contacted),'switch_hz':len(confirmed)/seconds,
          'following_frames':result['following_frames'],'distance':result['distance'],
+         'confirmed_distance':sum(e['encounter_actual_distance'] for e in confirmed),
+         'route_work_sum':sum(e['encounter_route_work'] for e in confirmed),
          'geometry_hit_frames':result['collision_frames'],'native_hit_frames':native,
-         'late_notices':result['late_notices'],'score':raw if score_eligible else None,
+         'late_notices':result['late_notices'],'score':primary['score'] if score_eligible and primary is not None else None,
          'identity_boundary_notices':len(identity_notices),'identity_notices_without_physical_urgency':harmless_identity_notices,
          'player_death_frames':death_frames,'player_hit_state_frames':state_hit_frames,
-         'observed_action_load':raw,'sustained_10s_p90':float(np.percentile(sums,90)) if valid else None,
+         'observed_action_load':primary['score'] if score_eligible and primary is not None else None,
+         'whole_card_mean_diagnostic_only':raw,
          'event_weight_mean':sum(weights)/effective_events if effective_events else None,
          'event_weight_mean_unweighted':float(np.mean([event_weight(e) for e in confirmed])) if confirmed else None,
          'refuge_width_median':float(np.median([float(e['actual_gap']) for e in confirmed])) if confirmed else None,
@@ -259,12 +313,13 @@ def read_card(base,spec,include_events=False):
 
 
 def report(data,path):
-    rows=data['rows'];valid=[r for r in rows if r['score_eligible']];failed=[r for r in rows if not r['score_eligible']]
+    rows=data['rows'];valid=[r for r in rows if r['score'] is not None];failed=[r for r in rows if r['score'] is None]
     def number(value,digits=2):return '—' if value is None else f'{value:.{digits}f}'
     def name(value):return value.replace('|','\\|')
     def status(row):
         return {'valid':'路线约束通过','policy_failed':'走法未通过',
-                'movement_classification_pending':'移动归类未完成','no_active_geometry':'无有效判定记录'}.get(row['status'],row['status'])
+                'movement_classification_pending':'移动归类未完成','no_active_geometry':'无有效判定记录',
+                'insufficient_score_window':'不足完整2秒窗口'}.get(row['status'],row['status'])
     works={}
     for row in rows:works.setdefault(row['level'],[]).append(row)
     order=[level for level in [30,32,29,33] if level in works]+sorted(set(works)-{29,30,32,33})
@@ -287,27 +342,25 @@ def report(data,path):
         '## 计分与判定','',
         '安全区按真实攻击覆盖更新，可缩小、分裂或恢复。区域其他部分被占而原走法仍安全时，不产生一次避弹。拟合环形轮廓只辅助跟随，不把弹粒之间的真实空隙补成实心墙。面积损失不参与乘分。',
         '必要操作以继续原走法后来确实接触已见真实攻击为证据；原走法包括原地站立和已经选定的移动路线，必要停步也记录。同一弹体一次经过产生的重规划分段合并。环形身份变化与真实攻击分别核对。',
-        '`T = 100 × 必要操作频率 × 平均单次修饰量`；单次修饰量为 `R(1+P+C)`，其中 `R=1+min(U/28,3)`，U 来自自机附近的速度角散布，P 取实际通行宽度，C 取实际反应及提前/延迟窗口。没有发射源散布项或安全区面积乘数。',
-        '规划参数：预测 120 帧、反应 12 帧、每 3 帧重验；低速 2、高速 4.5 游戏坐标/帧。测试宿主为点判定，自机周围八个 ±1 坐标偏移另作操作容错检查；实际原生接触和容错失效分开统计。静态落点在可行出发窗口内尽量保留 3 帧迟按余量，避免固定提前 36 帧移动。',
+        '`T_L = max_t [100/L × Σ d_j]`，只对首次实际起步帧位于 `[t,t+60L)` 的必要操作求和。逐帧滑动完整窗口，分别计算L=1秒、2秒；以2秒峰值作主分数，同时保留1秒峰值。整卡平均不用于评分或排名；不足完整2秒不缩短分母外推。负担峰值窗口与纯次数峰值窗口分别记录，不能混用。',
+        '单次负担保持为 `d_j=R[W+(2/(g+2))²+(3/(δ+4))²]`，`R=1+min(U/28,3)`。U 来自自机附近的速度角散布，g 是到达后15帧的落脚宽度，δ 是可提前及延迟的安全窗口总长。W 是实际路程按每帧横向通道精度累积的负担。只改汇总时间尺度，不重新拟合单次权重；同一弹体一次经过的重规划分段先合并，再按第一次实际起步计一次。',
+        '规划区分15/60/120帧寿命；反应12帧、每3帧重验。15帧承接短停留，60帧承接中程停留，120帧提供后续背景，不为追求120帧安定点而越过近处可用缝。自机八方向速度、斜向量化及边界采用各作品的实际移动参数；源减速效果逐帧传入。测试宿主为点判定，周围八个±1坐标偏移另作操作容错检查。静态落点在可行出发窗口内保留3帧迟按余量。',
         '确认存在原生命中、容错失效、反应不足、死亡/受击状态或未归类移动时，不给本条路线有效分数。普通宽安全区保留；连续跟随单列，不能把每一帧位置变化算作一次新避弹。',
         '完整方法见[安全区方法说明](安全区换位方法与参照分析.md)。面积/可达性旧事件诊断默认未采集，相应统计为 null，不解释为面积没有变化。','',
-        '## 九张参照','',
-        '| 条目 | 必要操作 | 次/秒 | 平均修饰量 | 执行事件 | 分数 | 路线检查 |',
-        '| --- | ---: | ---: | ---: | ---: | ---: | --- |'])
-    keys=[3300003,3000005,3300013,3000021,3300024,3300015,2900043,3300001,2900048]
+        '## 本批条目按2秒峰值排序','',
+        '| 条目 | 1秒峰值分 | 2秒峰值分（主分） | 2秒峰值窗口（秒） | 窗口必要操作 | 窗口次/秒 | 路线检查 |',
+        '| --- | ---: | ---: | --- | ---: | ---: | --- |'])
     selected={r['key']:r for r in rows}
-    for key in keys:
-        if key not in selected:continue
-        r=selected[key]
-        text.append(f"| {name(r['name'])} | {r['confirmed_switches']} | {r['switch_hz']:.3f} | {number(r['event_weight_mean'])} | {r['executed_moves']} | {number(r['score'])} | {status(r)} |")
+    for r in sorted(rows,key=lambda r:(r['score'] is not None,r['score'] or 0),reverse=True):
+        p1,p2=r['operation_peaks']['60'],r['operation_peaks']['120']
+        span=f"{p2['start_seconds']:.3f}–{p2['end_seconds_exclusive']:.3f}" if p2 else '—'
+        text.append(f"| {name(r['name'])} | {number(p1['score'] if p1 and r['score_eligible'] else None)} | {number(r['score'])} | {span} | {p2['necessary_operations'] if p2 else '—'} | {number(p2['necessary_operations_per_second'] if p2 else None,3)} | {status(r)} |")
     if all(k in selected for k in [3000005,3300003]):
         red,nitori=selected[3000005],selected[3300003]
         if red['score'] is not None and nitori['score'] is not None and red['score']<nitori['score']:
             text.extend(['',f"本轮红色幻想乡为 {red['score']:.2f}，荷取一非为 {nitori['score']:.2f}，仍与给定的体感参照不符。该偏差保留在结果中，没有通过调系数改写排序。路线约束通过不表示难度模型通过。"])
     text.extend(['',
-        '![四张参照的实际自机坐标](tools/threat_v2/figures/refuge_reference_timeline.png)','',
-        '![其余五张参照的实际自机坐标](tools/threat_v2/figures/refuge_additional_reference_timeline.png)','',
-        '曲线为实际 x(t)、y(t)。红线为已执行且继续原走法后来会遇险的必要操作，灰线为其他已执行事件；不表示整片安全区关闭。','',
+        '峰值数据保留逐次事件索引及实际起步帧。使用 `plot_refuge_peaks.py --data 本报告JSON --out 输出图路径` 绘制同一版本的滑动评分与峰值区间自机x/y，不能将历史整卡平均轨迹图当成本次峰值图。','',
         '## 未取得有效分数的条目',''])
     if not failed:text.append('本轮全部路线均满足已声明的物理、反应和归类约束。')
     else:
@@ -318,7 +371,7 @@ def report(data,path):
     for level in order:
         group=works[level]
         text.extend(['',f"## {group[0]['work']}",'',
-            '| 键 | 条目 | 秒 | 必要操作/执行事件 | 次/秒 | 跟随帧 | 有效缝宽 | 分数 | 命中/容错/反应 | 状态 |',
+            '| 键 | 条目 | 完整秒数 | 必要操作/执行事件（全程诊断） | 全程次/秒（不评分） | 跟随帧 | 有效缝宽 | 2秒峰值分 | 命中/容错/反应 | 状态 |',
             '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |'])
         for r in group:
             text.append(f"| {r['key']} | {name(r['name'])} | {r['seconds']:.2f} | {r['confirmed_switches']}/{r['executed_moves']} | {r['switch_hz']:.3f} | {r['following_frames']} | {number(r['effective_width_median'])} | {number(r['score'])} | {r['native_hit_frames']}/{r['margin_violation_frames']}/{r['late_notices']} | {status(r)} |")
@@ -340,7 +393,7 @@ def main():
     plan=json.loads((args.run_dir/'plan.json').read_text())
     expected_keys=[r['key'] for r in plan['cards']]
     assert len(set(expected_keys))==len(expected_keys),'运行清单中条目重复'
-    references={3300003,3000005,3300013,3000021,3300024,3300015,2900043,3300001,2900048}
+    references={3300003,3000005,3300013,3000021,3300024,3300015,2900043,3300001,2900048,2900080,3200062}
     rows=[read_card(args.run_dir,r,r['key'] in references) for r in plan['cards']]
     assert all(r['capture_fingerprint']==plan['fingerprint'] for r in rows),'同一报告混入不同源码采样'
     missing=sorted(set(expected_keys)-{r['key'] for r in rows});assert not missing,missing
@@ -355,12 +408,12 @@ def main():
         for row in rows:
             if row['key'] in keys:row['execution_batch']='complete-native-validation';row['source_run']=imported['source_run']
     assert plan['position_margin']==PARAMETERS['position_margin']
-    data={'method':'causal_required_input_rate','parameters':PARAMETERS,'score_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'expected':len(plan['cards']),
+    data={'method':'peak_2s_causal_relocation_execution_load','parameters':PARAMETERS,'score_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'expected':len(plan['cards']),
           'expected_keys':expected_keys,'completed_keys':[r['key'] for r in rows],'missing_keys':missing,'duplicate_keys':[],
           'seed_base':plan['seed_base'],'diagnostic':plan.get('diagnostic',False),'validation':plan.get('validation'),
           'coverage_verified':True,'native_geometry_agreement_verified':True,'headless_verified':True,
           'all_routes_valid':all(r['score_eligible'] for r in rows),'difficulty_acceptance_passed':False,
-          'data_path':str(args.out.resolve().relative_to(HERE.parents[1])),
+          'data_path':str(args.out.resolve()),
           'completed':len(rows),'run_dir':str(args.run_dir.resolve()),'fingerprint':plan['fingerprint'],
           'batch_size':plan.get('batch_size',0),'runner_sha256':plan.get('runner_sha256'),
           'execution_attempts':plan.get('execution_attempts',[]),'resumed_current_run':plan.get('resumed_current_run',False),

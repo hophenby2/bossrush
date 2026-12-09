@@ -133,7 +133,7 @@ def main():
     parser.add_argument('--show-window',action='store_true',help='仅人工调试时显示窗口；默认原生无窗口运行')
     parser.add_argument('--position-margin',type=float,default=1.,help='规划时同时检验八个站位偏移，实际碰撞框不变')
     parser.add_argument('--seed-base',type=int,default=20260916)
-    parser.add_argument('--start-area',default='0,-176',help='从实际起点步行前往的粗粒度初始区域x,y；不修改出生点')
+    parser.add_argument('--start-area',default='0,-208',help='从实际起点步行前往的粗粒度初始区域x,y；不修改出生点')
     parser.add_argument('--target-policy',choices=['nearest','reserve'],default='reserve',help='同档寿命候选按最近距离或持久通道宽度择位')
     parser.add_argument('--batch-size',type=int,default=0,help='每个独立进程的条目上限；0表示每作品一个进程')
     parser.add_argument('--adopt-native-run',action='append',type=Path,help='纳入同版、同种子、完整结束且判定一致的专项观测；保留源文件哈希')
@@ -171,7 +171,11 @@ def main():
         rows = discover(folder, fingerprint,scope)
     previous_path=folder/'plan.json';previous=json.loads(previous_path.read_text()) if previous_path.exists() else None
     adopt_paths=args.adopt_native_run or [Path(p['source_run']) for p in (previous or {}).get('adopted_runs',[])]
-    assert not (args.keys and adopt_paths),'纳入专项必须先从实际完整目录核对条目'
+    if args.keys and adopt_paths:
+        # 专项合并同样先查实际目录，不能只相信历史清单中的名称/序号。
+        actual=discover(folder,fingerprint,sorted({r['level'] for r in rows}))
+        rows=[r for r in actual if r['key'] in keys]
+        assert {r['key'] for r in rows}==keys,'当前运行包缺少指定样例'
     adopted=[adopt_complete_run(p,folder,{r['key']:r for r in rows},fingerprint,args.seed_base,args.position_margin,start_area,args.target_policy) for p in adopt_paths]
     imported_keys=[c['key'] for run in adopted for c in run['cards']]
     assert len(imported_keys)==len(set(imported_keys)),'同一条目来自多个专项'

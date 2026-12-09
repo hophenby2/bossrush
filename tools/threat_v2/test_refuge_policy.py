@@ -26,6 +26,7 @@ class PolicyTests(unittest.TestCase):
         cls.lib.refuge_protect.argtypes = [ctypes.c_double]
         cls.lib.refuge_laser_hint.argtypes=[ctypes.c_int]+[ctypes.c_double]*9+[ctypes.c_int]*2
         cls.lib.refuge_phase_laser_hint.argtypes=[ctypes.c_int]+[ctypes.c_double]*10
+        cls.lib.refuge_motion_sample.argtypes=[ctypes.c_int]+[ctypes.c_double]*3+[ctypes.c_uint,ctypes.POINTER(ctypes.c_double)]
 
     def simulate(self, field, frames=360, hints=None, protection=None,lasers=None,phase_lasers=None,base_hints=None):
         self.lib.refuge_reset(33)
@@ -65,11 +66,36 @@ class PolicyTests(unittest.TestCase):
         route = np.array(route)
         self.assertTrue(np.all(np.linalg.norm(np.diff(route, axis=0), axis=1) <= 4.5 + 1e-5))
         self.assertEqual(result['collision_frames'], 0)
+        self.assertEqual(result['illegal_motion_frames'], 0)
         return result, route
 
     @staticmethod
     def box(id, x, y, vx, vy):
         return [0,id,0,2,x,y,2,10000,0,1,0,1,0,0,vx,vy,1,0,x,y]
+
+    def test_waiting_plan_is_cancelled_when_observed_bullet_stops_short(self):
+        # 最初匀速预测会触及自机，反应等待结束前实际已停在远处。
+        # 应根据新速度0撤掉待执行动作，不能照旧警报时刻移动。
+        def field(t):
+            y=-60-6*min(t,8)
+            return [[0,1,0,0,0,y,3,3,0,1,0,1,0,0,0,-6 if t<8 else 0,1,0,0,y]]
+        result,route=self.simulate(field,frames=100)
+        np.testing.assert_array_equal(route,np.tile([0,-176],(100,1)))
+        self.assertEqual(result['late_notices'],0)
+        self.assertFalse(any(int(e['executed']) for e in result['events_rows']))
+
+    def test_a_route_that_opens_after_reaction_wait_is_not_discarded(self):
+        # 左侧弹墙先经过，随后留下宽区；不能仅因第12帧不能穿过就改钻右侧窄缝。
+        def field(t):
+            return [[0,1,0,0,0,-80-2*t,3,3,0,1,0,1,0,0,0,-2,1,0,0,0],
+                    [0,2,0,2,-8,-156-2*t,2,30,0,1,0,1,0,0,0,-2,1,0,0,0],
+                    [0,3,0,2,16,-176,8,10000,0,1,0,1,0,0,0,0,1,0,0,0]]
+        result,route=self.simulate(field,frames=120)
+        self.assertEqual(result['late_notices'],0)
+        self.assertEqual(result['margin_violation_frames'],0)
+        self.assertLess(route[-1,0],-8)
+        self.assertLessEqual(np.max(np.abs(route[:,1]+176)),2)
+        self.assertTrue(np.all(route[:25,0]>-6))
 
     def test_rotating_laser_respects_warmup_and_expiry(self):
         import math
@@ -100,10 +126,37 @@ class PolicyTests(unittest.TestCase):
         with patch.dict(os.environ,{'BOSSRUSH_REFUGE_AREA_X':'168','BOSSRUSH_REFUGE_AREA_Y':'-176'}):
             result,route=self.simulate(lambda t:[],frames=90)
         self.assertTrue(np.all(route[0]==[0,-176]))
-        self.assertTrue(np.all(route[-1]==[168,-176]))
+        # 168不保证可由原版固定速度的整数帧精确到达；不能靠末帧任意减速凑数。
+        self.assertLessEqual(np.linalg.norm(route[-1]-[168,-176]),1)
         self.assertEqual(result['setup_complete'],1)
         self.assertGreater(result['setup_frames'],168/4.5)
         self.assertEqual(result['events'],0)
+
+    def test_original_input_speeds_and_bounds(self):
+        sample=self.lib.refuge_motion_sample;out=(ctypes.c_double*2)()
+        for level,slow,fast,top in [(29,2,4,208),(30,2,4,208),(32,1.6,4,208),(33,2,4.5,192)]:
+            sample(level,1,0,-176,128|4,out)
+            self.assertAlmostEqual(out[0],slow,places=4)
+            sample(level,1,0,-176,128,out)
+            self.assertAlmostEqual(out[0],fast,places=4)
+            sample(level,.5,0,-176,128|4,out)
+            self.assertAlmostEqual(out[0],slow/2,places=4)
+            sample(level,1,184,top,16|128,out)
+            np.testing.assert_allclose(out,[184,top],atol=1e-5)
+        sample(33,1,0,-176,16|128|4,out)
+        np.testing.assert_allclose(out,[1.41,-174.59],atol=1e-8)
+
+    def test_distant_space_does_not_override_an_adjacent_persistent_stop(self):
+        def field(t):
+            return [self.box(1,-16,0,0,0),self.box(2,48,0,0,0),
+                    [0,3,0,0,0,-80-2*t,3,3,0,1,0,1,0,0,0,-2,1,0,0,0]]
+        result,route=self.simulate(field,frames=180)
+        # 大小参与择位后可以在当前通道内居中；8像素是旧最近点偏好，
+        # 不是物理限制。真正要防的是为远处空区越过两面墙或无故向上逃。
+        self.assertGreaterEqual(route[:,0].min(),-13)
+        self.assertLessEqual(route[:,0].max(),45)
+        self.assertLessEqual(np.abs(route[:,1]+176).max(),4)
+        self.assertEqual(result['events'],1)
 
     def test_initial_area_does_not_force_a_path_through_active_fire(self):
         with patch.dict(os.environ,{'BOSSRUSH_REFUGE_AREA_X':'168','BOSSRUSH_REFUGE_AREA_Y':'-176'}):
@@ -120,6 +173,20 @@ class PolicyTests(unittest.TestCase):
         self.assertLess(route[-1,0],46)
         self.assertLessEqual(np.abs(route[:,1]+176).max(),4)
         self.assertEqual(result['margin_violation_frames'],0)
+
+    def test_a_nearby_crack_does_not_hide_the_reachable_wide_opening(self):
+        # 同一向下移动的弹墙：x=0..4只有一条细缝，x=20..52是宽通道。
+        # 单纯最短路会移到x=2；当前必须比较整条路线及停留段的操作空间。
+        def field(t):
+            y=-60-2*t
+            return [[0,i,0,2,x,y,a,2,0,1,0,1,0,0,0,-2,1,0,x,y]
+                    for i,x,a in [(1,-100,100),(2,12,8),(3,136,84)]]
+        result,route=self.simulate(field,frames=160)
+        self.assertEqual(result['margin_violation_frames'],0)
+        self.assertEqual(result['late_notices'],0)
+        self.assertGreater(route[80,0],20)
+        self.assertLess(route[80,0],52)
+        self.assertLess(np.linalg.norm(route[-1]-[0,-176]),60)
 
     def test_nearby_two_dimensional_fire_affects_equal_width_corridors(self):
         def field(t):
@@ -153,11 +220,28 @@ class PolicyTests(unittest.TestCase):
         result,route=self.simulate(field,frames=120)
         e=result['events_rows'][0]
         self.assertGreaterEqual(int(e['depart']),12)
-        self.assertLess(int(e['reaction_wait']),12)
+        # 60帧档可在首帧就形成计划；反应12帧包含在等待里，不能在实际起步时重算。
+        self.assertLess(int(e['depart']),45)
         self.assertTrue(np.all(route[:12]==[0,-176]))
 
-    def test_birth_deceleration_predicts_actual_arrival(self):
-        # 已安装DECEL：当前9.5，后续每帧减0.3125，16次后保持4.5。
+    def test_hidden_start_time_cannot_anticipate_an_unannounced_wakeup(self):
+        # 第12帧无预警启动，距接触不足12帧。未知倒计时不能被偷读，
+        # 应如实记录反应不足，不能用隐藏状态豁免。
+        def field(t):
+            age=max(0,t-11);v=-2 if age else 0
+            return [[0,1,0,0,0,-154-2*age,3,3,0,1,0,1,0,0,0,v,1,0,0,-154-2*age]]
+        def installed(t):
+            if t<12:return (1,0,0,0,-2,1,0,0,0,12-t)
+            return (1,0,-2,0,0,30,0,0,-1,1)
+        result,route=self.simulate(field,frames=70,base_hints=installed)
+        plain,plain_route=self.simulate(field,frames=70)
+        np.testing.assert_array_equal(route,plain_route)
+        self.assertEqual(result['events_rows'],plain['events_rows'])
+        self.assertGreater(result['late_notices'],0)
+        self.assertTrue(np.all(route[:12]==[0,-176]))
+
+    def test_hidden_deceleration_does_not_change_the_observed_velocity_plan(self):
+        # 减速只能在发生后被观测；不再要求事前精确到1帧的到达时间。
         def state(t):
             n=min(t,16)
             distance=9.5*t-.3125*(n*t-n*(n-1)/2)
@@ -165,11 +249,13 @@ class PolicyTests(unittest.TestCase):
         def field(t):
             y,v=state(t)
             return [[0,1,0,0,0,y,3,3,0,1,0,1,0,0,0,-v,1,0,0,y]]
-        result,_=self.simulate(field,frames=120,
+        result,route=self.simulate(field,frames=120,
             hints=lambda t:(1,0,.3125,max(0,16-t),-1,0,-state(t)[1]))
+        plain,plain_route=self.simulate(field,frames=120)
+        np.testing.assert_array_equal(route,plain_route)
+        self.assertEqual(result['events_rows'],plain['events_rows'])
         contacts=[e for e in result['events_rows'] if int(e['actual_closure'])>=0]
         self.assertTrue(contacts)
-        self.assertLessEqual(abs(int(contacts[0]['deadline'])-int(contacts[0]['actual_closure'])),1)
         self.assertEqual(result['late_notices'],0)
 
     def test_birth_last_half_step_is_not_a_future_velocity(self):
@@ -190,13 +276,16 @@ class PolicyTests(unittest.TestCase):
         def hint(t):
             y,physical,spawn,speed,age=states[t]
             return (1,0,-9.8125 if spawn else -speed,0,.3125,max(0,17-age),spawn,0,-2.25,spawn if spawn else 1)
-        result,_=self.simulate(field,frames=120,base_hints=hint)
+        result,route=self.simulate(field,frames=120,base_hints=hint)
+        plain,plain_route=self.simulate(field,frames=120)
+        np.testing.assert_array_equal(route,plain_route)
+        self.assertEqual(result['events_rows'],plain['events_rows'])
         contacts=[e for e in result['events_rows'] if int(e['actual_closure'])>=0]
         self.assertTrue(contacts)
-        self.assertLessEqual(abs(int(contacts[0]['deadline'])-int(contacts[0]['actual_closure'])),1)
-        self.assertEqual(result['late_notices'],0)
+        # 半速突然切全速不可事先读取；反应不足与无隐藏参数运行一致。
+        self.assertEqual(result['late_notices'],plain['late_notices'])
 
-    def test_already_recorded_acceleration_after_wait_is_predicted(self):
+    def test_observed_speed_change_replans_without_hidden_acceleration(self):
         def state(t):
             n=min(120,max(0,t-44))
             y=-140-.001*t-.02*(n*(n+1)/2+max(0,t-164)*120)
@@ -207,10 +296,14 @@ class PolicyTests(unittest.TestCase):
         def hint(t):
             y,v,n=state(t)
             return (1,0,-v,0,-.02,120-n,0,0,0,max(1,45-t))
-        result,_=self.simulate(field,frames=240,base_hints=hint)
+        result,route=self.simulate(field,frames=240,base_hints=hint)
+        plain,plain_route=self.simulate(field,frames=240)
+        np.testing.assert_array_equal(route,plain_route)
+        self.assertEqual(result['events_rows'],plain['events_rows'])
         contacts=[e for e in result['events_rows'] if int(e['actual_closure'])>=0]
         self.assertTrue(contacts)
-        self.assertLessEqual(abs(int(contacts[0]['deadline'])-int(contacts[0]['actual_closure'])),1)
+        # 不能预知45帧后的变速，也不要求匀速预测精确命中真实加速轨迹的接触帧。
+        self.assertGreaterEqual(int(contacts[0]['decision']),45)
         self.assertEqual(result['late_notices'],0)
 
     def test_newly_visible_threat_cannot_skip_reaction_delay(self):
@@ -244,6 +337,17 @@ class PolicyTests(unittest.TestCase):
         self.assertGreaterEqual(int(confirmed[0]['early_tolerance']),20)
         # 选择晚出发不能把本来可提前完成的简单动作伪装成零帧操作窗口。
 
+    def test_an_isolated_straight_bullet_does_not_cause_a_long_diagonal_detour(self):
+        for x,y,vx,vy in [(0,-80,0,-2),(-96,-176,2,0)]:
+            def field(t):
+                return [[0,1,0,0,x+vx*t,y+vy*t,3,3,0,1,0,1,0,0,vx,vy,1,0,x,y]]
+            result,route=self.simulate(field,frames=150)
+            travel=np.linalg.norm(np.diff(route,axis=0),axis=1).sum()
+            self.assertLess(travel,24)
+            displacement=route[-1]-[0,-176]
+            self.assertLessEqual(abs(displacement @ np.array([vx,vy])/2),1)
+            self.assertEqual(result['late_notices'],0)
+
     def test_unreachable_cluster_has_no_effect(self):
         result, route = self.simulate(lambda t: [[0,1,0,0,170,100-t,3,3,0,1,0,1,0,0,0,-1,1,0,170,100-t]])
         self.assertEqual(result['events'], 0)
@@ -256,7 +360,11 @@ class PolicyTests(unittest.TestCase):
         moving=np.flatnonzero(np.linalg.norm(np.diff(route,axis=0),axis=1)>.01)
         settled=int(moving[-1])+1
         closest=min(np.hypot(x,y-(-80-2*t))-3 for t in range(settled,180))
-        self.assertGreaterEqual(closest,7.9)
+        # 操作容错统一为1；旧测试要求走到8坐标的“舒适”距离，反而
+        # 强迫程序进入安全缝后继续走。这里核对真实容错与经过后的缝宽记录。
+        self.assertGreaterEqual(closest,1.-1e-5)
+        self.assertEqual(result['margin_violation_frames'],0)
+        self.assertLess(float(result['events_rows'][-1]['actual_gap']),64)
         self.assertEqual(result['late_notices'],0)
 
     def test_serial_parallel_column_is_selection_not_repeated_intrusion(self):
@@ -267,6 +375,18 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(len(rows),1)
         self.assertEqual(int(rows[0]['stream_selection']),1)
         self.assertEqual(int(rows[0]['intruder_contacts']),0)
+
+    def test_uncertainty_alone_does_not_turn_parallel_bullets_into_a_solid_wall(self):
+        # x=5 的弹列从自机旁平行通过，半径2，±1操作容错始终安全。
+        # 一度方向误差带可能覆盖自机；它只能降低候选空间置信度，不能
+        # 因此凭空产生一次必须换位，更不能把自机逼向发弹源。
+        def field(t):
+            return [[0,i+1,0,0,5,20-2*(t-i*8),2,2,0,1,0,1,0,0,0,-2,1,0,5,20]
+                    for i in range(40) if i*8<=t<i*8+130]
+        result,route=self.simulate(field,frames=360)
+        np.testing.assert_array_equal(route,np.tile([0,-176],(360,1)))
+        self.assertEqual(result['late_notices'],0)
+        self.assertFalse(any(int(e['executed']) for e in result['events_rows']))
 
     def test_crossing_intruder_is_not_hidden_behind_parallel_column(self):
         def field(t):
@@ -411,7 +531,7 @@ class PolicyTests(unittest.TestCase):
             self.assertEqual(self.lib.refuge_hit(ptr,-radius,-176),1)
             self.assertEqual(self.lib.refuge_hit(ptr,-radius-.5,-176),0)
 
-    def test_known_acceleration_is_not_extrapolated_as_constant_speed(self):
+    def test_accelerating_bullet_replans_from_updated_observations(self):
         def field(t):
             n=min(t,120);y=-100-.01*(n*(n+1)/2+(t-n)*n);vy=-.01*n
             return [[0,1,0,2,0,y,3,3,0,1,0,1,0,0,0,vy,1,0,0,y]]
@@ -437,7 +557,7 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(int(events[0]['actual_closure']),60)
         self.assertEqual(int(events[0]['warning']),60)
 
-    def test_reading_includes_known_accelerating_bullets_starting_at_rest(self):
+    def test_reading_includes_observed_bullets_that_started_at_rest(self):
         starts=[(-8,-160),(0,-158),(8,-160)]
         accelerations=[(-x/210,(-176-y)/210) for x,y in starts]
         def field(t):

@@ -35,7 +35,7 @@ def main():
             events=list(csv.DictReader(stream,delimiter='\t'))
         ax.plot(route[:,0]/60,route[:,1],label='自机 x',color='#286482',lw=1.25)
         ax.plot(route[:,0]/60,route[:,2],label='自机 y',color='#686868',lw=1.25)
-        confirmed_departures={int(e['depart']) for e in row['encounters']}
+        confirmed_departures={int(e.get('encounter_first_depart',e['depart'])) for e in row['encounters']}
         for event in events:
             if not int(event['executed']):continue
             confirmed=int(event['depart']) in confirmed_departures
@@ -44,8 +44,13 @@ def main():
         ax.set_xlim(0,row['seconds']);ax.set_ylabel('游戏坐标')
         ax.grid(alpha=.16)
         status='路线通过' if row['status']=='valid' else f"策略未解：接触{row['native_hit_frames']}帧，紧急反应{row['late_notices']}次"
-        ax.set_title(f"{row['name']}  ·  必要操作 {row['confirmed_switches']} 次 / {row['seconds']:.2f} 秒"
-                     f" = {row['switch_hz']:.3f} 次/秒  ·  {status}",loc='left',fontsize=11)
+        peak=row.get('operation_peaks',{}).get('120')
+        if peak is not None:
+            ax.axvspan(peak['start_seconds'],peak['end_seconds_exclusive'],color='#E8AE40',alpha=.3)
+            title=(f"{row['name']}  ·  最高2秒内必要操作 {peak['necessary_operations']} 次"
+                   f"（{peak['necessary_operations_per_second']:.2f}次/秒） · 分数 {peak['score']:.2f} · {status}")
+        else:title=f"{row['name']}  · 全程操作 {row['confirmed_switches']} 次（历史诊断，不作峰值评分） · {status}"
+        ax.set_title(title,loc='left',fontsize=11)
     axes[0].legend(loc='upper right',ncol=2)
     axes[-1].set_xlabel('从卡片 init 起的宿主时间（秒，60 帧/秒）')
     fig.suptitle('实际自机走位与必要操作\n红线：继续原走法后来会遇险；灰线：其他已执行事件。标记不表示整片安全区关闭。',fontsize=15)
