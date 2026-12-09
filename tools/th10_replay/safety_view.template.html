@@ -1,0 +1,131 @@
+<div id="native-safety-horizons">
+  <h2>原版录像：安全区与换位难度</h2>
+  <div class="viz-controls">
+    <label class="form-label">弹幕<select class="form-select" data-card><option value="nitori">荷取关底一非</option><option value="musou">无双风神</option></select></label>
+    <label class="form-label">后续弹场<select class="form-select" data-scope><option value="known">仅本帧已生成的物体</option><option value="all">录像中实际出现的全部物体</option></select></label>
+    <label class="form-label">换位起点<select class="form-select" data-event></select></label>
+  </div>
+  <div class="viz-controls"><button class="btn" data-back>−1帧</button><button class="btn" data-play>播放</button><button class="btn" data-next>＋1帧</button><span class="tabular-nums" data-time></span></div>
+  <input class="form-range" type="range" min="0" max="537" step="1" value="135" aria-label="录像帧" data-frame>
+  <div class="ns-panels"><div><h3>原贴图弹体与实录路线</h3><canvas data-world role="img" aria-label="原版逐帧弹场和自机后续路线"></canvas></div><div><h3>自机周围：固定站位首次接触时间</h3><canvas data-local role="img" aria-label="15、60、120帧危险区及自机位置"></canvas></div></div>
+  <div class="viz-row ns-legend"><span data-band="0">■ ≤15帧</span><span data-band="1">■ 16～60帧</span><span data-band="2">■ 61～120帧</span><span>填色：站在该点不动</span><span data-route>— 实录后60帧移动</span></div>
+  <div class="tabular-nums" data-status aria-live="polite"></div>
+  <div class="table-responsive"><table class="table table-sm"><tbody data-metrics></tbody></table></div>
+  <div class="text-small text-muted">原版实录事后弹场｜自机判定半宽1｜安全图网格0.5｜无填色：本观察窗未接触｜激光显示判定框｜位置、时机容错以实录弹场为条件</div>
+</div>
+<style>
+#native-safety-horizons{display:flex;flex-direction:column;gap:calc(var(--font-size-base)*.75);color:var(--foreground)}
+#native-safety-horizons .ns-panels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(var(--font-size-base)*1)}
+#native-safety-horizons canvas{display:block;width:100%}
+#native-safety-horizons .ns-legend{gap:calc(var(--font-size-base)*.75)}
+#native-safety-horizons td:first-child{width:35%}
+@media(max-width:560px){#native-safety-horizons .ns-panels{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>
+(async()=>{
+const root=document.getElementById('native-safety-horizons');
+const q=s=>root.querySelector(s), $={card:q('[data-card]'),scope:q('[data-scope]'),event:q('[data-event]'),frame:q('[data-frame]'),world:q('[data-world]'),local:q('[data-local]'),status:q('[data-status]'),time:q('[data-time]'),metrics:q('[data-metrics]'),play:q('[data-play]')};
+const raw=Uint8Array.from(atob('__PACKED_DATA__'),c=>c.charCodeAt(0));
+const stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'));
+const chunks=[];let total=0;for await(const chunk of stream){chunks.push(chunk);total+=chunk.length;}
+const bytes=new Uint8Array(total);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length;}
+const data=JSON.parse(new TextDecoder().decode(bytes)),images={};
+await Promise.all(Object.entries(data.assets).map(async([key,a])=>{const img=new Image();img.src=a[3];await img.decode();images[key]=img;}));
+const cache={};let card,tick=982,playing=false,timer=null;
+const colorProbe=document.createElement('span');colorProbe.hidden=true;root.append(colorProbe);
+const pi=Math.PI,limit=(x,a,b)=>Math.max(a,Math.min(b,x));
+function unpack(c){
+ if(cache[c.name])return cache[c.name];
+ const frames=Array.from({length:c.trace.length},()=>new Map());
+ for(const track of c.tracks){const meta=track.slice(0,4);
+  for(const s of track[4]){const curve=s.length===24,n=7,first=s[0],last=curve?s[2]:s[1];
+   for(let t=first;t<=last;t++){const u=last===first?0:(t-first)/(last-first);let v=[];
+    for(let k=0;k<n;k++){if(curve){const mid=(s[1]-first)/(last-first),a=s[3+k],b=s[3+n+k],z=s[3+2*n+k];const bend=(b-a-(z-a)*mid)/(mid*(mid-1));v.push(a+(z-a)*u+bend*u*(u-1));}
+     else{v.push(s[2+k]+(s[2+n+k]-s[2+k])*u);}}
+    frames[t].set(meta[0],[...meta,...v.map((x,i)=>x/data.quant/(i>=5?10:1))]);
+   }
+  }
+ }
+ return cache[c.name]=frames.map(f=>Array.from(f.values()));
+}
+let frames=[];
+function color(name){colorProbe.style.color=`var(${name})`;return getComputedStyle(colorProbe).color;}
+function colors(){return {bg:color('--background'),fg:color('--foreground'),muted:color('--muted'),border:color('--border'),secondary:color('--muted-foreground'),route:color('--viz-series-1')||color('--blue'),risk:[color('--red'),color('--orange'),color('--yellow')]};}
+function val(x,n=2){return typeof x==='number'?x.toFixed(n):'—';}
+function ttText(v,t){const left=card.trace.length-1-t;return v===null?(left<120?`剩余${left}帧未接触`:'＞120帧'):`${v}帧`;}
+function persist(){if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{card:$.card.value,frame:tick,field:$.scope.value},privateContent:null}).catch(()=>{});}
+function selectedEvent(){return card.analysis.runs.find(r=>r.end>=tick)||card.analysis.runs.at(-1);}
+function eventOptions(){ $.event.replaceChildren();card.analysis.runs.forEach((r,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`T${r.start}～${r.end} · ${val(r.distance,1)}坐标单位`;$.event.append(o);});}
+function setCard(name,t){$.card.value=name;card=data.cards[name];frames=unpack(card);tick=limit(t,0,card.trace.length-1);$.frame.max=card.trace.length-1;eventOptions();render();}
+function canvasSetup(canvas,aspect){const width=canvas.clientWidth||350,height=width/aspect,dpr=Math.min(2,window.devicePixelRatio||1);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);canvas.style.height=`${height}px`;const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);return [ctx,width,height];}
+function projection(ctx,w,h,bounds,C){const pad={l:42,r:12,t:16,b:32},pw=w-pad.l-pad.r,ph=h-pad.t-pad.b,s=Math.min(pw/(bounds[1]-bounds[0]),ph/(bounds[3]-bounds[2]));
+ const ox=pad.l+(pw-s*(bounds[1]-bounds[0]))/2,oy=pad.t+(ph-s*(bounds[3]-bounds[2]))/2;
+ const x=v=>ox+(v-bounds[0])*s,y=v=>oy+(bounds[3]-v)*s;
+ ctx.fillStyle=C.muted;ctx.fillRect(x(bounds[0]),y(bounds[3]),s*(bounds[1]-bounds[0]),s*(bounds[3]-bounds[2]));
+ return {s,x,y,ox,oy,bounds};}
+function axes(ctx,P,C,local){const [xmin,xmax,ymin,ymax]=P.bounds,dx=local?24:96,dy=local?24:112;
+ ctx.font=getComputedStyle(root).font;ctx.fillStyle=C.secondary;ctx.strokeStyle=C.border;ctx.lineWidth=.6;
+ for(let v=Math.ceil(xmin/dx)*dx;v<=xmax;v+=dx){ctx.beginPath();ctx.moveTo(P.x(v),P.y(ymin));ctx.lineTo(P.x(v),P.y(ymax));ctx.stroke();ctx.textAlign='center';ctx.fillText(String(v),P.x(v),P.y(ymin)+19);}
+ for(let v=Math.ceil(ymin/dy)*dy;v<=ymax;v+=dy){ctx.beginPath();ctx.moveTo(P.x(xmin),P.y(v));ctx.lineTo(P.x(xmax),P.y(v));ctx.stroke();ctx.textAlign='right';ctx.fillText(String(v),P.x(xmin)-6,P.y(v)+4);}
+ ctx.fillStyle=C.fg;ctx.textAlign='right';ctx.fillText('x',P.x(xmax),P.y(ymin)+29);ctx.textAlign='left';ctx.fillText('y ↑',P.x(xmin),P.y(ymax)-4);
+}
+function boardBounds(ctx,P,C){const [xmin,xmax,ymin,ymax]=P.bounds;ctx.save();ctx.globalAlpha=.7;ctx.fillStyle=C.bg;
+ const fill=(a,b,c,d)=>{if(b>a&&d>c)ctx.fillRect(P.x(a),P.y(d),(b-a)*P.s,(d-c)*P.s);};
+ fill(xmin,Math.min(xmax,-184),ymin,ymax);fill(Math.max(xmin,184),xmax,ymin,ymax);
+ fill(Math.max(xmin,-184),Math.min(xmax,184),ymin,Math.min(ymax,-208));fill(Math.max(xmin,-184),Math.min(xmax,184),Math.max(ymin,192),ymax);
+ ctx.restore();ctx.strokeStyle=C.secondary;ctx.lineWidth=.7;ctx.beginPath();
+ for(const x of [-184,184])if(x>=xmin&&x<=xmax){ctx.moveTo(P.x(x),P.y(Math.max(ymin,-208)));ctx.lineTo(P.x(x),P.y(Math.min(ymax,192)));}
+ for(const y of [-208,192])if(y>=ymin&&y<=ymax){ctx.moveTo(P.x(Math.max(xmin,-184)),P.y(y));ctx.lineTo(P.x(Math.min(xmax,184)),P.y(y));}ctx.stroke();
+}
+function riskMap(P,C){const n=193,step=.5,p=card.trace[tick],x0=p[0]-48,y0=p[1]-48,grid=new Uint8Array(n*n);grid.fill(255);
+ const known=$.scope.value==='known'?new Set(card.presence.filter(p=>p[1]<=tick&&p[2]>=tick).map(p=>p[0])):null;
+ const available=Math.min(120,card.trace.length-1-tick);
+ for(let d=0;d<=available;d++)for(const r of frames[tick+d]){
+  if(!r[3]||(known&&!known.has(r[0])))continue;
+  const a=r[6]*pi/180,c=Math.cos(a),s=Math.sin(a),hx=r[7]+1,hy=r[8]+1,bx=Math.abs(c)*hx+Math.abs(s)*hy,by=Math.abs(s)*hx+Math.abs(c)*hy;
+  const xa=Math.max(0,Math.ceil((r[4]-bx-x0)/step)),xb=Math.min(n-1,Math.floor((r[4]+bx-x0)/step)),ya=Math.max(0,Math.ceil((r[5]-by-y0)/step)),yb=Math.min(n-1,Math.floor((r[5]+by-y0)/step));
+  for(let yy=ya;yy<=yb;yy++)for(let xx=xa;xx<=xb;xx++){const k=yy*n+xx;if(grid[k]!==255)continue;const dx=x0+xx*step-r[4],dy=y0+yy*step-r[5];if(Math.abs(dx*c+dy*s)<=hx&&Math.abs(-dx*s+dy*c)<=hy)grid[k]=d;}
+ }
+ const canvas=document.createElement('canvas');canvas.width=n;canvas.height=n;const cc=canvas.getContext('2d');
+ const pixelColor=c=>{cc.fillStyle=c;cc.fillRect(0,0,1,1);return cc.getImageData(0,0,1,1).data;};const rgb=C.risk.map(pixelColor),im=cc.createImageData(n,n);
+ for(let yy=0;yy<n;yy++)for(let xx=0;xx<n;xx++){const k=yy*n+xx,d=grid[k],wx=x0+xx*step,wy=y0+yy*step;if(d===255||wx<-184||wx>184||wy<-208||wy>192)continue;
+  const b=d<=15?0:d<=60?1:2,j=((n-1-yy)*n+xx)*4;im.data[j]=rgb[b][0];im.data[j+1]=rgb[b][1];im.data[j+2]=rgb[b][2];im.data[j+3]=b===0?118:b===1?85:60;
+ }
+ cc.putImageData(im,0,0);return {canvas,grid,x0,y0,step,n,available};
+}
+function drawBodies(ctx,P,C){ctx.save();ctx.imageSmoothingEnabled=true;ctx.beginPath();ctx.rect(P.x(P.bounds[0]),P.y(P.bounds[3]),(P.bounds[1]-P.bounds[0])*P.s,(P.bounds[3]-P.bounds[2])*P.s);ctx.clip();
+ for(const r of frames[tick]){if(r[1]===2)continue;
+  if(r[1]===1){if(!r[3])continue;ctx.save();ctx.translate(P.x(r[4]),P.y(r[5]));ctx.rotate(-r[6]*pi/180);ctx.strokeStyle=C.secondary;ctx.globalAlpha=.6;ctx.lineWidth=1;ctx.strokeRect(-r[7]*P.s,-r[8]*P.s,2*r[7]*P.s,2*r[8]*P.s);ctx.restore();continue;}
+  const asset=data.assets[r[2]],img=images[r[2]];if(!asset||!img)continue;
+  const radius=Math.max(asset[0],asset[1]);if(r[4]+radius<P.bounds[0]||r[4]-radius>P.bounds[1]||r[5]+radius<P.bounds[2]||r[5]-radius>P.bounds[3])continue;
+  ctx.save();ctx.globalAlpha=r[3]?1:.25;ctx.translate(P.x(r[4]),P.y(r[5]));if(asset[2])ctx.rotate(Math.atan2(-r[10],r[9])+pi/2);ctx.drawImage(img,-asset[0]*P.s/2,-asset[1]*P.s/2,asset[0]*P.s,asset[1]*P.s);ctx.restore();
+ }
+ ctx.strokeStyle=C.route;ctx.lineWidth=1.5;ctx.beginPath();for(let t=tick;t<=Math.min(card.trace.length-1,tick+60);t++){const p=card.trace[t];if(t===tick)ctx.moveTo(P.x(p[0]),P.y(p[1]));else ctx.lineTo(P.x(p[0]),P.y(p[1]));}ctx.stroke();
+ const p=card.trace[tick],x=P.x(p[0]),y=P.y(p[1]);ctx.strokeStyle=C.fg;ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(x,y,4.5,0,2*pi);ctx.moveTo(x-7,y);ctx.lineTo(x+7,y);ctx.moveTo(x,y-7);ctx.lineTo(x,y+7);ctx.stroke();ctx.restore();
+}
+function metrics(){const r=selectedEvent(),d=r.difficulty;$.event.value=card.analysis.runs.indexOf(r);if(!d){$.metrics.replaceChildren();return;}
+ const w=d.start_timing_window,sp=d.path_lateral_tolerance;
+ const region=h=>{const a=d.target_regions[h];return a?.contains_target===false?'该点不能停满本档':a?.horizontal!==undefined?`${a.horizontal_censored?'≥':''}${val(a.horizontal,1)}坐标单位（横截面）`:`只观察到本段余下${a?.available??0}帧`;};
+ const rows=[['所选换位',`T${r.start}～${r.end} · 旧点${ttText(r.old_ttc.frames,r.start-1)}后接触`],['距离／执行时间',`${val(d.path_distance,2)}坐标单位 ／ ${d.movement_frames}帧`],['沿途弹场',`24单位内平均${val(d.nearby_bullets_mean,2)}颗 · 弹速中位${val(d.nearby_bullet_speed_median,2)} · 相对速度中位${val(d.nearby_relative_speed_median,2)} 单位/帧`],['路线最小判定余量',`${val(d.route_min_clearance,2)}坐标单位`],['路线横向位置容错',`${sp.censored?'≥':''}${val(sp.width,2)}坐标单位（0.25网格）`],['同一路线的起步时机',`可提前${w.early_censored?'至少':''}${-w.earlier}帧；可延后${w.late_censored?'至少':''}${w.later}帧`],['落脚区15／60帧横向大小',`${region(15)} ／ ${region(60)}`]];
+ $.metrics.replaceChildren(...rows.map(([a,b])=>{const tr=document.createElement('tr'),th=document.createElement('th'),td=document.createElement('td');th.scope='row';th.textContent=a;td.textContent=b;tr.append(th,td);return tr;}));
+}
+function render(){if(!card)return;const C=colors(),p=card.trace[tick];$.frame.value=tick;$.time.textContent=`T${tick} · ${(tick/60).toFixed(2)}秒 · 自机(${val(p[0])}, ${val(p[1])})`;
+ const [wc,ww,wh]=canvasSetup($.world,384/448),WP=projection(wc,ww,wh,[-192,192,-224,224],C);boardBounds(wc,WP,C);axes(wc,WP,C,false);drawBodies(wc,WP,C);
+ const [lc,lw,lh]=canvasSetup($.local,1),LP=projection(lc,lw,lh,[p[0]-48,p[0]+48,p[1]-48,p[1]+48],C),map=riskMap(LP,C);
+ lc.imageSmoothingEnabled=false;lc.drawImage(map.canvas,LP.x(p[0]-48),LP.y(p[1]+48),96*LP.s,96*LP.s);boardBounds(lc,LP,C);axes(lc,LP,C,true);drawBodies(lc,LP,C);
+ root.querySelectorAll('[data-band]').forEach(e=>e.style.color=C.risk[+e.dataset.band]);q('[data-route]').style.color=C.route;
+ const index=$.scope.value==='known'?3:2;$.status.textContent=`当前点继续站立：${ttText(p[index],tick)}；实际路线沿途未接触。${map.available<120?`本段只剩${map.available}帧，不能认定为完整120帧安全。`:''}`;
+ metrics();
+}
+function step(d){tick=limit(tick+d,0,card.trace.length-1);render();persist();}
+function stop(){playing=false;clearTimeout(timer);$.play.textContent='播放';}
+function play(){if(!playing)return;step(1);if(tick===card.trace.length-1){stop();return;}timer=setTimeout(play,1000/30);}
+$.card.onchange=()=>{stop();setCard($.card.value,$.card.value==='nitori'?135:636);persist();};$.scope.onchange=()=>{render();persist();};$.frame.oninput=()=>{stop();tick=+$.frame.value;render();};$.frame.onchange=persist;
+$.event.onchange=()=>{stop();tick=Math.max(0,card.analysis.runs[+$.event.value].start-1);render();persist();};q('[data-back]').onclick=()=>{stop();step(-1);};q('[data-next]').onclick=()=>{stop();step(1);};$.play.onclick=()=>{if(playing)stop();else{playing=true;$.play.textContent='暂停';play();}};
+let previousWidth=0;new ResizeObserver(()=>{if(Math.abs(root.clientWidth-previousWidth)>1){previousWidth=root.clientWidth;render();}}).observe(root);
+new MutationObserver(()=>render()).observe(document.documentElement,{attributes:true,attributeFilter:['class','style','data-theme']});
+const state=window.openai?.widgetState?.modelContent;setCard(state?.card in data.cards?state.card:'musou',state?.frame??982);if(state?.field==='all'){$.scope.value='all';render();}
+window.addEventListener('openai:set_globals',e=>{const s=e.detail?.globals?.widgetState?.modelContent;if(s?.card in data.cards){$.scope.value=s.field==='all'?'all':'known';setCard(s.card,s.frame??0);}});
+root.dataset.ready='true';
+})().catch(error=>{const root=document.getElementById('native-safety-horizons');root.querySelector('[data-status]').textContent='显示错误：'+error.message;root.dataset.error=error.message;});
+</script>

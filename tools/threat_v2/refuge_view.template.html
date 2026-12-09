@@ -1,0 +1,128 @@
+<div id="__ROOT__">
+  <h3>__TITLE__ · 新版安全区与走位</h3>
+  <div class="viz-controls">
+    <label class="form-label">视角<select class="form-select" data-ui="view"><option value="full">全场</option><option value="local">自机附近</option></select></label>
+    <label class="form-label">区域<select class="form-select" data-ui="layer"><option value="both">预测可停留＋决策前缓存</option><option value="free">预测可停留</option><option value="cached">决策前缓存</option><option value="none">只看弹场与走位</option></select></label>
+  </div>
+  <div class="viz-row"><button class="btn" type="button" data-ui="prev">−1帧</button><button class="btn btn-primary" type="button" data-ui="play">播放</button><button class="btn" type="button" data-ui="next">+1帧</button><button class="btn" type="button" data-ui="jump">下次起步</button><span class="tabular-nums" data-ui="time"></span></div>
+  <label class="form-label"><span class="sr-only">宿主逻辑帧</span><input class="form-range" data-ui="frame" type="range" min="0" max="1" step="1" value="0"></label>
+  <div class="tabular-nums" data-ui="status" aria-live="polite">读取完整原生记录…</div>
+  <canvas data-ui="plot" role="img" aria-label="真实弹场、自机、下一帧移动指令和局部安全区，可逐帧查看">逐帧弹场</canvas>
+  <div class="viz-row text-small"><span><i data-mark="free"></i>已见弹体预测可停留</span><span><i data-mark="cached"></i>决策前缓存边界</span><span>○ 自机　◇ 旧目标　→ 下一帧指令</span><span>淡色 / 虚线：未启用判定</span></div>
+  <div class="text-small tabular-nums" data-ui="prediction"></div>
+  <div class="text-small tabular-nums" data-ui="inspect" aria-live="polite">选中点：未选择</div>
+  <div class="text-small text-muted" data-ui="source"></div>
+</div>
+<style>
+#__ROOT__{display:grid;gap:calc(var(--font-size-base)*.6)}
+#__ROOT__ canvas{display:block;width:100%;touch-action:manipulation}
+#__ROOT__ i[data-mark]{display:inline-block;width:12px;height:12px;margin-inline-end:4px;vertical-align:middle}
+#__ROOT__ [data-mark="free"]{background:var(--viz-series-1)}
+#__ROOT__ [data-mark="cached"]{background:var(--viz-series-2)}
+</style>
+<script>
+(async()=>{
+ const root=document.getElementById('__ROOT__'),$=s=>root.querySelector('[data-ui="'+s+'"]'),canvas=$('plot'),ctx=canvas.getContext('2d');
+ const probe=document.createElement('span');probe.hidden=true;root.append(probe);
+ const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+ const raw=decode('__PAYLOAD__');
+ const inflated=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()),headLength=new DataView(inflated.buffer).getUint32(0,true),headEnd=4+headLength;
+ const data=JSON.parse(new TextDecoder().decode(inflated.subarray(4,headEnd)));
+ const bytes=inflated.subarray(headEnd,headEnd+data.bodies.length);let offset=0;
+ function vi(signed=false){let n=0,k=0,b;do{b=bytes[offset++];n+=(b&127)*2**k;k+=7;}while(b>=128);return signed?(n%2?-(n+1)/2:n/2):n;}
+ const tracks=[];let id=0,birth=0,px=0,py=0;
+ for(let n=vi();n>0;n--){id+=vi(true);birth+=vi(true);const p=data.bodies.prototypes[vi()],activeFrom=birth+vi(),ss=[];const mode=vi();
+  if(mode){const begin=birth+vi(),span=vi(),death=birth+vi();px+=vi(true);py+=vi(true);const angle=vi()/65536*2*Math.PI,v=vi(true)/1e4,b=vi(true)/1e4,a=vi(true)/1e6,c=vi(true)/1e4;
+   tracks.push({id,part:p[0],shape:p[1],color:p[2],active:p[3],activeFrom,role:p[4],a:p[5],b:p[6],birth,death,program:{begin,span,x:px/32,y:py/32,angle,v,b,a,c,birth}});continue;}
+  const ns=vi();
+  for(let j=0;j<ns;j++){const mode=vi(),t0=birth+vi(),t1=t0+vi();px+=vi(true);py+=vi(true);let tm=t0,xm=px,ym=py;
+   if(mode){tm=t0+vi()/4;xm=px+vi(true);ym=py+vi(true);}const x1=px+vi(true),y1=py+vi(true);ss.push([mode,t0,tm,t1,px/32,py/32,xm/32,ym/32,x1/32,y1/32]);}
+  tracks.push({id,part:p[0],shape:p[1],color:p[2],active:p[3],activeFrom,role:p[4],a:p[5],b:p[6],ss,birth:ss[0][1],death:ss.at(-1)[3]});
+ }
+ if(offset!==bytes.length)throw Error('轨迹数据未完整解码');
+ const bit=(a,i)=>(a[i>>3]>>(i&7))&1,grids=[],gridBytes=inflated.subarray(headEnd+data.bodies.length),size=2484,w=145,h=137;
+ let previous=null,gridOffset=0;
+ function gv(){let n=0,k=0,b;do{b=gridBytes[gridOffset++];n+=(b&127)*2**k;k+=7;}while(b>=128);return n;}
+ for(const head of data.grids.headers){const masks=[];let dx=0,dy=0;if(previous){dx=Math.round((previous.h[10]-head[10])*2);dy=Math.round((previous.h[11]-head[11])*2);}
+  for(let k=0;k<2;k++){const delta=new Uint8Array(size);let end=0;for(let runs=gv();runs>0;runs--){const start=end+gv();end=start+gv();for(let i=start;i<end;i++)delta[i>>3]|=1<<(i&7);}
+   if(previous&&Math.abs(dx)<w&&Math.abs(dy)<h){for(let y=Math.max(0,dy);y<Math.min(h,h+dy);y++)for(let x=Math.max(0,dx);x<Math.min(w,w+dx);x++){if(bit(previous.m[k],(y-dy)*w+x-dx))delta[(y*w+x)>>3]^=1<<((y*w+x)&7);}}
+   masks.push(delta);
+  }previous={h:head,m:masks};grids.push(previous);
+ }
+ if(gridOffset!==gridBytes.length)throw Error('安全区数据未完整解码');
+ const sprites={};await Promise.all(Object.entries(data.sprites).map(async([k,v])=>{const image=new Image();image.src=v[2];await image.decode();sprites[k]={image,w:v[0],h:v[1]};}));
+ let frame=data.defaultFrame,view='full',layer='both',selected=null,playing=false,last=0,plot=null,currentObjects=[],revision=-1;
+ const maxFrame=data.route.at(-1)[0],kind='refuge-v86-'+data.key;
+ function restore(s){if(s?.kind!==kind||Number(s.revision||0)<=revision)return;revision=Number(s.revision||0);frame=Math.max(0,Math.min(maxFrame,Math.round(Number(s.frame)||0)));view=s.view==='local'?'local':'full';layer=['both','free','cached','none'].includes(s.layer)?s.layer:'both';selected=Array.isArray(s.selected)?s.selected:null;}
+ const saved=window.openai?.widgetState;restore(saved?.privateContent||saved?.modelContent||saved);
+ function save(){revision++;const s={kind,frame,view,layer,selected,revision};window.openai?.setWidgetState?.({modelContent:s,privateContent:s})?.catch(()=>{});}
+ function theme(){const s=getComputedStyle(root),read=k=>{probe.style.color='var('+k+')';return getComputedStyle(probe).color;};return {fg:read('--foreground'),muted:read('--muted-foreground'),bg:read('--background'),grid:read('--border'),free:read('--viz-series-1'),cached:read('--viz-series-2'),danger:read('--destructive'),font:s.font};}
+ function rgba(color,alpha){const c=document.createElement('canvas');c.width=c.height=1;const q=c.getContext('2d');q.fillStyle=color;q.fillRect(0,0,1,1);const d=q.getImageData(0,0,1,1).data;return [d[0],d[1],d[2],Math.round(alpha*255)];}
+ function at(t,ss){let s=ss[0];for(const v of ss){if(v[1]>t)break;s=v;}const [mode,t0,tm,t1,x0,y0,xm,ym,x1,y1]=s,span=t1-t0;
+  if(!span)return {x:x0,y:y0,vx:0,vy:0};const u=(t-t0)/span;let x=x0+(x1-x0)*u,y=y0+(y1-y0)*u,vx=(x1-x0)/span,vy=(y1-y0)/span;
+  if(mode){const m=(tm-t0)/span,cx=(xm-x0-(x1-x0)*m)/(m*(m-1)),cy=(ym-y0-(y1-y0)*m)/(m*(m-1));x+=cx*u*(u-1);y+=cy*u*(u-1);vx+=cx*(2*u-1)/span;vy+=cy*(2*u-1)/span;}return {x,y,vx,vy};
+ }
+ function bodyAt(t,b){if(!b.program)return at(t,b.ss);const q=b.program,n=Math.max(0,t-q.begin),u=Math.min(n,q.span),s=q.v*(t-q.birth)+q.b*u+q.a*.5*u*u+q.c*Math.max(0,n-q.span),speed=q.v+(n>0?(n<q.span?q.b+q.a*u:q.c):0),dx=Math.cos(q.angle),dy=Math.sin(q.angle);return {x:q.x+dx*s,y:q.y+dy*s,vx:dx*speed,vy:dy*speed};}
+ function laserAt(t,ss){let s=ss[0];for(const v of ss){if(v[0]>t)break;s=v;}const quad=s.length===24,t0=s[0],t1=s[quad?2:1],v0=s.slice(quad?3:2,quad?10:9),v1=s.slice(quad?17:9,quad?24:16);if(t1===t0)return v0;const u=(t-t0)/(t1-t0),v=v0.map((x,i)=>x+(v1[i]-x)*u);
+  if(quad){const m=(s[1]-t0)/(t1-t0),vm=s.slice(10,17);for(let i=0;i<7;i++)v[i]+=(vm[i]-v0[i]-(v1[i]-v0[i])*m)/(m*(m-1))*u*(u-1);}return v;
+ }
+ function gridNow(){let lo=0,hi=grids.length-1;while(lo<hi){const m=Math.ceil((lo+hi)/2);if(grids[m].h[0]<=frame)lo=m;else hi=m-1;}return grids[lo];}
+ function pos(x,y){return [plot.l+(x-plot.x0)*plot.s,plot.t+(plot.y1-y)*plot.s];}
+ function polygon(points,fill,stroke){ctx.beginPath();points.forEach((p,i)=>{const q=pos(...p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.stroke();}}
+ function line(a,b,color,width=1,dash=[]){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(...pos(...a));ctx.lineTo(...pos(...b));ctx.stroke();ctx.setLineDash([]);}
+ function maskIndex(g,q){const x=Math.round((q[0]-g.h[10])*2),y=Math.round((q[1]-g.h[11])*2);return x>=0&&x<w&&y>=0&&y<h?y*w+x:-1;}
+ let maskMemo=null,maskCanvas=document.createElement('canvas');maskCanvas.width=w;maskCanvas.height=h;
+ function paintMask(g,c){if(maskMemo?.g===g&&maskMemo.layer===layer&&maskMemo.free===c.free&&maskMemo.cached===c.cached)return;
+  const a=rgba(c.free,.18),b=rgba(c.cached,.85),image=new ImageData(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,j=((h-1-y)*w+x)*4;
+   if((layer==='free'||layer==='both')&&bit(g.m[0],i))image.data.set(a,j);
+   if((layer==='cached'||layer==='both')&&bit(g.m[1],i)&&(x===0||y===0||x===w-1||y===h-1||!bit(g.m[1],i-1)||!bit(g.m[1],i+1)||!bit(g.m[1],i-w)||!bit(g.m[1],i+w)))image.data.set(b,j);
+  }maskCanvas.getContext('2d').putImageData(image,0,0);maskMemo={g,layer,free:c.free,cached:c.cached};
+ }
+ function draw(){const g=gridNow(),p=data.route[frame],command=data.commands[frame],c=theme();$('frame').max=maxFrame;$('frame').value=frame;$('view').value=view;$('layer').value=layer;
+  const bounds=view==='local'?[g.h[10]-.25,g.h[11]-.25,g.h[10]+72.25,g.h[11]+68.25]:[-192,-224,192,224];
+  const W=Math.max(260,root.clientWidth),L=48,R=16,T=20,B=36,scale=(W-L-R)/(bounds[2]-bounds[0]),H=T+B+(bounds[3]-bounds[1])*scale,dpr=Math.min(2,devicePixelRatio||1);
+  canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);canvas.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);plot={l:L,t:T,s:scale,x0:bounds[0],y1:bounds[3],w:W-L-R,h:H-T-B};ctx.font=c.font;ctx.fillStyle=c.bg;ctx.fillRect(L,T,plot.w,plot.h);
+  const ticks=view==='local'?10:96,yticks=view==='local'?10:112;ctx.font=c.font;ctx.lineWidth=1;ctx.textAlign='center';ctx.textBaseline='top';
+  for(let x=Math.ceil(bounds[0]/ticks)*ticks;x<=bounds[2];x+=ticks){line([x,bounds[1]],[x,bounds[3]],c.grid);ctx.fillStyle=c.muted;ctx.fillText(String(x),pos(x,bounds[1])[0],H-B+8);}
+  ctx.textAlign='right';ctx.textBaseline='middle';for(let y=Math.ceil(bounds[1]/yticks)*yticks;y<=bounds[3];y+=yticks){line([bounds[0],y],[bounds[2],y],c.grid);ctx.fillStyle=c.muted;ctx.fillText(String(y),L-7,pos(bounds[0],y)[1]);}
+  ctx.textAlign='left';ctx.fillStyle=c.fg;ctx.fillText('y ↑',L,T-9);ctx.textAlign='right';ctx.fillText('x →',W-R,H-7);
+  ctx.save();ctx.beginPath();ctx.rect(L,T,plot.w,plot.h);ctx.clip();
+  if(layer!=='none'){paintMask(g,c);const q=pos(g.h[10]-.25,g.h[11]+68.25);ctx.imageSmoothingEnabled=false;ctx.drawImage(maskCanvas,q[0],q[1],72.5*scale,68.5*scale);ctx.imageSmoothingEnabled=true;
+   if(view==='full'){ctx.strokeStyle=c.free;ctx.globalAlpha=.5;ctx.strokeRect(q[0],q[1],72.5*scale,68.5*scale);ctx.globalAlpha=1;}}
+  currentObjects=[];
+  for(const b of tracks){if(frame<b.birth||frame>b.death)continue;const q=bodyAt(frame,b);if(q.x<bounds[0]-20||q.x>bounds[2]+20||q.y<bounds[1]-20||q.y>bounds[3]+20)continue;currentObjects.push({...b,...q});
+   const xy=pos(q.x,q.y);ctx.globalAlpha=b.active&&frame>=b.activeFrom?1:.3;
+   if(b.role===0&&sprites[b.color]){const sp=sprites[b.color];ctx.save();ctx.translate(...xy);const speed=Math.hypot(q.vx,q.vy);if(speed>.00001)ctx.rotate(Math.atan2(-q.vy,q.vx)+Math.PI/2);ctx.drawImage(sp.image,-sp.w*scale/2,-sp.h*scale/2,sp.w*scale,sp.h*scale);ctx.restore();}
+   else{ctx.strokeStyle=c.muted;ctx.lineWidth=1;ctx.beginPath();if(b.shape===0)ctx.arc(xy[0],xy[1],Math.max(2,b.a*scale),0,2*Math.PI);else ctx.rect(xy[0]-b.a*scale,xy[1]-b.b*scale,b.a*2*scale,b.b*2*scale);ctx.stroke();}
+  }
+  ctx.globalAlpha=1;
+  for(const b of data.lasers){const ss=b[7],start=ss[0][0],end=ss.at(-1)[ss.at(-1).length===24?2:1];if(frame<start||frame>end)continue;const v=laserAt(frame,ss),[x,y,angle,a,middle,tail,width]=v,len=a+middle+tail,r=angle*Math.PI/180,dx=Math.cos(r),dy=Math.sin(r),nx=-dy,ny=dx;
+   const points=[[x,y],[x+dx*a+nx*width/2,y+dy*a+ny*width/2],[x+dx*(a+middle)+nx*width/2,y+dy*(a+middle)+ny*width/2],[x+dx*len,y+dy*len],[x+dx*(a+middle)-nx*width/2,y+dy*(a+middle)-ny*width/2],[x+dx*a-nx*width/2,y+dy*a-ny*width/2]];
+   ctx.globalAlpha=b[4]?0.65:.18;
+   if(sprites.laser&&len>0&&width>0){ctx.save();const q=pos(x+dx*len/2,y+dy*len/2);ctx.translate(...q);ctx.rotate(-r+Math.PI/2);ctx.drawImage(sprites.laser.image,-width*scale/2,-len*scale/2,width*scale,len*scale);ctx.restore();}
+   else polygon(points,c.cached,null);
+   ctx.globalAlpha=1;if(!b[4])line([x,y],[x+dx*len,y+dy*len],c.cached,1,[4,4]);
+  }
+  // 最近两秒的实际走位；不把规划目标连线当作已经走过的轨迹。
+  ctx.strokeStyle=c.fg;ctx.lineWidth=1.5;ctx.globalAlpha=.55;ctx.beginPath();for(let t=Math.max(0,frame-120);t<=frame;t++){const q=pos(data.route[t][1],data.route[t][2]);t===Math.max(0,frame-120)?ctx.moveTo(...q):ctx.lineTo(...q);}ctx.stroke();ctx.globalAlpha=1;
+  if(g.h[5]){line([p[1],p[2]],[g.h[3],g.h[4]],c.cached,1,[4,4]);const q=pos(g.h[3],g.h[4]);ctx.strokeStyle=c.cached;ctx.beginPath();ctx.moveTo(q[0],q[1]-5);ctx.lineTo(q[0]+5,q[1]);ctx.lineTo(q[0],q[1]+5);ctx.lineTo(q[0]-5,q[1]);ctx.closePath();ctx.stroke();}
+  const q=pos(p[1],p[2]);ctx.fillStyle=c.bg;ctx.strokeStyle=c.fg;ctx.lineWidth=2;ctx.beginPath();ctx.arc(q[0],q[1],5,0,2*Math.PI);ctx.fill();ctx.stroke();ctx.lineWidth=1;ctx.strokeRect(q[0]-scale,q[1]-scale,2*scale,2*scale);
+  const dx=command[5]-command[3],dy=command[6]-command[4],dist=Math.hypot(dx,dy);if(dist>.001){const a=pos(command[5],command[6]),angle=Math.atan2(a[1]-q[1],a[0]-q[0]);line([p[1],p[2]],[command[5],command[6]],c.fg,2);ctx.beginPath();ctx.moveTo(a[0]-6*Math.cos(angle-.5),a[1]-6*Math.sin(angle-.5));ctx.lineTo(...a);ctx.lineTo(a[0]-6*Math.cos(angle+.5),a[1]-6*Math.sin(angle+.5));ctx.stroke();}
+  if(selected){const s=pos(...selected);ctx.strokeStyle=c.danger;ctx.beginPath();ctx.moveTo(s[0]-5,s[1]);ctx.lineTo(s[0]+5,s[1]);ctx.moveTo(s[0],s[1]-5);ctx.lineTo(s[0],s[1]+5);ctx.stroke();}
+  ctx.restore();$('time').textContent=`T${frame} / ${maxFrame} · ${(frame/60).toFixed(2)}秒`;
+  $('status').textContent=`自机 (${p[1].toFixed(2)}, ${p[2].toFixed(2)}) · ${dist>.001?`移动 Δ(${dx.toFixed(2)}, ${dy.toFixed(2)})`:'保持不动'}`;
+  $('prediction').textContent=`T${g.h[0]}～T${g.h[0]+119} 已见弹体预测 · 决策时原地余量 ${g.h[6]>=120?'≥120':g.h[6]}帧 · 缓存形成于T${g.h[9]} · 局部0.5坐标网格 · ±1容错`;
+  $('source').textContent=`完整原生运行 ${(data.route.length/60).toFixed(2)}秒 · 模型分 ${data.score.toFixed(2)} · 确认换位 ${data.events}次 · 安全区为原生位图 · 绘图坐标误差≤0.1 · 0.5倍速播放`;
+  if(selected){const i=maskIndex(g,selected),s=i<0?'此点不在计算窗口内':`${bit(g.m[0],i)?'在':'不在'}预测可停留集合；${bit(g.m[1],i)?'在':'不在'}决策前缓存`;let nearest=null,d=Infinity;for(const b of currentObjects){const dd=Math.hypot(b.x-selected[0],b.y-selected[1]);if(dd<d){d=dd;nearest=b;}}$('inspect').textContent=`选中 (${selected[0].toFixed(1)}, ${selected[1].toFixed(1)})：${s}${nearest&&d<8?` · 最近弹 #${nearest.id}，速度 (${nearest.vx.toFixed(2)}, ${nearest.vy.toFixed(2)})`:''}`;}
+ }
+ function setFrame(value){frame=Math.max(0,Math.min(maxFrame,Math.round(value)));draw();}
+ $('prev').onclick=()=>{setFrame(frame-1);save();};$('next').onclick=()=>{setFrame(frame+1);save();};$('frame').oninput=e=>{setFrame(Number(e.target.value));};$('frame').onchange=save;
+ $('view').onchange=e=>{view=e.target.value;draw();save();};$('layer').onchange=e=>{layer=e.target.value;draw();save();};
+ $('jump').onclick=()=>{for(let t=frame+1;t<=maxFrame;t++){const c=data.commands[t],prev=data.commands[t-1],moving=Math.hypot(c[5]-c[3],c[6]-c[4])>.001,was=Math.hypot(prev[5]-prev[3],prev[6]-prev[4])>.001;if(moving&&!was){setFrame(t);save();return;}}setFrame(maxFrame);save();};
+ $('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'暂停':'播放';last=0;save();};
+ canvas.onclick=e=>{const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(x<plot.l||y<plot.t||x>plot.l+plot.w||y>plot.t+plot.h)return;selected=[Math.round((plot.x0+(x-plot.l)/plot.s)*2)/2,Math.round((plot.y1-(y-plot.t)/plot.s)*2)/2];draw();save();};
+ function animate(t){if(playing){if(!last)last=t;const n=Math.floor((t-last)/ (1000/30));if(n){last+=n*(1000/30);setFrame(frame+n);if(frame===maxFrame){playing=false;$('play').textContent='播放';save();}}}requestAnimationFrame(animate);}requestAnimationFrame(animate);
+ window.addEventListener('openai:set_globals',e=>{const s=e.detail?.globals?.widgetState;if(s){restore(s.privateContent||s.modelContent||s);draw();}});
+ new ResizeObserver(()=>draw()).observe(root);new MutationObserver(()=>draw()).observe(document.documentElement,{attributes:true,attributeFilter:['class','style','data-theme']});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>draw());draw();
+})().catch(error=>{const root=document.getElementById('__ROOT__'),target=root.querySelector('[data-ui="status"]');target.textContent='记录加载失败：'+error.message;target.setAttribute('role','alert');console.error(error);});
+</script>
