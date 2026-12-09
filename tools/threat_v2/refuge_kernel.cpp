@@ -24,6 +24,27 @@ namespace refuge {
 constexpr double pi=3.14159265358979323846;
 struct Row {double v[20];};
 struct Point {double x,y;};
+struct Moving {Row row;double vx=0,vy=0,vr=0;};
+Moving observedMotion(const Row&r,const Row*previous,double dt){
+ Moving m{r};
+ if(previous&&dt>0){
+  m.vx=(r.v[4]-previous->v[4])/dt;m.vy=(r.v[5]-previous->v[5])/dt;
+  m.vr=std::remainder(r.v[8]-previous->v[8],360.)/dt;
+  if(std::hypot(m.vx,m.vy)>32)m.vx=m.vy=0;
+ }else if(!previous&&(r.v[3]==0||r.v[3]==1||r.v[3]==2)&&r.v[16]==1){m.vx=r.v[14];m.vy=r.v[15];}
+ return m;
+}
+Row extrapolateObserved(const Moving&m,int k){
+ Row r=m.row;double dx=m.vx*k,dy=m.vy*k;
+ // 只用已经观测的速度与转向；不估计加速度，不查询未来轨迹或变换程序。
+ r.v[4]+=dx;r.v[5]+=dy;r.v[8]+=m.vr*k;
+ if(r.v[3]==1&&r.v[17]==2){double a=m.vr*k*pi/180,ca=std::cos(a),sa=std::sin(a),co=r.v[14],si=r.v[15];
+  r.v[14]=co*ca-si*sa;r.v[15]=co*sa+si*ca;}
+ if(r.v[3]==4){r.v[6]+=dx;r.v[7]+=dy;}
+ if(r.v[3]==6||r.v[3]==9){r.v[18]+=dx;r.v[19]+=dy;}
+ if(r.v[3]==13){r.v[18]+=dx/48;r.v[19]+=dy/48;}
+ return r;
+}
 // 与已观测原版录像及移植版 official player 数据核对的运动约束。
 // Point 由调用方定义。这里只生成方向键输入可执行的位移，不生成任意角速度。
 struct PlayerMotion {
@@ -297,9 +318,70 @@ struct Frame {
   for(int dx=-1;dx<=1;++dx)for(int dy=-1;dy<=1;++dy)if(dx||dy){Point old=previous?Point{previous->x+dx*margin,previous->y+dy*margin}:p;h=hit({p.x+dx*margin,p.y+dy*margin},maximumId,warnings,physicalOnly,previous?&old:nullptr);if(h>=0)return h;}
   return -1;
  }
- // 择位的空间尺度取最近真实边界。普通圆/旋转矩形精确求距离，复杂几何
- // 用外接框给保守下界；不把中心加八个离散偏移误当作整块空区。
- // 此读数只比较路线，不代替正式判定，也不把框内空洞补成致死墙。
+ // 经过自机的一条直线上，包含当前点的连续自由截面。单侧有一颗近弹
+ // 不等于整条通道很窄；两侧的可用距离须相加，不能用最近弹距离替代。
+ // 普通圆/椭圆/矩形沿射线解析求交，仍按同一九点站位容错检查。
+ // 光柱锥端与其他复杂形状只在择位尺度中用保守外框，正式路径判定不变。
+ std::array<double,2> freeSpan(Point p,Point direction,double margin,double cap=24)const{
+  double norm=std::hypot(direction.x,direction.y);if(norm<1e-12)return {0,0};
+  direction.x/=norm;direction.y/=norm;double left=cap,right=cap,boardLeft=cap,boardRight=cap;
+  auto clip=[&](double q,double d,double lo,double hi){if(std::abs(d)<1e-12)return;
+   double a=(lo-q)/d,b=(hi-q)/d;if(a>b)std::swap(a,b);
+   boardLeft=std::min(boardLeft,std::max(0.,-a));boardRight=std::min(boardRight,std::max(0.,b));};
+  clip(p.x,direction.x,-184,184);clip(p.y,direction.y,-208,playerMotion.top);
+  auto consume=[&](double lo,double hi){
+   lo=std::max(lo,-boardLeft);hi=std::min(hi,boardRight);
+   if(lo>hi||hi< -left||lo>right)return;
+   if(lo<=0&&hi>=0)left=right=0;
+   else if(lo>0)right=std::min(right,lo);else left=std::min(left,-hi);
+  };
+  if(roomSeen.size()!=shapes.size())roomSeen.resize(shapes.size(),0);
+  if(++roomEpoch==0){std::fill(roomSeen.begin(),roomSeen.end(),0);++roomEpoch;}
+  for(int yy=celly(p.y-cap);yy<=celly(p.y+cap);++yy)for(int xx=cellx(p.x-cap);xx<=cellx(p.x+cap);++xx)
+   for(int i:cells[yy*NX+xx]){if(roomSeen[i]==roomEpoch)continue;roomSeen[i]=roomEpoch;
+    const auto&s=shapes[i];const auto*r=s.row.v;if(s.id<0||(s.type==9&&masked(s.id,p.x,p.y)))continue;
+    if(((s.type==0||s.type==5)&&r[6]<=0)||((s.type==1||s.type==8)&&(r[6]<=0||r[7]<=0))||
+       (s.type==2&&(r[6]<0||r[7]<0)))continue;
+    // 足够覆盖九个偏移中心的轴对齐矩形，其并集恰为这个扩展矩形。
+    // 原版普通弹的常用路径只需一次求交；小于偏移间隔或旋转形状仍逐个求交。
+    bool axis=(s.type==2&&r[17]==4)||((s.type==2||s.type==11)&&std::abs(s.si)<1e-12);
+    if(axis&&r[6]>=margin*.5&&r[7]>=margin*.5){
+     double lo=-1e99,hi=1e99;
+     auto slab=[&](double q,double d,double a){if(std::abs(d)<1e-12){if(std::abs(q)>a)lo=1,hi=0;return;}
+      double u=(-a-q)/d,v=(a-q)/d;if(u>v)std::swap(u,v);lo=std::max(lo,u);hi=std::min(hi,v);};
+     slab(p.x-r[4],direction.x,r[6]+margin);slab(p.y-r[5],direction.y,r[7]+margin);consume(lo,hi);continue;
+    }
+    for(int oy=-1;oy<=1;++oy)for(int ox=-1;ox<=1;++ox){
+     if(margin<=0&&(ox||oy))continue;
+     double x=p.x+ox*margin-r[4],y=p.y+oy*margin-r[5],lo=-1e99,hi=1e99;
+     auto slab=[&](double q,double d,double a,double b){if(std::abs(d)<1e-12){if(q<a||q>b)lo=1,hi=0;return;}
+      double u=(a-q)/d,v=(b-q)/d;if(u>v)std::swap(u,v);lo=std::max(lo,u);hi=std::min(hi,v);};
+     auto ellipse=[&](double x,double y,double dx,double dy,double a,double b){
+      if(a<=0||b<=0){lo=1;hi=0;return;}
+      x/=a;y/=b;dx/=a;dy/=b;double A=dx*dx+dy*dy,B=x*dx+y*dy,C=x*x+y*y-1,D=B*B-A*C;
+      if(A<1e-20||D<0){lo=1;hi=0;return;}double root=std::sqrt(std::max(0.,D));
+      lo=std::max(lo,(-B-root)/A);hi=std::min(hi,(-B+root)/A);
+     };
+     double u=x*s.co+y*s.si,v=-x*s.si+y*s.co;
+     double du=direction.x*s.co+direction.y*s.si,dv=-direction.x*s.si+direction.y*s.co;
+     if(s.type==0||s.type==5)ellipse(x,y,direction.x,direction.y,r[6],r[6]);
+     else if(s.type==1){ellipse(u,v,du,dv,r[6],r[7]);if(r[17]==3)ellipse(x,y,direction.x,direction.y,r[6],r[7]);}
+     else if(s.type==2||s.type==11){
+      if(s.type==2&&r[17]==4){u=x;v=y;du=direction.x;dv=direction.y;}
+      slab(u,du,-std::abs(r[6]),std::abs(r[6]));slab(v,dv,-std::abs(r[7]),std::abs(r[7]));
+      if(s.type==2&&r[17]==3){slab(x,direction.x,-r[6],r[6]);slab(y,direction.y,-r[7],r[7]);}
+     }else if(s.type==3||s.type==12){
+      double end=s.type==3?std::max({0.,r[6],r[6]+r[7],r[6]+r[7]+r[14]}):std::abs(r[6])+std::abs(r[7])+std::abs(r[14]);
+      double width=s.type==3?std::max(0.,r[15])*.5:std::max(std::abs(r[15]),std::abs(r[16]));
+      slab(u,du,0,end);slab(v,dv,-width,width);
+     }else {slab(p.x+ox*margin,direction.x,s.x0,s.x1);slab(p.y+oy*margin,direction.y,s.y0,s.y1);}
+     // 到达板边后，向外的输入会被限位，并不是一次致死操作误差。
+     // 只用场内可到达的攻击截断区间；场外弹体不缩小这项输入余量。
+     consume(lo,hi);
+    }
+   }
+  return {left,right};
+ }
  double operatingRoom(Point p,double cap=32)const{
   double room=cap;if(roomSeen.size()!=shapes.size())roomSeen.resize(shapes.size(),0);
   if(++roomEpoch==0){std::fill(roomSeen.begin(),roomSeen.end(),0);++roomEpoch;}
@@ -778,18 +860,23 @@ struct Driver {
   return withSlack>=0?withSlack:first;
  }
  double relocationCost(const Capture&c,Point p,const std::vector<Point>&path,int start,int residence)const{
-  double comfort=margin+3*playerMotion.slow*playerMotion.rate;
-  // 已有站位容错加3帧低速操作余量之后，额外空地不再抵销更多路程。
-  // room先扣除已经保留的站位容错，剩余部分才是可以利用的操作空间。
-  auto precision=[&](double room){return margin>0?sq(margin/std::max(1e-9,std::min(room,comfort)-margin)):0.;};
+  // 路上比较垂直于移动方向的通道宽度；落脚比较四条方向键轴上的
+  // 共同可停留截面，覆盖整个拟停留窗口。24只是局部观察半径，
+  // 不扩张子弹，也不把尚未出现的弹体补进来。左右分别计算精度负担，
+  // 不能用远侧空地抵销贴弹一侧的低余量；对称通道与原宽度公式相同。
+  auto precision=[&](double left,double right){return margin>0?.5*(sq(margin/(left+margin))+sq(margin/(right+margin))):0.;};
   double work=0;Point before=p;
   for(size_t i=0;i<path.size();++i){const auto&q=path[i];
-   double room=c.frame(start+int(i)+1).operatingRoom(q);
-   work+=length(before,q)/std::max(.01,playerMotion.slow*playerMotion.rate)*precision(room);before=q;
+   auto span=c.frame(start+int(i)+1).freeSpan(q,{q.y-before.y,before.x-q.x},margin);
+   work+=length(before,q)/std::max(.01,playerMotion.slow*playerMotion.rate)*precision(span[0],span[1]);before=q;
   }
-  double room=32;int arrive=start+int(path.size());
-  for(int k=0;k<residence;++k)if(arrive+k>=c.immune)room=std::min(room,c.frame(arrive+k).operatingRoom(path.back()));
-  return (work+precision(room))/std::max(1,std::min(60,residence));
+  double landing=precision(24,24);int arrive=start+int(path.size());
+  for(Point direction:std::array<Point,4>{{{1,0},{0,1},{1,1},{1,-1}}}){double left=24,right=24;
+   for(int k=0;k<residence;++k)if(arrive+k>=c.immune){auto span=c.frame(arrive+k).freeSpan(path.back(),direction,margin);
+    left=std::min(left,span[0]);right=std::min(right,span[1]);}
+   landing=std::max(landing,precision(left,right));
+  }
+  return (work+landing)/std::max(1,std::min(60,residence));
  }
  struct DepartureChoice {int start=-1,stay=-1;double cost=1e99;};
  DepartureChoice relocationDeparture(const Capture&c,Point p,const std::vector<Point>&path,int reaction,int oldLife)const{
@@ -940,16 +1027,10 @@ struct Driver {
   reflectionNotices.erase(std::remove_if(reflectionNotices.begin(),reflectionNotices.end(),
     [&](const ReflectionNotice&n){return n.tick<tick;}),reflectionNotices.end());
   // 用实测点集识别完整扩张弹环；只用于安全区的环内外身份，不补进真实碰撞。
-  struct Moving {Row row;double vx=0,vy=0,vr=0;};std::unordered_map<int64_t,Moving> motion;
+  std::unordered_map<int64_t,Moving> motion;
   for(const auto &r:observed){
-   int64_t key=int64_t(r.v[1])*65536+int64_t(r.v[2]);Moving m{r};auto old=history.find(key);
-   if(old!=history.end()&&tick>old->second.tick){double dt=tick-old->second.tick;
-    m.vx=(r.v[4]-old->second.row.v[4])/dt;m.vy=(r.v[5]-old->second.row.v[5])/dt;
-    m.vr=std::remainder(double(r.v[8])-old->second.row.v[8],360.)/dt;
-    if(std::hypot(m.vx,m.vy)>32)m.vx=m.vy=0;
-   }
-   if(old==history.end()&&(r.v[3]==0||r.v[3]==1||r.v[3]==2)&&r.v[16]==1){m.vx=r.v[14];m.vy=r.v[15];}
-   motion[key]=m;
+   int64_t key=int64_t(r.v[1])*65536+int64_t(r.v[2]);auto old=history.find(key);
+   motion[key]=observedMotion(r,old==history.end()?nullptr:&old->second.row,old==history.end()?0:tick-old->second.tick);
   }
   // 三角核的正增量量测“进入”，静止不重复计数；高速经过也不会因停留短而漏掉。
   // 仅用于择位的经验预期；评分仍须另行验证真实安全区关闭。
@@ -1220,14 +1301,7 @@ struct Driver {
       }r.v[16]=1;forecast.rows.push_back(r);continue;}
      auto laser=laserParents.find(int(r.v[1]));
      if(laser!=laserParents.end()&&r.v[2]==0){forecast.rows.push_back(laser->second[k]);continue;}
-     double dx=m.vx*k,dy=m.vy*k;
-     // 加速度、未来激活时刻和变换状态不可知：均值只按当前观测速度外推。
-     r.v[4]+=dx;r.v[5]+=dy;r.v[8]+=m.vr*k;
-     if(r.v[3]==1&&r.v[17]==2){double a=m.vr*k*pi/180,ca=std::cos(a),sa=std::sin(a),co=r.v[14],si=r.v[15];
-      r.v[14]=co*ca-si*sa;r.v[15]=co*sa+si*ca;}
-     if(r.v[3]==4){r.v[6]+=m.vx*k;r.v[7]+=m.vy*k;}
-     if(r.v[3]==6||r.v[3]==9){r.v[18]+=m.vx*k;r.v[19]+=m.vy*k;}
-     if(r.v[3]==13){r.v[18]+=m.vx*k/48;r.v[19]+=m.vy*k/48;}
+     r=extrapolateObserved(m,k);
      // 使魔已到位且带明确倒计时的射月预警，属于当前已经看见的信息。
      if(r.v[12]==3&&r.v[3]==3&&r.v[17]==1&&k>=r.v[16]){r.v[11]=1;r.v[12]=1;}
      // 旋转预警的完整已见线段用于保守规划，不能冻结为永不激活的短段。
@@ -1507,7 +1581,7 @@ struct Driver {
      bool aa=cell.contains(a),bb=cell.contains(b);if(aa!=bb)return aa;
      return length(p,a)<length(p,b);});
     std::unordered_set<std::string> triedPaths;
-    double minimumPrecision=margin>0?sq(margin/std::max(1e-9,3*playerMotion.slow*playerMotion.rate)):0.;
+    double minimumPrecision=margin>0?sq(2*margin/(48+2*margin)):0.;
     for(Point q:candidates){if(sameAreaOnly&&!cell.contains(q))continue;double d=length(p,q);if(d<.2)continue;
      // 只能用目标代价的下界剪枝。最近点已可站立，不能据此排除稍远的宽通道。
      if((std::max(0.,d-playerMotion.fast*playerMotion.rate)/std::max(.01,playerMotion.slow*playerMotion.rate)+1)*minimumPrecision/60>bestCost+1e-9)continue;
@@ -1530,8 +1604,8 @@ struct Driver {
      int merit=stay;
      double reserve=holding?holding->reserve(q.x):0;
      // 可操作空间进入主要择位代价，而不是相同路程后的平局项。
-     // 路上与停留区共同参与比较；操作空间超过既有3帧输入容错后收益饱和，
-     // 避免不断以更多路程换取已无操作必要的额外空地。
+     // 路上与停留区共同参与比较；左右操作余量分别计入，
+     // 不把大玉旁的一条窄边缘当成另一侧宽区的中心。
      double cost=departure.cost;
      if(merit<15||cost>bestCost+1e-9||std::abs(cost-bestCost)<=1e-9&&
         (std::min(60,merit)<std::min(60,bestStay)||std::min(60,merit)==std::min(60,bestStay)&&
@@ -1645,6 +1719,11 @@ void refuge_laser_hint(int id,double x,double y,double len,double maximum,double
 void refuge_phase_laser_hint(int id,double x,double y,double angle,double length,double width,double age,double start,double active,double despawn,double rotationLeft){
  refuge::driver.phaseLasers[id]={x,y,angle,length,width,age,start,active,despawn,rotationLeft};}
 void refuge_step(double x,double y,double* output){refuge::driver.step(x,y,output);}
+// 移植宿主属性另存float，原版TH10则保存百分之一整数；由执行后端声明，不能按卡名切换。
+void refuge_host_float_storage(int enabled){
+ if(refuge::driver.tick)throw std::runtime_error("坐标存储模型只能在开始运行前设置");
+ refuge::playerMotion.hostStorage=enabled!=0;
+}
 void refuge_protect(double frames){refuge::driver.protection=frames;}
 void refuge_move_rate(double rate){
  if(!(rate>0&&rate<=1))throw std::runtime_error("无效的实际自机移速倍率");

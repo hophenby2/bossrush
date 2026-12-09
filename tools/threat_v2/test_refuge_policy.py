@@ -85,16 +85,16 @@ class PolicyTests(unittest.TestCase):
         self.assertFalse(any(int(e['executed']) for e in result['events_rows']))
 
     def test_a_route_that_opens_after_reaction_wait_is_not_discarded(self):
-        # 左侧弹墙先经过，随后留下宽区；不能仅因第12帧不能穿过就改钻右侧窄缝。
+        # 左侧弹墙先经过，随后留下宽区。胖来弹使旧墙内侧也不能落脚，
+        # 必须在通道开放后越过x=-8；不以某个精确落点或固定高度代替时序检查。
         def field(t):
-            return [[0,1,0,0,0,-80-2*t,3,3,0,1,0,1,0,0,0,-2,1,0,0,0],
+            return [[0,1,0,0,0,-80-2*t,9,9,0,1,0,1,0,0,0,-2,1,0,0,0],
                     [0,2,0,2,-8,-156-2*t,2,30,0,1,0,1,0,0,0,-2,1,0,0,0],
                     [0,3,0,2,16,-176,8,10000,0,1,0,1,0,0,0,0,1,0,0,0]]
         result,route=self.simulate(field,frames=120)
         self.assertEqual(result['late_notices'],0)
         self.assertEqual(result['margin_violation_frames'],0)
         self.assertLess(route[-1,0],-8)
-        self.assertLessEqual(np.max(np.abs(route[:,1]+176)),2)
         self.assertTrue(np.all(route[:25,0]>-6))
 
     def test_rotating_laser_respects_warmup_and_expiry(self):

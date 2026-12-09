@@ -55,7 +55,7 @@ def main():
     p.add_argument('--clock-scale', type=int, default=8, choices=range(1, 17))
     p.add_argument('--probe-frames', type=int, default=0, help='仅6/7/8；探针绝不生成完整播放证明')
     p.add_argument('--scene',action='store_true',help='记录已适配的6/10选段弹场，未适配形状拒绝')
-    p.add_argument('--start-stage',type=int,default=1,choices=range(1,7),help='原版关卡选择；TH10仅允许从一至三面开始')
+    p.add_argument('--start-stage',type=int,default=1,choices=range(1,7),help='原版关卡选择；TH10四面须从三面或更早进入')
     p.add_argument('--stop',help='TH10选段结束，例如4:13400；不声称完整回放')
     p.add_argument('--config',type=Path,help='原目录无配置时使用独立的已知配置来源')
     args = p.parse_args()
@@ -63,7 +63,7 @@ def main():
     game = meta['game']
     assert game in [6,10] or not args.scene,'该作尚未适配原版弹场记录'
     assert game in [6,10] or args.start_stage==1,'本作未适配关卡选择'
-    assert game!=10 or args.start_stage<=3,'TH10四面起播有原版bug，必须从更早开始'
+    assert game!=10 or args.start_stage!=4,'TH10四面起播有原版bug，须从三面或更早进入'
     assert game==10 or not args.stop,'按计数器结束选段仅支持TH10'
     source = args.game_dir.resolve()
     original = source / f'th{game:02}.exe'
@@ -102,7 +102,7 @@ def main():
     common = [cc, '-std=c++17', '-O2', '-static']
     subprocess.run(common + [str(HERE / 'wine_launcher.cpp'), '-o', str(run / 'replay-launcher.exe')], check=True)
     subprocess.run(common + ['-shared', f'-DNATIVE_GAME={game}', str(observer), '-o', str(run / 'observer.dll'),
-                            '-ldxguid', '-ldinput8', '-ld3d9' if game == 10 else '-ld3d8', '-luser32', '-lwinmm'], check=True)
+                            '-ldxguid', '-ldinput8', '-ld3d9' if game == 10 else '-ld3d8', '-luser32', '-lwinmm', '-lws2_32'], check=True)
     env = dict(os.environ, WINEPREFIX=str(prefix), WINEDEBUG='-all',
                WINEDLLOVERRIDES='d3dx9_31=b;mscoree,mshtml,winemenubuilder.exe=')
     # 正常绘制仍在不可见窗口中进行；不要把省略 GPU 绘制的残留画面当截图。
@@ -123,7 +123,10 @@ def main():
     if args.scene:
         extra=HERE/'native_scene6.hpp' if game==6 else HERE.parent/'th10_replay/native_scene.hpp'
         provenance['observer_sources'][extra.name]=digest(extra)
+        if game==10:provenance['observer_sources']['native_control.hpp']=digest(HERE.parent/'th10_replay/native_control.hpp')
     provenance.update(scene=args.scene,start_stage=args.start_stage,stop=args.stop)
+    if os.environ.get('NATIVE_CONTROL_RANGE'):
+        provenance.update(input_source='任务进程内按帧接收输入；非原录像输入复现',control_range=os.environ['NATIVE_CONTROL_RANGE'])
     (run / 'native-run.json').write_text(json.dumps(provenance, ensure_ascii=False, indent=2))
     start = time.monotonic()
     with (run / 'wine-run.log').open('w') as log:

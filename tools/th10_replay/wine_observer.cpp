@@ -1,6 +1,8 @@
-// 在原版进程中只观察回放；IAT 适配只隐藏窗口、自动操作菜单及屏蔽真实键盘。
-// 不替换 ECL、自机移动、判定、随机数或录像输入函数。
+// 默认只观察原版回放；IAT适配隐藏窗口、自动操作菜单并屏蔽真实键盘。
+// 显式设置NATIVE_CONTROL_RANGE/PORT时才启用下一帧按键反馈实验。
+// 两种模式都不替换ECL、自机移动、判定、伤害或随机数。
 #define WIN32_LEAN_AND_MEAN
+#include <winsock2.h>
 #include <windows.h>
 #include <d3d9.h>
 #include <dinput.h>
@@ -27,6 +29,7 @@ template<class T>T& field(uintptr_t address){return *reinterpret_cast<T*>(addres
 static bool readable(uintptr_t p,size_t n){MEMORY_BASIC_INFORMATION m{};return p&&VirtualQuery((void*)p,&m,sizeof(m))&&m.State==MEM_COMMIT&&!(m.Protect&(PAGE_GUARD|PAGE_NOACCESS))&&p+n<=(uintptr_t)m.BaseAddress+m.RegionSize;}
 static uintptr_t pointer(uintptr_t p){return readable(p,4)?field<uintptr_t>(p):0;}
 static void event(const char*name,int a=0,int b=0,int c=0){if(logfile){fprintf(logfile,"%u\t%s\t%d\t%d\t%d\n",GetTickCount()-startTime,name,a,b,c);fflush(logfile);}}
+#include "native_control.hpp"
 #include "native_scene.hpp"
 static void observe(){
  uintptr_t r=pointer(0x477838),p=pointer(0x477834),spell=pointer(0x4776f4);
@@ -139,5 +142,5 @@ static void hook(const char*name,void*replacement,void**original=nullptr){
  }event("missing_import");
 }
 extern "C" BOOL WINAPI DllMain(HINSTANCE instance,DWORD reason,LPVOID){if(reason!=DLL_PROCESS_ATTACH)return TRUE;DisableThreadLibraryCalls(instance);startTime=GetTickCount();logfile=fopen("observer-events.tsv","wb");event("observer_loaded");
- sceneConfig();
+ sceneConfig();controlConfig();
  hook("CreateWindowExA",(void*)createWindow);hook("ShowWindow",(void*)show);hook("SetForegroundWindow",(void*)foreground);hook("ShowCursor",(void*)cursor);hook("GetKeyboardState",(void*)keyboard);hook("MessageBoxA",(void*)message);hook("DialogBoxParamA",(void*)dialog);hook("Direct3DCreate9",(void*)create9,(void**)&realCreate9);hook("DirectInput8Create",(void*)inputCreate,(void**)&realInput);return TRUE;}

@@ -6,6 +6,35 @@ Row circle(int id,double x,double y,double r){
  Row row{};row.v[1]=id;row.v[3]=0;row.v[4]=x;row.v[5]=y;row.v[6]=row.v[7]=r;row.v[11]=1;return row;
 }
 int main(){
+ {Frame f;auto vertical=f.freeSpan({0,-208},{0,1},1);
+  assert(vertical[0]+vertical[1]==48);
+  f.add(circle(1,0,-215,2),33);vertical=f.freeSpan({0,-208},{0,1},1);
+  assert(vertical[0]+vertical[1]==48);
+ } // 板边会截住向外的按键；场外的弹不能迫使已经安全的自机上爬。
+ {Frame f;f.add(circle(1,5,0,1),33);auto span=f.freeSpan({0,0},{1,0},1);
+  assert(std::abs(span[0]-24)<1e-8&&std::abs(span[1]-3)<1e-8);
+  assert(f.operatingRoom({0,0})<span[0]+span[1]);
+ } // 一侧的近弹不应把另一侧大片可用空间抹掉。
+ {Frame f;Row r=circle(1,0,0,1);r.v[3]=2;r.v[6]=-1;r.v[7]=4;f.add(r,33);
+  auto span=f.freeSpan({0,0},{1,0},1);assert(span[0]+span[1]==48);
+ } // 无有效判定的负半宽不能在择位阶段变成虚假的弹墙。
+ {Capture c(33);c.margin=1;
+  for(int t=0;t<=120;++t){c.starts.push_back(c.rows.size());
+   for(int side:{-1,1}){Row r{};r.v[1]=side+2;r.v[3]=2;r.v[4]=side*12;
+    r.v[6]=2;r.v[7]=100;r.v[11]=1;r.v[17]=4;c.rows.push_back(r);}}
+  c.starts.push_back(c.rows.size());Driver d;d.margin=1;
+  assert(d.relocationCost(c,{0,0},{{0,0}},0,60)<d.relocationCost(c,{8,0},{{8,0}},0,60));
+ } // 同一条宽通道内应选中部，不能把远侧空地计作贴墙位置的操作余量。
+ for(double degrees:{0.,3.,6.,15.,45.}){
+  double a=degrees*pi/180;Point p{0,-176};Frame f;
+  for(int side:{-1,1}){Row r{};r.v[1]=side+2;r.v[3]=2;
+   r.v[4]=p.x+side*8*std::cos(a);r.v[5]=p.y+side*8*std::sin(a);
+   r.v[6]=2;r.v[7]=10000;r.v[8]=degrees;r.v[11]=1;f.add(r,33);
+  }
+  auto span=f.freeSpan(p,{std::cos(a),std::sin(a)},1);
+  double expected=12-2*(std::abs(std::cos(a))+std::abs(std::sin(a)));
+  assert(std::abs(span[0]+span[1]-expected)<1e-6);
+ } // 斜通道按真实法向截面计宽，不因横竖外接框而消失。
  for(double angle:{-45.,0.,45.,90.}){
   Row r{};r.v[1]=1;r.v[3]=3;r.v[7]=300;r.v[8]=angle;r.v[11]=r.v[12]=1;r.v[15]=8;
   Frame f;f.add(r,33);double a=angle*pi/180;

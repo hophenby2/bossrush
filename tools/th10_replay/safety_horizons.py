@@ -18,15 +18,21 @@ SEGMENTS = {'nitori': (3, 8283, 8820), 'musou': (4, 12211, 13291)}
 HORIZON = 120
 
 
-def load_scene(folder, reference=None, game=10):
-    meta = list(csv.DictReader((folder / 'native-scene-frames.tsv').open(), delimiter='\t'))
+def load_scene(folder, reference=None, game=10, ranges=None):
+    def selected(stage, tick):
+        return ranges is None or any(stage == s and lo <= tick <= hi for s, lo, hi in ranges)
+    with (folder / 'native-scene-frames.tsv').open() as stream:
+        meta = list(csv.DictReader(stream, delimiter='\t'))
     frames, max_error = {}, 0.
     inactive_spell_metadata=[]
     if reference:
-        trace = {(int(r['stage']), int(r['counter'])): r for r in
-                 csv.DictReader((reference / 'native-replay.tsv').open(), delimiter='\t')}
-        observed = list(csv.DictReader((folder / 'native-replay.tsv').open(), delimiter='\t'))
+        with (reference / 'native-replay.tsv').open() as stream:
+            trace = {(int(r['stage']), int(r['counter'])): r for r in csv.DictReader(stream, delimiter='\t')}
+        with (folder / 'native-replay.tsv').open() as stream:
+            observed = list(csv.DictReader(stream, delimiter='\t'))
         for r in observed:
+            if not selected(int(r['stage']), int(r['counter'])):
+                continue
             original=trace[int(r['stage']),int(r['counter'])]
             diff={k:[original[k],v] for k,v in r.items() if original[k]!=v}
             if diff:
@@ -48,6 +54,8 @@ def load_scene(folder, reference=None, game=10):
             assert h[0] == key[1] and h[3] == int(m['bullets']), f'Invalid header {key}'
             n = int(h[3]); raw = f.read(n * 160)
             assert len(raw) == n * 160, f'Truncated bodies {key}'
+            if not selected(*key):
+                continue
             rows = np.frombuffer(raw, dtype='<f8').reshape(n, 20).copy()
             assert np.isfinite(rows).all() and np.all(rows[:, 0] == h[0]), f'Invalid body {key}'
             assert key not in frames, f'Duplicate frame {key}'
@@ -59,11 +67,16 @@ def load_scene(folder, reference=None, game=10):
                 max_error = max(max_error, float(np.max(np.abs(h[1:3] - p))))
         assert not f.read(1), 'Extra scene bytes'
     assert max_error < 1e-4, max_error
-    for stage in sorted({s for s, _ in frames}):
-        ts = sorted(t for s, t in frames if s == stage)
-        assert ts == list(range(ts[0], ts[-1] + 1)), f'Missing frames in stage {stage}'
+    if ranges is not None:
+        for stage,lo,hi in ranges:
+            assert all((stage,t) in frames for t in range(lo,hi+1)),f'Missing frames in requested range {stage}:{lo}-{hi}'
+    else:
+        for stage in sorted({s for s, _ in frames}):
+            ts = sorted(t for s, t in frames if s == stage)
+            assert ts == list(range(ts[0], ts[-1] + 1)), f'Missing frames in stage {stage}'
     return frames, dict(scene_frames=len(frames), trace_position_max_error=max_error,inactive_spell_metadata_differences=inactive_spell_metadata,
-                        player_half_size=[1.25,1.25] if game==6 else [1,1], reference=str(reference) if reference else None)
+                        player_half_size=[1.25,1.25] if game==6 else [1,1], reference=str(reference) if reference else None,
+                        selected_ranges=ranges)
 
 
 def contact(rows, point, extra=0.):

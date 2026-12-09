@@ -8,7 +8,7 @@ static void sceneConfig(){
  char text[64]{};
  if(GetEnvironmentVariableA("NATIVE_TH10_SCENE",text,sizeof(text)))sceneOn=atoi(text);
  if(GetEnvironmentVariableA("NATIVE_REPLAY_START_STAGE",text,sizeof(text)))rangeStartStage=atoi(text);
- if(rangeStartStage<1||rangeStartStage>3)ExitProcess(83);
+ if(rangeStartStage<1||rangeStartStage>6||rangeStartStage==4)ExitProcess(83);
  if(GetEnvironmentVariableA("NATIVE_REPLAY_STOP",text,sizeof(text)))sscanf(text,"%d:%d",&rangeStopStage,&rangeStopFrame);
 }
 static bool inScene(int stage,int frame){return sceneOn&&((stage==3&&frame>=6800&&frame<=9900)||(stage==4&&frame>=10000&&frame<=13400)||(stage==6&&frame>=14100&&frame<=17000));}
@@ -71,6 +71,7 @@ static void observeScene(int stage,int frame,uintptr_t player){
   fprintf(laserFrames,"%d\t%d\t%08lx\t%08x\t%u\t%d\t%.6f\t%.6f\t%.9f\t%.6f\t%.6f\t%d\n",stage,frame,(unsigned long)l,vt,id,state,field<float>(l+0x24),224.-field<float>(l+0x28),a,length,width,int(active));
  }
  double px=field<int>(player+0x3cc)/100.,py=224-field<int>(player+0x3d0)/100.;
+ nativeControl(stage,frame,player,rows);
  double header[]={double(frame),px,py,double(rows.size())};
  if(fwrite(header,sizeof(header),1,sceneFile)!=1||fwrite(rows.data(),sizeof(rows[0]),rows.size(),sceneFile)!=rows.size())ExitProcess(89);
  double hx=(field<float>(player+0x410)-field<float>(player+0x404))*.5,hy=(field<float>(player+0x414)-field<float>(player+0x408))*.5;
