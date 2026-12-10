@@ -1,3 +1,4 @@
+local Affix=dofile('mod/GAME/original/rogue_affix_bridge.lua')
 -- TH16 Bullet::run_ex及step_ex_00..21；本作位掩码、参数哨兵及变换状态独立。
 local ffi,bit=require('ffi'),require('bit')
 local V=dofile('mod/GAME/original/modern_vm.lua')
@@ -136,7 +137,7 @@ function M.component(b,op,scale)
         b.vz=0;T.tick(p.timer,scale)
     elseif op==0x80000 then
         local p=states[9];if p.timer.current>=p.ints[0]then b.ex_flags=bit.band(b.ex_flags,bit.tobit(0xfffffff6));return 1 end
-        b.x,b.y,b.z=f(b.x+f(p.vector.x*scale)),f(b.y+f(p.vector.y*scale)),f(b.z+f(p.vector.z*scale));T.reset(p.timer)
+        local x,y=b.x,b.y;b.x,b.y,b.z=f(b.x+f(p.vector.x*scale)),f(b.y+f(p.vector.y*scale)),f(b.z+f(p.vector.z*scale));Affix.move(16,b,x,y,(b.hitbox_diameter or 0)*.5,false,true);T.reset(p.timer)
     elseif op==4096 then
         local p=states[6];local w,h=assert(b.host.sprite_size)(b)
         if outside(b,w,h)then

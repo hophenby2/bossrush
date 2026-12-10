@@ -7,7 +7,7 @@
   "max_absolute_error": 4.768371586472142e-08,
   "scope": "原4370A0/438CB0/4377D0/438750及真实ANM、节点链、24段和条带顶点，八EX序列、两弹型/颜色及三倍率；堆分配、玩家旋转矩形接触和GPU提交为显式边界；不含消除/分割、其他EX和原生画面。",
   "code_sha256": {
-    "laser_curve.lua": "6de0bb986016001d7fed0bd0d6ea3c0d7940bee6277a6a2e38ca9b341511e441",
+    "laser_curve.lua": "a828fd4d288f610f0169367959444d6089dbffc0bc19dc0921c34d809a4d91a6",
     "laser_curve_node.lua": "497b5d22d8d07838601726a487adc2226637c0d8b2bda3c1920f58959cb11328",
     "laser_curve_geometry.lua": "0c7b1975066cc8d5f6377598b12df70cc19122f1fe3daac15fb794a4646ee99d",
     "laser_visuals.lua": "d8b6f7000fa4ed3be42253e94d845f2d79930f9f83dc4773c2775fc7149a2282",

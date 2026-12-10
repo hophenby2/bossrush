@@ -94,7 +94,8 @@ function A.draw(seed,index,number,entry,context)
             for _,id in ipairs(pool) do
                 local t=A.terms[id]
                 local axis=t.axis or id
-                if not axes[axis] and not (t.axis=='visibility' and A.hasNightblind(entry)) then
+                if not axes[axis] and not (t.axis=='visibility' and A.hasNightblind(entry))
+                    and not(id=='immortal'and entry and entry.no_timeout)then
                     -- 等级/互斥变体共用一份权重；先选类型，再在类型内等概率选择。
                     local group=groups[axis]
                     if not group then group={};groups[axis]=group;available[#available+1]=group end
@@ -122,6 +123,7 @@ function A.reset()
     A.slideFriction=.05;A.oilRate=1;A.immortalDamage=0;A.barrierSpeedRate=.5
 end
 function A.begin(run,number,restoredRows)
+    if NativeRogueAffixes then NativeRogueAffixes.clear()end
     Chaos.clear()
     Effects.clear()
     A.reset()
@@ -186,6 +188,7 @@ function A.activate(run)
     if A.enabled(run) and run.affixes then run.affixes.active=true end
 end
 function A.clear(run)
+    if NativeRogueAffixes then NativeRogueAffixes.clear()end
     Chaos.clear()
     Effects.clear()
     A.reset()

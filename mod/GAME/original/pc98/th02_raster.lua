@@ -1,3 +1,4 @@
+local AffixRaster=dofile('mod/GAME/original/pc98/rogue_raster.lua')
 -- TH02原双页VRAM、master.lib绘制请求及GDC两段显示。图块从原VRAM保留区读取。
 local ffi,bit=require('ffi'),require('bit')
 local function load(n)return dofile('mod/GAME/original/pc98/'..n..'.lua')end
@@ -7,7 +8,7 @@ local Font=load('th04_font');local bitmap=dofile('mod/GAME/original/2/bitmaps.lu
 local SIZE=32768*8
 local page_context=setmetatable({},{__mode='k'})
 local function pixel(p,x,y,color)
-    local at=(y*640+x)%SIZE;p[at]=color%16;local c=page_context[p];if c then c.mask[at]=c.foreground and 1 or 0 end
+    local at=(y*640+x)%SIZE;if AffixRaster.write(p,at,color)then return end;p[at]=color%16;local c=page_context[p];if c then c.mask[at]=c.foreground and 1 or 0 end
 end
 local function range(a,b,first,last)
     if a>b then a,b=b,a end;a,b=math.max(first,a),math.min(last,b);if a<=b then return a,b end
@@ -16,7 +17,7 @@ local function rectangle(r,p,l,t,x,y,color,clip)
     local c=clip or r.clip;local left,right=range(l,x,c.left,c.right);if not left then return end
     local top,bottom=range(t,y,c.top,c.bottom);if not top then return end
     local context=page_context[p]
-    for row=top,bottom do ffi.fill(p+row*640+left,right-left+1,color);if context then ffi.fill(context.mask+row*640+left,right-left+1,context.foreground and 1 or 0)end end
+    for row=top,bottom do AffixRaster.clear(p,row*640+left,right-left+1);ffi.fill(p+row*640+left,right-left+1,color);if context then ffi.fill(context.mask+row*640+left,right-left+1,context.foreground and 1 or 0)end end
 end
 local screen={left=0,top=0,right=639,bottom=399}
 local function mono(p,rows,left,top,color,roll)
@@ -71,7 +72,7 @@ local function tile_copy(r,w,q,roll)
         local row={};for x=0,15 do row[x]=tonumber(p[((sy+y)*640+sx+x)%SIZE])end
         for x=0,15 do local at=(top*640+left+x)%SIZE;local old=tonumber(p[at]);local value=row[x]
             if r.egc_mode==0x08fc then value=bit.bor(value,old)else assert(r.egc_mode==0x3100 or r.egc_mode==0x1100,'TH02未知原EGC操作')end
-            p[at]=bit.bor(bit.band(old,bit.bxor(planes,15)),bit.band(value,planes));page_context[p].mask[at]=0
+            AffixRaster.clear(p,at,1);p[at]=bit.bor(bit.band(old,bit.bxor(planes,15)),bit.band(value,planes));page_context[p].mask[at]=0
         end
     end
 end
@@ -136,6 +137,10 @@ function R.page_flip(r,w)
 end
 function R.request(r,w,k,q)
     local p,c=r.pages[r.access],w.context
+    AffixRaster.begin(p,2,w.completed_frames,r.masks[r.access])
+    local bullet=k=='bullet_draw'or k=='pellet_draw'
+    AffixRaster.select(p,bullet,false)
+    if bullet and AffixRaster.giant(p,q.x+(k=='pellet_draw'and 4 or 8),q.y+(k=='pellet_draw'and 4 or 8),false)then return true end
     for page=0,1 do page_context[r.pages[page]].foreground=w.draw_foreground==true end
     if k=='draw32'or k=='draw16'or k=='draw'or k=='draw_unrolled'or k=='draw_rect'or k=='draw_white'or k=='draw_plane'or k=='zoom'or k=='bullet_draw'then sprite(r,w,q,k)
     elseif k=='marisa_flash'then flash(r,w,q,2,96)
@@ -150,7 +155,7 @@ function R.request(r,w,k,q)
     elseif k=='tile_clear'then rectangle(r,p,q.x,q.y,q.x+15,q.y+15,0,screen)
     elseif k=='grcg'then r.color=q
     elseif k=='clip'then r.clip=q
-    elseif k=='graph_clear'then ffi.fill(p,SIZE);ffi.fill(r.masks[r.access],SIZE)
+    elseif k=='graph_clear'then AffixRaster.clear(p,0,SIZE);ffi.fill(p,SIZE);ffi.fill(r.masks[r.access],SIZE)
     elseif k=='grcg_fill'then rectangle(r,p,0,0,639,399,r.color)
     elseif k=='fill'or k=='box'then rectangle(r,p,q.left,q.top,q.right,q.bottom,r.color)
     elseif k=='box8'then rectangle(r,r.pages[q.page or r.access],math.floor(q.left/8)*8,q.top,math.floor(q.right/8)*8+7,q.bottom,r.color)
@@ -181,7 +186,7 @@ function R.request(r,w,k,q)
     elseif k=='graph_scroll'then if type(q)=='number'then r.display={lines=400-q,address1=q*40,address2=0}else r.display={lines=q.lines or q.line1,address1=q.address1 or q.adr1,address2=q.address2 or q.adr2}end
     elseif k=='access_page'then assert(q==0 or q==1);r.access=q
     elseif k=='show_page'then assert(q==0 or q==1);r.show=q
-    elseif k=='copy_page'then assert(q==0 or q==1);ffi.copy(r.pages[1-q],r.pages[q],SIZE);ffi.copy(r.masks[1-q],r.masks[q],SIZE)
+    elseif k=='copy_page'then assert(q==0 or q==1);AffixRaster.copy(r.pages[1-q],r.pages[q],0,0,SIZE);ffi.copy(r.pages[1-q],r.pages[q],SIZE);ffi.copy(r.masks[1-q],r.masks[q],SIZE)
     elseif k=='palette'then R.palette(r,q.colors,q.tone)
     elseif k=='palette_100'then R.palette(r,c.palette,100)
     elseif k=='overlay_wipe'then H.wipe(r.text)
@@ -202,7 +207,7 @@ function R.rgba(r,blink,slice)
     for i=0,15 do local c=r.palette[i];colors[i]=4278190080+c[1]+c[2]*256+c[3]*65536 end
     local p=r.pages[r.show];local display=r.display;local count=math.min(display.lines,400)
     for y=0,399 do local at=(y<count and display.address1*16+y*640 or display.address2*16+(y-count)*640)%SIZE
-        for x=0,639 do local offset=(at+x)%SIZE;out[y*640+x]=slice=='foreground'and r.masks[r.show][offset]==0 and 0 or colors[tonumber(p[offset])]end
+        for x=0,639 do local offset=(at+x)%SIZE;out[y*640+x]=AffixRaster.resolve(p,offset,r.palette,slice,x,y)or(slice=='foreground'and r.masks[r.show][offset]==0 and 0 or colors[tonumber(p[offset])])end
     end
     -- TRAM在硬件上盖住所有图形：背景先挖空，前景完整合成，连项目自机也受原遮罩约束。
     Text.overlay(r.text,out,r.gaiji,r.font,blink,slice=='background');return out

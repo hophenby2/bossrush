@@ -10,11 +10,14 @@ local Collision=dofile('mod/GAME/original/16/collision_geometry.lua')
 local definitions=dofile('mod/GAME/original/16/bullet_types.lua')
 local f=V.f32
 local B={}
+local Affix=dofile('mod/GAME/original/rogue_affix_bridge.lua')
 local function flag(b,n)return bit.band(b.flags,n)~=0 end
 local function event(p,name,...)return assert(p.host.event,'TH16子弹事件服务缺失：'..name)(name,...)end
 local function has(b,n)return bit.band(b.ex_flags,n)~=0 end
 local function move(b,scale,rate)
+    local x,y=Affix.position(16,b)
     b.x,b.y,b.z=f(b.x+f(f(b.vx*scale)*rate)),f(b.y+f(f(b.vy*scale)*rate)),f(b.z+f(f(b.vz*scale)*rate))
+    Affix.move(16,b,x,y,b.hitbox_diameter*.5)
 end
 local function bounded(n,maximum)assert(n>=0 and n<maximum and n==math.floor(n),'TH16子弹记录索引越界');return n end
 local function cancel_script(b,birth)
@@ -137,6 +140,7 @@ local function spawn(p,r,strings,column,layer,reference,scale)
             bounce_size=assert(p.host.bounce_size),sprite_size=function(o)return p.animation.sprite(o.vm)end})
         b.slot=slot;b.state_time,b.time_alive,b.timer_1420,b.timer_1434=T.new(),T.new(),T.new(),T.new();b.cancel_script=0;p.slots[slot]=b
     end
+    Affix.spawn(b)
     for _,name in ipairs({'x','y','z','vx','vy','vz','speed','angle'})do b[name]=birth[name]or 0 end
     b.next,b.previous=p.first,nil;if p.first then p.first.previous=b end;p.first=b
     b.flags=bit.bor(b.flags,1);b.state=1;T.reset(b.state_time);T.reset(b.time_alive);b.invuln=0;b.scale,b.scale_i.duration=1,0
@@ -185,6 +189,7 @@ local function step(p,b,scale)
         if not(b.state_time.current>=8 and collision(p,b,scale,false)==1)and p.animation.variable(b.vm,10000)~=0 then b.state=1;active=true end
     end
     if active then
+        Affix.position(16,b)
         local settled=false
         for _=1,65536 do
             if not has(b,0x4000000)then B.commands(p,b,scale)end
@@ -253,9 +258,13 @@ function B.clear_rectangle(p,pos,size,angle,mode,scale)
     return 0
 end
 function B.draw(p)
+    local target=Affix.beginDraw(16)
     for layer=0,5 do for _,b in ipairs(p.layers[layer]or{})do
-        if b.overlay and p.animation.visible(b.overlay)then p.animation.draw(b.overlay,b,true)end
-        p.animation.draw(b.vm,b,false)
+        if not Affix.giant(16,b,b.vm.color_1 and b.vm.color_1[4],p.animation.visible(b.vm)or b.overlay and p.animation.visible(b.overlay))then
+            if b.overlay and p.animation.visible(b.overlay)then p.animation.draw(b.overlay,b,true)end
+            p.animation.draw(b.vm,b,false)
+        end
     end end
+    Affix.endDraw(target)
 end
 return B

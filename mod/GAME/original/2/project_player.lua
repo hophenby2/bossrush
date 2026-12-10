@@ -12,7 +12,7 @@ function P.stock(m)
     if not lstg.var.upgrades then GameDrops.reset()end;return assert(lstg.var.upgrades.players[GameDrops.slot(p)])
 end
 function P.sync_actor(o)
-    local q=o.point;o.x,o.y,o.vx,o.vy=q.x-224,200-q.y,0,0;o.hp,o.maxhp=32767,32767
+    local q=o.point;o.IsBoss=q.IsBoss;o.x,o.y,o.vx,o.vy=q.x-224,200-q.y,0,0;o.hp,o.maxhp=32767,32767
     local enabled=q.active and not o.session.project_dialog;o._colli=enabled;SetAttr(o,'colli',enabled)
     local profile=Collision.bind(o,q.rx,q.ry,'box',0,0,'box');profile.noDamage,profile.noContact=not enabled,true
 end
@@ -61,10 +61,14 @@ end
 function P.damage(m,w,x,y,width,height,owner)
     assert(m.project_counts,'TH02项目命中缺少原逻辑帧前缀');owner=assert(owner,'TH02项目命中缺少原对象所有者')
     local rows=m.project_rows[owner]or{};m.project_rows[owner]=rows;local index=(m.project_counts[owner]or 0)+1;m.project_counts[owner]=index
-    local q=rows[index]or{owner=owner,pending=0,remainder=0};rows[index]=q;q.x,q.y,q.rx,q.ry,q.active=x+(width-8)/2,y-8+height/2,(width+8)/2,height/2,true
+    local q=rows[index]or{owner=owner,pending=0,remainder=0};rows[index]=q;q.IsBoss=not w.in_enemies;q.x,q.y,q.rx,q.ry,q.active=x+(width-8)/2,y-8+height/2,(width+8)/2,height/2,true
     local amount=q.pending;q.pending=0;if not(lstg.var.rogue_run and lstg.var.rogue_run.source_hp)then amount=amount/HP.scale end
     amount=amount+q.remainder;local integer=math.floor(amount);q.remainder=amount-integer
-    if w.context.bombing and bit.band(w.context.stage_frame%256,w.player.shots.bomb_mask)==0 then integer=integer+1 end
+    if w.context.bombing and bit.band(w.context.stage_frame%256,w.player.shots.bomb_mask)==0 then
+        local rate=RogueAffixes and RogueAffixes.damageRate(q)or 1
+        local factor=GameHPScale and GameHPScale.targetFactor(q.object)or 1
+        local damage=rate/factor+(q.bomb_remainder or 0);local whole=math.floor(damage);q.bomb_remainder=damage-whole;integer=integer+whole
+    end
     integer=integer%65536
     w.score.delta=math.floor(w.score.delta/65536)*65536+(w.score.delta%65536+integer)%65536
     if w.in_enemies then w.enemies.score_delta=w.score.delta%4294967296 end

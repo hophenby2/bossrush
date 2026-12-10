@@ -23,7 +23,7 @@ function E.update(s,c,bullets,sparks,random,sink)
             local left,top=V.wrap(q.x-192),V.wrap(q.y-192)
             if(c.bullets.player_x-left)%65536<384 and(c.bullets.player_y-top)%65536<384 then s.player_hit=1 end
             if q.age<56 then local aim=V.angle(q.x,q.y,c.bullets.player_x,c.bullets.player_y);local delta=(aim-q.angle)%256;q.angle=(q.angle+(delta<128 and 1 or -1))%256 end
-            s.hit_x,s.hit_y=q.x,q.y;C.emit(sink,1,s.hit_x,s.hit_y,192,192);q.damage=V.wrap(c.hit and c.hit(s.hit_x,s.hit_y,192,192)or 0)
+            s.hit_x,s.hit_y=q.x,q.y;C.emit(sink,1,s.hit_x,s.hit_y,192,192);q.damage=V.wrap(c.hit and c.hit(s.hit_x,s.hit_y,192,192,q)or 0)
             if q.damage~=0 then sound(4)end;q.hp=V.wrap(q.hp-q.damage)
             if q.hp<=0 then
                 sound(3);s.score_delta=(s.score_delta+3000)%4294967296;q.flag,q.age=16,0;F.spark.add_random(sparks,q.x,q.y,64,8,random);C.emit(sink,4,q.x,q.y,3)

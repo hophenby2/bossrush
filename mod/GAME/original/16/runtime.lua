@@ -1,3 +1,4 @@
+local Affix=dofile('mod/GAME/original/rogue_affix_bridge.lua')
 -- TH16关卡会话；各管理器按原始UpdateFunc优先级推进，显示和输入由宿主接入。
 local bit=require('bit')
 local V=dofile('mod/GAME/original/modern_vm.lua');local f=V.f32
@@ -236,6 +237,7 @@ function M.start(m,entry,params)
     Audio.play_music(m.audio,m.chapter,false);return Enemies.spawn(m.manager,entry or'main',params)
 end
 function M.update(m,input)
+    Affix.before(16)
     assert(m.started and not m.stopped,'TH16会话未运行')
     A.update(m.animations,true,false) -- 9
     external(m,'score_update') -- GameThread 15

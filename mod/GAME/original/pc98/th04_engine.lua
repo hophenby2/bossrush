@@ -1,3 +1,4 @@
+local AffixRaster=dofile('mod/GAME/original/pc98/rogue_raster.lua')
 -- TH04原生显示/刷新桥；正式入口与诊断共用同一MAIN、资源和光栅器。
 local Session=dofile('mod/GAME/original/pc98/th04_session.lua')
 local Raster=dofile('mod/GAME/original/pc98/th04_raster.lua')
@@ -43,7 +44,7 @@ function E.draw(e,slice)
     if not e[key]then
         local previous=GetResourceStatus();SetResourceStatus('stage');e[key]=Pixels.new(e.name..(slice=='background'and':background'or''),640,400,bytes);SetResourceStatus(previous)
     else Pixels.update(e[key],bytes)end
-    SetViewMode('ui');Pixels.draw(e[key],screen.width/2,screen.height/2,e.scale);SetViewMode('world')
+    SetViewMode('ui');Pixels.draw(e[key],screen.width/2,screen.height/2,e.scale,AffixRaster.blend());SetViewMode('world')
     e.renders=e.renders+1;return indexed,bytes
 end
 function E.stop(e)

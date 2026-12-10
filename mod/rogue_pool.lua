@@ -101,7 +101,7 @@ function P.build(filters)
                     seen[id]=true
                     bucket.cards[#bucket.cards+1]={key=source.code..':'..id,index=index,level=source.level,source=source.code,
                         cardId=id,title=label~='' and label or (first.card.is_sc and first.card.name or '非符'),
-                        spell=first.card.is_sc==true,difficulty=difficulty,originalDifficulty=tag.difficulty,kind=tag.kind,survival=survival,
+                        spell=first.card.is_sc==true,difficulty=difficulty,originalDifficulty=tag.difficulty,kind=tag.kind,survival=survival,no_timeout=first.card.native_no_timeout==true,
                         stage=tag.stage or stageById[source.level] and stageById[source.level][id]}
                 end
             end

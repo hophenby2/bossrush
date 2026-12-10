@@ -1,3 +1,4 @@
+local Affix=dofile('mod/GAME/original/rogue_affix_bridge.lua')
 -- TH02 main_01a.cpp::stage_init/stage_loop的池与调用顺序所有者。
 -- 原等待/对话在同一协程栈上挂起，不能提前运行其后的原逻辑；像素/声音由明确宿主服务消费。
 local function load(n)return dofile('mod/GAME/original/pc98/th02_'..n..'.lua')end
@@ -127,6 +128,7 @@ function W.stage_init(w,id)
     w.initialized=true
 end
 local function frame(w)
+    Affix.before(2)
     local c,k,p,s,o=w.context,w.clock,w.player,w.common,w.sink;w.draw_foreground=false
     if w.services.before_frame then w.services.before_frame(w)end
     context(w);o('sound_update');w.services.overlay_update(w)

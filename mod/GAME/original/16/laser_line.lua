@@ -1,3 +1,4 @@
+local Affix=dofile('mod/GAME/original/rogue_affix_bridge.lua')
 -- TH16 LaserLineInf：原作直线激光、18条EX、按16单位切分和三个嵌入动画。
 local ffi,bit=require('ffi'),require('bit')
 local V=dofile('mod/GAME/original/modern_vm.lua')
@@ -119,7 +120,7 @@ function L.tick(l,scale)
     local p=l.inner
     if l.hit_length<p.laser_new_arg_2 then l.hit_length=f(l.hit_length+f(l.length*scale));if l.hit_length>p.laser_new_arg_2 then l.hit_length=tonumber(p.laser_new_arg_2)end
     else
-        l.start_offset=f(l.start_offset+f(l.length*scale));l.position=add(l.position,l.tip_offset,scale)
+        l.start_offset=f(l.start_offset+f(l.length*scale));local ox,oy=l.position.x,l.position.y;l.position=add(l.position,l.tip_offset,scale);Affix.move(16,l.position,ox,oy,0,true)
         if p.laser_new_arg_3>0 and f(l.hit_length+l.start_offset)>p.laser_new_arg_3 then
             l.hit_length=f(p.laser_new_arg_3-l.start_offset);p.laser_new_arg_2=l.hit_length;if l.hit_length<=0 then return 1 end
         end

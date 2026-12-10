@@ -1,3 +1,4 @@
+local Affix=dofile('mod/GAME/original/rogue_affix_bridge.lua')
 -- TH12 1.00b的429610/42ADA0/42C770；三种family的空虚函数同样属于原始行为。
 -- 宿主负责动画、判定、派生和消除；运动模块不会用空实现吞掉这些调用。
 local bit=require('bit')
@@ -90,7 +91,7 @@ function L.step(p,l,scale)
     if l.kind==0 then
         if l.length<q.limit then l.length=f(l.length+l.speed*s);if l.length>q.limit then l.length=tonumber(q.limit)end
         else
-            l.travel=f(l.travel+l.speed*s);l.x,l.y,l.z=f(l.x+f(l.vx*s)),f(l.y+f(l.vy*s)),f(l.z+f(l.vz*s))
+            local ox,oy=l.x,l.y;l.travel=f(l.travel+l.speed*s);l.x,l.y,l.z=f(l.x+f(l.vx*s)),f(l.y+f(l.vy*s)),f(l.z+f(l.vz*s));Affix.move(12,l,ox,oy,0,true)
             if q.end_distance>0 and l.length+l.travel>q.end_distance then
                 l.length=f(q.end_distance-l.travel);q.limit=l.length;if l.length<=0 then return 1 end
             end
@@ -106,7 +107,7 @@ function L.step(p,l,scale)
         if l.length<q.limit then l.length=f(l.length+l.speed*s);if l.length>q.limit then l.length=tonumber(q.limit)end end
         l.angle=V.normalize(f(l.angle+f(q.angular_velocity*s)))
         if bit.band(q.flags,1)~=0 then local boss=invoke(p,'boss');if boss then l.x,l.y,l.z=boss[1],boss[2],boss[3]end end
-        l.x,l.y,l.z=f(l.x+f(q.velocity[0]*s)),f(l.y+f(q.velocity[1]*s)),f(l.z+f(q.velocity[2]*s))
+        local ox,oy=l.x,l.y;l.x,l.y,l.z=f(l.x+f(q.velocity[0]*s)),f(l.y+f(q.velocity[1]*s)),f(l.z+f(q.velocity[2]*s));Affix.move(12,l,ox,oy,0,true)
         if l.state==3 then if l.timer.current>=q.delay then reset(l.timer);l.state=4 end
         else
             if l.state==4 then
@@ -124,7 +125,7 @@ function L.step(p,l,scale)
     else
         local nodes=l.nodes
         for i=#nodes,2,-1 do local d,r=nodes[i],nodes[i-1];d.x,d.y,d.z,d.angle,d.speed=r.x,r.y,r.z,r.angle,r.speed end
-        local n=nodes[1];n.x,n.y,n.z=f(n.x+l.vx),f(n.y+l.vy),f(n.z+l.vz);n.angle,n.speed=l.angle,l.speed;l.x,l.y,l.z=n.x,n.y,n.z
+        local n=nodes[1];local ox,oy=n.x,n.y;n.x,n.y,n.z=f(n.x+l.vx),f(n.y+l.vy),f(n.z+l.vz);Affix.move(12,n,ox,oy,0,true);n.angle,n.speed=l.angle,l.speed;l.x,l.y,l.z=n.x,n.y,n.z
         if l.grace.current>0 or has(l,0x400)then dec(l.grace,s)
         else local visible=false;for _,node in ipairs(nodes)do if not outside(node.x,node.y,l.width)then visible=true;break end end;if not visible then return 1 end end
         local distance,once=0,false

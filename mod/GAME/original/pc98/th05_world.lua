@@ -1,3 +1,4 @@
+local Affix=dofile('mod/GAME/original/rogue_affix_bridge.lua')
 -- TH05 runtime/gameplay_loop.cpp的状态与原帧调用顺序；图形服务消费本帧有序请求。
 local function load(n)return dofile('mod/GAME/original/pc98/th05_'..n..'.lua')end
 local M,T,VM,U=load('math'),load('stage'),load('vm'),load('setup')
@@ -130,6 +131,7 @@ function W.new(options,services)
         if kind=='boss'and w.boss_name=='alice'and not laser then
             for i=0,1 do local p=c.custom[i];if p.flag==1 and p.x==c.shot_box_x and p.y==c.shot_box_y then kind,owner='puppet',p;break end end
         end
+        if c.project_hit_owner then kind,owner='enemy',c.project_hit_owner end
         if laser then w.beam_owner=w.beam_owner or{};owner=w.beam_owner;kind='beam'end
         local damage
         if w.services.sample_damage then damage=w.services.sample_damage(w,kind,owner,c.shot_box_x,c.shot_box_y,c.shot_box_rx,c.shot_box_ry,c.against_boss~=0,laser)
@@ -154,6 +156,7 @@ local function callback_name(c,field,list,key)
     error('TH05未接入原回调：'..field..'='..tostring(value))
 end
 local function frame(w,keys,shift)
+    Affix.before(5)
     local c,out=w.c,w.out;c.keys,c.shift=keys,(shift==true or type(shift)=='number'and shift~=0)and 1 or 0;w.draw_foreground=false;w.frame_damage=0
     if w.services.begin_frame then w.services.begin_frame(w)end
     U.std_update(c,out)

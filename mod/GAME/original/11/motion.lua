@@ -1,3 +1,4 @@
+local Affix=dofile('mod/GAME/original/rogue_affix_bridge.lua')
 -- TH11 BulletMotionPatterns.cpp：共享第3槽的转向及独立加速状态；保持原作执行顺序。
 -- 尚未接入的反弹、插值等状态拒绝推进，避免把轨迹简化成匀速。
 local bit=require('bit')
@@ -146,7 +147,7 @@ function M.update(b,scale)
     if flag(b,0x8000000)then
         local p=b.patterns[10]
         if p.timer.current>=p.duration then clear(b,0xa)
-        else b.x=f(b.x+f(p.x*scale));b.y=f(b.y+f(p.y*scale));b.z=f(b.z+f(p.z*scale))end
+        else local x,y=b.x,b.y;b.x=f(b.x+f(p.x*scale));b.y=f(b.y+f(p.y*scale));b.z=f(b.z+f(p.z*scale));Affix.move(11,b,x,y,Affix.radius11(b),false,true)end
         set(p.timer,-1,true)
     end
     if flag(b,0x1000) then

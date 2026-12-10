@@ -81,4 +81,5 @@ function F.finished(s)
     end
     s.practice_result=result;return true,result
 end
+F.prepare=dofile('mod/GAME/original/rogue_affix_bridge.lua').preparation(F.prepare)
 return F

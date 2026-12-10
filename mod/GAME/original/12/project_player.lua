@@ -71,7 +71,7 @@ function P.refresh(_,p)
     p.vm.visible=false
 end
 function P.sync_actor(o)
-    local a=o.actor;local q=a.project_points[o.point]
+    local a=o.actor;local q=a.project_points[o.point];o.IsBoss=bit.band(a.flags,0x400000)~=0
     o.x,o.y,o.vx,o.vy=q[1],224-q[2],0,0;o.hp,o.maxhp=math.max(1,a.life),math.max(1,a.total_life)
     local accepts=not a.done and bit.band(a.flags,0x21)==0
     o._colli=accepts;SetAttr(o,'colli',accepts)

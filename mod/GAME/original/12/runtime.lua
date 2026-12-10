@@ -1,3 +1,4 @@
+local Affix=dofile('mod/GAME/original/rogue_affix_bridge.lua')
 -- TH12 会话的正式逻辑层；引擎载体与诊断均调用同一更新顺序，外部显示/音频服务必须显式提供。
 local bit=require('bit')
 local V=dofile('mod/GAME/original/modern_vm.lua')
@@ -226,6 +227,7 @@ function M.new(chapter,selection,options,host)
 end
 function M.start(m,entry,spawn)m.root=Scene.spawn(m.scene,entry,spawn or{x=0,y=128,z=0,life=1000});return m.root end
 function M.update(m,input)
+    Affix.before(12)
     local s=m.scene;local scale=f(s.actor_host.scale or 1);s.scale=scale
     -- 原始更新链：显示分数10、STD12、转场14、弹出字15、自机16、Bomb17、敌机18、UFO19、激光20、子弹21、掉落22、符卡23、HUD25、动态ANM27。
     Resources.update_score(m.resources);Stage.update(m.background,scale);Screen.update(m.screen,scale);external(m,'popup_update',scale)

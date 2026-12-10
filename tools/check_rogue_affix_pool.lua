@@ -49,6 +49,13 @@ for seed=1,300 do
         check(not axes[axis],'多次抽取后仍不可重复或抽到矛盾词条');axes[axis]=true
     end
 end
+A.counts=drawCounts;Rand=random
+local possible=false
+for seed=1,2000 do
+ for _,id in ipairs(A.draw(seed,1,6,{no_timeout=true}))do check(id~='immortal','没有原生时限的攻击不能抽到不死')end
+ for _,id in ipairs(A.draw(seed,1,6,{}))do if id=='immortal'then possible=true end end
+end
+check(possible,'有原生时限的攻击仍保留不死词条')
 print('词条权重、组内等级、夜盲筛选、灾厄封印与一石二鸟检查通过：'..n..'项')
 ]=]
 assert(loadstring(setup..checks))()

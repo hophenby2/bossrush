@@ -97,12 +97,15 @@ do
             key=code;menu.frame(o);check(focusKey()==wanted,'四方向焦点没有按可见行列移动：'..mode..':'..tostring(wanted))
         end
         check(focusKey()=='TH32','再次展开没有选中红魔乡')
-        arrow(KEY.RIGHT,'TH34');arrow(KEY.DOWN,'TH40')
-        arrow(KEY.RIGHT,'TH38');arrow(KEY.DOWN,'TH37');arrow(KEY.UP,'TH38')
-        arrow(KEY.LEFT,'TH40');arrow(KEY.UP,'TH34')
-        arrow(KEY.DOWN,'TH40');arrow(KEY.DOWN,'TH43');arrow(KEY.LEFT,'TH41');arrow(KEY.RIGHT,'TH43')
+        arrow(KEY.RIGHT,'TH34');arrow(KEY.DOWN,'TH38')
+        arrow(KEY.RIGHT,'TH41');arrow(KEY.DOWN,mode=='roguelike'and'TH42'or'TH44');arrow(KEY.UP,'TH41')
+        arrow(KEY.LEFT,'TH38');arrow(KEY.UP,'TH34')
+        arrow(KEY.DOWN,'TH38');arrow(KEY.DOWN,'TH39');arrow(KEY.LEFT,'TH37');arrow(KEY.RIGHT,'TH39')
+        arrow(KEY.UP,'TH38');arrow(KEY.RIGHT,'TH41');arrow(KEY.RIGHT,'TH43')
         local qixia=menu.entries(o)[o.pool_focus-1]
-        check(qixia.x==646 and qixia.y==316,'栖霞园没有放到祈华梦右侧那格')
+        check(qixia.x==823 and qixia.y==354,'栖霞园没有放到祈华梦右侧那格')
+        local works={};for _,row in ipairs(menu.entries(o))do if row.group=='stages'then works[row.key]=true end end
+        for _,code in ipairs({'TH44','TH45','TH46','TH47','TH48','TH49'})do check(works[code],'新增六作没有进入高级筛选：'..code)end
         o.pool_focus=2
         for _=1,#options+3 do
             key=KEY.UP;menu.frame(o);check(o.pool_focus~=1,'上键进入了高级选项标题')

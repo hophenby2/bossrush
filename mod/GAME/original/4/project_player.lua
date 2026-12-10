@@ -35,7 +35,7 @@ function P.new(m)
     local p=player_of(m);m.project_saved={dialog=p.dialog,hide=p.hide};m.project_rows={};m.hazard=New(Hazard,m.root)
 end
 function P.sync_actor(o)
-    local q=o.point;o.x,o.y,o.vx,o.vy=q.x/16-192,184-q.y/16,0,0;o.hp,o.maxhp=math.max(1,q.owner.hp or q.owner.boss and q.owner.boss.hp or 1),32767
+    local q=o.point;o.IsBoss=q.IsBoss;o.x,o.y,o.vx,o.vy=q.x/16-192,184-q.y/16,0,0;o.hp,o.maxhp=math.max(1,q.owner.hp or q.owner.boss and q.owner.boss.hp or 1),32767
     local enabled=q.active and not o.session.root.session.dialog
     o._colli=enabled;SetAttr(o,'colli',enabled)
     local profile=Collision.bind(o,q.rx/16,q.ry/16,'box',0,0,'box');profile.noDamage,profile.noContact=not enabled,true
@@ -62,7 +62,7 @@ function P.damage(m,w,kind,owner,x,y,rx,ry,against)
     assert(m.project_counts,'TH04项目命中缺少帧前缀')
     local rows=m.project_rows[owner]or{};m.project_rows[owner]=rows
     local index=(m.project_counts[owner]or 0)+1;m.project_counts[owner]=index
-    local q=rows[index]or{owner=owner,pending=0,remainder=0};rows[index]=q
+    local q=rows[index]or{owner=owner,pending=0,remainder=0};rows[index]=q;q.IsBoss=kind=='boss'or kind=='midboss'
     q.x,q.y,q.rx,q.ry,q.active=x,y,rx,ry,true
     local amount=q.pending;q.pending=0
     if not(lstg.var.rogue_run and lstg.var.rogue_run.source_hp)then amount=amount/HP.scale end

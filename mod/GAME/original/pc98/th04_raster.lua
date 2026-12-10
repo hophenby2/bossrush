@@ -1,3 +1,4 @@
+local AffixRaster=dofile('mod/GAME/original/pc98/rogue_raster.lua')
 -- port64/view.cpp/render_main的索引画面。每次显示只消费MAIN已经缓存的绘制请求。
 local ffi,bit=require('ffi'),require('bit')
 local function load(name)return dofile('mod/GAME/original/pc98/th04_'..name..'.lua')end
@@ -11,10 +12,10 @@ local Font=load('font')
 local font=dofile('mod/GAME/original/4/point_font.lua')
 local R={}
 local function page()return ffi.new('uint8_t[?]',640*400)end
-local function pixel(p,x,y,color)if x>=0 and x<640 and y>=0 and y<400 then p[y*640+x]=color%16 end end
+local function pixel(p,x,y,color)if x>=0 and x<640 and y>=0 and y<400 then if not AffixRaster.write(p,y*640+x,color)then p[y*640+x]=color%16 end end end
 local function rect(p,left,top,width,height,color)
     local x0,x1=math.max(0,left),math.min(640,left+width)
-    if x0>=x1 then return end;for y=math.max(0,top),math.min(400,top+height)-1 do ffi.fill(p+y*640+x0,x1-x0,color%16)end
+    if x0>=x1 then return end;for y=math.max(0,top),math.min(400,top+height)-1 do AffixRaster.clear(p,y*640+x0,x1-x0);ffi.fill(p+y*640+x0,x1-x0,color%16)end
 end
 local function sprite(p,s,image,left,top,white,scale)
     assert(image>=0 and image<s.count,'TH04绘制图像编号越界');scale=scale or 1
@@ -153,7 +154,7 @@ local function bomb(r,p)
     return visible(raw,line)
 end
 function R.main(r,slice)
-    local s=r.session;local w=s.world;local p=page();local black
+    local s=r.session;local w=s.world;local p=page();AffixRaster.begin(p,4,0);local black
     for i=0,15 do if math.floor(s.palette[i*3]/16)==0 and math.floor(s.palette[i*3+1]/16)==0 and math.floor(s.palette[i*3+2]/16)==0 then black=i;break end end
     assert(black,'原作调色板没有黑色项');if slice=='foreground'then ffi.fill(p,640*400,255)elseif black~=0 then ffi.fill(p,640*400,black)end
     local bf=w.bomb_frame or{active=false};local bp=w.frame%2;local line=w.background.display_line
@@ -188,6 +189,8 @@ function R.main(r,slice)
     local normal=w.bullet_render_clear==0 and w.bullet_render_zap==0
     for i=439,0,-1 do local e=w.bullets.entities[i]
         if e.flag==1 and not(i<240 and normal)then
+            local giant=AffixRaster.giant(p,32+math.floor(e.x/16),16+math.floor(e.y/16),e.movement>=4)
+            AffixRaster.select(p,true,giant)
             if i<240 or e.phase<=3 then
                 if e.pattern<20 then
                     local sheet,image;if e.pattern<3 then sheet,image=s.player,e.pattern else sheet,image=resolve(s,e.pattern)end
@@ -199,12 +202,18 @@ function R.main(r,slice)
             end
         end
     end
-    if normal then for _,color in ipairs({15,9})do for i=239,0,-1 do local e=w.bullets.entities[i];if e.flag==1 and w.bullets.pellet_visible[i]then for y=0,7 do for x=0,7 do
+    AffixRaster.select(p,false,false)
+    if normal then for _,color in ipairs({15,9})do for i=239,0,-1 do local e=w.bullets.entities[i];if e.flag==1 and w.bullets.pellet_visible[i]then
+        local giant=RogueAffixes and RogueAffixes.enabled()and RogueAffixes.giant_bullets
+        if color==15 and giant then AffixRaster.giant(p,32+math.floor(e.x/16),16+math.floor(e.y/16),false)end
+        AffixRaster.select(p,true,giant)
+        for y=0,7 do for x=0,7 do
         if Bullets.pellet_pixel(x,y)==color then pixel(p,28+math.floor(e.x/16)+x,12+math.floor(e.y/16)+y,color)end
     end end end end end end
+    AffixRaster.select(p,false,false)
     for i=0,15 do local e=w.circles.entities[i];if e.flag==1 then Circle.raster(e.x,e.y,e.radius,nil,function(x,y)pixel(p,x,y,w.circles.color)end)end end
     Titles.raster(s.title_masks,w.title_draws,line,function(x,y,color)pixel(p,x,y,color)end)
-    if w.shift then Shake.move(p,line,w.shift)end
+    if w.shift then Shake.move(p,line,w.shift);AffixRaster.shift(p,line,w.shift)end
     if bf.active then r.bomb_pages[bp]=physical(p,line);r.bomb_valid[bp]=true end
     return p
 end
@@ -217,7 +226,7 @@ end
 local function colored(p,colors,transparent)
     local table32=ffi.new('uint32_t[16]')
     for i=0,15 do local c=colors[i];table32[i]=c[1]+c[2]*256+c[3]*65536+4278190080 end
-    local result=ffi.new('uint32_t[?]',640*400);for i=0,640*400-1 do result[i]=p[i]==255 and(transparent and 0 or 4278190080)or table32[p[i]]end
+    local result=ffi.new('uint32_t[?]',640*400);for i=0,640*400-1 do result[i]=AffixRaster.resolve(p,i,colors,transparent and 'foreground'or nil,i%640,math.floor(i/640))or(p[i]==255 and(transparent and 0 or 4278190080)or table32[p[i]])end
     return result
 end
 function R.rgba(r,p,tone)

@@ -1,3 +1,4 @@
+local Affix=dofile('mod/GAME/original/rogue_affix_bridge.lua')
 -- TH11对象/弹幕与真实LuaSTG引擎之间的载体；原作坐标只在本层转换。
 -- 具体自机、音效、背景/HUD和特殊回调由作品入口提供，不能用默认机体填补。
 local bit=require('bit')
@@ -26,6 +27,7 @@ end
 function Actor.sync(o)
     local a=o.original11_actor;local p=a.world.position
     o.x,o.y,o.vx,o.vy=p[1],224-p[2],0,0
+    o.IsBoss=bit.band(a.flags,0x80000)~=0
     o.hp,o.maxhp=a.life,a.total_life
     local contact=bit.band(a.flags,0x22)==0 and a.contact_delay<=0
     local accepts=bit.band(a.flags,0x21)==0 and bit.band(a.flags,0x10)==0 and a.invulnerability<=0
@@ -48,6 +50,7 @@ function Actor:del()end
 local Bullet=Class(object)
 function Bullet:init(owner,b)
     self.owner,self.original11_bullet=owner,b;b.carrier=self
+    self._sourcePoolBody=true -- 显示/碰撞坐标归原生弹池；通用混沌不能再次移动隐藏载体。
     self.group,self.layer=GROUP.ENEMY_BULLET,LAYER.ENEMY_BULLET
     self.bound,self.hide,self.colli=false,true,false
     self.x,self.y=b.x,224-b.y
@@ -148,6 +151,7 @@ function Root:init(file,entry,options)
 end
 function Root:frame()
     if self.stopping then return end
+    Affix.before(11)
     self.scene.scale=self.scene.actor_host.scale or 1
     if self.background then Stage.update(self.background,self.scene.scale)end
     if self.options.hud_frame then self.options.hud_frame(self)end

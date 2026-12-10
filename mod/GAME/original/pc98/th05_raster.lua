@@ -1,9 +1,10 @@
+local AffixRaster=dofile('mod/GAME/original/pc98/rogue_raster.lua')
 -- TH05双页PC-98 VRAM、GRCG掩码、CDG/BFNT、原图块源区和TRAM合成。
 local ffi,bit=require('ffi'),require('bit');local A=dofile('mod/GAME/original/pc98/th05_assets.lua');local M=dofile('mod/GAME/original/pc98/th05_math.lua');local G=dofile('mod/GAME/original/pc98/th05_graphics.lua')
 local Text=dofile('mod/GAME/original/pc98/th04_text.lua');local Font=dofile('mod/GAME/original/pc98/th04_font.lua');local Palette=dofile('mod/GAME/original/pc98/th04_palette.lua');local R={};local SIZE=32768*8;local pellet_masks=dofile('mod/GAME/original/pc98/th05_pellet_masks.lua')
 local masks=dofile('mod/GAME/original/pc98/th05_graphics_masks.lua');for k,s in pairs(masks)do masks[k]=s:gsub('..',function(n)return string.char(tonumber(n,16))end)end
 local function put(r,x,y,color)
-    local at=(y*640+x)%SIZE;r.pages[r.access][at]=color%16;r.masks[r.access][at]=r.foreground and 1 or 0
+    local at=(y*640+x)%SIZE;if AffixRaster.write(r.pages[r.access],at,color)then return end;r.pages[r.access][at]=color%16;r.masks[r.access][at]=r.foreground and 1 or 0
 end
 local function color(r,n)r.color=n%16;for i=0,3 do r.tiles[i]=bit.band(r.color,2^i)~=0 and 255 or 0 end end
 local function apply(r,offset,size,value,mode,tiles)
@@ -14,7 +15,7 @@ local function apply(r,offset,size,value,mode,tiles)
                 local at=start+b;local old=tonumber(r.pages[r.access][at]);local n=old
                 if mode==0 then n=bit.bor(bit.band(old,14),set and 1 or 0)
                 else for p=0,3 do if bit.band(selected,2^p)~=0 then n=bit.band(n,15-2^p);if bit.band(tiles[p],mask)~=0 then n=bit.bor(n,2^p)end end end end
-                r.pages[r.access][at]=n;r.masks[r.access][at]=r.foreground and 1 or 0
+                if not AffixRaster.write(r.pages[r.access],at,n)then r.pages[r.access][at]=n;r.masks[r.access][at]=r.foreground and 1 or 0 end
             end
         end
     end
@@ -28,7 +29,7 @@ end
 local function rect(r,left,top,right,bottom,n,clip)
     if left>right then left,right=right,left end;if top>bottom then top,bottom=bottom,top end
     clip=clip or r.clip;left,right,top,bottom=math.max(left,clip.left),math.min(right,clip.right),math.max(top,clip.top),math.min(bottom,clip.bottom)
-    for y=top,bottom do if right>=left then ffi.fill(r.pages[r.access]+y*640+left,right-left+1,n);ffi.fill(r.masks[r.access]+y*640+left,right-left+1,r.foreground and 1 or 0)end end
+    for y=top,bottom do if right>=left then AffixRaster.clear(r.pages[r.access],y*640+left,right-left+1);ffi.fill(r.pages[r.access]+y*640+left,right-left+1,n);ffi.fill(r.masks[r.access]+y*640+left,right-left+1,r.foreground and 1 or 0)end end
 end
 local screen={left=0,right=639,top=0,bottom=399}
 local function grcg_rect(r,left,top,right,bottom,clip)
@@ -53,15 +54,15 @@ end
 local function picture(r,s,slot,left,top)
     local cdg=assert(s.assets.cdg[slot],'TH05 CDG槽未装载：'..slot);local data=cdg.data;local pixels=A.cdg.decoded(data,cdg.image);left=math.floor(left/8)*8
     if data.layout==0 and left>=0 and top>=0 and left+data.width<=640 and top+data.height<=400 then
-        for y=0,data.height-1 do local at=(top+y)*640+left;ffi.copy(r.pages[r.access]+at,pixels+y*data.width,data.width);ffi.fill(r.masks[r.access]+at,data.width,r.foreground and 1 or 0)end
+        for y=0,data.height-1 do local at=(top+y)*640+left;AffixRaster.clear(r.pages[r.access],at,data.width);ffi.copy(r.pages[r.access]+at,pixels+y*data.width,data.width);ffi.fill(r.masks[r.access]+at,data.width,r.foreground and 1 or 0)end
         return
     end
     for y=0,data.height-1 do for x=0,data.width-1 do local n=tonumber(pixels[y*data.width+x]);if n~=255 then put(r,left+x,top+y,n)end end end
 end
 local function fill_rows(r,base,last,n)
     local at=last;while at>=0 do local start=((base+at)%32768)*8;local size=math.min(384,SIZE-start)
-        ffi.fill(r.pages[r.access]+start,size,n%16);ffi.fill(r.masks[r.access]+start,size,r.foreground and 1 or 0)
-        if size<384 then ffi.fill(r.pages[r.access],384-size,n%16);ffi.fill(r.masks[r.access],384-size,r.foreground and 1 or 0)end
+        AffixRaster.clear(r.pages[r.access],start,size);ffi.fill(r.pages[r.access]+start,size,n%16);ffi.fill(r.masks[r.access]+start,size,r.foreground and 1 or 0)
+        if size<384 then AffixRaster.clear(r.pages[r.access],0,384-size);ffi.fill(r.pages[r.access],384-size,n%16);ffi.fill(r.masks[r.access],384-size,r.foreground and 1 or 0)end
         at=at-80
     end
 end
@@ -101,10 +102,15 @@ function R.install_tiles(r,tiles)
 end
 function R.request(r,w,k,q)
     local s=r.session;r.foreground=w.draw_foreground==true
+    local page=r.pages[r.access];AffixRaster.begin(page,5,w.completed_frames,r.masks[r.access])
+    if k=='affix_giant'then AffixRaster.giant(page,q.x,q.y,q.cancel);return end
+    local skip=type(q)=='table'and q.affix_skip
+    if type(q)=='table'and q.affix_x then skip=AffixRaster.giant(page,q.affix_x,q.affix_y,q.affix_cancel)end
+    AffixRaster.select(page,type(q)=='table'and q.affix_bullet,skip)
     if s.options.project and(w.rendering_player or w.rendering_shots)then return end
     if k=='tile_copy'then
         local page=r.pages[r.access];local labels=r.masks[r.access]
-        for y=0,q.height-1 do local source=((q.source+y*80)%32768)*8;local destination=((q.top+y)*640+q.left)%SIZE;local row=ffi.new('uint8_t[16]');ffi.copy(row,page+source,16);ffi.copy(page+destination,row,16);ffi.fill(labels+destination,16,0)end
+        for y=0,q.height-1 do local source=((q.source+y*80)%32768)*8;local destination=((q.top+y)*640+q.left)%SIZE;local row=ffi.new('uint8_t[16]');ffi.copy(row,page+source,16);AffixRaster.clear(page,destination,16);ffi.copy(page+destination,row,16);ffi.fill(labels+destination,16,0)end
     elseif k=='grcg_mode'then r.mode=q
     elseif k=='mode_rmw'then r.mode=192
     elseif k=='grcg_color'then color(r,q)
@@ -161,6 +167,7 @@ function R.request(r,w,k,q)
     elseif k=='access_page'then r.access=q
     elseif k=='palette_show'then R.palette(r,w)
     elseif k=='egc_shift'then
+        AffixRaster.egc(r.pages[r.access],q)
         local p=r.pages[r.access];local copy=ffi.new('uint8_t[?]',SIZE);ffi.copy(copy,p,SIZE);local mask=ffi.new('uint8_t[?]',SIZE);ffi.copy(mask,r.masks[r.access],SIZE)
         local dx=q.direction=='left'and-q.dots or q.direction=='right'and q.dots or 0;local dy=q.direction=='up'and-q.dots or q.direction=='down'and q.dots or 0
         for y=q.top,q.bottom do for x=q.left,q.right do local sx,sy=x-dx,y-dy;if sx>=q.left and sx<=q.right and sy>=q.top and sy<=q.bottom then p[y*640+x]=copy[sy*640+sx];r.masks[r.access][y*640+x]=mask[sy*640+sx]end end end
@@ -169,8 +176,8 @@ function R.request(r,w,k,q)
         for y=0,47 do local phase=y%4;local nibble=bit.band(bit.bor(bit.rshift(base,phase),bit.lshift(base,4-phase)),15)
             for x=0,319 do if bit.band(nibble,bit.rshift(8,x%4))~=0 then put(r,q.left+x,q.top+y,1)end end
         end;r.mode=0;color(r,1)
-    elseif k=='playfield_copy_front_to_back'then local front=w.c.page_front;for y=16,383 do ffi.copy(r.pages[1-front]+y*640+32,r.pages[front]+y*640+32,384);ffi.copy(r.masks[1-front]+y*640+32,r.masks[front]+y*640+32,384)end
-    elseif k=='dialog_face_unput'then local source=w.c.page_back;for y=0,127 do local at=(q.top+y)*640+math.floor(q.left/8)*8;ffi.copy(r.pages[r.access]+at,r.pages[source]+at,128);ffi.copy(r.masks[r.access]+at,r.masks[source]+at,128)end
+    elseif k=='playfield_copy_front_to_back'then local front=w.c.page_front;for y=16,383 do AffixRaster.copy(r.pages[1-front],r.pages[front],y*640+32,y*640+32,384);ffi.copy(r.pages[1-front]+y*640+32,r.pages[front]+y*640+32,384);ffi.copy(r.masks[1-front]+y*640+32,r.masks[front]+y*640+32,384)end
+    elseif k=='dialog_face_unput'then local source=w.c.page_back;for y=0,127 do local at=(q.top+y)*640+math.floor(q.left/8)*8;AffixRaster.copy(r.pages[r.access],r.pages[source],at,at,128);ffi.copy(r.pages[r.access]+at,r.pages[source]+at,128);ffi.copy(r.masks[r.access]+at,r.masks[source]+at,128)end
     elseif k=='dialog_face_put'then picture(r,s,1,q.left,q.top)
     elseif k=='egc_start'or k=='egc_off'then
     else error('TH05尚未接入图形请求：'..k)end
@@ -178,7 +185,7 @@ end
 function R.rgba(r,blink,slice)
     assert(r.palette[0],'TH05原生调色板尚未显示');local out=ffi.new('uint32_t[?]',640*400);local colors={}
     for i=0,15 do local c=r.palette[i];colors[i]=4278190080+c[1]+c[2]*256+c[3]*65536 end
-    for y=0,399 do local sy=(y+r.line)%400;for x=0,639 do local at=sy*640+x;out[y*640+x]=slice=='foreground'and r.masks[r.show][at]==0 and 0 or colors[tonumber(r.pages[r.show][at])]end end
+    for y=0,399 do local sy=(y+r.line)%400;for x=0,639 do local at=sy*640+x;out[y*640+x]=AffixRaster.resolve(r.pages[r.show],at,r.palette,slice,x,y)or(slice=='foreground'and r.masks[r.show][at]==0 and 0 or colors[tonumber(r.pages[r.show][at])])end end
     Text.overlay(r.text,out,r.gaiji,r.font,blink,slice=='background');return out
 end
 R.mask_write=apply

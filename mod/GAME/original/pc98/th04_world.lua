@@ -1,3 +1,4 @@
+local Affix=dofile('mod/GAME/original/rogue_affix_bridge.lua')
 -- TH04完整MAIN逻辑所有者；调用顺序来自port64/main_state.cpp、stage_session.cpp。
 -- 场景/素材/输入由调用方所有；绘制只消费每原作逻辑帧准备一次的缓存。
 local function load(name)return dofile('mod/GAME/original/pc98/th04_'..name..'.lua')end
@@ -163,6 +164,7 @@ local function boss_graphics(w,from_life)
 end
 function W.update(w,keys,shift,pull_items)
     if w.game_over or w.ending or w.next_stage_requested or w.dialog_pending then return false end
+    if not w.suspended then Affix.before(4)end
     local resumed=w.suspended~=nil;local c,bc,mc,pull
     w.events={}
     local function bullet_sink(kind,x,y,value,count,saved)
@@ -262,7 +264,7 @@ function W.update(w,keys,shift,pull_items)
     elseif w.boss_active then
         local context={frame=w.frame%65536,bullets=bc,power=w.score.power,bombing=c.bombing,repair_flystep_zero_divisor=true}
         context.hit=function(x,y,rx,ry)return shot_hit(w,c,x,y,rx,ry,true).damage end
-        local ordinary=function(x,y,rx,ry)return shot_hit(w,c,x,y,rx,ry,false).damage end
+        local ordinary=function(x,y,rx,ry,owner)return shot_hit(w,c,x,y,rx,ry,false,owner and'minion'or'boss',owner).damage end
         context.scythe_hit,context.orb_hit,context.bit_hit,context.ordinary_hit=ordinary,ordinary,ordinary,ordinary
         local before,publishes=b.score_delta,b.phase~=254
         local function sink(kind,x,y,value,count)

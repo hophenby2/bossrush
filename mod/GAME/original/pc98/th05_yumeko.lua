@@ -1,3 +1,4 @@
+local Affix=dofile('mod/GAME/original/rogue_affix_bridge.lua')
 -- TH05五面梦子：11阶段、原63把剑及其旋转/碰撞/消散，共用26字节custom记录。
 local M=dofile('mod/GAME/original/pc98/th05_math.lua');local B=dofile('mod/GAME/original/pc98/th05_boss.lua');local Mid=dofile('mod/GAME/original/pc98/th05_midboss.lua');local Bul=dofile('mod/GAME/original/pc98/th05_bullets.lua');local L=dofile('mod/GAME/original/pc98/th05_lasers.lua');local bit=require('bit');local Y={}
 local function trunc(n)return n<0 and math.ceil(n)or math.floor(n)end
@@ -10,7 +11,7 @@ local function charge(m,c,out,lead)
 end
 function Y.swords_add(c,out)
     local t=c.custom[0];local speed=Bul.speed_tune(t.speed,c.playperf);c.circles_color=9
-    for i=1,63 do local e=c.custom[i];if e.flag==0 then
+    for i=1,63 do local e=c.custom[i];if e.flag==0 then Affix.spawn(e)
         e.flag,e.x,e.y=1,t.x,t.y;out('circle_shrinking',{x=t.x,y=t.y});e.vx,e.vy=M.polar(t.angle,speed);e.angle=t.angle;e.sprite=Bul.patnum(193,t.angle);e.speed,e.val1=speed,t.val1;return
     end end
 end
@@ -25,7 +26,7 @@ function Y.swords_update(c,out)
                 else e.sprite=M.word(e.sprite+(i%2==1 and 2 or -2));if e.sprite>=225 then e.sprite=M.word(e.sprite-32)elseif e.sprite<193 then e.sprite=M.word(e.sprite+32)end;moving=false end
             end
             if moving then
-                e.px,e.py=e.x,e.y;e.x,e.y=M.word(e.x+e.vx),M.word(e.y+e.vy)
+                local ox,oy=Affix.position(5,e);e.px,e.py=e.x,e.y;e.x,e.y=M.word(e.x+e.vx),M.word(e.y+e.vy);Affix.move(5,e,ox,oy,8)
                 if e.x<=-256 or e.x>=6400 or e.y<=-256 or e.y>=6144 then e.flag=0
                 elseif e.flag~=2 then
                     if(e.x-c.player_x+112)%65536<=224 and(e.y-c.player_y+112)%65536<=224 then c.player_hit,e.flag=1,2 end
@@ -36,7 +37,7 @@ function Y.swords_update(c,out)
     end
 end
 function Y.swords_render(c,out)
-    for i=1,63 do local e=c.custom[i];if e.flag~=0 then local top=M.word(math.floor(e.y/16)+(c.scroll_active~=0 and c.scroll_line or 0));if top<0 then top=M.word(top+400)elseif top>=400 then top=M.word(top-400)end;out('sword_sprite',{left=math.floor(e.x/16)+16,top=top,pattern=e.sprite})end end
+    for i=1,63 do local e=c.custom[i];if e.flag~=0 then local top=M.word(math.floor(e.y/16)+(c.scroll_active~=0 and c.scroll_line or 0));if top<0 then top=M.word(top+400)elseif top>=400 then top=M.word(top-400)end;out('sword_sprite',{left=math.floor(e.x/16)+16,top=top,pattern=e.sprite,affix_bullet=true,affix_cancel=e.flag==2,affix_x=32+math.floor(e.x/16),affix_y=(top+16)%400})end end
 end
 function Y.fly_bounce(m,c,length,end_frame,random)
     if m.phase_frame==1 then m.vx,m.vy=M.polar(random:next16()%256,length);m.sprite=188 end

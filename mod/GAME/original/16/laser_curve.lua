@@ -1,3 +1,4 @@
+local Affix=dofile('mod/GAME/original/rogue_affix_bridge.lua')
 -- TH16 LaserCurveInf：节点链、分段回溯、EX时序、碰撞与消除；绘制由本作宿主提交。
 local ffi,bit=require('ffi'),require('bit')
 local V=dofile('mod/GAME/original/modern_vm.lua')
@@ -44,6 +45,7 @@ function C.initialize(l,packet,strings)
             else local prev=l.segments[i-1];segment.pos,segment.length,segment.angle=N.back(node,prev.pos,prev.length,prev.angle,time)end;break
         end end
     end
+    for i=0,count-1 do Affix.path(16,l.segments[i],l.segments[i].pos)end
     T.set(l.offscreen_grace,30);if p.shot_sfx>=0 then assert(l.host.sound)(tonumber(p.shot_sfx),0)end;T.reset(l.graze_timer);return 0
 end
 function C.commands(l)
@@ -117,6 +119,7 @@ function C.tick(l,scale)
             if not(f(p.x+w)<=-192 or f(p.x-w)>=192 or f(p.y+w)<=0 or f(p.y-w)>=448)then visible=true;break end
         end;if not visible then return 1 end
     end
+    if not l.segments_frozen then for i=0,tonumber(l.inner.segment_count)-1 do Affix.path(16,l.segments[i],l.segments[i].pos)end end
     C.contact(l,0,scale);assert(l.host.visuals).tick(l,scale);T.tick(l.segment_timer,scale);return 0
 end
 function C.contact(l,graze_only,scale)

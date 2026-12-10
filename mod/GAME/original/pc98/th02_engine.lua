@@ -1,3 +1,4 @@
+local AffixRaster=dofile('mod/GAME/original/pc98/rogue_raster.lua')
 -- TH02实际原生刷新/像素上传入口。会话内的所有绘制都即时写入原双页。
 local S=dofile('mod/GAME/original/pc98/th02_session.lua')
 local Pixels=dofile('mod/GAME/original/pc98/pixels.lua');local ffi=require('ffi');local E={serial=0}
@@ -31,7 +32,7 @@ function E.draw(e,slice)
     assert(not e.stopped,'TH02画面已释放');E.layout(e);local rgba=S.rgba(e.session,slice);local bytes=ffi.string(rgba,640*400*4)
     local key=slice=='background'and'background_pixels'or'pixels'
     if not e[key]then local previous=GetResourceStatus();SetResourceStatus('stage');e[key]=Pixels.new(e.name..(slice=='background'and':background'or''),640,400,bytes);SetResourceStatus(previous)else Pixels.update(e[key],bytes)end
-    SetViewMode('ui');Pixels.draw(e[key],screen.width/2,screen.height/2,e.scale);SetViewMode('world');e.renders=e.renders+1;return bytes
+    SetViewMode('ui');Pixels.draw(e[key],screen.width/2,screen.height/2,e.scale,AffixRaster.blend());SetViewMode('world');e.renders=e.renders+1;return bytes
 end
 function E.stop(e)
     if not e or e.stopped then return end;e.stopped=true;if e.services.stop then e.services.stop(e)end;if e.audio then PC98NativeAudio.stop(e.audio);e.audio=nil end

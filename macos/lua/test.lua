@@ -5,6 +5,7 @@ function T.install()
     if mode=='quad-batches'then return dofile('macos/quad_batches_test.lua').install()end
     if mode=='depth-state'then return dofile('macos/depth_state_test.lua').install()end
     if mode=='blend-state'then return dofile('macos/blend_state_test.lua').install()end
+    if mode=='war-pixels'then return dofile('macos/war_pixels_test.lua').install()end
     if mode=='official-six' then return dofile('macos/official_six_test.lua').install() end
     if mode=='official-six-sequence'then return dofile('macos/official_six_sequence_test.lua').install()end
     if mode=='official11-runtime' then return dofile('macos/official11_runtime_test.lua').install() end
@@ -22,6 +23,7 @@ function T.install()
     if mode=='official02-session'then return dofile('macos/official02_session_test.lua').install()end
     if mode=='official-pc98-sequence'then return dofile('macos/official_pc98_sequence_test.lua').install()end
     if mode=='official-six-rogue'then return dofile('macos/official_six_rogue_test.lua').install()end
+    if mode=='official-six-war'then return dofile('macos/official_six_war_test.lua').install()end
     if mode=='official-six-menu'then return dofile('macos/official_six_menu_test.lua').install()end
     if mode=='boss-feedback' then return dofile('macos/boss_feedback_test.lua').install() end
     if mode=='atlas-usage' then return dofile('macos/atlas_usage_test.lua').install() end

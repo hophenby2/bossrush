@@ -1,3 +1,4 @@
+local Affix=dofile('mod/GAME/original/rogue_affix_bridge.lua')
 -- TH12 1.00b：40AA60变换初始化、40B670..40C47E运动虚函数。
 -- 13个独立状态；完成返回值要求调用者同帧重新解释命令，不能沿用TH11的帧循环。
 local bit=require('bit')
@@ -100,7 +101,7 @@ function M.component(b,op,scale)
         if math.abs(b.vx)>f(.0001)or math.abs(b.vy)>f(.0001)then b.angle=f(math.atan2(b.vy,b.vx))end;b.vz=0;tick(p.timer,scale)
     elseif op==0x8000000 then
         local p=b.patterns[10];if p.timer.current>=p.duration then clear(b,0xa);return 1 end
-        b.x,b.y,b.z=f(b.x+f(p.x*scale)),f(b.y+f(p.y*scale)),f(b.z+f(p.z*scale));set(p.timer,-1,true)
+        local x,y=b.x,b.y;b.x,b.y,b.z=f(b.x+f(p.x*scale)),f(b.y+f(p.y*scale)),f(b.z+f(p.z*scale));Affix.move(12,b,x,y,(b.collision_size or 0)*(b.collision_round and 1 or .5),false,true);set(p.timer,-1,true)
     elseif op==0x400 then
         local p=b.patterns[12];decrease(p.timer,scale)
         if p.duration~=0 then

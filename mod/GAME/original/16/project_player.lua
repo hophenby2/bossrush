@@ -65,7 +65,7 @@ function P.new(m)
 end
 function P.refresh(_,p)p.vm.visible=false end
 function P.sync_actor(o)
-    local a=o.actor;local q=a.project_points[o.point]
+    local a=o.actor;local q=a.project_points[o.point];o.IsBoss=a.own_boss_id>=0
     local accepts=not a.deleted and q[3]>0 and q[4]>0 and bit.band(a.flags_low,0x21)==0
     o.x,o.y,o.vx,o.vy=q[1],224-q[2],0,0;o.hp,o.maxhp=math.max(1,a.life.current),math.max(1,a.life.maximum)
     o.rot=-q[6]*180/math.pi;o._colli=accepts;SetAttr(o,'colli',accepts)

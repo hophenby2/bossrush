@@ -1,3 +1,4 @@
+local Affix=dofile('mod/GAME/original/rogue_affix_bridge.lua')
 -- TH11 Laser.cpp / LaserLine{Initialization,Commands,Patterns,Update}.cpp / LaserInfiniteUpdate.cpp。
 -- 直线激光的多数运动虚函数在原作就是空函数；不能套用子弹的同编号变换。
 local ffi,bit=require('ffi'),require('bit')
@@ -283,7 +284,7 @@ local function lineMotion(p,l,scale)
     if l.flags~=0 and l.protection~=0 then l.protection=l.protection-1 end
 end
 local function update(p,l,scale)
-    local q=l.params
+    local q=l.params;local ox,oy=l.x,l.y
     if l.kind==0 then
         lineCommands(p,l);lineMotion(p,l,scale)
         if l.length<q.lengthCap then l.length=f(l.length+f(l.speed*scale));if q.lengthCap<l.length then l.length=tonumber(q.lengthCap)end
@@ -297,6 +298,7 @@ local function update(p,l,scale)
         if l.length<q.lengthCap then l.length=f(l.length+f(l.speed*scale));if q.lengthCap<l.length then l.length=tonumber(q.lengthCap)end end
         l.angle=V.normalize(f(l.angle+f(q.angularVelocity*scale)))
         if bit.band(q.flags,1)~=0 then local boss=assert(p.host.boss)();if boss then l.x,l.y,l.z=unpack(boss.world.position)end end
+        ox,oy=l.x,l.y
         l.x,l.y,l.z=f(l.x+f(q.velocity[0]*scale)),f(l.y+f(q.velocity[1]*scale)),f(l.z+f(q.velocity[2]*scale))
         if l.state==3 then if l.timer.current>=q.delay then l.timer=timer();l.state=4 end
         else
@@ -308,6 +310,7 @@ local function update(p,l,scale)
             if l.state==5 then if l.timer.current>=q.fade then return false end;l.width=f(q.width-l.timer.fraction*q.width/q.fade)end
         end
     end
+    Affix.move(11,l,ox,oy,0,true)
     if l.length>16 and (l.kind==0 and l.width>3 or l.kind==1 and (l.state==4 or l.state==2))then
         local dx,dy=polar(l.angle,f(l.length/10));local width=l.width<32 and l.width*.5 or l.width-(16+l.width)/(l.kind==0 and 2 or 3)
         local result=assert(p.host.collision,'TH11激光自机判定缺失')(l,f(l.x+dx),f(l.y+dy),f(width),f(l.length*4/5))

@@ -53,4 +53,5 @@ function F.finished(m)
     if case.kind=='spell'and bit.band(m.spell.flags,1)~=0 and m.spell.spell_id==case.spell_id then return false end
     return true,reason
 end
+F.prepare=dofile('mod/GAME/original/rogue_affix_bridge.lua').preparation(F.prepare)
 return F

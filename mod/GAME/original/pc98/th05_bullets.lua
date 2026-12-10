@@ -1,3 +1,4 @@
+local Affix=dofile('mod/GAME/original/rogue_affix_bridge.lua')
 -- TH05 bullet/spawn_groups.asm、spawn_raw.asm、clip.cpp与update.cpp；180小玉+220大玉。
 local M=dofile('mod/GAME/original/pc98/th05_math.lua');local bit=require('bit');local B={pellet_count=180,large_count=220,pool_size=400}
 local function byte(n)return n%256 end
@@ -71,6 +72,7 @@ function B.add(m,b,c,random,slot,out)
         m.group_i=0
         for i=last,first,-1 do local e=m.entities[i]
             if e.flag==0 then
+                Affix.spawn(e)
                 e.flag,e.phase,e.x,e.y,e.movement=1,phase,b.x,b.y,movement
                 if slot>=2 then e.origin_x,e.origin_y,e.distance,e.timer_or_turns,e.delta_or_angle,e.special=b.x,b.y,0,0,m.special_angle,b.special_motion
                 else e.timer_or_turns,e.delta_or_angle=32,byte(72-b.speed)end
@@ -135,8 +137,8 @@ function B.update(m,c,out)
                         if b.phase==2 then b.phase=0
                         else
                             if b.phase==3 then b.px,b.py=b.x,b.y;b.x,b.y=M.word(b.x-b.vx*8),M.word(b.y-b.vy*8);b.phase=4
-                            elseif b.phase==4 then move(b)
-                            else b.px,b.py=b.x,b.y;b.x,b.y=M.word(b.x+trunc(b.vx/3)),M.word(b.y+trunc(b.vy/3))end
+                            elseif b.phase==4 then local x,y=Affix.position(5,b);move(b);Affix.move(5,b,x,y,4)
+                            else local x,y=Affix.position(5,b);b.px,b.py=b.x,b.y;b.x,b.y=M.word(b.x+trunc(b.vx/3)),M.word(b.y+trunc(b.vy/3));Affix.move(5,b,x,y,4)end
                             b.phase=byte(b.phase+1)
                             if b.phase>=20 then if inside_cloud(b.x,b.y)then b.phase=2 else b.flag=2 end
                             elseif i<180 then m.pellet_clouds[#m.pellet_clouds+1]=i;m.pellet_cloud_count=m.pellet_cloud_count+1 end
@@ -144,12 +146,14 @@ function B.update(m,c,out)
                         end
                     end
                     if not skip then
+                        local ox,oy=Affix.position(5,b)
                         if b.movement==1 then B.update_special(m,b,c)
                         elseif b.movement==0 then
                             b.timer_or_turns=byte(b.timer_or_turns-1);b.speed=byte(b.final_speed+trunc(M.word(b.timer_or_turns*b.delta_or_angle)/32))
                             if b.timer_or_turns==0 then b.speed,b.movement=b.final_speed,2 end;velocity(b)
                         end
                         move(b)
+                        Affix.move(5,b,ox,oy,4)
                         if not inside(b.x,b.y)then b.flag=2
                         elseif m.clear_time==0 and not b.project_clear then
                             if c.invincibility==0 then

@@ -36,4 +36,5 @@ function F.finished(root)
     if phase.finished and case.kind=='spell'and root.scene.spell_active and root.scene.spell_phase==case.spell_id then return false end
     return phase.finished,phase.reason
 end
+F.prepare=dofile('mod/GAME/original/rogue_affix_bridge.lua').preparation(F.prepare)
 return F

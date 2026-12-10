@@ -1,3 +1,4 @@
+local Affix=dofile('mod/GAME/original/rogue_affix_bridge.lua')
 -- TH02 src/main/bullet/bullet.cpp：原150槽、难度调速/叠弹、特殊运动及两页坐标。
 local M=dofile('mod/GAME/original/pc98/th02_math.lua')
 local B={}
@@ -69,6 +70,7 @@ function B.add(m,kind,left,top,angle,group,patnum,speed,c,random)
         while slot<150 do
             local b=m.entities[slot];slot=slot+1
             if b.flag==0 then
+                Affix.spawn(b.pos[0]);Affix.spawn(b.pos[1])
                 local p=b.pos[c.page_back];b.flag,b.size_type,b.group,b.u1,b.angle=1,kind,kind==1 and 0 or group,0,angle
                 if kind==2 then b.patnum,b.speed=patnum%256,speed%256 end
                 if kind==1 or group<128 then
@@ -110,8 +112,9 @@ function B.update(m,c,sink)
     m.draws={};local pellets=false
     for i=0,149 do local b=m.entities[i]
         if b.flag==1 then
-            local p=b.pos[c.page_back];p.x,p.y=M.word(p.x+b.vx),M.word(p.y+b.vy)
+            local p=b.pos[c.page_back];local ox,oy=Affix.position(2,p);p.x,p.y=M.word(p.x+b.vx),M.word(p.y+b.vy)
             if b.size_type==2 then special(m,b,p,c)end
+            Affix.move(2,p,ox,oy,b.size_type==1 and 2 or 4)
             local x,y=pixel(p.x),pixel(p.y);m.screen_left,m.screen_top=x,y
             if x<=20 or x>=416 or y>=384 or y<=0 then b.flag=2
             else

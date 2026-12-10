@@ -14,7 +14,7 @@ for _,row in ipairs(F.cases)do
     boss.Define(band,label,nil,nil,{0,112},nil,'img_void',45)
     local class=_editor_boss[band..45];local init=class.init
     class.init=function(o,cards)init(o,cards);o._bosssys.CheckGetCard=function(system)o._getcard,o._getscore,o._timeout=false,0,o.timeout;system:finishSpellHist(false);return true end;o._bosssys.resultSpell=function()end end
-    local card=boss.card.New('',0,0,9999,1000);card.own_phase_display=true;card.phase_name=label..' · '..row.title;card.phase_kind=row.role;card.original02_case=row
+    local card=boss.card.New('',0,0,9999,1000);card.own_phase_display=true;card.phase_name=label..' · '..row.title;card.phase_kind=row.role;card.original02_case=row;card.native_no_timeout=row.no_timeout==true
     card.phase_source={chapter=row.chapter,kind=row.kind,source=row.source}
     function card:before()
         self.original02_started=false;self.hide,self.colli,self._colli=true,false,false;self.group=GROUP.GHOST;SetAttr(self,'colli',false)

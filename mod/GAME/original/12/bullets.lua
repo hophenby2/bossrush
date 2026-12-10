@@ -6,6 +6,7 @@ local M=dofile('mod/GAME/original/12/bullet_motion.lua')
 local tables=dofile('mod/GAME/original/12/bullet_types.lua')
 local f=V.f32
 local B={}
+local Affix=dofile('mod/GAME/original/rogue_affix_bridge.lua')
 local function event(p,name,...)return assert(p.host.event,'TH12子弹事件未接入：'..name)(name,...)end
 local function outside(b,x,y)return b.x+x<=-192 or b.x-x>=192 or b.y+y<=0 or b.y-y>=448 end
 local function appearance(p,b,kind,color,signal,birth)
@@ -115,7 +116,7 @@ function B.mark_rectangle(p,center,size,items,distorted)
 end
 function B.update(p,scale)
     scale=f(scale or 1);p.count=0;p.frame=p.frame+1
-    local function move(b,rate)b.x,b.y,b.z=f(b.x+f(f(b.vx*scale)*rate)),f(b.y+f(f(b.vy*scale)*rate)),f(b.z+f(f(b.vz*scale)*rate))end
+    local function move(b,rate)local x,y=Affix.position(12,b);b.x,b.y,b.z=f(b.x+f(f(b.vx*scale)*rate)),f(b.y+f(f(b.vy*scale)*rate)),f(b.z+f(f(b.vz*scale)*rate));Affix.move(12,b,x,y,b.collision_round and b.collision_size or b.collision_size*.5)end
     local function collision(b)
         local n=assert(p.host.collision,'TH12子弹碰撞接口未接入')(b)
         if n==1 then B.clear_one(p,b)elseif n==2 and not b.grazed then b.grazed=true;event(p,'graze',b)end
@@ -130,7 +131,7 @@ function B.update(p,scale)
                     if(b.vm.vars[10000]or 0)~=0 then b.state=1 end
                 end
                 if b.state==1 then
-                    local settled=false
+                    Affix.position(12,b);local settled=false
                     for _=1,65536 do B.commands(p,b);local complete=M.update(b,scale);if b.filter~=0 then b.filter=b.filter-1 end;if complete==0 then settled=true;break end end
                     assert(settled,'TH12子弹运动重入未收敛');move(b,1);collision(b)
                 end
@@ -148,11 +149,13 @@ function B.update(p,scale)
     end
 end
 function B.draw(p)
+    local target=Affix.beginDraw(12)
     for layer=0,5 do for i=1,2000 do local b=p.slots[i]
         if b and b.state~=0 and b.definition.metadata_script==layer then
             local rotation=b.vm.follow and -V.normalize(f(b.angle+f(math.pi/2)))*180/math.pi or nil
-            OriginalANM.draw(b.vm,b.x,224-b.y,nil,nil,nil,nil,nil,nil,rotation)
+            if not Affix.giant(12,b,b.vm.alpha and b.vm.alpha[1],b.vm.visible)then OriginalANM.draw(b.vm,b.x,224-b.y,nil,nil,nil,nil,nil,nil,rotation)end
         end
     end end
+    Affix.endDraw(target)
 end
 return B

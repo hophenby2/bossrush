@@ -1,3 +1,4 @@
+local Affix=dofile('mod/GAME/original/rogue_affix_bridge.lua')
 -- TH16 LaserInfiniteInf：预警、展开、维持、收缩，截断后生成直线段。
 local ffi,bit=require('ffi'),require('bit')
 local V=dofile('mod/GAME/original/modern_vm.lua')
@@ -41,7 +42,7 @@ function I.tick(l,scale)
     if l.hit_length<p.laser_new_arg_2 then l.hit_length=f(f(l.length*scale)+l.hit_length);if l.hit_length>p.laser_new_arg_2 then l.hit_length=tonumber(p.laser_new_arg_2)end end
     l.angle=V.normalize(f(f(p.laser_st_rotation*scale)+l.angle))
     if bit.band(p.flags,1)~=0 then local boss=assert(l.host.boss)(0);if boss then local v=boss.final_pos.pos;l.position=vec(v.x,v.y,v.z)end end
-    l.position=add(l.position,p.velocity,scale)
+    local ox,oy=l.position.x,l.position.y;l.position=add(l.position,p.velocity,scale);Affix.move(16,l.position,ox,oy,0,true)
     if l.state==3 then
         if l.timer.current>=p.start_time then T.set(l.timer,0);l.state=4 end
     else

@@ -13,8 +13,8 @@ end
 function P.update(p,rgba)
     assert(not p.stopped,'PC-98画面已经释放');assert(lstg.AndroidUpdateTexturePixels(p.texture,p.width,p.height,rgba))
 end
-function P.draw(p,x,y,scale)
-    SetImageState(p.image,'',Color(255,255,255,255));Render(p.image,x,y,0,scale or 1,scale or 1)
+function P.draw(p,x,y,scale,blend)
+    SetImageState(p.image,blend or '',Color(255,255,255,255));Render(p.image,x,y,0,scale or 1,scale or 1)
 end
 function P.stop(p)
     if p.stopped then return end;p.stopped=true;RemoveResource(p.pool,2,p.image);RemoveResource(p.pool,1,p.name);p.texture=nil

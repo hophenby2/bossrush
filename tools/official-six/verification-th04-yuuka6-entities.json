@@ -14,8 +14,8 @@
     "/Users/happyelements/origin/touhou-sources/th04/port64/random_ring.cpp": "6da6fe325c4c88d8fb26e51b95976395f95844183655361c5234eb07a26816a5",
     "/Users/happyelements/origin/touhou-sources/th04/port64/random_lcg.cpp": "6d30928c5bde4d3d869878cd26883b4a68f964afbeb57086216f5a81a02739a4",
     "/Users/happyelements/origin/touhou-sources/th04/port64/verify_yuuka6_entities.py": "8e995bbbebb2f3ee5f0b834feb5cc1e3e17f7e483fb7f67678bfb254e2859d5c",
-    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_yuuka6_entities.lua": "371a610273d4f45822df0fcf40caaedb1acd63c54a79b2834a688d50e8c02978",
-    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_bullets.lua": "179a941a11ffc1750ed4938f434396ff67558e18bd74746a883125edc07608a6",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_yuuka6_entities.lua": "3e6fa9f27b17ee63499425e360ef31c81819d64b1b128a30909d33e4d0066359",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_bullets.lua": "b56e118ce04a128dded95b51fe51bae040b1b40732aa685e93e7270b30f8eb29",
     "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_effects.lua": "2632bd6b97a99a029bf395d80adac7e1f3220504fe2268ef9a8467d1a3210da4",
     "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_yuuka6_entities.lua": "b3774d849db2b21ea9186d3e5c674c07b32caf645cc9b6e4a472bec1877e37b8",
     "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_yuuka6_entities.py": "7c7761891625ddc1a779997ec07a8aaa28124b3c890e4b079186f5743e630c75"

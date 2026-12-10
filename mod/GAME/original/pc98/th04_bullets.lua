@@ -1,3 +1,4 @@
+local Affix=dofile('mod/GAME/original/rogue_affix_bridge.lua')
 -- TH04 port64/enemy_bullets.cpp：240小玉+200大玉，沿用原1/16像素和字节角。
 -- 空环按上游可运行版跳过；DOS原始count=0除法异常不作为可发射弹型。
 local V=dofile('mod/GAME/original/pc98/th04_vm.lua')
@@ -95,6 +96,7 @@ function B.add(m,b,c,random,special,fixed_speed,sink)
     local member=0
     for index=last,first,-1 do local e=m.entities[index]
         if e.flag==0 then
+            Affix.spawn(e)
             e.flag,e.age,e.x,e.y,e.group,e.pattern,e.phase,e.movement=1,0,b.x,b.y,b.group,b.pattern,phase,movement
             if special then e.special,e.timer_or_turns,e.delta_or_angle=b.special_motion,0,m.special_angle
             else e.timer_or_turns,e.delta_or_angle=32,byte(72-b.speed)end
@@ -156,12 +158,13 @@ function B.update(m,c,sink)
                         if b.phase==2 then b.phase=0
                         else
                             if b.phase==3 then b.px,b.py=b.x,b.y;b.x,b.y=wrap(b.x-b.vx*8),wrap(b.y-b.vy*8);b.phase=4
-                            elseif b.phase==4 then move(b)
-                            else b.px,b.py=b.x,b.y;b.x,b.y=wrap(b.x+trunc(b.vx/3)),wrap(b.y+trunc(b.vy/3))end
+                            elseif b.phase==4 then local x,y=Affix.position(4,b);move(b);Affix.move(4,b,x,y,4)
+                            else local x,y=Affix.position(4,b);b.px,b.py=b.x,b.y;b.x,b.y=wrap(b.x+trunc(b.vx/3)),wrap(b.y+trunc(b.vy/3));Affix.move(4,b,x,y,4)end
                             b.phase=byte(b.phase+1);if b.phase>=20 then b.phase=2 end;skip=true
                         end
                     end
                     if not skip then
+                        local ox,oy=Affix.position(4,b)
                         if b.movement==1 then update_special(m,b,c)
                         elseif b.movement==0 then
                             b.timer_or_turns=byte(b.timer_or_turns-1);local product=wrap(b.timer_or_turns*b.delta_or_angle)
@@ -169,6 +172,7 @@ function B.update(m,c,sink)
                             if b.timer_or_turns==0 then b.speed,b.movement=b.final_speed,2 end;velocity(b)
                         end
                         move(b)
+                        Affix.move(4,b,ox,oy,4)
                         if not inside(b.x,b.y)then b.flag=2
                         elseif m.clear_time==0 and not b.project_clear then
                             if c.invincibility==0 then

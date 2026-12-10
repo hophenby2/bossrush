@@ -8,6 +8,7 @@ local M=dofile('mod/GAME/original/11/motion.lua')
 local types=dofile('mod/GAME/original/11/bullet_types.lua').types
 local f=V.f32
 local B={}
+local Affix=dofile('mod/GAME/original/rogue_affix_bridge.lua')
 local function event(pool,name,...)
     assert(pool.host.event,'TH11子弹缺少外部事件接口：'..name)
     assert(pool.host.event(name,...)==true,'TH11子弹事件未接入：'..name)
@@ -135,7 +136,9 @@ end
 function B.update(pool,scale)
     scale=f(scale or 1);pool.count=0;pool.frame=pool.frame+1
     local function move(b,rate)
+        local x,y=Affix.position(11,b)
         b.x=f(b.x+f(f(b.vx*scale)*rate));b.y=f(b.y+f(f(b.vy*scale)*rate));b.z=f(b.z+f(f(b.vz*scale)*rate))
+        Affix.move(11,b,x,y,Affix.radius11(b))
     end
     for i=1,2000 do
         local b=pool.slots[i]
@@ -145,7 +148,7 @@ function B.update(pool,scale)
                 if b.state==3 then move(b,.5)
                 elseif b.state==2 then move(b,.5);if (b.vm.vars[10000]or 0)~=0 then b.state=1 end end
                 if b.state==1 then
-                    B.commands(pool,b);M.update(b,scale);move(b,1)
+                    Affix.position(11,b);B.commands(pool,b);M.update(b,scale);move(b,1)
                     local collision=assert(pool.host.collision,'TH11原作子弹判定接口缺失')(b)
                     if collision==1 then clear(pool,b)
                     elseif collision==2 and not b.grazed then b.grazed=true;event(pool,'graze',b)end
@@ -164,12 +167,14 @@ function B.update(pool,scale)
     end
 end
 function B.draw(pool)
+    local target=Affix.beginDraw(11)
     for layer=0,5 do for i=1,2000 do
         local b=pool.slots[i]
         if b and b.state~=0 and b.definition.draw_layer==layer then
             local rotation=b.vm.follow and -V.normalize(f(b.angle+f(math.pi/2)))*180/math.pi or nil
-            OriginalANM.draw(b.vm,b.x,224-b.y,nil,nil,nil,nil,nil,nil,rotation)
+            if not Affix.giant(11,b,b.vm.alpha and b.vm.alpha[1],b.vm.visible)then OriginalANM.draw(b.vm,b.x,224-b.y,nil,nil,nil,nil,nil,nil,rotation)end
         end
     end end
+    Affix.endDraw(target)
 end
 return B
