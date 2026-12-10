@@ -27,6 +27,7 @@ LuaSTGSub.exe
 *.dll
 /windows/build/
 /windows/dist/
+/tools/native_replay/dist/
 
 # ---------- 资源包（由 mod/、THlib/、Resources/、shader/ 打包而来，属派生副本） ----------
 /mod.dat

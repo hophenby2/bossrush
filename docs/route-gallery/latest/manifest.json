@@ -1,0 +1,1116 @@
+{
+  "schema": 1,
+  "kernel_sha256": "a5a18fcf94a16e9d9aea9c8ad162d8b3aa13ae42bf343b64fa66eb10571b21ea",
+  "source_delivery_sha256": "dfd9ffaff3cb9973c0053ad8f80747825183fa7a666a6c9f35c97e5f344edac2",
+  "scope": "latest_only",
+  "cards": 7,
+  "runs": 10,
+  "acceleration_assumed": 0,
+  "storage": "全部展示数据与原贴图随data/*.js分块保存；file://和静态HTTP使用同一份数据",
+  "scores": [
+    {
+      "key": 3300001,
+      "name": "「风神之神德」",
+      "level": 33,
+      "host_frames": 9003,
+      "seconds": 150.05,
+      "native_hit_frames": 0,
+      "geometry_hit_frames": 0,
+      "late_notices": 0,
+      "margin_violation_frames": 0,
+      "command_feedback_error_max": 0.0,
+      "lifecycle_end": "card_end",
+      "score_eligible": true,
+      "score": 67.97595029573476,
+      "confirmed_switches": 77,
+      "operation_peaks": {
+        "60": {
+          "window_frames": 60,
+          "window_seconds": 1.0,
+          "start_frame": 1502,
+          "end_frame_exclusive": 1562,
+          "start_seconds": 25.033333333333335,
+          "end_seconds_exclusive": 26.033333333333335,
+          "score": 109.76131406786772,
+          "weight_sum": 1.097613140678677,
+          "necessary_operations": 1,
+          "necessary_operations_per_second": 1.0,
+          "mean_event_weight": 1.097613140678677,
+          "encounter_indices": [
+            7
+          ],
+          "maximum_count": 3,
+          "maximum_count_per_second": 3.0,
+          "maximum_count_start_frame": 840,
+          "maximum_count_end_frame_exclusive": 900
+        },
+        "120": {
+          "window_frames": 120,
+          "window_seconds": 2.0,
+          "start_frame": 4725,
+          "end_frame_exclusive": 4845,
+          "start_seconds": 78.75,
+          "end_seconds_exclusive": 80.75,
+          "score": 67.97595029573476,
+          "weight_sum": 1.3595190059146953,
+          "necessary_operations": 4,
+          "necessary_operations_per_second": 2.0,
+          "mean_event_weight": 0.33987975147867383,
+          "encounter_indices": [
+            37,
+            38,
+            39,
+            40
+          ],
+          "maximum_count": 5,
+          "maximum_count_per_second": 2.5,
+          "maximum_count_start_frame": 7075,
+          "maximum_count_end_frame_exclusive": 7195
+        }
+      },
+      "slug": "shintoku",
+      "variant": "mac",
+      "backend": "移植宿主闭环",
+      "file": "shintoku-mac.html",
+      "bytes": 114670866,
+      "sha256": "80bcc6c6a118ddb317d2542aa36d24a25645ff64d6da566e3ee415a11ae12d0c",
+      "display_error": 0.08772089012546758,
+      "source_fingerprint": "a8a9752e592bed062fff5af749174e94ba3bf9895189d49edfd2a36e487f5e3f:a5a18fcf94a16e9d9aea9c8ad162d8b3aa13ae42bf343b64fa66eb10571b21ea",
+      "seed_base": 20260916,
+      "setup_goal": [
+        0.0,
+        -208.0
+      ],
+      "initial_position": [
+        0.0,
+        -176.0
+      ],
+      "recording_sha256": "ee8ac2803b73392f9c2274e1b5a24c2494c327505eab13e2e661754f7b0fe8c8",
+      "x_range": [
+        -176.6900177001953,
+        9.539993286132812
+      ],
+      "y_range": [
+        -208.0,
+        -161.43994140625
+      ]
+    },
+    {
+      "key": 3000005,
+      "name": "「红色幻想乡」（Lunatic）",
+      "level": 30,
+      "host_frames": 8403,
+      "seconds": 140.05,
+      "native_hit_frames": 0,
+      "geometry_hit_frames": 0,
+      "late_notices": 0,
+      "margin_violation_frames": 0,
+      "command_feedback_error_max": 0.0,
+      "lifecycle_end": "card_end",
+      "score_eligible": true,
+      "score": 29.324483537351842,
+      "confirmed_switches": 39,
+      "operation_peaks": {
+        "60": {
+          "window_frames": 60,
+          "window_seconds": 1.0,
+          "start_frame": 941,
+          "end_frame_exclusive": 1001,
+          "start_seconds": 15.683333333333334,
+          "end_seconds_exclusive": 16.683333333333334,
+          "score": 58.648967074703684,
+          "weight_sum": 0.5864896707470368,
+          "necessary_operations": 1,
+          "necessary_operations_per_second": 1.0,
+          "mean_event_weight": 0.5864896707470368,
+          "encounter_indices": [
+            4
+          ],
+          "maximum_count": 2,
+          "maximum_count_per_second": 2.0,
+          "maximum_count_start_frame": 358,
+          "maximum_count_end_frame_exclusive": 418
+        },
+        "120": {
+          "window_frames": 120,
+          "window_seconds": 2.0,
+          "start_frame": 881,
+          "end_frame_exclusive": 1001,
+          "start_seconds": 14.683333333333334,
+          "end_seconds_exclusive": 16.683333333333334,
+          "score": 29.324483537351842,
+          "weight_sum": 0.5864896707470368,
+          "necessary_operations": 1,
+          "necessary_operations_per_second": 0.5,
+          "mean_event_weight": 0.5864896707470368,
+          "encounter_indices": [
+            4
+          ],
+          "maximum_count": 2,
+          "maximum_count_per_second": 1.0,
+          "maximum_count_start_frame": 298,
+          "maximum_count_end_frame_exclusive": 418
+        }
+      },
+      "slug": "scarlet",
+      "variant": "mac",
+      "backend": "移植宿主闭环",
+      "file": "scarlet-mac.html",
+      "bytes": 88844653,
+      "sha256": "b1c5c9579509598fde20d0ca1a718d17473a6de9b90bd7eb0a4784036cb11fee",
+      "display_error": 0.07624126464843073,
+      "source_fingerprint": "a8a9752e592bed062fff5af749174e94ba3bf9895189d49edfd2a36e487f5e3f:a5a18fcf94a16e9d9aea9c8ad162d8b3aa13ae42bf343b64fa66eb10571b21ea",
+      "seed_base": 20260916,
+      "setup_goal": [
+        0.0,
+        -208.0
+      ],
+      "initial_position": [
+        0.0,
+        -176.0
+      ],
+      "recording_sha256": "975c1fc706c7ff88a939ea7069841280bb15cf51c78d0dae328d9857dcc6c474",
+      "x_range": [
+        -169.75735473632812,
+        0.0
+      ],
+      "y_range": [
+        -208.0,
+        -176.0
+      ]
+    },
+    {
+      "key": 2900043,
+      "name": "灭罪「正直者之死」",
+      "level": 29,
+      "host_frames": 4203,
+      "seconds": 70.05,
+      "native_hit_frames": 0,
+      "geometry_hit_frames": 0,
+      "late_notices": 0,
+      "margin_violation_frames": 0,
+      "command_feedback_error_max": 0.0,
+      "lifecycle_end": "card_end",
+      "score_eligible": true,
+      "score": 26.49305590633534,
+      "confirmed_switches": 48,
+      "operation_peaks": {
+        "60": {
+          "window_frames": 60,
+          "window_seconds": 1.0,
+          "start_frame": 3706,
+          "end_frame_exclusive": 3766,
+          "start_seconds": 61.766666666666666,
+          "end_seconds_exclusive": 62.766666666666666,
+          "score": 52.98611181267068,
+          "weight_sum": 0.5298611181267068,
+          "necessary_operations": 3,
+          "necessary_operations_per_second": 3.0,
+          "mean_event_weight": 0.17662037270890227,
+          "encounter_indices": [
+            40,
+            41,
+            42
+          ],
+          "maximum_count": 4,
+          "maximum_count_per_second": 4.0,
+          "maximum_count_start_frame": 1446,
+          "maximum_count_end_frame_exclusive": 1506
+        },
+        "120": {
+          "window_frames": 120,
+          "window_seconds": 2.0,
+          "start_frame": 3646,
+          "end_frame_exclusive": 3766,
+          "start_seconds": 60.766666666666666,
+          "end_seconds_exclusive": 62.766666666666666,
+          "score": 26.49305590633534,
+          "weight_sum": 0.5298611181267068,
+          "necessary_operations": 3,
+          "necessary_operations_per_second": 1.5,
+          "mean_event_weight": 0.17662037270890227,
+          "encounter_indices": [
+            40,
+            41,
+            42
+          ],
+          "maximum_count": 4,
+          "maximum_count_per_second": 2.0,
+          "maximum_count_start_frame": 1345,
+          "maximum_count_end_frame_exclusive": 1465
+        }
+      },
+      "slug": "honest-man",
+      "variant": "mac",
+      "backend": "移植宿主闭环",
+      "file": "honest-man-mac.html",
+      "bytes": 38286084,
+      "sha256": "7379a40aea8e1b98dab22be347c31d5d6fc85b952fb15dd8c89a8dcdd5a1927f",
+      "display_error": 0.044886835592713226,
+      "source_fingerprint": "a8a9752e592bed062fff5af749174e94ba3bf9895189d49edfd2a36e487f5e3f:a5a18fcf94a16e9d9aea9c8ad162d8b3aa13ae42bf343b64fa66eb10571b21ea",
+      "seed_base": 20260916,
+      "setup_goal": [
+        0.0,
+        -208.0
+      ],
+      "initial_position": [
+        0.0,
+        -176.0
+      ],
+      "recording_sha256": "981b9e5f47271dfa782d98ab444e2bbdb536a78e0639d189c3122a57ac39933c",
+      "x_range": [
+        0.0,
+        76.0
+      ],
+      "y_range": [
+        -208.0,
+        -176.0
+      ]
+    },
+    {
+      "key": 2900048,
+      "name": "永夜抄EX关底8非",
+      "level": 29,
+      "host_frames": 3603,
+      "seconds": 60.05,
+      "native_hit_frames": 0,
+      "geometry_hit_frames": 0,
+      "late_notices": 0,
+      "margin_violation_frames": 0,
+      "command_feedback_error_max": 0.0,
+      "lifecycle_end": "card_end",
+      "score_eligible": true,
+      "score": 20.452722982468043,
+      "confirmed_switches": 28,
+      "operation_peaks": {
+        "60": {
+          "window_frames": 60,
+          "window_seconds": 1.0,
+          "start_frame": 1560,
+          "end_frame_exclusive": 1620,
+          "start_seconds": 26.0,
+          "end_seconds_exclusive": 27.0,
+          "score": 40.905445964936085,
+          "weight_sum": 0.4090544596493609,
+          "necessary_operations": 2,
+          "necessary_operations_per_second": 2.0,
+          "mean_event_weight": 0.20452722982468044,
+          "encounter_indices": [
+            12,
+            13
+          ],
+          "maximum_count": 2,
+          "maximum_count_per_second": 2.0,
+          "maximum_count_start_frame": 377,
+          "maximum_count_end_frame_exclusive": 437
+        },
+        "120": {
+          "window_frames": 120,
+          "window_seconds": 2.0,
+          "start_frame": 1500,
+          "end_frame_exclusive": 1620,
+          "start_seconds": 25.0,
+          "end_seconds_exclusive": 27.0,
+          "score": 20.452722982468043,
+          "weight_sum": 0.4090544596493609,
+          "necessary_operations": 2,
+          "necessary_operations_per_second": 1.0,
+          "mean_event_weight": 0.20452722982468044,
+          "encounter_indices": [
+            12,
+            13
+          ],
+          "maximum_count": 3,
+          "maximum_count_per_second": 1.5,
+          "maximum_count_start_frame": 410,
+          "maximum_count_end_frame_exclusive": 530
+        }
+      },
+      "slug": "mokou-eight",
+      "variant": "mac",
+      "backend": "移植宿主闭环",
+      "file": "mokou-eight-mac.html",
+      "bytes": 74021943,
+      "sha256": "afecf549a2803b6dd1663b2bf4192138b6beac517d12539fa1d4c2274d394f42",
+      "display_error": 0.07023992991130967,
+      "source_fingerprint": "a8a9752e592bed062fff5af749174e94ba3bf9895189d49edfd2a36e487f5e3f:a5a18fcf94a16e9d9aea9c8ad162d8b3aa13ae42bf343b64fa66eb10571b21ea",
+      "seed_base": 20260916,
+      "setup_goal": [
+        0.0,
+        -208.0
+      ],
+      "initial_position": [
+        0.0,
+        -176.0
+      ],
+      "recording_sha256": "06735eb02a8c03d2358841ee9aa11de129febb7d0eb408363bfa120b38aa5a78",
+      "x_range": [
+        -14.0,
+        46.0
+      ],
+      "y_range": [
+        -208.0,
+        -176.0
+      ]
+    },
+    {
+      "key": 3300003,
+      "name": "风神录3关底1非",
+      "level": 33,
+      "host_frames": 3603,
+      "seconds": 60.05,
+      "native_hit_frames": 0,
+      "geometry_hit_frames": 0,
+      "late_notices": 0,
+      "margin_violation_frames": 0,
+      "command_feedback_error_max": 0.0,
+      "lifecycle_end": "card_end",
+      "score_eligible": true,
+      "score": 7.113403818007572,
+      "confirmed_switches": 33,
+      "operation_peaks": {
+        "60": {
+          "window_frames": 60,
+          "window_seconds": 1.0,
+          "start_frame": 2354,
+          "end_frame_exclusive": 2414,
+          "start_seconds": 39.233333333333334,
+          "end_seconds_exclusive": 40.233333333333334,
+          "score": 10.95459360214674,
+          "weight_sum": 0.10954593602146741,
+          "necessary_operations": 1,
+          "necessary_operations_per_second": 1.0,
+          "mean_event_weight": 0.10954593602146741,
+          "encounter_indices": [
+            23
+          ],
+          "maximum_count": 2,
+          "maximum_count_per_second": 2.0,
+          "maximum_count_start_frame": 466,
+          "maximum_count_end_frame_exclusive": 526
+        },
+        "120": {
+          "window_frames": 120,
+          "window_seconds": 2.0,
+          "start_frame": 2294,
+          "end_frame_exclusive": 2414,
+          "start_seconds": 38.233333333333334,
+          "end_seconds_exclusive": 40.233333333333334,
+          "score": 7.113403818007572,
+          "weight_sum": 0.14226807636015143,
+          "necessary_operations": 2,
+          "necessary_operations_per_second": 1.0,
+          "mean_event_weight": 0.07113403818007571,
+          "encounter_indices": [
+            22,
+            23
+          ],
+          "maximum_count": 3,
+          "maximum_count_per_second": 1.5,
+          "maximum_count_start_frame": 496,
+          "maximum_count_end_frame_exclusive": 616
+        }
+      },
+      "slug": "nitori",
+      "variant": "mac",
+      "backend": "移植宿主闭环",
+      "file": "nitori-mac.html",
+      "bytes": 61577638,
+      "sha256": "53a987b69828fbd6fd253267bb950a8c551cb3ffc71c6e8eae42180f4d0d932e",
+      "display_error": 0.07618016604521927,
+      "source_fingerprint": "a8a9752e592bed062fff5af749174e94ba3bf9895189d49edfd2a36e487f5e3f:a5a18fcf94a16e9d9aea9c8ad162d8b3aa13ae42bf343b64fa66eb10571b21ea",
+      "seed_base": 20260916,
+      "setup_goal": [
+        0.0,
+        -208.0
+      ],
+      "initial_position": [
+        0.0,
+        -176.0
+      ],
+      "recording_sha256": "fb6af9c0d9d71a64c0ec9fb0b08a0f3a7606d85a0ed1e0bda36ccdbf553614e4",
+      "x_range": [
+        -6.0,
+        174.0
+      ],
+      "y_range": [
+        -208.0,
+        -176.0
+      ]
+    },
+    {
+      "key": 3300015,
+      "name": "「无双风神」",
+      "level": 33,
+      "host_frames": 1083,
+      "seconds": 18.05,
+      "native_hit_frames": 0,
+      "geometry_hit_frames": 0,
+      "late_notices": 0,
+      "margin_violation_frames": 0,
+      "command_feedback_error_max": 0.0,
+      "lifecycle_end": "card_end",
+      "score_eligible": true,
+      "score": 6.252929497700012,
+      "confirmed_switches": 7,
+      "operation_peaks": {
+        "60": {
+          "window_frames": 60,
+          "window_seconds": 1.0,
+          "start_frame": 524,
+          "end_frame_exclusive": 584,
+          "start_seconds": 8.733333333333333,
+          "end_seconds_exclusive": 9.733333333333333,
+          "score": 12.505858995400024,
+          "weight_sum": 0.12505858995400024,
+          "necessary_operations": 3,
+          "necessary_operations_per_second": 3.0,
+          "mean_event_weight": 0.04168619665133341,
+          "encounter_indices": [
+            2,
+            3,
+            4
+          ],
+          "maximum_count": 3,
+          "maximum_count_per_second": 3.0,
+          "maximum_count_start_frame": 524,
+          "maximum_count_end_frame_exclusive": 584
+        },
+        "120": {
+          "window_frames": 120,
+          "window_seconds": 2.0,
+          "start_frame": 464,
+          "end_frame_exclusive": 584,
+          "start_seconds": 7.733333333333333,
+          "end_seconds_exclusive": 9.733333333333333,
+          "score": 6.252929497700012,
+          "weight_sum": 0.12505858995400024,
+          "necessary_operations": 3,
+          "necessary_operations_per_second": 1.5,
+          "mean_event_weight": 0.04168619665133341,
+          "encounter_indices": [
+            2,
+            3,
+            4
+          ],
+          "maximum_count": 3,
+          "maximum_count_per_second": 1.5,
+          "maximum_count_start_frame": 464,
+          "maximum_count_end_frame_exclusive": 584
+        }
+      },
+      "slug": "musou",
+      "variant": "mac",
+      "backend": "移植宿主闭环",
+      "file": "musou-mac.html",
+      "bytes": 18888991,
+      "sha256": "ae29ca4dd8f546389350cc90a226ef42fa74d105827dd27e938833a657aa6ec3",
+      "display_error": 0.0739186995936052,
+      "source_fingerprint": "a8a9752e592bed062fff5af749174e94ba3bf9895189d49edfd2a36e487f5e3f:a5a18fcf94a16e9d9aea9c8ad162d8b3aa13ae42bf343b64fa66eb10571b21ea",
+      "seed_base": 20260916,
+      "setup_goal": [
+        184.0,
+        -208.0
+      ],
+      "initial_position": [
+        0.0,
+        -176.0
+      ],
+      "recording_sha256": "9f3aca043f61779bbcca8fe68fe248ced0cf7a006cc971e4f87a99eaca39ca2f",
+      "x_range": [
+        0.0,
+        184.0
+      ],
+      "y_range": [
+        -208.0,
+        -176.0
+      ]
+    },
+    {
+      "key": 3300013,
+      "name": "风神「二百十日」",
+      "level": 33,
+      "host_frames": 3603,
+      "seconds": 60.05,
+      "native_hit_frames": 0,
+      "geometry_hit_frames": 0,
+      "late_notices": 0,
+      "margin_violation_frames": 0,
+      "command_feedback_error_max": 0.0,
+      "lifecycle_end": "card_end",
+      "score_eligible": true,
+      "score": 2.4375696670345692,
+      "confirmed_switches": 12,
+      "operation_peaks": {
+        "60": {
+          "window_frames": 60,
+          "window_seconds": 1.0,
+          "start_frame": 2729,
+          "end_frame_exclusive": 2789,
+          "start_seconds": 45.483333333333334,
+          "end_seconds_exclusive": 46.483333333333334,
+          "score": 4.164225748051182,
+          "weight_sum": 0.04164225748051182,
+          "necessary_operations": 2,
+          "necessary_operations_per_second": 2.0,
+          "mean_event_weight": 0.02082112874025591,
+          "encounter_indices": [
+            9,
+            10
+          ],
+          "maximum_count": 2,
+          "maximum_count_per_second": 2.0,
+          "maximum_count_start_frame": 1607,
+          "maximum_count_end_frame_exclusive": 1667
+        },
+        "120": {
+          "window_frames": 120,
+          "window_seconds": 2.0,
+          "start_frame": 1065,
+          "end_frame_exclusive": 1185,
+          "start_seconds": 17.75,
+          "end_seconds_exclusive": 19.75,
+          "score": 2.4375696670345692,
+          "weight_sum": 0.04875139334069138,
+          "necessary_operations": 2,
+          "necessary_operations_per_second": 1.0,
+          "mean_event_weight": 0.02437569667034569,
+          "encounter_indices": [
+            1,
+            2
+          ],
+          "maximum_count": 2,
+          "maximum_count_per_second": 1.0,
+          "maximum_count_start_frame": 954,
+          "maximum_count_end_frame_exclusive": 1074
+        }
+      },
+      "slug": "typhoon210",
+      "variant": "mac",
+      "backend": "移植宿主闭环",
+      "file": "typhoon210-mac.html",
+      "bytes": 37168714,
+      "sha256": "b711bae64f6efdcc69389ac68ef52e3af4b27100a2377371d9f996c133e0257e",
+      "display_error": 0.07624989827473172,
+      "source_fingerprint": "a8a9752e592bed062fff5af749174e94ba3bf9895189d49edfd2a36e487f5e3f:a5a18fcf94a16e9d9aea9c8ad162d8b3aa13ae42bf343b64fa66eb10571b21ea",
+      "seed_base": 20260916,
+      "setup_goal": [
+        0.0,
+        -208.0
+      ],
+      "initial_position": [
+        0.0,
+        -176.0
+      ],
+      "recording_sha256": "ad20af3d27fcd184e01ae0503d358b68c80f59e559454c2f26000fe48a92f92a",
+      "x_range": [
+        -17.18000030517578,
+        97.63999938964844
+      ],
+      "y_range": [
+        -208.0,
+        -167.53997802734375
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "file": "honest-man-mac.html",
+      "title": "灭罪「正直者之死」 · 移植宿主完整时限",
+      "bytes": 58341,
+      "sha256": "5fed55be7f3f9effe2abb6ad32d96e691e0c5b8b7b8d50c6d6ec204b4d695fee",
+      "source_html_sha256": "29c82186e77080758c90e4aae0f0eb9cdd6b39dc5478749f7b22f328a72a0f9c",
+      "logical_data_sha256": "64a6120407dc1f7015e226dc8c4bc2c3e911bd8ed97dcc4cd9141bbb629abc4a",
+      "payload_sha256": "16f461bfa50ddc2887dd28678913d3d2eebf9392381fa013b3d1a55e493baed3",
+      "assets": [
+        {
+          "file": "data/honest-man-mac/000.js",
+          "bytes": 8388649,
+          "sha256": "716060d7864f6c94f0b5092a805bacb1ead0b8fc1077087ea79bf7e231bb09d8"
+        },
+        {
+          "file": "data/honest-man-mac/001.js",
+          "bytes": 8388649,
+          "sha256": "1a61f236e8f73ffeda1907f681ef61fd1fed1cf71ac2b0ef35e4ea0d36fa5fb4"
+        },
+        {
+          "file": "data/honest-man-mac/002.js",
+          "bytes": 4936789,
+          "sha256": "4089156d10755b40d156b00b84039afb61a1c46cf20e667646a4cabe78e0833a"
+        }
+      ]
+    },
+    {
+      "file": "mokou-eight-mac.html",
+      "title": "永夜抄EX关底8非 · 移植宿主完整时限",
+      "bytes": 58389,
+      "sha256": "5fab1a5b73eb82c81b7f40a65929273ec19b92cfeb3b11b773f93c303511bcc1",
+      "source_html_sha256": "f72d194297f279dfa2227ef932a18abe12b14bcf850a249d851b14350e09e950",
+      "logical_data_sha256": "6840da1cd510a8a3b6c2ce327f212c844972f9818cde758f967e6b13e17fb466",
+      "payload_sha256": "31107aa077fc975bca7f656852c6b14bf99331f4a4af9671faf52ed462d04843",
+      "assets": [
+        {
+          "file": "data/mokou-eight-mac/000.js",
+          "bytes": 8388649,
+          "sha256": "f9d8450f9b8268933a547133b601817f48c4156f453fd4375437826aa45db90e"
+        },
+        {
+          "file": "data/mokou-eight-mac/001.js",
+          "bytes": 8388649,
+          "sha256": "41589a55920401bb7b3b9bbce47f6172235897a5349fd4970f13cb4fc72b5202"
+        },
+        {
+          "file": "data/mokou-eight-mac/002.js",
+          "bytes": 8388649,
+          "sha256": "bd13b812f063c148727e616264519b0d82c1e61d7d7e5475104aaa15ba23f803"
+        },
+        {
+          "file": "data/mokou-eight-mac/003.js",
+          "bytes": 7001529,
+          "sha256": "c009fc568b18d260be0a4c929bad6a014e6bd24fdd56601ee39c702628e1ae43"
+        }
+      ]
+    },
+    {
+      "file": "scarlet-mac.html",
+      "title": "「红色幻想乡」（Lunatic） · 移植宿主完整时限",
+      "bytes": 58464,
+      "sha256": "9b031bd023e1bd79a6784a3e9156e2bfeb9f906a70c0f64d4262e32b9c503869",
+      "source_html_sha256": "df8caa23a609c80eae6d6b24cb9d8f80974863212e5f9796ebe6a0c0bc0e1fd8",
+      "logical_data_sha256": "7331f5c7c3906c59d698080d87316466e6c8d41c9d87f438a1aa896aee3e478b",
+      "payload_sha256": "975623a60ba4e504aa4c6795f6da0f95f65e5931203e8676956c8944dadccb73",
+      "assets": [
+        {
+          "file": "data/scarlet-mac/000.js",
+          "bytes": 8388649,
+          "sha256": "0fe5829f5c3ffb74151e51edcda9930d5d4db4c52de96061f6d1cc543d9b609b"
+        },
+        {
+          "file": "data/scarlet-mac/001.js",
+          "bytes": 8388649,
+          "sha256": "4e3a99a969466d0320d2e8047c4a0a13d82d10fa6844b1e040858526cc7e12e1"
+        },
+        {
+          "file": "data/scarlet-mac/002.js",
+          "bytes": 8388649,
+          "sha256": "2f471d8b9b9d1123933816d2f81d8059cc86d7808ebd7e3f81db3b50e526c6ae"
+        },
+        {
+          "file": "data/scarlet-mac/003.js",
+          "bytes": 8388649,
+          "sha256": "fd9b13d324b801fda82c43723324e61c807dbfb1eeaba04cdd077a39ef863eaa"
+        },
+        {
+          "file": "data/scarlet-mac/004.js",
+          "bytes": 8388649,
+          "sha256": "6231994895e6f5506b0e9d7c061691d2fe2ee699a866c54382eefd2776f02fa0"
+        },
+        {
+          "file": "data/scarlet-mac/005.js",
+          "bytes": 2044429,
+          "sha256": "f3e3ab0a9c530c3f522904c97589b97689fd9b7b73c76320958a7775d6b7c55b"
+        }
+      ]
+    },
+    {
+      "file": "shintoku-mac.html",
+      "title": "「风神之神德」 · 移植宿主完整时限",
+      "bytes": 58491,
+      "sha256": "d3ea1f31187142a64c72f55b47e0383c1870484e5905d0ee2f78d38d829b39ef",
+      "source_html_sha256": "3740b6564f7552e0e21f59f034492e1e9a2e4276a76919d06e68b3e5ae5067cc",
+      "logical_data_sha256": "d3a27baf7763f32c66c24958871b7c6fe7eb21cbc422dfe7425a4ffc93c7635f",
+      "payload_sha256": "8dee406a38aa8a42b29969e6662fa8da749592a2c1d15653700fb4a6f4245bfa",
+      "assets": [
+        {
+          "file": "data/shintoku-mac/000.js",
+          "bytes": 8388649,
+          "sha256": "068f6d3717776ff325d0571834d876f228226d1474ca210bc2b9789ebee0b95c"
+        },
+        {
+          "file": "data/shintoku-mac/001.js",
+          "bytes": 8388649,
+          "sha256": "0ebe133232c7520a88eec20c1aadc1f44c16fc29ae5dece08ec1ac6e59662fb0"
+        },
+        {
+          "file": "data/shintoku-mac/002.js",
+          "bytes": 8388649,
+          "sha256": "b8a343b09062feae8e761a192c5f8c30006abe5d6bc3bbb3eb0e8fc1114f2137"
+        },
+        {
+          "file": "data/shintoku-mac/003.js",
+          "bytes": 8388649,
+          "sha256": "e20a27284bc1aa7a43dc97ea01933c9f8377627f94eb3d8c06e3155f5502db34"
+        },
+        {
+          "file": "data/shintoku-mac/004.js",
+          "bytes": 8388649,
+          "sha256": "c0fcd25f435c679736198c1f9b520c5a61344d0ab2a496e775b217393e9ac06f"
+        },
+        {
+          "file": "data/shintoku-mac/005.js",
+          "bytes": 8388649,
+          "sha256": "5a8f97c7c7a64169d9cf19aeda1f09203e5f7255ddd7cf1cb454a416e66fdf05"
+        },
+        {
+          "file": "data/shintoku-mac/006.js",
+          "bytes": 3886573,
+          "sha256": "93314a28ffefb89674d570658dc26e6a8fbed8d479dcf7211a8de30d56471114"
+        }
+      ]
+    },
+    {
+      "file": "nitori-mac.html",
+      "title": "风神录3关底1非 · 移植宿主完整时限",
+      "bytes": 58264,
+      "sha256": "d33eb583bb998388214f683cf673b8ad79e3a50a1a9805d9454c0f7568e06098",
+      "source_html_sha256": "b75d8beb702222510bd58764d4191083f560f7f054f04c4556fcc41753509972",
+      "logical_data_sha256": "49ff9c388c4970330aa205635a9e5dea57e30e588338b152bf200a7c7f872215",
+      "payload_sha256": "c6a4b83afb04f419c596e5d8aed0f4c4780d62ddca9519483eaf4c6c188c46e5",
+      "assets": [
+        {
+          "file": "data/nitori-mac/000.js",
+          "bytes": 8388649,
+          "sha256": "2645d72fd76f58ae160ca02e97e7fcc0bc88326037f362817074aae49a2382bb"
+        },
+        {
+          "file": "data/nitori-mac/001.js",
+          "bytes": 8388649,
+          "sha256": "b6704f16b49ca43f01c8a2ffb14fb35ae04644ee12121e8b68e75c54b7c57f15"
+        },
+        {
+          "file": "data/nitori-mac/002.js",
+          "bytes": 3348253,
+          "sha256": "64bcf0de91275fe9799102e997a8b3fff66a635099405d2427cc80c036997914"
+        }
+      ]
+    },
+    {
+      "file": "typhoon210-mac.html",
+      "title": "风神「二百十日」 · 移植宿主完整时限",
+      "bytes": 58332,
+      "sha256": "3e956172d34ebf22e479d28a0f9f1d5cee84b4ecf5a15d454f1e898f0ac34563",
+      "source_html_sha256": "8d52d9f631cfa0604dfedc8a59271450f197ad8bc0d1907c270435437efc53df",
+      "logical_data_sha256": "04a491e9bd10632fa5453b1be3825b80a08f782f73a8ac19b4dab7544c5eb8b1",
+      "payload_sha256": "98fd76b9298b244d102768a11428cb076d6aeceae49b919026b8bdcab100a87b",
+      "assets": [
+        {
+          "file": "data/typhoon210-mac/000.js",
+          "bytes": 8388649,
+          "sha256": "9778594da9f43d0587fd577ab3fe138aa8a71ca7ea962b66f9a931cecb241fcc"
+        },
+        {
+          "file": "data/typhoon210-mac/001.js",
+          "bytes": 8388649,
+          "sha256": "e907243f051095eb6e8fdcedd63a847bc4460c933a9025023fb09d98844e9bc8"
+        },
+        {
+          "file": "data/typhoon210-mac/002.js",
+          "bytes": 6649437,
+          "sha256": "7fbe8f614adeeb0b2a14efe6b7d5d42a8d6409b72b7325bf88d6f663200b10cd"
+        }
+      ]
+    },
+    {
+      "file": "musou-mac.html",
+      "title": "「无双风神」 · 移植宿主完整时限",
+      "bytes": 58152,
+      "sha256": "284aeda40d245b5a17452e589506973b0013b26f4e6801ca01b8915f9b9fb1bf",
+      "source_html_sha256": "f363632aa7cdde7fe0b9056a7122bc157031a4e95447cc1a2d58eaaef1daa2e2",
+      "logical_data_sha256": "5f61bd7a482046bf9400872b863bda8613e44dfa796dbbf7312df36289d8a352",
+      "payload_sha256": "73d1907e844e6f2cbd01eb9bbc77aa8755172503c2f6aa46013ee57974dda6f3",
+      "assets": [
+        {
+          "file": "data/musou-mac/000.js",
+          "bytes": 7653745,
+          "sha256": "9fdf95cc65e511ce2b71e8bbf49c864ea05db79106e46e6c3a1d46fbbaa69f0e"
+        }
+      ]
+    },
+    {
+      "file": "shintoku-native.html",
+      "title": "神德 · 原版闭环",
+      "bytes": 58401,
+      "sha256": "112a6400d5860889330a6c35f8b1c945194fd88e7befebc2dbd2e0d798693b72",
+      "source_html_sha256": "0707a339f7ce90146bb181a62e92e8c813cfff424b8ad6cae713a4d50ca87f10",
+      "logical_data_sha256": "10c7b612ea36a8bcc98635fcdc4e92b2e3ea71c5b2facce8ed9df4f7aa4b39a0",
+      "payload_sha256": "5d3be91e3abe35ae185b4ec20574815a1ae9cd81a133c5e990c54c56311c020f",
+      "assets": [
+        {
+          "file": "data/shintoku-native/000.js",
+          "bytes": 8388649,
+          "sha256": "e3b10638ba9ab4de9f07e70ac54491c096bdcea774f820751b127ee68cf0881d"
+        },
+        {
+          "file": "data/shintoku-native/001.js",
+          "bytes": 554265,
+          "sha256": "99dc06ccc29c8b5b35846dbdc345075f4a9c662b828a03c02103ec11c5f1943e"
+        }
+      ]
+    },
+    {
+      "file": "musou-native.html",
+      "title": "无双风神 · 原版闭环",
+      "bytes": 58433,
+      "sha256": "e28f676304b50d125c65bc3bfab7868f11b6aafd581bad33a594177da37ead5f",
+      "source_html_sha256": "a1db02c433b3c639717d4f0349110d13d618578d28004ce542f80ef2e51e2af8",
+      "logical_data_sha256": "dc11d4d79d3a2642da55cc97dd7da8e225e5cdc34e0063ddf1472cfdb13be361",
+      "payload_sha256": "01a221ff1f8a0a125f2d0204b9e04a8c8d6b7158fe067b39c8b18470dd03e22d",
+      "assets": [
+        {
+          "file": "data/musou-native/000.js",
+          "bytes": 3831741,
+          "sha256": "7f8fe88333a92014952d438bef44b0f52102754322dda11550f3fa1319017204"
+        }
+      ]
+    },
+    {
+      "file": "nitori-native.html",
+      "title": "荷取一非 · 原版闭环",
+      "bytes": 58314,
+      "sha256": "b712c909096e86efddd68e3423e8add9a12f0bd6c0c34cd30b3f3df8ec058d30",
+      "source_html_sha256": "ca7c86d34b6e2eca733179f9ce3fec5882a2221202dbc2a2ba89ed1260192f1b",
+      "logical_data_sha256": "db7c523da93adf1347d73d7b37dc0ed04e0f88bf456b332e5e0ebfbc254534cb",
+      "payload_sha256": "a1bb25ceea949d3291a62162028ad9ff390753e26f07bf0aea99b9cdaa80db89",
+      "assets": [
+        {
+          "file": "data/nitori-native/000.js",
+          "bytes": 1520937,
+          "sha256": "f87ad9541e9e0431fdcec2210b3674d08277c8263fdd1136a32031cae4857c98"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "file": ".nojekyll",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "METHOD.zh-CN.md",
+      "bytes": 8397,
+      "sha256": "8ff9c27f30bdb7157db153742331f2468c324fcffeeefd82f96e98aee2d849cb"
+    },
+    {
+      "file": "README.zh-CN.txt",
+      "bytes": 628,
+      "sha256": "7c2ec801d0f64e27a28e9bec4660c610a43489c6aa770ac2414d7737eb0140b8"
+    },
+    {
+      "file": "data/honest-man-mac/000.js",
+      "bytes": 8388649,
+      "sha256": "716060d7864f6c94f0b5092a805bacb1ead0b8fc1077087ea79bf7e231bb09d8"
+    },
+    {
+      "file": "data/honest-man-mac/001.js",
+      "bytes": 8388649,
+      "sha256": "1a61f236e8f73ffeda1907f681ef61fd1fed1cf71ac2b0ef35e4ea0d36fa5fb4"
+    },
+    {
+      "file": "data/honest-man-mac/002.js",
+      "bytes": 4936789,
+      "sha256": "4089156d10755b40d156b00b84039afb61a1c46cf20e667646a4cabe78e0833a"
+    },
+    {
+      "file": "data/mokou-eight-mac/000.js",
+      "bytes": 8388649,
+      "sha256": "f9d8450f9b8268933a547133b601817f48c4156f453fd4375437826aa45db90e"
+    },
+    {
+      "file": "data/mokou-eight-mac/001.js",
+      "bytes": 8388649,
+      "sha256": "41589a55920401bb7b3b9bbce47f6172235897a5349fd4970f13cb4fc72b5202"
+    },
+    {
+      "file": "data/mokou-eight-mac/002.js",
+      "bytes": 8388649,
+      "sha256": "bd13b812f063c148727e616264519b0d82c1e61d7d7e5475104aaa15ba23f803"
+    },
+    {
+      "file": "data/mokou-eight-mac/003.js",
+      "bytes": 7001529,
+      "sha256": "c009fc568b18d260be0a4c929bad6a014e6bd24fdd56601ee39c702628e1ae43"
+    },
+    {
+      "file": "data/musou-mac/000.js",
+      "bytes": 7653745,
+      "sha256": "9fdf95cc65e511ce2b71e8bbf49c864ea05db79106e46e6c3a1d46fbbaa69f0e"
+    },
+    {
+      "file": "data/musou-native/000.js",
+      "bytes": 3831741,
+      "sha256": "7f8fe88333a92014952d438bef44b0f52102754322dda11550f3fa1319017204"
+    },
+    {
+      "file": "data/nitori-mac/000.js",
+      "bytes": 8388649,
+      "sha256": "2645d72fd76f58ae160ca02e97e7fcc0bc88326037f362817074aae49a2382bb"
+    },
+    {
+      "file": "data/nitori-mac/001.js",
+      "bytes": 8388649,
+      "sha256": "b6704f16b49ca43f01c8a2ffb14fb35ae04644ee12121e8b68e75c54b7c57f15"
+    },
+    {
+      "file": "data/nitori-mac/002.js",
+      "bytes": 3348253,
+      "sha256": "64bcf0de91275fe9799102e997a8b3fff66a635099405d2427cc80c036997914"
+    },
+    {
+      "file": "data/nitori-native/000.js",
+      "bytes": 1520937,
+      "sha256": "f87ad9541e9e0431fdcec2210b3674d08277c8263fdd1136a32031cae4857c98"
+    },
+    {
+      "file": "data/scarlet-mac/000.js",
+      "bytes": 8388649,
+      "sha256": "0fe5829f5c3ffb74151e51edcda9930d5d4db4c52de96061f6d1cc543d9b609b"
+    },
+    {
+      "file": "data/scarlet-mac/001.js",
+      "bytes": 8388649,
+      "sha256": "4e3a99a969466d0320d2e8047c4a0a13d82d10fa6844b1e040858526cc7e12e1"
+    },
+    {
+      "file": "data/scarlet-mac/002.js",
+      "bytes": 8388649,
+      "sha256": "2f471d8b9b9d1123933816d2f81d8059cc86d7808ebd7e3f81db3b50e526c6ae"
+    },
+    {
+      "file": "data/scarlet-mac/003.js",
+      "bytes": 8388649,
+      "sha256": "fd9b13d324b801fda82c43723324e61c807dbfb1eeaba04cdd077a39ef863eaa"
+    },
+    {
+      "file": "data/scarlet-mac/004.js",
+      "bytes": 8388649,
+      "sha256": "6231994895e6f5506b0e9d7c061691d2fe2ee699a866c54382eefd2776f02fa0"
+    },
+    {
+      "file": "data/scarlet-mac/005.js",
+      "bytes": 2044429,
+      "sha256": "f3e3ab0a9c530c3f522904c97589b97689fd9b7b73c76320958a7775d6b7c55b"
+    },
+    {
+      "file": "data/shintoku-mac/000.js",
+      "bytes": 8388649,
+      "sha256": "068f6d3717776ff325d0571834d876f228226d1474ca210bc2b9789ebee0b95c"
+    },
+    {
+      "file": "data/shintoku-mac/001.js",
+      "bytes": 8388649,
+      "sha256": "0ebe133232c7520a88eec20c1aadc1f44c16fc29ae5dece08ec1ac6e59662fb0"
+    },
+    {
+      "file": "data/shintoku-mac/002.js",
+      "bytes": 8388649,
+      "sha256": "b8a343b09062feae8e761a192c5f8c30006abe5d6bc3bbb3eb0e8fc1114f2137"
+    },
+    {
+      "file": "data/shintoku-mac/003.js",
+      "bytes": 8388649,
+      "sha256": "e20a27284bc1aa7a43dc97ea01933c9f8377627f94eb3d8c06e3155f5502db34"
+    },
+    {
+      "file": "data/shintoku-mac/004.js",
+      "bytes": 8388649,
+      "sha256": "c0fcd25f435c679736198c1f9b520c5a61344d0ab2a496e775b217393e9ac06f"
+    },
+    {
+      "file": "data/shintoku-mac/005.js",
+      "bytes": 8388649,
+      "sha256": "5a8f97c7c7a64169d9cf19aeda1f09203e5f7255ddd7cf1cb454a416e66fdf05"
+    },
+    {
+      "file": "data/shintoku-mac/006.js",
+      "bytes": 3886573,
+      "sha256": "93314a28ffefb89674d570658dc26e6a8fbed8d479dcf7211a8de30d56471114"
+    },
+    {
+      "file": "data/shintoku-native/000.js",
+      "bytes": 8388649,
+      "sha256": "e3b10638ba9ab4de9f07e70ac54491c096bdcea774f820751b127ee68cf0881d"
+    },
+    {
+      "file": "data/shintoku-native/001.js",
+      "bytes": 554265,
+      "sha256": "99dc06ccc29c8b5b35846dbdc345075f4a9c662b828a03c02103ec11c5f1943e"
+    },
+    {
+      "file": "data/typhoon210-mac/000.js",
+      "bytes": 8388649,
+      "sha256": "9778594da9f43d0587fd577ab3fe138aa8a71ca7ea962b66f9a931cecb241fcc"
+    },
+    {
+      "file": "data/typhoon210-mac/001.js",
+      "bytes": 8388649,
+      "sha256": "e907243f051095eb6e8fdcedd63a847bc4460c933a9025023fb09d98844e9bc8"
+    },
+    {
+      "file": "data/typhoon210-mac/002.js",
+      "bytes": 6649437,
+      "sha256": "7fbe8f614adeeb0b2a14efe6b7d5d42a8d6409b72b7325bf88d6f663200b10cd"
+    },
+    {
+      "file": "honest-man-mac.html",
+      "bytes": 58341,
+      "sha256": "5fed55be7f3f9effe2abb6ad32d96e691e0c5b8b7b8d50c6d6ec204b4d695fee"
+    },
+    {
+      "file": "index.html",
+      "bytes": 41715,
+      "sha256": "eebd75ebdaf775026e2c679d8080cc233ba282a649833e7da3cdec3c31ab6b64"
+    },
+    {
+      "file": "mokou-eight-mac.html",
+      "bytes": 58389,
+      "sha256": "5fab1a5b73eb82c81b7f40a65929273ec19b92cfeb3b11b773f93c303511bcc1"
+    },
+    {
+      "file": "musou-mac.html",
+      "bytes": 58152,
+      "sha256": "284aeda40d245b5a17452e589506973b0013b26f4e6801ca01b8915f9b9fb1bf"
+    },
+    {
+      "file": "musou-native.html",
+      "bytes": 58433,
+      "sha256": "e28f676304b50d125c65bc3bfab7868f11b6aafd581bad33a594177da37ead5f"
+    },
+    {
+      "file": "nitori-mac.html",
+      "bytes": 58264,
+      "sha256": "d33eb583bb998388214f683cf673b8ad79e3a50a1a9805d9454c0f7568e06098"
+    },
+    {
+      "file": "nitori-native.html",
+      "bytes": 58314,
+      "sha256": "b712c909096e86efddd68e3423e8add9a12f0bd6c0c34cd30b3f3df8ec058d30"
+    },
+    {
+      "file": "results.json",
+      "bytes": 34565,
+      "sha256": "65b69281901fae445be38337c010f7557683cecca241ae7e8b9a367f3f42ae0f"
+    },
+    {
+      "file": "scarlet-mac.html",
+      "bytes": 58464,
+      "sha256": "9b031bd023e1bd79a6784a3e9156e2bfeb9f906a70c0f64d4262e32b9c503869"
+    },
+    {
+      "file": "shintoku-mac.html",
+      "bytes": 58491,
+      "sha256": "d3ea1f31187142a64c72f55b47e0383c1870484e5905d0ee2f78d38d829b39ef"
+    },
+    {
+      "file": "shintoku-native.html",
+      "bytes": 58401,
+      "sha256": "112a6400d5860889330a6c35f8b1c945194fd88e7befebc2dbd2e0d798693b72"
+    },
+    {
+      "file": "typhoon210-mac.html",
+      "bytes": 58332,
+      "sha256": "3e956172d34ebf22e479d28a0f9f1d5cee84b4ecf5a15d454f1e898f0ac34563"
+    }
+  ],
+  "total_bytes": 218258213
+}

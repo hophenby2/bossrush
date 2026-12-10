@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "kernel_sha256": "a5a18fcf94a16e9d9aea9c8ad162d8b3aa13ae42bf343b64fa66eb10571b21ea",
+  "solver_commit": "8057e693ff4d5ef1748dca3943f535102df59cfc",
+  "scope": "latest_only",
+  "cards": 7,
+  "runs": 10,
+  "viewer": "latest/index.html",
+  "manifest_sha256": "6330ee1261aac4807e537208a44e64a072adbf582e59ec3a48ec9f29d5b859a4",
+  "converter_sha256": "027baf4c29d2f12d1070cb068c36db84db1a5ec335ef9c1102773882f1a62bec",
+  "zip": {
+    "name": "refuge-routes-latest.zip",
+    "bytes": 164603126,
+    "sha256": "b8d530955d511d0147dc126b919613aff205695b371996ffcbfe9de7412fdb2e",
+    "url": "https://github.com/hophenby2/bossrush/releases/download/refuge-routes-20261210-a5a18fcf/refuge-routes-latest.zip",
+    "contents_equal_to_tracked_latest": true
+  },
+  "checks": {
+    "all_files_verified": true,
+    "all_safety_intervals_roundtripped": true,
+    "all_logical_dataset_hashes_equal": true,
+    "real_browser_ui_tested": false,
+    "offline_interaction_checks": [
+      {
+        "file": "honest-man-mac.html",
+        "initial": "T1168 · 19.47 / 70.03秒",
+        "version": "内核 a5a18fcf94a1 · 记录 981b9e5f4727 · 移植宿主闭环 · 宿主帧 · 预测a=0",
+        "localSprites": 3,
+        "canvasOperations": 85298,
+        "checkedFrames": true,
+        "checkedControls": true,
+        "checked360Width": true
+      },
+      {
+        "file": "mokou-eight-mac.html",
+        "initial": "T1168 · 19.47 / 60.03秒",
+        "version": "内核 a5a18fcf94a1 · 记录 06735eb02a8c · 移植宿主闭环 · 宿主帧 · 预测a=0",
+        "localSprites": 1,
+        "canvasOperations": 102738,
+        "checkedFrames": true,
+        "checkedControls": true,
+        "checked360Width": true
+      },
+      {
+        "file": "scarlet-mac.html",
+        "initial": "T1168 · 19.47 / 140.03秒",
+        "version": "内核 a5a18fcf94a1 · 记录 975c1fc706c7 · 移植宿主闭环 · 宿主帧 · 预测a=0",
+        "localSprites": 4,
+        "canvasOperations": 61670,
+        "checkedFrames": true,
+        "checkedControls": true,
+        "checked360Width": true
+      },
+      {
+        "file": "shintoku-mac.html",
+        "initial": "T1168 · 19.47 / 150.03秒",
+        "version": "内核 a5a18fcf94a1 · 记录 ee8ac2803b73 · 移植宿主闭环 · 宿主帧 · 预测a=0",
+        "localSprites": 6,
+        "canvasOperations": 104894,
+        "checkedFrames": true,
+        "checkedControls": true,
+        "checked360Width": true
+      },
+      {
+        "file": "nitori-mac.html",
+        "initial": "T1168 · 19.47 / 60.03秒",
+        "version": "内核 a5a18fcf94a1 · 记录 fb6af9c0d9d7 · 移植宿主闭环 · 宿主帧 · 预测a=0",
+        "localSprites": 2,
+        "canvasOperations": 108977,
+        "checkedFrames": true,
+        "checkedControls": true,
+        "checked360Width": true
+      },
+      {
+        "file": "typhoon210-mac.html",
+        "initial": "T1168 · 19.47 / 60.03秒",
+        "version": "内核 a5a18fcf94a1 · 记录 ad20af3d27fc · 移植宿主闭环 · 宿主帧 · 预测a=0",
+        "localSprites": 2,
+        "canvasOperations": 70742,
+        "checkedFrames": true,
+        "checkedControls": true,
+        "checked360Width": true
+      },
+      {
+        "file": "musou-mac.html",
+        "initial": "T1082 · 18.03 / 18.03秒",
+        "version": "内核 a5a18fcf94a1 · 记录 9f3aca043f61 · 移植宿主闭环 · 宿主帧 · 开局整位目标(184,-208) · 预测a=0",
+        "localSprites": 2,
+        "canvasOperations": 106387,
+        "checkedFrames": true,
+        "checkedControls": true,
+        "checked360Width": true
+      },
+      {
+        "file": "shintoku-native.html",
+        "initial": "T2130 · 35.50 / 39.60秒",
+        "version": "内核 a5a18fcf94a1 · 记录 5ccd384526bd · 原版闭环 · 原版计数器 · 预测a=0",
+        "localSprites": 6,
+        "canvasOperations": 77732,
+        "checkedFrames": true,
+        "checkedControls": true,
+        "checked360Width": true
+      },
+      {
+        "file": "musou-native.html",
+        "initial": "T468 · 7.80 / 15.50秒",
+        "version": "内核 a5a18fcf94a1 · 记录 4a8450cb7de3 · 原版闭环 · 原版计数器 · 预测a=0",
+        "localSprites": 1,
+        "canvasOperations": 51348,
+        "checkedFrames": true,
+        "checkedControls": true,
+        "checked360Width": true
+      },
+      {
+        "file": "nitori-native.html",
+        "initial": "T9 · 0.15 / 6.28秒",
+        "version": "内核 a5a18fcf94a1 · 记录 e75986a3d175 · 原版闭环 · 原版计数器 · 预测a=0",
+        "localSprites": 2,
+        "canvasOperations": 19549,
+        "checkedFrames": true,
+        "checkedControls": true,
+        "checked360Width": true
+      }
+    ]
+  }
+}
