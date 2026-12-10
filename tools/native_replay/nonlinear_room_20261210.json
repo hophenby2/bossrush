@@ -1,0 +1,123 @@
+{
+  "date": "2026-12-10",
+  "kernel_sha256": "65a6e73e49794f558586ca5781af38c5e70716290bc111b79bc7f4e01010801a",
+  "change": "连续非线性空间惩罚；不新增择位优先级",
+  "room_penalty": "max(20 / max(width, 1e-6) - 1, 0)^4",
+  "width": "逐帧连通截面的两侧净宽之和，取水平/竖直/两条对角线中最窄者",
+  "residence": "停留窗口内空间惩罚取时间平均",
+  "movement": "路上空间负担加实际路程/20；宽空路也保留路程代价",
+  "table": [
+    {
+      "width": 2,
+      "penalty": 6561.0
+    },
+    {
+      "width": 5,
+      "penalty": 81.0
+    },
+    {
+      "width": 10,
+      "penalty": 1.0
+    },
+    {
+      "width": 15,
+      "penalty": 0.012345679012345668
+    },
+    {
+      "width": 20,
+      "penalty": 0.0
+    },
+    {
+      "width": 40,
+      "penalty": 0
+    }
+  ],
+  "priorities_changed": false,
+  "acceleration_assumed": 0,
+  "future_trajectory_input": false,
+  "policy_tests": {
+    "total": 46,
+    "passed": 46
+  },
+  "runs": [
+    {
+      "name": "红色幻想乡",
+      "backend": "Mac移植宿主",
+      "source_run": "/tmp/refuge-control-room-width4-scarlet-20261210",
+      "result": {
+        "workload_schema": 1,
+        "frames": 8403,
+        "events": 105,
+        "collision_frames": 0,
+        "illegal_motion_frames": 0,
+        "imminent_replans": 0,
+        "margin_violation_frames": 0,
+        "late_notices": 0,
+        "decisions": 2816,
+        "following_frames": 0,
+        "distance": 668.385,
+        "position_margin": 1,
+        "first_reflection_prediction": -1,
+        "setup_goal": [
+          0,
+          -208
+        ],
+        "setup_frames": 20,
+        "setup_complete": 1,
+        "setup_abandoned": 0,
+        "horizontal_fallback_frames": 0,
+        "horizontal_fallback_moving_frames": 0,
+        "target_policy": "reserve"
+      }
+    },
+    {
+      "name": "神德",
+      "backend": "原版TH10闭环",
+      "source_run": "/tmp/refuge-control-room-width4-shintoku-20261210",
+      "frames": 2949,
+      "attack_finished": true,
+      "termination": {
+        "termination": "observed_target_defeated",
+        "stage": 6,
+        "last_control_counter": 17191,
+        "next_spell": 96,
+        "observed_target_life": 0
+      },
+      "constraints": {
+        "workload_schema": 1,
+        "frames": 2949,
+        "events": 38,
+        "collision_frames": 0,
+        "illegal_motion_frames": 0,
+        "imminent_replans": 0,
+        "margin_violation_frames": 0,
+        "late_notices": 0,
+        "decisions": 997,
+        "following_frames": 0,
+        "distance": 778.044,
+        "position_margin": 1,
+        "first_reflection_prediction": -1,
+        "setup_goal": [
+          -2.18,
+          -208
+        ],
+        "setup_frames": 0,
+        "setup_complete": 1,
+        "setup_abandoned": 0,
+        "horizontal_fallback_frames": 0,
+        "horizontal_fallback_moving_frames": 0,
+        "target_policy": "reserve"
+      },
+      "native_input_mismatches": 0,
+      "native_dead_frames": 0
+    }
+  ],
+  "delivery": "本地独立HTML；无新增部署",
+  "human_route_alignment": "物理回归通过；交互图保留实际弹场供核查，不宣称真人走法已经全面对齐",
+  "raw_archive": "/Users/happyelements/.codex/visualizations/2026/11/11/01a1c99c-6d33-73b0-a9fd-c28afe092d5a/refuge-nonlinear-width-20261210/raw",
+  "raw_manifest_sha256": "372848490f834bf6dbb1ee5f8f51e7a22e3da20930ebe94ab967c00fa2e1bab3",
+  "region_tests_passed": true,
+  "scene_recording_route_equal": true,
+  "scene_recording_commands_equal": true,
+  "local_entry": "/Users/happyelements/.codex/visualizations/2026/11/11/01a1c99c-6d33-73b0-a9fd-c28afe092d5a/refuge-seven-card-gallery-20261210/html/versions/65a6e73e49794f55/index.html"
+}

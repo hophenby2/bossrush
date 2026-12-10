@@ -57,7 +57,7 @@ def main():
             f=run/'native'/name
             if f.exists():preserve(f,dst/'native'/name)
         assert (dst/'native/native-scene.f64.gz').exists(),'先关闭并压缩原版弹场，再归档'
-    for name in ['tools/threat_v2/refuge_kernel.cpp','tools/threat_v2/build_route_collection.py','tools/native_replay/actual_route_view.template.html','tools/native_replay/build_live_view.py','tools/native_replay/export_route_gallery.py','tools/native_replay/archive_route_gallery.py']:
+    for name in ['tools/threat_v2/refuge_kernel.cpp','tools/threat_v2/build_route_collection.py','tools/native_replay/actual_route_view.template.html','tools/native_replay/build_live_view.py','tools/native_replay/export_route_gallery.py','tools/native_replay/update_local_gallery.py','tools/native_replay/archive_route_gallery.py']:
         preserve(ROOT/name,a.out_dir/'sources'/name)
     files=[dict(path=str(p.relative_to(a.out_dir)),bytes=p.stat().st_size,sha256=digest(p)) for p in sorted(a.out_dir.rglob('*')) if p.is_file() and p.name!='manifest.json']
     manifest=dict(schema=1,kernel_sha256=view['base_kernel_sha256'],files=files,total_bytes=sum(p['bytes'] for p in files),

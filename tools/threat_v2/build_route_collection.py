@@ -67,7 +67,9 @@ def fragment(card,root):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--run-dir',type=Path,required=True)
-    p.add_argument('--out-dir',type=Path,required=True);a=p.parse_args();a.out_dir.mkdir(parents=True,exist_ok=True)
+    p.add_argument('--out-dir',type=Path,required=True)
+    p.add_argument('--frame',type=int,help='初始显示帧，不改变运行与轨迹')
+    a=p.parse_args();a.out_dir.mkdir(parents=True,exist_ok=True)
     summary=json.loads((a.run_dir/'view-summary.json').read_text());plan=json.loads((Path(summary['base_run'])/'plan.json').read_text())
     assert summary['base_fingerprint']==plan['fingerprint']
     result=[]
@@ -81,7 +83,7 @@ def main():
         peaks=row['operation_peaks'];peak=peaks['120'];events=[{'t':encounter_departure(e)} for e in row['encounters']]
         card=dict(key=key,name=row['name'],route=np.round(route[:,1:3],5).tolist(),events=events,
           peak=peak,bodies=bodies,lasers=[],lasers_mac=lasers,sprites=assets(key,tracks),first=0,
-          default_frame=peak['start_frame'],source_label='移植宿主闭环 · 宿主帧',
+          default_frame=peak['start_frame'] if a.frame is None else max(0,min(a.frame,len(route)-1)),source_label='移植宿主闭环 · 宿主帧',
           kernel_sha256=summary['base_kernel_sha256'],display_error=error+extra+1/32)
         slug=SLUGS[key];html=fragment(card,f'mac-route-{slug}-{summary["base_kernel_sha256"][:8]}')
         target=a.out_dir/f'{slug}-mac.html';target.write_text(html)

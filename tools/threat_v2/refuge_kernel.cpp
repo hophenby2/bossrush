@@ -911,22 +911,34 @@ struct Driver {
   }
   return withSlack>=0?withSlack:first;
  }
+ static double roomPenalty(double width){
+  // 约20像素的有效净宽后空间惩罚为0；四次幂集中惩罚极小的区间。
+  // 只连续调整原来的空间代价，不添加择位优先级或强制移动门槛。
+  return sq(sq(std::max(0.,20/std::max(1e-6,width)-1)));
+ }
  double relocationCost(const Capture&c,Point p,const std::vector<Point>&path,int start,int residence)const{
   // 路上比较垂直于移动方向的通道宽度；落脚比较四条方向键轴上的
   // 共同可停留截面，覆盖整个拟停留窗口。24只是局部观察半径，
-  // 不扩张子弹，也不把尚未出现的弹体补进来。左右分别计算精度负担，
-  // 不能用远侧空地抵销贴弹一侧的低余量；对称通道与原宽度公式相同。
-  auto precision=[&](double left,double right){return margin>0?.5*(sq(margin/(left+margin))+sq(margin/(right+margin))):0.;};
+  // 不扩张子弹，也不把尚未出现的弹体补进来。大小是该点所在的
+  // 连续可操作区间净宽，不将靠近静态边界等同于区域本身很窄。
+  auto precision=[&](double left,double right){return roomPenalty(left+right);};
   double work=0;Point before=p;
   for(size_t i=0;i<path.size();++i){const auto&q=path[i];
    auto span=c.frame(start+int(i)+1).freeSpan(q,{q.y-before.y,before.x-q.x},margin);
-   work+=length(before,q)/std::max(.01,playerMotion.slow*playerMotion.rate)*precision(span[0],span[1]);before=q;
+   // 宽区空间惩罚为0时，实际路程仍有代价；20像素位移归一为1。
+   // 否则一条很远的空路也会变成零成本，反复向发弹处上爬。
+   work+=length(before,q)/20+
+     length(before,q)/std::max(.01,playerMotion.slow*playerMotion.rate)*precision(span[0],span[1]);before=q;
   }
-  double landing=precision(24,24);int arrive=start+int(path.size());
-  for(Point direction:std::array<Point,4>{{{1,0},{0,1},{1,1},{1,-1}}}){double left=24,right=24;
-   for(int k=0;k<residence;++k)if(arrive+k>=c.immune){auto span=c.frame(arrive+k).freeSpan(path.back(),direction,margin);
-    left=std::min(left,span[0]);right=std::min(right,span[1]);}
-   landing=std::max(landing,precision(left,right));
+  double landing=0;int arrive=start+int(path.size());
+  // 每帧取方向中最窄的可操作截面，再比较停留期的平均空间负担。
+  // 孤立弹短暂经过形成的细缝，不等同于整段停留都被关在细缝中。
+  for(int k=0;k<residence;++k){double penalty=0;
+   if(arrive+k>=c.immune)for(Point direction:std::array<Point,4>{{{1,0},{0,1},{1,1},{1,-1}}}){
+    auto span=c.frame(arrive+k).freeSpan(path.back(),direction,margin);
+    penalty=std::max(penalty,precision(span[0],span[1]));
+   }
+   landing+=penalty/std::max(1,residence);
   }
   return (work+landing)/std::max(1,std::min(60,residence));
  }
@@ -1675,7 +1687,7 @@ struct Driver {
      bool aa=cell.contains(a),bb=cell.contains(b);if(aa!=bb)return aa;
      return length(p,a)<length(p,b);});
     std::unordered_set<std::string> triedPaths;
-    double minimumPrecision=margin>0?sq(2*margin/(48+2*margin)):0.;
+    double minimumPrecision=0.; // 宽区代价可为0，不能沿用原来的正下界剪枝。
     for(Point q:candidates){if(sameAreaOnly&&!cell.contains(q))continue;double d=length(p,q);if(d<.2)continue;
      // 只能用目标代价的下界剪枝。最近点已可站立，不能据此排除稍远的宽通道。
      if(bestFireTier==0&&bestControlTier==0&&(std::max(0.,d-playerMotion.fast*playerMotion.rate)/std::max(.01,playerMotion.slow*playerMotion.rate)+1)*minimumPrecision/60>bestCost+1e-9)continue;

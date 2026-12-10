@@ -438,5 +438,10 @@
     "cloud": "站点私有Git版本保存独立HTML、压缩展示数据和SHA-256清单",
     "local": "完整原始观测、位置、指令和源码快照归档；同卷APFS写时复制，独立文件身份",
     "ui": "浏览器只保存查看帧与视角，URL可恢复相同视图"
-  }
+  },
+  "delivery": "local_standalone_html",
+  "local_entry": "/Users/happyelements/.codex/visualizations/2026/11/11/01a1c99c-6d33-73b0-a9fd-c28afe092d5a/refuge-seven-card-gallery-20261210/html/index.html",
+  "route_quality_status": "旧版窄缝择位未解决；零碰撞不代表真人走法已对齐",
+  "site_reference_only": true,
+  "latest_local_comparison": "versions/65a6e73e49794f55/index.html"
 }

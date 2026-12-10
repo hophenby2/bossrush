@@ -6,6 +6,12 @@ Row circle(int id,double x,double y,double r){
  Row row{};row.v[1]=id;row.v[3]=0;row.v[4]=x;row.v[5]=y;row.v[6]=row.v[7]=r;row.v[11]=1;return row;
 }
 int main(){
+ assert(Driver::roomPenalty(2)>50*Driver::roomPenalty(10));
+ assert(Driver::roomPenalty(5)>Driver::roomPenalty(10));
+ assert(Driver::roomPenalty(10)>Driver::roomPenalty(15));
+ assert(Driver::roomPenalty(20)==0&&Driver::roomPenalty(40)==0);
+ assert(std::isfinite(Driver::roomPenalty(0)));
+ // 20像素以上不再奖励更远的空地；细缝连续受罚，不靠提高择位优先级。
  for(double halfWidth:{2.,5.}){
   Capture c(33);c.margin=1;
   for(int t=0;t<=120;++t){c.starts.push_back(c.rows.size());
@@ -20,6 +26,8 @@ int main(){
  {Capture c(33);c.margin=1;for(int t=0;t<=120;++t)c.starts.push_back(0);c.starts.push_back(0);
   Driver d;playerMotion=PlayerMotion(33);
   assert(d.landingControlTier(c,{184,-208},0,60)==0);
+  auto near=playerMotion.route({0,0},{4,0}),far=playerMotion.route({0,0},{40,0});
+  assert(d.relocationCost(c,{0,0},far,0,60)>d.relocationCost(c,{0,0},near,0,60));
  } // 空场板角仍容得下一帧实际修正；越界输入的钳位不制造假危险。
  for(bool synchronous:{false,true}){Driver d;d.level=33;d.setupComplete=true;d.synchronousObservations=synchronous;
   for(int t=0;t<3;++t){auto r=circle(1,100+t,100+.01*t*t,2);r.v[14]=1;r.v[16]=1;
@@ -84,8 +92,8 @@ int main(){
    for(int side:{-1,1}){Row r{};r.v[1]=side+2;r.v[3]=2;r.v[4]=side*12;
     r.v[6]=2;r.v[7]=100;r.v[11]=1;r.v[17]=4;c.rows.push_back(r);}}
   c.starts.push_back(c.rows.size());Driver d;d.margin=1;
-  assert(d.relocationCost(c,{0,0},{{0,0}},0,60)<d.relocationCost(c,{8,0},{{8,0}},0,60));
- } // 同一条宽通道内应选中部，不能把远侧空地计作贴墙位置的操作余量。
+  assert(std::abs(d.relocationCost(c,{0,0},{{0,0}},0,60)-d.relocationCost(c,{8,0},{{8,0}},0,60))<1e-12);
+ } // 静态通道的真实净宽不随站位偏心改变，不能借空间项强制在安全区内居中。
  for(double degrees:{0.,3.,6.,15.,45.}){
   double a=degrees*pi/180;Point p{0,-176};Frame f;
   for(int side:{-1,1}){Row r{};r.v[1]=side+2;r.v[3]=2;
