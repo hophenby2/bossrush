@@ -930,7 +930,14 @@ struct Driver {
   }
   return (work+landing)/std::max(1,std::min(60,residence));
  }
- struct DepartureChoice {int start=-1,stay=-1;double cost=1e99;int fireTier=0;double output=-1;};
+ int landingControlTier(const Capture&c,Point p,int arrive,int residence)const{
+  for(int dy=-1;dy<=1;++dy)for(int dx=-1;dx<=1;++dx){if(!dx&&!dy)continue;
+   Point q=playerMotion.step(p,dx,dy);
+   if(c.life(q,arrive,residence)<residence)return 1;
+  }
+  return 0;
+ }
+ struct DepartureChoice {int start=-1,stay=-1;double cost=1e99;int fireTier=0;double output=-1;int controlTier=1;};
  DepartureChoice relocationDeparture(const Capture&c,Point p,const std::vector<Point>&path,int reaction,int oldLife)const{
   // 路线是否开放、落点寿命及空间代价必须使用同一个出发时刻。
   // 当前被弹列挡住但稍后开放的路线，不能在反应等待开始时就被排除。
@@ -946,11 +953,12 @@ struct Driver {
   for(int start=reaction;start<=last;++start){
    if(!safe[start])continue;
    int stay=stays[start+move];
+   int control=landingControlTier(c,path.back(),start+move,std::min(60,stay));
    double cost=relocationCost(c,p,path,start,std::min(60,stay));
    // 输出中断会延长实际需要存活的战斗；没有可受伤目标的耐久段不加入此项。
    if(output>0)cost/=output;
    auto consider=[&](DepartureChoice&choice){
-    if(choice.start<0||fireTier<choice.fireTier||fireTier==choice.fireTier&&(cost<choice.cost-1e-9||std::abs(cost-choice.cost)<=1e-9&&start>choice.start))choice={start,stay,cost,fireTier,output};
+    if(choice.start<0||fireTier<choice.fireTier||fireTier==choice.fireTier&&(control<choice.controlTier||control==choice.controlTier&&(cost<choice.cost-1e-9||std::abs(cost-choice.cost)<=1e-9&&start>choice.start)))choice={start,stay,cost,fireTier,output,control};
    };
    consider(withoutSlack);
    if(start+3<=last&&safe[start+1]&&safe[start+2]&&safe[start+3])consider(best);
@@ -1654,10 +1662,10 @@ struct Driver {
      if(nominal>reaction)life=nominal;
      else{life=nominal;markLate(1);reaction=0;}
     }
-    Point best=p;int bestMove=0,bestStay=-1,bestDeparture=reaction,bestFireTier=2;double bestLength=1e99,bestReserve=-1,bestCost=1e99;
+    Point best=p;int bestMove=0,bestStay=-1,bestDeparture=reaction,bestFireTier=2,bestControlTier=2;double bestLength=1e99,bestReserve=-1,bestCost=1e99;
     std::vector<Point> bestPath;
     auto chooseStationary=[&](bool sameAreaOnly){
-     best=p;bestMove=0;bestStay=-1;bestDeparture=reaction;bestLength=1e99;bestReserve=-1;bestCost=1e99;bestFireTier=2;bestPath.clear();
+     best=p;bestMove=0;bestStay=-1;bestDeparture=reaction;bestLength=1e99;bestReserve=-1;bestCost=1e99;bestFireTier=2;bestControlTier=2;bestPath.clear();
     std::unique_ptr<HoldingStrip> holding;
     if(preferReserve)holding=std::make_unique<HoldingStrip>(forecast,p.y);
     std::vector<Point> candidates;
@@ -1670,7 +1678,7 @@ struct Driver {
     double minimumPrecision=margin>0?sq(2*margin/(48+2*margin)):0.;
     for(Point q:candidates){if(sameAreaOnly&&!cell.contains(q))continue;double d=length(p,q);if(d<.2)continue;
      // 只能用目标代价的下界剪枝。最近点已可站立，不能据此排除稍远的宽通道。
-     if(bestFireTier==0&&(std::max(0.,d-playerMotion.fast*playerMotion.rate)/std::max(.01,playerMotion.slow*playerMotion.rate)+1)*minimumPrecision/60>bestCost+1e-9)continue;
+     if(bestFireTier==0&&bestControlTier==0&&(std::max(0.,d-playerMotion.fast*playerMotion.rate)/std::max(.01,playerMotion.slow*playerMotion.rate)+1)*minimumPrecision/60>bestCost+1e-9)continue;
      // 先生成实际按键路径，再用真实落点评估寿命；不把候选网格当作可瞬间精确到达的位置。
      auto path=playerMotion.route(p,q);int move=int(path.size());
      if(move>life-reaction-6)path=playerMotion.route(p,q,true);
@@ -1680,7 +1688,7 @@ struct Driver {
      for(Point next:path){inputs.push_back(char(playerMotion.keys(previous,next)));previous=next;}
      if(!triedPaths.insert(inputs).second)continue;
      double distance=0;previous=p;for(Point next:path){distance+=length(previous,next);previous=next;}
-     if(bestFireTier==0&&(distance/std::max(.01,playerMotion.slow*playerMotion.rate)+1)*minimumPrecision/60>bestCost+1e-9)continue;
+     if(bestFireTier==0&&bestControlTier==0&&(distance/std::max(.01,playerMotion.slow*playerMotion.rate)+1)*minimumPrecision/60>bestCost+1e-9)continue;
      if(move+reaction>=H-15)continue;
      auto departure=relocationDeparture(forecast,p,path,reaction,life);
      if(departure.start<0)continue;
@@ -1693,10 +1701,11 @@ struct Driver {
      // 路上与停留区共同参与比较；左右操作余量分别计入，
      // 不把大玉旁的一条窄边缘当成另一侧宽区的中心。
      double cost=departure.cost;
-     if(merit<15||departure.fireTier>bestFireTier||departure.fireTier==bestFireTier&&(cost>bestCost+1e-9||std::abs(cost-bestCost)<=1e-9&&
+     if(merit<15||departure.fireTier>bestFireTier||departure.fireTier==bestFireTier&&
+        (departure.controlTier>bestControlTier||departure.controlTier==bestControlTier&&(cost>bestCost+1e-9||std::abs(cost-bestCost)<=1e-9&&
         (std::min(60,merit)<std::min(60,bestStay)||std::min(60,merit)==std::min(60,bestStay)&&
-         (move>bestMove||move==bestMove&&(d>bestLength+1e-6||std::abs(d-bestLength)<=1e-6&&reserve<=bestReserve)))))continue;
-     best=q;bestMove=move;bestStay=merit;bestDeparture=departure.start;bestLength=d;bestReserve=reserve;bestCost=cost;bestFireTier=departure.fireTier;bestPath=std::move(path);
+         (move>bestMove||move==bestMove&&(d>bestLength+1e-6||std::abs(d-bestLength)<=1e-6&&reserve<=bestReserve))))))continue;
+     best=q;bestMove=move;bestStay=merit;bestDeparture=departure.start;bestLength=d;bestReserve=reserve;bestCost=cost;bestFireTier=departure.fireTier;bestControlTier=departure.controlTier;bestPath=std::move(path);
     }
     };
     bool sameArea=cell.contains(p);

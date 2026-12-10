@@ -1,8 +1,11 @@
 // 可选原版闭环输入实验。普通录像观察模式不连接、不写输入。
-// 只改任务进程内下一帧解压后的按键记录，不改exe、原录像、ECL、位置或碰撞。
+// 默认只改下一帧按键。用户显式指定初始位置时仅在接管前设置一次初始条件。
+// 不改exe、原录像、ECL、碰撞；进入接管后不再写位置。
 static int controlStage=0,controlFirst=0,controlLast=0,controlPort=0;
 static int controlAttack=-1,controlWasSpell=0,controlStopAttack=0;
 static double controlDamageTarget=0;
+static bool controlInitialEnabled=false,controlInitialApplied=false;
+static int controlInitialX=0,controlInitialY=0;
 static SOCKET controlSocket=INVALID_SOCKET;
 static FILE*controlLog=nullptr;
 static void controlConfig(){
@@ -11,6 +14,24 @@ static void controlConfig(){
  if(sscanf(text,"%d:%d:%d",&controlStage,&controlFirst,&controlLast)!=3||controlFirst<0||controlLast<controlFirst)ExitProcess(92);
  if(!GetEnvironmentVariableA("NATIVE_CONTROL_PORT",text,sizeof(text))||(controlPort=atoi(text))<=0)ExitProcess(92);
  controlStopAttack=GetEnvironmentVariableA("NATIVE_CONTROL_STOP_ATTACK_END",text,sizeof(text))&&text[0]=='1';
+ if(GetEnvironmentVariableA("NATIVE_CONTROL_INITIAL_POSITION",text,sizeof(text))){double x=0,y=0;
+  if(sscanf(text,"%lf,%lf",&x,&y)!=2||!std::isfinite(x)||!std::isfinite(y)||x< -184||x>184||y< -208||y>192)ExitProcess(92);
+  controlInitialEnabled=true;controlInitialX=int(std::lround(x*100));controlInitialY=int(std::lround((224-y)*100));
+ }
+}
+static void nativeInitialCondition(int stage,int frame,uintptr_t player){
+ if(!controlInitialEnabled||controlInitialApplied||stage!=controlStage||frame!=controlFirst)return;
+ int oldX=field<int>(player+0x3cc),oldY=field<int>(player+0x3d0);
+ float dx=(controlInitialX-oldX)*.01f,dy=(controlInitialY-oldY)*.01f;
+ field<int>(player+0x3cc)=controlInitialX;field<int>(player+0x3d0)=controlInitialY;
+ // Player.hpp/Player.cpp：显示坐标、当前判定派生向量和保存位置共同平移。
+ for(int offset:{0x3c0,0x404,0x410,0x440,0x4324,0x4330,0x433c,0x4348,0x4354,0x4360}){
+  field<float>(player+offset)+=dx;field<float>(player+offset+4)+=dy;
+ }
+ for(int i=0;i<33;++i){field<int>(player+0x436c+i*8)+=controlInitialX-oldX;field<int>(player+0x4370+i*8)+=controlInitialY-oldY;}
+ FILE*f=fopen("native-initial-condition.json","wb");if(!f)ExitProcess(95);
+ fprintf(f,"{\"stage\":%d,\"counter\":%d,\"before_x100\":%d,\"before_y100\":%d,\"after_x100\":%d,\"after_y100\":%d,\"applied_once\":true}\n",stage,frame,oldX,oldY,controlInitialX,controlInitialY);
+ fclose(f);controlInitialApplied=true;
 }
 static void controlTransfer(void*data,int bytes,bool receiving){
  char*p=(char*)data;

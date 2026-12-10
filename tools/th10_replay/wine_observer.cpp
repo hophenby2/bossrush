@@ -40,6 +40,7 @@ static void observe(){
  if(frame==lastCounter)return;
  if(frame!=lastCounter+1&&lastCounter>=0)event("frame_gap",lastCounter,frame);
  lastCounter=frame;
+ nativeInitialCondition(stage,frame,p);
  int sid=readable(spell,0x379c)?field<int>(spell+0x3788):-1;
  unsigned flags=readable(spell,0x379c)?field<unsigned>(spell+0x378c):0;
  int bonus=readable(spell,0x379c)?field<int>(spell+0x3790):0;

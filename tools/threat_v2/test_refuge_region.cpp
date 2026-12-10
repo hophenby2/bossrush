@@ -6,6 +6,21 @@ Row circle(int id,double x,double y,double r){
  Row row{};row.v[1]=id;row.v[3]=0;row.v[4]=x;row.v[5]=y;row.v[6]=row.v[7]=r;row.v[11]=1;return row;
 }
 int main(){
+ for(double halfWidth:{2.,5.}){
+  Capture c(33);c.margin=1;
+  for(int t=0;t<=120;++t){c.starts.push_back(c.rows.size());
+   for(int side:{-1,1}){Row wall{};wall.v[1]=side+2;wall.v[3]=2;
+    wall.v[4]=side*(halfWidth+1);wall.v[6]=1;wall.v[7]=1000;wall.v[11]=1;c.rows.push_back(wall);}
+  }c.starts.push_back(c.rows.size());Driver d;d.margin=1;playerMotion=PlayerMotion(33);
+  assert(c.life({0,0},0,60)==60);
+  assert(d.landingControlTier(c,{0,0},0,60)==(halfWidth==2?1:0));
+  auto choice=d.relocationDeparture(c,{0,-10},playerMotion.route({0,-10},{0,0}),0,120);
+  assert(choice.start>=0); // 窄区不可操作时降为退路，不能直接删除唯一可行通道。
+ }
+ {Capture c(33);c.margin=1;for(int t=0;t<=120;++t)c.starts.push_back(0);c.starts.push_back(0);
+  Driver d;playerMotion=PlayerMotion(33);
+  assert(d.landingControlTier(c,{184,-208},0,60)==0);
+ } // 空场板角仍容得下一帧实际修正；越界输入的钳位不制造假危险。
  for(bool synchronous:{false,true}){Driver d;d.level=33;d.setupComplete=true;d.synchronousObservations=synchronous;
   for(int t=0;t<3;++t){auto r=circle(1,100+t,100+.01*t*t,2);r.v[14]=1;r.v[16]=1;
    d.observe(&r,1);double out[2];d.step(0,-176,out);}

@@ -1,0 +1,188 @@
+{
+  "date": "2026-12-10",
+  "scope": "神德落脚修正与无双显式版边起步；不发布难度排名",
+  "kernel_sha256": "eac666c8d151d72ae61b3414611fb144280ffe4d9ba01604ca70e5c8fec5d6fd",
+  "acceleration_assumed": 0,
+  "future_trajectory_input": false,
+  "cases": [
+    {
+      "case": {
+        "key": "shintoku",
+        "game": 10,
+        "scene": "/tmp/native-replays-20261209/th10-shintoku-v5",
+        "reference": "/private/tmp/native-replays-20261209/th10",
+        "stage": 6,
+        "first": 14243,
+        "last": 17578
+      },
+      "frames": 2715,
+      "kernel_sha256": "eac666c8d151d72ae61b3414611fb144280ffe4d9ba01604ca70e5c8fec5d6fd",
+      "replay_sha256": "5dcfc579f5706267edeba1a49f4997a9fe27d71d31882401b5e392a7b897ee64",
+      "initial_position": null,
+      "opening_replay_frames": 100,
+      "termination": {
+        "termination": "observed_target_defeated",
+        "stage": 6,
+        "last_control_counter": 16957,
+        "next_spell": 96,
+        "observed_target_life": 0
+      },
+      "maximum_input_feedback_error": 2.929642751054232e-14,
+      "native_dead_frames": 0,
+      "native_input_mismatches": 0,
+      "movement": {
+        "frames": 2715,
+        "x_range": [
+          -47.69,
+          47.68
+        ],
+        "y_range": [
+          -208.0,
+          -192.45999999999998
+        ],
+        "stationary_fraction": 0.917096536477524,
+        "distance": 554.9099847315297,
+        "longest_continuous_travel": 53.9644523524067
+      },
+      "constraints": {
+        "collision_frames": 0,
+        "margin_violation_frames": 0,
+        "late_notices": 0,
+        "illegal_motion_frames": 0
+      },
+      "maximum_single_run_abs_dx": 47.51,
+      "source_run": "/tmp/refuge-control-room-shintoku-v1-20261210"
+    },
+    {
+      "case": {
+        "key": "musou",
+        "game": 10,
+        "scene": "/tmp/native-replays-20261209/th10-three-routes-v4",
+        "reference": "/private/tmp/native-replays-20261209/th10",
+        "stage": 4,
+        "first": 12361,
+        "last": 13351
+      },
+      "frames": 931,
+      "kernel_sha256": "eac666c8d151d72ae61b3414611fb144280ffe4d9ba01604ca70e5c8fec5d6fd",
+      "replay_sha256": "5dcfc579f5706267edeba1a49f4997a9fe27d71d31882401b5e392a7b897ee64",
+      "initial_position": [
+        184.0,
+        -208.0
+      ],
+      "opening_replay_frames": 150,
+      "termination": {
+        "termination": "observed_attack_ended",
+        "stage": 4,
+        "last_control_counter": 13291,
+        "next_spell": 52,
+        "observed_target_life": 2300
+      },
+      "maximum_input_feedback_error": 5.684341886080802e-14,
+      "native_dead_frames": 0,
+      "native_input_mismatches": 0,
+      "movement": {
+        "frames": 931,
+        "x_range": [
+          137.18,
+          184.0
+        ],
+        "y_range": [
+          -208.0,
+          -119.64999999999998
+        ],
+        "stationary_fraction": 0.9096774193548387,
+        "distance": 221.1427596466719,
+        "longest_continuous_travel": 42.483194770078654
+      },
+      "constraints": {
+        "collision_frames": 0,
+        "margin_violation_frames": 0,
+        "late_notices": 0,
+        "illegal_motion_frames": 0
+      },
+      "maximum_single_run_abs_dx": 23.409999999999997,
+      "source_run": "/tmp/refuge-control-room-musou-edge-active-20261210",
+      "initial_condition_verified": {
+        "stage": 4,
+        "counter": 12361,
+        "before_x100": -16332,
+        "before_y100": 42041,
+        "after_x100": 18400,
+        "after_y100": 43200,
+        "applied_once": true
+      }
+    },
+    {
+      "case": {
+        "key": "nitori",
+        "game": 10,
+        "scene": "/tmp/native-replays-20261209/th10-three-routes-v4",
+        "reference": "/private/tmp/native-replays-20261209/th10",
+        "stage": 3,
+        "first": 8283,
+        "last": 8820
+      },
+      "frames": 471,
+      "kernel_sha256": "eac666c8d151d72ae61b3414611fb144280ffe4d9ba01604ca70e5c8fec5d6fd",
+      "replay_sha256": "5dcfc579f5706267edeba1a49f4997a9fe27d71d31882401b5e392a7b897ee64",
+      "initial_position": null,
+      "opening_replay_frames": 0,
+      "termination": {
+        "termination": "observed_attack_ended",
+        "stage": 3,
+        "last_control_counter": 8753,
+        "next_spell": 33,
+        "observed_target_life": 2300
+      },
+      "maximum_input_feedback_error": 3.552713678800501e-15,
+      "native_dead_frames": 0,
+      "native_input_mismatches": 0,
+      "movement": {
+        "frames": 471,
+        "x_range": [
+          -14.54,
+          22.87
+        ],
+        "y_range": [
+          -208.0,
+          -208.0
+        ],
+        "stationary_fraction": 0.9085106382978724,
+        "distance": 85.41,
+        "longest_continuous_travel": 30.0
+      },
+      "constraints": {
+        "collision_frames": 0,
+        "margin_violation_frames": 0,
+        "late_notices": 0,
+        "illegal_motion_frames": 0
+      },
+      "maximum_single_run_abs_dx": 30.0,
+      "source_run": "/tmp/refuge-control-room-nitori-20261210"
+    }
+  ],
+  "tests": {
+    "policy_python": 46,
+    "alignment_python": 9,
+    "score_python": 22,
+    "region_cpp": "passed"
+  },
+  "old_shintoku_T2452": {
+    "player": [
+      38.86,
+      -192.72
+    ],
+    "current_velocity_horizon": 60,
+    "horizontal_span": 1.5,
+    "local_connected_area": 109.5,
+    "actual_surface_clearance": 3.527388916
+  },
+  "shintoku_new_arrival_audit": "verified/shintoku/arrival-room-audit.json",
+  "rejected": {
+    "dwell": "乘停留时长的目标惩罚在三项策略回归失败，未采用",
+    "mid_transition_start": "12211尚有1101颗上一张卡残弹，立即横移87.5；正式版边实验从12361开始"
+  },
+  "archive": "/Users/happyelements/.codex/visualizations/2026/11/11/01a1c99c-6d33-73b0-a9fd-c28afe092d5a/refuge-control-room-20261210",
+  "note": "局部面积与截面为当前a=0投影审计；不输入实际未来轨迹，也不将零碰撞等同于人类走法对齐。"
+}

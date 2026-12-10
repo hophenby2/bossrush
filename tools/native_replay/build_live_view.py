@@ -52,13 +52,17 @@ def main():
     peak=max(range(max(1,len(route)-119)),key=lambda t:int(np.sum((times>=t)&(times<t+120))))
     names={'musou':(3300015,'「无双风神」'),'shintoku':(3300001,'「风神之神德」'),'nitori':(3300013,'荷取关底一非')}
     key,title=names[spec['key']]
+    initial=result.get('initial_position')
+    if initial:title+=' · 版边起步'
     textures={code:[v[0],v[1],v[3],v[2]] for code,v in assets(sorted(sprites)).items()}
     card=dict(key=key,name=title,route=route,events=events,peak={'start_frame':peak},bodies=bodies,sprites=textures,
               lasers=lasers,first=first,default_frame=peak if a.frame is None else a.frame,
-              kernel_sha256=result['kernel_sha256'],display_error=fit_error+compact_error+.02)
+              kernel_sha256=result['kernel_sha256'],initial_position=initial,display_error=fit_error+compact_error+.02)
     payload=base64.b64encode(gzip.compress(json.dumps({'cards':{str(key):card}},separators=(',',':'),ensure_ascii=False).encode(),mtime=0)).decode()
     source=Path(__file__).with_name('actual_route_view.template.html').read_text()
-    source=source.replace('__PACKED_DATA__',payload).replace('__KEY__',str(key)).replace('__TITLE__',title).replace('__ROOT__',f'native-actual-route-{spec["key"]}-20261210')
+    revision=f'{result["kernel_sha256"][:8]}-{first}'
+    if initial:revision+='-initial'
+    source=source.replace('__PACKED_DATA__',payload).replace('__KEY__',str(key)).replace('__TITLE__',title).replace('__ROOT__',f'native-actual-route-{spec["key"]}-{revision}')
     assert len(source.encode())<1_000_000,'逐帧图超过显示大小上限'
     a.out.parent.mkdir(parents=True,exist_ok=True);a.out.write_text(source)
     print(spec['key'],'frames',len(route),'tracks',len(tr),'display_error',card['display_error'],'bytes',len(source.encode()))

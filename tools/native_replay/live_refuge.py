@@ -45,9 +45,15 @@ def main():
     p.add_argument('--prefix-template',type=Path,help='新建隔离Wine目录时使用的任务模板')
     p.add_argument('--start-stage',type=int,choices=[1,2,3,5,6],help='默认直接进入目标面；四面从三面连续进入')
     p.add_argument('--setup-area',help='可选通用整位目标x,y；默认接管当前站位，不强制返回板底中央')
+    p.add_argument('--initial-position',help='显式改设接管帧初始位置x,y；只设置一次，此后由原版执行方向键')
     p.add_argument('--control-first',type=int,help='从此原版计数器才接管输入；此前仍按录像播放，用于分开开卡收点整位')
     p.add_argument('--kernel-source',type=Path,help='明确记录源码指纹的求解器实验版本；默认正式内核')
     a=p.parse_args();a.out=a.out.resolve();a.out.mkdir(parents=True,exist_ok=False)
+    initial_position=None
+    if a.initial_position:
+        assert a.mode=='solver','原样录像校验不得改变初始位置'
+        initial_position=list(map(float,a.initial_position.split(',')))
+        assert len(initial_position)==2 and -184<=initial_position[0]<=184 and -208<=initial_position[1]<=192
     spec=next(s for s in json.loads(a.config.read_text())['cases'] if s['key']==a.key)
     spec=dict(spec)
     source_first=spec['first']
@@ -69,6 +75,8 @@ def main():
              NATIVE_CONTROL_STOP_ATTACK_END='1' if a.mode=='solver' else '0',
              BOSSRUSH_REFUGE_MARGIN='1',BOSSRUSH_REFUGE_TARGET_POLICY='reserve',BOSSRUSH_REFUGE_AREA_X='0',BOSSRUSH_REFUGE_AREA_Y='-208')
     os.environ.update({k:v for k,v in env.items() if k.startswith('BOSSRUSH_REFUGE_')})
+    env.pop('NATIVE_CONTROL_INITIAL_POSITION',None)
+    if initial_position:env['NATIVE_CONTROL_INITIAL_POSITION']=a.initial_position
     args=[sys.executable,str(HERE/'run.py'),str(a.replay),'--game-dir',str(a.game_dir),'--run-dir',str(a.out/'native'),
           '--wine-prefix',str(a.wine_prefix),'--scene','--start-stage',str(start_stage),'--stop',f"{spec['stage']}:{spec['last']}"]
     if a.game_config:args.extend(['--config',str(a.game_config)])
@@ -139,15 +147,22 @@ def main():
             actual_inputs={(int(r['stage']),int(r['counter'])):int(r['input']) for r in trace_rows}
             input_mismatches=[i for i in range(1,len(commands)) if actual_inputs[spec['stage'],spec['first']+i]!=commands[i-1]]
             assert not input_mismatches,f'原版没有逐帧执行回传按键：{input_mismatches[:5]}'
+            initial_condition=None
+            if initial_position:
+                initial_condition=json.loads((a.out/'native/native-initial-condition.json').read_text())
+                assert initial_condition['applied_once'] and initial_condition['counter']==spec['first']
+                expected_initial=[initial_condition['after_x100']/100,224-initial_condition['after_y100']/100]
+                assert np.max(np.abs(np.array(positions[0])-expected_initial))<1e-4
             result=dict(kind='original_th10_live_solver_inputs' if lib else 'original_th10_replay_input_mirror',mode=a.mode,case=spec,
                         source_first=source_first,opening_replay_frames=spec['first']-source_first,setup_area=a.setup_area or '接管时实际位置；不强制整位',
+                        initial_position=initial_position,initial_condition=initial_condition,
                         frames=len(positions),movement=movement_summary(np.array(positions)),states={s:states.count(s) for s in set(states)},
                         native_dead_frames=sum(s in [2,4] for s in states),maximum_input_feedback_error=max(feedback,default=0),
                         attack_finished=attack_finished,
                         termination=terminal,complete_requested_window=full_window,contexts=sorted(set(map(tuple,contexts))),native_input_mismatches=len(input_mismatches),
                         future_trajectory_input=False,acceleration_assumed=0,replay_sha256=replay_hash,
                         kernel_sha256=kernel_hash if lib else None,library_sha256=hashlib.sha256(library.read_bytes()).hexdigest() if lib else None,
-                        note='在任务进程内更改下一帧的解压按键；自机位置、发弹、自机狙、碰撞和伤害均由原版实际更新。')
+                        note=('显式初始位置仅设置一次；' if initial_position else '')+'随后只更改下一帧的解压按键；自机位置、发弹、自机狙、碰撞和伤害均由原版实际更新。')
             assert hashlib.sha256(a.replay.read_bytes()).hexdigest()==replay_hash,'源录像被改变'
             if a.mode=='mirror':
                 trace={(int(r['stage']),int(r['counter'])):(int(r['x100'])/100,224-int(r['y100'])/100) for r in csv.DictReader((Path(spec['reference'])/'native-replay.tsv').open(),delimiter='\t')}

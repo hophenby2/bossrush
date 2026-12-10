@@ -127,6 +127,7 @@ def main():
     provenance.update(scene=args.scene,start_stage=args.start_stage,stop=args.stop)
     if os.environ.get('NATIVE_CONTROL_RANGE'):
         provenance.update(input_source='任务进程内按帧接收输入；非原录像输入复现',control_range=os.environ['NATIVE_CONTROL_RANGE'])
+        provenance['initial_position_request']=os.environ.get('NATIVE_CONTROL_INITIAL_POSITION')
     (run / 'native-run.json').write_text(json.dumps(provenance, ensure_ascii=False, indent=2))
     start = time.monotonic()
     with (run / 'wine-run.log').open('w') as log:
