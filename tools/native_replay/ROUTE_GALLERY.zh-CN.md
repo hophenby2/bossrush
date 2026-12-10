@@ -1,71 +1,60 @@
-# 七张样例的交互图与保存方式
+# 七张样例的本地交互图
 
-2026-12-10以同一内核`eac666c8d151d72ae61b3414611fb144280ffe4d9ba01604ca70e5c8fec5d6fd`重新运行七张移植宿主闭环，共33,501帧。七张都自然结束完整时限，原生与几何接触、站位容错失效、反应不足、非法位移均为0。完整弹场另作补录，实际位置和方向键指令与基准逐帧相同。没有更换发弹参数、难度评分公式或读取实际未来轨迹。
+当前求解方法见[`WEIGHTED_REGIONS.zh-CN.md`](../threat_v2/WEIGHTED_REGIONS.zh-CN.md)。候选对象是二维连通安全区，面积、移动、操作、输出、弹速与密度使用同一综合代价。旧试验的截面宽度与逐级比较不再用于当前在线选择。
 
-| 条目 | 完整宿主帧 |
-| --- | ---: |
-| 灭罪「正直者之死」 | 4203 |
-| 妹红关底八非 | 3603 |
-| 「红色幻想乡」（Lunatic） | 8403 |
-| 「风神之神德」 | 9003 |
-| 荷取关底一非 | 3603 |
-| 风神「二百十日」 | 3603 |
-| 「无双风神」 | 1083 |
+每张HTML内嵌同一次运行的实际自机坐标、弹场、必要操作、原贴图及15/60/120帧安全区，不依赖HTTP服务或部署。图上的安全区来自求解器直接导出的预测栅格；展示端不重新推算。快照帧、内核指纹、原版或移植宿主来源均在页面中标明。
 
-移植宿主采用采样用自机，检查完整时限的避弹与输入反馈，不等同于原版实际击破。网页中另外保留上一轮同一内核已经完成的神德、无双、荷取三张原版闭环，共10条交互记录。默认优先打开这些原版对照，旁边另有移植宿主全时限入口。无双原版明确标注`(184,-208)`版边起步。原版、移植版、初始条件和时钟口径均分别登记，不能把不同来源当成同一场运行。
+三档区域表示从该快照起原地停留时的预测自由区；移动路径使用随输入路径对齐的二维自由域。运动中的点不在某档原地停留区内，并不能单独证明路径碰撞。真实碰撞仍独立逐帧核对。
 
-额外原版二百十日只跑完原录像给出的1239帧选段；零碰撞，但结束时Boss尚余61血，因此没有作为全招完成对照或默认入口。该选段完整保存在原始归档的`diagnostics/native-typhoon-window`，不是遗漏记录；七张移植宿主的完整核验不依赖它。
+播放器沿用逐帧切换、播放、事件跳转、峰值2秒、全程路线及局部视角，另可切换安全区档位。地址片段保存当前帧与视角，本地存储只记查看偏好。每次新算法生成`versions/<内核SHA-256前16位>/`，总入口更新相应卡名的链接，旧版页面保留为对照，不用另一轮数据冒充原页面。
 
-## 本地HTML入口
+## 数据范围
 
-按用户更正，正式交付方式是本地独立HTML，不再以部署站点为查看入口。目录位置登记在[`route_gallery_20261210.json`](route_gallery_20261210.json)的`local_entry`。每张文件均内嵌样式、展示数据和原贴图，不要求启动HTTP服务。此前误部署的私有版本信息仅作为历史来源保留，本轮不继续发布。
+本轮轻量结果见[`weighted_regions_20261210.json`](weighted_regions_20261210.json)，包含完整时限的峰值分数、原版闭环、验证结果和本地持久归档位置。七张样例通过物理检查；荷取接近零及红色幻想乡与二百十日接近的体感评分目标仍未全部达到，结果中明确保留未通过标记。
 
-七张旧版记录的零碰撞核验只证明物理可执行；用户已指出神德T1391与红色幻想乡T1168的窄缝择位仍不合理。不能把这些记录称作已对齐真人走法。新算法试验应独立保存内核指纹和结果，不覆盖旧版证据。
+七张移植宿主样例均检查完整时限，采用采样自机和真实方向键反馈，不等同于原版击破。评分采用必要操作的峰值1秒与2秒窗口，主评分为峰值2秒，不使用整卡时间平均。
 
-每条记录有独立HTML，内嵌压缩后的展示轨迹、逐帧实际自机位置、必要操作和原贴图。页面可以保存后离线打开。浏览器地址的`#t=帧&view=full/local/bottom`保存当前视图，刷新或复制链接可还原；浏览器本地存储只记查看偏好，不保存唯一一份运行数据。上一轮通过本机HTTP预览检查了目录、每张逐帧切换、局部视角、跳转事件、刷新恢复和360宽度；内置浏览器禁止file协议，因此不把该预览检查冒充file协议浏览器实测。
+| 条目 | 完整宿主帧 | 登记键 |
+| --- | ---: | ---: |
+| 灭罪「正直者之死」 | 4203 | 2900043 |
+| 妹红关底八非 | 3603 | 2900048 |
+| 「红色幻想乡」（Lunatic） | 8403 | 3000005 |
+| 「风神之神德」 | 9003 | 3300001 |
+| 荷取关底一非 | 3603 | 3300003 |
+| 风神「二百十日」 | 3603 | 3300013 |
+| 「无双风神」 | 1083 | 3300015 |
 
-显示沿用原来的“实际走位”控件。普通弹由项目正式原作ANM选择主贴图和色号，按相应原尺寸绘制；随弹道旋转的类型沿观测轨迹方向旋转。红色幻想乡的大小玉分别取原弹型，妹红八非使用原方弹。移植宿主的激光取实际长度、宽度、方向和对应贴图；原版TH10对照的激光仍显示实际判定矩形，不冒充完整光效还原。轨迹拟合只为压缩展示，误差单独登记，不送回求解器。
+原版神德、无双、荷取另作闭环对照，实际发弹、自机狙、移动、碰撞与伤害都由原版更新。无双允许显式设置一次版边初始位置`(184,-208)`，此后只输入按键。TH10四面从三面连续播放以规避原版录像起播问题；其他面不套用这项限制。原版选段不混入完整时限评分表。
 
-## 保存分层
+零碰撞只证明物理可执行，不能单独证明走法自然或真人难度排序已经校准。用户指出的窄缝、过大横拉与旧版本差异，都须在对应内核的数据中检查。
 
-1. **本地HTML集合**保存独立交互页、压缩展示数据及清单。每次算法修改保存新目录与内核指纹，不覆盖旧结果。无需部署或远程插件运行时。
-2. **项目Git**保存求解器、采样/导出工具、轻量结果汇总及站点版本引用。图中的卡片索引与真实目录核对；荷取一非为3300003，二百十日为3300013。
-3. **完整原始归档**保存逐帧观测、实际位置、指令、事件、元数据和源码快照，当前约1.16GB、229文件。位置见汇总JSON的`raw_archive`，各文件有相对路径、字节数和SHA-256。Mac的APFS同卷采用写时复制，文件身份独立，原临时文件被删除或改写不会破坏归档；不把临时目录当长期存储。
+## 保存方式
 
-私有站点只装载查看所需数据，没有上传原版exe、DAT、用户录像或存档。完整原始归档目前保存在本机持久目录；云端保存的是可直接查看和离线重开的展示数据，不能声称完整原始观测也已云备份。
+- 本地HTML集合保存可独立打开的交互页、同版评分表及清单，不加载远端资源。
+- 项目Git保存求解器、采样与导出工具、方法说明和轻量结果汇总，不提交庞大的逐帧弹场。
+- 完整原始归档保存在本机持久目录，包含源码快照、逐帧观测、坐标、指令、事件、区域及验证记录。归档清单逐文件登记SHA-256；APFS同卷复制使用独立文件身份，不依赖临时文件继续存在。原版exe、DAT、用户录像和存档不复制进交付归档。
 
-## 复现入口
+## 同次运行的复现流程
 
 ```sh
 python3 tools/threat_v2/run_refuge.py --run-dir /path/new-run \
   --keys 2900043,2900048,3000005,3300001,3300003,3300013,3300015 \
-  --batch-size 1 --workers 2 --diagnostic --start-area=0,-208
-python3 tools/threat_v2/capture_refuge_view.py --base-run /path/new-run \
-  --run-dir /path/new-view --workers 2 --scene-only
-python3 tools/threat_v2/build_route_collection.py --run-dir /path/new-view \
-  --out-dir /path/fragments
-python3 tools/native_replay/export_route_gallery.py --mac-dir /path/fragments \
-  --out-dir /path/site/dist --stylesheet /path/visualize/assets/visualize.css \
-  --native-run /path/shintoku-native --native-run /path/musou-native --native-run /path/nitori-native
+  --batch-size 1 --workers 3 --diagnostic --start-area=0,-208 \
+  --start-area-for 3300015:184,-208 --record-view
+python3 tools/threat_v2/score_refuge.py --run-dir /path/new-run \
+  --out /path/new-run/results.json --report /path/new-run/report.md
+python3 tools/threat_v2/finalize_recorded_view.py --base-run /path/new-run \
+  --out-dir /path/new-view
+python3 tools/native_replay/update_local_gallery.py --gallery /path/local-html \
+  --mac-view /path/new-view --native-run /path/shintoku-native \
+  --native-extra /path/musou-native --native-extra /path/nitori-native \
+  --stylesheet /path/visualize/assets/visualize.css
 python3 tools/native_replay/archive_route_gallery.py --mac-run /path/new-run \
   --mac-view /path/new-view --out-dir /path/durable-raw \
-  --native-run /path/shintoku-native --native-run /path/musou-native --native-run /path/nitori-native
+  --native-run /path/shintoku-native --native-run /path/musou-native \
+  --native-run /path/nitori-native --validation /path/validation
 ```
 
-`export_route_gallery.py`只导出独立文件，不改变分享权限或发布。将来换内核时，导出器拒绝混入另一内核的原版记录。原始归档可恢复校验，不能用旧的零碰撞结果为另一版内核背书。本轮没有据这些运行宣布人类难度排序已经对齐。
+`--kernel-source`可指定独立源码快照；实际编译字节与指纹保存在运行目录中。生成展示时逐帧核对观测头部坐标、正式路线和执行反馈，不为画图再求解另一条路线。原版与移植记录必须来自同一内核，否则导出器拒绝混用。
 
-## 后续修正：连续非线性空间惩罚
-
-按用户要求，改空间代价函数而非提高空间的排序优先级。以游戏坐标的净宽`w`计算`P(w)=max(20/w-1,0)^4`（仅分母有数值保护）：2像素为6561，5像素为81，10像素为1，15像素约0.0123，20像素起为0。到达20像素后不继续奖励更远、更大的空地。
-
-净宽是落点所在连通截面的两侧距离之和，不能把同一静态通道内的偏心站位误称为整个区域缩小。每帧检查水平、竖直及两条对角线中最窄的截面；落脚项在拟停留窗口内取时间平均，区分孤立弹短暂经过和持续困在小区域。路径保留原有空间负担，并计实际路程/20，避免宽路的空间惩罚归零后，远距离移动也变成零成本。真实碰撞容错仍为1，未更改弹体判定、加速度假设、难度评分公式或未来轨迹输入。
-
-这版46项策略回归和区域专项通过。红色幻想乡的移植宿主完整运行8403帧；神德原版闭环2949帧实际击破。两张的物理接触、容错失效、反应不足、非法位移均为0，原版输入核对无差异。具体指纹与结果见[`nonlinear_room_20261210.json`](nonlinear_room_20261210.json)。其余旧图没有冒充本版重跑结果，交互图仍用于核查真人走法差距。
-
-`update_local_gallery.py`将同版的补录与原版记录写入本地集合的`versions/<内核指纹>/`，保留旧版七张并添加相对链接；每页均为独立文件，不部署或依赖远端资源。默认显示红色幻想乡T1168与神德T1391：
-
-```sh
-python3 tools/native_replay/update_local_gallery.py --gallery /path/local-html \
-  --mac-view /path/new-mac-view --native-run /path/new-native \
-  --stylesheet /path/visualize/assets/visualize.css
-```
+早期结果保留在[`route_gallery_20261210.json`](route_gallery_20261210.json)及[`nonlinear_room_20261210.json`](nonlinear_room_20261210.json)，只作历史记录，不作为当前内核的验证依据。

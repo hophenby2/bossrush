@@ -31,12 +31,17 @@ PARAMETERS.update({'ring_initial_min_points':32,'ring_tracking_min_points':8,'ri
                    'ring_envelope_role':'identity within continuous laser lanes only; ordinary point fields retain actual holes',
                    'th10_laser_forecast':'visible constant growth/motion and at most one deterministic reflection'})
 PARAMETERS.update({'continuation_horizon_frames':120,'continuation_beam_size':512,
-                   'planning_preference':'hold while the current-velocity central forecast has no contact within 60 frames; compare feasible 15/60-frame stops by projected route room and target space throughout residence; no invented uncertainty padding; 120 frames are context',
-                   'persistent_destination_preference':'route length weighted by local projected room plus target-space precision, divided by min(residence,60); space is a primary cost, not a distance tie-break',
+                   'region_beam_sizes':[12,192,192],
+                   'region_output_loss_rate':6,
+                   'region_grid_step':1.,'region_area_scale':400.,
+                   'region_area_cost':'max(400/max(A,1)-1,0)^2; same path-aligned connected-area measure for moving and holding; one-sided space remains usable; current board limits applied after path alignment',
+                   'region_predicted_timing_cost':'3 * (3 / (early + late + 4))^2; each shift direction is checked up to 12 frames; no charge for a stationary plan or an already-held initial direction',
+                   'planning_preference':'compare complete 120-frame region paths, including movement and waiting; integrate 15-frame path-aligned connected free area; no future actual trajectory or acceleration',
+                   'persistent_destination_preference':'one weighted sum of path-aligned connected area, distance, actual direction keys, output coverage and projected traversal flow; no duplicated terminal-area charge',
                    'landing_gap_window':'first 15 frames after arrival, cut by the next actually executed relocation; later closure is a separate future action',
-                   'goal_execution':'recheck the full goal every three frames and the next queued ordinary-bullet step every frame; finish the chosen destination unless new geometry invalidates it',
-                   'static_departure':'joint candidate/start/arrival/residence search; compare costs at the selected actual departure, including paths that open after the earliest reaction time; retain three-frame late-input tolerance when available; no future births or scripted accelerations are read',
-                   'goal_validation':'waiting: withdraw a stale plan if updated constant-velocity contact moves later by more than one three-frame observation step; validate remaining path plus 60 frames; moving: plus 15 frames',
+                   'goal_execution':'recompare the remaining region path every three frames and recheck the next queued input every frame; retain reaction constraints and stop when waiting has lower cost',
+                   'static_departure':'search executable input paths into connected regions after the observed reaction delay; complete movement and waiting share a 120-frame cost horizon; no future births or scripted accelerations are read',
+                   'goal_validation':'recompare the incumbent and other connected-region paths under the same full-horizon cost; every actual next input is checked against updated observed motion',
                    'reaction_while_moving':'continue the existing chosen route during the 12-frame reaction latency',
                    'defensive_stop':'count only if continuing the old chosen route actually meets a known attack',
                    'continuation_preference':'actual distance, then direction segments, local clearance and timing',
@@ -44,6 +49,7 @@ PARAMETERS.update({'continuation_horizon_frames':120,'continuation_beam_size':51
                    'score_formula':'max_start 100/2 * sum(event_weight for first executed departures in [start,start+120)); also report the independent 60-frame peak; no full-card averaging',
                    'score_window_frames':120,'reported_peak_windows_frames':[60,120],
                    'score_event_time':'encounter_first_depart; one confirmed encounter counted once; half-open integer-frame windows',
+                   'verified_operation_windows':'retrospective actual-input simulation in recorded geometry; use actual cause visibility, retain the previous input before a delayed action, and replay the following 12 frames of actual inputs; never input actual future geometry to the controller',
                    'area_refresh_window_frames':120,'area_grid':.5,
                    'area_geometry':'connected free-component mask; holes and concave boundaries retained',
                    'entry_flow_memory_frames':120,'causal_area_contact_window_frames':12,
@@ -53,7 +59,7 @@ PARAMETERS.update({'continuation_horizon_frames':120,'continuation_beam_size':51
 def event_weight(event):
     gap=max(0.,float(event['actual_gap']))
     u=max(0.,float(event['U']))
-    delay=max(0.,float(event.get('verified_delay_tolerance',event['delay_tolerance'])))+max(0.,float(event.get('early_tolerance',0)))
+    delay=max(0.,float(event.get('verified_delay_tolerance',event['delay_tolerance'])))+max(0.,float(event.get('verified_early_tolerance',event.get('early_tolerance',0))))
     reading=1+min(u/PARAMETERS['reading_span'],3)
     precision=(PARAMETERS['precision_span']/(gap+PARAMETERS['precision_span']))**2
     time=(PARAMETERS['timing_error_frames']/(delay+1+PARAMETERS['timing_error_frames']))**2
@@ -189,11 +195,20 @@ def read_card(base,spec,include_events=False):
     assert sum(capture['shapes'].values())==capture['records'],f'{key}: 判定形状计数不闭合'
     with (folder/f'{key}.events.tsv').open() as stream:events=list(csv.DictReader(stream,delimiter='\t'))
     assert all('executed' in e and 'kind' in e for e in events),f'{key}: 缺少完整动作分类'
-    for event in events:
+    route=np.loadtxt(folder/f'{key}.route.tsv',skiprows=1,ndmin=2)
+    commands=np.loadtxt(folder/f'{key}.commands.tsv',skiprows=1,ndmin=2)
+    window_audit=None
+    scene=folder/f'{key}.scene.f64.gz'
+    if scene.exists() and result['collision_frames']==result['margin_violation_frames']==0:
+        from actual_windows import audit
+        window_audit=audit(scene,route,commands,events,base/'refuge_kernel.cpp',folder/f'{key}.actual_windows.json',spec['level'])
+    for index,event in enumerate(events):
         event['area_diagnostics_collected']=int(event['area_before_cells'])>0
         verified=max(0,result['frames']-1-int(event['arrive'])-12)
-        event['verified_delay_tolerance']=min(float(event['delay_tolerance']),verified)
-        event['delay_right_censored']=float(event['delay_tolerance'])>=min(120,verified)
+        measured=window_audit['events'].get(str(index)) if window_audit else None
+        event['verified_delay_tolerance']=measured['late'] if measured else min(float(event['delay_tolerance']),verified)
+        event['verified_early_tolerance']=measured['early'] if measured else float(event.get('early_tolerance',0))
+        event['delay_right_censored']=measured['right_censored'] if measured else float(event['delay_tolerance'])>=min(120,verified)
     contacted=[e for e in events if int(e['actual_closure'])>=0]
     selections=[e for e in contacted if int(e.get('stream_selection',0))]
     confirmed=[e for e in events if int(e['actual_closure'])>=0 and int(e['executed']) and int(e['cause_id'])>=0]
@@ -216,8 +231,6 @@ def read_card(base,spec,include_events=False):
     assert result['position_margin']==PARAMETERS['position_margin'],f'{key}: 混用不同站位容错'
     death_frames=int(np.count_nonzero(states[:,9]));state_hit_frames=int(np.count_nonzero(states[:,10]))
     valid=result['collision_frames']==native==result['late_notices']==result['margin_violation_frames']==death_frames==state_hit_frames==result.get('illegal_motion_frames',0)==0
-    route=np.loadtxt(folder/f'{key}.route.tsv',skiprows=1,ndmin=2)
-    commands=np.loadtxt(folder/f'{key}.commands.tsv',skiprows=1,ndmin=2)
     assert len(commands)==len(route)==result['frames'],f'{key}: 指令或位置记录缺帧'
     assert np.array_equal(commands[:,0],route[:,0]),f'{key}: 指令时序不连续'
     assert np.allclose(commands[:,3:5],route[:,1:3],rtol=0,atol=1e-4),f'{key}: 指令起点不匹配实测位置'
@@ -289,6 +302,8 @@ def read_card(base,spec,include_events=False):
          'margin_violation_frames':result['margin_violation_frames'],'position_margin':result['position_margin'],
          'unconfirmed_moves':len(events)-len(contacted),'switch_hz':len(confirmed)/seconds,
          'following_frames':result['following_frames'],'distance':result['distance'],
+         'setup_goal':result.get('setup_goal'),'setup_frames':result.get('setup_frames'),
+         'setup_complete':result.get('setup_complete'),'setup_abandoned':result.get('setup_abandoned'),
          'confirmed_distance':sum(e['encounter_actual_distance'] for e in confirmed),
          'route_work_sum':sum(e['encounter_route_work'] for e in confirmed),
          'geometry_hit_frames':result['collision_frames'],'native_hit_frames':native,
@@ -306,6 +321,8 @@ def read_card(base,spec,include_events=False):
          'reading_median':float(np.median([float(e['U']) for e in confirmed])) if confirmed else None,
          'engine_displacements':int(np.sum(np.linalg.norm(np.diff(route[:,1:],axis=0),axis=1)>4.5001)),
          'capture_fingerprint':capture['fingerprint']}
+    row['operation_windows_verified_from_actual_scene']=window_audit is not None
+    if window_audit:row['operation_window_audit_sha256']=hashlib.sha256((folder/f'{key}.actual_windows.json').read_bytes()).hexdigest()
     if include_events:
         row['events']=events
         row['encounters']=confirmed
@@ -344,9 +361,9 @@ def report(data,path):
         '必要操作以继续原走法后来确实接触已见真实攻击为证据；原走法包括原地站立和已经选定的移动路线，必要停步也记录。同一弹体一次经过产生的重规划分段合并。环形身份变化与真实攻击分别核对。',
         '`T_L = max_t [100/L × Σ d_j]`，只对首次实际起步帧位于 `[t,t+60L)` 的必要操作求和。逐帧滑动完整窗口，分别计算L=1秒、2秒；以2秒峰值作主分数，同时保留1秒峰值。整卡平均不用于评分或排名；不足完整2秒不缩短分母外推。负担峰值窗口与纯次数峰值窗口分别记录，不能混用。',
         '单次负担保持为 `d_j=R[W+(2/(g+2))²+(3/(δ+4))²]`，`R=1+min(U/28,3)`。U 来自自机附近的速度角散布，g 是到达后15帧的落脚宽度，δ 是可提前及延迟的安全窗口总长。W 是实际路程按每帧横向通道精度累积的负担。只改汇总时间尺度，不重新拟合单次权重；同一弹体一次经过的重规划分段先合并，再按第一次实际起步计一次。',
-        '规划区分15/60/120帧寿命；反应12帧、每3帧重验。15帧承接短停留，60帧承接中程停留，120帧提供后续背景，不为追求120帧安定点而越过近处可用缝。自机八方向速度、斜向量化及边界采用各作品的实际移动参数；源减速效果逐帧传入。测试宿主为点判定，周围八个±1坐标偏移另作操作容错检查。静态落点在可行出发窗口内保留3帧迟按余量。',
+        '规划区分15/60/120帧寿命；反应12帧、每3帧重验。候选对象是二维连通安全区，面积、修正空间、换位路径、路程、运动帧数、操作次数、起步时机容错、停留、输出与局部进入通量合成同一代价，不采用逐级优先比较。等待包含在区域方案内，进入所选区域后可以结束移动。自机八方向速度、斜向量化及边界采用各作品的实际移动参数；源减速效果逐帧传入。测试宿主为点判定，周围八个±1坐标偏移另作操作容错检查。',
         '确认存在原生命中、容错失效、反应不足、死亡/受击状态或未归类移动时，不给本条路线有效分数。普通宽安全区保留；连续跟随单列，不能把每一帧位置变化算作一次新避弹。',
-        '完整方法见[安全区方法说明](安全区换位方法与参照分析.md)。面积/可达性旧事件诊断默认未采集，相应统计为 null，不解释为面积没有变化。','',
+        '完整方法见[候选安全区综合代价](WEIGHTED_REGIONS.zh-CN.md)。面积/可达性旧事件诊断默认未采集，相应统计为 null，不解释为面积没有变化。','',
         '## 本批条目按2秒峰值排序','',
         '| 条目 | 1秒峰值分 | 2秒峰值分（主分） | 2秒峰值窗口（秒） | 窗口必要操作 | 窗口次/秒 | 路线检查 |',
         '| --- | ---: | ---: | --- | ---: | ---: | --- |'])
@@ -399,6 +416,8 @@ def main():
     missing=sorted(set(expected_keys)-{r['key'] for r in rows});assert not missing,missing
     for spec in plan['cards']:
         capture=json.loads((args.run_dir/str(spec['level'])/'bossrush/User'/f"{spec['key']}.capture.json").read_text())
+        result=json.loads((args.run_dir/str(spec['level'])/'bossrush/User'/f"{spec['key']}.refuge.json").read_text())
+        assert result.get('setup_goal',[0,-176])==plan.get('start_areas',{}).get(str(spec['key']),plan.get('start_area',[0,-176])),'初始整位参数与实际运行不一致'
         for field in ['window_state','final_window_state']:
             state=capture[field];assert state['visible'] is False and state['focused'] is False and state['activation_policy']==2
     by_key={key:b['id'] for b in plan.get('batches',[]) for key in b['keys']}
@@ -411,6 +430,7 @@ def main():
     data={'method':'peak_2s_causal_relocation_execution_load','parameters':PARAMETERS,'score_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'expected':len(plan['cards']),
           'expected_keys':expected_keys,'completed_keys':[r['key'] for r in rows],'missing_keys':missing,'duplicate_keys':[],
           'seed_base':plan['seed_base'],'diagnostic':plan.get('diagnostic',False),'validation':plan.get('validation'),
+          'start_area':plan.get('start_area'),'start_areas':plan.get('start_areas',{}),
           'coverage_verified':True,'native_geometry_agreement_verified':True,'headless_verified':True,
           'all_routes_valid':all(r['score_eligible'] for r in rows),'difficulty_acceptance_passed':False,
           'data_path':str(args.out.resolve()),

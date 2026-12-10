@@ -84,6 +84,20 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(result['late_notices'],0)
         self.assertFalse(any(int(e['executed']) for e in result['events_rows']))
 
+    def test_observation_recording_preserves_the_actual_route(self):
+        from finalize_recorded_view import verify_scene
+        field=lambda t:[[0,1,0,0,120,100-t,2,2,0,1,0,1,0,0,0,-1,1,0,0,0]]
+        _,expected=self.simulate(field,frames=18)
+        with tempfile.TemporaryDirectory(prefix='refuge-scene-test-') as directory:
+            scene=Path(directory)/'observations.gz'
+            with patch.dict(os.environ,{'BOSSRUSH_REFUGE_OBSERVATIONS':str(scene)}):
+                _,actual=self.simulate(field,frames=18)
+            np.testing.assert_array_equal(actual,expected)
+            route=np.column_stack([np.arange(len(actual)),actual])
+            self.assertEqual(verify_scene(scene,route),len(actual))
+            route[4,1]+=1
+            with self.assertRaises(AssertionError):verify_scene(scene,route)
+
     def test_a_route_that_opens_after_reaction_wait_is_not_discarded(self):
         # 左侧弹墙先经过，随后留下宽区。胖来弹使旧墙内侧也不能落脚，
         # 必须在通道开放后越过x=-8；不以某个精确落点或固定高度代替时序检查。
@@ -322,6 +336,12 @@ class PolicyTests(unittest.TestCase):
             results.append(result['distance'])
         self.assertEqual(results, [0,0,0])
 
+    def test_safe_parallel_column_does_not_cause_recentering(self):
+        result,route=self.simulate(lambda t:[self.box(1,5,-2*t,0,-2)],frames=180)
+        self.assertEqual(result['events'],0)
+        self.assertEqual(result['distance'],0)
+        self.assertTrue(np.all(route==[0,-176]))
+
     def test_coherent_moving_refuge_is_followed_without_switches(self):
         result, route = self.simulate(lambda t: [self.box(1,-8+t*.25,0,.25,0),self.box(2,8+t*.25,0,.25,0)])
         self.assertEqual(result['events'], 0)
@@ -334,8 +354,11 @@ class PolicyTests(unittest.TestCase):
         result, _ = self.simulate(field)
         confirmed = [e for e in result['events_rows'] if int(e['actual_closure']) >= 0]
         self.assertEqual(len(confirmed), 1)
-        self.assertGreaterEqual(int(confirmed[0]['early_tolerance']),20)
-        # 选择晚出发不能把本来可提前完成的简单动作伪装成零帧操作窗口。
+        early=int(confirmed[0]['early_tolerance']);late=float(confirmed[0]['delay_tolerance'])
+        self.assertGreater(early,0);self.assertGreater(late,0)
+        self.assertGreaterEqual(early+late,32)
+        # 同一个宽操作窗口可分布在实际起步时刻的两侧；不能只量提前部分，
+        # 也不能选择晚出发后把本来可提前完成的简单动作伪装成零帧窗口。
 
     def test_an_isolated_straight_bullet_does_not_cause_a_long_diagonal_detour(self):
         for x,y,vx,vy in [(0,-80,0,-2),(-96,-176,2,0)]:
@@ -343,9 +366,9 @@ class PolicyTests(unittest.TestCase):
                 return [[0,1,0,0,x+vx*t,y+vy*t,3,3,0,1,0,1,0,0,vx,vy,1,0,x,y]]
             result,route=self.simulate(field,frames=150)
             travel=np.linalg.norm(np.diff(route,axis=0),axis=1).sum()
-            self.assertLess(travel,24)
-            displacement=route[-1]-[0,-176]
-            self.assertLessEqual(abs(displacement @ np.array([vx,vy])/2),1)
+            # 二维区域允许任一合法方向；修正域要求与弹体保持余量。
+            # 总路程限制在一个20像素邻域内，防止为单颗弹绕远或连续漂移。
+            self.assertLessEqual(travel,20)
             self.assertEqual(result['late_notices'],0)
 
     def test_unreachable_cluster_has_no_effect(self):
@@ -364,7 +387,23 @@ class PolicyTests(unittest.TestCase):
         # 强迫程序进入安全缝后继续走。这里核对真实容错与经过后的缝宽记录。
         self.assertGreaterEqual(closest,1.-1e-5)
         self.assertEqual(result['margin_violation_frames'],0)
-        self.assertLess(float(result['events_rows'][-1]['actual_gap']),64)
+        event=next(e for e in reversed(result['events_rows']) if int(e['executed']))
+        arrival=int(event['arrive']);edges=[]
+        times=np.arange(arrival,min(len(route),arrival+15))
+        offsets=np.array([(dx,dy) for dx in [-1,0,1] for dy in [-1,0,1]])
+        for axis in range(2):
+            for sign in [-1,1]:
+                distances=np.arange(.25,32.01,.25)
+                probes=np.repeat(route[times,None,:],len(distances),axis=1)
+                probes[:,:,axis]+=sign*distances
+                centers=np.column_stack([np.zeros(len(times)),-80-2*times])
+                delta=probes[:,:,None,:]+offsets[None,None,:,:]-centers[:,None,None,:]
+                occupied=np.any(np.sum(delta*delta,axis=-1)<9,axis=(0,2))
+                hits=np.flatnonzero(occupied)
+                edges.append(float(distances[hits[0]]-.25) if len(hits) else 32.)
+        self.assertEqual(float(event['actual_gap']),min(sum(edges[:2]),sum(edges[2:])))
+        # 提前完成移动时，落脚后15帧可能还没有弹经过，64是合法的测量上限。
+        # 用独立圆形几何核验记录，不强迫控制器等到狭窄时刻才离开。
         self.assertEqual(result['late_notices'],0)
 
     def test_serial_parallel_column_is_selection_not_repeated_intrusion(self):

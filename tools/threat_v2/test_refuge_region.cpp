@@ -6,29 +6,117 @@ Row circle(int id,double x,double y,double r){
  Row row{};row.v[1]=id;row.v[3]=0;row.v[4]=x;row.v[5]=y;row.v[6]=row.v[7]=r;row.v[11]=1;return row;
 }
 int main(){
- assert(Driver::roomPenalty(2)>50*Driver::roomPenalty(10));
- assert(Driver::roomPenalty(5)>Driver::roomPenalty(10));
- assert(Driver::roomPenalty(10)>Driver::roomPenalty(15));
- assert(Driver::roomPenalty(20)==0&&Driver::roomPenalty(40)==0);
- assert(std::isfinite(Driver::roomPenalty(0)));
- // 20像素以上不再奖励更远的空地；细缝连续受罚，不靠提高择位优先级。
+ assert(Driver::areaPenalty(4)>50*Driver::areaPenalty(100));
+ assert(Driver::areaPenalty(25)>Driver::areaPenalty(100));
+ assert(Driver::areaPenalty(100)>Driver::areaPenalty(225));
+ assert(Driver::areaPenalty(400)==0&&Driver::areaPenalty(1600)==0);
+ assert(std::isfinite(Driver::areaPenalty(0)));
+ {Driver::RegionCost narrow,open;
+  narrow.exposure=Driver::areaPenalty(20);open.outputWork=12;
+  assert(open.total()<narrow.total()); // 无输出不是绝对末位，区域面积可以反过来主导综合代价。
+  auto farther=open;farther.distance=40;assert(farther.total()>open.total());
+  auto lessLostOutput=open;lessLostOutput.outputWork/=8;assert(lessLostOutput.total()<open.total());
+  Driver::RegionCost waiting;assert(waiting.total()==0); // 宽区域内等待不凭空增加操作或历史来弹负担。
+  auto extra=open;extra.operations=1;assert(extra.total()>open.total());
+  extra=open;extra.timingWork=1;assert(extra.total()>open.total());
+ }
+ {Capture c(33);c.margin=1;playerMotion=PlayerMotion(33);Point p{70,-176};
+  for(int t=0;t<=120;++t)c.starts.push_back(0);c.starts.push_back(0);
+  SafetyRegions atlas(c,p);Driver d;
+  d.fireRays[1]={{0,0},{0,10},1,1,1,0,1};
+  d.fireTargets.push_back({12,12,{{{0,64},121}}});
+  assert(d.fireCoverage(p)==0&&d.fireCoverage({50,-176})==0);
+  auto hold=d.measureRegionPlan(c,atlas,p,{p});auto plan=d.chooseRegion(c,p,0,nullptr,&atlas);
+  assert(!plan.path.empty()&&std::abs(plan.path.back().x)<=13&&plan.cost<hold.cost);
+ } // 输出为0的平台区仍保留走回可输出区域的完整路径；不只比较眼前几步。
+ {Capture c(33);c.margin=1;playerMotion=PlayerMotion(33);Point p{0,0};
+  for(int t=0;t<=120;++t){c.starts.push_back(c.rows.size());c.rows.push_back(circle(1,-8+t,0,2));}
+  c.starts.push_back(c.rows.size());SafetyRegions atlas(c,p);Driver d;std::vector<Point> path;
+  for(int t=1;t<=30;++t)path.push_back({2.*t,0});
+  assert(c.inputPath(p,path,0));
+  assert(atlas.room15(path.front(),1,true)==0); // 弹将经过旧坐标；自机早已沿宽区域离开。
+  assert(d.regionExposure(atlas,path)<.01);
+ } // 附近来弹只造成极小的操作空间费用，不把将来经过旧坐标误算成路径受阻。
+ {Capture c(33);c.margin=1;playerMotion=PlayerMotion(33);Point p{0,-176};
+  for(int t=0;t<=120;++t){c.starts.push_back(c.rows.size());Row r=circle(1,4,0,1);r.v[3]=2;r.v[7]=1000;c.rows.push_back(r);}
+  c.starts.push_back(c.rows.size());SafetyRegions atlas(c,p);ControlRooms rooms(atlas);auto mask=rooms.mask(0,p);
+  assert(rooms.area(mask)==400);
+  std::vector<Point> along;for(int t=1;t<=15;++t)along.push_back({p.x,p.y+2*t});
+  Driver d;assert(d.regionExposure(atlas,along,p)==0);
+  auto hold=d.chooseRegion(c,p,0,nullptr,&atlas);
+  assert(!hold.path.empty()&&hold.path.back().x==p.x&&hold.path.back().y==p.y);
+ } // 安全区可向空侧展开；移动与等待使用相同二维区域面积，不强求居中。
+ {Capture c(33);c.margin=1;playerMotion=PlayerMotion(33);Point p{0,-176};
+  for(int t=0;t<=120;++t)c.starts.push_back(0);c.starts.push_back(0);
+  SafetyRegions atlas(c,p);Driver d;std::vector<Point> slow,fast;Point a=p,b=p;
+  for(int t=0;t<9;++t){a=playerMotion.step(a,1,0,true);slow.push_back(a);}
+  for(int t=0;t<4;++t){b=playerMotion.step(b,1,0,false);fast.push_back(b);}
+  assert(a.x==b.x&&a.y==b.y); // 同一18像素位移，实际方向键均合法。
+  assert(d.measureRegionPlan(c,atlas,p,slow).cost<d.measureRegionPlan(c,atlas,p,fast).cost);
+ } // 松开低速键、再按回低速键也属于实际操作，不能因高速少持键几帧就免费切换。
+ {Capture c(33);c.margin=1;playerMotion=PlayerMotion(33);
+  for(int t=0;t<=120;++t)c.starts.push_back(0);c.starts.push_back(0);
+  for(Point p:std::vector<Point>{{184,-208},{-184,-208},{184,192},{-184,192}}){
+   SafetyRegions atlas(c,p);Driver d;std::vector<Point> path;
+   for(int t=1;t<=10;++t)path.push_back({p.x+(p.x>0?-2:2)*t,p.y});
+   assert(c.inputPath(p,path,0));assert(d.regionExposure(atlas,path,p)==0);
+  }
+ } // 空板从边缘向内移动没有面积负担；历史边界不能随路径变成虚构的墙。
  for(double halfWidth:{2.,5.}){
-  Capture c(33);c.margin=1;
+  Capture c(33);c.margin=1;playerMotion=PlayerMotion(33);
   for(int t=0;t<=120;++t){c.starts.push_back(c.rows.size());
    for(int side:{-1,1}){Row wall{};wall.v[1]=side+2;wall.v[3]=2;
     wall.v[4]=side*(halfWidth+1);wall.v[6]=1;wall.v[7]=1000;wall.v[11]=1;c.rows.push_back(wall);}
-  }c.starts.push_back(c.rows.size());Driver d;d.margin=1;playerMotion=PlayerMotion(33);
-  assert(c.life({0,0},0,60)==60);
-  assert(d.landingControlTier(c,{0,0},0,60)==(halfWidth==2?1:0));
-  auto choice=d.relocationDeparture(c,{0,-10},playerMotion.route({0,-10},{0,0}),0,120);
-  assert(choice.start>=0); // 窄区不可操作时降为退路，不能直接删除唯一可行通道。
- }
+  }c.starts.push_back(c.rows.size());SafetyRegions atlas(c,{0,0});auto map=atlas.map(0,60);
+  int center=atlas.index({0,0}),id=map.labels[center];assert(id>=0);
+  assert(map.labels[atlas.index({20,0})]!=id);
+  assert(atlas.correctionArea(map,id,{0,0})<400);
+  assert(atlas.correctionArea(map,id,{0,0})==atlas.correctionArea(map,id,{0,100}));
+ } // 区域面积不依赖指定中心点；同一长通道不同高度的修正面积一致。
  {Capture c(33);c.margin=1;for(int t=0;t<=120;++t)c.starts.push_back(0);c.starts.push_back(0);
-  Driver d;playerMotion=PlayerMotion(33);
-  assert(d.landingControlTier(c,{184,-208},0,60)==0);
-  auto near=playerMotion.route({0,0},{4,0}),far=playerMotion.route({0,0},{40,0});
-  assert(d.relocationCost(c,{0,0},far,0,60)>d.relocationCost(c,{0,0},near,0,60));
- } // 空场板角仍容得下一帧实际修正；越界输入的钳位不制造假危险。
+  playerMotion=PlayerMotion(33);SafetyRegions atlas(c,{0,0});auto map=atlas.map(0,120);
+  assert(map.regions.size()==1);assert(map.regions[0].size==atlas.w*atlas.h);
+  assert(atlas.correctionArea(map,0,{0,0})==400&&atlas.correctionArea(map,0,{184,-208})==400);
+ } // 板边不因越界输入钳位而丢失半片修正区域。
+ {Capture c(33);c.margin=1;playerMotion=PlayerMotion(33);
+  for(int t=0;t<=120;++t){c.starts.push_back(c.rows.size());Row wall=circle(1,0,0,2);wall.v[3]=2;wall.v[7]=1000;c.rows.push_back(wall);}
+  c.starts.push_back(c.rows.size());SafetyRegions atlas(c,{-4,0});auto map=atlas.map(0,60);int id=map.labels[atlas.index({-4,0})];
+  assert(atlas.correctionArea(map,id,{-4,0})==400);
+  assert(atlas.correctionArea(map,id,{-20,0})==400);
+ } // 单侧弹墙旁整片区域仍可用；不强迫自机居中而制造一次移动。
+ {Capture c(33);c.margin=1;c.preferenceFromPrediction=true;
+  for(int t=0;t<=120;++t){c.starts.push_back(c.rows.size());Row r=circle(1,0,0,2);r.v[3]=2;r.v[6]=-1;r.v[17]=4;r.v[18]=10;c.rows.push_back(r);}
+  c.starts.push_back(c.rows.size());SafetyRegions atlas(c,{0,0});auto map=atlas.map(0,120);
+  assert(map.regions.size()==1&&map.regions[0].size==atlas.w*atlas.h);
+ } // 无效负半宽不能因方向模糊而变成真实障碍。
+ {Capture c(33);c.margin=1;playerMotion=PlayerMotion(33);
+  for(int t=0;t<=120;++t){c.starts.push_back(c.rows.size());
+   for(int side:{-1,1}){Row r=circle(side+2,side*4,0,1);r.v[3]=2;r.v[7]=1000;c.rows.push_back(r);}}
+  c.starts.push_back(c.rows.size());SafetyRegions atlas(c,{0,0});Driver d;
+  std::vector<Point> narrow(9,{0,0}),open(9,{20,0});
+  assert(c.life({0,0},0,60)==60); // 窄处虽无实际接触，仍不能免费等9帧。
+  assert(d.regionExposure(atlas,narrow)>1);
+  assert(d.regionExposure(atlas,narrow)>2.9*d.regionExposure(atlas,std::vector<Point>(3,{0,0})));
+  assert(d.regionExposure(atlas,open)==0);
+  for(int t=1;t<10;++t)assert(atlas.room15({0,0},t,false)>=atlas.room15({0,0},t,true));
+ } // 中途等待的区域面积进入综合代价；搜索用的面积上界不能比真实连通面积更小。
+ {Capture c(33);c.margin=1;playerMotion=PlayerMotion(33);Point p{2,-176};
+  for(int t=0;t<=120;++t){c.starts.push_back(c.rows.size());
+   for(auto spec:std::vector<std::pair<double,double>>{{-100,100},{12,8},{136,84}}){
+    Row r=circle(int(c.rows.size()+1),spec.first,-100-2.*t,2);r.v[3]=2;r.v[6]=spec.second;c.rows.push_back(r);}}
+  c.starts.push_back(c.rows.size());SafetyRegions atlas(c,p);Driver d;
+  assert(c.life(p,0,60)==60); // 自机能靠精确站在2像素缝里不碰撞。
+  assert(d.regionExposure(atlas,std::vector<Point>(15,p))==0);
+  assert(d.regionExposure(atlas,std::vector<Point>(120,p))>1);
+  auto plan=d.measureRegionPlan(c,atlas,p,{p});
+  assert(plan.cost>3&&plan.end==121);
+ } // 等待计划与移动计划覆盖同样120帧，不能漏算到达后弹墙经过窄缝的代价。
+ {Capture c(33);c.margin=1;playerMotion=PlayerMotion(33);Point p{0,-176};
+  for(int t=0;t<=120;++t){c.starts.push_back(c.rows.size());
+   for(int i=0;i<20;++i)c.rows.push_back(circle(i+1,5,-60+16*i-2.*t,2));}
+  c.starts.push_back(c.rows.size());SafetyRegions atlas(c,p);Driver d;
+  assert(d.regionExposure(atlas,std::vector<Point>(120,p))==0);
+ } // 单侧平行弹列旁的整片空地持续可用，不要求围绕自机对称展开。
  for(bool synchronous:{false,true}){Driver d;d.level=33;d.setupComplete=true;d.synchronousObservations=synchronous;
   for(int t=0;t<3;++t){auto r=circle(1,100+t,100+.01*t*t,2);r.v[14]=1;r.v[16]=1;
    d.observe(&r,1);double out[2];d.step(0,-176,out);}
@@ -87,13 +175,6 @@ int main(){
  {Frame f;Row r=circle(1,0,0,1);r.v[3]=2;r.v[6]=-1;r.v[7]=4;f.add(r,33);
   auto span=f.freeSpan({0,0},{1,0},1);assert(span[0]+span[1]==48);
  } // 无有效判定的负半宽不能在择位阶段变成虚假的弹墙。
- {Capture c(33);c.margin=1;
-  for(int t=0;t<=120;++t){c.starts.push_back(c.rows.size());
-   for(int side:{-1,1}){Row r{};r.v[1]=side+2;r.v[3]=2;r.v[4]=side*12;
-    r.v[6]=2;r.v[7]=100;r.v[11]=1;r.v[17]=4;c.rows.push_back(r);}}
-  c.starts.push_back(c.rows.size());Driver d;d.margin=1;
-  assert(std::abs(d.relocationCost(c,{0,0},{{0,0}},0,60)-d.relocationCost(c,{8,0},{{8,0}},0,60))<1e-12);
- } // 静态通道的真实净宽不随站位偏心改变，不能借空间项强制在安全区内居中。
  for(double degrees:{0.,3.,6.,15.,45.}){
   double a=degrees*pi/180;Point p{0,-176};Frame f;
   for(int side:{-1,1}){Row r{};r.v[1]=side+2;r.v[3]=2;
@@ -122,15 +203,12 @@ int main(){
   assert(d.imminentReplans==1&&std::hypot(out[0]-p.x,out[1]-p.y)>0);
   now.v[5]-=4;Frame next;next.add(now,33);assert(next.guardedHit({out[0],out[1]},1)<0);
  } // 已观测速度使下一步旧指令遇险时，不能等三帧队列走完再更新。
- {Capture c(33);c.margin=1;
+ {Capture c(33);c.margin=1;playerMotion=PlayerMotion(33);
   for(int t=0;t<=120;++t){c.starts.push_back(c.rows.size());c.rows.push_back(circle(1,20,-16-2.*t,2));}
-  c.starts.push_back(c.rows.size());Driver d;
-  auto path=playerMotion.route(p,{20,-176});
-  int shortStart=d.stopDeparture(c,p,path,0,120,15,1);
-  int mediumStart=d.stopDeparture(c,p,path,0,120,60,1);
-  assert(shortStart>60&&mediumStart>=0&&mediumStart<20);
-  assert(c.life(path.back(),mediumStart+int(path.size()),60)==60);
- } // 推迟起步后必须仍保留所选60帧落脚，不能改成只检查15帧。
+  c.starts.push_back(c.rows.size());SafetyRegions atlas(c,p);
+  for(int horizon:{15,60,120}){auto m=atlas.map(0,horizon);
+   for(int i=0;i<atlas.w*atlas.h;++i)assert((m.labels[i]<0)==atlas.blocked(i,0,horizon));}
+ } // HTML三档与区域生成器读取同一份逐帧占用，不另写一套显示预测。
  double referenceArea=0;
  for(double degrees:{0.,3.,6.,15.}){
   Capture c(33);c.margin=1;double a=degrees*pi/180;
@@ -227,11 +305,11 @@ int main(){
   for(int t=0;t<50;++t){
    Row r=circle(1,80,40-2.*t,2);r.v[15]=-2;r.v[16]=1;d.observe(&r,1);
    double out[2];d.step(p.x,p.y,out);p={out[0],out[1]};
-   assert(p.x==std::min(80,2*(t+1))&&p.y==-176);
+   assert(p.x==0&&p.y==-176);
   }
   assert(d.collisions==0&&d.marginCollisions==0&&d.late==0);
   for(const auto&e:d.events)assert(!e.executed);
- } // 模糊预警可以提前准备，但不能中断40帧的已定动作，也不能把未执行计划计作操作。
+ } // 当前区域持续宽敞且安全，不应为了完成旧计划中的指定坐标再走80像素。
  {
   Driver d;d.level=33;d.setupComplete=true;d.continuingGoal=true;d.goalKind=1;
   for(int k=1;k<=10;++k)d.goalTail.push_back({4.,-176});

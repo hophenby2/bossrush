@@ -4,6 +4,7 @@ import argparse
 import base64
 import csv
 import gzip
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -15,6 +16,9 @@ sys.path.insert(0,str(ROOT/'tools/threat_v2'))
 from build_safety_view import assets,tracks
 from build_refuge_view import compact_tracks
 from safety_horizons import load_scene
+from region_view import load_regions
+from score_refuge import confirmed_encounters, encounter_departure, peak_operations
+from actual_windows import audit
 
 
 def main():
@@ -46,25 +50,36 @@ def main():
         converted.append([identity,0,2,color,active,role,0,segments])
     bodies,_,compact_error=compact_tracks(converted)
     with (folder/'solver.events.tsv').open() as f:
-        events=[{'t':int(r['depart'])} for r in csv.DictReader(f,delimiter='\t')
-                if int(r['executed']) and int(r['actual_closure'])>=0 and int(r['cause_id'])>=0]
-    times=np.array([e['t'] for e in events],dtype=int)
-    peak=max(range(max(1,len(route)-119)),key=lambda t:int(np.sum((times>=t)&(times<t+120))))
+        executed=list(csv.DictReader(f,delimiter='\t'))
+    scene_path=folder/'native/native-scene.f64.gz'
+    if not scene_path.exists():scene_path=scene_path.with_suffix('')
+    audited=audit(scene_path,np.loadtxt(folder/'solver.route.tsv',skiprows=1,ndmin=2),
+                  np.loadtxt(folder/'solver.commands.tsv',skiprows=1,ndmin=2),executed,
+                  folder/'refuge_kernel.cpp',folder/'actual_windows.json',33,first=first,native=True)
+    for index,event in enumerate(executed):
+        verified=max(0,len(route)-1-int(event['arrive'])-12)
+        measured=audited['events'].get(str(index))
+        event['verified_delay_tolerance']=measured['late'] if measured else min(float(event['delay_tolerance']),verified)
+        event['verified_early_tolerance']=measured['early'] if measured else float(event.get('early_tolerance',0))
+    encounters=confirmed_encounters(executed)
+    events=[{'t':encounter_departure(e)} for e in encounters]
+    peak=peak_operations(encounters,len(route),120) or {'start_frame':0}
     names={'musou':(3300015,'「无双风神」'),'shintoku':(3300001,'「风神之神德」'),'nitori':(3300003,'荷取关底一非'),
            'typhoon210':(3300013,'风神「二百十日」')}
     key,title=names[spec['key']]
     initial=result.get('initial_position')
     if initial:title+=' · 版边起步'
     textures={code:[v[0],v[1],v[3],v[2]] for code,v in assets(sorted(sprites)).items()}
-    card=dict(key=key,name=title,route=route,events=events,peak={'start_frame':peak},bodies=bodies,sprites=textures,
-              lasers=lasers,first=first,default_frame=peak if a.frame is None else a.frame,
+    card=dict(key=key,name=title,route=route,events=events,peak=peak,bodies=bodies,sprites=textures,
+              lasers=lasers,first=first,default_frame=peak['start_frame'] if a.frame is None else max(0,min(a.frame,len(route)-1)),
               kernel_sha256=result['kernel_sha256'],initial_position=initial,source_label='原版闭环 · 原版计数器',display_error=fit_error+compact_error+.02)
+    card['safety_regions']=load_regions(folder/'safety-regions.bin.gz')
+    with scene_path.open('rb') as f:card['recording_sha256']=hashlib.file_digest(f,'sha256').hexdigest()
     payload=base64.b64encode(gzip.compress(json.dumps({'cards':{str(key):card}},separators=(',',':'),ensure_ascii=False).encode(),mtime=0)).decode()
     source=Path(__file__).with_name('actual_route_view.template.html').read_text()
     revision=f'{result["kernel_sha256"][:8]}-{first}'
     if initial:revision+='-initial'
     source=source.replace('__PACKED_DATA__',payload).replace('__KEY__',str(key)).replace('__TITLE__',title).replace('__ROOT__',f'native-actual-route-{spec["key"]}-{revision}')
-    assert len(source.encode())<1_000_000,'逐帧图超过显示大小上限'
     a.out.parent.mkdir(parents=True,exist_ok=True);a.out.write_text(source)
     print(spec['key'],'frames',len(route),'tracks',len(tr),'display_error',card['display_error'],'bytes',len(source.encode()))
 

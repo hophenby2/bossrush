@@ -1,9 +1,11 @@
 <div id="__ROOT__">
   <h3>__TITLE__ · 实际走位</h3>
+  <p class="meta" data-ui="version"></p>
   <div class="viz-controls">
 <select data-ui="card" hidden><option value="__KEY__">__TITLE__</option></select>
     <label class="form-label">视角<select class="form-select" data-ui="view"><option value="full">全场</option><option value="bottom">板底</option><option value="local">自机附近</option></select></label>
   </div>
+  <label class="form-label">分级安全区（原地停留）<select class="form-select" data-ui="safety"><option value="all">叠加15 / 60 / 120帧</option><option value="15">15帧</option><option value="60">60帧</option><option value="120">120帧</option><option value="off">隐藏</option></select></label>
   <div class="viz-row">
     <button class="btn" type="button" data-ui="prev">−1帧</button>
     <button class="btn btn-primary" type="button" data-ui="play">播放</button>
@@ -43,16 +45,17 @@
   }if(offset!==bytes.length)throw Error('弹场记录未完整解码');card.tracks=tracks;
  }
  const sprites={};for(const card of Object.values(cards)){decodeBodies(card);for(const [name,src] of Object.entries(card.sprites)){const img=new Image();img.src=src[2];await img.decode();sprites[card.key+':'+name]={image:img,w:src[0],h:src[1],rotate:!!src[3]};}}
- let cardKey=Object.keys(cards)[0],frame=cards[cardKey].default_frame??cards[cardKey].peak.start_frame,view='full',showTrail=true,speed=1,playing=false,last=0,remainder=0,revision=-1;
+ let cardKey=Object.keys(cards)[0],frame=cards[cardKey].default_frame??cards[cardKey].peak.start_frame,view='full',showTrail=true,speed=1,playing=false,last=0,remainder=0,revision=-1,safety='all';
  const remembered={};
- function restore(state){if(state?.kind!=='__ROOT__'||Number(state.revision||0)<=revision)return;revision=Number(state.revision||0);if(cards[state.card])cardKey=String(state.card);frame=Math.max(0,Math.min(cards[cardKey].route.length-1,Number(state.frame)||0));view=['full','bottom','local'].includes(state.view)?state.view:'full';showTrail=state.trail!==false;speed=[.25,1,4].includes(state.speed)?state.speed:1;}
+ function restore(state){if(state?.kind!=='__ROOT__'||Number(state.revision||0)<=revision)return;revision=Number(state.revision||0);if(cards[state.card])cardKey=String(state.card);frame=Math.max(0,Math.min(cards[cardKey].route.length-1,Number(state.frame)||0));view=['full','bottom','local'].includes(state.view)?state.view:'full';showTrail=state.trail!==false;speed=[.25,1,4].includes(state.speed)?state.speed:1;safety=['all','15','60','120','off'].includes(state.safety)?state.safety:'all';}
  const saved=window.openai?.widgetState;restore(saved?.privateContent||saved?.modelContent||saved);
- function save(){revision++;const s={kind:'__ROOT__',card:cardKey,frame,view,trail:showTrail,speed,revision,player:cards[cardKey].route[frame],source:(cards[cardKey].source_label||'实际走位记录')+'；当前速度预测a=0；图中为实测轨迹'};window.openai?.setWidgetState?.({modelContent:s,privateContent:s})?.catch(()=>{});}
+ function save(){revision++;const s={kind:'__ROOT__',card:cardKey,frame,view,trail:showTrail,speed,safety,revision,player:cards[cardKey].route[frame],source:(cards[cardKey].source_label||'实际走位记录')+'；当前速度预测a=0；图中为实测轨迹'};window.openai?.setWidgetState?.({modelContent:s,privateContent:s})?.catch(()=>{});}
  function color(variable){probe.style.color='var('+variable+')';return getComputedStyle(probe).color;}
  function at(t,b){if(b.program){const q=b.program,n=Math.max(0,t-q.begin),u=Math.min(n,q.span),s=q.v*(t-q.birth)+q.b*u+.5*q.a*u*u+q.c*Math.max(0,n-q.span),v=q.v+(n>0?(n<q.span?q.b+q.a*u:q.c):0),dx=Math.cos(q.angle),dy=Math.sin(q.angle);return [q.x+dx*s,q.y+dy*s,dx*v,dy*v];}
   let ss=b.ss[0];for(const v of b.ss){if(v[1]>t)break;ss=v;}const [mode,t0,tm,t1,x0,y0,xm,ym,x1,y1]=ss,span=t1-t0;if(!span)return [x0,y0,0,0];const u=(t-t0)/span;let x=x0+(x1-x0)*u,y=y0+(y1-y0)*u,vx=(x1-x0)/span,vy=(y1-y0)/span;if(mode){const m=(tm-t0)/span,cx=(xm-x0-(x1-x0)*m)/(m*(m-1)),cy=(ym-y0-(y1-y0)*m)/(m*(m-1));x+=cx*u*(u-1);y+=cy*u*(u-1);vx+=cx*(2*u-1)/span;vy+=cy*(2*u-1)/span;}return [x,y,vx,vy];
  }
  function draw(){const card=cards[cardKey],route=card.route,p=route[frame],next=route[Math.min(frame+1,route.length-1)],theme={bg:color('--background'),fg:color('--foreground'),muted:color('--muted-foreground'),grid:color('--border'),path:color('--viz-series-1'),event:color('--destructive')};
+  $('version').textContent='内核 '+(card.kernel_sha256?.slice(0,12)||'旧记录')+(card.recording_sha256?' · 记录 '+card.recording_sha256.slice(0,12):'')+' · '+(card.source_label||'实际记录')+' · 预测a=0';$('safety').value=safety;
   $('card').value=cardKey;$('view').value=view;$('trail').checked=showTrail;$('speed').value=String(speed);$('frame').max=route.length-1;$('frame').value=frame;$('play').textContent=playing?'暂停':'播放';
   $('time').textContent='T'+frame+' · '+(frame/60).toFixed(2)+' / '+((route.length-1)/60).toFixed(2)+'秒';
   $('position').textContent='自机 ('+p[0].toFixed(2)+', '+p[1].toFixed(2)+')　下一帧 Δ('+ (next[0]-p[0]).toFixed(2)+', '+(next[1]-p[1]).toFixed(2)+')';
@@ -66,6 +69,16 @@
   ctx.textAlign='right';ctx.textBaseline='middle';for(let y=Math.ceil(bounds[1]/ytick)*ytick;y<=bounds[3];y+=ytick){const a=xy(bounds[0],y),b=xy(bounds[2],y);ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke();ctx.fillStyle=theme.muted;ctx.fillText(String(y),L-6,a[1]);}
   ctx.fillStyle=theme.fg;ctx.textAlign='left';ctx.fillText('y ↑',L,T-11);ctx.textAlign='right';ctx.fillText('x →',W-R,H-7);
   ctx.save();ctx.beginPath();ctx.rect(L,T,W-L-R,H-T-B);ctx.clip();
+  const regions=card.safety_regions;let snapshot=null;
+  if(regions)for(const s of regions.snapshots){if(s[0]>frame)break;snapshot=s;}
+  if(snapshot&&safety!=='off'){
+   const [tick,x0,y0,w,h,layers]=snapshot,colors=['rgba(244,185,66,.16)','rgba(53,190,111,.22)','rgba(70,155,245,.30)'];
+   for(let layer=0;layer<3;layer++){if(safety!=='all'&&Number(safety)!==regions.horizons[layer])continue;
+    ctx.fillStyle=colors[layer];const runs=layers[layer];
+    for(let r=0;r<runs.length;r+=2){let pos=runs[r],left=runs[r+1];while(left){const y=Math.floor(pos/w),x=pos%w,n=Math.min(left,w-x),a=xy(x0+x-.5,y0+y+.5);
+     ctx.fillRect(a[0],a[1],n*scale,scale);pos+=n;left-=n;}}
+   }
+  }
   let bulletCount=0;for(const b of card.tracks){if(frame<b.birth||frame>b.death)continue;const q=at(frame,b);if(q[0]<bounds[0]-70||q[0]>bounds[2]+70||q[1]<bounds[1]-70||q[1]>bounds[3]+70)continue;const pos=xy(q[0],q[1]);
    if(b.role===2){if(b.a<1||b.b<1)continue;ctx.strokeStyle=theme.muted;ctx.lineWidth=1;ctx.beginPath();ctx.arc(...pos,Math.max(3,b.a*scale),0,2*Math.PI);ctx.stroke();ctx.fillStyle=theme.muted;ctx.textAlign='center';ctx.fillText('Boss',pos[0],pos[1]-b.b*scale-9);continue;}
    if(b.role!==0)continue;bulletCount++;const key=card.key===3000005?(b.a>10?'large':'small')+':'+b.color:String(b.color),sp=sprites[card.key+':'+key];if(!sp)throw Error('原贴图缺失 '+key);ctx.globalAlpha=b.active&&frame>=b.activeFrom?1:.28;ctx.save();ctx.translate(...pos);if(sp.rotate&&Math.hypot(q[2],q[3])>.00001)ctx.rotate(Math.atan2(-q[3],q[2])+Math.PI/2);ctx.drawImage(sp.image,-sp.w*scale/2,-sp.h*scale/2,sp.w*scale,sp.h*scale);ctx.restore();}
@@ -94,6 +107,7 @@
   for(const event of card.events){if(event.t>frame||(!showTrail&&event.t<frame-180))continue;const point=xy(...route[event.t]);ctx.strokeStyle=theme.event;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(point[0]-3,point[1]);ctx.lineTo(point[0]+3,point[1]);ctx.moveTo(point[0],point[1]-3);ctx.lineTo(point[0],point[1]+3);ctx.stroke();}
   const pp=xy(...p);ctx.strokeStyle=theme.bg;ctx.lineWidth=4;ctx.beginPath();ctx.arc(...pp,6,0,2*Math.PI);ctx.stroke();ctx.strokeStyle=theme.path;ctx.lineWidth=2;ctx.beginPath();ctx.arc(...pp,6,0,2*Math.PI);ctx.stroke();ctx.fillStyle=theme.fg;ctx.beginPath();ctx.arc(...pp,2,0,2*Math.PI);ctx.fill();ctx.restore();
   const previous=card.events.filter(e=>e.t<=frame).at(-1);$('detail').textContent=(previous?'最近必要操作：T'+previous.t+'（'+(previous.t/60).toFixed(2)+'秒）':'尚未发生必要操作')+'　· 当前视野内子弹 '+bulletCount+' 颗 · '+(card.source_label||'原版计数器')+' '+(card.first+frame)+(card.initial_position?' · 初始位置 ('+card.initial_position.join(', ')+')':'');
+  $('detail').textContent+=snapshot?' · 安全区预测快照T'+snapshot[0]+'（黄15 / 绿60 / 蓝120帧，当前速度方向，a=0）':' · 此旧记录未保存分级安全区';
  }
  function stop(){playing=false;last=0;remainder=0;}
  function seek(n){stop();frame=Math.max(0,Math.min(cards[cardKey].route.length-1,Math.round(n)));draw();save();}
@@ -102,6 +116,7 @@
  $('event').onclick=()=>{const event=cards[cardKey].events.find(e=>e.t>frame);seek(event?event.t:cards[cardKey].route.length-1);};
  $('card').onchange=()=>{remembered[cardKey]=frame;stop();cardKey=$('card').value;frame=remembered[cardKey]??cards[cardKey].peak.start_frame;draw();save();};
  $('view').onchange=()=>{view=$('view').value;draw();save();};$('trail').onchange=()=>{showTrail=$('trail').checked;draw();save();};$('speed').onchange=()=>{speed=Number($('speed').value);save();};
+ $('safety').onchange=()=>{safety=$('safety').value;draw();save();};
  function animate(t){if(!playing)return;if(last){remainder+=(t-last)*.06*speed;const n=Math.floor(remainder);remainder-=n;if(n){frame=Math.min(cards[cardKey].route.length-1,frame+n);if(frame===cards[cardKey].route.length-1){stop();save();}draw();}}last=t;if(playing)requestAnimationFrame(animate);}
  $('play').onclick=()=>{if(playing){stop();save();}else{playing=true;last=0;remainder=0;requestAnimationFrame(animate);}draw();};
  new ResizeObserver(draw).observe(root);new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['class','style','data-theme']});

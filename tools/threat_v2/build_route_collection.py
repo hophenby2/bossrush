@@ -9,6 +9,8 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'native_replay'))
+from region_view import load_regions
 
 import numpy as np
 from PIL import Image
@@ -75,7 +77,7 @@ def main():
     result=[]
     for row in summary['rows']:
         key=row['key'];assert key in SLUGS and row['geometry_route_valid'],(key,'路线未通过')
-        assert row['recording_route_equal_to_base'] and row['recording_commands_equal_to_base']
+        assert (row.get('recording_same_run') and row.get('recording_observations_equal_to_route')) or (row.get('recording_route_equal_to_base') and row.get('recording_commands_equal_to_base'))
         tracks,error,stats,count=scene(Path(row['scene_path']));tracks=[t for t in tracks if t[5]<=2]
         bodies,lasers,extra=compact_tracks(tracks)
         folder=Path(row['view_batch'])/str(row['level'])/'bossrush/User'
@@ -85,6 +87,12 @@ def main():
           peak=peak,bodies=bodies,lasers=[],lasers_mac=lasers,sprites=assets(key,tracks),first=0,
           default_frame=peak['start_frame'] if a.frame is None else max(0,min(a.frame,len(route)-1)),source_label='移植宿主闭环 · 宿主帧',
           kernel_sha256=summary['base_kernel_sha256'],display_error=error+extra+1/32)
+        card['safety_regions']=load_regions(a.run_dir/f'{key}.regions.bin.gz')
+        with Path(row['scene_path']).open('rb') as f:card['recording_sha256']=hashlib.file_digest(f,'sha256').hexdigest()
+        start_area=plan.get('start_areas',{}).get(str(key),plan.get('start_area'))
+        card['setup_goal']=start_area
+        if start_area is not None and start_area!=plan.get('start_area'):
+            card['source_label']+=' · 开局整位目标('+','.join(format(v,'g') for v in start_area)+')'
         slug=SLUGS[key];html=fragment(card,f'mac-route-{slug}-{summary["base_kernel_sha256"][:8]}')
         target=a.out_dir/f'{slug}-mac.html';target.write_text(html)
         data_path=a.out_dir/f'{slug}-mac.json.gz';data_path.write_bytes(gzip.compress(json.dumps(card,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode(),mtime=0))
@@ -92,6 +100,8 @@ def main():
         entry.update(slug=slug,variant='mac',backend='移植宿主闭环',file=target.name,bytes=target.stat().st_size,
           sha256=hashlib.sha256(target.read_bytes()).hexdigest(),display_error=card['display_error'],
           source_fingerprint=summary['base_fingerprint'],seed_base=plan['seed_base'],
+          setup_goal=start_area,initial_position=route[0,1:3].tolist(),
+          recording_sha256=card['recording_sha256'],
           x_range=[float(route[:,1].min()),float(route[:,1].max())],y_range=[float(route[:,2].min()),float(route[:,2].max())])
         result.append(entry);print(slug,'frames',len(route),'tracks',len(tracks),'bytes',len(html.encode()),flush=True)
     (a.out_dir/'mac-manifest.json').write_text(json.dumps(dict(kernel_sha256=summary['base_kernel_sha256'],rows=result),ensure_ascii=False,indent=2)+'\n')

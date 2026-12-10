@@ -49,7 +49,7 @@ def require_completed(meta):
         raise RuntimeError(f"{meta['spec']['key']}: 发现采样缺口，停止本批；原因 {meta.get('ended')}；未适配 {len(meta.get('issues', {}))} 项")
 
 
-def capture(level, base, fingerprint, keys=None, probe=None, stop=None, seed=20260916):
+def capture(level, base, fingerprint, keys=None, probe=None, stop=None, seed=20260916, record_view=False, start_area=None):
     data = base / str(level)
     data.mkdir(parents=True, exist_ok=True)
     folder = data / 'bossrush/User'
@@ -65,8 +65,15 @@ def capture(level, base, fingerprint, keys=None, probe=None, stop=None, seed=202
                BOSSRUSH_MAC_HEADLESS=os.getenv('BOSSRUSH_MAC_HEADLESS','1'),
                BOSSRUSH_CAPTURE_LEVEL=str(level), BOSSRUSH_CAPTURE_SEED=str(seed),
                BOSSRUSH_CAPTURE_FINGERPRINT=fingerprint)
+    if start_area is not None:
+        env.update(BOSSRUSH_REFUGE_AREA_X=str(start_area[0]), BOSSRUSH_REFUGE_AREA_Y=str(start_area[1]))
     if keys:
         env['BOSSRUSH_CAPTURE_KEYS'] = ','.join(map(str, keys))
+    if record_view:
+        assert keys and len(keys)==1, '同次记录弹场需要每进程一张卡'
+        folder.mkdir(parents=True,exist_ok=True)
+        env['BOSSRUSH_REFUGE_OBSERVATIONS']=str(folder/f'{keys[0]}.scene.f64.gz')
+        env['BOSSRUSH_REFUGE_REGIONS']=str(folder/f'{keys[0]}.regions.bin.gz')
     if probe:
         env['BOSSRUSH_CAPTURE_PROBE_FRAMES'] = str(probe)
     if (folder / 'capture-complete.json').exists():
@@ -94,7 +101,14 @@ def capture(level, base, fingerprint, keys=None, probe=None, stop=None, seed=202
                         if not probe: require_completed(meta)
                         checked.add(path)
                 heartbeat = folder / 'capture-heartbeat.json'
-                token = (len(list(folder.glob('*.capture.json'))), heartbeat.stat().st_mtime_ns if heartbeat.exists() else 0)
+                # 宿主心跳每300帧更新；重规划慢时仍在逐帧写记录，不能误报停滞。
+                # 只看实际帧/观测文件增长，不用日志刷屏冒充游戏前进。
+                progress=[]
+                for key in keys or []:
+                    for suffix in ['frames.f32','scene.f64.gz']:
+                        path=folder/f'{key}.{suffix}'
+                        progress.append((path.stat().st_size,path.stat().st_mtime_ns) if path.exists() else (0,0))
+                token = (len(list(folder.glob('*.capture.json'))), heartbeat.stat().st_mtime_ns if heartbeat.exists() else 0,tuple(progress))
                 if token != last_token:
                     last_token, last_progress = token, time.monotonic()
                     if heartbeat.exists():

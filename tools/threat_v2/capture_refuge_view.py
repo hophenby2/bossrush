@@ -97,6 +97,7 @@ def main():
                  BOSSRUSH_REFUGE_TARGET_POLICY=plan['target_policy'],BOSSRUSH_REFUGE_AREA_X=str(plan['start_area'][0]),
                  BOSSRUSH_REFUGE_AREA_Y=str(plan['start_area'][1]),BOSSRUSH_REFUGE_SCENE=str(out/f'{key}.scene.f64.gz'),
                  BOSSRUSH_REFUGE_VIEW=str(out/f'{key}.view.bin.gz'))
+        env['BOSSRUSH_REFUGE_REGIONS']=str(out/f'{key}.regions.bin.gz')
         env.pop('BOSSRUSH_CAPTURE_PROBE_FRAMES',None)
         if args.scene_only:env.pop('BOSSRUSH_REFUGE_VIEW',None)
         folder=data/'bossrush/User';metadata=folder/f'{key}.capture.json'

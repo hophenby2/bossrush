@@ -23,8 +23,8 @@ def document(fragment,title,stylesheet):
     bridge='''<script>
 (()=>{const id=document.querySelector('main>div[id]').id,key='refuge-position:'+location.pathname;let state=null;
 try{state=JSON.parse(localStorage.getItem(key)||'null');}catch{}
-const p=new URLSearchParams(location.hash.slice(1));if(p.has('t'))state={kind:id,card:document.querySelector('[data-ui="card"]').value,frame:Math.max(0,Number(p.get('t'))||0),view:p.get('view')||'full',trail:p.get('trail')!=='0',speed:1,revision:Date.now()};
-window.openai={widgetState:state,setWidgetState:async({privateContent,modelContent})=>{const s=privateContent||modelContent;if(!s)return;try{localStorage.setItem(key,JSON.stringify(s));}catch{}const p=new URLSearchParams({t:s.frame,view:s.view,trail:s.trail?'1':'0'});history.replaceState(null,'','#'+p.toString());}};
+const p=new URLSearchParams(location.hash.slice(1));if(p.has('t'))state={...state,kind:id,card:document.querySelector('[data-ui="card"]').value,frame:Math.max(0,Number(p.get('t'))||0),view:p.get('view')||'full',trail:p.get('trail')!=='0',safety:p.get('safe')||state?.safety||'all',speed:state?.speed||1,revision:Date.now()};
+window.openai={widgetState:state,setWidgetState:async({privateContent,modelContent})=>{const s=privateContent||modelContent;if(!s)return;try{localStorage.setItem(key,JSON.stringify(s));}catch{}const p=new URLSearchParams({t:s.frame,view:s.view,trail:s.trail?'1':'0',safe:s.safety||'all'});history.replaceState(null,'','#'+p.toString());}};
 })();
 </script>'''
     pos=fragment.index('<script>');fragment=fragment[:pos]+bridge+fragment[pos:]

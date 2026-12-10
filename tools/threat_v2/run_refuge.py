@@ -26,10 +26,16 @@ def selected():
     return [r for r in rows if r.get('role') != 'road' and r['level'] != 31]
 
 
-def build(folder):
+def build(folder, kernel_source=None):
     library = folder / 'librefuge.dylib'
+    source = folder / 'refuge_kernel.cpp'
+    kernel_source=kernel_source or HERE/'refuge_kernel.cpp'
+    if source.exists():
+        assert source.read_bytes()==kernel_source.read_bytes(), '已有运行保存了另一版内核，请使用新运行目录'
+    else:
+        shutil.copy2(kernel_source, source)
     subprocess.run(['clang++', '-O3', '-std=c++17', '-ffp-contract=off', '-DREFUGE_LIBRARY',
-                    '-dynamiclib', str(HERE / 'refuge_kernel.cpp'), '-lz', '-o', str(library)], check=True)
+                    '-dynamiclib', str(source), '-lz', '-o', str(library)], check=True)
     return library
 
 
@@ -69,11 +75,15 @@ def final_batch_complete(folder,batch,fingerprint,seed,margin,start_area=None,ta
     return True
 
 
-def adopt_complete_run(source,destination,expected,fingerprint,seed,margin,start_area=None,target_policy=None):
+def adopt_complete_run(source,destination,expected,fingerprint,seed,margin,start_area=None,target_policy=None,start_areas=None):
     """纳入本版已完成的完整专项；逐文件保留原指纹和字节，不采用旧版固定站位归档。"""
     source=source.resolve();source_plan=source/'plan.json';plan=json.loads(source_plan.read_text())
     assert plan['fingerprint']==fingerprint and plan['seed_base']==seed and plan['position_margin']==margin
-    assert plan.get('start_area',[0,-176])==(start_area or [0,-176]),'不能混入另一条择位路线'
+    for spec in plan['cards']:
+        key=str(spec['key'])
+        actual=plan.get('start_areas',{}).get(key,plan.get('start_area',[0,-176]))
+        required=(start_areas or {}).get(key,start_area or [0,-176])
+        assert actual==required,'不能混入另一条择位路线'
     if target_policy is not None:assert plan.get('target_policy','nearest')==target_policy,'不能混用最近点和通道择位'
     proof={'source_run':str(source),'source_plan_sha256':hashlib.sha256(source_plan.read_bytes()).hexdigest(),
            'runner_sha256':plan['runner_sha256'],'cards':[]}
@@ -81,6 +91,7 @@ def adopt_complete_run(source,destination,expected,fingerprint,seed,margin,start
         key=spec['key'];assert key in expected,'专项含当前清单之外的条目'
         src=source/str(spec['level'])/'bossrush/User';dst=destination/str(spec['level'])/'bossrush/User'
         meta=json.loads((src/f'{key}.capture.json').read_text());result=json.loads((src/f'{key}.refuge.json').read_text())
+        assert result.get('setup_goal',[0,-176])==(start_areas or {}).get(str(key),start_area or [0,-176]),'专项实际初始择位不同'
         require_completed(meta)
         assert meta['spec']==expected[key] and meta['fingerprint']==fingerprint and meta['seed']==seed
         assert meta['feedback'] and not meta['observation_only'] and meta['live_geometry_encoding']=='float64'
@@ -126,6 +137,7 @@ def discover(folder, fingerprint, levels=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run-dir', required=True, type=Path)
+    parser.add_argument('--kernel-source',type=Path,help='可选的内核源码快照；保存并编译该文件，指纹仍按实际字节计算')
     parser.add_argument('--keys')
     parser.add_argument('--levels',help='仅运行指定作品的全部符卡和非符，如29,30,32,33')
     parser.add_argument('--probe-frames', type=int)
@@ -134,14 +146,23 @@ def main():
     parser.add_argument('--position-margin',type=float,default=1.,help='规划时同时检验八个站位偏移，实际碰撞框不变')
     parser.add_argument('--seed-base',type=int,default=20260916)
     parser.add_argument('--start-area',default='0,-208',help='从实际起点步行前往的粗粒度初始区域x,y；不修改出生点')
-    parser.add_argument('--target-policy',choices=['nearest','reserve'],default='reserve',help='同档寿命候选按最近距离或持久通道宽度择位')
+    parser.add_argument('--start-area-for',action='append',default=[],metavar='KEY:X,Y',help='为明确登记的单卡设置不同初始整位区域；需--batch-size 1，求解算法不按卡名分支')
+    parser.add_argument('--target-policy',choices=['nearest','reserve'],default='reserve',help='历史运行兼容字段；当前在线选择统一使用二维安全区综合代价')
     parser.add_argument('--batch-size',type=int,default=0,help='每个独立进程的条目上限；0表示每作品一个进程')
+    parser.add_argument('--record-view',action='store_true',help='在同一次闭环运行保存实际弹场与分级安全区，需--batch-size 1')
     parser.add_argument('--adopt-native-run',action='append',type=Path,help='纳入同版、同种子、完整结束且判定一致的专项观测；保留源文件哈希')
     parser.add_argument('--diagnostic',action='store_true',help='技术核验后执行全目录诊断，保留策略失败；不将其宣称为难度排序验收通过')
     parser.add_argument('--validation',type=Path,default=HERE/'refuge_validation.json')
     args = parser.parse_args()
+    assert not args.record_view or args.batch_size==1, '--record-view需要--batch-size 1'
     start_area=list(map(float,args.start_area.split(',')))
     assert len(start_area)==2 and -184<=start_area[0]<=184 and -208<=start_area[1]<=192
+    start_areas={}
+    for value in args.start_area_for:
+        key,xy=value.split(':');key=str(int(key));xy=list(map(float,xy.split(',')))
+        assert len(xy)==2 and -184<=xy[0]<=184 and -208<=xy[1]<=192 and key not in start_areas
+        start_areas[key]=xy
+    assert not start_areas or args.batch_size==1,'单卡初始区域需要--batch-size 1'
     os.environ['BOSSRUSH_REFUGE_AREA_X']=str(start_area[0]);os.environ['BOSSRUSH_REFUGE_AREA_Y']=str(start_area[1])
     os.environ['BOSSRUSH_REFUGE_TARGET_POLICY']=args.target_policy
     scope=sorted(set(map(int,args.levels.split(',')))) if args.levels else LEVELS
@@ -150,11 +171,11 @@ def main():
     os.environ['BOSSRUSH_MAC_HEADLESS']='0' if args.show_window else '1'
     assert 0<=args.position_margin<=4
     folder = args.run_dir.resolve(); folder.mkdir(parents=True, exist_ok=True)
-    library = build(folder)
+    library = build(folder,args.kernel_source)
     os.environ['BOSSRUSH_REFUGE_LIBRARY'] = str(library)
     os.environ['BOSSRUSH_REFUGE_MARGIN'] = str(args.position_margin)
     verify_app()
-    fingerprint = source_fingerprint() + ':' + hashlib.sha256((HERE / 'refuge_kernel.cpp').read_bytes()).hexdigest()
+    fingerprint = source_fingerprint() + ':' + hashlib.sha256((folder / 'refuge_kernel.cpp').read_bytes()).hexdigest()
     rows = selected()
     validation=None
     if args.keys:
@@ -176,7 +197,8 @@ def main():
         actual=discover(folder,fingerprint,sorted({r['level'] for r in rows}))
         rows=[r for r in actual if r['key'] in keys]
         assert {r['key'] for r in rows}==keys,'当前运行包缺少指定样例'
-    adopted=[adopt_complete_run(p,folder,{r['key']:r for r in rows},fingerprint,args.seed_base,args.position_margin,start_area,args.target_policy) for p in adopt_paths]
+    assert set(start_areas)<={str(r['key']) for r in rows},'初始区域条目不在运行清单中'
+    adopted=[adopt_complete_run(p,folder,{r['key']:r for r in rows},fingerprint,args.seed_base,args.position_margin,start_area,args.target_policy,start_areas) for p in adopt_paths]
     imported_keys=[c['key'] for run in adopted for c in run['cards']]
     assert len(imported_keys)==len(set(imported_keys)),'同一条目来自多个专项'
     by_level = {}
@@ -191,10 +213,12 @@ def main():
             batches.append({'id':batch_id,'level':level,'keys':keys[begin:begin+size],'base':str(base)})
     plan = {'fingerprint': fingerprint, 'method': 'refuge-online-4', 'cards': rows,'position_margin':args.position_margin,'seed_base':args.seed_base,
             'runner_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-            'batch_size':args.batch_size,'batches':batches,
+            'capture_runner_sha256':hashlib.sha256((HERE/'capture_complete.py').read_bytes()).hexdigest(),
+            'batch_size':args.batch_size,'batches':batches,'record_view':args.record_view,
             'excluded': 'role=road及文花帖', 'raw_capture_reused': bool(adopted),'adopted_runs':adopted,
             'headless':not args.show_window,
             'start_area':start_area,
+            'start_areas':start_areas,
             'target_policy':args.target_policy,
             'levels':sorted({r['level'] for r in rows}),
             'diagnostic':args.diagnostic,'validation':validation,
@@ -205,13 +229,18 @@ def main():
             assert previous[field]==plan[field],f'恢复运行的{field}不同，请使用新目录'
         assert previous.get('adopted_runs',[])==adopted,'恢复运行的专项来源不同'
         assert previous.get('start_area',[0,-176])==start_area,'恢复运行的初始择位不同'
+        assert previous.get('start_areas',{})==start_areas,'恢复运行的单卡初始择位不同'
         assert previous.get('target_policy','nearest')==args.target_policy,'恢复运行的择位策略不同'
         assert previous.get('diagnostic',False)==args.diagnostic,'恢复运行的诊断模式不同'
+        assert previous.get('record_view',False)==args.record_view,'恢复运行的弹场记录模式不同'
         attempts=previous.get('execution_attempts',[{'runner_sha256':previous['runner_sha256'],
                      'scheduled_batch_ids':[b['id'] for b in previous['batches']]}])
-    completed_batches=[b for b in batches if args.batch_size and final_batch_complete(folder,b,fingerprint,args.seed_base,args.position_margin,start_area,args.target_policy)]
+    completed_batches=[b for b in batches if args.batch_size and final_batch_complete(folder,b,fingerprint,args.seed_base,args.position_margin,start_areas.get(str(b['keys'][0]),start_area),args.target_policy)]
     completed_ids={b['id'] for b in completed_batches};scheduled=[b for b in batches if b['id'] not in completed_ids]
+    durations={r['key']:r['duration'] for r in rows}
+    scheduled.sort(key=lambda b:-sum(durations[k] for k in b['keys']))
     attempts.append({'runner_sha256':plan['runner_sha256'],'scheduled_batch_ids':[b['id'] for b in scheduled],
+                     'capture_runner_sha256':plan['capture_runner_sha256'],
                      'verified_completed_batch_ids':sorted(completed_ids),'workers':args.workers})
     plan['execution_attempts']=attempts
     plan['resumed_current_run']=bool(completed_batches)
@@ -219,7 +248,7 @@ def main():
     start = time.monotonic()
     stop=Event();checked=set()
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        jobs = {pool.submit(capture,b['level'],Path(b['base']),fingerprint,b['keys'],args.probe_frames,stop,args.seed_base):b
+        jobs = {pool.submit(capture,b['level'],Path(b['base']),fingerprint,b['keys'],args.probe_frames,stop,args.seed_base,args.record_view,start_areas.get(str(b['keys'][0]),start_area)):b
                 for b in scheduled}
         pending=set(jobs)
         try:

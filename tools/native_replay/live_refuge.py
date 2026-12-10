@@ -48,6 +48,7 @@ def main():
     p.add_argument('--initial-position',help='显式改设接管帧初始位置x,y；只设置一次，此后由原版执行方向键')
     p.add_argument('--control-first',type=int,help='从此原版计数器才接管输入；此前仍按录像播放，用于分开开卡收点整位')
     p.add_argument('--kernel-source',type=Path,help='明确记录源码指纹的求解器实验版本；默认正式内核')
+    p.add_argument('--regions',action='store_true',help='保存同一次运行的15/60/120帧二维安全区，供本地HTML读取')
     a=p.parse_args();a.out=a.out.resolve();a.out.mkdir(parents=True,exist_ok=False)
     initial_position=None
     if a.initial_position:
@@ -75,6 +76,8 @@ def main():
              NATIVE_CONTROL_STOP_ATTACK_END='1' if a.mode=='solver' else '0',
              BOSSRUSH_REFUGE_MARGIN='1',BOSSRUSH_REFUGE_TARGET_POLICY='reserve',BOSSRUSH_REFUGE_AREA_X='0',BOSSRUSH_REFUGE_AREA_Y='-208')
     os.environ.update({k:v for k,v in env.items() if k.startswith('BOSSRUSH_REFUGE_')})
+    if a.regions:os.environ['BOSSRUSH_REFUGE_REGIONS']=str(a.out/'safety-regions.bin.gz')
+    else:os.environ.pop('BOSSRUSH_REFUGE_REGIONS',None)
     env.pop('NATIVE_CONTROL_INITIAL_POSITION',None)
     if initial_position:env['NATIVE_CONTROL_INITIAL_POSITION']=a.initial_position
     args=[sys.executable,str(HERE/'run.py'),str(a.replay),'--game-dir',str(a.game_dir),'--run-dir',str(a.out/'native'),
