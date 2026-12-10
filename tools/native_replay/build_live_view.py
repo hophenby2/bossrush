@@ -50,14 +50,15 @@ def main():
                 if int(r['executed']) and int(r['actual_closure'])>=0 and int(r['cause_id'])>=0]
     times=np.array([e['t'] for e in events],dtype=int)
     peak=max(range(max(1,len(route)-119)),key=lambda t:int(np.sum((times>=t)&(times<t+120))))
-    names={'musou':(3300015,'「无双风神」'),'shintoku':(3300001,'「风神之神德」'),'nitori':(3300013,'荷取关底一非')}
+    names={'musou':(3300015,'「无双风神」'),'shintoku':(3300001,'「风神之神德」'),'nitori':(3300003,'荷取关底一非'),
+           'typhoon210':(3300013,'风神「二百十日」')}
     key,title=names[spec['key']]
     initial=result.get('initial_position')
     if initial:title+=' · 版边起步'
     textures={code:[v[0],v[1],v[3],v[2]] for code,v in assets(sorted(sprites)).items()}
     card=dict(key=key,name=title,route=route,events=events,peak={'start_frame':peak},bodies=bodies,sprites=textures,
               lasers=lasers,first=first,default_frame=peak if a.frame is None else a.frame,
-              kernel_sha256=result['kernel_sha256'],initial_position=initial,display_error=fit_error+compact_error+.02)
+              kernel_sha256=result['kernel_sha256'],initial_position=initial,source_label='原版闭环 · 原版计数器',display_error=fit_error+compact_error+.02)
     payload=base64.b64encode(gzip.compress(json.dumps({'cards':{str(key):card}},separators=(',',':'),ensure_ascii=False).encode(),mtime=0)).decode()
     source=Path(__file__).with_name('actual_route_view.template.html').read_text()
     revision=f'{result["kernel_sha256"][:8]}-{first}'

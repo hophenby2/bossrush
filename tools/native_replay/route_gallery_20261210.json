@@ -1,0 +1,442 @@
+{
+  "date": "2026-12-10",
+  "kind": "seven_card_closed_loop_gallery",
+  "kernel_sha256": "eac666c8d151d72ae61b3414611fb144280ffe4d9ba01604ca70e5c8fec5d6fd",
+  "expected": 7,
+  "completed": 7,
+  "host_frames": 33501,
+  "all_routes_valid": true,
+  "raw_archive": "/Users/happyelements/.codex/visualizations/2026/11/11/01a1c99c-6d33-73b0-a9fd-c28afe092d5a/refuge-seven-card-gallery-20261210/raw",
+  "raw_manifest_sha256": "e53d18d5b648e32a79e5028fa15c75fe0c7258f05d649c92bee24b34b6d87949",
+  "site_project_id": "appgprj_6b1a237e84f08191b18d0c036c1f5f99",
+  "site_url": "https://danmaku-refuge-replay-lab.heroicoats128.chatgpt.site",
+  "site_audience": "owner_private",
+  "site_source_commit": "314e98d1ce59ef0942df58ec9c21d1af216c57b5",
+  "site_version_id": "appgprj_6b1a237e84f08191b18d0c036c1f5f99~appgver_e085476721bc8191848fec9830754e0a",
+  "site_deployment_id": "appgdep_6b1a299aca40819184ac9f4d55b8eec4",
+  "site_deployment_status": "succeeded",
+  "rows": [
+    {
+      "key": 2900043,
+      "name": "灭罪「正直者之死」",
+      "host_frames": 4203,
+      "native_hit_frames": 0,
+      "geometry_hit_frames": 0,
+      "late_notices": 0,
+      "margin_violation_frames": 0,
+      "command_feedback_error_max": 0.0,
+      "score": 14.317125280604447,
+      "operation_peaks": {
+        "60": {
+          "window_frames": 60,
+          "window_seconds": 1.0,
+          "start_frame": 550,
+          "end_frame_exclusive": 610,
+          "start_seconds": 9.166666666666666,
+          "end_seconds_exclusive": 10.166666666666666,
+          "score": 28.208495023403007,
+          "weight_sum": 0.2820849502340301,
+          "necessary_operations": 2,
+          "necessary_operations_per_second": 2.0,
+          "mean_event_weight": 0.14104247511701504,
+          "encounter_indices": [
+            2,
+            3
+          ],
+          "maximum_count": 2,
+          "maximum_count_per_second": 2.0,
+          "maximum_count_start_frame": 550,
+          "maximum_count_end_frame_exclusive": 610
+        },
+        "120": {
+          "window_frames": 120,
+          "window_seconds": 2.0,
+          "start_frame": 1669,
+          "end_frame_exclusive": 1789,
+          "start_seconds": 27.816666666666666,
+          "end_seconds_exclusive": 29.816666666666666,
+          "score": 14.317125280604447,
+          "weight_sum": 0.28634250561208896,
+          "necessary_operations": 2,
+          "necessary_operations_per_second": 1.0,
+          "mean_event_weight": 0.14317125280604448,
+          "encounter_indices": [
+            12,
+            13
+          ],
+          "maximum_count": 2,
+          "maximum_count_per_second": 1.0,
+          "maximum_count_start_frame": 490,
+          "maximum_count_end_frame_exclusive": 610
+        }
+      },
+      "confirmed_switches": 32,
+      "geometry_route_valid": true
+    },
+    {
+      "key": 2900048,
+      "name": "永夜抄EX关底8非",
+      "host_frames": 3603,
+      "native_hit_frames": 0,
+      "geometry_hit_frames": 0,
+      "late_notices": 0,
+      "margin_violation_frames": 0,
+      "command_feedback_error_max": 0.0,
+      "score": 49.06880815594248,
+      "operation_peaks": {
+        "60": {
+          "window_frames": 60,
+          "window_seconds": 1.0,
+          "start_frame": 835,
+          "end_frame_exclusive": 895,
+          "start_seconds": 13.916666666666666,
+          "end_seconds_exclusive": 14.916666666666666,
+          "score": 96.0488765168992,
+          "weight_sum": 0.960488765168992,
+          "necessary_operations": 2,
+          "necessary_operations_per_second": 2.0,
+          "mean_event_weight": 0.480244382584496,
+          "encounter_indices": [
+            4,
+            5
+          ],
+          "maximum_count": 2,
+          "maximum_count_per_second": 2.0,
+          "maximum_count_start_frame": 835,
+          "maximum_count_end_frame_exclusive": 895
+        },
+        "120": {
+          "window_frames": 120,
+          "window_seconds": 2.0,
+          "start_frame": 738,
+          "end_frame_exclusive": 858,
+          "start_seconds": 12.3,
+          "end_seconds_exclusive": 14.3,
+          "score": 49.06880815594248,
+          "weight_sum": 0.9813761631188496,
+          "necessary_operations": 2,
+          "necessary_operations_per_second": 1.0,
+          "mean_event_weight": 0.4906880815594248,
+          "encounter_indices": [
+            3,
+            4
+          ],
+          "maximum_count": 3,
+          "maximum_count_per_second": 1.5,
+          "maximum_count_start_frame": 2218,
+          "maximum_count_end_frame_exclusive": 2338
+        }
+      },
+      "confirmed_switches": 24,
+      "geometry_route_valid": true
+    },
+    {
+      "key": 3000005,
+      "name": "「红色幻想乡」（Lunatic）",
+      "host_frames": 8403,
+      "native_hit_frames": 0,
+      "geometry_hit_frames": 0,
+      "late_notices": 0,
+      "margin_violation_frames": 0,
+      "command_feedback_error_max": 0.0,
+      "score": 94.90865701153228,
+      "operation_peaks": {
+        "60": {
+          "window_frames": 60,
+          "window_seconds": 1.0,
+          "start_frame": 7585,
+          "end_frame_exclusive": 7645,
+          "start_seconds": 126.41666666666667,
+          "end_seconds_exclusive": 127.41666666666667,
+          "score": 189.81731402306457,
+          "weight_sum": 1.8981731402306457,
+          "necessary_operations": 1,
+          "necessary_operations_per_second": 1.0,
+          "mean_event_weight": 1.8981731402306457,
+          "encounter_indices": [
+            62
+          ],
+          "maximum_count": 3,
+          "maximum_count_per_second": 3.0,
+          "maximum_count_start_frame": 3843,
+          "maximum_count_end_frame_exclusive": 3903
+        },
+        "120": {
+          "window_frames": 120,
+          "window_seconds": 2.0,
+          "start_frame": 7525,
+          "end_frame_exclusive": 7645,
+          "start_seconds": 125.41666666666667,
+          "end_seconds_exclusive": 127.41666666666667,
+          "score": 94.90865701153228,
+          "weight_sum": 1.8981731402306457,
+          "necessary_operations": 1,
+          "necessary_operations_per_second": 0.5,
+          "mean_event_weight": 1.8981731402306457,
+          "encounter_indices": [
+            62
+          ],
+          "maximum_count": 5,
+          "maximum_count_per_second": 2.5,
+          "maximum_count_start_frame": 3783,
+          "maximum_count_end_frame_exclusive": 3903
+        }
+      },
+      "confirmed_switches": 64,
+      "geometry_route_valid": true
+    },
+    {
+      "key": 3300001,
+      "name": "「风神之神德」",
+      "host_frames": 9003,
+      "native_hit_frames": 0,
+      "geometry_hit_frames": 0,
+      "late_notices": 0,
+      "margin_violation_frames": 0,
+      "command_feedback_error_max": 0.0,
+      "score": 57.627629047066364,
+      "operation_peaks": {
+        "60": {
+          "window_frames": 60,
+          "window_seconds": 1.0,
+          "start_frame": 6397,
+          "end_frame_exclusive": 6457,
+          "start_seconds": 106.61666666666666,
+          "end_seconds_exclusive": 107.61666666666666,
+          "score": 64.28402894312184,
+          "weight_sum": 0.6428402894312184,
+          "necessary_operations": 2,
+          "necessary_operations_per_second": 2.0,
+          "mean_event_weight": 0.3214201447156092,
+          "encounter_indices": [
+            51,
+            52
+          ],
+          "maximum_count": 2,
+          "maximum_count_per_second": 2.0,
+          "maximum_count_start_frame": 802,
+          "maximum_count_end_frame_exclusive": 862
+        },
+        "120": {
+          "window_frames": 120,
+          "window_seconds": 2.0,
+          "start_frame": 6337,
+          "end_frame_exclusive": 6457,
+          "start_seconds": 105.61666666666666,
+          "end_seconds_exclusive": 107.61666666666666,
+          "score": 57.627629047066364,
+          "weight_sum": 1.1525525809413273,
+          "necessary_operations": 3,
+          "necessary_operations_per_second": 1.5,
+          "mean_event_weight": 0.3841841936471091,
+          "encounter_indices": [
+            50,
+            51,
+            52
+          ],
+          "maximum_count": 3,
+          "maximum_count_per_second": 1.5,
+          "maximum_count_start_frame": 1492,
+          "maximum_count_end_frame_exclusive": 1612
+        }
+      },
+      "confirmed_switches": 79,
+      "geometry_route_valid": true
+    },
+    {
+      "key": 3300003,
+      "name": "风神录3关底1非",
+      "host_frames": 3603,
+      "native_hit_frames": 0,
+      "geometry_hit_frames": 0,
+      "late_notices": 0,
+      "margin_violation_frames": 0,
+      "command_feedback_error_max": 0.0,
+      "score": 32.85782190005154,
+      "operation_peaks": {
+        "60": {
+          "window_frames": 60,
+          "window_seconds": 1.0,
+          "start_frame": 1765,
+          "end_frame_exclusive": 1825,
+          "start_seconds": 29.416666666666668,
+          "end_seconds_exclusive": 30.416666666666668,
+          "score": 60.536126531881706,
+          "weight_sum": 0.6053612653188171,
+          "necessary_operations": 2,
+          "necessary_operations_per_second": 2.0,
+          "mean_event_weight": 0.30268063265940853,
+          "encounter_indices": [
+            19,
+            20
+          ],
+          "maximum_count": 2,
+          "maximum_count_per_second": 2.0,
+          "maximum_count_start_frame": 499,
+          "maximum_count_end_frame_exclusive": 559
+        },
+        "120": {
+          "window_frames": 120,
+          "window_seconds": 2.0,
+          "start_frame": 1812,
+          "end_frame_exclusive": 1932,
+          "start_seconds": 30.2,
+          "end_seconds_exclusive": 32.2,
+          "score": 32.85782190005154,
+          "weight_sum": 0.6571564380010307,
+          "necessary_operations": 3,
+          "necessary_operations_per_second": 1.5,
+          "mean_event_weight": 0.2190521460003436,
+          "encounter_indices": [
+            19,
+            20,
+            21
+          ],
+          "maximum_count": 3,
+          "maximum_count_per_second": 1.5,
+          "maximum_count_start_frame": 499,
+          "maximum_count_end_frame_exclusive": 619
+        }
+      },
+      "confirmed_switches": 37,
+      "geometry_route_valid": true
+    },
+    {
+      "key": 3300013,
+      "name": "风神「二百十日」",
+      "host_frames": 3603,
+      "native_hit_frames": 0,
+      "geometry_hit_frames": 0,
+      "late_notices": 0,
+      "margin_violation_frames": 0,
+      "command_feedback_error_max": 0.0,
+      "score": 45.703990121534446,
+      "operation_peaks": {
+        "60": {
+          "window_frames": 60,
+          "window_seconds": 1.0,
+          "start_frame": 388,
+          "end_frame_exclusive": 448,
+          "start_seconds": 6.466666666666667,
+          "end_seconds_exclusive": 7.466666666666667,
+          "score": 84.67474983907516,
+          "weight_sum": 0.8467474983907516,
+          "necessary_operations": 1,
+          "necessary_operations_per_second": 1.0,
+          "mean_event_weight": 0.8467474983907516,
+          "encounter_indices": [
+            1
+          ],
+          "maximum_count": 4,
+          "maximum_count_per_second": 4.0,
+          "maximum_count_start_frame": 1813,
+          "maximum_count_end_frame_exclusive": 1873
+        },
+        "120": {
+          "window_frames": 120,
+          "window_seconds": 2.0,
+          "start_frame": 421,
+          "end_frame_exclusive": 541,
+          "start_seconds": 7.016666666666667,
+          "end_seconds_exclusive": 9.016666666666667,
+          "score": 45.703990121534446,
+          "weight_sum": 0.914079802430689,
+          "necessary_operations": 4,
+          "necessary_operations_per_second": 2.0,
+          "mean_event_weight": 0.22851995060767225,
+          "encounter_indices": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "maximum_count": 5,
+          "maximum_count_per_second": 2.5,
+          "maximum_count_start_frame": 1753,
+          "maximum_count_end_frame_exclusive": 1873
+        }
+      },
+      "confirmed_switches": 38,
+      "geometry_route_valid": true
+    },
+    {
+      "key": 3300015,
+      "name": "「无双风神」",
+      "host_frames": 1083,
+      "native_hit_frames": 0,
+      "geometry_hit_frames": 0,
+      "late_notices": 0,
+      "margin_violation_frames": 0,
+      "command_feedback_error_max": 0.0,
+      "score": 103.8264369584236,
+      "operation_peaks": {
+        "60": {
+          "window_frames": 60,
+          "window_seconds": 1.0,
+          "start_frame": 970,
+          "end_frame_exclusive": 1030,
+          "start_seconds": 16.166666666666668,
+          "end_seconds_exclusive": 17.166666666666668,
+          "score": 105.34167296259662,
+          "weight_sum": 1.0534167296259662,
+          "necessary_operations": 1,
+          "necessary_operations_per_second": 1.0,
+          "mean_event_weight": 1.0534167296259662,
+          "encounter_indices": [
+            11
+          ],
+          "maximum_count": 3,
+          "maximum_count_per_second": 3.0,
+          "maximum_count_start_frame": 696,
+          "maximum_count_end_frame_exclusive": 756
+        },
+        "120": {
+          "window_frames": 120,
+          "window_seconds": 2.0,
+          "start_frame": 910,
+          "end_frame_exclusive": 1030,
+          "start_seconds": 15.166666666666666,
+          "end_seconds_exclusive": 17.166666666666668,
+          "score": 103.8264369584236,
+          "weight_sum": 2.076528739168472,
+          "necessary_operations": 3,
+          "necessary_operations_per_second": 1.5,
+          "mean_event_weight": 0.6921762463894906,
+          "encounter_indices": [
+            9,
+            10,
+            11
+          ],
+          "maximum_count": 3,
+          "maximum_count_per_second": 1.5,
+          "maximum_count_start_frame": 611,
+          "maximum_count_end_frame_exclusive": 731
+        }
+      },
+      "confirmed_switches": 12,
+      "geometry_route_valid": true
+    }
+  ],
+  "source_fingerprint": "bd5b732e38cf96378bae622d4715ca712f909109a63c82e478fd94f81a11f87b:eac666c8d151d72ae61b3414611fb144280ffe4d9ba01604ca70e5c8fec5d6fd",
+  "native_completed_comparisons": 3,
+  "interactive_pages": 10,
+  "browser_checks": {
+    "seven_primary_pages": "loaded and advanced by one frame",
+    "local_view": true,
+    "url_frame_restore": true,
+    "narrow_360_no_horizontal_overflow": true
+  },
+  "diagnostic": {
+    "native_typhoon_selected_window": {
+      "frames": 1239,
+      "attack_finished": false,
+      "remaining_life": 61,
+      "included_as_completed_attack": false
+    }
+  },
+  "storage": {
+    "cloud": "站点私有Git版本保存独立HTML、压缩展示数据和SHA-256清单",
+    "local": "完整原始观测、位置、指令和源码快照归档；同卷APFS写时复制，独立文件身份",
+    "ui": "浏览器只保存查看帧与视角，URL可恢复相同视图"
+  }
+}

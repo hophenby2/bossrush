@@ -70,6 +70,17 @@
    if(b.role===2){if(b.a<1||b.b<1)continue;ctx.strokeStyle=theme.muted;ctx.lineWidth=1;ctx.beginPath();ctx.arc(...pos,Math.max(3,b.a*scale),0,2*Math.PI);ctx.stroke();ctx.fillStyle=theme.muted;ctx.textAlign='center';ctx.fillText('Boss',pos[0],pos[1]-b.b*scale-9);continue;}
    if(b.role!==0)continue;bulletCount++;const key=card.key===3000005?(b.a>10?'large':'small')+':'+b.color:String(b.color),sp=sprites[card.key+':'+key];if(!sp)throw Error('原贴图缺失 '+key);ctx.globalAlpha=b.active&&frame>=b.activeFrom?1:.28;ctx.save();ctx.translate(...pos);if(sp.rotate&&Math.hypot(q[2],q[3])>.00001)ctx.rotate(Math.atan2(-q[3],q[2])+Math.PI/2);ctx.drawImage(sp.image,-sp.w*scale/2,-sp.h*scale/2,sp.w*scale,sp.h*scale);ctx.restore();}
   ctx.globalAlpha=1;
+  for(const b of card.lasers_mac||[]){
+   const ss=b[7],start=ss[0][0],end=ss.at(-1)[ss.at(-1).length===24?2:1];if(frame<start||frame>end)continue;
+   let s=ss[0];for(const v of ss){if(v[0]>frame)break;s=v;}
+   const curve=s.length===24,h=curve?3:2,t0=s[0],t1=s[curve?2:1],u=t1===t0?0:(frame-t0)/(t1-t0),v=[];
+   for(let k=0;k<7;k++){const a=s[h+k],z=s[h+(curve?14:7)+k];let value=a+(z-a)*u;
+    if(curve){const m=(s[1]-t0)/(t1-t0);value+=(s[h+7+k]-a-(z-a)*m)/(m*(m-1))*u*(u-1);}v.push(value);}
+   const [x,y,angle,a,middle,tail,width]=v,len=a+middle+tail,rad=angle*Math.PI/180;
+   const sp=sprites[card.key+':laser:'+b[3]];if(!sp)throw Error('原激光贴图缺失 '+b[3]);
+   if(len>0&&width>0){ctx.save();ctx.translate(...xy(x+Math.cos(rad)*len/2,y+Math.sin(rad)*len/2));ctx.rotate(-rad+Math.PI/2);ctx.globalAlpha=b[4]?1:.28;ctx.drawImage(sp.image,-width*scale/2,-len*scale/2,width*scale,len*scale);ctx.restore();}
+  }
+  ctx.globalAlpha=1;
   for(const [active,segments] of card.lasers||[]){
    let seg=null;for(const a of segments){if(a[0]>frame)break;seg=a;}
    if(!seg)continue;const curve=seg.length===24,h=curve?3:2,t0=seg[0],t1=seg[curve?2:1];if(frame>t1)continue;
@@ -82,7 +93,7 @@
   if(showTrail)path(0,route.length-1,theme.muted,1,.48);path(Math.max(0,frame-180),frame,theme.path,2.5,1);
   for(const event of card.events){if(event.t>frame||(!showTrail&&event.t<frame-180))continue;const point=xy(...route[event.t]);ctx.strokeStyle=theme.event;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(point[0]-3,point[1]);ctx.lineTo(point[0]+3,point[1]);ctx.moveTo(point[0],point[1]-3);ctx.lineTo(point[0],point[1]+3);ctx.stroke();}
   const pp=xy(...p);ctx.strokeStyle=theme.bg;ctx.lineWidth=4;ctx.beginPath();ctx.arc(...pp,6,0,2*Math.PI);ctx.stroke();ctx.strokeStyle=theme.path;ctx.lineWidth=2;ctx.beginPath();ctx.arc(...pp,6,0,2*Math.PI);ctx.stroke();ctx.fillStyle=theme.fg;ctx.beginPath();ctx.arc(...pp,2,0,2*Math.PI);ctx.fill();ctx.restore();
-  const previous=card.events.filter(e=>e.t<=frame).at(-1);$('detail').textContent=(previous?'最近必要操作：T'+previous.t+'（'+(previous.t/60).toFixed(2)+'秒）':'尚未发生必要操作')+'　· 当前视野内子弹 '+bulletCount+' 颗 · 原版计数器 '+(card.first+frame)+(card.initial_position?' · 初始位置 ('+card.initial_position.join(', ')+')':'');
+  const previous=card.events.filter(e=>e.t<=frame).at(-1);$('detail').textContent=(previous?'最近必要操作：T'+previous.t+'（'+(previous.t/60).toFixed(2)+'秒）':'尚未发生必要操作')+'　· 当前视野内子弹 '+bulletCount+' 颗 · '+(card.source_label||'原版计数器')+' '+(card.first+frame)+(card.initial_position?' · 初始位置 ('+card.initial_position.join(', ')+')':'');
  }
  function stop(){playing=false;last=0;remainder=0;}
  function seek(n){stop();frame=Math.max(0,Math.min(cards[cardKey].route.length-1,Math.round(n)));draw();save();}
