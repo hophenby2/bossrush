@@ -31,9 +31,9 @@ def canonical_rows(raw, game, identities, tick):
         identities.setdefault(identity, len(identities) + 1)
         row[1] = identities[identity]
     rows[rows[:, 3] == 3, 3] = 11  # 原版光柱已经记录为中心与半长半宽。
-    rows[:, 6:8] += 1.25 if game == 6 else 1.
-    rows[:, 17] = 0  # 原始sprite/速度元数据不是宿主几何的特殊判定标志。
-    rows[(rows[:, 3] == 2) & (rows[:, 8] == 0), 17] = 4
+    rows[rows[:,12]<=2, 6:8] += 1.25 if game == 6 else 1.
+    rows[rows[:,12]!=4, 17] = 0  # 自机弹保留当帧低速状态；攻击元数据不是特殊判定标志。
+    rows[(rows[:, 3] == 2) & (rows[:, 8] == 0) & (rows[:,12]<=2), 17] = 4
     return np.ascontiguousarray(rows, dtype='f8')
 
 

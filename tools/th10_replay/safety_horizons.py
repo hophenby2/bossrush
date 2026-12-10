@@ -84,11 +84,13 @@ def contact(rows, point, extra=0.):
     dx, dy = point[0] - rows[:, 4], point[1] - rows[:, 5]
     angle = np.deg2rad(rows[:, 8]); c, s = np.cos(angle), np.sin(angle)
     along = dx * c + dy * s; across = -dx * s + dy * c
-    return ((rows[:, 11] > .5) & (np.abs(along) <= rows[:, 6] + 1 + extra) &
+    return ((rows[:, 11] > .5) & (rows[:,12]<=2) & (np.abs(along) <= rows[:, 6] + 1 + extra) &
             (np.abs(across) <= rows[:, 7] + 1 + extra))
 
 
 def clearance(rows, point):
+    rows=rows[(rows[:,11]>.5)&(rows[:,12]<=2)]
+    if not len(rows):return np.array([],dtype='f8')
     dx,dy=point[0]-rows[:,4],point[1]-rows[:,5]
     a=np.deg2rad(rows[:,8]);c,s=np.cos(a),np.sin(a)
     x=np.abs(dx*c+dy*s)-rows[:,6]-1

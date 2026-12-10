@@ -1,0 +1,235 @@
+{
+  "date": "2026-12-10",
+  "scope": "TH10原版闭环选段，实际按键执行；不发布难度排名",
+  "acceleration_assumed": 0,
+  "future_trajectory_input": false,
+  "cases": [
+    {
+      "case": {
+        "key": "musou",
+        "game": 10,
+        "scene": "/tmp/native-replays-20261209/th10-three-routes-v4",
+        "reference": "/private/tmp/native-replays-20261209/th10",
+        "stage": 4,
+        "first": 12211,
+        "last": 13351
+      },
+      "frames": 1081,
+      "kernel_sha256": "94d37d8211a0cddd6b14761c35905c99db3a5d506077ef6ac70cd8c3a32519a1",
+      "replay_sha256": "5dcfc579f5706267edeba1a49f4997a9fe27d71d31882401b5e392a7b897ee64",
+      "maximum_input_feedback_error": 5.684341886080802e-14,
+      "attack_finished": true,
+      "termination": {
+        "termination": "observed_attack_ended",
+        "stage": 4,
+        "last_control_counter": 13291,
+        "next_spell": 52,
+        "observed_target_life": 2300
+      },
+      "native_dead_frames": 0,
+      "native_input_mismatches": 0,
+      "movement": {
+        "frames": 1081,
+        "x_range": [
+          -89.28,
+          179.76
+        ],
+        "y_range": [
+          -208.0,
+          -169.95
+        ],
+        "stationary_fraction": 0.8666666666666667,
+        "distance": 376.9830056399089,
+        "longest_continuous_travel": 87.5
+      },
+      "constraints": {
+        "collision_frames": 0,
+        "margin_violation_frames": 0,
+        "late_notices": 0,
+        "illegal_motion_frames": 0
+      },
+      "edge_160_frames": 229,
+      "maximum_x_frame": 855,
+      "source_run": "/tmp/refuge-checked-final-musou-20261210"
+    },
+    {
+      "case": {
+        "key": "shintoku",
+        "game": 10,
+        "scene": "/tmp/native-replays-20261209/th10-shintoku-v5",
+        "reference": "/private/tmp/native-replays-20261209/th10",
+        "stage": 6,
+        "first": 14243,
+        "last": 17578
+      },
+      "frames": 2667,
+      "kernel_sha256": "94d37d8211a0cddd6b14761c35905c99db3a5d506077ef6ac70cd8c3a32519a1",
+      "replay_sha256": "5dcfc579f5706267edeba1a49f4997a9fe27d71d31882401b5e392a7b897ee64",
+      "maximum_input_feedback_error": 5.684341886080802e-14,
+      "attack_finished": true,
+      "termination": {
+        "termination": "observed_target_defeated",
+        "stage": 6,
+        "last_control_counter": 16909,
+        "next_spell": 96,
+        "observed_target_life": 0
+      },
+      "native_dead_frames": 0,
+      "native_input_mismatches": 0,
+      "movement": {
+        "frames": 2667,
+        "x_range": [
+          -48.37,
+          42.86
+        ],
+        "y_range": [
+          -208.0,
+          -186.24
+        ],
+        "stationary_fraction": 0.9088522130532634,
+        "distance": 616.5639611265932,
+        "longest_continuous_travel": 75.87264528337901
+      },
+      "constraints": {
+        "collision_frames": 0,
+        "margin_violation_frames": 0,
+        "late_notices": 0,
+        "illegal_motion_frames": 0
+      },
+      "edge_160_frames": 0,
+      "maximum_x_frame": 2365,
+      "source_run": "/tmp/refuge-checked-final-shintoku-20261210"
+    },
+    {
+      "case": {
+        "key": "nitori",
+        "game": 10,
+        "scene": "/tmp/native-replays-20261209/th10-three-routes-v4",
+        "reference": "/private/tmp/native-replays-20261209/th10",
+        "stage": 3,
+        "first": 8283,
+        "last": 8820
+      },
+      "frames": 471,
+      "kernel_sha256": "94d37d8211a0cddd6b14761c35905c99db3a5d506077ef6ac70cd8c3a32519a1",
+      "replay_sha256": "5dcfc579f5706267edeba1a49f4997a9fe27d71d31882401b5e392a7b897ee64",
+      "maximum_input_feedback_error": 3.552713678800501e-15,
+      "attack_finished": true,
+      "termination": {
+        "termination": "observed_attack_ended",
+        "stage": 3,
+        "last_control_counter": 8753,
+        "next_spell": 33,
+        "observed_target_life": 2300
+      },
+      "native_dead_frames": 0,
+      "native_input_mismatches": 0,
+      "movement": {
+        "frames": 471,
+        "x_range": [
+          -14.54,
+          22.87
+        ],
+        "y_range": [
+          -208.0,
+          -208.0
+        ],
+        "stationary_fraction": 0.9085106382978724,
+        "distance": 85.41,
+        "longest_continuous_travel": 30.0
+      },
+      "constraints": {
+        "collision_frames": 0,
+        "margin_violation_frames": 0,
+        "late_notices": 0,
+        "illegal_motion_frames": 0
+      },
+      "edge_160_frames": 0,
+      "maximum_x_frame": 150,
+      "source_run": "/tmp/refuge-checked-final-nitori-20261210"
+    }
+  ],
+  "god_original_defeat_counter": 16799,
+  "god_solver_defeat_counter": 16910,
+  "god_hp_samples": {
+    "14243": 8095,
+    "14700": 6687,
+    "15300": 4579,
+    "15900": 2710,
+    "16500": 1010,
+    "16910": 0
+  },
+  "tests": {
+    "policy_python": 46,
+    "alignment_python": 9,
+    "score_python": 22,
+    "region_cpp": "passed"
+  },
+  "mac_physical_regression": [
+    {
+      "key": 2900043,
+      "frames": 4203,
+      "collision_frames": 0,
+      "margin_violation_frames": 0,
+      "late_notices": 0,
+      "illegal_motion_frames": 0,
+      "complete": true
+    },
+    {
+      "key": 2900048,
+      "frames": 3603,
+      "collision_frames": 0,
+      "margin_violation_frames": 0,
+      "late_notices": 0,
+      "illegal_motion_frames": 0,
+      "complete": true
+    },
+    {
+      "key": 3000005,
+      "frames": 8403,
+      "collision_frames": 0,
+      "margin_violation_frames": 0,
+      "late_notices": 0,
+      "illegal_motion_frames": 0,
+      "complete": true
+    },
+    {
+      "key": 3300001,
+      "frames": 9003,
+      "collision_frames": 0,
+      "margin_violation_frames": 0,
+      "late_notices": 0,
+      "illegal_motion_frames": 0,
+      "complete": true
+    },
+    {
+      "key": 3300003,
+      "frames": 3603,
+      "collision_frames": 0,
+      "margin_violation_frames": 0,
+      "late_notices": 0,
+      "illegal_motion_frames": 0,
+      "complete": true
+    },
+    {
+      "key": 3300013,
+      "frames": 3603,
+      "collision_frames": 0,
+      "margin_violation_frames": 0,
+      "late_notices": 0,
+      "illegal_motion_frames": 0,
+      "complete": true
+    },
+    {
+      "key": 3300015,
+      "frames": 1083,
+      "collision_frames": 0,
+      "margin_violation_frames": 0,
+      "late_notices": 0,
+      "illegal_motion_frames": 0,
+      "complete": true
+    }
+  ],
+  "mac_regression_note": "同步方向支持不适用于同帧多判定时刻混采，Mac默认关闭；原版输出目标观测尚未接入Mac。",
+  "archive": "/Users/happyelements/.codex/visualizations/2026/11/11/01a1c99c-6d33-73b0-a9fd-c28afe092d5a/refuge-replay-feedback-20261210/verified"
+}

@@ -24,7 +24,13 @@ namespace refuge {
 constexpr double pi=3.14159265358979323846;
 struct Row {double v[20];};
 struct Point {double x,y;};
-struct Moving {Row row;double vx=0,vy=0,vr=0;};
+struct Moving {Row row;double vx=0,vy=0,vr=0,uncertaintyX=0,uncertaintyY=0;};
+Point observedLateralSpread(Point velocity,const std::deque<std::pair<int,Point>>&samples){
+ double speed=std::hypot(velocity.x,velocity.y),largest=0;
+ Point normal=speed>0?Point{-velocity.y/speed,velocity.x/speed}:Point{0,0};
+ for(const auto&s:samples)largest=std::max(largest,std::abs(s.second.x*normal.x+s.second.y*normal.y));
+ return {normal.x*largest,normal.y*largest};
+}
 Moving observedMotion(const Row&r,const Row*previous,double dt){
  Moving m{r};
  if(previous&&dt>0){
@@ -43,6 +49,7 @@ Row extrapolateObserved(const Moving&m,int k){
  if(r.v[3]==4){r.v[6]+=dx;r.v[7]+=dy;}
  if(r.v[3]==6||r.v[3]==9){r.v[18]+=dx;r.v[19]+=dy;}
  if(r.v[3]==13){r.v[18]+=dx/48;r.v[19]+=dy/48;}
+ if(r.v[3]<=2&&r.v[12]==0){r.v[18]=m.uncertaintyX*k;r.v[19]=m.uncertaintyY*k;}
  return r;
 }
 // 与已观测原版录像及移植版 official player 数据核对的运动约束。
@@ -56,9 +63,10 @@ struct PlayerMotion {
   if(l==32)slow=1.6;
  }
  Point step(Point p,int dx,int dy,bool focus=true)const{
-  double speed=(focus?slow:fast)*(dx&&dy?std::sqrt(.5):1)*rate;
+  double speed=(focus?slow:fast)*(dx&&dy?std::sqrt(.5):1);
   double vx=dx*speed,vy=dy*speed;
-  if(level==33){vx=std::trunc(vx*100)/100;vy=std::trunc(vy*100)/100;}
+  if(level==33){vx=std::trunc(std::trunc(vx*100)*rate)/100;vy=std::trunc(std::trunc(vy*100)*rate)/100;}
+  else{vx*=rate;vy*=rate;}
   Point q{std::clamp(p.x+vx,-184.,184.),std::clamp(p.y+vy,-208.,top)};
   if(level==29||level==30||level==32){
    // 原版 6/7/8 存储左上原点的 float 坐标；不能按 double 无限累积精度。
@@ -266,6 +274,7 @@ struct Frame {
  std::unordered_map<int,std::vector<Shape>> masks;
  std::unordered_map<int,Row> volumeContexts;
  mutable std::vector<unsigned> roomSeen;mutable unsigned roomEpoch=0;
+ bool preferenceFromPrediction=false;
  int cellx(double x)const{return std::clamp(int(std::floor((x+192)/CELL)),0,NX-1);}
  int celly(double y)const{return std::clamp(int(std::floor((y+224)/CELL)),0,NY-1);}
  void add(const Row& r,int level){
@@ -275,9 +284,11 @@ struct Frame {
   if(r.v[11]!=1||r.v[12]>=3)return;
   if(level==29&&r.v[12]==2&&r.v[9]==6)return; // TH08 NONTJT只可受弹，没有体术。
   Shape s(r);
-  if(s.x1< -224||s.x0>224||s.y1< -256||s.y0>256)return;
+  double ex=preferenceFromPrediction&&s.type<=2&&r.v[12]==0?std::abs(r.v[18]):0;
+  double ey=preferenceFromPrediction&&s.type<=2&&r.v[12]==0?std::abs(r.v[19]):0;
+  if(s.x1+ex< -224||s.x0-ex>224||s.y1+ey< -256||s.y0-ey>256)return;
   int i=int(shapes.size());shapes.push_back(s);
-  for(int y=celly(s.y0);y<=celly(s.y1);++y)for(int x=cellx(s.x0);x<=cellx(s.x1);++x)cells[y*NX+x].push_back(i);
+  for(int y=celly(s.y0-ey);y<=celly(s.y1+ey);++y)for(int x=cellx(s.x0-ex);x<=cellx(s.x1+ex);++x)cells[y*NX+x].push_back(i);
  }
  bool masked(int id,double x,double y)const{
   auto m=masks.find(id);if(m==masks.end())return false;
@@ -345,11 +356,21 @@ struct Frame {
     // 足够覆盖九个偏移中心的轴对齐矩形，其并集恰为这个扩展矩形。
     // 原版普通弹的常用路径只需一次求交；小于偏移间隔或旋转形状仍逐个求交。
     bool axis=(s.type==2&&r[17]==4)||((s.type==2||s.type==11)&&std::abs(s.si)<1e-12);
-    if(axis&&r[6]>=margin*.5&&r[7]>=margin*.5){
+    bool uncertain=preferenceFromPrediction&&s.type<=2&&r[12]==0&&std::hypot(r[18],r[19])>0;
+    if((axis||uncertain)&&r[6]>=margin*.5&&(s.type==0?r[6]:r[7])>=margin*.5){
      double lo=-1e99,hi=1e99;
      auto slab=[&](double q,double d,double a){if(std::abs(d)<1e-12){if(std::abs(q)>a)lo=1,hi=0;return;}
       double u=(-a-q)/d,v=(a-q)/d;if(u>v)std::swap(u,v);lo=std::max(lo,u);hi=std::min(hi,v);};
-     slab(p.x-r[4],direction.x,r[6]+margin);slab(p.y-r[5],direction.y,r[7]+margin);consume(lo,hi);continue;
+     double ex=uncertain?r[18]:0,ey=uncertain?r[19]:0;
+     double x=p.x-r[4],y=p.y-r[5],u=direction.x,v=direction.y;
+     double guard=margin;
+     if(!axis){double a=x*s.co+y*s.si,b=-x*s.si+y*s.co,du=u*s.co+v*s.si,dv=-u*s.si+v*s.co;
+      double dx=ex*s.co+ey*s.si,dy=-ex*s.si+ey*s.co;x=a;y=b;u=du;v=dv;ex=dx;ey=dy;guard*=std::abs(s.co)+std::abs(s.si);}
+     double a=r[6]+guard,b=(s.type==0?r[6]:r[7])+guard;
+     // 矩形与对称速度线段的Minkowski和：第三条法向约束保留平行通道。
+     slab(x,u,a+std::abs(ex));slab(y,v,b+std::abs(ey));
+     if(uncertain)slab(x*ey-y*ex,u*ey-v*ex,std::abs(ey)*a+std::abs(ex)*b);
+     consume(lo,hi);continue;
     }
     for(int oy=-1;oy<=1;++oy)for(int ox=-1;ox<=1;++ox){
      if(margin<=0&&(ox||oy))continue;
@@ -431,6 +452,7 @@ struct Capture {
  std::vector<Row> rows;std::vector<size_t> starts;
  std::vector<std::vector<Row>> barriers;
  mutable std::map<int,Frame> cache;int level;int immune=0;double margin=0;
+ bool preferenceFromPrediction=false;
  Capture(int l):level(l){}
  Capture(const std::string& path,int l):level(l){
   gzFile f=gzopen(path.c_str(),"rb");if(!f)throw std::runtime_error("无法读取 "+path);
@@ -446,7 +468,7 @@ struct Capture {
  const Frame& frame(int t)const{
   auto it=cache.find(t);if(it!=cache.end())return it->second;
   if(cache.size()>420){auto p=cache.begin();if(p->first<t-200)cache.erase(p);else cache.erase(std::prev(cache.end()));}
-  auto &f=cache[t];for(size_t i=starts[t];i<starts[t+1];++i)f.add(rows[i],level);
+  auto &f=cache[t];f.preferenceFromPrediction=preferenceFromPrediction;for(size_t i=starts[t];i<starts[t+1];++i)f.add(rows[i],level);
   if(t<int(barriers.size()))for(const auto&r:barriers[t])f.add(r,level);
   return f;
  }
@@ -701,8 +723,38 @@ struct Driver {
  struct StreamMemory {double ux,uy,offset,a,b,span;int type,last;};std::vector<StreamMemory> stableStreams;
  std::unordered_map<int,Ring> knownRings;std::vector<Ring> rings,ringSamples;
  Point position{0,-176};std::vector<Row> observed;std::unordered_map<int64_t,Motion> history;
+ std::unordered_map<int64_t,std::deque<std::pair<int,Point>>> velocityObservations;
  Point setupGoal{0,-176};bool setupComplete=false,setupAbandoned=false;int setupFrames=0;
  bool preferReserve=true,areaDiagnostics=false;
+ // 多判定时刻混采不能视作同步速度样本；由观测后端显式声明逐物体同步帧。
+ bool synchronousObservations=false;
+ struct FireRay{Point offset,velocity;double hx,hy,weight;int last,interval;};
+ struct FirePose{Point p;int count;};
+ struct FireTarget{double hx,hy;std::vector<FirePose> observedPositions;};
+ std::unordered_map<int64_t,FireRay> fireRays;std::vector<FireTarget> fireTargets;int fireFocus=-1;
+ std::unordered_map<int64_t,std::deque<std::pair<int,Point>>> targetObservations;
+ // 只延续已观察到的自机弹方向，不生成敌弹或读取未来发弹程序。
+ double fireCoverage(Point q)const{
+  if(fireRays.empty()||fireTargets.empty())return -1;
+  double all=0,hit=0;
+  for(const auto&entry:fireRays){const auto&r=entry.second;all+=r.weight;
+   Point origin{q.x+r.offset.x,q.y+r.offset.y};
+   double opportunities=0,targets=0;
+   for(const auto&t:fireTargets){
+    for(const auto&pose:t.observedPositions){Point target=pose.p;double lo=0,hi=1e9;targets+=pose.count;
+    auto slab=[&](double p,double v,double half){if(std::abs(v)<1e-9){if(std::abs(p)>half)lo=1,hi=0;return;}
+     double a=(-half-p)/v,b=(half-p)/v;if(a>b)std::swap(a,b);lo=std::max(lo,a);hi=std::min(hi,b);};
+    // 输出机会用已经观察到的目标位置分布，不追逐一次匀速外推的Boss落点。
+    slab(origin.x-target.x,r.velocity.x,t.hx+r.hx);
+    slab(origin.y-target.y,r.velocity.y,t.hy+r.hy);
+    if(r.velocity.y>0)hi=std::min(hi,(224-origin.y)/r.velocity.y);
+    if(lo<=hi)opportunities+=pose.count;
+    }
+   }
+   if(targets>0)hit+=r.weight*opportunities/targets;
+  }
+  return all>0?hit/all:-1;
+ }
  struct Cell {double lo=0,hi=0,bottom=-176,top=-176;bool valid=false;double angle=0;
   int w=0,h=0,horizon=0;std::vector<unsigned char> mask;
   double area()const{return mask.empty()?(hi-lo+.5)*(top-bottom+.5):.25*std::count(mask.begin(),mask.end(),1);}
@@ -878,7 +930,7 @@ struct Driver {
   }
   return (work+landing)/std::max(1,std::min(60,residence));
  }
- struct DepartureChoice {int start=-1,stay=-1;double cost=1e99;};
+ struct DepartureChoice {int start=-1,stay=-1;double cost=1e99;int fireTier=0;double output=-1;};
  DepartureChoice relocationDeparture(const Capture&c,Point p,const std::vector<Point>&path,int reaction,int oldLife)const{
   // 路线是否开放、落点寿命及空间代价必须使用同一个出发时刻。
   // 当前被弹列挡住但稍后开放的路线，不能在反应等待开始时就被排除。
@@ -890,12 +942,15 @@ struct Driver {
   for(int start=reaction;start<=last;++start)
    safe[start]=stays[start+move]>=15&&c.inputPath(p,path,start);
   DepartureChoice best,withoutSlack;
+  double output=fireCoverage(path.back());int fireTier=output==0?1:0;
   for(int start=reaction;start<=last;++start){
    if(!safe[start])continue;
    int stay=stays[start+move];
    double cost=relocationCost(c,p,path,start,std::min(60,stay));
+   // 输出中断会延长实际需要存活的战斗；没有可受伤目标的耐久段不加入此项。
+   if(output>0)cost/=output;
    auto consider=[&](DepartureChoice&choice){
-    if(cost<choice.cost-1e-9||std::abs(cost-choice.cost)<=1e-9&&start>choice.start)choice={start,stay,cost};
+    if(choice.start<0||fireTier<choice.fireTier||fireTier==choice.fireTier&&(cost<choice.cost-1e-9||std::abs(cost-choice.cost)<=1e-9&&start>choice.start))choice={start,stay,cost,fireTier,output};
    };
    consider(withoutSlack);
    if(start+3<=last&&safe[start+1]&&safe[start+2]&&safe[start+3])consider(best);
@@ -1030,8 +1085,39 @@ struct Driver {
   std::unordered_map<int64_t,Moving> motion;
   for(const auto &r:observed){
    int64_t key=int64_t(r.v[1])*65536+int64_t(r.v[2]);auto old=history.find(key);
-   motion[key]=observedMotion(r,old==history.end()?nullptr:&old->second.row,old==history.end()?0:tick-old->second.tick);
+   auto m=observedMotion(r,old==history.end()?nullptr:&old->second.row,old==history.end()?0:tick-old->second.tick);
+   if(synchronousObservations&&r.v[3]<=2&&r.v[12]==0&&r.v[11]==1){auto&samples=velocityObservations[key];
+    auto phase=phaseStart.find(key);
+    if((phase!=phaseStart.end()&&phase->second==tick)||std::hypot(m.vx,m.vy)<1e-6)samples.clear();
+    while(!samples.empty()&&samples.front().first<tick-15)samples.pop_front();
+    Point spread=observedLateralSpread({m.vx,m.vy},samples);
+    // 只把已见去向的法向变化用于择位置信度；沿弹道的加减速不扩成一条长尾。
+    // 预测中心始终是当前速度、a=0，真实判定和必要移动仍由中心预测检查。
+    if(std::hypot(spread.x,spread.y)*120>margin){m.uncertaintyX=spread.x;m.uncertaintyY=spread.y;}
+    samples.push_back({tick,{m.vx,m.vy}});
+   }
+   motion[key]=m;
   }
+  fireTargets.clear();
+  for(const auto&entry:motion){const auto&m=entry.second;const auto&r=m.row;
+   if(r.v[12]!=5)continue;
+   auto&samples=targetObservations[entry.first];
+   while(!samples.empty()&&samples.front().first<tick-120)samples.pop_front();
+   samples.push_back({tick,{r.v[4],r.v[5]}});
+   if(r.v[11]==1){FireTarget target{r.v[6],r.v[7],{}};
+    for(const auto&s:samples){auto&poses=target.observedPositions;
+     if(!poses.empty()&&length(poses.back().p,s.second)<1e-9)++poses.back().count;
+     else poses.push_back({s.second,1});}
+    fireTargets.push_back(std::move(target));}
+  }
+  for(const auto&r:observed)if(r.v[12]==4&&r.v[3]==2){int focus=int(r.v[17]);
+   if(focus!=fireFocus){fireRays.clear();fireFocus=focus;}break;}
+  for(const auto&r:observed)if(r.v[12]==4&&r.v[3]==2&&r.v[11]==1&&r.v[13]<=2&&std::hypot(r.v[14],r.v[15])>0){
+   int interval=std::max(1,int(r.v[19]));
+   fireRays[int64_t(r.v[18])]={{r.v[4]-r.v[14]*r.v[13]-p.x,r.v[5]-r.v[15]*r.v[13]-p.y},
+    {r.v[14],r.v[15]},r.v[6],r.v[7],std::max(0.,r.v[10])/interval,tick,interval};
+  }
+  for(auto i=fireRays.begin();i!=fireRays.end();){if(tick-i->second.last>i->second.interval+2)i=fireRays.erase(i);else ++i;}
   // 三角核的正增量量测“进入”，静止不重复计数；高速经过也不会因停留短而漏掉。
   // 仅用于择位的经验预期；评分仍须另行验证真实安全区关闭。
   std::array<double,FLOW_W*FLOW_H> newFlow{};
@@ -1230,11 +1316,11 @@ struct Driver {
   }
   // 历史键包含原生UID映射后的父ID和分部；跨屏不补横穿全屏的连线。
   for(const auto &r:observed){int64_t key=int64_t(r.v[1])*65536+int64_t(r.v[2]);history[key]={r,double(tick)};}
-  if(tick%300==0){for(auto i=history.begin();i!=history.end();){if(i->second.tick<tick-300)i=history.erase(i);else ++i;}}
+  if(tick%300==0){for(auto i=history.begin();i!=history.end();){if(i->second.tick<tick-300){velocityObservations.erase(i->first);targetObservations.erase(i->first);i=history.erase(i);}else ++i;}}
   if(queue.empty()){
    ++decisions;
    queueKind=0;queueEvent=-1;
-   Capture forecast(level);forecast.margin=margin;forecast.immune=std::max(0,int(std::ceil(protection)));constexpr int H=120;forecast.rows.reserve(motion.size()*(H+1));
+   Capture forecast(level);forecast.margin=margin;forecast.preferenceFromPrediction=true;forecast.immune=std::max(0,int(std::ceil(protection)));constexpr int H=120;forecast.rows.reserve(motion.size()*(H+1));
    // a=0，不从速度变化推测加速度，也不加入人为速度/方向扩张。
    forecast.barriers.resize(H+1);
    std::unordered_map<int,std::vector<Row>> laserParents;
@@ -1568,10 +1654,10 @@ struct Driver {
      if(nominal>reaction)life=nominal;
      else{life=nominal;markLate(1);reaction=0;}
     }
-    Point best=p;int bestMove=0,bestStay=-1,bestDeparture=reaction;double bestLength=1e99,bestReserve=-1,bestCost=1e99;
+    Point best=p;int bestMove=0,bestStay=-1,bestDeparture=reaction,bestFireTier=2;double bestLength=1e99,bestReserve=-1,bestCost=1e99;
     std::vector<Point> bestPath;
     auto chooseStationary=[&](bool sameAreaOnly){
-     best=p;bestMove=0;bestStay=-1;bestDeparture=reaction;bestLength=1e99;bestReserve=-1;bestCost=1e99;bestPath.clear();
+     best=p;bestMove=0;bestStay=-1;bestDeparture=reaction;bestLength=1e99;bestReserve=-1;bestCost=1e99;bestFireTier=2;bestPath.clear();
     std::unique_ptr<HoldingStrip> holding;
     if(preferReserve)holding=std::make_unique<HoldingStrip>(forecast,p.y);
     std::vector<Point> candidates;
@@ -1584,7 +1670,7 @@ struct Driver {
     double minimumPrecision=margin>0?sq(2*margin/(48+2*margin)):0.;
     for(Point q:candidates){if(sameAreaOnly&&!cell.contains(q))continue;double d=length(p,q);if(d<.2)continue;
      // 只能用目标代价的下界剪枝。最近点已可站立，不能据此排除稍远的宽通道。
-     if((std::max(0.,d-playerMotion.fast*playerMotion.rate)/std::max(.01,playerMotion.slow*playerMotion.rate)+1)*minimumPrecision/60>bestCost+1e-9)continue;
+     if(bestFireTier==0&&(std::max(0.,d-playerMotion.fast*playerMotion.rate)/std::max(.01,playerMotion.slow*playerMotion.rate)+1)*minimumPrecision/60>bestCost+1e-9)continue;
      // 先生成实际按键路径，再用真实落点评估寿命；不把候选网格当作可瞬间精确到达的位置。
      auto path=playerMotion.route(p,q);int move=int(path.size());
      if(move>life-reaction-6)path=playerMotion.route(p,q,true);
@@ -1594,7 +1680,7 @@ struct Driver {
      for(Point next:path){inputs.push_back(char(playerMotion.keys(previous,next)));previous=next;}
      if(!triedPaths.insert(inputs).second)continue;
      double distance=0;previous=p;for(Point next:path){distance+=length(previous,next);previous=next;}
-     if((distance/std::max(.01,playerMotion.slow*playerMotion.rate)+1)*minimumPrecision/60>bestCost+1e-9)continue;
+     if(bestFireTier==0&&(distance/std::max(.01,playerMotion.slow*playerMotion.rate)+1)*minimumPrecision/60>bestCost+1e-9)continue;
      if(move+reaction>=H-15)continue;
      auto departure=relocationDeparture(forecast,p,path,reaction,life);
      if(departure.start<0)continue;
@@ -1607,10 +1693,10 @@ struct Driver {
      // 路上与停留区共同参与比较；左右操作余量分别计入，
      // 不把大玉旁的一条窄边缘当成另一侧宽区的中心。
      double cost=departure.cost;
-     if(merit<15||cost>bestCost+1e-9||std::abs(cost-bestCost)<=1e-9&&
+     if(merit<15||departure.fireTier>bestFireTier||departure.fireTier==bestFireTier&&(cost>bestCost+1e-9||std::abs(cost-bestCost)<=1e-9&&
         (std::min(60,merit)<std::min(60,bestStay)||std::min(60,merit)==std::min(60,bestStay)&&
-         (move>bestMove||move==bestMove&&(d>bestLength+1e-6||std::abs(d-bestLength)<=1e-6&&reserve<=bestReserve))))continue;
-     best=q;bestMove=move;bestStay=merit;bestDeparture=departure.start;bestLength=d;bestReserve=reserve;bestCost=cost;bestPath=std::move(path);
+         (move>bestMove||move==bestMove&&(d>bestLength+1e-6||std::abs(d-bestLength)<=1e-6&&reserve<=bestReserve)))))continue;
+     best=q;bestMove=move;bestStay=merit;bestDeparture=departure.start;bestLength=d;bestReserve=reserve;bestCost=cost;bestFireTier=departure.fireTier;bestPath=std::move(path);
     }
     };
     bool sameArea=cell.contains(p);
@@ -1719,6 +1805,10 @@ void refuge_laser_hint(int id,double x,double y,double len,double maximum,double
 void refuge_phase_laser_hint(int id,double x,double y,double angle,double length,double width,double age,double start,double active,double despawn,double rotationLeft){
  refuge::driver.phaseLasers[id]={x,y,angle,length,width,age,start,active,despawn,rotationLeft};}
 void refuge_step(double x,double y,double* output){refuge::driver.step(x,y,output);}
+void refuge_synchronous_observations(int enabled){
+ if(refuge::driver.tick)throw std::runtime_error("观测时序模型只能在开始运行前设置");
+ refuge::driver.synchronousObservations=enabled!=0;
+}
 // 移植宿主属性另存float，原版TH10则保存百分之一整数；由执行后端声明，不能按卡名切换。
 void refuge_host_float_storage(int enabled){
  if(refuge::driver.tick)throw std::runtime_error("坐标存储模型只能在开始运行前设置");

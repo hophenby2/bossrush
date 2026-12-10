@@ -1,0 +1,99 @@
+<div id="__ROOT__">
+  <h3>__TITLE__ · 实际走位</h3>
+  <div class="viz-controls">
+<select data-ui="card" hidden><option value="__KEY__">__TITLE__</option></select>
+    <label class="form-label">视角<select class="form-select" data-ui="view"><option value="full">全场</option><option value="bottom">板底</option><option value="local">自机附近</option></select></label>
+  </div>
+  <div class="viz-row">
+    <button class="btn" type="button" data-ui="prev">−1帧</button>
+    <button class="btn btn-primary" type="button" data-ui="play">播放</button>
+    <button class="btn" type="button" data-ui="next">+1帧</button>
+    <button class="btn" type="button" data-ui="event">下次必要操作</button>
+    <button class="btn" type="button" data-ui="peak">峰值2秒</button>
+  </div>
+  <div class="viz-row"><label class="form-check"><input class="form-check-input" type="checkbox" data-ui="trail" checked><span class="form-check-label">全程路线</span></label><label class="form-label">播放速度<select class="form-select" data-ui="speed"><option value="0.25">¼倍</option><option value="1" selected>1倍</option><option value="4">4倍</option></select></label><span class="tabular-nums" data-ui="time"></span></div>
+  <label class="form-label"><span class="sr-only">逐帧时间</span><input class="form-range" type="range" min="0" max="1" step="1" data-ui="frame"></label>
+  <div class="tabular-nums" data-ui="position" aria-live="polite">读取实际记录…</div>
+  <canvas data-ui="field" role="img" aria-label="真实记录的子弹、自机位置、全程路线和最近三秒走位，可拖动时间逐帧查看">实际自机走位与弹场</canvas>
+  <div class="viz-row text-small"><span>◎ 当前自机</span><span><i data-mark="recent"></i>最近3秒</span><span><i data-mark="all"></i>全程路线</span><span><i data-mark="event"></i>必要操作起步位置</span></div>
+  <div class="text-small tabular-nums" data-ui="detail"></div>
+</div>
+<style>
+#__ROOT__{display:grid;gap:calc(var(--font-size-base)*.6)}
+#__ROOT__ canvas{display:block;width:100%;touch-action:manipulation}
+#__ROOT__ i[data-mark]{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-inline-end:4px}
+#__ROOT__ [data-mark="recent"]{background:var(--viz-series-1)}
+#__ROOT__ [data-mark="all"]{background:var(--muted-foreground)}
+#__ROOT__ [data-mark="event"]{background:var(--destructive)}
+</style>
+<script>
+(async()=>{
+ const root=document.getElementById('__ROOT__'),$=name=>root.querySelector('[data-ui="'+name+'"]');
+ const bytes=Uint8Array.from(atob('__PACKED_DATA__'),c=>c.charCodeAt(0));
+ const raw=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+ const data=JSON.parse(raw),cards=data.cards,canvas=$('field'),ctx=canvas.getContext('2d'),probe=document.createElement('span');probe.hidden=true;root.append(probe);
+ function decodeBodies(card){
+  const bytes=Uint8Array.from(atob(card.bodies.bytes),c=>c.charCodeAt(0));let offset=0,id=0,birth=0,px=0,py=0;const tracks=[];
+  function vi(signed=false){let n=0,k=0,b;do{if(offset>=bytes.length)throw Error('弹场记录被截断');b=bytes[offset++];n+=(b&127)*2**k;k+=7;}while(b>=128);return signed?(n%2?-(n+1)/2:n/2):n;}
+  for(let n=vi();n>0;n--){id+=vi(true);birth+=vi(true);const p=card.bodies.prototypes[vi()],activeFrom=birth+vi(),ss=[],mode=vi();
+   if(mode){const begin=birth+vi(),span=vi(),death=birth+vi();px+=vi(true);py+=vi(true);const angle=vi()/65536*2*Math.PI,v=vi(true)/1e4,b=vi(true)/1e4,a=vi(true)/1e6,c=vi(true)/1e4;
+    tracks.push({id,role:p[4],color:p[2],a:p[5],b:p[6],active:p[3],activeFrom,birth,death,program:{begin,span,x:px/32,y:py/32,angle,v,b,a,c,birth}});continue;}
+   for(let j=0,ns=vi();j<ns;j++){const mode=vi(),t0=birth+vi(),t1=t0+vi();px+=vi(true);py+=vi(true);let tm=t0,xm=px,ym=py;if(mode){tm=t0+vi()/4;xm=px+vi(true);ym=py+vi(true);}const x1=px+vi(true),y1=py+vi(true);ss.push([mode,t0,tm,t1,px/32,py/32,xm/32,ym/32,x1/32,y1/32]);}
+   tracks.push({id,role:p[4],color:p[2],a:p[5],b:p[6],active:p[3],activeFrom,ss,birth:ss[0][1],death:ss.at(-1)[3]});
+  }if(offset!==bytes.length)throw Error('弹场记录未完整解码');card.tracks=tracks;
+ }
+ const sprites={};for(const card of Object.values(cards)){decodeBodies(card);for(const [name,src] of Object.entries(card.sprites)){const img=new Image();img.src=src[2];await img.decode();sprites[card.key+':'+name]={image:img,w:src[0],h:src[1],rotate:!!src[3]};}}
+ let cardKey=Object.keys(cards)[0],frame=cards[cardKey].default_frame??cards[cardKey].peak.start_frame,view='full',showTrail=true,speed=1,playing=false,last=0,remainder=0,revision=-1;
+ const remembered={};
+ function restore(state){if(state?.kind!=='__ROOT__'||Number(state.revision||0)<=revision)return;revision=Number(state.revision||0);if(cards[state.card])cardKey=String(state.card);frame=Math.max(0,Math.min(cards[cardKey].route.length-1,Number(state.frame)||0));view=['full','bottom','local'].includes(state.view)?state.view:'full';showTrail=state.trail!==false;speed=[.25,1,4].includes(state.speed)?state.speed:1;}
+ const saved=window.openai?.widgetState;restore(saved?.privateContent||saved?.modelContent||saved);
+ function save(){revision++;const s={kind:'__ROOT__',card:cardKey,frame,view,trail:showTrail,speed,revision,player:cards[cardKey].route[frame],source:'原版闭环反馈；当前速度预测a=0；图中为原版实际轨迹'};window.openai?.setWidgetState?.({modelContent:s,privateContent:s})?.catch(()=>{});}
+ function color(variable){probe.style.color='var('+variable+')';return getComputedStyle(probe).color;}
+ function at(t,b){if(b.program){const q=b.program,n=Math.max(0,t-q.begin),u=Math.min(n,q.span),s=q.v*(t-q.birth)+q.b*u+.5*q.a*u*u+q.c*Math.max(0,n-q.span),v=q.v+(n>0?(n<q.span?q.b+q.a*u:q.c):0),dx=Math.cos(q.angle),dy=Math.sin(q.angle);return [q.x+dx*s,q.y+dy*s,dx*v,dy*v];}
+  let ss=b.ss[0];for(const v of b.ss){if(v[1]>t)break;ss=v;}const [mode,t0,tm,t1,x0,y0,xm,ym,x1,y1]=ss,span=t1-t0;if(!span)return [x0,y0,0,0];const u=(t-t0)/span;let x=x0+(x1-x0)*u,y=y0+(y1-y0)*u,vx=(x1-x0)/span,vy=(y1-y0)/span;if(mode){const m=(tm-t0)/span,cx=(xm-x0-(x1-x0)*m)/(m*(m-1)),cy=(ym-y0-(y1-y0)*m)/(m*(m-1));x+=cx*u*(u-1);y+=cy*u*(u-1);vx+=cx*(2*u-1)/span;vy+=cy*(2*u-1)/span;}return [x,y,vx,vy];
+ }
+ function draw(){const card=cards[cardKey],route=card.route,p=route[frame],next=route[Math.min(frame+1,route.length-1)],theme={bg:color('--background'),fg:color('--foreground'),muted:color('--muted-foreground'),grid:color('--border'),path:color('--viz-series-1'),event:color('--destructive')};
+  $('card').value=cardKey;$('view').value=view;$('trail').checked=showTrail;$('speed').value=String(speed);$('frame').max=route.length-1;$('frame').value=frame;$('play').textContent=playing?'暂停':'播放';
+  $('time').textContent='T'+frame+' · '+(frame/60).toFixed(2)+' / '+((route.length-1)/60).toFixed(2)+'秒';
+  $('position').textContent='自机 ('+p[0].toFixed(2)+', '+p[1].toFixed(2)+')　下一帧 Δ('+ (next[0]-p[0]).toFixed(2)+', '+(next[1]-p[1]).toFixed(2)+')';
+  let bounds=view==='full'?[-192,-224,192,224]:view==='bottom'?[-192,-224,192,-112]:[Math.max(-192,Math.min(80,p[0]-56)),Math.max(-224,Math.min(112,p[1]-56)),0,0];if(view==='local'){bounds[2]=bounds[0]+112;bounds[3]=bounds[1]+112;}
+  const W=root.clientWidth,L=49,R=15,T=23,B=35,scale=(W-L-R)/(bounds[2]-bounds[0]),H=T+B+(bounds[3]-bounds[1])*scale,dpr=Math.min(2,devicePixelRatio||1);
+  canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);canvas.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);ctx.font=getComputedStyle(root).font;
+  const xy=(x,y)=>[L+(x-bounds[0])*scale,T+(bounds[3]-y)*scale];
+  ctx.fillStyle=theme.bg;ctx.fillRect(L,T,W-L-R,H-T-B);ctx.strokeStyle=theme.grid;ctx.lineWidth=1;ctx.textAlign='center';ctx.textBaseline='top';
+  const xtick=view==='local'?28:W<430?192:96,ytick=view==='local'?28:view==='full'?112:56;
+  for(let x=Math.ceil(bounds[0]/xtick)*xtick;x<=bounds[2];x+=xtick){const a=xy(x,bounds[1]),b=xy(x,bounds[3]);ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke();ctx.fillStyle=theme.muted;ctx.fillText(String(x),a[0],H-B+6);}
+  ctx.textAlign='right';ctx.textBaseline='middle';for(let y=Math.ceil(bounds[1]/ytick)*ytick;y<=bounds[3];y+=ytick){const a=xy(bounds[0],y),b=xy(bounds[2],y);ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke();ctx.fillStyle=theme.muted;ctx.fillText(String(y),L-6,a[1]);}
+  ctx.fillStyle=theme.fg;ctx.textAlign='left';ctx.fillText('y ↑',L,T-11);ctx.textAlign='right';ctx.fillText('x →',W-R,H-7);
+  ctx.save();ctx.beginPath();ctx.rect(L,T,W-L-R,H-T-B);ctx.clip();
+  let bulletCount=0;for(const b of card.tracks){if(frame<b.birth||frame>b.death)continue;const q=at(frame,b);if(q[0]<bounds[0]-70||q[0]>bounds[2]+70||q[1]<bounds[1]-70||q[1]>bounds[3]+70)continue;const pos=xy(q[0],q[1]);
+   if(b.role===2){if(b.a<1||b.b<1)continue;ctx.strokeStyle=theme.muted;ctx.lineWidth=1;ctx.beginPath();ctx.arc(...pos,Math.max(3,b.a*scale),0,2*Math.PI);ctx.stroke();ctx.fillStyle=theme.muted;ctx.textAlign='center';ctx.fillText('Boss',pos[0],pos[1]-b.b*scale-9);continue;}
+   if(b.role!==0)continue;bulletCount++;const key=card.key===3000005?(b.a>10?'large':'small')+':'+b.color:String(b.color),sp=sprites[card.key+':'+key];if(!sp)throw Error('原贴图缺失 '+key);ctx.globalAlpha=b.active&&frame>=b.activeFrom?1:.28;ctx.save();ctx.translate(...pos);if(sp.rotate&&Math.hypot(q[2],q[3])>.00001)ctx.rotate(Math.atan2(-q[3],q[2])+Math.PI/2);ctx.drawImage(sp.image,-sp.w*scale/2,-sp.h*scale/2,sp.w*scale,sp.h*scale);ctx.restore();}
+  ctx.globalAlpha=1;
+  for(const [active,segments] of card.lasers||[]){
+   let seg=null;for(const a of segments){if(a[0]>frame)break;seg=a;}
+   if(!seg)continue;const curve=seg.length===24,h=curve?3:2,t0=seg[0],t1=seg[curve?2:1];if(frame>t1)continue;
+   const u=t1===t0?0:(frame-t0)/(t1-t0),v=[];
+   for(let k=0;k<5;k++){const a=seg[h+k],z=seg[h+(curve?14:7)+k];let value=a+(z-a)*u;
+    if(curve){const m=(seg[1]-t0)/(t1-t0);value+=(seg[h+7+k]-a-(z-a)*m)/(m*(m-1))*u*(u-1);}v.push(value);}
+   ctx.save();ctx.translate(...xy(v[0],v[1]));ctx.rotate(-v[2]*Math.PI/180);ctx.strokeStyle=theme.muted;ctx.globalAlpha=active?.6:.2;ctx.lineWidth=1;ctx.strokeRect(-v[3]*scale,-v[4]*scale,v[3]*2*scale,v[4]*2*scale);ctx.restore();
+  }
+  function path(first,last,color,width,alpha){ctx.beginPath();let old=null;for(let t=first;t<=last;t++){const a=route[t];if(old&&a[0]===old[0]&&a[1]===old[1])continue;const v=xy(...a);old?ctx.lineTo(...v):ctx.moveTo(...v);old=a;}ctx.strokeStyle=color;ctx.lineWidth=width;ctx.globalAlpha=alpha;ctx.stroke();ctx.globalAlpha=1;}
+  if(showTrail)path(0,route.length-1,theme.muted,1,.48);path(Math.max(0,frame-180),frame,theme.path,2.5,1);
+  for(const event of card.events){if(event.t>frame||(!showTrail&&event.t<frame-180))continue;const point=xy(...route[event.t]);ctx.strokeStyle=theme.event;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(point[0]-3,point[1]);ctx.lineTo(point[0]+3,point[1]);ctx.moveTo(point[0],point[1]-3);ctx.lineTo(point[0],point[1]+3);ctx.stroke();}
+  const pp=xy(...p);ctx.strokeStyle=theme.bg;ctx.lineWidth=4;ctx.beginPath();ctx.arc(...pp,6,0,2*Math.PI);ctx.stroke();ctx.strokeStyle=theme.path;ctx.lineWidth=2;ctx.beginPath();ctx.arc(...pp,6,0,2*Math.PI);ctx.stroke();ctx.fillStyle=theme.fg;ctx.beginPath();ctx.arc(...pp,2,0,2*Math.PI);ctx.fill();ctx.restore();
+  const previous=card.events.filter(e=>e.t<=frame).at(-1);$('detail').textContent=(previous?'最近必要操作：T'+previous.t+'（'+(previous.t/60).toFixed(2)+'秒）':'尚未发生必要操作')+'　· 当前视野内子弹 '+bulletCount+' 颗 · 原版实际坐标';
+ }
+ function stop(){playing=false;last=0;remainder=0;}
+ function seek(n){stop();frame=Math.max(0,Math.min(cards[cardKey].route.length-1,Math.round(n)));draw();save();}
+ $('prev').onclick=()=>seek(frame-1);$('next').onclick=()=>seek(frame+1);$('frame').oninput=()=>seek(Number($('frame').value));
+ $('peak').onclick=()=>seek(cards[cardKey].peak.start_frame);
+ $('event').onclick=()=>{const event=cards[cardKey].events.find(e=>e.t>frame);seek(event?event.t:cards[cardKey].route.length-1);};
+ $('card').onchange=()=>{remembered[cardKey]=frame;stop();cardKey=$('card').value;frame=remembered[cardKey]??cards[cardKey].peak.start_frame;draw();save();};
+ $('view').onchange=()=>{view=$('view').value;draw();save();};$('trail').onchange=()=>{showTrail=$('trail').checked;draw();save();};$('speed').onchange=()=>{speed=Number($('speed').value);save();};
+ function animate(t){if(!playing)return;if(last){remainder+=(t-last)*.06*speed;const n=Math.floor(remainder);remainder-=n;if(n){frame=Math.min(cards[cardKey].route.length-1,frame+n);if(frame===cards[cardKey].route.length-1){stop();save();}draw();}}last=t;if(playing)requestAnimationFrame(animate);}
+ $('play').onclick=()=>{if(playing){stop();save();}else{playing=true;last=0;remainder=0;requestAnimationFrame(animate);}draw();};
+ new ResizeObserver(draw).observe(root);new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['class','style','data-theme']});
+ window.addEventListener('openai:set_globals',e=>{const state=e.detail?.globals?.widgetState;restore(state?.privateContent||state?.modelContent||state);draw();});draw();
+})().catch(error=>{const root=document.getElementById('__ROOT__'),target=root.querySelector('[data-ui="position"]');target.textContent='记录读取失败：'+error.message;target.setAttribute('role','alert');});
+</script>

@@ -46,6 +46,16 @@ void replay_projection_path(double x,double y,const double*data,int n,int depart
  out[0]=c.inputPath(p,path,depart);out[1]=available&&n?c.life(path.back(),arrive,available):0;
  out[2]=available;out[3]=out[1]==available;
 }
+// 候选目标只作事后审计，不写入在线控制器。
+// 返回旧点寿命、移动帧、出发帧、停留帧、择位代价、近期入口通量。
+void replay_projection_target(double x,double y,double qx,double qy,double*out){
+ auto&c=currentForecast();Point p{x,y};int life=c.life(p,0,H);
+ auto path=playerMotion.route(p,{qx,qy});
+ if(int(path.size())>life-6)path=playerMotion.route(p,{qx,qy},true);
+ Driver audit;audit.margin=guard;auto choice=audit.relocationDeparture(c,p,path,0,life);
+ out[0]=life;out[1]=path.size();out[2]=choice.start;out[3]=choice.stay;
+ out[4]=choice.cost;out[5]=driver.localEntryFlow(path.empty()?p:path.back());
+}
 // 局部48×48的真实连通可停留点集，排除墙外或不连通空间。
 // 超出观测120帧时明确返回截断，不把未观察部分当作安全。
 void replay_projection_region(double x,double y,int arrive,int horizon,double*out){

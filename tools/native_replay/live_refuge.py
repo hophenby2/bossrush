@@ -87,16 +87,18 @@ def main():
             identities={};positions=[];states=[];commands=[];contexts=[];feedback=[];first=True;expected=None
             motion=ctypes.CDLL(str(library.resolve())) if lib else None
             if motion:motion.refuge_motion_sample.argtypes=[ctypes.c_int]+[ctypes.c_double]*3+[ctypes.c_uint,ptr]
+            if lib:lib.refuge_move_rate.argtypes=[ctypes.c_double]
             point=(ctypes.c_double*2)();sample=(ctypes.c_double*2)()
             with stream,(a.out/'input-feedback.tsv').open('w') as f:
-                f.write('frame\tcounter\tx\ty\tstate\toriginal_next\tselected_next\tpredicted_x\tpredicted_y\tfeedback_error\tspell\tspell_flags\n')
+                f.write('frame\tcounter\tx\ty\tstate\toriginal_next\tselected_next\tpredicted_x\tpredicted_y\tfeedback_error\tspell\tspell_flags\tmove_rate\n')
                 while True:
                     header=receive(stream,64,True)
                     if header is None:break
                     version,stage,tick,x,y,state,n,original=struct.unpack('<8d',header)
-                    assert version in [1,2] and stage==spec['stage'] and tick==spec['first']+len(positions)
-                    sid,flags=struct.unpack('<2d',receive(stream,16)) if version==2 else (-1,0)
-                    if version==2:x=x/100.;y=224-y/100.
+                    assert version in [1,2,3] and stage==spec['stage'] and tick==spec['first']+len(positions)
+                    sid,flags=struct.unpack('<2d',receive(stream,16)) if version>=2 else (-1,0)
+                    rate=struct.unpack('<d',receive(stream,8))[0] if version>=3 else 1.
+                    if version>=2:x=x/100.;y=224-y/100.
                     assert 0<=n<=6000 and n==int(n)
                     raw=np.frombuffer(receive(stream,int(n)*160),dtype='<f8').reshape(-1,20)
                     assert np.isfinite(raw).all()
@@ -107,27 +109,31 @@ def main():
                             assert len(setup)==2
                             os.environ.update(BOSSRUSH_REFUGE_AREA_X=str(setup[0]),BOSSRUSH_REFUGE_AREA_Y=str(setup[1]))
                             lib.refuge_reset(33);lib.refuge_host_float_storage(0)
+                            lib.refuge_synchronous_observations(1)
                         first=False
                     if lib:
+                        lib.refuge_move_rate(rate)
                         rows=canonical_rows(raw,10,identities,len(positions))
+                        assert len({(r[1],r[2]) for r in rows})==len(rows),'同步观测中存在同一物体的多个采样时刻'
                         lib.refuge_observe(rows.ctypes.data_as(ptr),len(rows));lib.refuge_step(x,y,point)
                         # 与原版方向键表反查，不能把连续坐标直接写给原版。
                         selected=None
                         for keys in [4,0]+[focus+vertical+horizontal for focus in [4,0] for vertical in [0,16,32] for horizontal in [0,64,128] if vertical or horizontal]:
-                            motion.refuge_motion_sample(33,1.,x,y,keys,sample)
+                            motion.refuge_motion_sample(33,rate,x,y,keys,sample)
                             if np.linalg.norm(np.array(point)-sample)<1e-4:selected=keys|0x101;break
-                        assert selected is not None,'求解器产生了原版按键不能执行的位移'
+                        assert selected is not None,f'求解器产生了原版按键不能执行的位移：当前{(x,y)}，目标{list(point)}，倍率{rate}'
                         expected=np.array(sample)
                     else:
                         selected=int(original);point[0]=x;point[1]=y;expected=None
                     stream.sendall(struct.pack('<H',selected))
                     positions.append([x,y]);states.append(int(state));commands.append(selected);contexts.append([int(sid),int(flags)])
-                    f.write(f'{len(positions)-1}\t{int(tick)}\t{x:.8f}\t{y:.8f}\t{int(state)}\t{int(original)}\t{selected}\t{point[0]:.8f}\t{point[1]:.8f}\t{error:.8f}\t{int(sid)}\t{int(flags)}\n');f.flush()
+                    f.write(f'{len(positions)-1}\t{int(tick)}\t{x:.8f}\t{y:.8f}\t{int(state)}\t{int(original)}\t{selected}\t{point[0]:.8f}\t{point[1]:.8f}\t{error:.8f}\t{int(sid)}\t{int(flags)}\t{rate:.8f}\n');f.flush()
                     if len(positions)%120==0:print(a.key,a.mode,'frame',len(positions),'state',int(state),'位置',round(x,2),round(y,2),'反馈误差',round(error,6),flush=True)
             code=process.wait(timeout=90);assert code==0,f'原版实验退出码{code}，见launcher.log'
             terminal=json.loads((a.out/'native/native-range-complete.json').read_text())
             full_window=len(positions)==spec['last']-spec['first']+1
-            assert full_window or a.mode=='solver' and terminal['termination']=='observed_attack_ended' and terminal['last_control_counter']==spec['first']+len(positions)-1,'原版选段未完整运行，不能当完整结果'
+            attack_finished=terminal['termination'] in ['observed_attack_ended','observed_target_defeated']
+            assert full_window or a.mode=='solver' and attack_finished and terminal['last_control_counter']==spec['first']+len(positions)-1,'原版选段未完整运行，不能当完整结果'
             if lib:lib.refuge_finish(str(a.out/'solver').encode())
             trace_rows=list(csv.DictReader((a.out/'native/native-replay.tsv').open(),delimiter='\t'))
             actual_inputs={(int(r['stage']),int(r['counter'])):int(r['input']) for r in trace_rows}
@@ -137,6 +143,7 @@ def main():
                         source_first=source_first,opening_replay_frames=spec['first']-source_first,setup_area=a.setup_area or '接管时实际位置；不强制整位',
                         frames=len(positions),movement=movement_summary(np.array(positions)),states={s:states.count(s) for s in set(states)},
                         native_dead_frames=sum(s in [2,4] for s in states),maximum_input_feedback_error=max(feedback,default=0),
+                        attack_finished=attack_finished,
                         termination=terminal,complete_requested_window=full_window,contexts=sorted(set(map(tuple,contexts))),native_input_mismatches=len(input_mismatches),
                         future_trajectory_input=False,acceleration_assumed=0,replay_sha256=replay_hash,
                         kernel_sha256=kernel_hash if lib else None,library_sha256=hashlib.sha256(library.read_bytes()).hexdigest() if lib else None,

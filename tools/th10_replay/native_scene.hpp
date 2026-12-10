@@ -11,7 +11,7 @@ static void sceneConfig(){
  if(rangeStartStage<1||rangeStartStage>6||rangeStartStage==4)ExitProcess(83);
  if(GetEnvironmentVariableA("NATIVE_REPLAY_STOP",text,sizeof(text)))sscanf(text,"%d:%d",&rangeStopStage,&rangeStopFrame);
 }
-static bool inScene(int stage,int frame){return sceneOn&&((stage==3&&frame>=6800&&frame<=9900)||(stage==4&&frame>=10000&&frame<=13400)||(stage==6&&frame>=14100&&frame<=17000));}
+static bool inScene(int stage,int frame){return sceneOn&&((controlStage==stage&&frame>=controlFirst&&frame<=controlLast)||(stage==3&&frame>=6800&&frame<=9900)||(stage==4&&frame>=10000&&frame<=13400)||(stage==6&&frame>=14100&&frame<=17000));}
 static const char* routineName(uintptr_t manager,uintptr_t enemy){
  uintptr_t db=pointer(manager+0x54),ctx=pointer(enemy+4),ip=pointer(ctx+4);
  if(!readable(db,0x90))return "";
@@ -27,7 +27,7 @@ static void observeScene(int stage,int frame,uintptr_t player){
   laserFrames=fopen("native-lasers.tsv","wb");
   if(!sceneFile||!sceneFrames||!enemyFrames||!laserFrames)ExitProcess(86);
   fprintf(sceneFrames,"stage\tcounter\tbullets\tpx\tpy\thalfx\thalfy\n");
-  fprintf(enemyFrames,"stage\tcounter\tptr\tslot\tx\ty\tlife\tlocal_timer\troutine\n");
+  fprintf(enemyFrames,"stage\tcounter\tptr\tslot\tx\ty\tlife\tlocal_timer\troutine\tdamage_width\tdamage_height\tflags\tcan_damage\n");
   fprintf(laserFrames,"stage\tcounter\tptr\tvtable\tid\tstate\tx\ty\tangle\tlength\twidth\tactive\n");}
  uintptr_t bm=pointer(0x4776f0);if(!readable(bm+0x60,2000*0x7f0))ExitProcess(84);
  std::vector<std::array<double,20>> rows;
@@ -52,9 +52,27 @@ static void observeScene(int stage,int frame,uintptr_t player){
   body[6]=field<float>(r+0xb8)*.5;body[7]=field<float>(r+0xbc)*.5;
   body[11]=((field<unsigned>(r+0x1444)&0x12)==0&&field<int>(r+0x1434)<=0)?1:0;
   body[12]=2;rows.push_back(body);
+  // 当前受弹框与可受伤状态，仅供输出目标使用；不是攻击自机的几何。
+  std::array<double,20>target=body;target[1]=double(-int64_t(e)-4294967296LL);target[6]=field<float>(r+0xb0)*.5;target[7]=field<float>(r+0xb4)*.5;
+  target[11]=((field<unsigned>(r+0x1444)&0x19)==0&&field<int>(r+0x1420)<=0&&field<int>(r+0x13c0)>0)?1:0;
+  target[12]=5;target[13]=field<int>(r+0x13c0);rows.push_back(target);
   if(slot<0)continue;
-  fprintf(enemyFrames,"%d\t%d\t%08lx\t%d\t%.6f\t%.6f\t%d\t%d\t%s\n",stage,frame,(unsigned long)e,slot,
-   field<float>(r+0x2c),224.-field<float>(r+0x30),field<int>(r+0x13c0),field<int>(r+0x120),routineName(em,e));
+  fprintf(enemyFrames,"%d\t%d\t%08lx\t%d\t%.6f\t%.6f\t%d\t%d\t%s\t%.6f\t%.6f\t%u\t%d\n",stage,frame,(unsigned long)e,slot,
+   field<float>(r+0x2c),224.-field<float>(r+0x30),field<int>(r+0x13c0),field<int>(r+0x120),routineName(em,e),
+   field<float>(r+0xb0),field<float>(r+0xb4),field<unsigned>(r+0x1444),int(target[11]));
+ }
+ // 原版正在飞行的自机弹；年龄、速度和受弹框来自已经产生的弹体与其贴图描述。
+ if(!readable(player+0x49c,128*0x5c))ExitProcess(84);
+ for(int i=0;i<128;++i){uintptr_t s=player+0x49c+i*0x5c;int state=field<int>(s+0x40);
+  uintptr_t d=pointer(s+0x58);if(state!=1||!readable(d,0x34))continue;
+  // 原版可能把x87精度设为24位；先做整数运算再转double，避免128个槽位合成同一ID。
+  std::array<double,20>shot{};shot[0]=frame;shot[1]=double(-2000000000000LL-i);shot[3]=2;
+  shot[4]=field<float>(s+0x14);shot[5]=224.-field<float>(s+0x18);
+  shot[6]=field<float>(d+0xc)*.5;shot[7]=field<float>(d+0x10)*.5;
+  shot[10]=field<short>(d+2);shot[11]=1;shot[12]=4;shot[13]=field<int>(s+4);
+  shot[14]=field<float>(s+0x20);shot[15]=-field<float>(s+0x24);shot[16]=1;
+  shot[17]=(field<unsigned short>(0x474e5c)&4)?1:0;
+  shot[18]=double(d);shot[19]=field<signed char>(d);rows.push_back(shot);
  }
  uintptr_t lm=pointer(0x47781c);if(readable(lm,0x1c))for(uintptr_t l=pointer(lm+0x18),j=0;l&&j<2048;++j,l=pointer(l+8)){
   if(!readable(l,0x424))ExitProcess(87);
@@ -63,7 +81,7 @@ static void observeScene(int stage,int frame,uintptr_t player){
   double a=field<float>(l+0x3c),length=field<float>(l+0x40),width=field<float>(l+0x44);
   bool active=vt==0x46da60?(length>16&&width>3):(length>16&&(state==4||state==2));
   double cw=width<32?width*.5:width-(width+16)*(vt==0x46da60?.5:.3333333432674408);
-  std::array<double,20>r{};r[0]=frame;r[1]=-double(l)-double(id)*4294967296.;r[3]=3;
+  std::array<double,20>r{};r[0]=frame;r[1]=double(-int64_t(l)-int64_t(id)*4294967296LL);r[3]=3;
   r[4]=field<float>(l+0x24)+cos(a)*length*.5;r[5]=224.-field<float>(l+0x28)-sin(a)*length*.5;
   r[6]=length*.4000000059604645;r[7]=cw*.5;r[8]=-a*180./3.141592653589793;
   r[9]=state;r[11]=active?1:0;r[12]=1;r[13]=field<int>(l+0x14);r[17]=a;

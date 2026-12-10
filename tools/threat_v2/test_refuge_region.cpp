@@ -6,6 +6,52 @@ Row circle(int id,double x,double y,double r){
  Row row{};row.v[1]=id;row.v[3]=0;row.v[4]=x;row.v[5]=y;row.v[6]=row.v[7]=r;row.v[11]=1;return row;
 }
 int main(){
+ for(bool synchronous:{false,true}){Driver d;d.level=33;d.setupComplete=true;d.synchronousObservations=synchronous;
+  for(int t=0;t<3;++t){auto r=circle(1,100+t,100+.01*t*t,2);r.v[14]=1;r.v[16]=1;
+   d.observe(&r,1);double out[2];d.step(0,-176,out);}
+  assert(d.velocityObservations.empty()!=synchronous);
+ } // 只有同步观测后端采集方向变化；多判定时刻的混合流沿用原来的中心预测。
+ {std::deque<std::pair<int,Point>> past{{0,{0,-4}},{1,{0,-2}}};
+  auto spread=observedLateralSpread({0,-1},past);
+  assert(spread.x==0&&spread.y==0);
+  past.push_back({2,{1,-2}});spread=observedLateralSpread({0,-1},past);
+  assert(std::abs(spread.x)==1&&spread.y==0);
+  Moving m{circle(1,0,10,2),0,-1,0,spread.x,spread.y};auto r=extrapolateObserved(m,10);
+  assert(r.v[4]==0&&r.v[5]==0);
+ } // 同向加减速不能形成横向误差；实际去向变化只影响空间偏好，预测中心仍是a=0。
+ {PlayerMotion motion(33);motion.rate=.99;
+  auto q=motion.step({0,0},1,1);assert(q.x==1.39&&q.y==1.39);
+ } // 原版先截断基础百分之一速度，再乘当帧倍率，不能反过来舍入。
+ {Row r=circle(1,20,0,2);r.v[3]=2;r.v[17]=4;r.v[18]=-10;
+  Frame actual,predicted;predicted.preferenceFromPrediction=true;
+  actual.add(r,33);predicted.add(r,33);
+  assert(actual.hit({12,0})<0&&predicted.hit({12,0})<0);
+  auto a=actual.freeSpan({0,0},{1,0},1),b=predicted.freeSpan({0,0},{1,0},1);
+  assert(a[1]==17&&b[1]==7);assert(a[0]==b[0]);
+  auto right=predicted.freeSpan({30,0},{1,0},1);
+  assert(right[0]==0); // 此处只检查模糊支持；真实碰撞仍使用中心模型。
+ }
+ {Row r=circle(1,10,0,2);r.v[3]=2;r.v[7]=100;r.v[17]=4;r.v[19]=80;
+  Frame f;f.preferenceFromPrediction=true;f.add(r,33);
+  assert(f.freeSpan({0,0},{1,0},1)[1]==7);
+ } // 沿弹墙切向的速度不确定性不能压缩其法向通道。
+ {Frame f;for(int role:{4,5}){Row r=circle(role,0,0,100);r.v[12]=role;f.add(r,33);}
+  assert(f.shapes.empty()&&f.hit({0,0})<0);
+  assert(f.freeSpan({0,0},{1,0},1)[0]==24);
+ } // 自机弹与敌机受弹框只服务输出，不成为威胁自机的几何。
+ {Driver d;assert(d.fireCoverage({0,-176})==-1);
+  d.fireRays[1]={{0,0},{0,10},1,1,3,0,1};
+  d.fireRays[2]={{40,0},{0,10},1,1,1,0,1};
+  d.fireTargets.push_back({10,10,{{{0,96},121}}});
+  assert(d.fireCoverage({0,-176})==.75);
+  assert(d.fireCoverage({-40,-176})==.25);
+  assert(d.fireCoverage({100,-176})==0);
+  d.fireTargets.clear();assert(d.fireCoverage({100,-176})==-1);
+ } // 用实际射线及伤害频率估算输出；没有可伤目标时不要求追Boss。
+ {Driver d;d.fireRays[1]={{0,0},{0,10},1,1,1,0,1};
+  d.fireTargets.push_back({1,1,{{{-10,96},3},{{10,96},1}}});
+  assert(d.fireCoverage({-10,-176})==.75&&d.fireCoverage({10,-176})==.25);
+ } // 目标分布保留已见位置的停留权重，不把移动Boss外推到一个未来目标点。
  {Frame f;auto vertical=f.freeSpan({0,-208},{0,1},1);
   assert(vertical[0]+vertical[1]==48);
   f.add(circle(1,0,-215,2),33);vertical=f.freeSpan({0,-208},{0,1},1);

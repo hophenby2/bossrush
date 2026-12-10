@@ -60,6 +60,18 @@ class AlignmentTests(unittest.TestCase):
         self.assertEqual(list(out)[1:3],[48.,24.]);self.assertLess(out[0],1225)
         self.lib.replay_projection_region(0.,-208.,80,60,out);self.assertEqual(out[5],1)
 
+    def test_friendly_shots_and_hurt_targets_keep_their_actual_size(self):
+        raw=np.zeros((3,20));raw[:,1]=[1,-2e12,-1e10];raw[:,3]=2
+        raw[:,6:8]=[2,3];raw[:,11]=1;raw[:,12]=[0,4,5]
+        raw[:,17]=[9,1,9];raw[1,18]=4_000_000_000
+        rows=canonical_rows(raw,10,{},0)
+        np.testing.assert_array_equal(rows[:,6:8],[[3,4],[2,3],[2,3]])
+        np.testing.assert_array_equal(rows[:,17],[4,1,0])
+        self.assertEqual(rows[1,18],4_000_000_000)
+        from safety_horizons import contact,clearance
+        self.assertFalse(contact(rows[1:],(0,0)).any())
+        self.assertEqual(len(clearance(rows[1:],(0,0))),0)
+
     def test_protocol_reads_a_complete_message_and_rejects_a_truncated_one(self):
         a,b=socket.socketpair()
         with a,b:

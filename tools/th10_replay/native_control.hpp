@@ -2,6 +2,7 @@
 // 只改任务进程内下一帧解压后的按键记录，不改exe、原录像、ECL、位置或碰撞。
 static int controlStage=0,controlFirst=0,controlLast=0,controlPort=0;
 static int controlAttack=-1,controlWasSpell=0,controlStopAttack=0;
+static double controlDamageTarget=0;
 static SOCKET controlSocket=INVALID_SOCKET;
 static FILE*controlLog=nullptr;
 static void controlConfig(){
@@ -20,12 +21,17 @@ static void nativeControl(int stage,int frame,uintptr_t player,const std::vector
  if(!controlStage||stage!=controlStage||frame<controlFirst||frame>controlLast)return;
  uintptr_t spell=pointer(0x4776f4);int sid=readable(spell,0x379c)?field<int>(spell+0x3788):-1;
  unsigned flags=readable(spell,0x379c)?field<unsigned>(spell+0x378c):0;
+ double targetLife=1;bool defeated=false;
+ if(!controlDamageTarget){double largest=1;for(const auto&r:rows)if(r[12]==5&&r[11]==1&&r[13]>largest){largest=r[13];controlDamageTarget=r[1];}}
+ for(const auto&r:rows)if(r[12]==5){
+  if(controlDamageTarget==r[1]){targetLife=r[13];defeated=targetLife<=0;}
+ }
  if(controlAttack<0){controlAttack=sid;controlWasSpell=flags&1;}
- else if(controlStopAttack&&(controlWasSpell?(!(flags&1)||sid!=controlAttack):(flags&1))){
+ else if(controlStopAttack&&(defeated||(controlWasSpell?(!(flags&1)||sid!=controlAttack):(flags&1)))){
   if(controlSocket!=INVALID_SOCKET)closesocket(controlSocket);
   if(controlLog)fclose(controlLog);if(trace)fclose(trace);
   FILE*f=fopen("native-range-complete.json","wb");if(!f)ExitProcess(95);
-  fprintf(f,"{\"termination\":\"observed_attack_ended\",\"stage\":%d,\"last_control_counter\":%d,\"next_spell\":%d}\n",stage,frame-1,sid);fclose(f);
+  fprintf(f,"{\"termination\":\"%s\",\"stage\":%d,\"last_control_counter\":%d,\"next_spell\":%d,\"observed_target_life\":%.0f}\n",defeated?"observed_target_defeated":"observed_attack_ended",stage,frame-1,sid,targetLife);fclose(f);
   // 可能提前击破；结束前也要保留上一帧尚在缓冲区中的弹场和元数据。
   if(fflush(nullptr))ExitProcess(95);ExitProcess(0);
  }
@@ -45,8 +51,8 @@ static void nativeControl(int stage,int frame,uintptr_t player,const std::vector
  int index=field<int>(state+0x14);if(index!=frame)ExitProcess(96);
  unsigned short original=field<unsigned short>(cursor),selected=0;
  // 用原版百分之一坐标的整数传输，避免宿主float往返造成假非法位移。
- double header[]={2.,double(stage),double(frame),double(field<int>(player+0x3cc)),double(field<int>(player+0x3d0)),
-                  double(field<int>(player+0x458)),double(rows.size()),double(original),double(sid),double(flags)};
+ double header[]={3.,double(stage),double(frame),double(field<int>(player+0x3cc)),double(field<int>(player+0x3d0)),
+                  double(field<int>(player+0x458)),double(rows.size()),double(original),double(sid),double(flags),double(field<float>(0x476f78))};
  controlTransfer(header,sizeof(header),false);
  if(!rows.empty())controlTransfer((void*)rows.data(),int(rows.size()*sizeof(rows[0])),false);
  controlTransfer(&selected,sizeof(selected),true);
