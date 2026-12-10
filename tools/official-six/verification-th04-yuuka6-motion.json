@@ -1,0 +1,15 @@
+{
+  "upstream_commit": "8468c6ff9d80b2d4b9afe419c05900f412f10c93",
+  "cases": 20463,
+  "frames": 36045,
+  "scope": "CPU八动画和四移动辅助完整35字节与返回值；含有符号时钟、BYTE溢出、完整两条飞行路径和镜像瞬移。不是完整Boss会话。",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th04/port64/yuuka6_contracts.cpp": "16e00e936cc501c15e72707374e96c61a628a562b15f92460cb9399160d006d2",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/yuuka6.cpp": "10149c3190486650576af348d0517267036112f62fe79da8b19347d7650e57b3",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/motion.cpp": "117157376f09dfec0bb44fdf7b59e98a08d064a5a0666b3f3cf2b403304009ac",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/verify_yuuka6_motion.py": "f39ae22c9b47c6bbfbec4935e604f67aa4e317a3a43b5efe3aaddd4df92f7930",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_yuuka6.lua": "1e757f9dc30e25b2583c13827e1100c7ce2e2ed6f90cf3166ffd7768d97a1a59",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_yuuka6_motion.lua": "1e17a39a7d606d27cbf90c6f9a9e0598774892c5ea8e0718ceb7df74087c972a",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_yuuka6_motion.py": "9be2df10fab9a218f3a2fbe45d670a5ae66f771d38979525448879f0573dc218"
+  }
+}

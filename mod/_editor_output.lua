@@ -1218,6 +1218,11 @@ end
 table.insert(LoadRes, function()
     LoadTexture('stage_pic41','Resources/th43/background/stage1/far_blue_1.png')
 end)
+for level,path in pairs({[42]='Resources/Original/11/stage01_0.png',[43]='Resources/Original/12/stage01_0.png',
+    [44]='Resources/Original/16/st01wl_0.png',[45]='Resources/Original/2/preview.png',
+    [46]='Resources/Original/4/preview.png',[47]='Resources/Original/5/preview.png'})do
+    table.insert(LoadRes,function()LoadTexture('stage_pic'..level,path)end)
+end
 
 ---开发者模式
 if FileExist("Creative.lua") then

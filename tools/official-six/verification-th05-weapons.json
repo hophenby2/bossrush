@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "series": 160,
+  "frames": 28800,
+  "compared_bytes": 38658018,
+  "trace_sha256": "0f0b14b4411bc53f8e20f360cf52dd9122cc5647cb5abae1187d8cd811a35317",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_weapons.py": "f16831b095a4dee784884e7d40f05f5f84e3e69ead8d569c387b5b9f485de5c1",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_weapons.lua": "1e68f4b7d958d7a5146986d5db5d9a81dde1bdceedfec83671279bf9b9f2e8b9",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th02_original_machine.py": "d55bf4e71c156e3edef66e7dbcc2a8910c09288c86e3fd70e59f033e10195d9e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_weapons.lua": "19bf0ad226b16968614c540fac7a2cc67fcd23ae7070082afb4c092a1f6ae9b2",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_shots.lua": "f55871c48436c9b6f3b3c91db57ca483cd5694929a06a264f6759e90bf1922b2",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_math.lua": "323ffb3f074fbf845caef6ddafc334edfd1cbc74a27e8751720f057be42293c5",
+    "/Users/happyelements/origin/touhou-sources/th05/probes/units/shot_tables_bindings.asm": "300d4bb7dd1e64cb33300934bbb6328102e289a578635a4711d4cd7ef2e0e4e9",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/player/common.cpp": "ec740418f8ab0f0184250677435a79422a1dbd7beef9d2666c7eb9b621877a92",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/player/reimu.cpp": "e2710de4b9d669855fdc7c52a0a9fe6f6d6969e3f449a5c94fa91ecde3fce710",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/player/marisa.cpp": "f6ffd8412df94a7403d98657a95375685b9e826261c52a07b3ceb28c04c0d315",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/player/mima.cpp": "12aaa79b7302d9fd772ea0ff8d769048bc6976dee4137c83347a4861ad2ee587",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/player/yuuka.cpp": "7ac3d4d5f023482ec1a82ca1880eaa9f457156b6c2cf5d7479006e73234d52e1",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/player/shot_update.cpp": "dd06cac930c471b7d0ac2cd13d1a63b11f812997b2eea4fb5f242a25da73947e"
+  },
+  "scope": "实际原MAIN四机体0..9级全部武器函数、原分配器/随机环/矢量数据和运动函数。每组合四种空/占用/旧记录及有无追踪目标，180帧即十轮原18帧周期。比较64射击槽及其后72字节、活弹缓存拥有前缀、游标与全部射击音效请求。包含魔理沙原L9迭代器不能访问的两项残留分支、魅魔被后续赋值覆盖的纵速度、幽香仅副武器周期和灵梦追踪弹；音频仅为请求。不含四种Bomb/图形或原生整关验收。"
+}

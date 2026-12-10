@@ -1,0 +1,409 @@
+{
+  "activation_controls": 768,
+  "activation_trace_sha256": "5dba020f47d8472ff8f1575fc51bdd510adf7afa283e076bf18b613fb1df80e8",
+  "cases": [
+    {
+      "events": 1121,
+      "held": 0,
+      "input_sha256": "51ff466eb73e92d152a09a8edfd328279883c78a7e61c5d9cb97a383a61df326",
+      "name": "_DM16.TXT",
+      "scenes": 3,
+      "trace_sha256": "ed9b536aa4006702ce2c363c63077f40aa0ce54c196ef7cdba79a5115c1be1be"
+    },
+    {
+      "events": 628,
+      "held": 1,
+      "input_sha256": "51ff466eb73e92d152a09a8edfd328279883c78a7e61c5d9cb97a383a61df326",
+      "name": "_DM16.TXT",
+      "scenes": 3,
+      "trace_sha256": "db1c35c4450f60dd93235e16ef16787c6e44a4ca5604e456da99baf8f223bcdc"
+    },
+    {
+      "events": 844,
+      "held": 0,
+      "input_sha256": "d1cddfaadf00a8d10d28f3b32bb42d39bc1b8eeb94dd924831ad2d06e939931c",
+      "name": "_DM02.TXT",
+      "scenes": 2,
+      "trace_sha256": "c245a65f66d92b0a22e8aee22f3a0b70cf57ec7981e7c94b05a1932c3550e389"
+    },
+    {
+      "events": 482,
+      "held": 1,
+      "input_sha256": "d1cddfaadf00a8d10d28f3b32bb42d39bc1b8eeb94dd924831ad2d06e939931c",
+      "name": "_DM02.TXT",
+      "scenes": 2,
+      "trace_sha256": "8be9f63a45abf12e1915ed2a4bea2097369f67cb5672079647ee4f3f22efd08b"
+    },
+    {
+      "events": 565,
+      "held": 0,
+      "input_sha256": "7627623099a62424bd8179cfce7410bda8b7dd76ebec86c17c1e119bc94f893f",
+      "name": "_DM03.TXT",
+      "scenes": 2,
+      "trace_sha256": "3913653f7ae33841820a0a1d2de292c462bce02d709709d5c0c4f473f42b0da6"
+    },
+    {
+      "events": 327,
+      "held": 1,
+      "input_sha256": "7627623099a62424bd8179cfce7410bda8b7dd76ebec86c17c1e119bc94f893f",
+      "name": "_DM03.TXT",
+      "scenes": 2,
+      "trace_sha256": "79cbc3ffe9cbe4367ca7070ab2e3afd38df5ecb7f30a99fbcd333d740a47efe8"
+    },
+    {
+      "events": 518,
+      "held": 0,
+      "input_sha256": "deb045299947007d78a14c4b722b4113f540583f4f00ad2de85fc4eb6d2ff9b9",
+      "name": "_DM01.TXT",
+      "scenes": 2,
+      "trace_sha256": "ccbdedc472c2df93e9930ea3874c22027adf98579e414508b35670d6b805875b"
+    },
+    {
+      "events": 290,
+      "held": 1,
+      "input_sha256": "deb045299947007d78a14c4b722b4113f540583f4f00ad2de85fc4eb6d2ff9b9",
+      "name": "_DM01.TXT",
+      "scenes": 2,
+      "trace_sha256": "282acdd79bd38c18d7aef8576644a13a3451d645a501b60ec26778aff870ff36"
+    },
+    {
+      "events": 544,
+      "held": 0,
+      "input_sha256": "df0d5a2f25551381be4eefaa75084e78f6ec98a235826b6103fbd4fe4ebf6788",
+      "name": "_DM15.TXT",
+      "scenes": 1,
+      "trace_sha256": "b56d333585b191f76d1176dff0bb215c34385556ac840faa932ad897fdf28951"
+    },
+    {
+      "events": 332,
+      "held": 1,
+      "input_sha256": "df0d5a2f25551381be4eefaa75084e78f6ec98a235826b6103fbd4fe4ebf6788",
+      "name": "_DM15.TXT",
+      "scenes": 1,
+      "trace_sha256": "046a2533f548c99bde96416ae60666ee3539ca316f06bf70ad9f938f579ff098"
+    },
+    {
+      "events": 957,
+      "held": 0,
+      "input_sha256": "4d264f5db670d6d971336adc96bd9213573368b46787cd528a9f8602301b6ddf",
+      "name": "_DM14.TXT",
+      "scenes": 2,
+      "trace_sha256": "b7fcf169f0387832ff373bbed6da43f3c7aa267535ace8ba3a7307f5c55cc390"
+    },
+    {
+      "events": 544,
+      "held": 1,
+      "input_sha256": "4d264f5db670d6d971336adc96bd9213573368b46787cd528a9f8602301b6ddf",
+      "name": "_DM14.TXT",
+      "scenes": 2,
+      "trace_sha256": "d38cd4dd10f3bb0b4d1959cf1d7f694a19a74c0eef815422769a76cafbbf7b11"
+    },
+    {
+      "events": 887,
+      "held": 0,
+      "input_sha256": "619b3663b5b4c4f88b9f838359fc19d89b52234da6437c199178ee4cccb045ed",
+      "name": "_DM00.TXT",
+      "scenes": 2,
+      "trace_sha256": "5dca4b27c18249332172e62495ade494066b1668b841f50528ff1fd40d834283"
+    },
+    {
+      "events": 497,
+      "held": 1,
+      "input_sha256": "619b3663b5b4c4f88b9f838359fc19d89b52234da6437c199178ee4cccb045ed",
+      "name": "_DM00.TXT",
+      "scenes": 2,
+      "trace_sha256": "83dcc90758d01be918b867b587f20da5a182eb31643fac4e125857708423541f"
+    },
+    {
+      "events": 1065,
+      "held": 0,
+      "input_sha256": "67fef1f2be7cc16640ba393043c0d60973881c49d9cd5af7c1743bfc5cbba240",
+      "name": "_DM04.TXT",
+      "scenes": 2,
+      "trace_sha256": "6419c2cf9268438b2efab91ab4e1a53adfa51d7c902ccef74720aa27b2fce4de"
+    },
+    {
+      "events": 600,
+      "held": 1,
+      "input_sha256": "67fef1f2be7cc16640ba393043c0d60973881c49d9cd5af7c1743bfc5cbba240",
+      "name": "_DM04.TXT",
+      "scenes": 2,
+      "trace_sha256": "54febf067e11f4ea4981546c1c848965f64a04eebc2da29785f6d0f5a5247aa4"
+    },
+    {
+      "events": 594,
+      "held": 0,
+      "input_sha256": "db76ccc2cdff805b9ef8adc758692dcab0f4d914bb08f02c8841c7eec49479f4",
+      "name": "_DM10.TXT",
+      "scenes": 2,
+      "trace_sha256": "b348a65fcd665a42d8503c4bcb5f06077eb7851f64fdab884a9aeaffaa600bd3"
+    },
+    {
+      "events": 336,
+      "held": 1,
+      "input_sha256": "db76ccc2cdff805b9ef8adc758692dcab0f4d914bb08f02c8841c7eec49479f4",
+      "name": "_DM10.TXT",
+      "scenes": 2,
+      "trace_sha256": "9f3db105d52a5d3cbb7a21867951334ff87299ba9412b7a142defe3e06d01f1d"
+    },
+    {
+      "events": 510,
+      "held": 0,
+      "input_sha256": "c776d61bf89e9da2814ce6df63695949bb79831c69a569269e32572ab70defed",
+      "name": "_DM11.TXT",
+      "scenes": 2,
+      "trace_sha256": "56832c361c65c5195e07bf534777402f9fb194d3c6f7fcf5380a0e7d5e898267"
+    },
+    {
+      "events": 283,
+      "held": 1,
+      "input_sha256": "c776d61bf89e9da2814ce6df63695949bb79831c69a569269e32572ab70defed",
+      "name": "_DM11.TXT",
+      "scenes": 2,
+      "trace_sha256": "01d61fe661897d56c6e3ccf561086699dea2a01b06cefcb4aebb5f8d06be0059"
+    },
+    {
+      "events": 635,
+      "held": 0,
+      "input_sha256": "d13e5d6fbbb83298ea1974440546dcad5e94b805444c657e2ce6158a090b302b",
+      "name": "_DM05.TXT",
+      "scenes": 1,
+      "trace_sha256": "98f4fb7dc54530f5be7a1151b1e9918ddd688f7db0b5934198fd6b1d7f07f398"
+    },
+    {
+      "events": 384,
+      "held": 1,
+      "input_sha256": "d13e5d6fbbb83298ea1974440546dcad5e94b805444c657e2ce6158a090b302b",
+      "name": "_DM05.TXT",
+      "scenes": 1,
+      "trace_sha256": "34c34ddbadf1e7fb5e8be77e65893a91145cabbaabc432fd7d17515c37bbb046"
+    },
+    {
+      "events": 567,
+      "held": 0,
+      "input_sha256": "ead9c1f8c5d889e0f2601661b446e7b225f6be303258dadaa8adb771080d9830",
+      "name": "_DM13.TXT",
+      "scenes": 2,
+      "trace_sha256": "ed82edba3a4c6970028d7a40b928850456eaece605bdcaeb0402b0b4b4f73ab2"
+    },
+    {
+      "events": 324,
+      "held": 1,
+      "input_sha256": "ead9c1f8c5d889e0f2601661b446e7b225f6be303258dadaa8adb771080d9830",
+      "name": "_DM13.TXT",
+      "scenes": 2,
+      "trace_sha256": "1050d528f497659dea7fe5244ed7a8a8e2638e7476110388fbfefdeca1c57eec"
+    },
+    {
+      "events": 1351,
+      "held": 0,
+      "input_sha256": "7eef461e7c1016590a90458ba167e2f92aadf34109f3492d85bcdf9d50b21a79",
+      "name": "_DM06.TXT",
+      "scenes": 3,
+      "trace_sha256": "c58cd746a50a93a6227e3e5abb10d5afd72ceadf0f26930a8c8d244f864d6c38"
+    },
+    {
+      "events": 756,
+      "held": 1,
+      "input_sha256": "7eef461e7c1016590a90458ba167e2f92aadf34109f3492d85bcdf9d50b21a79",
+      "name": "_DM06.TXT",
+      "scenes": 3,
+      "trace_sha256": "5ea15cb02b9bb5c4ed51f75054c8291cc85ba754592a6ba79089e48fbf026a78"
+    },
+    {
+      "events": 800,
+      "held": 0,
+      "input_sha256": "e2693718aa89d163830e1ae751a110d193358b1547d49779addd75a018073b65",
+      "name": "_DM12.TXT",
+      "scenes": 2,
+      "trace_sha256": "4d92190e73e55053669437cbfdc43cb594820f465693512ef5334f150c404a50"
+    },
+    {
+      "events": 447,
+      "held": 1,
+      "input_sha256": "e2693718aa89d163830e1ae751a110d193358b1547d49779addd75a018073b65",
+      "name": "_DM12.TXT",
+      "scenes": 2,
+      "trace_sha256": "f1007f79be67472e79b5c646b0b81b0879c68417ead139bf84e31f21d01b4cf1"
+    },
+    {
+      "events": 368,
+      "held": 0,
+      "input_sha256": "9235e43bfeb5c1f738a7e61f31e74d0c5ad02601cdebb8ee9eae56e97a95c6c7",
+      "name": "_DM14B.TXT",
+      "scenes": 1,
+      "trace_sha256": "5ed316be86011283d5ed2bfd66a205c999293cb8eb15722ac6e4f2746055f37c"
+    },
+    {
+      "events": 206,
+      "held": 1,
+      "input_sha256": "9235e43bfeb5c1f738a7e61f31e74d0c5ad02601cdebb8ee9eae56e97a95c6c7",
+      "name": "_DM14B.TXT",
+      "scenes": 1,
+      "trace_sha256": "022d4262219b99910685e8e75d8c5c10ac741abe22b27a3a336e4013e29778a6"
+    },
+    {
+      "events": 495,
+      "held": 0,
+      "input_sha256": "1182f079dad762c0190c66fe65f228cc4be614d6876b2aa5ea47ca09be3ace86",
+      "name": "_DM04B.TXT",
+      "scenes": 1,
+      "trace_sha256": "fa287177cda12f9608f27ce5a595089ac96c4d92d22175001a6eec9e60618e8d"
+    },
+    {
+      "events": 313,
+      "held": 1,
+      "input_sha256": "1182f079dad762c0190c66fe65f228cc4be614d6876b2aa5ea47ca09be3ace86",
+      "name": "_DM04B.TXT",
+      "scenes": 1,
+      "trace_sha256": "ef0b57584eb4ad4ca3b3bad86e70829b58801156b49c96aa6c9e2f9993574f84"
+    },
+    {
+      "events": 7,
+      "held": 0,
+      "input_sha256": "1e4369626282b6edfb27c9289db698c0acf5d89208c63bbcfdf8b0172d1b5d68",
+      "name": "synthetic-0",
+      "scenes": 1,
+      "trace_sha256": "2d2c2ba511ee3256ab93982ea1fe4bd1f0221b5a97db5863dc7b5c433f850f5e"
+    },
+    {
+      "events": 7,
+      "held": 1,
+      "input_sha256": "1e4369626282b6edfb27c9289db698c0acf5d89208c63bbcfdf8b0172d1b5d68",
+      "name": "synthetic-0",
+      "scenes": 1,
+      "trace_sha256": "2d2c2ba511ee3256ab93982ea1fe4bd1f0221b5a97db5863dc7b5c433f850f5e"
+    },
+    {
+      "events": 7,
+      "held": 0,
+      "input_sha256": "77d2549f6c242e048e4054be771a8ce18b5787db7671259d0ae4d0f9a66cd98b",
+      "name": "synthetic-1",
+      "scenes": 1,
+      "trace_sha256": "7e94dade2d1c3de4418202efddb6cc273dce0938bafd206936b4a4611713b640"
+    },
+    {
+      "events": 7,
+      "held": 1,
+      "input_sha256": "77d2549f6c242e048e4054be771a8ce18b5787db7671259d0ae4d0f9a66cd98b",
+      "name": "synthetic-1",
+      "scenes": 1,
+      "trace_sha256": "7e94dade2d1c3de4418202efddb6cc273dce0938bafd206936b4a4611713b640"
+    },
+    {
+      "events": 6,
+      "held": 0,
+      "input_sha256": "0a970be6c2fea8f05e05647f304f73d46ee55ec714433579d4606884d2939879",
+      "name": "synthetic-2",
+      "scenes": 1,
+      "trace_sha256": "08036a6ff24a752dc7405b69e90e9ce503e25559b74120d2d5f54e6978207fe6"
+    },
+    {
+      "events": 6,
+      "held": 1,
+      "input_sha256": "0a970be6c2fea8f05e05647f304f73d46ee55ec714433579d4606884d2939879",
+      "name": "synthetic-2",
+      "scenes": 1,
+      "trace_sha256": "08036a6ff24a752dc7405b69e90e9ce503e25559b74120d2d5f54e6978207fe6"
+    },
+    {
+      "events": 6,
+      "held": 0,
+      "input_sha256": "afd88a76a0e20d595bcfe4c8c56ccebaec06b402430bb9ca6996811c78b8584f",
+      "name": "synthetic-3",
+      "scenes": 1,
+      "trace_sha256": "4666af8d1f03dd826003fbdacb3a1e6a0a93f0c0fc5048bb1d639c6559242a80"
+    },
+    {
+      "events": 6,
+      "held": 1,
+      "input_sha256": "afd88a76a0e20d595bcfe4c8c56ccebaec06b402430bb9ca6996811c78b8584f",
+      "name": "synthetic-3",
+      "scenes": 1,
+      "trace_sha256": "4666af8d1f03dd826003fbdacb3a1e6a0a93f0c0fc5048bb1d639c6559242a80"
+    },
+    {
+      "events": 37,
+      "held": 0,
+      "input_sha256": "0534e403ef95e9057468131a7a6beb1b2a364ff1dffd0fc9aaa392aad6ccafe7",
+      "name": "synthetic-4",
+      "scenes": 1,
+      "trace_sha256": "b6ca112aedec22a9eb2b132a258c232eb6b57ceb8c1865807287961b4a0ee1e0"
+    },
+    {
+      "events": 37,
+      "held": 1,
+      "input_sha256": "0534e403ef95e9057468131a7a6beb1b2a364ff1dffd0fc9aaa392aad6ccafe7",
+      "name": "synthetic-4",
+      "scenes": 1,
+      "trace_sha256": "b6ca112aedec22a9eb2b132a258c232eb6b57ceb8c1865807287961b4a0ee1e0"
+    },
+    {
+      "events": 29,
+      "held": 0,
+      "input_sha256": "2421e0f50ff474b541ebcbe95b29ba4b840cd1a1689cfb4d74d7b8a9b7539f11",
+      "name": "synthetic-5",
+      "scenes": 1,
+      "trace_sha256": "c466e66a0bf5f081c7cefc399778fb112cd09283092d096729141e2dce2b4c79"
+    },
+    {
+      "events": 29,
+      "held": 1,
+      "input_sha256": "2421e0f50ff474b541ebcbe95b29ba4b840cd1a1689cfb4d74d7b8a9b7539f11",
+      "name": "synthetic-5",
+      "scenes": 1,
+      "trace_sha256": "c466e66a0bf5f081c7cefc399778fb112cd09283092d096729141e2dce2b4c79"
+    },
+    {
+      "events": 4,
+      "held": 0,
+      "input_sha256": "e2009403ba7425c63b36519f51fac8a074684c0096ceb61ee2624caf1949adbd",
+      "name": "synthetic-6",
+      "scenes": 1,
+      "trace_sha256": "19bee509291f44932e9b67e3d47759a7104de0077850b2bdd50a1217f867af0c"
+    },
+    {
+      "events": 4,
+      "held": 1,
+      "input_sha256": "e2009403ba7425c63b36519f51fac8a074684c0096ceb61ee2624caf1949adbd",
+      "name": "synthetic-6",
+      "scenes": 1,
+      "trace_sha256": "19bee509291f44932e9b67e3d47759a7104de0077850b2bdd50a1217f867af0c"
+    },
+    {
+      "events": 3,
+      "held": 0,
+      "input_sha256": "c29a5ee3577d5eb2a599d86a89bd0ea6aa9c295ec1c61c58ab1cb3d55143b101",
+      "name": "synthetic-7",
+      "scenes": 1,
+      "trace_sha256": "fa65c42c5b07433056eeacd99e635e399ebbd08610b47f0d7c90f49cb93bff07"
+    },
+    {
+      "events": 3,
+      "held": 1,
+      "input_sha256": "c29a5ee3577d5eb2a599d86a89bd0ea6aa9c295ec1c61c58ab1cb3d55143b101",
+      "name": "synthetic-7",
+      "scenes": 1,
+      "trace_sha256": "fa65c42c5b07433056eeacd99e635e399ebbd08610b47f0d7c90f49cb93bff07"
+    }
+  ],
+  "font": null,
+  "limits": "原版CPU对照完整请求及游标；原始输入、等待、图形、音频调用由上游探针拦截。非完整原生会话、非物理PC-98显示验证。",
+  "native_sha256": "621222ddfa8ede04d39ee2f7771f988197eb57db5fb9c738bb95ab4d422ab762",
+  "observed_utc": "2026-12-10T07:13:55+00:00",
+  "passed": true,
+  "scope": "MAIN load2000 DS8000 main01 0AAF:2A7C/26CC/25DA/26A3 and2454 activation. Complete ordered box/text/face/sprite/resource/palette/audio/delay/wait/scroll requests and retained offset/cursor/side/default after every original scene; activation also checks original dialog invocation and STD frame count.",
+  "target_sha256": "077440a3c4e9ab52e72e9bae411276c47edc11995b5c2b83dfc83fbc039dc58b",
+  "unicorn_engine_sha256": "7207c8e3d7a63118fb0bca73e01816797fd51b1d8a39a4cbc7abfd562ee59c85",
+  "unicorn_version": "2.1.4",
+  "upstream_commit": "8468c6ff9d80b2d4b9afe419c05900f412f10c93",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th04/port64/dialog.cpp": "98024cbca790c694c3d3d17836fb1acc59b34b66f037188786a02a8cd7eef6f5",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/dialog.hpp": "0248f9f2f685c6833aed47899655b07f15af9cf8f61f4296a5047bd87aac4783",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/verify_dialog.py": "60dd0306fe904e2b7c190f0b4e3f211706b6abb84e61c8e5b4d5cf412f01e347",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_dialog.lua": "e086bea406d60a48b537aa4dff35c88bb95a6f0c04880f32d61230f186a8e608",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_dialog.lua": "19f0e7774d2d6b7e5150e5577f09cb76f4a0e15a9a77f544a24790ba43af5974",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_dialog.py": "114f3d16f31a2876900894a087aa408feab991a0a0243a48d780fd15c48eaa98"
+  },
+  "asset_manifest_sha256": "89365fa9242d08efaa73f97ad220ef3d0c59008d7094bf87625113da62e7ce8c"
+}

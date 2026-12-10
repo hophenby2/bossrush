@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "stage_setups": 112,
+  "std_frames": 3584,
+  "compared_bytes": 77136,
+  "trace_sha256": "66224f9cadc83e46c02ba81131fcbfa03b766de67640b21daaeb973a93798676",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_setup.py": "7e394f9174af499613f93ecdd660174f1179058bad852417432a01184fc241e6",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_setup.lua": "25cdca615fbfc40f20bf8fbfcc03ac54754cc910c9d9847a9b440e0af499d9b5",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_setup.lua": "00aa188e2dac52210ae87063db13a119de024843ee920467830f4fc1da2c586d",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_explosions.lua": "1273958121d8f9c671aa918cf77b01e364808cdc92006e314bbf219d2d5a6806",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/stage/setup.cpp": "93445cd09a6c2d01e8f430ce84b03e66ff1e901e0d4187d37cfbd032d368c2b5",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/dialog/boss_transition_body.inl": "99be05b1f34f6a60bd327655cbeb9f18985a16c9638a4ec0ef162fbd93092880"
+  },
+  "scope": "原MAIN七关setup、四难度与四组保留字段，比较Midboss/Boss/Boss2、爆炸、原近/远回调、资源加载顺序和文件名；保留Extra未写速度、六面未装BMT、Extra沿用st03.bb、仅指定关卡写移动精灵等行为。实际执行STD停止/页1门、16位统计回卷、对话返回后回调切换，最终资源解码和对话内部为明确服务边界；不是TH05完整原生关卡验收。"
+}

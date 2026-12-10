@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "upstream_commit": "b54e333d5f9594928fceaf7150483399f9c8a0b0",
+  "frames": 163840,
+  "series": 40,
+  "trace_sha256": "b2e698a95c743c2769a1bc7fcdc7e5fbdc5415f05eeec5c51ad1543f0991ca5e",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/bullet/bullet.cpp": "516ce69dbfc46b30ea0d75fd24214d2297a080ba711811a1d6b8b0e96ae20d8d",
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/bullet/bullet.hpp": "70c539fd42622cbfce46e7a269950de56ccb0b4996a6699ba4e45c5e120995c9",
+    "/Users/happyelements/origin/workspace/tools/ReC98-native-six/th02/main/bullet/impl.hpp": "ba4216de7941c9d6fd57a43aa3a06dd21c7f62a5a8b762235f22527b87e35a4b",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_bullets.py": "5711699ba3006fa4dfc40d813c4c368763dd50878a27afd06c95619ef697888b",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_bullets.lua": "45a859de80f60d9cf1bd405cc79d397f96b38b275a26fe9f7ac584ee3120a716",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_bullets.lua": "cd5245803b8015f581735ddafc8d1704bc72ae883d0e6458fbbf636413c07d32",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_math.lua": "520ab9f0ede55d98f8332aa32b8dead422d9642044748293e618518e06c403ed"
+  },
+  "scope": "完整原bullet.cpp与固定ReC98组宏；5难度×4表现值×2效果开关连续BSS状态。逐帧150槽全部20字节、原IRand火花初值、随机环消费、原叠弹/全部组值/特殊运动/碰撞/两页坐标以及全部有序VRAM失效和显示请求。数学函数单独有原16位ASM验证；本检查不是完整MAIN或原生游戏执行。"
+}

@@ -28,6 +28,12 @@
 | `mod/GAME/th41.lua` | 39 | 祈华梦 |
 | `mod/GAME/th42.lua` | 40 | Like Dreamer |
 | `mod/GAME/th43.lua` | 41 | 栖霞园 |
+| `mod/GAME/th44.lua` | 42 | 地灵殿（已接入；macOS 原生无头验收通过） |
+| `mod/GAME/th45.lua` | 43 | 星莲船（已接入；macOS 原生无头验收通过） |
+| `mod/GAME/th46.lua` | 44 | 天空璋（已接入；macOS 原生无头验收通过） |
+| `mod/GAME/th47.lua` | 45 | 封魔录（已接入；macOS 原生无头验收通过） |
+| `mod/GAME/th48.lua` | 46 | 幻想乡（已接入；macOS 原生无头验收通过） |
+| `mod/GAME/th49.lua` | 47 | 怪绮谈（已接入；macOS 原生无头验收通过） |
 
 文件编号、内部 level、练习显示序号、原作编号和 `card_id` 是不同概念。仓库仍有历史关卡文件，文件存在不等于当前入口会加载它。`core.lua` 的 `STAGE_COUNT` 是历史 level 范围的上界，不是当前保留作品的数量。
 

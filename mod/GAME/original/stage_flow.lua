@@ -136,6 +136,12 @@ function F.units(level)
     if level==36 then return assert(TH38,'雪莲华未载入').units() end
     if level==37 then return assert(TH39,'幕华祭永夜篇未载入').units() end
     if level==41 then return assert(TH43,'栖霞园未载入').units() end
+    if level==42 then return assert(TH44,'地灵殿未载入').units() end
+    if level==43 then return assert(TH45,'星莲船未载入').units() end
+    if level==44 then return assert(TH46,'天空璋未载入').units() end
+    if level==45 then return assert(TH47,'封魔录未载入').units() end
+    if level==46 then return assert(TH48,'幻想乡未载入').units() end
+    if level==47 then return assert(TH49,'怪绮谈未载入').units() end
     F.install()
     local out,seen={},{}
     for _,chapter in ipairs(assert(F.order[level],'不支持的原作练习关卡')) do

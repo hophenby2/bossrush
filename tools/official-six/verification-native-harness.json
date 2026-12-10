@@ -1,0 +1,168 @@
+{
+  "scope": "验收工具诊断：既有TH06的符卡/非符/道中，各跑超时与击破；不计作六作移植验收",
+  "new_ports_accepted": false,
+  "native_harness_cases": 6,
+  "runs": [
+    {
+      "run_id": "8b07afc76d7b42daaff4fe5205c9ca5c",
+      "diagnostic": true,
+      "source_fingerprint": "b47c8855bf259d2b4441ca649a430eac7ad725670df2726ba4da7180f6f77c05",
+      "binary_sha256": "986b8359ef9f76f617a0f5f855daa1a7acfe501c31b9dbdd949d0b33244124c9",
+      "window": {
+        "visible": false,
+        "focused": false,
+        "activation_policy": 2
+      },
+      "wall_seconds": 31.59518341673538,
+      "records": [
+        {
+          "frames": 1679,
+          "key": "6/3901/timeout",
+          "mode": "timeout",
+          "kind": "spell",
+          "game": 6,
+          "passed": true,
+          "remaining": 0,
+          "renders": 1548,
+          "id": 3901,
+          "ended": 1,
+          "initialized": 1
+        },
+        {
+          "frames": 841,
+          "key": "6/3901/defeat",
+          "mode": "defeat",
+          "kind": "spell",
+          "game": 6,
+          "passed": true,
+          "remaining": 0,
+          "renders": 710,
+          "id": 3901,
+          "ended": 1,
+          "initialized": 1
+        }
+      ],
+      "result_sha256": "2449c8711d7fc6f8e424cdee343df6d25ac4ab19fdc04f4d2f57b9c55bbcb977"
+    },
+    {
+      "run_id": "e9585487ddb842d78097dede289e5c1e",
+      "diagnostic": true,
+      "source_fingerprint": "85a138209dc087aa74907ebe892fdb1c451200112986f32356b9a3f22e47c101",
+      "binary_sha256": "515bda0451d94b1218d5c276fff3a68dea6771cc84ce04f232bcd346ebf8d289",
+      "window": {
+        "activation_policy": 2,
+        "focused": false,
+        "visible": false
+      },
+      "wall_seconds": 35.523003082722425,
+      "records": [
+        {
+          "renders": 1668,
+          "id": 3900,
+          "frames": 1799,
+          "kind": "nonspell",
+          "game": 6,
+          "ended": 1,
+          "remaining": 0,
+          "passed": true,
+          "key": "6/3900/timeout",
+          "mode": "timeout",
+          "initialized": 1
+        },
+        {
+          "renders": 876,
+          "id": 3900,
+          "frames": 1007,
+          "kind": "nonspell",
+          "game": 6,
+          "ended": 1,
+          "remaining": 0,
+          "passed": true,
+          "key": "6/3900/defeat",
+          "mode": "defeat",
+          "initialized": 1
+        }
+      ],
+      "result_sha256": "4924ad2cd4ed2973a2e4d6247c6feec1200c97c992140e053ee3b52f08a04699"
+    },
+    {
+      "run_id": "ff5e23e83f514e398d03a73aa1931c81",
+      "diagnostic": true,
+      "source_fingerprint": "85a138209dc087aa74907ebe892fdb1c451200112986f32356b9a3f22e47c101",
+      "binary_sha256": "515bda0451d94b1218d5c276fff3a68dea6771cc84ce04f232bcd346ebf8d289",
+      "window": {
+        "visible": false,
+        "focused": false,
+        "activation_policy": 2
+      },
+      "wall_seconds": 49.99175725039095,
+      "records": [
+        {
+          "id": 4000,
+          "frames": 2367,
+          "mode": "timeout",
+          "passed": true,
+          "ended": 1,
+          "renders": 2236,
+          "game": 6,
+          "remaining": 0,
+          "kind": "road",
+          "initialized": 1,
+          "key": "6/4000/timeout"
+        },
+        {
+          "id": 4000,
+          "frames": 2367,
+          "mode": "defeat",
+          "passed": true,
+          "ended": 1,
+          "renders": 2236,
+          "game": 6,
+          "remaining": 0,
+          "kind": "road",
+          "initialized": 1,
+          "key": "6/4000/defeat"
+        }
+      ],
+      "result_sha256": "d3ce0a2105b17f4d47aba2140c9fcb41d2eb73db697b903a5e98fdd3a76d2d30"
+    }
+  ],
+  "acceptance_gate": {
+    "passed": false,
+    "expected_failure": true,
+    "missing": [
+      {
+        "game": 11,
+        "error": "作品尚未登记到实际内容入口"
+      },
+      {
+        "game": 12,
+        "error": "作品尚未登记到实际内容入口"
+      },
+      {
+        "game": 16,
+        "error": "作品尚未登记到实际内容入口"
+      },
+      {
+        "game": 2,
+        "error": "作品尚未登记到实际内容入口"
+      },
+      {
+        "game": 4,
+        "error": "作品尚未登记到实际内容入口"
+      },
+      {
+        "game": 5,
+        "error": "作品尚未登记到实际内容入口"
+      }
+    ],
+    "source_fingerprint": "85a138209dc087aa74907ebe892fdb1c451200112986f32356b9a3f22e47c101",
+    "window": {
+      "activation_policy": 2,
+      "focused": false,
+      "visible": false
+    },
+    "result_sha256": "ec5854c4d5eef7ee64b9f2de83b0494263d1a330285977be163eefdda8383478"
+  },
+  "harness_sha256": "0d9f1b5ea1187bfd329a563d09fe3b2deaf3ce8810fb320e4f535b7e81280285"
+}

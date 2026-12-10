@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "main_sha256": "9e9a323781e793738c8e3a5b575d99c0cb6a71bac8c3d581178976b4977f0a92",
+  "tables": [
+    {
+      "name": "sparks",
+      "source": "/Users/happyelements/origin/workspace/tools/ReC98-native-six/th02/sprites/sparks.bmp",
+      "source_sha256": "58d15248a7c1da6a8fe635d5ff73913e2c7935c203330e4460e585682bc7a0b0",
+      "main_offset": 131338,
+      "bytes": 1024,
+      "sha256": "5ab46089e6a7e1df8d725a25ab88183ba2aef573c9d1a6cd80abd46b57a06299"
+    },
+    {
+      "name": "pellet",
+      "source": "/Users/happyelements/origin/workspace/tools/ReC98-native-six/th02/sprites/pellet.bmp",
+      "source_sha256": "220a46e267056dc4af64b80942721bc1f4679f090ae1b6d9c88b9bab02b3da70",
+      "main_offset": 130416,
+      "bytes": 128,
+      "sha256": "c71493792a3d146169f5f3874eb22c711329c1a6330c887e586b94364c5b4aa5"
+    },
+    {
+      "name": "pointnum",
+      "source": "/Users/happyelements/origin/workspace/tools/ReC98-native-six/th02/sprites/pointnum.bmp",
+      "source_sha256": "276e12b78078234b7edab14653a93e93eaf4354fbc66c5b0ff5036207d1c9e30",
+      "main_offset": 130712,
+      "bytes": 104,
+      "sha256": "bfd3d7ea9308f78605038019b07210cae66fe1115d48feedcf2aea697898a7db"
+    },
+    {
+      "name": "bombpart",
+      "source": "/Users/happyelements/origin/workspace/tools/ReC98-native-six/th02/sprites/bombpart.bmp",
+      "source_sha256": "5cd36fe1dce039aff29335d796e756330363ed580210216935049a115d71c585",
+      "main_offset": 131298,
+      "bytes": 40,
+      "sha256": "f10c9ec4dc1aca3da4e27a720cb2bbc0c14753576caa0c558d36a9878b0a0276"
+    }
+  ]
+}

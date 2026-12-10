@@ -1,0 +1,20 @@
+{
+  "upstream_commit": "8468c6ff9d80b2d4b9afe419c05900f412f10c93",
+  "cases": 2240,
+  "routes": 4,
+  "power_levels": 10,
+  "shot_slots": 68,
+  "scope": "CPU全槽、命中缓存/重复命中、激光、循环和共享随机游标；不是原生游戏实测。",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th04/port64/shot_contracts.cpp": "9d094bd6e27e4161003454f58cb894804b031c250a49d463e08aa8a34e6ad3cc",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/player_shots.cpp": "6a5987ce89effe5fe2dfdfc55fd2f2f67afada889f5d946f86ebadbf17828c87",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/motion.cpp": "117157376f09dfec0bb44fdf7b59e98a08d064a5a0666b3f3cf2b403304009ac",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/random_ring.cpp": "6da6fe325c4c88d8fb26e51b95976395f95844183655361c5234eb07a26816a5",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/random_lcg.cpp": "6d30928c5bde4d3d869878cd26883b4a68f964afbeb57086216f5a81a02739a4",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_shots.lua": "6d2a180ccd85331668779b21f869457be0ffd73a4ad68faac8cd0be974e04fcd",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_vm.lua": "a3630cc4bb26da92feba089b5f3a58a4cc54504c2761c3345cc5e803c6d4dd6a",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/4/motion_tables.lua": "408074e5855a30d192ee4021414d723e2a1e6d1e78b9b0711c04c4cd3ef36e4e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_shots.lua": "423d92e240df2e5857ddcd60c8054e80a6704b07867538da2e884d6a261a43dc",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_shots.py": "f8962980ed5444398b8915044f3be0c24ecb7a7415fa4a63d6ab7ec53c378097"
+  }
+}

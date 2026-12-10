@@ -1,0 +1,21 @@
+{
+  "scope": "TH11发射器16种原始指令、8个发射器、18个变换槽；不含子弹更新、碰撞和绘制",
+  "source_commit": "8c6b3f0310a59a249a302053616c5b3d9942e28c",
+  "instructions": 312,
+  "compared_bytes": 1553760,
+  "sha256": "99ae3659b7188434c8e87bc883cce910637a45142a5bbc66a0777b3adde06534",
+  "geometry": {
+    "cases": 2592,
+    "max_absolute_error": 6.000000007944095e-08,
+    "absolute_tolerance": 1e-05,
+    "relative_tolerance": 2e-06,
+    "scope": "9种原始发射几何及随机消费次数；浮点与arm64编译参考比较；不是x87逐位一致验证"
+  },
+  "source_files": {
+    "SecondaryActorInstructionCases.inc": "f9c618764df62a294c9b7396f6b397236226d986696ba76b5ca12840c260d63b",
+    "SecondaryActorInstructionRecords.hpp": "6abffcd4a96c7921aa0a944aaa19a728451d2a1439a9c875d93989bbe2a65085",
+    "BulletSpawn.cpp": "8cfbb2f5e067a092128e275ce46cba5ddde80b68ec42b493cc899d49f108fcb3",
+    "AngleMath.cpp": "b99cd5758785556c2bbc0fe45eb8ba795007d93da4d8d3613b81093c93249d1d"
+  },
+  "runtime_sha256": "d38b178bd34e9fe28fa8fa1739c2497182fdc7898db9d1138082b15640b6cf09"
+}

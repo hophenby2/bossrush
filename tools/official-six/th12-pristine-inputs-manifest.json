@@ -1,0 +1,315 @@
+{
+  "game": 12,
+  "source_archive": {
+    "path": "/Users/happyelements/crack/thtkGUI-th20tr/[th12] 东方星莲船 (汉化版+日文版).rar",
+    "size": 370133536,
+    "sha256": "312a24a24d9c9828b16d84478e84a4d316e9359b58c5e5368bfefaf6e25e201e"
+  },
+  "accepted_inputs": {
+    "exe": {
+      "path": "/Users/happyelements/origin/workspace/native-six-pristine/th12-rar-20261209/[th12] 东方星莲船 (汉化版+日文版)/th12.exe",
+      "size": 737280,
+      "sha256": "d8d644d2e64957a3031b1a1399d0502e1ddaa5252d2c4e492770ad6717827628"
+    },
+    "dat": {
+      "path": "/Users/happyelements/origin/workspace/native-six-pristine/th12-rar-20261209/[th12] 东方星莲船 (汉化版+日文版)/th12.dat",
+      "size": 31320247,
+      "sha256": "dca82df072ba51c4b74c3d41ea1cbdcb91f709ce7cfea23599ee52caa34f2d72"
+    }
+  },
+  "rejected_dat": {
+    "path": "/Users/happyelements/crack/thtkGUI-th20tr/[th12] 东方星莲船 (汉化版+日文版)/th12.dat",
+    "size": 31319885,
+    "sha256": "40848774cb3a9c67c96d02dd3f7a59716102d430d17e705d7f6ddbfd3d9e6a3c"
+  },
+  "reason": "旧解压目录DAT包含重复stage01/default/st01bs/st01mbs/st01mbs2条目，一面与default被修改；按用户指令从RAR重新解压，来源目录不变更。",
+  "changed_files": [
+    "stage01.ecl",
+    "default.ecl"
+  ],
+  "removed_modified_files": [
+    "st01bs.ecl",
+    "st01mbs.ecl",
+    "st01mbs2.ecl"
+  ],
+  "unchanged_assets": {
+    "ascii.anm": {
+      "size": 179084,
+      "sha256": "770cd0fff8d278a98940ffeeb155e7daacda8b94545c25c3d51e046d1ebb099c"
+    },
+    "bullet.anm": {
+      "size": 1306424,
+      "sha256": "e3204da64932a75f5042b49c2666f7989d400ec8b27ff096381f825da69f92a0"
+    },
+    "enemy.anm": {
+      "size": 755836,
+      "sha256": "65770259699b133283db0e19ddf2fdcb4267b8aaa3b2a40a213983b7240d67b2"
+    },
+    "front.anm": {
+      "size": 1520328,
+      "sha256": "605131ea645c3f55b7e12e05fcc98d4f9e89beb1d8b1976d72a5a9b487255670"
+    },
+    "pl00.anm": {
+      "size": 1403268,
+      "sha256": "a9342db91d5a02477b5d43a71c96e8648be595909f96340e946e5390654b0803"
+    },
+    "pl01.anm": {
+      "size": 1911744,
+      "sha256": "2208a997b86fc70e723197635e59b78bde2f2fe9524029acd5fd6d2ad82799d6"
+    },
+    "pl02.anm": {
+      "size": 1911508,
+      "sha256": "1b5fbea72243dc3a4bbf92e4503b89753fc081a59bc62ffe14006e34261da1c5"
+    },
+    "sig.anm": {
+      "size": 1229356,
+      "sha256": "f208d2bf41e5c3481e5c0659522dc662dc834e47116ddb0fa9a72f5ca0407d4a"
+    },
+    "st01logo.anm": {
+      "size": 83548,
+      "sha256": "88308d540e74ff4de244982181c8c4b100fa833ca01a8acd515da521a3d46bba"
+    },
+    "stage01.anm": {
+      "size": 393904,
+      "sha256": "a89c779fe8cfbb73dce13c3962cacc1ee12345cf9575ce40eaccb129b78002c7"
+    },
+    "stgenm01.anm": {
+      "size": 2291576,
+      "sha256": "ed4095afed0c2057ae6997ef774f5d298683bf1084274338f80f096560733c4e"
+    },
+    "stage01.std": {
+      "size": 2092,
+      "sha256": "a4b0397de0998ce80d726ded8547a614751f440df2edf77148b7edcf33595dd9"
+    },
+    "st02logo.anm": {
+      "size": 149084,
+      "sha256": "0a5b1e5fb8d6db84a85e10b116490b2218a4f943d2da100b336a80936e36e991"
+    },
+    "stage02.anm": {
+      "size": 655956,
+      "sha256": "7ff68934457461772741d1ae48ffb0f105af2c93b2a0ccdaa40cfdb5aaaa28b4"
+    },
+    "stgenm02.anm": {
+      "size": 3763576,
+      "sha256": "bd932135f073441bde6cd2873616c1b0ebe7ddbde1a46ff82981e9333893f797"
+    },
+    "stage02.std": {
+      "size": 1876,
+      "sha256": "7f4536fd5f8133133b2107b185038550cbb93c7bbe94ba298d65b60117661f25"
+    },
+    "st03logo.anm": {
+      "size": 83548,
+      "sha256": "9a8145b25c5504cf34017d4f69e9e5027119143137e880a1eef5f9ab62c81a50"
+    },
+    "stage03.anm": {
+      "size": 1264036,
+      "sha256": "07a29aad34b83bd51943970f61022be56dc334752c943bd731e6c3b0f7c29135"
+    },
+    "stgenm03.anm": {
+      "size": 3936904,
+      "sha256": "2da79412e5d56f0821ba32cbe9de61657801e475aae56890aa51dbffbab7d950"
+    },
+    "stage03.std": {
+      "size": 2744,
+      "sha256": "a3a796e387ff3a9e92909a231c012a34dd7544d436ef7c761cb13d77ef66f992"
+    },
+    "st04logo.anm": {
+      "size": 83548,
+      "sha256": "1c5e9edda2d833345eb44bdff6c42c4b8bd982ee74f0cbe048efd93b28a38832"
+    },
+    "stage04.anm": {
+      "size": 2557160,
+      "sha256": "a6521330dfdc22cd0644cae82777e267e942de0071a13b4857e50c08b19c2f36"
+    },
+    "stgenm04.anm": {
+      "size": 3496664,
+      "sha256": "489f6557f7edb9983ea399da8194c428724b92f6cbd2f38e7149bf6fd42f910f"
+    },
+    "stage04.std": {
+      "size": 2544,
+      "sha256": "2b693e5c5d97a05033d843906ab265b8e31044c6e8f11f79ab05936936ba09b0"
+    },
+    "st05logo.anm": {
+      "size": 83548,
+      "sha256": "e19d61fa1ff906aa30519009a736a325c540d07fe00fa7352ba95dfdf55ac0ab"
+    },
+    "stage05.anm": {
+      "size": 918696,
+      "sha256": "c8c0c2bddb07fcd7d3ea9218a5773776a484cb30c3829312b92a82d3fddcc549"
+    },
+    "stgenm05.anm": {
+      "size": 3644308,
+      "sha256": "cf50e5a5c32365ca25d3e2946753ec8349c7ba307c5d7d841cab1390a864442d"
+    },
+    "stgenm05m.anm": {
+      "size": 1559216,
+      "sha256": "b05348d1f05923e3ef1941a2a1b1dbae966c584470bcfd5e11e46aa4cfe17a7b"
+    },
+    "stage05.std": {
+      "size": 2384,
+      "sha256": "1e8ac886c7292463d8c02f655738c850898cf7688a9c52e499d206b3ff9f7d3c"
+    },
+    "st06logo.anm": {
+      "size": 83548,
+      "sha256": "a9965da1dd6699f8f63749e7086c4ccdec1cae2793af96fbb8eac1d9d6d2685e"
+    },
+    "stage06.anm": {
+      "size": 1433412,
+      "sha256": "cf5780eec63d9148136e1de5c081e949b271184b7efc1ed9025637dcb4afa2ec"
+    },
+    "stgenm06.anm": {
+      "size": 5548940,
+      "sha256": "b21fd3da91e9a844e9796cba11af660cc3d1750edbe11506f7c2c92e43c453d4"
+    },
+    "stage06.std": {
+      "size": 2180,
+      "sha256": "7b7732c257d5577e4b627838ee4394c264c615090ebd855af5ea3c8ba39b910e"
+    },
+    "st07logo.anm": {
+      "size": 149084,
+      "sha256": "7f310439f2824c5e41e8e9e0da9baaa7e43a2cdfc50cb50fd000e36eec387ee8"
+    },
+    "stage07.anm": {
+      "size": 655956,
+      "sha256": "7f1f6d52ab944d3e1d8579a2d9d151e4b86865cd004fca5e0fae8de40d9f1914"
+    },
+    "stgenm07.anm": {
+      "size": 3498248,
+      "sha256": "b46da4494e7bc593bc3fa43a82e749c14a22bde4d5d28c0be7fe14cd87e059e0"
+    },
+    "stgenm07m.anm": {
+      "size": 2521172,
+      "sha256": "919f79de319fbac5c1fca2dea1f81858cfe3dca685d87e9614f3577f701be67d"
+    },
+    "stage07.std": {
+      "size": 1876,
+      "sha256": "14eeb604096b324cc7a555ae7b4f12a75f861060156fe2f4371e7924227047f0"
+    },
+    "text.anm": {
+      "size": 22472,
+      "sha256": "d152090dcbe1addca564981eaaf87af21f372a0366cb4d5e92bd447681e41cf3"
+    },
+    "title.anm": {
+      "size": 8531280,
+      "sha256": "ef340c9bfed490adce4f37219ec4304856c5e1356c47fb98951d73a9d203e530"
+    },
+    "title_v.anm": {
+      "size": 4512,
+      "sha256": "fde28f8791cf2b7a76c3456e99e823ed4ee0bd43330dbe006c9828196e634f82"
+    },
+    "pl00a.sht": {
+      "size": 3856,
+      "sha256": "8881f2c760b3df400a8ebfe5b26c10adac7e0cf19d1d7a235f18bc1c185da58a"
+    },
+    "pl00b.sht": {
+      "size": 2816,
+      "sha256": "6b7bbeeb251a7c95199c55f166f98525bf97aa6636c46ea7efb43f94de2f4aa3"
+    },
+    "pl01a.sht": {
+      "size": 2816,
+      "sha256": "2de3b0484daf8063d4d4bfe0ef8ee8f7d2a5c40e03d631bf443c1fc8619a9621"
+    },
+    "pl01b.sht": {
+      "size": 4272,
+      "sha256": "ed77ddb3aad806b29a40e48782b713dc029b00e5662ff139c703d6a768936a00"
+    },
+    "pl02a.sht": {
+      "size": 3856,
+      "sha256": "5c618ee1ea9435fdf2e4a9472d93584e12794a824e90d012cebe8fdf9dd83cb6"
+    },
+    "pl02b.sht": {
+      "size": 3128,
+      "sha256": "02e4caed526ca56ce15b5bd172818fec5ea0a2f03337f925018281a599718790"
+    },
+    "e00.anm": {
+      "size": 1230024,
+      "sha256": "93a775b96f3bc8518c7dfa7b78bc1550d158dc9ca2ddb3297829a9fe3ad4be90"
+    },
+    "e01.anm": {
+      "size": 1230024,
+      "sha256": "6002b328e3a7afd875a42d121c8d5bb6860b264898fc0d2f9c9b1b6ed94b8de1"
+    },
+    "e02.anm": {
+      "size": 1230024,
+      "sha256": "4aef6d5e8e18eb2d0913666a35adcc177b9f0d1fb591456e0ab083432fbd715d"
+    },
+    "e03.anm": {
+      "size": 1230024,
+      "sha256": "39cc3d3647e2790e63cd276268a5f83994352411514f736abba680d54d93b819"
+    },
+    "e04.anm": {
+      "size": 1230024,
+      "sha256": "e9959b11ef40a7a7a827ddd8f84b98c64392ee7c15925abcc947799203e3fcb0"
+    },
+    "e05.anm": {
+      "size": 1230024,
+      "sha256": "d6b4d1c3b4cc3b8fce60f3f25dcdfaef5226509ec75545271ad429626fc8ea53"
+    },
+    "e06.anm": {
+      "size": 2460048,
+      "sha256": "91f3899e4f30bc41402d3776a7e8345ede2553e0f2cd7af973a6104b7b64ee91"
+    },
+    "e07.anm": {
+      "size": 1845036,
+      "sha256": "4f67bbfaee9db4d5bf7ac480c45f0eca6d59a8ac5ecf3c976697a6b5239c604a"
+    },
+    "e08.anm": {
+      "size": 1845036,
+      "sha256": "3ead7b381d9741fb07dce15aebdd257f38c173549a88b79ec28b60bcb39e2397"
+    },
+    "e09.anm": {
+      "size": 1845036,
+      "sha256": "6a8fec0d76a1ade9ab6d920a44e5142192fd82fd2c716f0b2ad6b227bf006c80"
+    },
+    "e10.anm": {
+      "size": 1845036,
+      "sha256": "614cd66c688e7c78230cf74632ba99e02b07fd9e41ad37371d73864f43c94516"
+    },
+    "e11.anm": {
+      "size": 1845036,
+      "sha256": "fb56e99e91a8b7659e4fef98927de48369eaaccb5b3b296c31e30b3535e7dad2"
+    },
+    "staff.anm": {
+      "size": 3066072,
+      "sha256": "340418a46174513f652bf8a9265d1e352ba44780144e926242b297b80d6df136"
+    }
+  },
+  "ecl_files": {
+    "stage01.ecl": {
+      "size": 80008,
+      "sha256": "5d0b8c46296ffd84f89379a4d7ee0e510068d8ed0d8672d841327ff38657895d"
+    },
+    "stage02.ecl": {
+      "size": 79320,
+      "sha256": "ce19b58da3ea113cd7597ef9aebc16ba64ee5b4b280757ab5b2c7e23d5f77eb1"
+    },
+    "stage03.ecl": {
+      "size": 93080,
+      "sha256": "ad1294cf0e56e596cfd665b98f4cd8355d495068de276475d6108a726e6dd763"
+    },
+    "stage04.ecl": {
+      "size": 80868,
+      "sha256": "7686722459a68faa19b36f2cc4304ea064ce919d0aba5be981987beb05443b2a"
+    },
+    "stage05.ecl": {
+      "size": 89080,
+      "sha256": "ecc5b7c2c161c810e2a57309185264192b8089a16d9c7338999887381351da80"
+    },
+    "stage06.ecl": {
+      "size": 108300,
+      "sha256": "593702a90e700dd7f251239de3525e7ae0de2ebe796ebd8f3b0e481bf4d78f11"
+    },
+    "stage07.ecl": {
+      "size": 56940,
+      "sha256": "dc5173a0188428a80937447484e9ebc40374854fa072979530eab306480c3fe9"
+    },
+    "stage07boss.ecl": {
+      "size": 109416,
+      "sha256": "d3b0d9a88c5246e55922ea53a4bbc2a69d293c1778f2e30a6fdca7faf1b093e4"
+    },
+    "default.ecl": {
+      "size": 7900,
+      "sha256": "2220e4dfe5d1f68a8a969b26aeac4ab8f1265533641bff5282ba2a7fe9528600"
+    }
+  }
+}

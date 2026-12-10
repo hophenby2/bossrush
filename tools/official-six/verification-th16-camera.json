@@ -1,0 +1,23 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "d3dx_sha256": "0b28546be22c71834501f7d7185ede5d79742457331c7ee09efc14490dd64f5f",
+  "cases": 768,
+  "culling_results": {
+    "0": 142,
+    "1": 626
+  },
+  "max_absolute_error": 0.0001220703125,
+  "windows_calls": {
+    "msvcrt.dll!??2@YAPAXI@Z": 2,
+    "msvcrt.dll!??3@YAXPAX@Z": 3,
+    "ADVAPI32.dll!RegOpenKeyA": 2,
+    "msvcrt.dll!memset": 2,
+    "KERNEL32.dll!GetVersionExA": 2,
+    "KERNEL32.dll!IsProcessorFeaturePresent": 1
+  },
+  "scope": "原始43C780平面相机、43C940三维相机及40A7D0距离/16点投影裁剪；真实D3DX，GPU SetTransform为仅记录矩阵的明确边界，ANM管理器为空，不含GPU像素/完整游戏。",
+  "code_sha256": {
+    "mod/GAME/original/16/camera.lua": "36a0cef5c2252bec5271759ce82bc17a140a06e00fa927a4d6d4e87743429212",
+    "mod/GAME/original/16/matrix.lua": "e0e7bee414a9c81172c030267ec30667c978d4c25167277754f1bec0054825e7"
+  }
+}

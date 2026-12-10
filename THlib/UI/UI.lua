@@ -404,6 +404,7 @@ function lstg_ui:drawFrame()
     self["drawFrame" .. self.type](self)
 end
 function lstg_ui:drawFrame1()
+    if TH44 and TH44.hud.frame()then return end
     if ui.NativeHUD.frame() then return end
     if ui.OriginalHUD.frame() then return end
     SetViewMode "ui"
@@ -525,6 +526,7 @@ function lstg_ui:drawScore()
     self["drawScore" .. self.type](self)
 end
 function lstg_ui:drawScore1()
+    if TH44 and TH44.hud.draw()then return end
     if ui.NativeHUD.draw() then return end
     if ui.OriginalHUD.draw() then return end
     SetViewMode "ui"

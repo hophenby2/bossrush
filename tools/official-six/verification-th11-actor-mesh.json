@@ -1,0 +1,7 @@
+{
+  "scope": "原作SecondaryActorUpdate圆场网格；普通/173号符卡、两组颜色、三位置、120帧；不含GPU绘制",
+  "sampled_vertices": 33120,
+  "max_absolute_error": 3.100000003541936e-05,
+  "source_sha256": "5bb307f47bd4a3e81089c33e52ea2d27e4774d7fb73064f388747c774bd35975",
+  "runtime_sha256": "a72f16f71426b67888f2c8554bf2f93d34dda6bbd7aeda79fb74126807e8214a"
+}

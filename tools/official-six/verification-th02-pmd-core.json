@@ -1,0 +1,160 @@
+{
+  "passed": true,
+  "game": 2,
+  "run": "/private/tmp/th02-pmd-core-20261211pc",
+  "board": "PC-9801-26K",
+  "master_hz": 4000000,
+  "sample_rate": 48000,
+  "refresh_ns": 17723227,
+  "frames_per_song": 18000,
+  "records": [
+    {
+      "name": "BOSS1.M",
+      "samples": 15312868,
+      "nonzero": 15234741,
+      "pcm_fnv64": "3157a617637a9581"
+    },
+    {
+      "name": "BOSS2.M",
+      "samples": 15312868,
+      "nonzero": 15302158,
+      "pcm_fnv64": "ba821bc5ee46988f"
+    },
+    {
+      "name": "BOSS3.M",
+      "samples": 15312868,
+      "nonzero": 15298870,
+      "pcm_fnv64": "50dc48e15e15993f"
+    },
+    {
+      "name": "BOSS4.M",
+      "samples": 15312868,
+      "nonzero": 15300798,
+      "pcm_fnv64": "5b25a8072bd93655"
+    },
+    {
+      "name": "BOSS5.M",
+      "samples": 15312868,
+      "nonzero": 15300269,
+      "pcm_fnv64": "7be5fbca3ac93513"
+    },
+    {
+      "name": "END1.M",
+      "samples": 15312868,
+      "nonzero": 15288292,
+      "pcm_fnv64": "7c047497a595bd01"
+    },
+    {
+      "name": "ENDING.M",
+      "samples": 15312868,
+      "nonzero": 15301919,
+      "pcm_fnv64": "f0f030e6699d0067"
+    },
+    {
+      "name": "MIMA.M",
+      "samples": 15312868,
+      "nonzero": 15302486,
+      "pcm_fnv64": "23828f4116822aef"
+    },
+    {
+      "name": "OP.M",
+      "samples": 15312868,
+      "nonzero": 15298783,
+      "pcm_fnv64": "b1a8edf9c4f22913"
+    },
+    {
+      "name": "STAGE0.M",
+      "samples": 15312868,
+      "nonzero": 15162507,
+      "pcm_fnv64": "248d59f0840882e5"
+    },
+    {
+      "name": "STAGE1.M",
+      "samples": 15312868,
+      "nonzero": 15265556,
+      "pcm_fnv64": "4bf74200b05f231b"
+    },
+    {
+      "name": "STAGE2.M",
+      "samples": 15312868,
+      "nonzero": 15296360,
+      "pcm_fnv64": "ca74772087bc21db"
+    },
+    {
+      "name": "STAGE3.M",
+      "samples": 15312868,
+      "nonzero": 15298946,
+      "pcm_fnv64": "db00d80156643327"
+    },
+    {
+      "name": "STAGE4.M",
+      "samples": 15312868,
+      "nonzero": 15299530,
+      "pcm_fnv64": "4de7d8aa5dbba7cb"
+    },
+    {
+      "name": "STAGE5.M",
+      "samples": 15312868,
+      "nonzero": 15301861,
+      "pcm_fnv64": "49dba6caf08ef17d"
+    }
+  ],
+  "resource_sha256": {
+    "STAGE1.M": "c495961a0a1dd6ac351f67252c427a1e32eadddf32f723af74484818d7ae66ee",
+    "STAGE5.M": "8e1def06c11b66dd4ada1faf2b08ae0b81cc360c4a6e60b86f546add7a0c01ba",
+    "HUUMA.EFC": "8bb2e609a0b8789728c431000b2d17de9e15969177e525ed4cd104928aedc830",
+    "BOSS3.M": "b3aaccd06ad5430f89d4d9b3488cce4b1c810b9d9d8010c58d210396298a2670",
+    "STAGE2.M": "3afeec0b5540b0ac4df255638922c77889fa7058d27e49b2dc2d1e6136a430da",
+    "BOSS4.M": "d533c3e139b3a019194557384dd304fd9fd7248e9e4e9d2f08d3d93286dd742b",
+    "STAGE3.M": "46664afd7b473092841dd962d17df4883d5346ce0c946930824fd049fab976e5",
+    "OP.M": "65308fa8ff99b7f6c42e5f87eeb1d5c8a58c1e9f98e93484dc84b7db009a5e99",
+    "MIMA.M": "4f15eae02b63d6dc254d498f9f5872912943e30dca08621443d689162e0c52d4",
+    "END1.M": "35a3fba0d8eefa525fb78c1906fd719dd4c4b6d99db0621ae64d5e89c14a78cd",
+    "BOSS1.M": "c3baf374aef5763106da5eb9afa4ed2a8d52d8c955dcfc24de8942dea4b57d89",
+    "BOSS5.M": "47a8a83a4fd0bbb1d1f9a63df0226f2a97ee885599ee2e53fc56f7ae995444c6",
+    "STAGE0.M": "9e21a9a19fa3ff697945a8e10edd18a6081f1669d3efb25b3bf932c07f4d1b12",
+    "STAGE4.M": "41b189dc062ab3376468f325fe2207a979c837b401c5a9a3f9251bf4e2067708",
+    "BOSS2.M": "97c1bd6d79afaecb80346f8059c9ccc1421bac412ef360c292c96e972fe79a1d",
+    "ENDING.M": "b1d263cff1489c49ef6a668bbb87a2c7f6213b27837f47c1e52c99b48403cf27"
+  },
+  "sha256": {
+    "tools/official-six/check_pc98_pmd.py": "867fa62137af24bbcd73ad98e0f5b3a72d64683e981edfdaa975212d09594b12",
+    "tools/official-six/pc98_pmd_probe.cpp": "9d2f30aee2b3b0f1143f245e95d83d3764e2d6e55f798e41117375821d1fcc0c",
+    "tools/official-six/pc98-pmd-source.json": "444defcd616f7a6f6ffc427dee24d2e10602935eb34704764362075cff0bf0b1",
+    "android/native/pcm_filter.hpp": "0ded45ce58da98f2adcb89fc11109216c1b5c21351d82278eed8813b2c636f54",
+    "android/native/pmd_clock.cpp": "cff93fc7b1a3a07be098e67f89c3bd2a01bfc99c317b79a50e105904af79810c",
+    "android/native/pmd_clock.hpp": "93a0b56930b41b526ebe316703a31854f435fb4f543815ab9e44307ff9ff17b9",
+    "android/native/pmd_fm_effects.cpp": "bc47ecbaa86f5b9c4e6deebbb755ecb83870cadb9cada05814bb3d3f866cb3e7",
+    "android/native/pmd_fm_effects.hpp": "dc214aa76ed04ca41fcad90e85db884f93d1b96f4800fafa0901d36fb3c61984",
+    "android/native/pmd_fm_player.cpp": "ae879e2021935eb09eba4f6a3224c9e4806fc0f140d61c0413a758e18ba43070",
+    "android/native/pmd_fm_player.hpp": "c8261b20e687286647b0990f775cb56fbe9dd810139d0ce5d04124755f5c2639",
+    "android/native/pmd_musical_fm.cpp": "0882be359b8503d7ce6fba3eb9f806d0cb61384da52a315dee3528a19f34dca3",
+    "android/native/pmd_musical_fm.hpp": "6652692523f073386bb53f12d47cfa7c9bcd8750bedbde8e31be68171ef077e3",
+    "android/native/pmd_musical_lfo.hpp": "5719c94b4d9ff2d37b54a8173ba44829ce39567a031ac7a8f1b44339d0089eb6",
+    "android/native/pmd_musical_ssg.cpp": "11550963ae2d82fadb3d7893575c8eae305d9456be1c103b1219e7821a71745a",
+    "android/native/pmd_musical_ssg.hpp": "4db8654375b2cc6082c2f8595f6a35e8699d214125d706f77e23ea6511b5e317",
+    "android/native/pmd_pcm.cpp": "0be0f2610529f600c0cc2692f7254ddf8f58ab192f2399e2ca502c368aa510f5",
+    "android/native/pmd_pcm.hpp": "eab6ed24953406198425624deb25612adb0d4ff88ba8b182f1b07533df1acfa3",
+    "android/native/pmd_resident.cpp": "4482b81aac8940e421ae3381eb8d9e13b0118da1332887a03211e5c68526a02f",
+    "android/native/pmd_resident.hpp": "76051e8dc41dd2bd9194ae233cf2c2e487a6a5d56d08be9b136a40478fdff4f6",
+    "android/native/pmd_rhythm.cpp": "3c496527f2842b99006e54bcf5ddc8411996c70a73bb6c7d0b4785ad3593a6b3",
+    "android/native/pmd_rhythm.hpp": "5382412868ebf15874aa4ba02dd334e402df98ff1c7d128397c5a1aa94674b52",
+    "android/native/pmd_sequence.cpp": "bbbc688422cf985227da5a4892d60d2eed2d145a6d23c244c4d779bd7a6ef17c",
+    "android/native/pmd_sequence.hpp": "9c3d7ca223b989e07cf53c4131628db5a800ab6b6d2b336c8bd8034e28c6806d",
+    "android/native/pmd_ssg_effects.cpp": "94264dae8d63b1cc1969c324b30daa02d65b83cc4b5e7c7acb9c7a37425bcd62",
+    "android/native/pmd_ssg_effects.hpp": "3548ae7a5c933a7d8af06d4e115cb8b0c95903bf5d8836fcfe048b23e9680f05",
+    "android/native/pmd_timer_player.cpp": "0dd43c17ff22a2be894072683e623fe1c73a9f999f932bba2f5d6621e3fe5c8e",
+    "android/native/pmd_timer_player.hpp": "577b673c2f0d8c396209074e71ce127819122759399b4dc80b46ae194e88cbc3",
+    "android/native/sound_control.hpp": "6a5d13a8b400d08675a156daa40fa88b4f01cb2999e83ec515c6992c3d36339b",
+    "android/native/ymfm.h": "f5ab6fed63c8669abab8403e0e93132e1dad0ae4d8e4954e7836ab9e5b228405",
+    "android/native/ymfm_adpcm.cpp": "74e5ded129ea7e532112e5b637d0a7bd4e127fd83331f1fac32011723051d4e0",
+    "android/native/ymfm_adpcm.h": "5933691971493b853a9be443f6e6fd74f63869aa21225f66dd89fc20de20914d",
+    "android/native/ymfm_fm.h": "1bf1557ce3909e9986eb011e1c26ed34e80bf974d5f543331a45b419f6ce87f4",
+    "android/native/ymfm_fm.ipp": "4fb7fe59d4494a19e9f9c7888eb644a63d86e109fdefb27a8117bf6a5f6ab4b9",
+    "android/native/ymfm_opn.cpp": "4f912945f25239a75d66a72c1f86ac3d17b49f584fbd58d00de0a4f089e9b7c2",
+    "android/native/ymfm_opn.h": "1d86e3b4713f47b649878a3bd718a3fc64e240ed735f85a3f95d6cc44f43e1e8",
+    "android/native/ymfm_ssg.cpp": "73a3028a77f13f3769b7705079659eb8325431a67b8164ded25e12f324f42bfd",
+    "android/native/ymfm_ssg.h": "27966b0887fe98f2d06a96be2776c911107e2f2a13a64f9a349e1ffc19cf7584"
+  },
+  "scope": "正式导入的PMD/IRQ/YMFM驱动逐首实际解码与PCM合成，音效每503个刷新切换，覆盖所有使用ID。固定4MHz与原刷新纳秒。未把CPU合成等同实际音频设备；M86/MIDI未覆盖。"
+}

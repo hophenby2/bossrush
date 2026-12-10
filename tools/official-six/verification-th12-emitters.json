@@ -1,0 +1,7 @@
+{
+  "scope": "TH12原始出生几何；九类阵列、两种偏移半径、五角度、16数量组合；不含对象指令及游戏验收",
+  "cases": 28080,
+  "max_absolute_error": 1.6000000016447302e-05,
+  "source_sha256": "732be7f8df3dae04375ce214a0a2b718f05f3ad60343ca394c11d7434767f397",
+  "runtime_sha256": "8d013aeacdfe77d61c8f946cf45f988f23804bde7c157549459a56462ad4c0e8"
+}

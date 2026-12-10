@@ -1,0 +1,16 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 108,
+  "states": 4428,
+  "max_absolute_error": 0,
+  "scope": "原始411E70/413860/406190；出生、活动、离屏回收、等待/延迟、插值、同帧重入、有限循环和暂停状态；ANM执行/玩家接触使用明确返回0的边界夹具，不含其内部行为，不代表游戏内实测。",
+  "code_sha256": {
+    "mod/GAME/original/16/bullets.lua": "1c9b7ce89046597feb21c7ea232dad67e849dc3eb40e607bcba4f14c7aa4c558",
+    "mod/GAME/original/16/bullet_motion.lua": "687b3da7f0ad4d217b178f4fa76aca9bf53f81905d1e88acd69a01f3d6683d2e",
+    "mod/GAME/original/16/timer.lua": "504db32b34b67578603f0cd2797bb8bbeea08ebfec98774cee9d294d8c1c11cc",
+    "mod/GAME/original/16/interpolation.lua": "4df5b083c8c2736ca5787fde1c0f87be4e08b794cf8fdc81fd129016ebccdc58",
+    "mod/GAME/original/16/emitters.lua": "70384456ae1a14059a942a78cdf1ab530871b922d7cddc2ef694f9234357e235",
+    "mod/GAME/original/16/bullet_types.lua": "83962509618c36e01acc59c2c49ef9b609064b48e0785b57c845a933beb24907"
+  }
+}

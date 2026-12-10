@@ -1,0 +1,12 @@
+{
+  "scope": "四个原作判定函数，返回值、状态转移与命中触发；不含自机移动/资源/动画",
+  "cases": 7320,
+  "source_commit": "8c6b3f0310a59a249a302053616c5b3d9942e28c",
+  "source_files": {
+    "SecondaryPlayerRectangle.cpp": "aacb6d5d8b5509f474cb4412af4ea6a2269a7b87d2b3a0de3fc61dcc68ad4145",
+    "SecondaryDamage.cpp": "1114c3c9d9aefa9eaffed14884df717b5dae1828f4b5fcf807a59e34d21ff6fb",
+    "LaserPlayerCollision.cpp": "58c60ce20cdeda6a22adbf2d9bab0802f43d22634bc244ed24b2bdae14896adf",
+    "LaserPlayerOverlap.cpp": "7bfa394c1c5b4f3bb2c1dfca88b8c9c853d3b37362077ac3e0aad6b4369bbee1"
+  },
+  "runtime_sha256": "46b203cca9bb6a722a510285d301d3a8dcd1397f6dccd5d5ff9d51ef05a2c044"
+}

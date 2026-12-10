@@ -1,0 +1,17 @@
+{
+  "scope": "两类原始Update函数；无命令、无碰撞、固定精灵；几何/状态/计时/缩放，不含清除、动画或游戏验收",
+  "cases": 360,
+  "frames": 117208,
+  "max_absolute_error": 1.9100000017147067e-06,
+  "source_commit": "8c6b3f0310a59a249a302053616c5b3d9942e28c",
+  "source_files": {
+    "LaserInfiniteUpdate.cpp": "08eb9980eff1afb08b8cf92468121b3e07bfd4dac78841bf8f2d5291704eebff",
+    "LaserLineUpdate.cpp": "8c08a47a65d0798d3f66f573190d9a2a1594783ce21c0d66027d9020fa399845",
+    "SecondaryViewport428850.cpp": "211d2cbe1f69cc234e4573272e5eb9fcd83837eed21cfabfb0ead92fc96d944d",
+    "AngleMath.cpp": "b99cd5758785556c2bbc0fe45eb8ba795007d93da4d8d3613b81093c93249d1d",
+    "StageTimer.cpp": "0a1850c930b241941a25e3ff32c06bffb19e490e1b762697849c6a0b700024f7",
+    "StageTimerSet.cpp": "95ab4c5af1d87567cd768b71fa516d2d5e9b3765d69e9fd809291249cca5c90a",
+    "SecondaryActorMotion.cpp": "821f3b53e6954566b5dc467741c3ab9e0974afd4953415bd95a3db03d454b087"
+  },
+  "runtime_sha256": "0a6457370e4d156b60c213cf6c5f1d173f711ef51e26db35cb30c08d75ba6e74"
+}

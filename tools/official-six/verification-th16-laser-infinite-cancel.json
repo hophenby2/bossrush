@@ -1,0 +1,11 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 1944,
+  "max_absolute_error": 0,
+  "scope": "无限类436670/435880/436C70圆形/旋转矩形/全消，端点包含差异、保护、效果脚本/跟踪、16单位取消点和切分创建参数；ANM工厂、物品工厂、分配/构造/初始化为显式边界。直线全消不含被内联的低弹型效果分支；不含画面。",
+  "code_sha256": {
+    "laser_line.lua": "b244afe2a6aac28d2f8f03c90c7561d79b310a21bd1088063155103b5c4b9b41",
+    "laser_infinite.lua": "e2fcd6be5b2c060a3f0566a5e962b702bdf18dc56fd6389fbc8b01ef67454ecd"
+  }
+}

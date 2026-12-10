@@ -1,0 +1,13 @@
+{
+  "exe_sha256": "d8d644d2e64957a3031b1a1399d0502e1ddaa5252d2c4e492770ad6717827628",
+  "cases": 144,
+  "bytes": 71424,
+  "sha256": "8157d9dce9957d8586dd8c9617e1a2686ae70278d59e91c0bc65369436a0911b",
+  "native_dispatch": "0x4154d0",
+  "factory_boundary": "0x428450仅截取输入并返回ID，不执行工厂",
+  "runtime_files": {
+    "mod/GAME/original/12/laser_packets.lua": "a2f232fcb7bbc3bd38f67a5aca446cce15c98ccf9f38e8b228e42609259c9096",
+    "mod/GAME/original/12/emitters.lua": "2e88f12e19287814e80e1fd2c60da2c5106f1fc9f6e1c35737dd8aee84d6885c"
+  },
+  "scope": "三类激光完整参数、18变换槽、八个发射器、相对/绝对偏移及角度归一化；没有覆盖激光对象更新、绘制、碰撞及整游戏验收"
+}

@@ -1,0 +1,17 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "start": 4846304,
+  "end": 4858448,
+  "records": 44,
+  "stride": 276,
+  "table_sha256": "ea4d254992e42aa487e13b1359f5fcf6e73ec5e382230574bd8bf16dc5e6d236",
+  "cleanup_start": 4787904,
+  "cleanup_sha256": "acdc10cea5bdf65ac3fcb5a9ed178bd90ab71bf54dbf4cce6358582aa6d9cbd0",
+  "cpp_initializer_matches_exe": true,
+  "source_files": {
+    "src/BulletManager.h": "d9cdd75e7f5b31526efb82ba7788a0454157e2472ce8280f5df6d7b7dd68ca52",
+    "src/Laser.cpp": "072faa81483d2aaaf8f315f0b1df04ada8c494e45fcc79306e0bb6b2a3aa2b9f",
+    "src/BulletManager.cpp": "8b9d131b464703f3a6f478020efd560e4177b12945fc3037d72bbc8c6e7317d1"
+  }
+}

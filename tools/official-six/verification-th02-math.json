@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "upstream_commit": "b6ba5b0a529edbb31efdf8c0e939263804f8ee47",
+  "angles": 10878,
+  "original_divide_faults": 6,
+  "polar_vectors": 2816,
+  "random_reads": 393216,
+  "compared_bytes": 1409276,
+  "assembled_code_sha256": {
+    "iatan2": "69b6ccabcaabbd8a6a61b285613e6c71f2387704c0b7f8dc866a7e7407eff499",
+    "irand": "b247f4b063812b557a1600bd21914a54370290aed3909ea746078e00ca4fa04d"
+  },
+  "irand_reads": 32768,
+  "sha256": {
+    "/Users/happyelements/origin/workspace/tools/ReC98-native-six/libs/master.lib/iatan2.asm": "e56477c2b566000d18a808ef4882b4c14354178c945d9d03062fb98d9ea71e3d",
+    "/Users/happyelements/origin/workspace/tools/ReC98-native-six/libs/master.lib/atan8[data].asm": "32fa99e4d17731cca123c8934a875c92866a5ed90aa4b1bbdccf6ee7e40cb724",
+    "/Users/happyelements/origin/workspace/tools/ReC98-native-six/libs/master.lib/sin8[data].asm": "f0840bd0a674d0bea61cba242d957be4456ad33dd67bb3098a0ced08913ffc84",
+    "/Users/happyelements/origin/workspace/tools/ReC98-native-six/th02/math/randring.inc": "44f912ff009fa345486361dd0cbbdad447d42eef9632cb25ea2b7accd75bea3f",
+    "/Users/happyelements/origin/workspace/tools/ReC98-native-six/libs/master.lib/random.asm": "a2759dae92008b72845c67e6caa183d54c22f9b2c8199de2101b82daf35aab82",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_math.py": "5b1240780fa1b0e4980e557db8595f2ef461dc300a4b18e9bdf6d2154c315f61",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_math.lua": "f449e0e03794af10bd2c28098d63ec08f85c61d4e574f785783e6b8180f7ea75",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_math.lua": "520ab9f0ede55d98f8332aa32b8dead422d9642044748293e618518e06c403ed",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/2/motion_tables.lua": "a9436bd48eaa422861e19113966746c58c26f64f42a0225ec2ab77e6948ab64b"
+  },
+  "scope": "原IATAN2、IRand与两个随机环读函数由固定master.lib/TH02 ASM重装进16位近调用框架，用Unicorn实际执行；包含符号极值、原除法异常、255号WORD读取和游标别名，以及8种32位种子的IRand返回值与完整种子。polar与原整数乘法/算术右移公式核对；不代表原MAIN镜像或完整游戏执行。"
+}

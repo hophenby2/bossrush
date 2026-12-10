@@ -1,0 +1,21 @@
+{
+  "exe_sha256": "d8d644d2e64957a3031b1a1399d0502e1ddaa5252d2c4e492770ad6717827628",
+  "cases": 270,
+  "frames": 21870,
+  "max_absolute_error": 4.941406359648681e-07,
+  "native_functions": [
+    "0x439630",
+    "0x439b10",
+    "0x4385b0",
+    "0x41a9f0",
+    "0x43a480",
+    "0x43a6b0",
+    "0x43a810"
+  ],
+  "runtime_sha256": {
+    "mod/GAME/original/12/player_shots.lua": "33bc354fbe714336e0596099e19d660f8656184556d849beda2e38bdaf93f750",
+    "mod/GAME/original/12/player_motion.lua": "2ee94a90cad6473b3a8700c8e00b709ebb98cf6e6cee8c98a73dbe038b863089",
+    "mod/GAME/original/12/anm_quad.lua": "328492b3b6f501b70cda0209e9ce8d885581ed2239575cd5c01adcf987b2defe"
+  },
+  "scope": "六机体全部不同射击类型/回调/角度/速度/子机组合，工厂及完整256槽更新；原始目标搜索和运动执行；固定持续存活8×8动画及显式动画/音效服务，不含命中、实际ANM或整游戏验收"
+}

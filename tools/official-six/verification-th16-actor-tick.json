@@ -1,0 +1,17 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 200,
+  "frames": 3200,
+  "max_absolute_error": 0,
+  "scope": "完整41D1E0/41D2E0及原始运动/逻辑/定时器/空fog；五种运动、全局倍率、敌机slowdown钳位/还原、重复更新门及ECL内改倍率的先后次序。仅ECL运行为空闲线程边界，ANM ID=0且无伤害/体术/回调，不含真实关卡。",
+  "code_sha256": {
+    "actor.lua": "8a0262c015a8665e9c88f60854b4a81e405c6fb4d1a8ac4b5e328fb524dee2d6",
+    "enemy_commands.lua": "7c6de5fb25a8a92d83583fd1e4493edf0f32fca5ddf8c21305049f8dc966c163",
+    "enemy_logic.lua": "135c6b21503e4599e5ed5ec6358268af63aab374c747357b2fe1f49b19dc9545",
+    "enemy_variables.lua": "f6f9e0266fe2ed82fa7148ac5614210b894010a500a770f2728de7928935c68b",
+    "actor_motion.lua": "3cd27c031f4b13cfb346b952b3c035e334b2e3f11e1b53d31dc6d171d4577e5b",
+    "timer.lua": "d90f455f0aa652bfd3a49ca399515766a82d6fc769799fb21f59cc780c42893b",
+    "../modern_vm.lua": "de3319fa88fd94ff00dad77da2d5f3267d87c59582db3116305d72bb573ee456"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "cases": 2048,
+  "requests": 638976,
+  "compared_bytes": 5124096,
+  "trace_sha256": "52ead2aa400abb2d68d5de6ba03432f3b83d794477f3b9012c364b2d007e5230",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_invalidate.py": "371608f76ed84dc1a5491d783df78c887dac16e8f00bc7c94b93a75bec8019ae",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_invalidate.lua": "d58bb5a359de6e9cbe5515e4840a0e58eb55e3b751471ed76230ec9696276f96",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th02_original_machine.py": "d55bf4e71c156e3edef66e7dbcc2a8910c09288c86e3fd70e59f033e10195d9e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_bullets.lua": "e8818983cefd9b4e966d2c3d2b0b751b4038c6408b569ffbf6bf8da782d7b5f9",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_gather.lua": "fc5e2a5b2a8bc03b9232dee97ac9630dc9a1a8a131ab61052430ca1bdbbf13f2",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/bullet/gather_invalidate.asm": "e560e7b6784e23668a63a1f27730c47686d1a581cec28b541830bce4d5d852e5"
+  },
+  "scope": "原MAIN E40E..E4B6完整失效函数。比较180小玉/220大玉、不同生成状态与zap/clear情况下的所有请求、聚集全部16槽与逻辑右移的负半径矩形，以及最后共享宽高。背景图块写入仅为服务边界；不是原生游戏画面或完整TH05验收。"
+}

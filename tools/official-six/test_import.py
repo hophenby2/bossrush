@@ -1,7 +1,10 @@
 """磁盘导入的格式边界；验证分片文件和损坏链，避免提取出错误的原作资料。"""
 import struct
+import tempfile
 import unittest
-from import_sources import Fat12
+from pathlib import Path
+from unittest.mock import patch
+from import_sources import Fat12,import_windows,WINDOWS_EXE
 
 
 def image():
@@ -51,6 +54,15 @@ class ImportTests(unittest.TestCase):
 
     def test_no_parent_paths(self):
         with self.assertRaises(ValueError): Fat12(image()).read('GENSO/../MAIN.EXE')
+
+    def test_duplicate_dat_scripts_are_rejected_before_extraction(self):
+        with tempfile.TemporaryDirectory()as raw:
+            root=Path(raw);(root/'th12.dat').touch()
+            size,sha256=WINDOWS_EXE[12]
+            listing=b'Name Size Stored\nstage01.ecl 32 16\nstage01.ecl 48 24\n'
+            with patch('import_sources.identity',return_value={'size':size,'sha256':sha256}),patch('import_sources.run',return_value=listing)as run:
+                with self.assertRaisesRegex(ValueError,'重复资料条目'):import_windows(12,root,root,root/'output')
+                self.assertEqual(run.call_count,1)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,10 @@
+{
+  "exe_sha256": "d8d644d2e64957a3031b1a1399d0502e1ddaa5252d2c4e492770ad6717827628",
+  "anm_sha256": "2208a997b86fc70e723197635e59b78bde2f2fe9524029acd5fd6d2ad82799d6",
+  "script_sha256": "ac766eb3521b4fbcb13d52516c7a4e5f624626646ca1501306d6bdc1afa13e62",
+  "cases": 20,
+  "frames": 1640,
+  "max_absolute_error": 4.98321550690406e-10,
+  "runtime_sha256": "1a127ef80f25f6f8d583b15d15f447d88e81857f2a4aeb9a60750fd1e85f23b2",
+  "scope": "原始 pl01/7 字节码及455630完整事件/返回/插值执行，贴图绑定为8×8边界；无回调/related节点的Notify存储环境；不含像素或整游戏验收"
+}

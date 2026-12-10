@@ -1,0 +1,104 @@
+{
+  "passed": true,
+  "upstream_commit": "b54e333d5f9594928fceaf7150483399f9c8a0b0",
+  "records": 400040,
+  "series": 40,
+  "phases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "attacks": [
+    [
+      1,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      6,
+      0
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      6,
+      3
+    ],
+    [
+      8,
+      0
+    ],
+    [
+      8,
+      1
+    ],
+    [
+      8,
+      2
+    ],
+    [
+      8,
+      3
+    ],
+    [
+      8,
+      4
+    ],
+    [
+      8,
+      5
+    ]
+  ],
+  "trace_sha256": "8c9238c6ba7a06333f925bcdcefaf5e2131f03d3103f1517d58c659c5a15a456",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/units/stage3.cpp": "770820dfd08219bed580c37335cbc7ebe9879e9316362d6383f61c363f3bdb1b",
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/midboss/m3.cpp": "73cb86c9b366fa785235689f19cae81e5dc74c5303c4d3e40dedd0cb45cfe98c",
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/boss/b3.cpp": "72859ee134213b399f2a95e678ab1e0265fcb39caf54c7183db478ce05462c78",
+    "/Users/happyelements/origin/workspace/tools/ReC98-native-six/th02/main/boss/b3.hpp": "5dadeefb123300be74c12557d7f1a0850268912ba2156780801dc2a79c16112a",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_stones.py": "36561ac1eb49b25610c215c421ce8eb9f81368cb5a3593710e473adbc1a17df4",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_stones.lua": "f8769281d76308f0d2675e0a8022df0385205fb547fc62d62d702367525563d3",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_stones.lua": "465c14474d99176ee2045ed1ea2ed8371a64100958f84ee205745e03330d771b",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_stage3.lua": "7260789b3bd58f7b05b6d4b965b5cb444e5808a64b80da6a6dccd262095d0b98",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_boss_common.lua": "52d2c1b93bf0984e42a8962b11751724f8caf3dcd5906dc7a7f173ce3bbb230b"
+  },
+  "scope": "完整原stage3.cpp/m3.cpp/b3.cpp，五难度×效果开关×四伤害输入。实际共享数组/背景、全部九阶段与18个攻击区间、石块开合/24列图块动画、HP/超时击破/掉落及完整结尾请求，逐帧全部池/随机/调色板与有序服务请求。包括dormant先消费自机弹再排除伤害的原顺序；命中、爆炸/能量柱/道具、音频和像素明确隔离，不是完整MAIN或原生游戏。"
+}

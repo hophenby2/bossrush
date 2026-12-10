@@ -1,0 +1,1630 @@
+{
+  "scope": "TH16四机体×五季节的真实SHT双时钟射击、子弹/追踪/持续激光、伤害源及命中ANM与Metal绘制；显式固定敌机、声音记录和零Bomb边界，不含ECL关卡、中弹、释放及完整游戏验收。",
+  "run": "/private/tmp/th16-shots-native-20261210a",
+  "source_fingerprint": "efe9de2c92ae617ebbc727e4afe3f15b6e5c7ad42dcefe6c298744eb8ba41e5d",
+  "frozen_app_verified": true,
+  "texture_count": 368,
+  "texture_fingerprint": "00caa46ebc7fdf7af8c9838ecf0e67cd8624ae90ac68503b225f032c0d502117",
+  "binary_sha256": "fc943912f1e56d8863537f59c8b5033442d424de37ba319b7539198f78526533",
+  "wall_seconds": 28.622143875341862,
+  "records": [
+    {
+      "draws": 89,
+      "kind": 0,
+      "damage": 3103,
+      "season": 0,
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "remaining": 0,
+      "score": 2001,
+      "ticks": 360,
+      "emitted_before": 0,
+      "emitted": 413,
+      "max_bullets": 131,
+      "screenshot": "snapshot/th16-shots-00.png",
+      "character": 0,
+      "remaining_animations": 0,
+      "hits": 358,
+      "shots_created": 413,
+      "shooters": {
+        "1024": true,
+        "66304": true,
+        "1792": true,
+        "1793": true,
+        "1794": true,
+        "1795": true,
+        "1025": true,
+        "66305": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "66306": true,
+        "67072": true,
+        "67073": true,
+        "67074": true,
+        "67075": true,
+        "2304": true,
+        "2305": true,
+        "2306": true,
+        "2307": true,
+        "2308": true,
+        "2309": true,
+        "67076": true,
+        "67077": true
+      },
+      "hit_callbacks": {
+        "0": 358
+      },
+      "sprite_submissions": 6932
+    },
+    {
+      "draws": 90,
+      "kind": 1,
+      "damage": 2892,
+      "season": 1,
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "remaining": 0,
+      "score": 1848,
+      "ticks": 360,
+      "emitted_before": 0,
+      "emitted": 452,
+      "max_bullets": 107,
+      "screenshot": "snapshot/th16-shots-01.png",
+      "character": 0,
+      "remaining_animations": 0,
+      "hits": 258,
+      "shots_created": 452,
+      "shooters": {
+        "67078": true,
+        "67079": true,
+        "67080": true,
+        "67081": true,
+        "67082": true,
+        "67083": true,
+        "67076": true,
+        "67077": true,
+        "66307": true,
+        "66308": true,
+        "66309": true,
+        "1792": true,
+        "1793": true,
+        "1794": true,
+        "1795": true,
+        "66304": true,
+        "66305": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "66306": true,
+        "67072": true,
+        "67073": true,
+        "67074": true,
+        "67075": true,
+        "2304": true,
+        "2305": true,
+        "2306": true,
+        "2307": true,
+        "2308": true,
+        "2309": true,
+        "1025": true,
+        "1024": true
+      },
+      "hit_callbacks": {
+        "0": 258
+      },
+      "sprite_submissions": 5693
+    },
+    {
+      "draws": 90,
+      "kind": 2,
+      "damage": 3450,
+      "season": 2,
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "remaining": 0,
+      "score": 1941,
+      "ticks": 360,
+      "emitted_before": 0,
+      "emitted": 446,
+      "max_bullets": 109,
+      "screenshot": "snapshot/th16-shots-02.png",
+      "character": 0,
+      "remaining_animations": 0,
+      "hits": 308,
+      "shots_created": 446,
+      "shooters": {
+        "66307": true,
+        "1024": true,
+        "66304": true,
+        "1792": true,
+        "1793": true,
+        "1794": true,
+        "1795": true,
+        "1025": true,
+        "66305": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "66306": true,
+        "67072": true,
+        "67073": true,
+        "67074": true,
+        "67075": true,
+        "2304": true,
+        "2305": true,
+        "2306": true,
+        "2307": true,
+        "2308": true,
+        "2309": true,
+        "67076": true,
+        "67077": true
+      },
+      "hit_callbacks": {
+        "0": 308
+      },
+      "sprite_submissions": 5859
+    },
+    {
+      "draws": 90,
+      "kind": 3,
+      "damage": 3147,
+      "season": 3,
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "remaining": 0,
+      "score": 1871,
+      "ticks": 360,
+      "emitted_before": 0,
+      "emitted": 299,
+      "max_bullets": 77,
+      "screenshot": "snapshot/th16-shots-03.png",
+      "character": 0,
+      "remaining_animations": 0,
+      "hits": 368,
+      "shots_created": 299,
+      "shooters": {
+        "1792": true,
+        "1793": true,
+        "1794": true,
+        "1024": true,
+        "66304": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "67072": true,
+        "2304": true,
+        "2305": true,
+        "2306": true,
+        "2307": true,
+        "2308": true,
+        "2309": true,
+        "1795": true,
+        "1025": true
+      },
+      "hit_callbacks": {
+        "0": 244,
+        "2": 124
+      },
+      "sprite_submissions": 4807
+    },
+    {
+      "draws": 90,
+      "kind": 4,
+      "damage": 2682,
+      "season": 4,
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "remaining": 0,
+      "score": 1784,
+      "ticks": 360,
+      "emitted_before": 0,
+      "emitted": 686,
+      "max_bullets": 106,
+      "screenshot": "snapshot/th16-shots-04.png",
+      "character": 0,
+      "remaining_animations": 0,
+      "hits": 244,
+      "shots_created": 686,
+      "shooters": {
+        "1024": true,
+        "66304": true,
+        "1792": true,
+        "1793": true,
+        "1794": true,
+        "1795": true,
+        "1025": true,
+        "66305": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "66306": true,
+        "67072": true,
+        "67073": true,
+        "67074": true,
+        "67075": true,
+        "2304": true,
+        "2305": true,
+        "2306": true,
+        "2307": true,
+        "2308": true,
+        "2309": true,
+        "67076": true,
+        "67077": true
+      },
+      "hit_callbacks": {
+        "0": 244
+      },
+      "sprite_submissions": 4765
+    },
+    {
+      "draws": 90,
+      "kind": 5,
+      "damage": 2521,
+      "season": 0,
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "remaining": 0,
+      "score": 1596,
+      "ticks": 360,
+      "emitted_before": 0,
+      "emitted": 551,
+      "max_bullets": 143,
+      "screenshot": "snapshot/th16-shots-05.png",
+      "character": 1,
+      "remaining_animations": 0,
+      "hits": 264,
+      "shots_created": 551,
+      "shooters": {
+        "2317": true,
+        "2316": true,
+        "2315": true,
+        "2314": true,
+        "2313": true,
+        "2312": true,
+        "2311": true,
+        "2310": true,
+        "66304": true,
+        "1031": true,
+        "1030": true,
+        "67076": true,
+        "67077": true,
+        "1033": true,
+        "1034": true,
+        "1035": true,
+        "1036": true,
+        "1037": true,
+        "1032": true,
+        "1797": true,
+        "1798": true,
+        "1796": true,
+        "1799": true,
+        "1793": true,
+        "1794": true,
+        "1024": true,
+        "1025": true,
+        "66305": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "66306": true,
+        "67072": true,
+        "67073": true,
+        "67074": true,
+        "67075": true,
+        "2304": true,
+        "2305": true,
+        "2306": true,
+        "2307": true,
+        "2308": true,
+        "2309": true,
+        "1795": true,
+        "1792": true
+      },
+      "hit_callbacks": {
+        "0": 264
+      },
+      "sprite_submissions": 7276
+    },
+    {
+      "draws": 90,
+      "kind": 6,
+      "damage": 2310,
+      "season": 1,
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "remaining": 0,
+      "score": 1165,
+      "ticks": 360,
+      "emitted_before": 0,
+      "emitted": 590,
+      "max_bullets": 124,
+      "screenshot": "snapshot/th16-shots-06.png",
+      "character": 1,
+      "remaining_animations": 0,
+      "hits": 164,
+      "shots_created": 590,
+      "shooters": {
+        "2317": true,
+        "2316": true,
+        "2315": true,
+        "2314": true,
+        "2313": true,
+        "2312": true,
+        "2311": true,
+        "2310": true,
+        "67078": true,
+        "67079": true,
+        "67080": true,
+        "67081": true,
+        "67082": true,
+        "67083": true,
+        "1031": true,
+        "1032": true,
+        "66308": true,
+        "66309": true,
+        "1795": true,
+        "1030": true,
+        "67076": true,
+        "67077": true,
+        "1033": true,
+        "1034": true,
+        "1035": true,
+        "1036": true,
+        "1037": true,
+        "1799": true,
+        "1797": true,
+        "1798": true,
+        "1796": true,
+        "1792": true,
+        "1793": true,
+        "1794": true,
+        "1024": true,
+        "66304": true,
+        "66305": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "66306": true,
+        "67072": true,
+        "67073": true,
+        "67074": true,
+        "67075": true,
+        "2304": true,
+        "2305": true,
+        "2306": true,
+        "2307": true,
+        "2308": true,
+        "2309": true,
+        "1025": true,
+        "66307": true
+      },
+      "hit_callbacks": {
+        "0": 164
+      },
+      "sprite_submissions": 6057
+    },
+    {
+      "draws": 90,
+      "kind": 7,
+      "damage": 2820,
+      "season": 2,
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "remaining": 0,
+      "score": 1216,
+      "ticks": 360,
+      "emitted_before": 0,
+      "emitted": 584,
+      "max_bullets": 127,
+      "screenshot": "snapshot/th16-shots-07.png",
+      "character": 1,
+      "remaining_animations": 0,
+      "hits": 217,
+      "shots_created": 584,
+      "shooters": {
+        "2317": true,
+        "2316": true,
+        "2315": true,
+        "2314": true,
+        "2313": true,
+        "2312": true,
+        "2311": true,
+        "2310": true,
+        "66307": true,
+        "1795": true,
+        "1031": true,
+        "1030": true,
+        "67076": true,
+        "67077": true,
+        "1033": true,
+        "1034": true,
+        "1035": true,
+        "1036": true,
+        "1037": true,
+        "1032": true,
+        "1797": true,
+        "1798": true,
+        "1796": true,
+        "1799": true,
+        "1793": true,
+        "1794": true,
+        "1024": true,
+        "1025": true,
+        "66305": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "66306": true,
+        "67072": true,
+        "67073": true,
+        "67074": true,
+        "67075": true,
+        "2304": true,
+        "2305": true,
+        "2306": true,
+        "2307": true,
+        "2308": true,
+        "2309": true,
+        "66304": true,
+        "1792": true
+      },
+      "hit_callbacks": {
+        "0": 217
+      },
+      "sprite_submissions": 6217
+    },
+    {
+      "draws": 90,
+      "kind": 8,
+      "damage": 2584,
+      "season": 3,
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "remaining": 0,
+      "score": 1200,
+      "ticks": 360,
+      "emitted_before": 0,
+      "emitted": 437,
+      "max_bullets": 94,
+      "screenshot": "snapshot/th16-shots-08.png",
+      "character": 1,
+      "remaining_animations": 0,
+      "hits": 281,
+      "shots_created": 437,
+      "shooters": {
+        "2317": true,
+        "2313": true,
+        "2315": true,
+        "1030": true,
+        "1031": true,
+        "1032": true,
+        "1033": true,
+        "1034": true,
+        "1035": true,
+        "1036": true,
+        "1037": true,
+        "2314": true,
+        "1797": true,
+        "1798": true,
+        "1796": true,
+        "1792": true,
+        "1793": true,
+        "1794": true,
+        "1024": true,
+        "1025": true,
+        "2310": true,
+        "2311": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "2316": true,
+        "67072": true,
+        "2312": true,
+        "1795": true,
+        "1799": true,
+        "2304": true,
+        "2305": true,
+        "2306": true,
+        "2307": true,
+        "2308": true,
+        "2309": true,
+        "66304": true,
+        "1026": true
+      },
+      "hit_callbacks": {
+        "0": 150,
+        "2": 131
+      },
+      "sprite_submissions": 5180
+    },
+    {
+      "draws": 90,
+      "kind": 9,
+      "damage": 2100,
+      "season": 4,
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "remaining": 0,
+      "score": 1041,
+      "ticks": 360,
+      "emitted_before": 0,
+      "emitted": 824,
+      "max_bullets": 123,
+      "screenshot": "snapshot/th16-shots-09.png",
+      "character": 1,
+      "remaining_animations": 0,
+      "hits": 150,
+      "shots_created": 824,
+      "shooters": {
+        "2317": true,
+        "2316": true,
+        "2315": true,
+        "2314": true,
+        "2313": true,
+        "2312": true,
+        "2311": true,
+        "2310": true,
+        "66304": true,
+        "1031": true,
+        "1030": true,
+        "67076": true,
+        "67077": true,
+        "1033": true,
+        "1034": true,
+        "1035": true,
+        "1036": true,
+        "1037": true,
+        "1032": true,
+        "1797": true,
+        "1798": true,
+        "1796": true,
+        "1799": true,
+        "1793": true,
+        "1794": true,
+        "1024": true,
+        "1025": true,
+        "66305": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "66306": true,
+        "67072": true,
+        "67073": true,
+        "67074": true,
+        "67075": true,
+        "2304": true,
+        "2305": true,
+        "2306": true,
+        "2307": true,
+        "2308": true,
+        "2309": true,
+        "1795": true,
+        "1792": true
+      },
+      "hit_callbacks": {
+        "0": 150
+      },
+      "sprite_submissions": 5124
+    },
+    {
+      "draws": 90,
+      "kind": 10,
+      "damage": 998,
+      "season": 0,
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "remaining": 0,
+      "score": 1229,
+      "ticks": 360,
+      "emitted_before": 0,
+      "emitted": 421,
+      "max_bullets": 109,
+      "screenshot": "snapshot/th16-shots-10.png",
+      "character": 2,
+      "remaining_animations": 0,
+      "hits": 169,
+      "shots_created": 421,
+      "shooters": {
+        "1792": true,
+        "1793": true,
+        "1794": true,
+        "1024": true,
+        "1025": true,
+        "66305": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "66306": true,
+        "67072": true,
+        "67073": true,
+        "67074": true,
+        "67075": true,
+        "2304": true,
+        "2305": true,
+        "2306": true,
+        "66304": true,
+        "1030": true,
+        "67076": true,
+        "67077": true
+      },
+      "hit_callbacks": {
+        "0": 164,
+        "5": 5
+      },
+      "sprite_submissions": 5793
+    },
+    {
+      "draws": 90,
+      "kind": 11,
+      "damage": 806,
+      "season": 1,
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "remaining": 0,
+      "score": 749,
+      "ticks": 360,
+      "emitted_before": 0,
+      "emitted": 460,
+      "max_bullets": 82,
+      "screenshot": "snapshot/th16-shots-11.png",
+      "character": 2,
+      "remaining_animations": 0,
+      "hits": 74,
+      "shots_created": 460,
+      "shooters": {
+        "66307": true,
+        "66308": true,
+        "66309": true,
+        "67081": true,
+        "67082": true,
+        "67083": true,
+        "66306": true,
+        "66304": true,
+        "1792": true,
+        "1793": true,
+        "1794": true,
+        "1024": true,
+        "1025": true,
+        "66305": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "67079": true,
+        "67072": true,
+        "67073": true,
+        "67074": true,
+        "67075": true,
+        "2304": true,
+        "2305": true,
+        "2306": true,
+        "67078": true,
+        "67080": true,
+        "1030": true,
+        "67076": true,
+        "67077": true
+      },
+      "hit_callbacks": {
+        "0": 69,
+        "5": 5
+      },
+      "sprite_submissions": 4487
+    },
+    {
+      "draws": 90,
+      "kind": 12,
+      "damage": 1280,
+      "season": 2,
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "remaining": 0,
+      "score": 907,
+      "ticks": 360,
+      "emitted_before": 0,
+      "emitted": 454,
+      "max_bullets": 86,
+      "screenshot": "snapshot/th16-shots-12.png",
+      "character": 2,
+      "remaining_animations": 0,
+      "hits": 117,
+      "shots_created": 454,
+      "shooters": {
+        "66307": true,
+        "1792": true,
+        "1793": true,
+        "1794": true,
+        "1024": true,
+        "1025": true,
+        "66305": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "66306": true,
+        "67072": true,
+        "67073": true,
+        "67074": true,
+        "67075": true,
+        "2304": true,
+        "2305": true,
+        "2306": true,
+        "66304": true,
+        "1030": true,
+        "67076": true,
+        "67077": true
+      },
+      "hit_callbacks": {
+        "0": 112,
+        "5": 5
+      },
+      "sprite_submissions": 4681
+    },
+    {
+      "draws": 90,
+      "kind": 13,
+      "damage": 596,
+      "season": 3,
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "remaining": 0,
+      "score": 604,
+      "ticks": 360,
+      "emitted_before": 0,
+      "emitted": 307,
+      "max_bullets": 53,
+      "screenshot": "snapshot/th16-shots-13.png",
+      "character": 2,
+      "remaining_animations": 0,
+      "hits": 60,
+      "shots_created": 307,
+      "shooters": {
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "67072": true,
+        "2306": true,
+        "2305": true,
+        "66304": true,
+        "2304": true,
+        "1792": true,
+        "1793": true,
+        "1794": true,
+        "1024": true,
+        "1025": true,
+        "1030": true,
+        "1026": true
+      },
+      "hit_callbacks": {
+        "0": 55,
+        "5": 5
+      },
+      "sprite_submissions": 3349
+    },
+    {
+      "draws": 90,
+      "kind": 14,
+      "damage": 596,
+      "season": 4,
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "remaining": 0,
+      "score": 604,
+      "ticks": 360,
+      "emitted_before": 0,
+      "emitted": 694,
+      "max_bullets": 82,
+      "screenshot": "snapshot/th16-shots-14.png",
+      "character": 2,
+      "remaining_animations": 0,
+      "hits": 60,
+      "shots_created": 694,
+      "shooters": {
+        "1792": true,
+        "1793": true,
+        "1794": true,
+        "1024": true,
+        "1025": true,
+        "66305": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "66306": true,
+        "67072": true,
+        "67073": true,
+        "67074": true,
+        "67075": true,
+        "2304": true,
+        "2305": true,
+        "2306": true,
+        "66304": true,
+        "1030": true,
+        "67076": true,
+        "67077": true
+      },
+      "hit_callbacks": {
+        "0": 55,
+        "5": 5
+      },
+      "sprite_submissions": 3586
+    },
+    {
+      "draws": 90,
+      "kind": 15,
+      "damage": 1843,
+      "season": 0,
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "remaining": 0,
+      "score": 1664,
+      "ticks": 360,
+      "emitted_before": 0,
+      "emitted": 267,
+      "max_bullets": 80,
+      "screenshot": "snapshot/th16-shots-15.png",
+      "character": 3,
+      "remaining_animations": 0,
+      "hits": 414,
+      "shots_created": 267,
+      "shooters": {
+        "66304": true,
+        "1024": true,
+        "1792": true,
+        "1793": true,
+        "1794": true,
+        "1795": true,
+        "1025": true,
+        "66305": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "66306": true,
+        "67072": true,
+        "67073": true,
+        "67074": true,
+        "67075": true,
+        "2304": true,
+        "2305": true,
+        "2306": true,
+        "2307": true,
+        "2308": true,
+        "2309": true,
+        "67076": true,
+        "67077": true
+      },
+      "hit_callbacks": {
+        "0": 159,
+        "2": 255
+      },
+      "sprite_submissions": 5450
+    },
+    {
+      "draws": 90,
+      "kind": 16,
+      "damage": 1644,
+      "season": 1,
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "remaining": 0,
+      "score": 1108,
+      "ticks": 360,
+      "emitted_before": 0,
+      "emitted": 306,
+      "max_bullets": 54,
+      "screenshot": "snapshot/th16-shots-16.png",
+      "character": 3,
+      "remaining_animations": 0,
+      "hits": 317,
+      "shots_created": 306,
+      "shooters": {
+        "67078": true,
+        "67079": true,
+        "67080": true,
+        "67081": true,
+        "67082": true,
+        "67083": true,
+        "67076": true,
+        "67077": true,
+        "66307": true,
+        "66308": true,
+        "66309": true,
+        "1792": true,
+        "1793": true,
+        "1794": true,
+        "1795": true,
+        "66304": true,
+        "66305": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "66306": true,
+        "67072": true,
+        "67073": true,
+        "67074": true,
+        "67075": true,
+        "2304": true,
+        "2305": true,
+        "2306": true,
+        "2307": true,
+        "2308": true,
+        "2309": true,
+        "1025": true,
+        "1024": true
+      },
+      "hit_callbacks": {
+        "0": 62,
+        "2": 255
+      },
+      "sprite_submissions": 4178
+    },
+    {
+      "draws": 90,
+      "kind": 17,
+      "damage": 2154,
+      "season": 2,
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "remaining": 0,
+      "score": 1278,
+      "ticks": 360,
+      "emitted_before": 0,
+      "emitted": 300,
+      "max_bullets": 58,
+      "screenshot": "snapshot/th16-shots-17.png",
+      "character": 3,
+      "remaining_animations": 0,
+      "hits": 363,
+      "shots_created": 300,
+      "shooters": {
+        "66307": true,
+        "66304": true,
+        "1024": true,
+        "1792": true,
+        "1793": true,
+        "1794": true,
+        "1795": true,
+        "1025": true,
+        "66305": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "66306": true,
+        "67072": true,
+        "67073": true,
+        "67074": true,
+        "67075": true,
+        "2304": true,
+        "2305": true,
+        "2306": true,
+        "2307": true,
+        "2308": true,
+        "2309": true,
+        "67076": true,
+        "67077": true
+      },
+      "hit_callbacks": {
+        "0": 108,
+        "2": 255
+      },
+      "sprite_submissions": 4362
+    },
+    {
+      "draws": 90,
+      "kind": 18,
+      "damage": 1434,
+      "season": 3,
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "remaining": 0,
+      "score": 999,
+      "ticks": 360,
+      "emitted_before": 0,
+      "emitted": 153,
+      "max_bullets": 26,
+      "screenshot": "snapshot/th16-shots-18.png",
+      "character": 3,
+      "remaining_animations": 0,
+      "hits": 303,
+      "shots_created": 153,
+      "shooters": {
+        "1792": true,
+        "1793": true,
+        "1794": true,
+        "1024": true,
+        "66304": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "67072": true,
+        "2304": true,
+        "2305": true,
+        "2306": true,
+        "2307": true,
+        "2308": true,
+        "2309": true,
+        "1795": true,
+        "1025": true
+      },
+      "hit_callbacks": {
+        "0": 48,
+        "2": 255
+      },
+      "sprite_submissions": 3029
+    },
+    {
+      "draws": 90,
+      "kind": 19,
+      "damage": 1434,
+      "season": 4,
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "remaining": 0,
+      "score": 999,
+      "ticks": 360,
+      "emitted_before": 0,
+      "emitted": 540,
+      "max_bullets": 54,
+      "screenshot": "snapshot/th16-shots-19.png",
+      "character": 3,
+      "remaining_animations": 0,
+      "hits": 303,
+      "shots_created": 540,
+      "shooters": {
+        "66304": true,
+        "1024": true,
+        "1792": true,
+        "1793": true,
+        "1794": true,
+        "1795": true,
+        "1025": true,
+        "66305": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "66306": true,
+        "67072": true,
+        "67073": true,
+        "67074": true,
+        "67075": true,
+        "2304": true,
+        "2305": true,
+        "2306": true,
+        "2307": true,
+        "2308": true,
+        "2309": true,
+        "67076": true,
+        "67077": true
+      },
+      "hit_callbacks": {
+        "0": 48,
+        "2": 255
+      },
+      "sprite_submissions": 3266
+    }
+  ],
+  "screenshots": [
+    {
+      "kind": 0,
+      "path": "/private/tmp/th16-shots-native-20261210a/data/bossrush/snapshot/th16-shots-00.png",
+      "sha256": "05352b37bb381b3d21968573be322ef102f20709fc63e4cfe750aa3526a37b79",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        46,
+        0,
+        316,
+        567
+      ]
+    },
+    {
+      "kind": 1,
+      "path": "/private/tmp/th16-shots-native-20261210a/data/bossrush/snapshot/th16-shots-01.png",
+      "sha256": "5c491eae41b5e72cebd276c6f6d1740dd60e51a9685686538212d5a25a72eae8",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        14,
+        0,
+        476,
+        550
+      ]
+    },
+    {
+      "kind": 2,
+      "path": "/private/tmp/th16-shots-native-20261210a/data/bossrush/snapshot/th16-shots-02.png",
+      "sha256": "b2a31f22149676e6d915c460b2680b88dd47b22dff50a6ef63b8ff7c3fe69331",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        28,
+        0,
+        300,
+        575
+      ]
+    },
+    {
+      "kind": 3,
+      "path": "/private/tmp/th16-shots-native-20261210a/data/bossrush/snapshot/th16-shots-03.png",
+      "sha256": "bdeb0cfef47d07d608413e5c74370a7b0ee78aab4bdece8ed4e90737f7d88951",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        46,
+        0,
+        300,
+        571
+      ]
+    },
+    {
+      "kind": 4,
+      "path": "/private/tmp/th16-shots-native-20261210a/data/bossrush/snapshot/th16-shots-04.png",
+      "sha256": "22a5c83ee7c17acf05449646553d3acebd3b97708922de489cb87b3e6df996e7",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        46,
+        0,
+        300,
+        593
+      ]
+    },
+    {
+      "kind": 5,
+      "path": "/private/tmp/th16-shots-native-20261210a/data/bossrush/snapshot/th16-shots-05.png",
+      "sha256": "6bc0b80e945d4e58c51be8a6fc18fe3a1571bd7254cc96e5ccb56fc7493fdd88",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        8,
+        0,
+        508,
+        567
+      ]
+    },
+    {
+      "kind": 6,
+      "path": "/private/tmp/th16-shots-native-20261210a/data/bossrush/snapshot/th16-shots-06.png",
+      "sha256": "af51241b18590b473279f776c95e005c1a226779142bd2e13c59a396d19c9d2f",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        3,
+        0,
+        508,
+        550
+      ]
+    },
+    {
+      "kind": 7,
+      "path": "/private/tmp/th16-shots-native-20261210a/data/bossrush/snapshot/th16-shots-07.png",
+      "sha256": "1741de656f23fa83a4e66c206383e0ef7bb0df2ccd394288120215cdda8aefe4",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        8,
+        0,
+        508,
+        575
+      ]
+    },
+    {
+      "kind": 8,
+      "path": "/private/tmp/th16-shots-native-20261210a/data/bossrush/snapshot/th16-shots-08.png",
+      "sha256": "a889dd64b054a4b1539e4a5173ce81ecbafaea27fabfcbbec39063ede8d0a1ec",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        8,
+        0,
+        508,
+        571
+      ]
+    },
+    {
+      "kind": 9,
+      "path": "/private/tmp/th16-shots-native-20261210a/data/bossrush/snapshot/th16-shots-09.png",
+      "sha256": "e878b79226c40e71c2b86722c812bf400f821f60e1dce698f3938e8213b7aa82",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        8,
+        0,
+        508,
+        593
+      ]
+    },
+    {
+      "kind": 10,
+      "path": "/private/tmp/th16-shots-native-20261210a/data/bossrush/snapshot/th16-shots-10.png",
+      "sha256": "ad395f96d18bf4ec0e6a43ec580c0d7889941a079237a2731723a22c9961a244",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        0,
+        0,
+        315,
+        567
+      ]
+    },
+    {
+      "kind": 11,
+      "path": "/private/tmp/th16-shots-native-20261210a/data/bossrush/snapshot/th16-shots-11.png",
+      "sha256": "c04e070a4d205adac99deb491a50e953cfd1d68fe8808698df0de16f7dbc692a",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        0,
+        0,
+        458,
+        550
+      ]
+    },
+    {
+      "kind": 12,
+      "path": "/private/tmp/th16-shots-native-20261210a/data/bossrush/snapshot/th16-shots-12.png",
+      "sha256": "59a0da4deea904d1e1f2d21b95c7fa4443964c03b21b3fe78e97048cc093996f",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        0,
+        0,
+        278,
+        575
+      ]
+    },
+    {
+      "kind": 13,
+      "path": "/private/tmp/th16-shots-native-20261210a/data/bossrush/snapshot/th16-shots-13.png",
+      "sha256": "74bfeb7afdfe877c95ba6716b95d421d3cd55bcc6837d37389482a737c45bc49",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        0,
+        0,
+        239,
+        571
+      ]
+    },
+    {
+      "kind": 14,
+      "path": "/private/tmp/th16-shots-native-20261210a/data/bossrush/snapshot/th16-shots-14.png",
+      "sha256": "44c8436a5795413c1e6813d1c72a838847d92f7ca60695c13ff7b08b386c3e68",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        0,
+        0,
+        239,
+        593
+      ]
+    },
+    {
+      "kind": 15,
+      "path": "/private/tmp/th16-shots-native-20261210a/data/bossrush/snapshot/th16-shots-15.png",
+      "sha256": "a4715837ddf2bf41cb085fabf0fa79be00b3d919365f85ff841e2d364817c04f",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        43,
+        32,
+        316,
+        567
+      ]
+    },
+    {
+      "kind": 16,
+      "path": "/private/tmp/th16-shots-native-20261210a/data/bossrush/snapshot/th16-shots-16.png",
+      "sha256": "5ab29368ecd1b6b828e5f6ad40e4fa184cb595510363fa90c378007753c01acc",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        5,
+        32,
+        467,
+        550
+      ]
+    },
+    {
+      "kind": 17,
+      "path": "/private/tmp/th16-shots-native-20261210a/data/bossrush/snapshot/th16-shots-17.png",
+      "sha256": "feb9c553748f812da3d91e82ec5a05964cd559ae2bbd2d4739b5590712db5d75",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        9,
+        0,
+        283,
+        575
+      ]
+    },
+    {
+      "kind": 18,
+      "path": "/private/tmp/th16-shots-native-20261210a/data/bossrush/snapshot/th16-shots-18.png",
+      "sha256": "16bff61f637d69da9a870a54672788484de21842a51de05cc5a2996e7ea42851",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        48,
+        32,
+        211,
+        571
+      ]
+    },
+    {
+      "kind": 19,
+      "path": "/private/tmp/th16-shots-native-20261210a/data/bossrush/snapshot/th16-shots-19.png",
+      "sha256": "5d46d928d20b469db9e753a4433a4167e908a17290e84eadc6e128b28dc2d3f0",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        48,
+        32,
+        211,
+        593
+      ]
+    }
+  ],
+  "frames": 7200,
+  "renders": 1799,
+  "window": {
+    "activation_policy": 2,
+    "focused": false,
+    "visible": false
+  }
+}

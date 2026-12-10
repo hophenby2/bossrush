@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "series": 8,
+  "frames": 4096,
+  "vram_mask_writes": 3340216,
+  "compared_bytes": 30369759,
+  "trace_sha256": "bc1d90b4f2455b7285af426796c4e0b06d9a02c8f10aafafbcfebd9449fafe2f",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_draw.py": "2cdf93f8a716fe6df3633115ad98b06acdf1c23ed1c4a01fc9f28d520b8af7c8",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_draw.lua": "d781c4006727fffa1ae126d86393a747e5b00d240e2cabeb5cb3467aeab05584",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_draw.lua": "6a6c38245cf91c3a5930671217a8e48091746b74a274a59e4c0a4b682384b4c8",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_pellets.lua": "725b9d4c9d7390bb36c2378ce76569a154a61190bfa33240ad9126e9f3710f00",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_pellet_masks.lua": "c8b92f5e26f605bfea2777944598fcc66efbb049416fb0ffc28db79735101862",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_math.lua": "3c7d9b73861ef577f3edf8c9e11487712a4991118ccd84f9e18ad042643a246f",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_shots.lua": "f55871c48436c9b6f3b3c91db57ca483cd5694929a06a264f6759e90bf1922b2",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_player.lua": "9e9f3b3c07e08f34e19fe7c7c5fa2383bcb0e86353950171af37160dc7a8a79e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_bullets.lua": "13a1f93096f96cf29a8826da4991645f78495da8bcb370e1e950a59af153d1f5",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/player/render.cpp": "2359650a17a257eaab3545ba876b2a9c397dc92631b6e451e5bba371a4782457",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/player/shot_render.cpp": "e5bb993020ca0a4fe7e3229e91ef81f62758698c1dfd05d7f4ce4ce405cfc8f6",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/bullet/render.cpp": "f02d3f8d7f32ab0518b24d77833062b73b9cc36a09b43f08ac21357520c0c507",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/bullet/pellet_render.asm": "2261058a5371b00c0b106a0ad8bfd4a9570092dd6967527ec06228ecd3518e67"
+  },
+  "scope": "原MAIN自机本体/无敌闪烁/options/死亡双圈、射击与24命中衰减、220大玉与蓝红云、180小玉/小玉云/消弹绘制；实际执行上下半ASM并比较每条显存掩码写入。比较共享drawpoint、原后减云计数-1、坐标覆盖缓存及全部精灵/模式/端口请求；精灵位图和GRCG最终彩色像素仍为服务边界，不是完整原生关卡验收。"
+}

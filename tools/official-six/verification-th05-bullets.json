@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "series": 10,
+  "frames": 20480,
+  "compared_bytes": 265484883,
+  "trace_sha256": "4197892f53d6800195afcfedc756b7f2ab72133c8d2c72c7d6b1ed7b0c26f434",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_bullets.py": "2367e52c93c3325001dee16a26e9068cba905a3feef76216f91341710db841a1",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_bullets.lua": "dce62571593c098602dd650859557b57562288048c7a0d0577402983f5413bdc",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_vm.py": "e8d9155f663180ec09ad67a5972aee09aed1c4d4cf4c89501cc378f8b9931666",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th02_original_machine.py": "d55bf4e71c156e3edef66e7dbcc2a8910c09288c86e3fd70e59f033e10195d9e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_bullets.lua": "40313cb6f4adc1e532c9c40768f133e7069ddc493421e540f84ef5551a61eac6",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_math.lua": "3c7d9b73861ef577f3edf8c9e11487712a4991118ccd84f9e18ad042643a246f",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/bullet/update.cpp": "a5ab2dfc2a093fbece1e1ca6114fe9decae321788092902f56d164fc96da89f4",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/bullet/spawn_groups.asm": "492c8811e8ef749ff5fe4b26292d9f10d98b108db908300588f6328871f94e3b",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/bullet/spawn_raw.asm": "67fd8c6e541b0104c529ccaf0bdcc9341f45686b44bb09c3df625244c5c02a62",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/bullet/clip.cpp": "3e80794664156c73be866cd9c2a60deab5bbbe34ab1b1e93d25d787692d52063",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/bullet/patnum.cpp": "5c720661f34f382e13211857775d9282547ebfd01c3b372f1ca0be302ecac7b5"
+  },
+  "scope": "直接执行原MAIN完整400槽生成与更新，逐帧比较完整32字节池、共享模板/游标/发弹状态、梦擦弹/减速/消弹/分数及两个实际渲染列表的拥有前缀。原极坐标、IATAN2、sprite定向函数直接执行。覆盖五难度、初始空槽/预置活动、三模式发弹、BYTE溢出/错误group、十种特殊运动及原TH05一次结算zap。聚集、火花、点数、掉落及HUD仅记录服务请求；未含激光/蛇弹/原生游戏验收。"
+}

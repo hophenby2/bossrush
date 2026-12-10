@@ -1,0 +1,32 @@
+{
+  "upstream_commit": "8468c6ff9d80b2d4b9afe419c05900f412f10c93",
+  "cases": 3522,
+  "frames": 4458,
+  "scope": "CPU前景可见损伤/红闪周期、大小爆炸/双激光/十字与安全圈及顺序绘制请求，含缓存重绘边界；非原生索引图形合成。",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th04/port64/yuuka6_render_contracts.cpp": "830074c7f34cb6d033d4d2f667dc625033d10acf16e1e3e24a849bdc526b94a0",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/yuuka6_foreground.cpp": "327353b64a93f319b5ea2f6aba616bc00a866c77b8be7ef25f1c29d1cba17cc7",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/yuuka6_pixels.cpp": "3730fdc3964151c4b98e13364f07c859305f75b5938c9520a7ffa107ee770c7f",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/yuuka5_render.cpp": "d8fadfe1216463d52b231476f578063eebaa239df6e7bbd4b3819dd89da7a7cc",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/grcg_raster.cpp": "4715c73e54ffc2c90ec4a7493a20290e22a84704c35acca854f2134e8c239c04",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/yuuka6_entities.cpp": "beeee8005fb930bdeec4a2166a80887b1fa92eae707c1ca983677d7e4423d48c",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/thick_lasers.cpp": "b9ed8db026dd1f9f34f84efde207d90b286fe4801f96c3e380751462c5ca6c4c",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/orange_render.cpp": "71abdfd064459c7d392d9ded01b8d60d5dc268331984a0c9ba733bdb18092f70",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/enemy_bullets.cpp": "6f4fda69a92dd80e573decdc9832d8c9e8cd43d3bf67d534f8f621be21897830",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/bullet_geometry.cpp": "1f7cdb549ea350e3641f726fabe56640bab35f240ec0c13cb81a00f61a7c7592",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/effects.cpp": "9797c6ff0b99db9a7eeba8140022dc95af30b158cd78bf23143addfc1503d0eb",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/motion.cpp": "117157376f09dfec0bb44fdf7b59e98a08d064a5a0666b3f3cf2b403304009ac",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/random_ring.cpp": "6da6fe325c4c88d8fb26e51b95976395f95844183655361c5234eb07a26816a5",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/random_lcg.cpp": "6d30928c5bde4d3d869878cd26883b4a68f964afbeb57086216f5a81a02739a4",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/sprite_sheet.cpp": "1b0918243ab2f6415b2a8a6918099853265cdb1b9899d3c5d6120beb2a574a40",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/verify_yuuka6_render.py": "9aa5acc1547bbcf5fdd590f4c154f8fa537410d4c336db443272332a485fd318",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_yuuka6_foreground.lua": "62393cd9d6450ec364f70e1b45ffd0a78acdfb76b1b68c2c41a86f82b9519487",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_yuuka6_entities.lua": "371a610273d4f45822df0fcf40caaedb1acd63c54a79b2834a688d50e8c02978",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_lasers.lua": "255d60c1e87e5687667bcd2313df18300bff48cfc6254b56364d7321bf98f10b",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_boss_common.lua": "c07a3467f23c105bc3c9f53f13646908fa4288a00455750d53dd9186a0806402",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_yuuka6_foreground.lua": "cc329934d21362d487d7e5aea5ebe3c225d9e36b8d4450c2230607bb2cc73225",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_yuuka6_wire.lua": "116e558cc5abd1895453e79a4b555c3f931d776c05ac71708da22aa9f4c9be1d",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_boss_wire.lua": "02e72368f791c84b798a6cf940c79ce5eb86e5c0d4cbbfd048e25a4afefbdd6d",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_yuuka6_foreground.py": "13e19099f656d8e0333925a3f7f7903df5caebd9b461c9fef33b1758188e2f72"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "exe_sha256": "d8d644d2e64957a3031b1a1399d0502e1ddaa5252d2c4e492770ad6717827628",
+  "cases": 4608,
+  "vertices": 9216,
+  "max_absolute_error": 3.0517578125e-05,
+  "runtime_sha256": {
+    "THlib/anm/original.lua": "01373da2e779ac8287e4ed1b0f084fde6bb653eae8ae678b43a76284cff64a3f",
+    "mod/GAME/original/12/anm_sprite.lua": "bf94da372bca2644108f8cf404205646d1940b5b43a56c9291638e925b110d59",
+    "mod/GAME/original/12/anm_quad.lua": "328492b3b6f501b70cda0209e9ce8d885581ed2239575cd5c01adcf987b2defe"
+  },
+  "scope": "45C900完整二维模式0..3调用459E50，捕获实际提交的XY/Z/UV/ARGB；锚点、负缩放、旋转、父VM、备用色与回调宽度；Lua经正式OriginalANM.draw_vm；D3D状态/批次提交及纹理资源为服务边界，包含D3D到Metal半像素换算，不含像素截图或完整游戏验收。"
+}

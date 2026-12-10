@@ -1,0 +1,17 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "anm_sha256": "515a3183e8a6e006ff32432fed737b8769525b1adf18d7aaa0589b01aa8a3e77",
+  "cases": 100,
+  "frames": 8300,
+  "max_absolute_error": 0,
+  "scope": "真实bullet.anm五条脚本，原始45F020初始化、45F980完整时间轴/停止/事件/返回/插值及45EDB0精灵绑定；四倍率、多事件覆写；没有替换游戏函数；不含托管子VM、像素、3D和整游戏。",
+  "code_sha256": {
+    "mod/GAME/original/16/anm_vm.lua": "7405dd1bf3cfa5b2d541d1c5eddc4a5a06ee134a38226e85fc10b2e0a5a41e0f",
+    "mod/GAME/original/16/anm_variables.lua": "a504bbff5b83c5c5e5dd1543004391ae378580c87df40fe7e464444d8ccd984a",
+    "mod/GAME/original/16/interpolation_typed.lua": "4c22a2cb15d0a3fd0b835516ea99500ba4c4f164925c0da1ed3e69172ac9daba",
+    "mod/GAME/original/16/interpolation.lua": "4df5b083c8c2736ca5787fde1c0f87be4e08b794cf8fdc81fd129016ebccdc58",
+    "mod/GAME/original/16/timer.lua": "d90f455f0aa652bfd3a49ca399515766a82d6fc769799fb21f59cc780c42893b",
+    "mod/GAME/original/16/bullet.lua": "19644ef2a0441bf11af2493b9c724c003a3efa663172e27d7186c691f0daf042"
+  }
+}

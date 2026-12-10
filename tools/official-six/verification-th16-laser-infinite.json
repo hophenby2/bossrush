@@ -1,0 +1,16 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "anm_sha256": "515a3183e8a6e006ff32432fed737b8769525b1adf18d7aaa0589b01aa8a3e77",
+  "cases": 176,
+  "frames": 7216,
+  "max_absolute_error": 4.768371586472142e-08,
+  "scope": "无限类435050/4352F0/4357A0及406190主时钟，预警/展开/维持/消失、旋转/速度和两个真实ANM；44弹型、两颜色/倍率、原型负帧及起点/尖端条件、映射、时间轴、旋转、锚点/缩放。只在玩家接触及GPU draw_vm提交处设显式边界；不含像素。",
+  "code_sha256": {
+    "laser_line.lua": "b244afe2a6aac28d2f8f03c90c7561d79b310a21bd1088063155103b5c4b9b41",
+    "laser_infinite.lua": "e2fcd6be5b2c060a3f0566a5e962b702bdf18dc56fd6389fbc8b01ef67454ecd",
+    "laser_visuals.lua": "26f19c2be6f6de7b264832d3b6c5b2ce5e5d373d416322f35a11ebe663b75158",
+    "anm_manager.lua": "42c6183c0dcdebae881a17196ce3e08f0e085bc391ca8f6e92d5479791cd4b76",
+    "anm_vm.lua": "7405dd1bf3cfa5b2d541d1c5eddc4a5a06ee134a38226e85fc10b2e0a5a41e0f"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "cases": 224,
+  "coverage": {
+    "0": 16,
+    "1": 32,
+    "2": 16,
+    "3": 16,
+    "4": 32,
+    "5": 32,
+    "6": 32,
+    "7": 16,
+    "8": 32
+  },
+  "trace_sha256": "63d47b68897fb12a68505d693a6fc838ad4261d594f4c82a177271073bcb4212",
+  "compared_bytes": 29360128,
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_sprites.py": "c2486c9f1e403bc4d436cae1fcbea07eb0b4c067d1e26ea58336973d4bff4b07",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_sprites.lua": "b21767cac50934e522f615e9aa36e985ff05e5b0a66e7dc6279806e379cbcf3a",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/pc98_grcg_machine.py": "a13b46f284a9dc221c1c12cc855c53f7c315895d877a37b968ac8d81e63f366a",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_raster.lua": "77a948685610f794da7ea10099329d7f1d9129efc14634a894b42ce183722a29",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_assets.lua": "cf24a9f10e388e505a426e0bddbd1ac4b8fc39ceab8a227e3bb936a64091afc9",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_sprites.lua": "417d85156ee85172d10ea3802a0e88c8373bcc8c8ab8aa3f9df38a3ddbdeb23b"
+  },
+  "scope": "原MAIN真实super_put/roll/large/white/roll_1plane、tiny16/32、mono16与super_put_rect；原BFNT输入经实际master tiny转换，比较四平面最终显存，包含两倍放大、非字节对齐、400行滚动与裁切。GRCG按公开硬件控制位模拟，不替代整局原生图像。"
+}

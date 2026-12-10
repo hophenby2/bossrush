@@ -2,6 +2,27 @@
 local T={}
 function T.install()
     local mode=os.getenv('BOSSRUSH_MAC_TEST')
+    if mode=='quad-batches'then return dofile('macos/quad_batches_test.lua').install()end
+    if mode=='depth-state'then return dofile('macos/depth_state_test.lua').install()end
+    if mode=='blend-state'then return dofile('macos/blend_state_test.lua').install()end
+    if mode=='official-six' then return dofile('macos/official_six_test.lua').install() end
+    if mode=='official-six-sequence'then return dofile('macos/official_six_sequence_test.lua').install()end
+    if mode=='official11-runtime' then return dofile('macos/official11_runtime_test.lua').install() end
+    if mode=='official12-runtime' then return dofile('macos/official12_runtime_test.lua').install() end
+    if mode=='official16-components'then return dofile('macos/official16_components_test.lua').install()end
+    if mode=='official16-stages'then return dofile('macos/official16_stages_test.lua').install()end
+    if mode=='official16-jagged'then return dofile('macos/official16_jagged_test.lua').install()end
+    if mode=='official16-bombs'then return dofile('macos/official16_bombs_test.lua').install()end
+    if mode=='official16-audio'then return dofile('macos/official16_audio_test.lua').install()end
+    if mode=='official16-session'then return dofile('macos/official16_session_test.lua').install()end
+    if mode=='official-pc98-audio'then return dofile('macos/official_pc98_audio_test.lua').install()end
+    if mode=='official-pc98-pixels'then return dofile('macos/official_pc98_pixels_test.lua').install()end
+    if mode=='official05-session'then return dofile('macos/official05_session_test.lua').install()end
+    if mode=='official04-session'then return dofile('macos/official04_session_test.lua').install()end
+    if mode=='official02-session'then return dofile('macos/official02_session_test.lua').install()end
+    if mode=='official-pc98-sequence'then return dofile('macos/official_pc98_sequence_test.lua').install()end
+    if mode=='official-six-rogue'then return dofile('macos/official_six_rogue_test.lua').install()end
+    if mode=='official-six-menu'then return dofile('macos/official_six_menu_test.lua').install()end
     if mode=='boss-feedback' then return dofile('macos/boss_feedback_test.lua').install() end
     if mode=='atlas-usage' then return dofile('macos/atlas_usage_test.lua').install() end
     if mode=='texture-atlas' then return dofile('macos/texture_atlas_test.lua').install() end

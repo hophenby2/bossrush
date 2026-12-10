@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "series": 8,
+  "frames": 4096,
+  "compared_bytes": 1154178,
+  "trace_sha256": "a099015be16feabf70918ef58e6a3edabf35cf118a451bd711fd6dc634df8df9",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_hud.py": "1323e5ef5f3552c8327a9e0824265725e14490cd76feeb4e369296c8e36b1a42",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_hud.lua": "62993a92fd1af0366fa1c903ee657b152bb03b06f00cc062bef398929d5f0ad5",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th02_original_machine.py": "d55bf4e71c156e3edef66e7dbcc2a8910c09288c86e3fd70e59f033e10195d9e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_hud.lua": "700bc3dc6ce38c7da65e03aaa8c2a923957852b0e4e71d7e164fc65db3106d50",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_score.lua": "f2a9f422cc28cf7caf40d9b619ca7ced3f4f49d33dd8b438428886fa5881f856",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_math.lua": "323ffb3f074fbf845caef6ddafc334edfd1cbc74a27e8751720f057be42293c5",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/hud/combined.cpp": "9f5f00cf44cde785b075cfb5f7bb47eb3b387277a09fbf8f5403cd4f2e2ac714",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/hud/score.asm": "733959d22edf3aeab93648a97f1ac8508bb33d98005bc561e46f74b5a23c55fa",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/hud/numbers.asm": "838c9c38657a1bea0590e58256fbd4115139709e2161b0adf25b41e6d5e89a6f",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/hud/bar.asm": "51114c0800434572c17c354d162767fd308438df5eb9b5c65caea6d004cba6f9",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/hud/hp.cpp": "5cfc019be9f2ddef2a621d3a60f7a36ff2348fcf1da0b88270a560cd33a4356e",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/hud/colors_and_hp.c": "2178cc685e45d1a56e900637ec3d7b9caf240b834ec72515f2874d4bda976c44",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/hud/stat_labels.c": "2d103f8370857c957bb53be9243b5848dcd48ae1a8e5a075e6c99996cf8529a3",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/hud/rank_labels.c": "9f321b0409cf41a9b43279b25c9c592b5d4ac496b73984b52d1ec6aeb9dda99d"
+  },
+  "scope": "原MAIN完整HUD入口、资源库存含全部BYTE/有符号显示、点数/梦值/Power/擦弹/HP条、两种整数显示，逐位AAA增量分数与resident最高分结转。比较全部分数/9字节共享数字缓冲、HUD状态/副作用与有序外字/CP932文本请求；覆盖高位溢出、零条首格回卷、满梦弹消与所有机体/难度标题。最终TRAM/字体像素和完整关卡未在此证明。"
+}

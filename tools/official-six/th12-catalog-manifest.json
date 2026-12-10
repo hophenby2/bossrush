@@ -1,0 +1,1682 @@
+{
+  "game": 12,
+  "difficulty_scope": [
+    "Lunatic",
+    "Extra"
+  ],
+  "cases": [
+    {
+      "id": 101000,
+      "chapter": 1,
+      "difficulty": 3,
+      "entry": "main",
+      "program": "main",
+      "kind": "road",
+      "role": "road",
+      "title": "1面道中",
+      "stop_transition": 0,
+      "source": {
+        "file": "stage01.ecl",
+        "sha256": "5d0b8c46296ffd84f89379a4d7ee0e510068d8ed0d8672d841327ff38657895d",
+        "program": "main",
+        "stop": "原始418(0)开始Boss对话前"
+      }
+    },
+    {
+      "id": 101001,
+      "chapter": 1,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "Boss1",
+      "kind": "nonspell",
+      "role": "boss",
+      "title": "Boss1",
+      "spell_id": null,
+      "survival": false,
+      "source": {
+        "file": "stage01.ecl",
+        "sha256": "5d0b8c46296ffd84f89379a4d7ee0e510068d8ed0d8672d841327ff38657895d",
+        "program": "Boss1",
+        "slot_addresses": [
+          3152
+        ]
+      }
+    },
+    {
+      "id": 101002,
+      "chapter": 1,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "BossCard1",
+      "kind": "spell",
+      "role": "boss",
+      "title": "捜符「ゴールドディテクター」",
+      "spell_id": 5,
+      "survival": false,
+      "source": {
+        "file": "stage01.ecl",
+        "sha256": "5d0b8c46296ffd84f89379a4d7ee0e510068d8ed0d8672d841327ff38657895d",
+        "program": "BossCard1",
+        "slot_addresses": [
+          9708
+        ],
+        "spell_addresses": [
+          9812
+        ]
+      }
+    },
+    {
+      "id": 101003,
+      "chapter": 1,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "Boss2",
+      "kind": "nonspell",
+      "role": "boss",
+      "title": "Boss2",
+      "spell_id": null,
+      "survival": false,
+      "source": {
+        "file": "stage01.ecl",
+        "sha256": "5d0b8c46296ffd84f89379a4d7ee0e510068d8ed0d8672d841327ff38657895d",
+        "program": "Boss2",
+        "slot_addresses": [
+          6204
+        ]
+      }
+    },
+    {
+      "id": 101004,
+      "chapter": 1,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "BossCard2",
+      "kind": "spell",
+      "role": "boss",
+      "title": "守符「ペンデュラムガード」",
+      "spell_id": 9,
+      "survival": false,
+      "source": {
+        "file": "stage01.ecl",
+        "sha256": "5d0b8c46296ffd84f89379a4d7ee0e510068d8ed0d8672d841327ff38657895d",
+        "program": "BossCard2",
+        "slot_addresses": [
+          29528
+        ],
+        "spell_addresses": [
+          29708
+        ]
+      }
+    },
+    {
+      "id": 101005,
+      "chapter": 1,
+      "difficulty": 3,
+      "entry": "MBoss",
+      "program": "MBoss",
+      "kind": "nonspell",
+      "role": "mid",
+      "title": "MBoss",
+      "spell_id": null,
+      "survival": false,
+      "source": {
+        "file": "stage01.ecl",
+        "sha256": "5d0b8c46296ffd84f89379a4d7ee0e510068d8ed0d8672d841327ff38657895d",
+        "program": "MBoss",
+        "slot_addresses": [
+          51264,
+          51304,
+          51448,
+          51488
+        ]
+      }
+    },
+    {
+      "id": 101006,
+      "chapter": 1,
+      "difficulty": 3,
+      "entry": "MBoss",
+      "program": "MBoss2",
+      "kind": "nonspell",
+      "role": "mid",
+      "title": "MBoss2",
+      "spell_id": null,
+      "survival": false,
+      "source": {
+        "file": "stage01.ecl",
+        "sha256": "5d0b8c46296ffd84f89379a4d7ee0e510068d8ed0d8672d841327ff38657895d",
+        "program": "MBoss2",
+        "slot_addresses": [
+          52536
+        ]
+      }
+    },
+    {
+      "id": 101007,
+      "chapter": 1,
+      "difficulty": 3,
+      "entry": "MBoss",
+      "program": "MBossCard1",
+      "kind": "spell",
+      "role": "mid",
+      "title": "棒符「ビジーロッド」",
+      "spell_id": 1,
+      "survival": false,
+      "source": {
+        "file": "stage01.ecl",
+        "sha256": "5d0b8c46296ffd84f89379a4d7ee0e510068d8ed0d8672d841327ff38657895d",
+        "program": "MBossCard1",
+        "slot_addresses": [
+          55400
+        ],
+        "spell_addresses": [
+          55480
+        ]
+      }
+    },
+    {
+      "id": 102000,
+      "chapter": 2,
+      "difficulty": 3,
+      "entry": "main",
+      "program": "main",
+      "kind": "road",
+      "role": "road",
+      "title": "2面道中",
+      "stop_transition": 0,
+      "source": {
+        "file": "stage02.ecl",
+        "sha256": "ce19b58da3ea113cd7597ef9aebc16ba64ee5b4b280757ab5b2c7e23d5f77eb1",
+        "program": "main",
+        "stop": "原始418(0)开始Boss对话前"
+      }
+    },
+    {
+      "id": 102001,
+      "chapter": 2,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "Boss1",
+      "kind": "nonspell",
+      "role": "boss",
+      "title": "Boss1",
+      "spell_id": null,
+      "survival": false,
+      "source": {
+        "file": "stage02.ecl",
+        "sha256": "ce19b58da3ea113cd7597ef9aebc16ba64ee5b4b280757ab5b2c7e23d5f77eb1",
+        "program": "Boss1",
+        "slot_addresses": [
+          3644
+        ]
+      }
+    },
+    {
+      "id": 102002,
+      "chapter": 2,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "BossCard1",
+      "kind": "spell",
+      "role": "boss",
+      "title": "傘符「パラソルスターメモリーズ」",
+      "spell_id": 17,
+      "survival": false,
+      "source": {
+        "file": "stage02.ecl",
+        "sha256": "ce19b58da3ea113cd7597ef9aebc16ba64ee5b4b280757ab5b2c7e23d5f77eb1",
+        "program": "BossCard1",
+        "slot_addresses": [
+          7268
+        ],
+        "spell_addresses": [
+          7376
+        ]
+      }
+    },
+    {
+      "id": 102003,
+      "chapter": 2,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "Boss2",
+      "kind": "nonspell",
+      "role": "boss",
+      "title": "Boss2",
+      "spell_id": null,
+      "survival": false,
+      "source": {
+        "file": "stage02.ecl",
+        "sha256": "ce19b58da3ea113cd7597ef9aebc16ba64ee5b4b280757ab5b2c7e23d5f77eb1",
+        "program": "Boss2",
+        "slot_addresses": [
+          4504
+        ]
+      }
+    },
+    {
+      "id": 102004,
+      "chapter": 2,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "BossCard2",
+      "kind": "spell",
+      "role": "boss",
+      "title": "雨傘「超撥水かさかさお化け」",
+      "spell_id": 21,
+      "survival": false,
+      "source": {
+        "file": "stage02.ecl",
+        "sha256": "ce19b58da3ea113cd7597ef9aebc16ba64ee5b4b280757ab5b2c7e23d5f77eb1",
+        "program": "BossCard2",
+        "slot_addresses": [
+          10184
+        ],
+        "spell_addresses": [
+          10280
+        ]
+      }
+    },
+    {
+      "id": 102005,
+      "chapter": 2,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "BossCard3",
+      "kind": "spell",
+      "role": "boss",
+      "title": "化鉄「置き傘特急ナイトカーニバル」",
+      "spell_id": 25,
+      "survival": false,
+      "source": {
+        "file": "stage02.ecl",
+        "sha256": "ce19b58da3ea113cd7597ef9aebc16ba64ee5b4b280757ab5b2c7e23d5f77eb1",
+        "program": "BossCard3",
+        "slot_addresses": [
+          13932
+        ],
+        "spell_addresses": [
+          14036
+        ]
+      }
+    },
+    {
+      "id": 102006,
+      "chapter": 2,
+      "difficulty": 3,
+      "entry": "MBoss",
+      "program": "MBoss",
+      "kind": "nonspell",
+      "role": "mid",
+      "title": "MBoss",
+      "spell_id": null,
+      "survival": false,
+      "source": {
+        "file": "stage02.ecl",
+        "sha256": "ce19b58da3ea113cd7597ef9aebc16ba64ee5b4b280757ab5b2c7e23d5f77eb1",
+        "program": "MBoss",
+        "slot_addresses": [
+          40376,
+          40420
+        ]
+      }
+    },
+    {
+      "id": 102007,
+      "chapter": 2,
+      "difficulty": 3,
+      "entry": "MBoss",
+      "program": "MBossCard1",
+      "kind": "spell",
+      "role": "mid",
+      "title": "大輪「ハロウフォゴットンワールド」",
+      "spell_id": 13,
+      "survival": false,
+      "source": {
+        "file": "stage02.ecl",
+        "sha256": "ce19b58da3ea113cd7597ef9aebc16ba64ee5b4b280757ab5b2c7e23d5f77eb1",
+        "program": "MBossCard1",
+        "slot_addresses": [
+          42480
+        ],
+        "spell_addresses": [
+          42616
+        ]
+      }
+    },
+    {
+      "id": 103000,
+      "chapter": 3,
+      "difficulty": 3,
+      "entry": "main",
+      "program": "main",
+      "kind": "road",
+      "role": "road",
+      "title": "3面道中",
+      "stop_transition": 0,
+      "source": {
+        "file": "stage03.ecl",
+        "sha256": "ad1294cf0e56e596cfd665b98f4cd8355d495068de276475d6108a726e6dd763",
+        "program": "main",
+        "stop": "原始418(0)开始Boss对话前"
+      }
+    },
+    {
+      "id": 103001,
+      "chapter": 3,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "Boss1",
+      "kind": "nonspell",
+      "role": "boss",
+      "title": "Boss1",
+      "spell_id": null,
+      "survival": false,
+      "source": {
+        "file": "stage03.ecl",
+        "sha256": "ad1294cf0e56e596cfd665b98f4cd8355d495068de276475d6108a726e6dd763",
+        "program": "Boss1",
+        "slot_addresses": [
+          3344
+        ]
+      }
+    },
+    {
+      "id": 103002,
+      "chapter": 3,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "BossCard1",
+      "kind": "spell",
+      "role": "boss",
+      "title": "連打「キングクラーケン殴り」",
+      "spell_id": 33,
+      "survival": false,
+      "source": {
+        "file": "stage03.ecl",
+        "sha256": "ad1294cf0e56e596cfd665b98f4cd8355d495068de276475d6108a726e6dd763",
+        "program": "BossCard1",
+        "slot_addresses": [
+          22448
+        ],
+        "spell_addresses": [
+          22608
+        ]
+      }
+    },
+    {
+      "id": 103003,
+      "chapter": 3,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "Boss2",
+      "kind": "nonspell",
+      "role": "boss",
+      "title": "Boss2",
+      "spell_id": null,
+      "survival": false,
+      "source": {
+        "file": "stage03.ecl",
+        "sha256": "ad1294cf0e56e596cfd665b98f4cd8355d495068de276475d6108a726e6dd763",
+        "program": "Boss2",
+        "slot_addresses": [
+          10016
+        ]
+      }
+    },
+    {
+      "id": 103004,
+      "chapter": 3,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "BossCard2",
+      "kind": "spell",
+      "role": "boss",
+      "title": "潰滅「天上天下連続フック」",
+      "spell_id": 37,
+      "survival": false,
+      "source": {
+        "file": "stage03.ecl",
+        "sha256": "ad1294cf0e56e596cfd665b98f4cd8355d495068de276475d6108a726e6dd763",
+        "program": "BossCard2",
+        "slot_addresses": [
+          34464
+        ],
+        "spell_addresses": [
+          34564
+        ]
+      }
+    },
+    {
+      "id": 103005,
+      "chapter": 3,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "Boss3",
+      "kind": "nonspell",
+      "role": "boss",
+      "title": "Boss3",
+      "spell_id": null,
+      "survival": false,
+      "source": {
+        "file": "stage03.ecl",
+        "sha256": "ad1294cf0e56e596cfd665b98f4cd8355d495068de276475d6108a726e6dd763",
+        "program": "Boss3",
+        "slot_addresses": [
+          16352
+        ]
+      }
+    },
+    {
+      "id": 103006,
+      "chapter": 3,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "BossCard3",
+      "kind": "spell",
+      "role": "boss",
+      "title": "忿怒「空前絶後大目玉焼き」",
+      "spell_id": 41,
+      "survival": false,
+      "source": {
+        "file": "stage03.ecl",
+        "sha256": "ad1294cf0e56e596cfd665b98f4cd8355d495068de276475d6108a726e6dd763",
+        "program": "BossCard3",
+        "slot_addresses": [
+          44708
+        ],
+        "spell_addresses": [
+          44864
+        ]
+      }
+    },
+    {
+      "id": 103007,
+      "chapter": 3,
+      "difficulty": 3,
+      "entry": "MBoss",
+      "program": "MBoss",
+      "kind": "nonspell",
+      "role": "mid",
+      "title": "MBoss",
+      "spell_id": null,
+      "survival": false,
+      "source": {
+        "file": "stage03.ecl",
+        "sha256": "ad1294cf0e56e596cfd665b98f4cd8355d495068de276475d6108a726e6dd763",
+        "program": "MBoss",
+        "slot_addresses": [
+          66716
+        ]
+      }
+    },
+    {
+      "id": 103008,
+      "chapter": 3,
+      "difficulty": 3,
+      "entry": "MBoss",
+      "program": "MBossCard1",
+      "kind": "spell",
+      "role": "mid",
+      "title": "神拳「天海地獄突き」",
+      "spell_id": 29,
+      "survival": false,
+      "source": {
+        "file": "stage03.ecl",
+        "sha256": "ad1294cf0e56e596cfd665b98f4cd8355d495068de276475d6108a726e6dd763",
+        "program": "MBossCard1",
+        "slot_addresses": [
+          68372
+        ],
+        "spell_addresses": [
+          68568
+        ]
+      }
+    },
+    {
+      "id": 104000,
+      "chapter": 4,
+      "difficulty": 3,
+      "entry": "main",
+      "program": "main",
+      "kind": "road",
+      "role": "road",
+      "title": "4面道中",
+      "stop_transition": 0,
+      "source": {
+        "file": "stage04.ecl",
+        "sha256": "7686722459a68faa19b36f2cc4304ea064ce919d0aba5be981987beb05443b2a",
+        "program": "main",
+        "stop": "原始418(0)开始Boss对话前"
+      }
+    },
+    {
+      "id": 104001,
+      "chapter": 4,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "Boss1",
+      "kind": "nonspell",
+      "role": "boss",
+      "title": "Boss1",
+      "spell_id": null,
+      "survival": false,
+      "source": {
+        "file": "stage04.ecl",
+        "sha256": "7686722459a68faa19b36f2cc4304ea064ce919d0aba5be981987beb05443b2a",
+        "program": "Boss1",
+        "slot_addresses": [
+          13816
+        ]
+      }
+    },
+    {
+      "id": 104002,
+      "chapter": 4,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "BossCard1",
+      "kind": "spell",
+      "role": "boss",
+      "title": "転覆「撃沈アンカー」",
+      "spell_id": 45,
+      "survival": false,
+      "source": {
+        "file": "stage04.ecl",
+        "sha256": "7686722459a68faa19b36f2cc4304ea064ce919d0aba5be981987beb05443b2a",
+        "program": "BossCard1",
+        "slot_addresses": [
+          26000
+        ],
+        "spell_addresses": [
+          26152
+        ]
+      }
+    },
+    {
+      "id": 104003,
+      "chapter": 4,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "Boss2",
+      "kind": "nonspell",
+      "role": "boss",
+      "title": "Boss2",
+      "spell_id": null,
+      "survival": false,
+      "source": {
+        "file": "stage04.ecl",
+        "sha256": "7686722459a68faa19b36f2cc4304ea064ce919d0aba5be981987beb05443b2a",
+        "program": "Boss2",
+        "slot_addresses": [
+          16208
+        ]
+      }
+    },
+    {
+      "id": 104004,
+      "chapter": 4,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "BossCard2",
+      "kind": "spell",
+      "role": "boss",
+      "title": "溺符「シンカブルヴォーテックス」",
+      "spell_id": 49,
+      "survival": false,
+      "source": {
+        "file": "stage04.ecl",
+        "sha256": "7686722459a68faa19b36f2cc4304ea064ce919d0aba5be981987beb05443b2a",
+        "program": "BossCard2",
+        "slot_addresses": [
+          27344
+        ],
+        "spell_addresses": [
+          27448
+        ]
+      }
+    },
+    {
+      "id": 104005,
+      "chapter": 4,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "Boss3",
+      "kind": "nonspell",
+      "role": "boss",
+      "title": "Boss3",
+      "spell_id": null,
+      "survival": false,
+      "source": {
+        "file": "stage04.ecl",
+        "sha256": "7686722459a68faa19b36f2cc4304ea064ce919d0aba5be981987beb05443b2a",
+        "program": "Boss3",
+        "slot_addresses": [
+          20620
+        ]
+      }
+    },
+    {
+      "id": 104006,
+      "chapter": 4,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "BossCard3",
+      "kind": "spell",
+      "role": "boss",
+      "title": "湊符「幽霊船永久停泊」",
+      "spell_id": 53,
+      "survival": false,
+      "source": {
+        "file": "stage04.ecl",
+        "sha256": "7686722459a68faa19b36f2cc4304ea064ce919d0aba5be981987beb05443b2a",
+        "program": "BossCard3",
+        "slot_addresses": [
+          31988
+        ],
+        "spell_addresses": [
+          32152
+        ]
+      }
+    },
+    {
+      "id": 104007,
+      "chapter": 4,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "BossCard4",
+      "kind": "spell",
+      "role": "boss",
+      "title": "幽霊「忍び寄る柄杓」",
+      "spell_id": 56,
+      "survival": true,
+      "source": {
+        "file": "stage04.ecl",
+        "sha256": "7686722459a68faa19b36f2cc4304ea064ce919d0aba5be981987beb05443b2a",
+        "program": "BossCard4",
+        "slot_addresses": [
+          34340
+        ],
+        "spell_addresses": [
+          35232
+        ]
+      }
+    },
+    {
+      "id": 104008,
+      "chapter": 4,
+      "difficulty": 3,
+      "entry": "MBoss",
+      "program": "MBoss1",
+      "kind": "nonspell",
+      "role": "mid",
+      "title": "MBoss1",
+      "survival": true,
+      "script_phase": true,
+      "source": {
+        "file": "stage04.ecl",
+        "sha256": "7686722459a68faa19b36f2cc4304ea064ce919d0aba5be981987beb05443b2a",
+        "program": "MBoss1",
+        "exit_addresses": [
+          60116
+        ]
+      }
+    },
+    {
+      "id": 105000,
+      "chapter": 5,
+      "difficulty": 3,
+      "entry": "main",
+      "program": "main",
+      "kind": "road",
+      "role": "road",
+      "title": "5面道中",
+      "stop_transition": 0,
+      "source": {
+        "file": "stage05.ecl",
+        "sha256": "ecc5b7c2c161c810e2a57309185264192b8089a16d9c7338999887381351da80",
+        "program": "main",
+        "stop": "原始418(0)开始Boss对话前"
+      }
+    },
+    {
+      "id": 105001,
+      "chapter": 5,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "Boss1",
+      "kind": "nonspell",
+      "role": "boss",
+      "title": "Boss1",
+      "spell_id": null,
+      "survival": false,
+      "source": {
+        "file": "stage05.ecl",
+        "sha256": "ecc5b7c2c161c810e2a57309185264192b8089a16d9c7338999887381351da80",
+        "program": "Boss1",
+        "slot_addresses": [
+          3128
+        ]
+      }
+    },
+    {
+      "id": 105002,
+      "chapter": 5,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "BossCard1",
+      "kind": "spell",
+      "role": "boss",
+      "title": "宝塔「レイディアントトレジャーガン」",
+      "spell_id": 64,
+      "survival": false,
+      "source": {
+        "file": "stage05.ecl",
+        "sha256": "ecc5b7c2c161c810e2a57309185264192b8089a16d9c7338999887381351da80",
+        "program": "BossCard1",
+        "slot_addresses": [
+          17300
+        ],
+        "spell_addresses": [
+          17480
+        ]
+      }
+    },
+    {
+      "id": 105003,
+      "chapter": 5,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "Boss2",
+      "kind": "nonspell",
+      "role": "boss",
+      "title": "Boss2",
+      "spell_id": null,
+      "survival": false,
+      "source": {
+        "file": "stage05.ecl",
+        "sha256": "ecc5b7c2c161c810e2a57309185264192b8089a16d9c7338999887381351da80",
+        "program": "Boss2",
+        "slot_addresses": [
+          7916
+        ]
+      }
+    },
+    {
+      "id": 105004,
+      "chapter": 5,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "BossCard2",
+      "kind": "spell",
+      "role": "boss",
+      "title": "光符「正義の威光」",
+      "spell_id": 68,
+      "survival": false,
+      "source": {
+        "file": "stage05.ecl",
+        "sha256": "ecc5b7c2c161c810e2a57309185264192b8089a16d9c7338999887381351da80",
+        "program": "BossCard2",
+        "slot_addresses": [
+          24132
+        ],
+        "spell_addresses": [
+          24240
+        ]
+      }
+    },
+    {
+      "id": 105005,
+      "chapter": 5,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "Boss3",
+      "kind": "nonspell",
+      "role": "boss",
+      "title": "Boss3",
+      "spell_id": null,
+      "survival": false,
+      "source": {
+        "file": "stage05.ecl",
+        "sha256": "ecc5b7c2c161c810e2a57309185264192b8089a16d9c7338999887381351da80",
+        "program": "Boss3",
+        "slot_addresses": [
+          13524
+        ]
+      }
+    },
+    {
+      "id": 105006,
+      "chapter": 5,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "BossCard3",
+      "kind": "spell",
+      "role": "boss",
+      "title": "法灯「隙間無い法の独鈷杵」",
+      "spell_id": 72,
+      "survival": false,
+      "source": {
+        "file": "stage05.ecl",
+        "sha256": "ecc5b7c2c161c810e2a57309185264192b8089a16d9c7338999887381351da80",
+        "program": "BossCard3",
+        "slot_addresses": [
+          32368
+        ],
+        "spell_addresses": [
+          32524
+        ]
+      }
+    },
+    {
+      "id": 105007,
+      "chapter": 5,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "BossCard4",
+      "kind": "spell",
+      "role": "boss",
+      "title": "「コンプリートクラリフィケイション」",
+      "spell_id": 76,
+      "survival": false,
+      "source": {
+        "file": "stage05.ecl",
+        "sha256": "ecc5b7c2c161c810e2a57309185264192b8089a16d9c7338999887381351da80",
+        "program": "BossCard4",
+        "slot_addresses": [
+          38752
+        ],
+        "spell_addresses": [
+          38900
+        ]
+      }
+    },
+    {
+      "id": 105008,
+      "chapter": 5,
+      "difficulty": 3,
+      "entry": "MBoss",
+      "program": "MBoss",
+      "kind": "nonspell",
+      "role": "mid",
+      "title": "MBoss",
+      "spell_id": null,
+      "survival": false,
+      "source": {
+        "file": "stage05.ecl",
+        "sha256": "ecc5b7c2c161c810e2a57309185264192b8089a16d9c7338999887381351da80",
+        "program": "MBoss",
+        "slot_addresses": [
+          55388
+        ]
+      }
+    },
+    {
+      "id": 105009,
+      "chapter": 5,
+      "difficulty": 3,
+      "entry": "MBoss",
+      "program": "MBossCard1",
+      "kind": "spell",
+      "role": "mid",
+      "title": "宝塔「グレイテストトレジャー」",
+      "spell_id": 60,
+      "survival": false,
+      "source": {
+        "file": "stage05.ecl",
+        "sha256": "ecc5b7c2c161c810e2a57309185264192b8089a16d9c7338999887381351da80",
+        "program": "MBossCard1",
+        "slot_addresses": [
+          56384
+        ],
+        "spell_addresses": [
+          56592
+        ]
+      }
+    },
+    {
+      "id": 106000,
+      "chapter": 6,
+      "difficulty": 3,
+      "entry": "main",
+      "program": "main",
+      "kind": "road",
+      "role": "road",
+      "title": "6面道中",
+      "stop_transition": 0,
+      "source": {
+        "file": "stage06.ecl",
+        "sha256": "593702a90e700dd7f251239de3525e7ae0de2ebe796ebd8f3b0e481bf4d78f11",
+        "program": "main",
+        "stop": "原始418(0)开始Boss对话前"
+      }
+    },
+    {
+      "id": 106001,
+      "chapter": 6,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "Boss1",
+      "kind": "nonspell",
+      "role": "boss",
+      "title": "Boss1",
+      "spell_id": null,
+      "survival": false,
+      "source": {
+        "file": "stage06.ecl",
+        "sha256": "593702a90e700dd7f251239de3525e7ae0de2ebe796ebd8f3b0e481bf4d78f11",
+        "program": "Boss1",
+        "slot_addresses": [
+          2700
+        ]
+      }
+    },
+    {
+      "id": 106002,
+      "chapter": 6,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "BossCard1",
+      "kind": "spell",
+      "role": "boss",
+      "title": "吉兆「極楽の紫の雲路」",
+      "spell_id": 80,
+      "survival": false,
+      "source": {
+        "file": "stage06.ecl",
+        "sha256": "593702a90e700dd7f251239de3525e7ae0de2ebe796ebd8f3b0e481bf4d78f11",
+        "program": "BossCard1",
+        "slot_addresses": [
+          39836
+        ],
+        "spell_addresses": [
+          39984
+        ]
+      }
+    },
+    {
+      "id": 106003,
+      "chapter": 6,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "Boss2",
+      "kind": "nonspell",
+      "role": "boss",
+      "title": "Boss2",
+      "spell_id": null,
+      "survival": false,
+      "source": {
+        "file": "stage06.ecl",
+        "sha256": "593702a90e700dd7f251239de3525e7ae0de2ebe796ebd8f3b0e481bf4d78f11",
+        "program": "Boss2",
+        "slot_addresses": [
+          10528
+        ]
+      }
+    },
+    {
+      "id": 106004,
+      "chapter": 6,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "BossCard2",
+      "kind": "spell",
+      "role": "boss",
+      "title": "魔法「マジックバタフライ」",
+      "spell_id": 84,
+      "survival": false,
+      "source": {
+        "file": "stage06.ecl",
+        "sha256": "593702a90e700dd7f251239de3525e7ae0de2ebe796ebd8f3b0e481bf4d78f11",
+        "program": "BossCard2",
+        "slot_addresses": [
+          45740
+        ],
+        "spell_addresses": [
+          45836
+        ]
+      }
+    },
+    {
+      "id": 106005,
+      "chapter": 6,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "Boss3",
+      "kind": "nonspell",
+      "role": "boss",
+      "title": "Boss3",
+      "spell_id": null,
+      "survival": false,
+      "source": {
+        "file": "stage06.ecl",
+        "sha256": "593702a90e700dd7f251239de3525e7ae0de2ebe796ebd8f3b0e481bf4d78f11",
+        "program": "Boss3",
+        "slot_addresses": [
+          16928
+        ]
+      }
+    },
+    {
+      "id": 106006,
+      "chapter": 6,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "BossCard3",
+      "kind": "spell",
+      "role": "boss",
+      "title": "光魔「魔法銀河系」",
+      "spell_id": 88,
+      "survival": false,
+      "source": {
+        "file": "stage06.ecl",
+        "sha256": "593702a90e700dd7f251239de3525e7ae0de2ebe796ebd8f3b0e481bf4d78f11",
+        "program": "BossCard3",
+        "slot_addresses": [
+          47636
+        ],
+        "spell_addresses": [
+          47792
+        ]
+      }
+    },
+    {
+      "id": 106007,
+      "chapter": 6,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "Boss4",
+      "kind": "nonspell",
+      "role": "boss",
+      "title": "Boss4",
+      "spell_id": null,
+      "survival": false,
+      "source": {
+        "file": "stage06.ecl",
+        "sha256": "593702a90e700dd7f251239de3525e7ae0de2ebe796ebd8f3b0e481bf4d78f11",
+        "program": "Boss4",
+        "slot_addresses": [
+          25272
+        ]
+      }
+    },
+    {
+      "id": 106008,
+      "chapter": 6,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "BossCard4",
+      "kind": "spell",
+      "role": "boss",
+      "title": "大魔法「魔神復誦」",
+      "spell_id": 92,
+      "survival": false,
+      "source": {
+        "file": "stage06.ecl",
+        "sha256": "593702a90e700dd7f251239de3525e7ae0de2ebe796ebd8f3b0e481bf4d78f11",
+        "program": "BossCard4",
+        "slot_addresses": [
+          53532
+        ],
+        "spell_addresses": [
+          53676
+        ]
+      }
+    },
+    {
+      "id": 106009,
+      "chapter": 6,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "BossCard5",
+      "kind": "spell",
+      "role": "boss",
+      "title": "超人「聖白蓮」",
+      "spell_id": 95,
+      "survival": false,
+      "source": {
+        "file": "stage06.ecl",
+        "sha256": "593702a90e700dd7f251239de3525e7ae0de2ebe796ebd8f3b0e481bf4d78f11",
+        "program": "BossCard5",
+        "slot_addresses": [
+          68196
+        ],
+        "spell_addresses": [
+          68348
+        ]
+      }
+    },
+    {
+      "id": 106010,
+      "chapter": 6,
+      "difficulty": 3,
+      "entry": "Boss",
+      "program": "BossCard6",
+      "kind": "spell",
+      "role": "boss",
+      "title": "飛鉢「伝説の飛空円盤」",
+      "spell_id": 99,
+      "survival": false,
+      "source": {
+        "file": "stage06.ecl",
+        "sha256": "593702a90e700dd7f251239de3525e7ae0de2ebe796ebd8f3b0e481bf4d78f11",
+        "program": "BossCard6",
+        "slot_addresses": [
+          75012
+        ],
+        "spell_addresses": [
+          75180
+        ]
+      }
+    },
+    {
+      "id": 106011,
+      "chapter": 6,
+      "difficulty": 3,
+      "entry": "MBoss",
+      "program": "MBoss1",
+      "kind": "nonspell",
+      "role": "mid",
+      "title": "MBoss1",
+      "survival": true,
+      "script_phase": true,
+      "source": {
+        "file": "stage06.ecl",
+        "sha256": "593702a90e700dd7f251239de3525e7ae0de2ebe796ebd8f3b0e481bf4d78f11",
+        "program": "MBoss1",
+        "exit_addresses": [
+          96576
+        ]
+      }
+    },
+    {
+      "id": 107000,
+      "chapter": 7,
+      "difficulty": 4,
+      "entry": "main",
+      "program": "main",
+      "kind": "road",
+      "role": "road",
+      "title": "EX面道中",
+      "stop_transition": 0,
+      "source": {
+        "file": "stage07.ecl",
+        "sha256": "dc5173a0188428a80937447484e9ebc40374854fa072979530eab306480c3fe9",
+        "program": "main",
+        "stop": "原始418(0)开始Boss对话前"
+      }
+    },
+    {
+      "id": 107001,
+      "chapter": 7,
+      "difficulty": 4,
+      "entry": "Boss",
+      "program": "Boss1",
+      "kind": "nonspell",
+      "role": "boss",
+      "title": "Boss1",
+      "spell_id": null,
+      "survival": false,
+      "source": {
+        "file": "stage07boss.ecl",
+        "sha256": "d3b0d9a88c5246e55922ea53a4bbc2a69d293c1778f2e30a6fdca7faf1b093e4",
+        "program": "Boss1",
+        "slot_addresses": [
+          2516
+        ]
+      }
+    },
+    {
+      "id": 107002,
+      "chapter": 7,
+      "difficulty": 4,
+      "entry": "Boss",
+      "program": "BossCard1",
+      "kind": "spell",
+      "role": "boss",
+      "title": "妖雲「平安のダーククラウド」",
+      "spell_id": 103,
+      "survival": false,
+      "source": {
+        "file": "stage07boss.ecl",
+        "sha256": "d3b0d9a88c5246e55922ea53a4bbc2a69d293c1778f2e30a6fdca7faf1b093e4",
+        "program": "BossCard1",
+        "slot_addresses": [
+          29784
+        ],
+        "spell_addresses": [
+          29824
+        ]
+      }
+    },
+    {
+      "id": 107003,
+      "chapter": 7,
+      "difficulty": 4,
+      "entry": "Boss",
+      "program": "Boss2",
+      "kind": "nonspell",
+      "role": "boss",
+      "title": "Boss2",
+      "spell_id": null,
+      "survival": false,
+      "source": {
+        "file": "stage07boss.ecl",
+        "sha256": "d3b0d9a88c5246e55922ea53a4bbc2a69d293c1778f2e30a6fdca7faf1b093e4",
+        "program": "Boss2",
+        "slot_addresses": [
+          6008
+        ]
+      }
+    },
+    {
+      "id": 107004,
+      "chapter": 7,
+      "difficulty": 4,
+      "entry": "Boss",
+      "program": "BossCard2",
+      "kind": "spell",
+      "role": "boss",
+      "title": "正体不明「忿怒のレッドＵＦＯ襲来」",
+      "spell_id": 104,
+      "survival": false,
+      "source": {
+        "file": "stage07boss.ecl",
+        "sha256": "d3b0d9a88c5246e55922ea53a4bbc2a69d293c1778f2e30a6fdca7faf1b093e4",
+        "program": "BossCard2",
+        "slot_addresses": [
+          54284
+        ],
+        "spell_addresses": [
+          54324
+        ]
+      }
+    },
+    {
+      "id": 107005,
+      "chapter": 7,
+      "difficulty": 4,
+      "entry": "Boss",
+      "program": "Boss3",
+      "kind": "nonspell",
+      "role": "boss",
+      "title": "Boss3",
+      "spell_id": null,
+      "survival": false,
+      "source": {
+        "file": "stage07boss.ecl",
+        "sha256": "d3b0d9a88c5246e55922ea53a4bbc2a69d293c1778f2e30a6fdca7faf1b093e4",
+        "program": "Boss3",
+        "slot_addresses": [
+          8560
+        ]
+      }
+    },
+    {
+      "id": 107006,
+      "chapter": 7,
+      "difficulty": 4,
+      "entry": "Boss",
+      "program": "BossCard3",
+      "kind": "spell",
+      "role": "boss",
+      "title": "鵺符「鵺的スネークショー」",
+      "spell_id": 105,
+      "survival": false,
+      "source": {
+        "file": "stage07boss.ecl",
+        "sha256": "d3b0d9a88c5246e55922ea53a4bbc2a69d293c1778f2e30a6fdca7faf1b093e4",
+        "program": "BossCard3",
+        "slot_addresses": [
+          57704
+        ],
+        "spell_addresses": [
+          57744
+        ]
+      }
+    },
+    {
+      "id": 107007,
+      "chapter": 7,
+      "difficulty": 4,
+      "entry": "Boss",
+      "program": "Boss4",
+      "kind": "nonspell",
+      "role": "boss",
+      "title": "Boss4",
+      "spell_id": null,
+      "survival": false,
+      "source": {
+        "file": "stage07boss.ecl",
+        "sha256": "d3b0d9a88c5246e55922ea53a4bbc2a69d293c1778f2e30a6fdca7faf1b093e4",
+        "program": "Boss4",
+        "slot_addresses": [
+          11496
+        ]
+      }
+    },
+    {
+      "id": 107008,
+      "chapter": 7,
+      "difficulty": 4,
+      "entry": "Boss",
+      "program": "BossCard4",
+      "kind": "spell",
+      "role": "boss",
+      "title": "正体不明「哀愁のブルーＵＦＯ襲来」",
+      "spell_id": 106,
+      "survival": false,
+      "source": {
+        "file": "stage07boss.ecl",
+        "sha256": "d3b0d9a88c5246e55922ea53a4bbc2a69d293c1778f2e30a6fdca7faf1b093e4",
+        "program": "BossCard4",
+        "slot_addresses": [
+          62092
+        ],
+        "spell_addresses": [
+          62132
+        ]
+      }
+    },
+    {
+      "id": 107009,
+      "chapter": 7,
+      "difficulty": 4,
+      "entry": "Boss",
+      "program": "Boss5",
+      "kind": "nonspell",
+      "role": "boss",
+      "title": "Boss5",
+      "spell_id": null,
+      "survival": false,
+      "source": {
+        "file": "stage07boss.ecl",
+        "sha256": "d3b0d9a88c5246e55922ea53a4bbc2a69d293c1778f2e30a6fdca7faf1b093e4",
+        "program": "Boss5",
+        "slot_addresses": [
+          14664
+        ]
+      }
+    },
+    {
+      "id": 107010,
+      "chapter": 7,
+      "difficulty": 4,
+      "entry": "Boss",
+      "program": "BossCard5",
+      "kind": "spell",
+      "role": "boss",
+      "title": "鵺符「弾幕キメラ」",
+      "spell_id": 107,
+      "survival": false,
+      "source": {
+        "file": "stage07boss.ecl",
+        "sha256": "d3b0d9a88c5246e55922ea53a4bbc2a69d293c1778f2e30a6fdca7faf1b093e4",
+        "program": "BossCard5",
+        "slot_addresses": [
+          65676
+        ],
+        "spell_addresses": [
+          65716
+        ]
+      }
+    },
+    {
+      "id": 107011,
+      "chapter": 7,
+      "difficulty": 4,
+      "entry": "Boss",
+      "program": "Boss6",
+      "kind": "nonspell",
+      "role": "boss",
+      "title": "Boss6",
+      "spell_id": null,
+      "survival": false,
+      "source": {
+        "file": "stage07boss.ecl",
+        "sha256": "d3b0d9a88c5246e55922ea53a4bbc2a69d293c1778f2e30a6fdca7faf1b093e4",
+        "program": "Boss6",
+        "slot_addresses": [
+          17384
+        ]
+      }
+    },
+    {
+      "id": 107012,
+      "chapter": 7,
+      "difficulty": 4,
+      "entry": "Boss",
+      "program": "BossCard6",
+      "kind": "spell",
+      "role": "boss",
+      "title": "正体不明「義心のグリーンＵＦＯ襲来」",
+      "spell_id": 108,
+      "survival": false,
+      "source": {
+        "file": "stage07boss.ecl",
+        "sha256": "d3b0d9a88c5246e55922ea53a4bbc2a69d293c1778f2e30a6fdca7faf1b093e4",
+        "program": "BossCard6",
+        "slot_addresses": [
+          67464
+        ],
+        "spell_addresses": [
+          67504
+        ]
+      }
+    },
+    {
+      "id": 107013,
+      "chapter": 7,
+      "difficulty": 4,
+      "entry": "Boss",
+      "program": "Boss7",
+      "kind": "nonspell",
+      "role": "boss",
+      "title": "Boss7",
+      "spell_id": null,
+      "survival": false,
+      "source": {
+        "file": "stage07boss.ecl",
+        "sha256": "d3b0d9a88c5246e55922ea53a4bbc2a69d293c1778f2e30a6fdca7faf1b093e4",
+        "program": "Boss7",
+        "slot_addresses": [
+          20740
+        ]
+      }
+    },
+    {
+      "id": 107014,
+      "chapter": 7,
+      "difficulty": 4,
+      "entry": "Boss",
+      "program": "BossCard7",
+      "kind": "spell",
+      "role": "boss",
+      "title": "鵺符「アンディファインドダークネス」",
+      "spell_id": 109,
+      "survival": false,
+      "source": {
+        "file": "stage07boss.ecl",
+        "sha256": "d3b0d9a88c5246e55922ea53a4bbc2a69d293c1778f2e30a6fdca7faf1b093e4",
+        "program": "BossCard7",
+        "slot_addresses": [
+          76704
+        ],
+        "spell_addresses": [
+          76744
+        ]
+      }
+    },
+    {
+      "id": 107015,
+      "chapter": 7,
+      "difficulty": 4,
+      "entry": "Boss",
+      "program": "Boss8",
+      "kind": "nonspell",
+      "role": "boss",
+      "title": "Boss8",
+      "spell_id": null,
+      "survival": false,
+      "source": {
+        "file": "stage07boss.ecl",
+        "sha256": "d3b0d9a88c5246e55922ea53a4bbc2a69d293c1778f2e30a6fdca7faf1b093e4",
+        "program": "Boss8",
+        "slot_addresses": [
+          24096
+        ]
+      }
+    },
+    {
+      "id": 107016,
+      "chapter": 7,
+      "difficulty": 4,
+      "entry": "Boss",
+      "program": "BossCard8",
+      "kind": "spell",
+      "role": "boss",
+      "title": "正体不明「恐怖の虹色ＵＦＯ襲来」",
+      "spell_id": 110,
+      "survival": false,
+      "source": {
+        "file": "stage07boss.ecl",
+        "sha256": "d3b0d9a88c5246e55922ea53a4bbc2a69d293c1778f2e30a6fdca7faf1b093e4",
+        "program": "BossCard8",
+        "slot_addresses": [
+          80948
+        ],
+        "spell_addresses": [
+          80988
+        ]
+      }
+    },
+    {
+      "id": 107017,
+      "chapter": 7,
+      "difficulty": 4,
+      "entry": "Boss",
+      "program": "BossCard9",
+      "kind": "spell",
+      "role": "boss",
+      "title": "「平安京の悪夢」",
+      "spell_id": 111,
+      "survival": true,
+      "source": {
+        "file": "stage07boss.ecl",
+        "sha256": "d3b0d9a88c5246e55922ea53a4bbc2a69d293c1778f2e30a6fdca7faf1b093e4",
+        "program": "BossCard9",
+        "slot_addresses": [
+          86684
+        ],
+        "spell_addresses": [
+          86724
+        ]
+      }
+    },
+    {
+      "id": 107018,
+      "chapter": 7,
+      "difficulty": 4,
+      "entry": "Boss",
+      "program": "BossCard10",
+      "kind": "spell",
+      "role": "boss",
+      "title": "恨弓「源三位頼政の弓」",
+      "spell_id": 112,
+      "survival": true,
+      "source": {
+        "file": "stage07boss.ecl",
+        "sha256": "d3b0d9a88c5246e55922ea53a4bbc2a69d293c1778f2e30a6fdca7faf1b093e4",
+        "program": "BossCard10",
+        "slot_addresses": [
+          31184
+        ],
+        "spell_addresses": [
+          31228
+        ]
+      }
+    },
+    {
+      "id": 107019,
+      "chapter": 7,
+      "difficulty": 4,
+      "entry": "MBoss",
+      "program": "MBossCard1",
+      "kind": "spell",
+      "role": "mid",
+      "title": "傘符「大粒の涙雨」",
+      "spell_id": 100,
+      "survival": false,
+      "source": {
+        "file": "stage07.ecl",
+        "sha256": "dc5173a0188428a80937447484e9ebc40374854fa072979530eab306480c3fe9",
+        "program": "MBossCard1",
+        "slot_addresses": [
+          17376
+        ],
+        "spell_addresses": [
+          17420
+        ]
+      }
+    },
+    {
+      "id": 107020,
+      "chapter": 7,
+      "difficulty": 4,
+      "entry": "MBoss",
+      "program": "MBossCard2",
+      "kind": "spell",
+      "role": "mid",
+      "title": "驚雨「ゲリラ台風」",
+      "spell_id": 101,
+      "survival": false,
+      "source": {
+        "file": "stage07.ecl",
+        "sha256": "dc5173a0188428a80937447484e9ebc40374854fa072979530eab306480c3fe9",
+        "program": "MBossCard2",
+        "slot_addresses": [
+          20992,
+          21732
+        ],
+        "spell_addresses": [
+          21776
+        ]
+      }
+    },
+    {
+      "id": 107021,
+      "chapter": 7,
+      "difficulty": 4,
+      "entry": "MBoss",
+      "program": "MBossCard3",
+      "kind": "spell",
+      "role": "mid",
+      "title": "後光「からかさ驚きフラッシュ」",
+      "spell_id": 102,
+      "survival": false,
+      "source": {
+        "file": "stage07.ecl",
+        "sha256": "dc5173a0188428a80937447484e9ebc40374854fa072979530eab306480c3fe9",
+        "program": "MBossCard3",
+        "slot_addresses": [
+          24372,
+          25112
+        ],
+        "spell_addresses": [
+          25156
+        ]
+      }
+    }
+  ],
+  "files": {
+    "stage01.ecl": "5d0b8c46296ffd84f89379a4d7ee0e510068d8ed0d8672d841327ff38657895d",
+    "default.ecl": "2220e4dfe5d1f68a8a969b26aeac4ab8f1265533641bff5282ba2a7fe9528600",
+    "stage02.ecl": "ce19b58da3ea113cd7597ef9aebc16ba64ee5b4b280757ab5b2c7e23d5f77eb1",
+    "stage03.ecl": "ad1294cf0e56e596cfd665b98f4cd8355d495068de276475d6108a726e6dd763",
+    "stage04.ecl": "7686722459a68faa19b36f2cc4304ea064ce919d0aba5be981987beb05443b2a",
+    "stage05.ecl": "ecc5b7c2c161c810e2a57309185264192b8089a16d9c7338999887381351da80",
+    "stage06.ecl": "593702a90e700dd7f251239de3525e7ae0de2ebe796ebd8f3b0e481bf4d78f11",
+    "stage07.ecl": "dc5173a0188428a80937447484e9ebc40374854fa072979530eab306480c3fe9",
+    "stage07boss.ecl": "d3b0d9a88c5246e55922ea53a4bbc2a69d293c1778f2e30a6fdca7faf1b093e4"
+  }
+}

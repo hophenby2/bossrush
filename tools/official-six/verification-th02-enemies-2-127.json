@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "upstream_commit": "b54e333d5f9594928fceaf7150483399f9c8a0b0",
+  "rank": 2,
+  "frames": 120000,
+  "damage_period": 127,
+  "trace_sha256": "2141b036d33a20cbb5b5329ef9982380e5250b5f7ee3510170e3adf8df3d2ae0",
+  "opcodes": "OPCODES 0:12267 1:27369 2:92379 5:434 6:46 7:852 8:8958 9:1154 10:19163 11:12033 16:173 32:161 33:14 34:75 36:849 37:864 38:36 160:3595 162:12 163:22 165:612 167:455 168:587 169:1165 170:19 171:44 172:22 175:266\n",
+  "scope": "编译上游完整enemy.cpp并提供明确的滚动、自机、伤害和回调边界；六关真实DT1、25槽全部38字节、每帧全局状态及有序发弹/图块/声音/掉落/失效/显示请求散列对照。重建数学函数已另经原ASM核对；不含真实子弹池、Boss、背景、自机或原生MAIN。STAGE3原C++未拥有行使用测试堆A5值且不可达；Lua显式截断四行。",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/enemy/enemy.hpp": "3d63ddb72ce5fd89109d35328bfd94e972ddba24a0d52943e85ecbcea89b06d7",
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/enemy/enemy.cpp": "ec5b0b02d3e004339134c4f97298a7441380084a7aaf6559a37d4aaba33e6328",
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/units/main_05.cpp": "977b229c7b037cd601b3b291ad7270299dea1c7d8f16a61fbceecac58614fa17",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_enemies.py": "07633de1318851d32af71d2bbbc9b9d2233afeacd4463887fe86667158b78c84",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_enemies.lua": "1d08a554d8333c7fd586ed23d0fc65b2783e1c888449aed9a40bca73391a5406",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_enemies.lua": "4e0e4b3e6966a2216355cb09e5dbec3665c1127d2e1df5f72d66873f691aec9b",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_math.lua": "65e10ae5ee08a60a3b9d4d9db2e7de5efb60dae7f6cf64616b92e6521ddb0f50",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_stage.lua": "e3a92473f4691e5cf7f1841005829c9a3694546cce6cb5bdc5356831b052d18f",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_vm.lua": "1af20260414b939c1472f0c5e6db863e5d1b3f573e5f283d68fdbdfeb6df46b5"
+  }
+}

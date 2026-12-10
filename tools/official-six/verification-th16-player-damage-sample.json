@@ -1,0 +1,12 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 768,
+  "sampled_records": 24576,
+  "max_absolute_error": 0,
+  "scope": "完整445A30及完整403D30/4049C0几何；计时门、间隔、敌机去重、无记分采样、回调写回、命中位置、累计限额和SHT上限。Bomb虚调用、两种命中回调及43E080加分为显式返回/写回记录边界；未执行实际Bomb/子弹命中动画或游戏内画面。",
+  "code_sha256": {
+    "player_damage.lua": "e2be140bde2d93ae0bfbd33691ca9e9fb27bd62adf8b3c609db11f1d46af3bfd",
+    "collision_geometry.lua": "2f911089196c5201a1c58f882fcdb4f2ae6fc6cfcc31f428780c1cf9ea2c22eb"
+  }
+}

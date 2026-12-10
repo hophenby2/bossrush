@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "upstream_commit": "b54e333d5f9594928fceaf7150483399f9c8a0b0",
+  "frames": 240000,
+  "series": 12,
+  "trace_sha256": "8cce3eb10c41c4270120a4ccc30f8505be69f0c0b92490b4ccb76157e148735a",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/units/main_01a.cpp": "fc428186a76929e69f85c3caa5c6a56c1d7af8f99ee70b67299dad75133c7bdd",
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/tile/tile.cpp": "5adf6f001395889b9a88fa6bcbf956d8fc1922509c9c1c93ef5e07120c343e50",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_clock.py": "13326ea841aacfc0c87a9ac90976ecfcd71848d510dbaafd8d36f6d6a8404e2e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_clock.lua": "ca1e82e010d8ada07d35c28a132e02feb95e2287c9a6276bf576a7ab3c89ae82",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_clock.lua": "3d63681e7861d5ffc130b9afef66281795e2bc00e50cd9e10dfb836d68693c21"
+  },
+  "scope": "编译原stage_loop并保持全部逻辑和调用顺序，只移除硬件GDC端口绘制/忙等并以请求服务替换实体、图形和音频。图块函数保留原地图步进至停止判定，实际图块复制隔离。六关原参数与另一组明确的变速输入、双页失效/滚动、地图终止行自增/跳过cycle、16/32位计数及表现值提升共24万帧；不是完整实体、地图像素、真实中Boss/原生游戏执行。"
+}

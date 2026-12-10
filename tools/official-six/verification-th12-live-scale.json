@@ -1,0 +1,11 @@
+{
+  "exe_sha256": "d8d644d2e64957a3031b1a1399d0502e1ddaa5252d2c4e492770ad6717827628",
+  "actor_cases": 192,
+  "animation_cases": 32,
+  "max_absolute_error": 9.536743172944284e-09,
+  "code_sha256": {
+    "mod/GAME/original/12/actor.lua": "79235ac8f761402025fde727f7b68378200eccb83dc98289e23a157c74dd6fc3",
+    "THlib/anm/original.lua": "1a127ef80f25f6f8d583b15d15f447d88e81857f2a4aeb9a60750fd1e85f23b2"
+  },
+  "scope": "完整413840末尾三个计时器，脚本调度边界记录入参并改变真实全局倍率，关闭伤害/体术且无动画；完整455630执行86指令前后的倍率与全局恢复，Lua从context读取倍率；不含整会话优先级和画面验收。"
+}

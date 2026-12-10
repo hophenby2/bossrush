@@ -1,0 +1,13 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 164,
+  "comparison": "返回word、参数word及状态逐位/精确相等",
+  "scope": "原始45F2D0/45F610/45F780/45F890；9998..10038、int/float读取和写指针、随机状态、未知指针回退与参数修改；相机全零、父链为空，不含整游戏。",
+  "code_sha256": {
+    "mod/GAME/original/16/anm_variables.lua": "a504bbff5b83c5c5e5dd1543004391ae378580c87df40fe7e464444d8ccd984a",
+    "mod/GAME/original/16/random.lua": "df2a441c6b198f93aae0e314994cc123b6e9aa1cc329ebcd2f330748400f1fb1",
+    "mod/GAME/original/11/random.lua": "763f8d6216ef0c81ccfbdec1b94e92c736454cd8e7649eee2e9bec9ed31a9e71",
+    "mod/GAME/original/modern_vm.lua": "de3319fa88fd94ff00dad77da2d5f3267d87c59582db3116305d72bb573ee456"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "upstream_commit": "8468c6ff9d80b2d4b9afe419c05900f412f10c93",
+  "cases": 8464,
+  "frames": 13975,
+  "scope": "CPU完整双槽激光、共享命中BYTE及有序三层绘制请求，含完整寿命与WORD溢出边界；非原生图形合成。",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th04/port64/laser_contracts.cpp": "e222249a55b5524d1be31c9a6e8dff8e7e8a204adad0f7dc650c3407de4b4be2",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/thick_lasers.cpp": "b9ed8db026dd1f9f34f84efde207d90b286fe4801f96c3e380751462c5ca6c4c",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/motion.cpp": "117157376f09dfec0bb44fdf7b59e98a08d064a5a0666b3f3cf2b403304009ac",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/verify_lasers.py": "2c8adf543e6e4281602b177a2b89a18fd25661352becbeb2f44c2e764899b37d",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_lasers.lua": "255d60c1e87e5687667bcd2313df18300bff48cfc6254b56364d7321bf98f10b",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_lasers.lua": "29d9afdfff4e0f3bc711a2d208ddaf4f7d2553adb673ca99ac64b8145eadbc45",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_lasers.py": "dfa5e0a3b7b980fbc2ca16b058182ee360ab0848dcdba0454a7f97f89d218baf"
+  }
+}

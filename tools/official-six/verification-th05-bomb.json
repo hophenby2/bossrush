@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "series": 60,
+  "frames": 15360,
+  "playperf_vectors": 32256,
+  "compared_bytes": 405216,
+  "trace_sha256": "2a7c43c97f903ea850b573dd3dbd7b28b2f9037b8d9bde01bc124e68b1b0ab4f",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_bomb.py": "3de035ed9eb380307bbffebfef62d3bfd985f1d57f25bc6a22d98fbb7fed99d7",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_bomb.lua": "b3c65c4885bd80003a7d99ae18db1dac7558d5affb387dc920c5403122d5b8fc",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th02_original_machine.py": "d55bf4e71c156e3edef66e7dbcc2a8910c09288c86e3fd70e59f033e10195d9e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_bomb.lua": "36214bcfc69922e21af77653e8ebc230b40e63c1d9a30161398f3774b0e9cb2b",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_playperf.lua": "fc2ef244e44b6d5d188e710b7ebc288239d9a8d1da9bd11326fba0333a971a8e",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/player/bomb_body/runtime.inl": "ef6f84267bc68ff332e59cbd72135fffe8e4b7234e6973c3f9e46ab0b50d8465",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/player/long_bomb_control.inl": "9306f4085b0d7306e67552884aac70afab1a7f1218e6bbfff654336fc2c2587b",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/player/bomb_body/marisa_control.inl": "964c4e0f95c5af4eac5f62e231fc89b4a59c45b19f04a65950a5ca853f08db2d",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/player/bomb_body/mima_control.inl": "ea57035517b8fe63cd82e68dc273be5aec4839c8c7d063592321cfd3923cb1b7",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/runtime/playperf_select.asm": "bcc7ef857c3d3c13a4e6ab658c2430b63681931d01e680c64bbe46c2fac37ea9"
+  },
+  "scope": "原MAIN Bomb启动/死亡窗口/重置、BB包装器、梦值衰减与四机体完整控制函数；覆盖三关类型含六面不恢复滚动、五种表现值边界、帧回卷及库存/禁用。表现值另比较32,256组原BYTE上/下限调用。比较所有状态、resident统计和有序声音/HUD/BB/滚动/特效调用；四种特效绘制和BB实际像素为明确服务边界，不是完整Bomb图形或原生TH05验收。"
+}

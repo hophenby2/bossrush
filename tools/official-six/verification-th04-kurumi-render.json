@@ -1,0 +1,27 @@
+{
+  "upstream_commit": "8468c6ff9d80b2d4b9afe419c05900f412f10c93",
+  "cases": 7204,
+  "scope": "CPU全部上游前景/专属池/爆炸状态与有序绘制请求；未包含原生贴图合成。",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th04/port64/kurumi_contracts.cpp": "1a22a3ccd61061485b0c3c3b3769db813e761e46a6f2239b7099762c3537c9c9",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/kurumi.cpp": "1856d2833333e92c7a6565d9b1d0f71d81291957f3f099c097d3b96238034487",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/kurumi_render.cpp": "89f82698eb8f27a0b8612a38fce88111a11a91140300de23267318bcea2e81db",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/player_motion.cpp": "f3ee1c817391d2e88f91a288749924651ef584d8079a7aa8d322b850e4cbd047",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/orange.cpp": "45c24f51021fe796f85073ba7a66985a677f70feef7c0373aff027f5f5a9cb6e",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/orange_render.cpp": "71abdfd064459c7d392d9ded01b8d60d5dc268331984a0c9ba733bdb18092f70",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/stage_transition.cpp": "91679362a233d48f0c7573631a97bcf06d515894d60a66ddcaeed348bdedea20",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/enemy_bullets.cpp": "6f4fda69a92dd80e573decdc9832d8c9e8cd43d3bf67d534f8f621be21897830",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/bullet_geometry.cpp": "1f7cdb549ea350e3641f726fabe56640bab35f240ec0c13cb81a00f61a7c7592",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/effects.cpp": "9797c6ff0b99db9a7eeba8140022dc95af30b158cd78bf23143addfc1503d0eb",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/motion.cpp": "117157376f09dfec0bb44fdf7b59e98a08d064a5a0666b3f3cf2b403304009ac",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/random_ring.cpp": "6da6fe325c4c88d8fb26e51b95976395f95844183655361c5234eb07a26816a5",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/random_lcg.cpp": "6d30928c5bde4d3d869878cd26883b4a68f964afbeb57086216f5a81a02739a4",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/circles.cpp": "49a5d46310781785d456c36cb1f01ec6b2d08716df4a1b78e2fbe20a144cda7b",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/verify_kurumi_render.py": "1b639bdde5e0a0fa9c7d633bc0131ad70eb546657a3a1cd80ae18eb85e89bac3",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_kurumi.lua": "8612a09880ed02f99c8e53064b8f726b81025a83d0e5375f9be99ef46ea5b585",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_boss_common.lua": "c07a3467f23c105bc3c9f53f13646908fa4288a00455750d53dd9186a0806402",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_boss_render.lua": "06deb43db7b9d120305121805f31957926bb976292409085dcedbce67a0c5ee0",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_boss_wire.lua": "02e72368f791c84b798a6cf940c79ce5eb86e5c0d4cbbfd048e25a4afefbdd6d",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_boss_render.py": "f17c49643b355c7ab373ce40b0fcd9355e08355d980f5d4c2bb2a5e921479936"
+  }
+}

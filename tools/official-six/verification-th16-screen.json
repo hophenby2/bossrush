@@ -1,0 +1,9 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 240,
+  "states": 6589,
+  "max_absolute_error": 0,
+  "scope": "45C630/45C900/45C9E0/45CAC0/45CBD0/45CD30/45CF10完整入口，十种模式、三倍率、取消、阻塞、分数时钟、完整safe/unsafe RNG与两相机震动；无外部桩。不含GPU矩形提交或帧间合成。",
+  "code_sha256": "73ed2c298a30c0eae4a37bd822cddeb3a20c3a216b6828fa6e2a17dfed9bc1a6"
+}

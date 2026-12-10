@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "invalidation_cases": 8192,
+  "copy_cases": 896,
+  "bb_cases": 256,
+  "compared_bytes": 44462272,
+  "trace_sha256": "e42bd8618d436070eb60dc2f414a23a5dc9a75d94794f90f2f15f990f2d5c3fb",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_tiles.py": "0c39c1cc2fbc390a1c842a37aa5534a4c211fa0816ddd06495d2f495c943500b",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_tiles.lua": "245a0b0184366adb6edb649a6d1bde186a42cf3c1e811acd22a4c441d0951e92",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_tiles.lua": "188461f083a3ba49b56a1a4bb7804b88f04f18f3e42a4f01cd635e36a568b20f",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/tile/invalidate_around.asm": "d50b7e66adb60cf70f1b4736f447b8e204e4cdc2c5c06ce994ea699ac15b5703",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/tile/render_all.asm": "1b983363d8ac4625d03bac6c4f48c07d3acd1d0bb51a415bdbd5c9f07881e8fb",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/tile/redraw.asm": "470cf3358e39140ff4eff4b1acdc5e92fc5034d6a659e5a48e5a1d3146066b62",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/tile/copy_scroll_strip.asm": "87da9936babd864f753be996547bd8dfcd9c82dd59fbc3e20559defa530e2786",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/tile/bb_mask_family.asm": "83d84b5895e0f7a68093a9c4a3fc1ab09ee1587ae8498194fba83532cb178ad8"
+  },
+  "scope": "原MAIN完整图块失效、全图、脏块、滚动条及BB位图入口；比较1600字节脏图、尺寸/列临时字段、32768字节实际显存复制结果、BB绘制顺序。EGC控制器和GRCG图块着色为显式服务边界；全对象失效收集已由各子系统独立对照，不替代最终原生画面。"
+}

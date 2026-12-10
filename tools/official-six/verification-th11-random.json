@@ -1,0 +1,8 @@
+{
+  "scope": "TH11共享随机源；单线程；混合16/32位调用、状态和计数器回绕",
+  "source_commit": "8c6b3f0310a59a249a302053616c5b3d9942e28c",
+  "source_sha256": "78f736385d6786244122de8e9cb8f5adbb692dd76a907065bfad398258681730",
+  "runtime_sha256": "b73e5b5aef00db4726df907ed50ed82e4f923a182bd2406f6c42c03601b90353",
+  "rows": 5120,
+  "sha256": "0c765f8cb37339fb8985de76186b5053a36abcd2bae0291c7f287c1638f4b21d"
+}

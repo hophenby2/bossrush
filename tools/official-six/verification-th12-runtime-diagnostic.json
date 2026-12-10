@@ -1,0 +1,750 @@
+{
+  "diagnostic": true,
+  "passed": true,
+  "cases": 78,
+  "frames": 275811,
+  "records": [
+    {
+      "id": 101000,
+      "program": "main",
+      "preroll": 0,
+      "frames": 6714,
+      "peak_bullets": 320,
+      "peak_items": 67
+    },
+    {
+      "id": 101001,
+      "program": "Boss1",
+      "preroll": 61,
+      "frames": 2100,
+      "peak_bullets": 155,
+      "peak_items": 0
+    },
+    {
+      "id": 101002,
+      "program": "BossCard1",
+      "preroll": 61,
+      "frames": 2102,
+      "peak_bullets": 309,
+      "peak_items": 0
+    },
+    {
+      "id": 101003,
+      "program": "Boss2",
+      "preroll": 62,
+      "frames": 2101,
+      "peak_bullets": 171,
+      "peak_items": 30
+    },
+    {
+      "id": 101004,
+      "program": "BossCard2",
+      "preroll": 182,
+      "frames": 2462,
+      "peak_bullets": 429,
+      "peak_items": 30
+    },
+    {
+      "id": 101005,
+      "program": "MBoss",
+      "preroll": 0,
+      "frames": 1021,
+      "peak_bullets": 200,
+      "peak_items": 0
+    },
+    {
+      "id": 101006,
+      "program": "MBoss2",
+      "preroll": 2,
+      "frames": 1021,
+      "peak_bullets": 118,
+      "peak_items": 10
+    },
+    {
+      "id": 101007,
+      "program": "MBossCard1",
+      "preroll": 62,
+      "frames": 1922,
+      "peak_bullets": 147,
+      "peak_items": 10
+    },
+    {
+      "id": 102000,
+      "program": "main",
+      "preroll": 0,
+      "frames": 7121,
+      "peak_bullets": 339,
+      "peak_items": 0
+    },
+    {
+      "id": 102001,
+      "program": "Boss1",
+      "preroll": 61,
+      "frames": 2100,
+      "peak_bullets": 319,
+      "peak_items": 0
+    },
+    {
+      "id": 102002,
+      "program": "BossCard1",
+      "preroll": 61,
+      "frames": 2102,
+      "peak_bullets": 436,
+      "peak_items": 0
+    },
+    {
+      "id": 102003,
+      "program": "Boss2",
+      "preroll": 62,
+      "frames": 2401,
+      "peak_bullets": 818,
+      "peak_items": 40
+    },
+    {
+      "id": 102004,
+      "program": "BossCard2",
+      "preroll": 182,
+      "frames": 2402,
+      "peak_bullets": 341,
+      "peak_items": 40
+    },
+    {
+      "id": 102005,
+      "program": "BossCard3",
+      "preroll": 362,
+      "frames": 2461,
+      "peak_bullets": 1043,
+      "peak_items": 65
+    },
+    {
+      "id": 102006,
+      "program": "MBoss",
+      "preroll": 0,
+      "frames": 1801,
+      "peak_bullets": 288,
+      "peak_items": 0
+    },
+    {
+      "id": 102007,
+      "program": "MBossCard1",
+      "preroll": 2,
+      "frames": 1802,
+      "peak_bullets": 807,
+      "peak_items": 0
+    },
+    {
+      "id": 103000,
+      "program": "main",
+      "preroll": 0,
+      "frames": 11064,
+      "peak_bullets": 1478,
+      "peak_items": 909
+    },
+    {
+      "id": 103001,
+      "program": "Boss1",
+      "preroll": 61,
+      "frames": 2640,
+      "peak_bullets": 1027,
+      "peak_items": 0
+    },
+    {
+      "id": 103002,
+      "program": "BossCard1",
+      "preroll": 61,
+      "frames": 2102,
+      "peak_bullets": 255,
+      "peak_items": 0
+    },
+    {
+      "id": 103003,
+      "program": "Boss2",
+      "preroll": 62,
+      "frames": 2101,
+      "peak_bullets": 2000,
+      "peak_items": 30
+    },
+    {
+      "id": 103004,
+      "program": "BossCard2",
+      "preroll": 182,
+      "frames": 2402,
+      "peak_bullets": 202,
+      "peak_items": 30
+    },
+    {
+      "id": 103005,
+      "program": "Boss3",
+      "preroll": 242,
+      "frames": 1801,
+      "peak_bullets": 1670,
+      "peak_items": 60
+    },
+    {
+      "id": 103006,
+      "program": "BossCard3",
+      "preroll": 362,
+      "frames": 2462,
+      "peak_bullets": 102,
+      "peak_items": 53
+    },
+    {
+      "id": 103007,
+      "program": "MBoss",
+      "preroll": 0,
+      "frames": 1801,
+      "peak_bullets": 0,
+      "peak_items": 0
+    },
+    {
+      "id": 103008,
+      "program": "MBossCard1",
+      "preroll": 122,
+      "frames": 3001,
+      "peak_bullets": 245,
+      "peak_items": 40
+    },
+    {
+      "id": 104000,
+      "program": "main",
+      "preroll": 0,
+      "frames": 8541,
+      "peak_bullets": 1594,
+      "peak_items": 1
+    },
+    {
+      "id": 104001,
+      "program": "Boss1",
+      "preroll": 61,
+      "frames": 2640,
+      "peak_bullets": 401,
+      "peak_items": 0
+    },
+    {
+      "id": 104002,
+      "program": "BossCard1",
+      "preroll": 61,
+      "frames": 2702,
+      "peak_bullets": 436,
+      "peak_items": 0
+    },
+    {
+      "id": 104003,
+      "program": "Boss2",
+      "preroll": 62,
+      "frames": 2101,
+      "peak_bullets": 509,
+      "peak_items": 65
+    },
+    {
+      "id": 104004,
+      "program": "BossCard2",
+      "preroll": 182,
+      "frames": 2402,
+      "peak_bullets": 627,
+      "peak_items": 65
+    },
+    {
+      "id": 104005,
+      "program": "Boss3",
+      "preroll": 242,
+      "frames": 1801,
+      "peak_bullets": 1000,
+      "peak_items": 135
+    },
+    {
+      "id": 104006,
+      "program": "BossCard3",
+      "preroll": 362,
+      "frames": 2702,
+      "peak_bullets": 714,
+      "peak_items": 119
+    },
+    {
+      "id": 104007,
+      "program": "BossCard4",
+      "preroll": 422,
+      "frames": 2881,
+      "peak_bullets": 806,
+      "peak_items": 120
+    },
+    {
+      "id": 104008,
+      "program": "MBoss1",
+      "preroll": 0,
+      "frames": 1541,
+      "peak_bullets": 1587,
+      "peak_items": 1
+    },
+    {
+      "id": 105000,
+      "program": "main",
+      "preroll": 0,
+      "frames": 10695,
+      "peak_bullets": 1130,
+      "peak_items": 601
+    },
+    {
+      "id": 105001,
+      "program": "Boss1",
+      "preroll": 61,
+      "frames": 2640,
+      "peak_bullets": 192,
+      "peak_items": 0
+    },
+    {
+      "id": 105002,
+      "program": "BossCard1",
+      "preroll": 61,
+      "frames": 2702,
+      "peak_bullets": 551,
+      "peak_items": 0
+    },
+    {
+      "id": 105003,
+      "program": "Boss2",
+      "preroll": 62,
+      "frames": 2641,
+      "peak_bullets": 128,
+      "peak_items": 70
+    },
+    {
+      "id": 105004,
+      "program": "BossCard2",
+      "preroll": 182,
+      "frames": 2702,
+      "peak_bullets": 482,
+      "peak_items": 70
+    },
+    {
+      "id": 105005,
+      "program": "Boss3",
+      "preroll": 242,
+      "frames": 2401,
+      "peak_bullets": 0,
+      "peak_items": 170
+    },
+    {
+      "id": 105006,
+      "program": "BossCard3",
+      "preroll": 362,
+      "frames": 2882,
+      "peak_bullets": 76,
+      "peak_items": 152
+    },
+    {
+      "id": 105007,
+      "program": "BossCard4",
+      "preroll": 542,
+      "frames": 3061,
+      "peak_bullets": 377,
+      "peak_items": 112
+    },
+    {
+      "id": 105008,
+      "program": "MBoss",
+      "preroll": 61,
+      "frames": 2100,
+      "peak_bullets": 201,
+      "peak_items": 0
+    },
+    {
+      "id": 105009,
+      "program": "MBossCard1",
+      "preroll": 120,
+      "frames": 2402,
+      "peak_bullets": 514,
+      "peak_items": 0
+    },
+    {
+      "id": 106000,
+      "program": "main",
+      "preroll": 0,
+      "frames": 6362,
+      "peak_bullets": 1517,
+      "peak_items": 241
+    },
+    {
+      "id": 106001,
+      "program": "Boss1",
+      "preroll": 61,
+      "frames": 2640,
+      "peak_bullets": 469,
+      "peak_items": 0
+    },
+    {
+      "id": 106002,
+      "program": "BossCard1",
+      "preroll": 61,
+      "frames": 2102,
+      "peak_bullets": 1081,
+      "peak_items": 0
+    },
+    {
+      "id": 106003,
+      "program": "Boss2",
+      "preroll": 62,
+      "frames": 2641,
+      "peak_bullets": 117,
+      "peak_items": 110
+    },
+    {
+      "id": 106004,
+      "program": "BossCard2",
+      "preroll": 302,
+      "frames": 2702,
+      "peak_bullets": 270,
+      "peak_items": 110
+    },
+    {
+      "id": 106005,
+      "program": "Boss3",
+      "preroll": 362,
+      "frames": 2701,
+      "peak_bullets": 1991,
+      "peak_items": 241
+    },
+    {
+      "id": 106006,
+      "program": "BossCard3",
+      "preroll": 482,
+      "frames": 3002,
+      "peak_bullets": 10,
+      "peak_items": 160
+    },
+    {
+      "id": 106007,
+      "program": "Boss4",
+      "preroll": 542,
+      "frames": 4201,
+      "peak_bullets": 357,
+      "peak_items": 297
+    },
+    {
+      "id": 106008,
+      "program": "BossCard4",
+      "preroll": 662,
+      "frames": 4202,
+      "peak_bullets": 405,
+      "peak_items": 185
+    },
+    {
+      "id": 106009,
+      "program": "BossCard5",
+      "preroll": 842,
+      "frames": 4801,
+      "peak_bullets": 1266,
+      "peak_items": 178
+    },
+    {
+      "id": 106010,
+      "program": "BossCard6",
+      "preroll": 1031,
+      "frames": 7320,
+      "peak_bullets": 1395,
+      "peak_items": 210
+    },
+    {
+      "id": 106011,
+      "program": "MBoss1",
+      "preroll": 0,
+      "frames": 1361,
+      "peak_bullets": 1520,
+      "peak_items": 240
+    },
+    {
+      "id": 107000,
+      "program": "main",
+      "preroll": 0,
+      "frames": 21085,
+      "peak_bullets": 1383,
+      "peak_items": 0
+    },
+    {
+      "id": 107001,
+      "program": "Boss1",
+      "preroll": 162,
+      "frames": 3000,
+      "peak_bullets": 270,
+      "peak_items": 0
+    },
+    {
+      "id": 107002,
+      "program": "BossCard1",
+      "preroll": 220,
+      "frames": 3602,
+      "peak_bullets": 89,
+      "peak_items": 72
+    },
+    {
+      "id": 107003,
+      "program": "Boss2",
+      "preroll": 221,
+      "frames": 3001,
+      "peak_bullets": 260,
+      "peak_items": 173
+    },
+    {
+      "id": 107004,
+      "program": "BossCard2",
+      "preroll": 341,
+      "frames": 3602,
+      "peak_bullets": 82,
+      "peak_items": 101
+    },
+    {
+      "id": 107005,
+      "program": "Boss3",
+      "preroll": 401,
+      "frames": 3001,
+      "peak_bullets": 334,
+      "peak_items": 202
+    },
+    {
+      "id": 107006,
+      "program": "BossCard3",
+      "preroll": 521,
+      "frames": 3602,
+      "peak_bullets": 0,
+      "peak_items": 176
+    },
+    {
+      "id": 107007,
+      "program": "Boss4",
+      "preroll": 581,
+      "frames": 3001,
+      "peak_bullets": 331,
+      "peak_items": 202
+    },
+    {
+      "id": 107008,
+      "program": "BossCard4",
+      "preroll": 701,
+      "frames": 3602,
+      "peak_bullets": 0,
+      "peak_items": 110
+    },
+    {
+      "id": 107009,
+      "program": "Boss5",
+      "preroll": 761,
+      "frames": 3001,
+      "peak_bullets": 335,
+      "peak_items": 202
+    },
+    {
+      "id": 107010,
+      "program": "BossCard5",
+      "preroll": 881,
+      "frames": 3962,
+      "peak_bullets": 404,
+      "peak_items": 112
+    },
+    {
+      "id": 107011,
+      "program": "Boss6",
+      "preroll": 941,
+      "frames": 3001,
+      "peak_bullets": 53,
+      "peak_items": 202
+    },
+    {
+      "id": 107012,
+      "program": "BossCard6",
+      "preroll": 1061,
+      "frames": 3962,
+      "peak_bullets": 529,
+      "peak_items": 110
+    },
+    {
+      "id": 107013,
+      "program": "Boss7",
+      "preroll": 1121,
+      "frames": 3001,
+      "peak_bullets": 52,
+      "peak_items": 202
+    },
+    {
+      "id": 107014,
+      "program": "BossCard7",
+      "preroll": 1241,
+      "frames": 4802,
+      "peak_bullets": 205,
+      "peak_items": 115
+    },
+    {
+      "id": 107015,
+      "program": "Boss8",
+      "preroll": 1301,
+      "frames": 3001,
+      "peak_bullets": 34,
+      "peak_items": 202
+    },
+    {
+      "id": 107016,
+      "program": "BossCard8",
+      "preroll": 1421,
+      "frames": 4202,
+      "peak_bullets": 839,
+      "peak_items": 185
+    },
+    {
+      "id": 107017,
+      "program": "BossCard9",
+      "preroll": 1621,
+      "frames": 4261,
+      "peak_bullets": 832,
+      "peak_items": 128
+    },
+    {
+      "id": 107018,
+      "program": "BossCard10",
+      "preroll": 5942,
+      "frames": 7320,
+      "peak_bullets": 318,
+      "peak_items": 695
+    },
+    {
+      "id": 107019,
+      "program": "MBossCard1",
+      "preroll": 61,
+      "frames": 3601,
+      "peak_bullets": 576,
+      "peak_items": 0
+    },
+    {
+      "id": 107020,
+      "program": "MBossCard2",
+      "preroll": 180,
+      "frames": 3781,
+      "peak_bullets": 73,
+      "peak_items": 80
+    },
+    {
+      "id": 107021,
+      "program": "MBossCard3",
+      "preroll": 479,
+      "frames": 3841,
+      "peak_bullets": 18,
+      "peak_items": 123
+    }
+  ],
+  "source_snapshot": "/tmp/th12-full-runtime-source-20261209a",
+  "source_sha256": {
+    "THlib/anm/original.lua": "28526d8f7c0716b46193ccda5ed6a2019e1291ab13a01457e85aa1f5592f69da",
+    "mod/GAME/original/11/mesh.lua": "a72f16f71426b67888f2c8554bf2f93d34dda6bbd7aeda79fb74126807e8214a",
+    "mod/GAME/original/11/random.lua": "763f8d6216ef0c81ccfbdec1b94e92c736454cd8e7649eee2e9bec9ed31a9e71",
+    "mod/GAME/original/11/tween.lua": "a76d098ac228da28687125dab7ff652ce5ae815527c05a73377903f08b2c2a52",
+    "mod/GAME/original/12/actor.lua": "28003b3195fe4840b4aee0f4f88ef67b2c506460ff5d9c1418145f01a2769527",
+    "mod/GAME/original/12/actor_contact.lua": "689720cc1ea2f371c8847ac2004ff318ad11509778a8335532a82fb920e307dd",
+    "mod/GAME/original/12/actor_motion.lua": "f84c896151e60bb87092647f785b0ea3bbf02b6bd6051dca4bde1298ee7db3ad",
+    "mod/GAME/original/12/anm_generated.lua": "60eab84db7430b057b3396dfb487fb1ecbf21f6d879e70d80d7693e4d9fdf921",
+    "mod/GAME/original/12/anm_geometry.lua": "96529fe24c29afa315881bb75a2d03faf9ae0d9e38a832ceb61d566c5a39b4f7",
+    "mod/GAME/original/12/anm_quad.lua": "328492b3b6f501b70cda0209e9ce8d885581ed2239575cd5c01adcf987b2defe",
+    "mod/GAME/original/12/anm_tween.lua": "6652392ccbc0be333a5399a5c0dce23c15a3a2c181e62194cc435aed17dc93a7",
+    "mod/GAME/original/12/ascii.lua": "3c7ad3fda442e90590e29cdbd9c4fe8269e9375b01fb83144fd0830741c823d6",
+    "mod/GAME/original/12/audio.lua": "f0c498d5ff14d2e70118ab13796243b6a9d8a3002e24511195e9219ad21c0314",
+    "mod/GAME/original/12/audio_data.lua": "81cfed1d0846fec74cf7767c7aec7f6377f92f6d0d46a99fc053c8bc11303a35",
+    "mod/GAME/original/12/audio_engine.lua": "2e7bc71b597f06cf75410f916161379552e2bba9664039fe11be18d775c91a8f",
+    "mod/GAME/original/12/bullet.lua": "08ef8b287f49610a86308dfb77cf8f85a0be8a90e1fd13486c792749ea49dd3c",
+    "mod/GAME/original/12/bullet_motion.lua": "71fdf8c5d5514143f68ba00423c00b6181063d40043afe381886f744d516a258",
+    "mod/GAME/original/12/bullet_types.lua": "80df411394aad281edc28f263e1248950b7fee10efc2bd6458da8bfe784912b2",
+    "mod/GAME/original/12/bullets.lua": "19e1728959424112644fb927afc73dc82082663b7bd54f46210989ee8cb90393",
+    "mod/GAME/original/12/callbacks.lua": "f277fc4540ef055ee8f0542a35e91bcd7ed42c53f8d76b868149f1de64a0f54a",
+    "mod/GAME/original/12/catalog.lua": "e6123ad655b8e6e34cdc01715f4ce7d32e7cf73d2cc890a2c56c0d2cc428d0b1",
+    "mod/GAME/original/12/clearing.lua": "baba3a3916e2372bf2c5d6713257ba61c435fc025c5b09b2419d30c3d3d02b7e",
+    "mod/GAME/original/12/collision.lua": "ae2a884d4981eed097390914f18e9760f8b473215fe11727124180b13af4fa55",
+    "mod/GAME/original/12/controller.lua": "c3f1db92842a2244745cdc25d951c3039ee155ef79e75d2cc7e00de24cce6f13",
+    "mod/GAME/original/12/drops.lua": "39091cf6cd2d2c6193c06f653dc81f1cd1d097e24ed4b6e39e54f5e39cafed1f",
+    "mod/GAME/original/12/e00.lua": "599c3b5dbafe68ae86659d173f6fea3843e5043502a2daf16971aa2320273e46",
+    "mod/GAME/original/12/e01.lua": "064c6425035b116f3b62c9cc167f56db14f67767ecc8dd579fff448380dbfe2f",
+    "mod/GAME/original/12/e02.lua": "452f8e08cee6f165aab4590ac9aaf8291252f1edba3682ec6b692fe8e8e28ff7",
+    "mod/GAME/original/12/e03.lua": "b137f207f4601b7c23eb086e38d40f575e32c87f2ef167ef7bf7832155c779aa",
+    "mod/GAME/original/12/e04.lua": "1c68c698f9ae1da4d30dfe19d16b2b245c6393640411f9d67b5f025128ec869f",
+    "mod/GAME/original/12/e05.lua": "a130657d9690a0341498c1c0846ce6d935bbe130cfe9e149c21b02ece76ac151",
+    "mod/GAME/original/12/e06.lua": "d3c007aa55cedb44e28a43b9695ec02bb48fe8e997d5a0be1e42ee76f7737de8",
+    "mod/GAME/original/12/e07.lua": "28afbd39ffe211bd713125d5b555c56fff8cc9069dfc288422ba7f16b30c38b5",
+    "mod/GAME/original/12/e08.lua": "e0f71278ef4de2f701d85d3dc5fdc3b0cb9f7708683cf7b7f7a7c15734b998f4",
+    "mod/GAME/original/12/e09.lua": "530b7538de1ff35aeabb99ee0bc0576986ed1a610fb0fb647d7e5ba6fce89451",
+    "mod/GAME/original/12/e10.lua": "3b27c60849f9a0742f8ef6dc6c86841bbe82891becc3a51f2b19fd0ad5e4ab9c",
+    "mod/GAME/original/12/e11.lua": "4101d933ca3515b94f15e58c91be2125f35185bea5f8bbffc10c0c56e81e6476",
+    "mod/GAME/original/12/ecl/default.lua": "7c1db2afc126a3e90f205a722c9fa6b9f78337cb436c948b1b4d3fbdc8820532",
+    "mod/GAME/original/12/ecl/stage01.lua": "b4fe1705a676e68d411aca10131157bef713365dc18c73369d27c91f09bd1019",
+    "mod/GAME/original/12/ecl/stage02.lua": "2102935fc2f76e965a2be5d4b66c0f27be8cdf10c383f044b3f5f7675c844c13",
+    "mod/GAME/original/12/ecl/stage03.lua": "cf521640a93f0b9d79db906b972e950df1b27f4a425bcabe5c066cc3d6073ff3",
+    "mod/GAME/original/12/ecl/stage04.lua": "3848c4cc4cdfe0a51eea98e56663d35fe226880456662144f61d41e10f675b51",
+    "mod/GAME/original/12/ecl/stage05.lua": "b82636931d3ef14a2fe435d5d3de14ec5c3220f48747f24a592168427248931c",
+    "mod/GAME/original/12/ecl/stage06.lua": "1ee0b82ab7aa6de3c026db30d8b4a3b23d99842d03a457a0714b07d536a8f255",
+    "mod/GAME/original/12/ecl/stage07.lua": "2e0accb4a83e784c95b98a05e02e8b3040e6553a0205d83060df8946539ad4d6",
+    "mod/GAME/original/12/ecl/stage07boss.lua": "966c07ea311021c30bd31ac690df886a90e5fa8c91c43eaa2077a05469b9729d",
+    "mod/GAME/original/12/effects.lua": "a759452e5a817a6883a0bf7b4ea6dc732a65a48325c0dbb36c1040ca66c1e84b",
+    "mod/GAME/original/12/emitters.lua": "2e88f12e19287814e80e1fd2c60da2c5106f1fc9f6e1c35737dd8aee84d6885c",
+    "mod/GAME/original/12/enemy.lua": "76ad1a6f6d78973d685a835818f7e63473a6ba7a72a9d8cb579cf50f9f31f747",
+    "mod/GAME/original/12/front.lua": "24fd72e572dc030ad009c669f8339c7cc47ca4310bbe05a36930afee357e91e1",
+    "mod/GAME/original/12/items.lua": "38ac198541cf253590d74fab9ab5a0bfc815ded6e12cc7f37b23d7e0b51e9dc0",
+    "mod/GAME/original/12/laser_area.lua": "b73aef23929827a680c166f669d167a8ffe3b722b1b5fcdcc4a71632bae597ce",
+    "mod/GAME/original/12/laser_commands.lua": "996b4206c9b2ca00200437263b1c4873a7a8a3dee425eb63fdeabe2a910d858b",
+    "mod/GAME/original/12/laser_geometry.lua": "422eb7784bbd32a0b6999ea01a33f21b826e73051308db2f1eaf4235acf1ac8c",
+    "mod/GAME/original/12/laser_motion.lua": "8ab6efa9a74996ac2d6c90efe4084338839793d9115abae41a155ec2a29d8cb1",
+    "mod/GAME/original/12/laser_packets.lua": "a2f232fcb7bbc3bd38f67a5aca446cce15c98ccf9f38e8b228e42609259c9096",
+    "mod/GAME/original/12/lasers.lua": "dc445148a2d7f126cf0afa9417f7dc24476c612cd164b594fddb3b9635a7af58",
+    "mod/GAME/original/12/mesh.lua": "0e31f7c02b08a14b642100c1f47c14eda3e5d67cbb2472ed6ebea3a2d9b3c044",
+    "mod/GAME/original/12/pl00.lua": "5eec7290c2a94c71de57757dbe818fd3b6afa4f0c6e9f9eba1b0d3377db099c4",
+    "mod/GAME/original/12/pl01.lua": "5a28840aae4bf52593245f06f06b797b1b34dbad6e8314f869aad178f6194515",
+    "mod/GAME/original/12/pl02.lua": "cdab06d4d7b6c5405a6b7fd1f8b4804800f138700f628f9d2b8f69ab7987719b",
+    "mod/GAME/original/12/player.lua": "ca9b0a04817e05217384b2c491a0df475706e70d2d7993cc43a9d9ad533c7f22",
+    "mod/GAME/original/12/player_areas.lua": "54c8cff120abfc3eee937e27bc32db70dbac562800886d40232864376610fed1",
+    "mod/GAME/original/12/player_constants.lua": "b1c0344f519ab44537c2a00c63299925ea3d9d3e46e26e98e7a531affef71878",
+    "mod/GAME/original/12/player_motion.lua": "2ee94a90cad6473b3a8700c8e00b709ebb98cf6e6cee8c98a73dbe038b863089",
+    "mod/GAME/original/12/player_shots.lua": "33bc354fbe714336e0596099e19d660f8656184556d849beda2e38bdaf93f750",
+    "mod/GAME/original/12/players.lua": "f334f676cd5c4eddb54a898b3f298839cc0f5fe18bba4b9b14175df9bc7d24dd",
+    "mod/GAME/original/12/practice.lua": "37561714c8fa5b472129006b0974449e02cd81fcd62b4a3108c0fde17466782e",
+    "mod/GAME/original/12/random.lua": "8edcd0c76695c9f64e3d2a9bdc4172e933df999df67c7a9df2b42c58c394f737",
+    "mod/GAME/original/12/resources.lua": "e5f6543a649cf98f9e3b35fb64420d73316f7e6862cef633ed8c7344d92e043a",
+    "mod/GAME/original/12/runtime.lua": "81d4dd14013fa6d8b27d0d6d5f1919734547fedd7beee8aa6f884a874f2c8f55",
+    "mod/GAME/original/12/scene.lua": "bc6692117dda6582c6928985bee8980d69c305c8d02c8a13442b8b1af53dd574",
+    "mod/GAME/original/12/screen_effects.lua": "3f74b7687989ab7cf6de13033dec0d0c694815b4c17300d9fdec4b882b2725a5",
+    "mod/GAME/original/12/sig.lua": "e478db32aa39d336e411efc5b7339dd190ebea91510fa2406a95cddadf1c7e4c",
+    "mod/GAME/original/12/special.lua": "591d7bd9eb63c58078ccb27516b5c0276edbed7a831ba689e885e822eac5b938",
+    "mod/GAME/original/12/spell.lua": "94c6bb40e3cac3663930e4f92d3e9ebd2aff3c54f395469e9e465cb84da6c5b7",
+    "mod/GAME/original/12/st01logo.lua": "8509849f12158d12fedddc8b4a8b384f3d4ca67b3764052d9603d111601ead03",
+    "mod/GAME/original/12/st02logo.lua": "a4797fceabb391045fc5dc786e3e37a7b708ab4cdd299a598f9afd33a80a8b97",
+    "mod/GAME/original/12/st03logo.lua": "245468f1e00a1a23765e1ceb286bea708b7af950ffb4dc79bd77c59c2776208f",
+    "mod/GAME/original/12/st04logo.lua": "0535804870343442db80f18afb39ef5c9621a5776a8af16dd70522dcbe3536f1",
+    "mod/GAME/original/12/st05logo.lua": "d58fa41948426de52fbb0ed28be8c87e6e070496ad27d391e0bfc803530be08b",
+    "mod/GAME/original/12/st06logo.lua": "829fc224587ca296abfb7e94956c9f5a3e4518de0cff1006ead99218481294e2",
+    "mod/GAME/original/12/st07logo.lua": "4e88f9698e0a113b4a6e8a80e191760d21e467a3c09c020f87904690c58a8a01",
+    "mod/GAME/original/12/stage.lua": "6ffddf4120264afcf6bdbbe41ef5055f263490f632cc87c25bcd65e377bcbd91",
+    "mod/GAME/original/12/stage01.lua": "bc12c87ee7350a30b0f85767f18a23a6777a58d047610e0a5d06e73e94dc1fd4",
+    "mod/GAME/original/12/stage02.lua": "0efe6713422c6e015d7264724564cc94a4377a0a62e5e1467e56bc567ca3b9c3",
+    "mod/GAME/original/12/stage03.lua": "0d0c21c796b6e8a45d13a11df4bb3b93eec49c5da8351a4a422562f282012e0f",
+    "mod/GAME/original/12/stage04.lua": "3cdf8969b6e21ca791321c0c49c783827e44da66b6ebbbca0813399e06dc7a7e",
+    "mod/GAME/original/12/stage05.lua": "84dc34361354ab9d053d044583c8fb4f3f3518b73a1fd52c36e3c8865a0907c1",
+    "mod/GAME/original/12/stage06.lua": "de12d509c3fa0d33056427efe675888be237fb16f198bb0a2573d6b2a13b2b9b",
+    "mod/GAME/original/12/stage07.lua": "63f185121ed71be0066aa9e16793e14bfdd89aeeec3a9aaa4b51de85cd2b46ca",
+    "mod/GAME/original/12/stage_script.lua": "dd0a1ec187412a749d8bd98fef6812867754ffd99922c4acefe5ac87723a4c4e",
+    "mod/GAME/original/12/std/stage01.lua": "7afbd85e95b88da50517268d0d760391cf33ffa1b030f2f3b95ddb20f07d5969",
+    "mod/GAME/original/12/std/stage02.lua": "0dfa34d03431ac1be958ff5c87f4d27c702c8f20bb408cf13ec67ab8d78855d1",
+    "mod/GAME/original/12/std/stage03.lua": "59d1deb4b54ae00f1453632be5663c28928c3d83470480e25250a6a07c796d5a",
+    "mod/GAME/original/12/std/stage04.lua": "5f60209ccad972e0de6423548f7aebabb45689b41349b5c6a1d6456e9fb633dc",
+    "mod/GAME/original/12/std/stage05.lua": "8b8dc0d17a470100921c94b9fa981bb777d7aa18befcb49efdfccf556903eeac",
+    "mod/GAME/original/12/std/stage06.lua": "1310cb73aded4ac73607add092f0daf336f6d6fce44bc5853081e17889d30862",
+    "mod/GAME/original/12/std/stage07.lua": "e320243a56917076b133786a1a5e4947a2833dfed203c145dff27c799dd87352",
+    "mod/GAME/original/12/stgenm01.lua": "9c6f1bdc69d0dd1d7b0df1b8504406622458e5277015bda2f1f2146326c8b16e",
+    "mod/GAME/original/12/stgenm02.lua": "e89f2d7fbf1250e05b9ba55a4aeec91bf015bfe36e87a120cd4044454a4af754",
+    "mod/GAME/original/12/stgenm03.lua": "e22f3deb885ecd1d6f9889b7529a7df1d091fab8222e8d80a6b6f1c95f8ec556",
+    "mod/GAME/original/12/stgenm04.lua": "74e7df9c045faa4fb48fbbd9f44300e8b84bd791eb48ffc2bf9f0f5f33b5dd85",
+    "mod/GAME/original/12/stgenm05.lua": "ca2a5ca4b2750a04ae6fb15a6148bf1a7594512bf4bf219cd02da7a495357e1f",
+    "mod/GAME/original/12/stgenm05m.lua": "76ec868d9782864324021f0c1feda4171bbb3157aae4be202b63573434ddb631",
+    "mod/GAME/original/12/stgenm06.lua": "2fc02c8c06ce51d026cc979a1ceaa0d7176ca77e0ef5057885bf4b15d1765812",
+    "mod/GAME/original/12/stgenm07.lua": "082e53f7f648bef1c7b44ca52a3142a17bee7781137f1fc7dd90329315d59566",
+    "mod/GAME/original/12/stgenm07m.lua": "de4f5f69df23d4b7ba00c0a5b0843c3666d5c54ff96ccace07b1d76acabdf8de",
+    "mod/GAME/original/12/system_tables.lua": "b77a49c5097a5bbdff01f898f5c2b53575518789a199c47a142f1ebd58551e5c",
+    "mod/GAME/original/12/text.lua": "5c1752048f66002b34f294d02546cc1d53d620149be753c55e393bff731d4777",
+    "mod/GAME/original/12/ufo.lua": "62789b81079ac0b9687c45e427bfb76609850ac8092e8cd48dd540615f534946",
+    "mod/GAME/original/12/ui_text.lua": "eae66297ea00fa62131b7baa570066e6457906610620029653f88d5aff793347",
+    "mod/GAME/original/modern_vm.lua": "725c29d90e67b803c0c657b3f85f514953477d456c42f58f7a82893f917f3c07",
+    "tools/official-six/check_th12_runtime.lua": "e312ec325735b130d756047739748ec482843f0bdb3bdaf3a3ced7214c8b5f5c"
+  },
+  "scope": "冻结源码快照中的完整会话Lua逻辑：真实ECL/ANM/STD/SHT、控制器、道具、UFO、符卡和消弹。声音、HUD、动态字及绘制是显式诊断边界，不含引擎，不作为原生游戏验收。后续渲染及清理修改需另验。"
+}

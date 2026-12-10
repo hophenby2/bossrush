@@ -1,0 +1,11 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 540,
+  "states": 1080,
+  "max_absolute_error": 0,
+  "scope": "原437EE0/438370完整节点函数，无外部桩；三模式、负时间/小数时间、两开始时间、加速度/角度分支及Z；不含节点链、激光生命周期和绘制。",
+  "code_sha256": {
+    "laser_curve_node.lua": "497b5d22d8d07838601726a487adc2226637c0d8b2bda3c1920f58959cb11328"
+  }
+}

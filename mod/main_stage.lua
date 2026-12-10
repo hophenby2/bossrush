@@ -127,3 +127,57 @@ NewStage("TH43", "栖霞园原作", 41, function(self)
     end)
     self:Next()
 end)
+
+NewStage('TH44','地灵殿原作',42,function(self)
+    self:Option()
+    self:Task(function()
+        for i=1,6 do TH44.runChapter(self,{name=tostring(i)})end
+        TH44.runChapter(self,{name='EX'})
+    end)
+    self:Next()
+end)
+
+NewStage('TH45','星莲船原作',43,function(self)
+    self:Option()
+    self:Task(function()
+        for i=1,6 do TH45.runChapter(self,{name=tostring(i)})end
+        TH45.runChapter(self,{name='EX'})
+    end)
+    self:Next()
+end)
+
+NewStage('TH46','天空璋原作',44,function(self)
+    self:Option()
+    self:Task(function()
+        for i=1,6 do TH46.runChapter(self,{name=tostring(i)})end
+        TH46.runChapter(self,{name='EX'})
+    end)
+    self:Next()
+end)
+
+NewStage('TH48','幻想乡原作',46,function(self)
+    self:Option()
+    self:Task(function()
+        for i=1,6 do TH48.runChapter(self,{name=tostring(i)})end
+        TH48.runChapter(self,{name='EX'})
+    end)
+    self:Next()
+end)
+
+NewStage('TH49','怪绮谈原作',47,function(self)
+    self:Option()
+    self:Task(function()
+        for i=1,6 do TH49.runChapter(self,{name=tostring(i)})end
+        TH49.runChapter(self,{name='EX'})
+    end)
+    self:Next()
+end)
+
+NewStage('TH47','封魔录原作',45,function(self)
+    self:Option()
+    self:Task(function()
+        for i=1,5 do TH47.runChapter(self,{name=tostring(i)})end
+        TH47.runChapter(self,{name='EX'})
+    end)
+    self:Next()
+end)

@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "upstream_commit": "b54e333d5f9594928fceaf7150483399f9c8a0b0",
+  "records": 168040,
+  "series": 40,
+  "trace_sha256": "a201b3ad3f08d631bcf67240b448c3a047dd54c30c14ae1f501cfeb3c9a38ef8",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/boss/rika.cpp": "201e1369194724486c7a8f19c95c40547ba9767e805567c2addeba0957f7353a",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_rika.py": "e0a108f960b763e6733ac2aeb73ed80305e58221645735d445fce8fd75411eb8",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_rika.lua": "5f5fb6419681544819233ceac186aa92c9404efd628a8ac881b0b6ae1addae8c",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_rika.lua": "b49b4dd12608cd195122233afaed076687b94cbd4675a984c897eadccbbbe556",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_boss_common.lua": "52d2c1b93bf0984e42a8962b11751724f8caf3dcd5906dc7a7f173ce3bbb230b"
+  },
+  "scope": "完整原rika.cpp，五难度×效果开关×四伤害输入；一面50槽背景粒子/调色板与道中坦克击破/撤离、里香三个HP区间和击破/未击破、初始化/离场全部请求逐帧核对。滚动/命中、闪电、爆炸/柱、对话、音频和像素为明确服务边界，不是完整池/关卡或原生游戏验收。"
+}

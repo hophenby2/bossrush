@@ -1,0 +1,12 @@
+{
+  "exe_sha256": "d8d644d2e64957a3031b1a1399d0502e1ddaa5252d2c4e492770ad6717827628",
+  "cases": 432,
+  "vertices": 1728,
+  "max_absolute_error": 3.054101563293443e-05,
+  "native_functions": [
+    "0x45cdf0",
+    "0x45af10"
+  ],
+  "runtime_sha256": "328492b3b6f501b70cda0209e9ce8d885581ed2239575cd5c01adcf987b2defe",
+  "scope": "原始四角分发器及其真实几何函数，无外部桩；二维模式0..3、九种锚点、负缩放、旋转与父VM；不含D3D像素或整游戏验收"
+}

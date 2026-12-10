@@ -1,0 +1,305 @@
+{
+  "scope": "项目灵梦非符/符卡、项目魔理沙激光非符，各两流程；实际游戏正式练习入口；非六作整体验收，且不包括后续HUD显示修正",
+  "runs": [
+    {
+      "output_directory": "/tmp/th11-project-reimu-91001-20261209z",
+      "request": {
+        "run_id": "385573b22d9540c3829a5e2f7c754725",
+        "source_fingerprint": "12791532765a88622b8aefee13172bd9ae9b597da38fc010c6e20df5d0bd9589",
+        "works": [
+          {
+            "game": 11,
+            "code": "TH44",
+            "level": 42
+          }
+        ],
+        "modes": [
+          "timeout",
+          "defeat"
+        ],
+        "seed": 20261209,
+        "max_case_frames": 120000,
+        "diagnostic": true,
+        "fast": true,
+        "steps_per_draw": 16,
+        "capture": true,
+        "case_id": 91001,
+        "machine": "project:reimu_player"
+      },
+      "result": {
+        "exit_code": 0,
+        "wall_seconds": 15.056903708726168,
+        "error": null,
+        "report": {
+          "window": {
+            "visible": false,
+            "activation_policy": 2,
+            "focused": false
+          },
+          "schema": 1,
+          "source_fingerprint": "12791532765a88622b8aefee13172bd9ae9b597da38fc010c6e20df5d0bd9589",
+          "diagnostic": true,
+          "records": [
+            {
+              "initialized": 1,
+              "mode": "timeout",
+              "id": 91001,
+              "game": 11,
+              "kind": "nonspell",
+              "key": "11/91001/timeout",
+              "passed": true,
+              "remaining": 0,
+              "ended": 1,
+              "frames": 2404,
+              "renders": 143
+            },
+            {
+              "initialized": 1,
+              "mode": "defeat",
+              "id": 91001,
+              "game": 11,
+              "kind": "nonspell",
+              "key": "11/91001/defeat",
+              "passed": true,
+              "remaining": 0,
+              "ended": 1,
+              "frames": 738,
+              "renders": 39
+            }
+          ],
+          "errors": {},
+          "missing": {},
+          "finished": true,
+          "inventory": [
+            {
+              "total": 94,
+              "road": 7,
+              "nonspell": 33,
+              "spell": 54,
+              "game": 11
+            }
+          ],
+          "passed": true,
+          "planned": 2,
+          "expected": [
+            {
+              "kind": "nonspell",
+              "mode": "timeout",
+              "game": 11,
+              "id": 91001,
+              "key": "11/91001/timeout"
+            },
+            {
+              "kind": "nonspell",
+              "mode": "defeat",
+              "game": 11,
+              "id": 91001,
+              "key": "11/91001/defeat"
+            }
+          ],
+          "run_id": "385573b22d9540c3829a5e2f7c754725"
+        }
+      }
+    },
+    {
+      "output_directory": "/tmp/th11-project-reimu-91002-20261209z",
+      "request": {
+        "run_id": "df47c361e84e45f5b160beb3a44af94b",
+        "source_fingerprint": "12791532765a88622b8aefee13172bd9ae9b597da38fc010c6e20df5d0bd9589",
+        "works": [
+          {
+            "game": 11,
+            "code": "TH44",
+            "level": 42
+          }
+        ],
+        "modes": [
+          "timeout",
+          "defeat"
+        ],
+        "seed": 20261209,
+        "max_case_frames": 120000,
+        "diagnostic": true,
+        "fast": true,
+        "steps_per_draw": 16,
+        "capture": true,
+        "case_id": 91002,
+        "machine": "project:reimu_player"
+      },
+      "result": {
+        "exit_code": 0,
+        "wall_seconds": 16.532834792044014,
+        "error": null,
+        "report": {
+          "inventory": [
+            {
+              "total": 94,
+              "road": 7,
+              "game": 11,
+              "nonspell": 33,
+              "spell": 54
+            }
+          ],
+          "schema": 1,
+          "source_fingerprint": "12791532765a88622b8aefee13172bd9ae9b597da38fc010c6e20df5d0bd9589",
+          "diagnostic": true,
+          "records": [
+            {
+              "ended": 1,
+              "renders": 143,
+              "game": 11,
+              "frames": 2406,
+              "key": "11/91002/timeout",
+              "passed": true,
+              "kind": "spell",
+              "remaining": 0,
+              "id": 91002,
+              "mode": "timeout",
+              "initialized": 1
+            },
+            {
+              "ended": 1,
+              "renders": 52,
+              "game": 11,
+              "frames": 939,
+              "key": "11/91002/defeat",
+              "passed": true,
+              "kind": "spell",
+              "remaining": 0,
+              "id": 91002,
+              "mode": "defeat",
+              "initialized": 1
+            }
+          ],
+          "errors": {},
+          "missing": {},
+          "window": {
+            "visible": false,
+            "focused": false,
+            "activation_policy": 2
+          },
+          "expected": [
+            {
+              "key": "11/91002/timeout",
+              "game": 11,
+              "id": 91002,
+              "mode": "timeout",
+              "kind": "spell"
+            },
+            {
+              "key": "11/91002/defeat",
+              "game": 11,
+              "id": 91002,
+              "mode": "defeat",
+              "kind": "spell"
+            }
+          ],
+          "finished": true,
+          "passed": true,
+          "planned": 2,
+          "run_id": "df47c361e84e45f5b160beb3a44af94b"
+        }
+      }
+    },
+    {
+      "output_directory": "/tmp/th11-project-marisa-93003-20261209z",
+      "request": {
+        "run_id": "073905d6e29d4c3b84634e24287446e9",
+        "source_fingerprint": "12791532765a88622b8aefee13172bd9ae9b597da38fc010c6e20df5d0bd9589",
+        "works": [
+          {
+            "game": 11,
+            "code": "TH44",
+            "level": 42
+          }
+        ],
+        "modes": [
+          "timeout",
+          "defeat"
+        ],
+        "seed": 20261209,
+        "max_case_frames": 120000,
+        "diagnostic": true,
+        "fast": true,
+        "steps_per_draw": 16,
+        "capture": true,
+        "case_id": 93003,
+        "machine": "project:marisa_player"
+      },
+      "result": {
+        "exit_code": 0,
+        "wall_seconds": 13.745294833090156,
+        "error": null,
+        "report": {
+          "finished": true,
+          "inventory": [
+            {
+              "nonspell": 33,
+              "road": 7,
+              "game": 11,
+              "total": 94,
+              "spell": 54
+            }
+          ],
+          "passed": true,
+          "run_id": "073905d6e29d4c3b84634e24287446e9",
+          "planned": 2,
+          "schema": 1,
+          "source_fingerprint": "12791532765a88622b8aefee13172bd9ae9b597da38fc010c6e20df5d0bd9589",
+          "diagnostic": true,
+          "records": [
+            {
+              "renders": 143,
+              "frames": 2407,
+              "game": 11,
+              "kind": "nonspell",
+              "initialized": 1,
+              "remaining": 0,
+              "mode": "timeout",
+              "passed": true,
+              "ended": 1,
+              "id": 93003,
+              "key": "11/93003/timeout"
+            },
+            {
+              "renders": 42,
+              "frames": 788,
+              "game": 11,
+              "kind": "nonspell",
+              "initialized": 1,
+              "remaining": 0,
+              "mode": "defeat",
+              "passed": true,
+              "ended": 1,
+              "id": 93003,
+              "key": "11/93003/defeat"
+            }
+          ],
+          "expected": [
+            {
+              "mode": "timeout",
+              "key": "11/93003/timeout",
+              "kind": "nonspell",
+              "game": 11,
+              "id": 93003
+            },
+            {
+              "mode": "defeat",
+              "key": "11/93003/defeat",
+              "kind": "nonspell",
+              "game": 11,
+              "id": 93003
+            }
+          ],
+          "missing": {},
+          "window": {
+            "focused": false,
+            "activation_policy": 2,
+            "visible": false
+          },
+          "errors": {}
+        }
+      }
+    }
+  ]
+}

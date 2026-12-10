@@ -1,0 +1,578 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "stage": 1,
+  "series": 20,
+  "frames": 40960,
+  "coverage": [
+    {
+      "rank": 0,
+      "damage_mode": 0,
+      "active_frames": 2013,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        254,
+        255
+      ],
+      "patterns": [],
+      "event_counts": {
+        "h": 2013,
+        "r": 1374,
+        "t": 2012,
+        "q": 1628,
+        "b": 186,
+        "s": 1,
+        "e": 1
+      },
+      "special_motions": {
+        "10": 93
+      }
+    },
+    {
+      "rank": 0,
+      "damage_mode": 1,
+      "active_frames": 847,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        254,
+        255
+      ],
+      "patterns": [],
+      "event_counts": {
+        "h": 847,
+        "r": 708,
+        "t": 846,
+        "q": 462,
+        "e": 463,
+        "w": 84,
+        "b": 42,
+        "n": 5,
+        "i": 1,
+        "s": 1
+      },
+      "special_motions": {
+        "10": 21
+      }
+    },
+    {
+      "rank": 0,
+      "damage_mode": 2,
+      "active_frames": 2013,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        254,
+        255
+      ],
+      "patterns": [],
+      "event_counts": {
+        "h": 2013,
+        "r": 1374,
+        "t": 2012,
+        "q": 1628,
+        "e": 1629,
+        "b": 186,
+        "s": 1
+      },
+      "special_motions": {
+        "10": 93
+      }
+    },
+    {
+      "rank": 0,
+      "damage_mode": 3,
+      "active_frames": 566,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        254,
+        255
+      ],
+      "patterns": [],
+      "event_counts": {
+        "h": 566,
+        "r": 637,
+        "t": 565,
+        "q": 181,
+        "e": 182,
+        "w": 13,
+        "b": 6,
+        "n": 5,
+        "i": 1,
+        "s": 1
+      },
+      "special_motions": {
+        "10": 3
+      }
+    },
+    {
+      "rank": 1,
+      "damage_mode": 0,
+      "active_frames": 2013,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        254,
+        255
+      ],
+      "patterns": [],
+      "event_counts": {
+        "h": 2013,
+        "r": 1374,
+        "t": 2012,
+        "q": 1628,
+        "b": 186,
+        "s": 1,
+        "e": 1
+      },
+      "special_motions": {
+        "10": 93
+      }
+    },
+    {
+      "rank": 1,
+      "damage_mode": 1,
+      "active_frames": 847,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        254,
+        255
+      ],
+      "patterns": [],
+      "event_counts": {
+        "h": 847,
+        "r": 708,
+        "t": 846,
+        "q": 462,
+        "e": 463,
+        "w": 84,
+        "b": 42,
+        "n": 5,
+        "i": 1,
+        "s": 1
+      },
+      "special_motions": {
+        "10": 21
+      }
+    },
+    {
+      "rank": 1,
+      "damage_mode": 2,
+      "active_frames": 2013,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        254,
+        255
+      ],
+      "patterns": [],
+      "event_counts": {
+        "h": 2013,
+        "r": 1374,
+        "t": 2012,
+        "q": 1628,
+        "e": 1629,
+        "b": 186,
+        "s": 1
+      },
+      "special_motions": {
+        "10": 93
+      }
+    },
+    {
+      "rank": 1,
+      "damage_mode": 3,
+      "active_frames": 566,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        254,
+        255
+      ],
+      "patterns": [],
+      "event_counts": {
+        "h": 566,
+        "r": 637,
+        "t": 565,
+        "q": 181,
+        "e": 182,
+        "w": 13,
+        "b": 6,
+        "n": 5,
+        "i": 1,
+        "s": 1
+      },
+      "special_motions": {
+        "10": 3
+      }
+    },
+    {
+      "rank": 2,
+      "damage_mode": 0,
+      "active_frames": 2013,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        254,
+        255
+      ],
+      "patterns": [],
+      "event_counts": {
+        "h": 2013,
+        "r": 1374,
+        "t": 2012,
+        "q": 1628,
+        "b": 186,
+        "s": 1,
+        "e": 1
+      },
+      "special_motions": {
+        "10": 93
+      }
+    },
+    {
+      "rank": 2,
+      "damage_mode": 1,
+      "active_frames": 847,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        254,
+        255
+      ],
+      "patterns": [],
+      "event_counts": {
+        "h": 847,
+        "r": 708,
+        "t": 846,
+        "q": 462,
+        "e": 463,
+        "w": 84,
+        "b": 42,
+        "n": 5,
+        "i": 1,
+        "s": 1
+      },
+      "special_motions": {
+        "10": 21
+      }
+    },
+    {
+      "rank": 2,
+      "damage_mode": 2,
+      "active_frames": 2013,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        254,
+        255
+      ],
+      "patterns": [],
+      "event_counts": {
+        "h": 2013,
+        "r": 1374,
+        "t": 2012,
+        "q": 1628,
+        "e": 1629,
+        "b": 186,
+        "s": 1
+      },
+      "special_motions": {
+        "10": 93
+      }
+    },
+    {
+      "rank": 2,
+      "damage_mode": 3,
+      "active_frames": 566,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        254,
+        255
+      ],
+      "patterns": [],
+      "event_counts": {
+        "h": 566,
+        "r": 637,
+        "t": 565,
+        "q": 181,
+        "e": 182,
+        "w": 13,
+        "b": 6,
+        "n": 5,
+        "i": 1,
+        "s": 1
+      },
+      "special_motions": {
+        "10": 3
+      }
+    },
+    {
+      "rank": 3,
+      "damage_mode": 0,
+      "active_frames": 2013,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        254,
+        255
+      ],
+      "patterns": [],
+      "event_counts": {
+        "h": 2013,
+        "r": 1374,
+        "t": 2012,
+        "q": 1628,
+        "b": 186,
+        "s": 1,
+        "e": 1
+      },
+      "special_motions": {
+        "10": 93
+      }
+    },
+    {
+      "rank": 3,
+      "damage_mode": 1,
+      "active_frames": 847,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        254,
+        255
+      ],
+      "patterns": [],
+      "event_counts": {
+        "h": 847,
+        "r": 708,
+        "t": 846,
+        "q": 462,
+        "e": 463,
+        "w": 84,
+        "b": 42,
+        "n": 5,
+        "i": 1,
+        "s": 1
+      },
+      "special_motions": {
+        "10": 21
+      }
+    },
+    {
+      "rank": 3,
+      "damage_mode": 2,
+      "active_frames": 2013,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        254,
+        255
+      ],
+      "patterns": [],
+      "event_counts": {
+        "h": 2013,
+        "r": 1374,
+        "t": 2012,
+        "q": 1628,
+        "e": 1629,
+        "b": 186,
+        "s": 1
+      },
+      "special_motions": {
+        "10": 93
+      }
+    },
+    {
+      "rank": 3,
+      "damage_mode": 3,
+      "active_frames": 566,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        254,
+        255
+      ],
+      "patterns": [],
+      "event_counts": {
+        "h": 566,
+        "r": 637,
+        "t": 565,
+        "q": 181,
+        "e": 182,
+        "w": 13,
+        "b": 6,
+        "n": 5,
+        "i": 1,
+        "s": 1
+      },
+      "special_motions": {
+        "10": 3
+      }
+    },
+    {
+      "rank": 4,
+      "damage_mode": 0,
+      "active_frames": 2013,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        254,
+        255
+      ],
+      "patterns": [],
+      "event_counts": {
+        "h": 2013,
+        "r": 1374,
+        "t": 2012,
+        "q": 1628,
+        "b": 186,
+        "s": 1,
+        "e": 1
+      },
+      "special_motions": {
+        "10": 93
+      }
+    },
+    {
+      "rank": 4,
+      "damage_mode": 1,
+      "active_frames": 847,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        254,
+        255
+      ],
+      "patterns": [],
+      "event_counts": {
+        "h": 847,
+        "r": 708,
+        "t": 846,
+        "q": 462,
+        "e": 463,
+        "w": 84,
+        "b": 42,
+        "n": 5,
+        "i": 1,
+        "s": 1
+      },
+      "special_motions": {
+        "10": 21
+      }
+    },
+    {
+      "rank": 4,
+      "damage_mode": 2,
+      "active_frames": 2013,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        254,
+        255
+      ],
+      "patterns": [],
+      "event_counts": {
+        "h": 2013,
+        "r": 1374,
+        "t": 2012,
+        "q": 1628,
+        "e": 1629,
+        "b": 186,
+        "s": 1
+      },
+      "special_motions": {
+        "10": 93
+      }
+    },
+    {
+      "rank": 4,
+      "damage_mode": 3,
+      "active_frames": 566,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        254,
+        255
+      ],
+      "patterns": [],
+      "event_counts": {
+        "h": 566,
+        "r": 637,
+        "t": 565,
+        "q": 181,
+        "e": 182,
+        "w": 13,
+        "b": 6,
+        "n": 5,
+        "i": 1,
+        "s": 1
+      },
+      "special_motions": {
+        "10": 3
+      }
+    }
+  ],
+  "compared_bytes": 5912705,
+  "trace_sha256": "accefccd54f56f70ed908298d58bc1d99abde6c4caf4304482bbf7806cb14ec5",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_midboss1.py": "06e70d8ff678eef5d66c14133c1dc7b69f896e505c74d96c7cd1e062b7c43f36",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_midboss1.lua": "df5b9a773fbfc4ba6e7b4b1a0b4c5531726a26103d0cd4d219d09195b599fe7a",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th02_original_machine.py": "d55bf4e71c156e3edef66e7dbcc2a8910c09288c86e3fd70e59f033e10195d9e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_midboss.lua": "c4a07c6c13bbdfead596d3f1919e9feab4ab591609b64f957a8372dbed2047fa",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_math.lua": "3c7d9b73861ef577f3edf8c9e11487712a4991118ccd84f9e18ad042643a246f",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_tune.lua": "13fd946f6073b5b3c609c04c6d352bdc599f8c65e2b8efc2f00eada9e45dfde0",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/midboss/lifecycle.cpp": "7ce84af78777d590c13fc1f214a9718b36b432a8dfaa763c858b7f18ec3aa399",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/midboss/stage1.cpp": "0a55ab5c21e129702f74b5107847825c88491e144767b60aea69d4308cc43826",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/midboss/render_124.cpp": "af81f63e1303af1a38d4e8cbe98f9e6f080b9a6c12b76f789979196739651bcc",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/midboss/defeat_render.cpp": "983222339085f705f205c39c50eb95a2071b8cad978e53de0e63c9ed66722ae5",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/midboss/invalidate.cpp": "55f447325709922fdb833c1e31b589563d99ff91def9746189ba5c1f2203bca3",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/generic.cpp": "1027772366b6e64f73725cf5d75dbf962a50226478d32b2d403eec0f96f06ae4"
+  },
+  "scope": "原MAIN道中Boss激活/重置、一面256+64+64入场与1500帧攻击、两类原弹幕、BYTE伤害、击破/超时奖励和完整爆炸/回收，另比较实际普通/一平面精灵/旋转击破环及失效请求。四种完整WORD命中返回覆盖0/3/256/>512，比较22字节状态、回调/共享16字节Boss工作区/聚集模板/特殊弹参数、随机环与有序服务。逐组断言实际经过完整阶段、发射和最终回调释放；长存活组另断言全攻击选择，Extra含二阶段转折弹。射击、HP最终条、点数/物品/火花/聚集/发弹/声音与像素为明确服务边界；不是TH05完整原生关卡验收。"
+}

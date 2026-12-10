@@ -1,0 +1,18 @@
+{
+  "upstream_commit": "8468c6ff9d80b2d4b9afe419c05900f412f10c93",
+  "cases": 1602,
+  "frames": 1856,
+  "scope": "CPU角色Bomb完整星池、RNG、圆环池、调色板状态与顺序绘制请求；两个角色各128帧连续路径。未包含索引图形合成或原生游戏。",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th04/port64/player_bomb.cpp": "38954730babb1c16397c28891b5ac560ffac20faf915924d90ccc258987e2e64",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/player_bomb_contracts.cpp": "8fbc75ceac8cba9d07aa92debd47cd2ef304ab01e398d109cb13df6777970fdd",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/circles.cpp": "49a5d46310781785d456c36cb1f01ec6b2d08716df4a1b78e2fbe20a144cda7b",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/motion.cpp": "117157376f09dfec0bb44fdf7b59e98a08d064a5a0666b3f3cf2b403304009ac",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/random_ring.cpp": "6da6fe325c4c88d8fb26e51b95976395f95844183655361c5234eb07a26816a5",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/random_lcg.cpp": "6d30928c5bde4d3d869878cd26883b4a68f964afbeb57086216f5a81a02739a4",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_bomb.lua": "e698f277a5b33d4c64de0af60914c424847be113041de3a2ab635525a25ae512",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_circles.lua": "062d594607c4ae221c91eec68736e0e0c2d2fdb955b27cf4e84405fdc0da7ef8",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_bomb.lua": "a8c8de1eba57b269bdfce087e789a96ca5e3f62335081ee9d570f9d9b475014a",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_bomb.py": "de1e161ae9eb7cff1364a2c0df39069a2cc85057d788f8b42a573715b0363339"
+  }
+}

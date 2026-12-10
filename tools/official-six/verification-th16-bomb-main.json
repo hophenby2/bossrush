@@ -1,0 +1,10 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "cases": 960,
+  "max_absolute_error": 5.960464483090178e-09,
+  "scope": "完整40E780/40E9D0/40F070/40F240/40F930/40FB00及40F4C0半径计算，实际safe RNG和4449B0/444B20伤害源分配；ANM创建/查找/中断、Effect工厂、消弹副作用、声音及屏幕效果注册/分配为记录边界。魔理沙的光炮子树为空，未覆盖光炮矩形消弹。不含Reimu、完整ANM、GPU或整游戏。",
+  "code_sha256": {
+    "mod/GAME/original/16/bomb_main.lua": "2a261fb111caccf4cbd3cced79598d557677d7ae44b136e3b29115b8e000718b",
+    "mod/GAME/original/16/anm_world.lua": "076553b59f842063da152b840d51e08eef5e280d2345972cf1c8635a8b379c83"
+  }
+}

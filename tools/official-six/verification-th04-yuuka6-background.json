@@ -1,0 +1,22 @@
+{
+  "upstream_commit": "8468c6ff9d80b2d4b9afe419c05900f412f10c93",
+  "cases": 2220,
+  "frames": 5711,
+  "pixel_cases": 52,
+  "pixel_bytes": 32000656,
+  "pixel_sha256": "90b548418cbf7420287219048bcc27b2dd412b3309db20ac32aa8a2935e8aeed",
+  "scope": "CPU全部粒子/棋盘状态与有序请求；棋盘含passes0的256次语义及单色平面写入逐字节比较640×400索引影子，未使用实际字体图案或原生图形。",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th04/port64/yuuka6_background_contracts.cpp": "9c48b29b3da45f5aebb870e0c7d70ce53f5c54ede0c807f4d91a7074bbf271b5",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/yuuka6_background.cpp": "f6b6ba6d7aee03b6218ae701c26e7c2a8f06f8b27f7acadd24138fd566e39d77",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/motion.cpp": "117157376f09dfec0bb44fdf7b59e98a08d064a5a0666b3f3cf2b403304009ac",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/random_ring.cpp": "6da6fe325c4c88d8fb26e51b95976395f95844183655361c5234eb07a26816a5",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/random_lcg.cpp": "6d30928c5bde4d3d869878cd26883b4a68f964afbeb57086216f5a81a02739a4",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/verify_yuuka6_background.py": "761a8ba84e689d6da8a6d491544d1dc7a0baa8eec0cc99f0fed12661dd763e16",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_yuuka6_background.lua": "86940c12003439a651d791d2980e16ac210ea09bb15d58cb37f01106bf56a559",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_yuuka6_background.lua": "2ab57baf929c38715679f194bbef3d34717f4dba54d2342d0910260af7da2940",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_yuuka6_wire.lua": "116e558cc5abd1895453e79a4b555c3f931d776c05ac71708da22aa9f4c9be1d",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_boss_wire.lua": "02e72368f791c84b798a6cf940c79ce5eb86e5c0d4cbbfd048e25a4afefbdd6d",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_yuuka6_background.py": "517a05b2c32c84ca8fc3fa00b2d79bdea6db62da2f8c544f39cf99e18abbf754"
+  }
+}

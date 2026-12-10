@@ -1,0 +1,16 @@
+{
+  "game": 12,
+  "exe_sha256": "d8d644d2e64957a3031b1a1399d0502e1ddaa5252d2c4e492770ad6717827628",
+  "source_commit": "4788e3cca1edc8a7158fe3f78696b558c7ea6944",
+  "start": 4911744,
+  "end": 4918192,
+  "cleanup_end": 4918224,
+  "records": 31,
+  "table_sha256": "757fe10230aa4a8cb56a06ecd3044ff10f853ba02a896469d89de5a9533b2e39",
+  "cleanup_sha256": "acdc10cea5bdf65ac3fcb5a9ed178bd90ab71bf54dbf4cce6358582aa6d9cbd0",
+  "source_files": {
+    "config/match-units.toml": "2c83c9fc7954e5b5c1502460818b273f6eb59e0217f321366fdca4abac11615c",
+    "src/SessionActorEmissionFields.hpp": "bd6eae3b0e2e2a261d03d88a10157b772fb5c0f9b9a330b76b53a3e2c034a51b",
+    "src/SessionActorEmission.cpp": "732be7f8df3dae04375ce214a0a2b718f05f3ad60343ca394c11d7434767f397"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "series": 8,
+  "frames": 8192,
+  "compared_bytes": 5593046,
+  "trace_sha256": "08121e0c1246eb8ed41d3072b100e64ec649a5e38a5001136cd63d4ea7945cfa",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_explosions.py": "69cd672bb152859775548b934100a93eb79dd8e184daeabf9804ee61035ace83",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_explosions.lua": "a344264af79c81db701c70e614b759a39d46581ccfc25003200c8f84f46c9fca",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th02_original_machine.py": "d55bf4e71c156e3edef66e7dbcc2a8910c09288c86e3fd70e59f033e10195d9e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_explosions.lua": "1273958121d8f9c671aa918cf77b01e364808cdc92006e314bbf219d2d5a6806",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_math.lua": "3c7d9b73861ef577f3edf8c9e11487712a4991118ccd84f9e18ad042643a246f",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/explosion.cpp": "327154ad4aaa2fd4a7d3df18aa84ca27aee2ad390b247476b63d330c5da99ae1",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/explosion_spawn.cpp": "3759fb90cd5c255386ce9684e689a73e241483fccd80daaeefb10789fb349bc7",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/explosion.hpp": "6e72510ceacf27fe735b8c86715d6cf4a3ee853f3cfd2a42d6ccbd2a95c4c71f"
+  },
+  "scope": "原MAIN两个小爆炸与一个大爆炸、原16字节实体、二号Boss临时换位生成、第二槽覆盖、64/16点极坐标绘制与大小爆炸各自原裁切、32帧生命周期、大爆炸48/64像素定位偏差及完整调色板时钟。比较每次图形/模式/端口与声音请求；最终精灵像素为明确服务边界，不是TH05完整原生关卡验收。"
+}

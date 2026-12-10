@@ -1,0 +1,36 @@
+{
+  "11": {
+    "tables": 6,
+    "groups": 83,
+    "shots": 666,
+    "source_files": {
+      "src/SecondaryDamage.hpp": "a75f3529ccb47d3acb49899ecb261e8f560e887f307d3bbdf0e48618bd2b8eef",
+      "src/SecondaryPatternDispatch.cpp": "784b901676505b63c8b14087088bd88af6cb8678f54205c49e2f5cf44d86b082",
+      "src/SecondaryEmitterReset.cpp": "7d7eda91c8f0e74623cb6db6f292121eccd18534200ed758d6fdfc6a069e07ec",
+      "src/SecondaryPlayerInitialization.cpp": "2174b7fabbaa2371c0b4333198e790f067a22bdb1ad1b64f6e1f5e1cbf5e5fbc"
+    },
+    "output_sha256": "491ad844568c34ed9480439897757ea76fc49994ece95c15616ad072182887a8"
+  },
+  "12": {
+    "tables": 6,
+    "groups": 60,
+    "shots": 314,
+    "source_files": {
+      "src/SecondaryShotConfiguration.hpp": "5f09d18c9aac4be049aa307dcbc1ca938369f16d92afd82e530407d52630b7f3",
+      "src/SecondaryShotFactory.hpp": "1a9d0d0c06544e90eff2b40d1d916be2411cc2b7fc3376ea054bf3ba6bf56d40",
+      "src/SecondaryShotConfiguration.cpp": "d702336d75f3d2044542bc0c86ffdf09b551ebf29da7a747e1d17df2b11c314b",
+      "src/SessionReferencesInitialization.cpp": "69804e21a02fb44e22c207167dbbb889b96b482cee7d239e53a73de2495050cc"
+    },
+    "output_sha256": "f334f676cd5c4eddb54a898b3f298839cc0f5fe18bba4b9b14175df9bc7d24dd"
+  },
+  "16": {
+    "tables": 9,
+    "groups": 90,
+    "shots": 312,
+    "source_files": {
+      "src/Player.h": "a763624eae7c46c39209036bceff5847db02eb4f3b7eb409143d16796ea54d97",
+      "src/Player.cpp": "5bc79d55c97b8812eaaf7c0161cc99aeef4e99ba3025161961bd89f9c2dbe207"
+    },
+    "output_sha256": "45d0b67a67d3f55a357a1512e0848ffa591876ddfe410f76736ff87137509a8a"
+  }
+}

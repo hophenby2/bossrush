@@ -127,8 +127,13 @@ def entries(decl):
     for i, m in enumerate(starts):
         yield decl[m.end():starts[i+1].start() if i+1 < len(starts) else len(decl)]
 
-def parse(decl, assetdir, dest, game, archive):
+def parse(decl, assetdir, dest, game, archive, raw_anm=None):
     data = {'sprites': {}, 'scripts': {}, 'ids': {}}
+    embedded = None
+    if game in (11,12,16):
+        sys.path.insert(0, str(ROOT/'tools/official-six'))
+        from anm_textures import textures
+        embedded = list(textures(raw_anm,8 if game==16 else 7))
     old_base = 0
     script_id = -1
     def sprite_id(value):
@@ -143,7 +148,11 @@ def parse(decl, assetdir, dest, game, archive):
         source = assetdir / name
         if not source.exists():
             source = next((p for p in assetdir.rglob('*') if p.name.lower() == Path(name).name.lower()), source)
-        if name.startswith('@'):
+        if embedded is not None:
+            meta, rgba = embedded[index]
+            assert meta['name'] == name and meta['size'] == [int(prop('width')), int(prop('height'))]
+            png(dest / texture, *meta['size'], rgba)
+        elif name.startswith('@'):
             # 原作先创建空纹理，之后才由画面捕获填充；不能连同动画脚本一起跳过。
             png(dest / texture, int(prop('width')), int(prop('height')),
                 bytes(int(prop('width')) * int(prop('height')) * 4))
@@ -159,7 +168,7 @@ def parse(decl, assetdir, dest, game, archive):
         # 原作先按实际/逻辑尺寸换算 UV，再用逻辑尺寸画几何，不能直接截取左上角。
         logical_size = [int(prop('width')), int(prop('height'))]
         physical_size = list(struct.unpack_from('>II', (dest / texture).read_bytes(), 16))
-        if game in (7, 8) and physical_size != logical_size:
+        if game == 16 or game in (7, 8) and physical_size != logical_size:
             data.setdefault('texture_sizes', {})[index] = logical_size
         data.setdefault('textures', []).append(texture)
         for m in re.finditer(r'sprite(\d+): \{ x: ([\d.-]+), y: ([\d.-]+), w: ([\d.-]+), h: ([\d.-]+)', entry):
@@ -206,12 +215,14 @@ def main():
     ap.add_argument('--thtk', type=Path, default=Path(r'E:\workspace\thtkGUI-th20tr\thtk\thtk-th20'))
     ap.add_argument('--cache', type=Path, default=Path(r'E:\workspace\.bossrush-validation\original-anm'))
     ap.add_argument('--games', default='6,7,8,95,10', help='要导出的作品编号；支持单独追加11、12、16')
+    ap.add_argument('--archives', help='只追加指定ANM，例如text,pl00；保留同作已有清单')
     ap.add_argument('--register-core-images', action='store_true', help='登记新增三作已确认的子弹/敌机精灵为核心无损图')
     args = ap.parse_args()
     manifest_path = ROOT/'mod'/'GAME'/'original'/'manifest.json'
     original_manifest = manifest_path.read_bytes().decode('utf-8') if manifest_path.exists() else '{}\n'
     manifest = json.loads(original_manifest)
     requested_games = list(map(int, args.games.split(',')))
+    requested_archives = {n+'.anm' for n in args.archives.split(',')} if args.archives else None
     core_images = set()
     thdat, thanm = tool(args.thtk, 'thdat'), tool(args.thtk, 'thanm')
     for game in requested_games:
@@ -225,24 +236,29 @@ def main():
                 fields = line.split()
                 if fields: names.append(fields[0])
             assets = [n for n in names if n.lower().endswith(('.anm', '.bmp', '.png')) and not n.lower().startswith(('face', 'ascii', 'title', 'staff', 'result', 'slpl', 'player', 'pl00', 'pl01', 'pl02', 'pl03', 'music', 'text', 'front', 'select', 'ending', 'enemy_name'))]
+            if requested_archives is not None:
+                assets = [n for n in names if n in requested_archives]
             if not assets: continue
             run([thdat, '-C', cache, '-x', game, dat, *assets])
             for n in assets:
                 if n.lower().endswith('.anm'): selected[n] = dat
         dest = ROOT/'Resources'/'Original'/str(game); dest.mkdir(parents=True, exist_ok=True)
         output = ROOT/'mod'/'GAME'/'original'/str(game); output.mkdir(parents=True, exist_ok=True)
-        manifest[str(game)] = {}
+        if requested_archives is None: manifest[str(game)] = {}
+        else:
+            if set(selected) != requested_archives: raise ValueError(f'缺少指定ANM：{requested_archives-set(selected)}')
+            manifest.setdefault(str(game), {})
         for n, dat in selected.items():
             archive = Path(n).stem
             path = cache/n
             decl = run([thanm, '-l', game, path])
             (cache/(archive+'.decl')).write_text(decl, encoding='utf-8')
             if game != 6: run([thanm, '-x', game, path], cwd=cache)
-            data = parse(decl, cache, dest, game, archive)
+            data = parse(decl, cache, dest, game, archive, path.read_bytes() if game in (11,12,16) else None)
             if args.register_core_images:
-                actor = (game in (11, 12) and (archive in ('bullet', 'enemy') or archive.startswith('stgenm'))
+                actor = (game in (11, 12) and (archive in ('bullet', 'enemy','ascii','front','text') or archive.startswith('stgenm') or re.fullmatch(r'pl\d\d(?:sub)?',archive))
                          or game == 16 and (archive in ('bullet', 'enemy', 'effect', 'pl04sub')
-                                            or re.fullmatch(r'st\d+enm\d*', archive)))
+                                            or re.fullmatch(r'st\d+enm\d*', archive) or re.fullmatch(r'pl\d\d(?:sub)?',archive)))
                 if actor:
                     core_images.update(f'Resources/Original/{game}/{name}' for name in data['textures'])
             (cache/(archive+'.json')).write_text(json.dumps(data), encoding='utf-8')

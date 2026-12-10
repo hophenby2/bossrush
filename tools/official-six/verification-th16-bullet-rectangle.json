@@ -1,0 +1,11 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "cases": 256,
+  "cancelled_calls": 789,
+  "max_absolute_error": 0,
+  "scope": "完整416E20及真实403D30碰撞，2000槽扫描、五状态、保护、缩放完整直径、旋转矩形和街机区二次裁剪；416840实际取消副作用为显式记录边界，不含掉落、ANM、激光或整游戏。",
+  "code_sha256": {
+    "mod/GAME/original/16/bullets.lua": "1c9b7ce89046597feb21c7ea232dad67e849dc3eb40e607bcba4f14c7aa4c558",
+    "mod/GAME/original/16/collision_geometry.lua": "ed613e3999413e8f39dfebf6e83af89eb2fe5ed4df31e66035c24a58b1f3c4d7"
+  }
+}

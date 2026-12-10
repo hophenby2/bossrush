@@ -1,0 +1,13 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 150,
+  "frames": 7838,
+  "max_absolute_error": 0,
+  "scope": "完整432F40/431FE0及原虚函数；十类EX序列（含原default的无参数推进）、五倍率、三种增长/收缩/出屏形状，七组EX全部字段和时钟。ANM.run与玩家接触为显式边界；不含创建动画、弹派生、反射、消除切分和像素。",
+  "code_sha256": {
+    "laser_line.lua": "b244afe2a6aac28d2f8f03c90c7561d79b310a21bd1088063155103b5c4b9b41",
+    "laser_packets.lua": "8137baba552d0cb612b5561274e8dddc5767c94714de9251d2738514922fed91",
+    "timer.lua": "d90f455f0aa652bfd3a49ca399515766a82d6fc769799fb21f59cc780c42893b"
+  }
+}

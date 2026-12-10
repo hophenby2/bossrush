@@ -1,0 +1,8 @@
+{
+  "upstream_commit": "8468c6ff9d80b2d4b9afe419c05900f412f10c93",
+  "source": "/Users/happyelements/origin/touhou-sources/th04/port64/hud_titles.cpp",
+  "source_sha256": "9c782e8b60ca3f51f9e627c844168399cd7ddfe35f9fe4ae957c471642a4a366",
+  "output": "mod/GAME/original/4/title_text.lua",
+  "output_sha256": "56987347fefbef20234d0f337112f677cdf647b51dca825415c0f0b090921b1a",
+  "exporter_sha256": "16d866958ff4009f6f733d444c189d8261483f82016c9fe8e5b44f3c67d5cd16"
+}

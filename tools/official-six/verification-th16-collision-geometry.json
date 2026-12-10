@@ -1,0 +1,10 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 334,
+  "max_absolute_error": 0,
+  "scope": "完整403EC0/404220，无外部桩；垂直/倾斜/反向/相交/共线/平行及失败输出，激光反射/擦弹使用的2D交点，不含玩家接触判定。",
+  "code_sha256": {
+    "collision_geometry.lua": "dc929df44320500acdea718e2eae9d9c857d08b76ad873ab4757198df265310a"
+  }
+}

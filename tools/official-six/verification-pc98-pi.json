@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "upstream_commit": "8468c6ff9d80b2d4b9afe419c05900f412f10c93",
+  "images": 26,
+  "pixels": 4391808,
+  "asset_sha256": {
+    "ALL.PI": "2cb0d5bd6d0d9a8a05a84c38c4ff07ce4a2d1557705ba80c495f671dd6060e3f",
+    "BOMB1.PI": "c0e739ac5b397a0c1d3a5434f02b2cb1f03031d71ba87a9035b2ad9eafa04fb3",
+    "BOMB2.PI": "68bd1e37eb9509f9b51aba9dd98d66c3ae6eec2bb75d12860cefd0a28b5f3c4d",
+    "BOMB3.PI": "5474ea7cbd331c9341f720bfb5011b7f8c29ddb65819fb587eb7fb93c0604d49",
+    "BUT.PI": "0457e36cffcc542833079a58c1654730650388b9125134a580e42d30af559d4d",
+    "ED01.PI": "edab172a8e575e5a002d56bb717bbf50225c7aee91444e3a8989c9561dee7865",
+    "ED02.PI": "4051e1f106f5356ba160f47310cb87e187b3b6cd68c6a9925e0080d9ebe49a45",
+    "ED03.PI": "acb37e600027af560c9acfa8c39a400c26aec937168e467e7b5e276a34bae4b5",
+    "ED04.PI": "3696c3925a0896d21ca2570ab3eb849ee86ece72e7b4ae893a87a61812c2738d",
+    "ED05.PI": "a847495bb37ba9f9de5e168d0ea63b184fa6243e120bbf931423f15e8504268b",
+    "ED06.PI": "f05686ec4253781ad05f3a1494537b564c602a9c18d182d849c90032c67fedff",
+    "ED07.PI": "bd3df42ad753c66a81e6650bc59112d2b799949b9470e8798b8e75454833cda6",
+    "ED08.PI": "217e403f7fea5fdf97ba78803bb02ad5d9526bfe671ed9f184c2233f2b4f2aff",
+    "ED09.PI": "35ba9ed5166317be0908ff00f53659d58c8000ec1f7dd167b4240a5f45adfb1d",
+    "EXTRA.PI": "f97a892c6d01e9c03a986d92a93a17b049fc453a75825e5935ffb2d3f15a227f",
+    "EYE.PI": "1d129c328ba61cfae6a7fe0de6a14e64d15cd1c8ba784d8b81fa914ea43668fa",
+    "OP.PI": "33f1b6824d059b9b44c93e7a97864a657142bbbafb15cc52d17b2e4440da7ddc",
+    "OP2.PI": "5b265d3d814ca3e4ad69864ffd0604a1951d78fe71faa5254907e096dc84287a",
+    "OP3.PI": "47285606193c39cb862511372797acb1ca3fdc9a9db1b0ee49a04d879983325a",
+    "OPA.PI": "29fd078fe8c4385e613a243d9ce0f712d554b08a6ab13307766ff09c30ff94f8",
+    "OPB.PI": "4b9bff8bfdb1d3d27ce88e5e8ecb5ea071bdbdc0f91523fea25e16989d66be30",
+    "OPC.PI": "9c7ab8806dc9b5c11477fc53118799582e6f0832ea63e5440d8943171be3eba2",
+    "TS1.PI": "129b2d9dbad7060e54d3e3dfc3e7e05b6f2d1337099f7800f6752a297189a72b",
+    "TS2.PI": "911fab6ca0ef4abe357f5ac035fdff09c931c6ce3620526b45a637bf99c4f17d",
+    "TS3.PI": "83d747180cdbc7711f23295df6d9ff7071c98f44961075ced65abdb0c3eaa215",
+    "TSELECT.PI": "3e935b53d10ac427583fe5bdc61bf29f5ec3440b87fa8fee9cd933c8ab47ce43"
+  },
+  "trace_sha256": "e87579f0bb2546274a6967a85a37b166daf768fd9cd3cff40cfc4969b100d4a2",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th04/port64/pi_image.cpp": "5eb1cb1a9398c4cffa67b9b72a75b1bfca26ea67d4906ae6dec23fedf0cfd36e",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/pi_image.hpp": "e2d74a58326c1041449fe39ee703dfd8e20e51d1aa88d497c0e71db68a1e4d47",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_pc98_pi.py": "18f6a2cee8b55420d1c543e4ddffc52e3927a161db10cd4893172bb15094c3ed",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_pc98_pi.lua": "d9807b59f9571e3eb9d7f9d5257a0d76745a5df786dca3a67505c220de7bc131",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/pi.lua": "6f1d702017cb341a37d17a14bbf6635a8020ca4d448ae64d0212ecc51b2827a7"
+  },
+  "scope": "实际包内TH02所有Pi图像，对照固定上游port64/pi_image.cpp的尺寸、48字节调色板及全部压缩像素字节。包括上下/斜向/交替复制、MTF颜色上下文与字面段；不代表实际VRAM显示、音频或原生完整MAIN。"
+}

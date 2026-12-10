@@ -1,0 +1,12 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "commands": 144,
+  "bytes_compared": 124272,
+  "byte_exact": true,
+  "scope": "真实41DCB0/四类构造/参数读取/原点及18条变换复制；702/703/711/713四种布局、首尾槽、原点开关、角度归一化和变量参数。仅431760分配器捕获记录，不含激光生命周期/判定/绘制；变换string word使用同一明确夹具，运行时字符串另独立复制。",
+  "code_sha256": {
+    "laser_packets.lua": "6b49631bdf6e98bced4139d8e5e71aee4ca187b38a7bf8fd0ecda158b78ac24c",
+    "emitters.lua": "70384456ae1a14059a942a78cdf1ab530871b922d7cddc2ef694f9234357e235"
+  }
+}

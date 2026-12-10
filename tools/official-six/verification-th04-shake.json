@@ -1,0 +1,16 @@
+{
+  "upstream_commit": "8468c6ff9d80b2d4b9afe419c05900f412f10c93",
+  "cases": 3262,
+  "pixel_cases": 72,
+  "pixel_comparisons": 18432000,
+  "trace_sha256": "b1cc67af2a652fb5255b7d67474dd5994a7622d20b6d622cc88e4576109da5e8",
+  "scope": "CPU全部上游状态向量及72组索引/RGBA完整像素来源不变量，覆盖先横后纵、滚动和空出边缘保留；非实际EGC/Metal设备。",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th04/port64/playfield_shake_checks.cpp": "eda2c06ff9c06e472e74e79497f84ad4401dca93f2595606dc0a4082ae03e19a",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/playfield_shake.cpp": "e79e46201367f4bf2016a7c6bc31bd87d97bbd6d992ccd865528792f5791ff7a",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/verify_playfield_shake.py": "69bbb4c1e3cbda5afb2e04fcc561898b764d3bba3511074d7831764ad2e4713b",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_shake.lua": "21a2a03b73e36e8602415c3db31760d6a2c2614bc9725f145c5ba536145bf9b0",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_shake.lua": "39ddbde6fd4278d736d654ecd402cd95b8ec521d68158f65d43a18f0146ac4be",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_shake.py": "4b0140606dd5b89320eccfaf23963a248a02271a1681ceed6c1ec0601ae565db"
+  }
+}

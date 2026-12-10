@@ -1,0 +1,80 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "cases": [
+    {
+      "stage": 0,
+      "frames": 8701,
+      "stop_frame": 8636,
+      "map_sha256": "e3d643efe6ac850cace85fdae1eee0e2b74dc5dd4d572ba187559e79ab11b9b9",
+      "std_sha256": "c81a705bd4b54c92fbf2c1dccf2652b90d7383364422fd81a0fe64c5397d3729"
+    },
+    {
+      "stage": 1,
+      "frames": 6785,
+      "stop_frame": 6720,
+      "map_sha256": "c590979c287ba2adcdd18ab252ec3975549dd8e20b179341b63f467914bc3b81",
+      "std_sha256": "3748a9abeca1c984563b524af5cd61070c6cc587fe19d485272d44f193783372"
+    },
+    {
+      "stage": 2,
+      "frames": 9660,
+      "stop_frame": 9595,
+      "map_sha256": "9f3c6d552eb1851135ea6300c515afce876bb1b2f94f80ab4ffd550871263381",
+      "std_sha256": "9db5e3ca9770b6caaab998083ece7fa4d44438b6cb21d27cc246961e90be26d5"
+    },
+    {
+      "stage": 3,
+      "frames": 11899,
+      "stop_frame": 11834,
+      "map_sha256": "26151a1f3eaf0a85e7ad56c49aa0f409e4dfc657877d9e3c52e21b52de8fa6c1",
+      "std_sha256": "8baec960a37cd284aed510b56447f82d19fa1240a04928dbb0e0f25c6d7111b9"
+    },
+    {
+      "stage": 4,
+      "frames": 8381,
+      "stop_frame": 8316,
+      "map_sha256": "04b4a059a193b237c7ab9f694fe56ec9946ae11558875a8fc1fa7a11be2f6872",
+      "std_sha256": "99491d7832cb8a180267fc8576857cb613a22ff672345b1b0e4ccb7c21379dd3"
+    },
+    {
+      "stage": 5,
+      "frames": 2304,
+      "stop_frame": 2239,
+      "map_sha256": "04b4a059a193b237c7ab9f694fe56ec9946ae11558875a8fc1fa7a11be2f6872",
+      "std_sha256": "c2abde1ccceb53956bd8036733894aae79efce36f4cbd7c8629d853911f633b0"
+    },
+    {
+      "stage": 6,
+      "frames": 12219,
+      "stop_frame": 12154,
+      "map_sha256": "a287d0e56b02aaf41e72f1cb9268806a904feb94e7ca235ba73d7220a25cb498",
+      "std_sha256": "c37026e2001f4df58b51b7f5512d6b580834225d56781c172d00b7a4d67d1225"
+    }
+  ],
+  "frames": 59949,
+  "compared_bytes": 97394786,
+  "services": {
+    "open": 14,
+    "read": 28,
+    "close": 14,
+    "allocate": 14,
+    "free": 14
+  },
+  "trace_sha256": "83c1bc81d678e78541864ac8336e482ec0165b9249157f7166248d005ec1d495",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_background.py": "6510835949c76f67bc26c0a00110a5113464d55bf7753dabd0a2d95d36bc5167",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_background.lua": "c71dc98bcb3518d448bab488b96ef2b7e1c475431060fca9bb48f9b8f8430d74",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th02_original_machine.py": "d55bf4e71c156e3edef66e7dbcc2a8910c09288c86e3fd70e59f033e10195d9e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_background.lua": "644d25c7558ce25d767b80ae9771ef6bf2858913add5256a4f160a4d61322fc6",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_stage.lua": "74d4796a7ebaa6ac3b651e17ae4f97b4f2b8db9f636eab031c80cccf87fd64bf",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/formats/map_load.cpp": "ef35a9dea2ca6a2dd578fe4656528955fe1a6643036d2f2a6ae890cfaef78f72",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/scroll/driver.cpp": "854a0b1eade001dc5f69f0a36edde4642059080a2d891d59451fa4875539a19d",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/scroll/ring_update.cpp": "7e5bb8561c74a12457870d550ca1780ef44637be85edf33da686f0544f58109d",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/scroll/ring_set.cpp": "6439abf7b215067f0f829039029ecd76ddffce79b3c360fd506190ff8497976f",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/tile/fill_initial.asm": "a012c7297b674e007fce207de199a10b1b084bda92951aefdcca1372401e0d49"
+  },
+  "scope": "实际MAIN MAP/STD装载、25×32 WORD预填充、地图写入、完整scroll_driver与ring_update，七关至速度零后64帧。保留未更新8列、原预乘地图ID、初始速度计数字节、两页滚动来源和六面关闭显示但继续原内部滚动；逐帧比较全缓存/状态与有序滚动/EGC条带请求。DOS/内存分配及硬件绘制为明确服务边界，不代表TH05原生关卡画面。"
+}

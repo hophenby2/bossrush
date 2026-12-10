@@ -76,14 +76,22 @@ R.defaultFilters=poolSource.defaults
 R.copyFilters=poolSource.copy
 R.buildPool=poolSource.build
 function R.savedFilters(variant)
+    local function upgraded(saved)
+        local options=R.copyFilters(saved,variant)
+        if not saved or not saved.stages then return R.defaultFilters(variant)end
+        for _,code in ipairs({'TH44','TH45','TH46','TH47','TH48','TH49'})do
+            if saved.stages[code]==nil then options.stages[code]=true end
+        end
+        return options
+    end
     if variant=='staged' or variant=='affixed' then
         local key=variant=='affixed' and 'rogue_affixed' or 'rogue2'
-        local options=R.copyFilters(scoredata[key..'_filters'],variant)
+        local options=upgraded(scoredata[key..'_filters'])
         -- 过去固定包含耐久卡，保存的true不是用户勾选过的新选项。
         if not scoredata[key..'_survival_configured'] then options.cards.survival=false end
         return options
     end
-    return R.copyFilters(scoredata.rogue10_filters)
+    return upgraded(scoredata.rogue10_filters)
 end
 -- 单人无限模式只需一个候选；双 Boss 与接续模式校验完整十战所需卡数。
 function R.poolStatus(filters,width,variant)

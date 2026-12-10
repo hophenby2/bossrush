@@ -1,0 +1,14 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 192,
+  "frames": 15360,
+  "max_absolute_error": 0,
+  "scope": "完整472030、发布版22/30/31和原始41DCB0的902空分支、91/92八槽中的首尾槽/重启/32曲线/当前局部帧写回/阻塞帧、独立ECL时钟与全局倍率、93随机环和RNG；仅900对象阻塞由明确返回值边界提供，不含完整关卡/自机/绘制。",
+  "code_sha256": {
+    "mod/GAME/original/modern_vm.lua": "d3f0cf3e98b9330b1251c981c753fddb6f38bdec4272c935f581589fba46fa68",
+    "mod/GAME/original/16/interpolation.lua": "4df5b083c8c2736ca5787fde1c0f87be4e08b794cf8fdc81fd129016ebccdc58",
+    "mod/GAME/original/16/timer.lua": "d90f455f0aa652bfd3a49ca399515766a82d6fc769799fb21f59cc780c42893b",
+    "mod/GAME/original/16/actor.lua": "e07283373f2d57d0b3478a1bb5d954e515af2a417b66dcfa03c9498c1ff59108"
+  }
+}

@@ -10,7 +10,7 @@ DREAMER_BACKGROUNDS = {
     'Stage8Back1.png', 'Stage8Back2.png',
 }
 DREAMER_SYSTEM = {'ConfigNumber.png', 'Num_s.png', 'TextBox.png', 'TextIcon.png', 'WhiteBack.png'}
-RUNTIME_SUFFIXES={'.lua','.png','.wav','.flac','.ogg','.ttf','.otf','.fnt','.psi','.hlsl','.frag'}
+RUNTIME_SUFFIXES={'.lua','.png','.wav','.flac','.ogg','.ttf','.otf','.fnt','.psi','.hlsl','.vert','.frag'}
 DIAGNOSTIC_SCRIPTS={
     'atlas_usage_trace.lua','background_probe.lua','boss_visual_probe.lua','collision_check.lua',
     'content_check.lua','drops_check.lua','fog_check.lua','graphics_check.lua','image_probe.lua',

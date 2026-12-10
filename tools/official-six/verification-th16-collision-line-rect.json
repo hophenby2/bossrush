@@ -1,0 +1,8 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 2048,
+  "max_absolute_error": 0,
+  "scope": "完整404600/403EC0，无外部桩；零/垂直/倾斜直线、零尺寸/旋转矩形、失败输出及近远点顺序；保留用直线角门控矩形旋转的原作行为。不含激光命中回调或原生画面。",
+  "code_sha256": "ed613e3999413e8f39dfebf6e83af89eb2fe5ed4df31e66035c24a58b1f3c4d7"
+}

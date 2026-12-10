@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "cases": 1472,
+  "frames": 196449,
+  "compared_bytes": 16759701,
+  "math": {
+    "angles": 8313,
+    "divide_faults": 6,
+    "vectors": 2816,
+    "random_reads": 131072,
+    "compared_bytes": 553074,
+    "trace_sha256": "2c2a2144c23640fe007eddd03579e01e0563de1a6c810bde1b871dd6262b60be"
+  },
+  "trace_sha256": "b16c06bac9ba4827ca39f0c38a55beafdf7ce99b710fde9dd5c3413da4f5ce99",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_vm.py": "8c50a9a0404021e04a8bde5d466296580287fa7480551c1ddb17baaac46dc9fc",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_vm.lua": "a5e328b5376d6ab35248b08641ac947517a246dc2b9316c793958a96fef52144",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th02_original_machine.py": "d55bf4e71c156e3edef66e7dbcc2a8910c09288c86e3fd70e59f033e10195d9e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_vm.lua": "3348c40316e2bd33934607ce6f3c4acad95ed006e7eceb692b22563e0a22ab3f",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_math.lua": "3c65f7ce28d5f94adcf9f68100b28ca085c22f7824a3a9624cbd3c32339415d9",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/2/motion_tables.lua": "a9436bd48eaa422861e19113966746c58c26f64f42a0225ec2ab77e6948ab64b",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/enemy/script.asm": "8c25cf75f2a2ac929e0af60839d80fb9a58c8142a976b84cd7693a20b160f65d",
+    "/Users/happyelements/origin/touhou-sources/th05/probes/units/enemy_vm_bindings.asm": "068af9a562b67cff5e8e08ef07db7141936bfe231530f5ec308e16ee741958fe"
+  },
+  "scope": "实际日文MAIN敌机VM59项分派，完整64字节实体、共享模板、游标、移除返回值及有序音效/三槽发射。覆盖每项8组定向输入及七关全部脚本×五难度×两出生位置，每条实际脚本至多600帧。原运动/矢量/IATAN2/随机环直接执行；难度调节为显式空服务，发弹/音频仅记录请求。数学另对照原MAIN含除法异常及完整三角/反正切表。不代表TH05完整游戏或原生验收。"
+}

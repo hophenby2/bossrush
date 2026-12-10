@@ -1,0 +1,113 @@
+{
+  "passed": true,
+  "upstream_commit": "b54e333d5f9594928fceaf7150483399f9c8a0b0",
+  "records": 1210280,
+  "series": 40,
+  "phases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "attacks": [
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      7,
+      0
+    ],
+    [
+      7,
+      1
+    ],
+    [
+      7,
+      2
+    ],
+    [
+      7,
+      3
+    ],
+    [
+      7,
+      4
+    ],
+    [
+      7,
+      5
+    ],
+    [
+      7,
+      6
+    ],
+    [
+      7,
+      7
+    ],
+    [
+      9,
+      0
+    ],
+    [
+      9,
+      1
+    ],
+    [
+      9,
+      2
+    ]
+  ],
+  "finished_series": 40,
+  "trace_sha256": "6b9b6742b1e3337d4eefcb549f4b28126be867e994c8f4e8b58d14ec23f33f8b",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/boss/mima.cpp": "5e77f09db0d93aa42e715c2b075f5e475b9b0f522b4e119c51e79fac04742413",
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/boss/b5_.cpp": "ac7d6e47442d1e2546e189c9690d463bdd3c0c7b6921f58e7c0cc2cdedd0eb9e",
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/boss/marisa.cpp": "1a7f4b3aa17acc3ca96469ff27ac90cd9dc851b81557286c31995f57eb4d99a6",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_mima.py": "fe2bbc9534853931a38a4c2dd16db8842a2247322f3ed7a6a5c7965b317e991c",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_mima.lua": "297d1dd241ec102f1b7b8f096ad7c48640e1d3a2554e5a7328c2797a5dcf67a9",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_mima.lua": "8e2b39be1108fa23b6a3c7683b74fc47b8d2ade808d760d4a06c1559b6cc7516",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_marisa.lua": "efe10b76add4ce3763d714777d3ca11c287c7d7a7741a5b2400764f95833709f"
+  },
+  "scope": "完整原mima.cpp/b5_.cpp与原魔理沙共用入场辅助；五难度×效果开关×续关0/1×两种伤害输入。背景256组/序列独立核对，连续战斗仅调用原球失效和双页同步、不逐帧绘制背景丝带；全部原控制/球池/调色板、正常/续关结尾和记录/skill请求。闪光掩码像素、命中、声音/等待/对话/MAINE结束交接为边界，不代表原生完整MAIN。"
+}

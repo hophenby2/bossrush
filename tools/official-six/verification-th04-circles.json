@@ -1,0 +1,14 @@
+{
+  "upstream_commit": "8468c6ff9d80b2d4b9afe419c05900f412f10c93",
+  "cases": 1600,
+  "state_vectors": 1200,
+  "raster_vectors": 400,
+  "scope": "CPU圆环完整池与有序像素FNV；包含有符号WORD溢出、负数IDIV、裁剪边界，非原生渲染。",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th04/port64/circles.cpp": "49a5d46310781785d456c36cb1f01ec6b2d08716df4a1b78e2fbe20a144cda7b",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/circles.hpp": "659f6f9a04a0e7991fb01cec3301ca6b9d4437cea75c60bef3bae6294dda33c9",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_circles.lua": "062d594607c4ae221c91eec68736e0e0c2d2fdb955b27cf4e84405fdc0da7ef8",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_circles.lua": "6786ed83eeea0ee77f3a8e85ec513947d1e3a4d043bd7191029c0afbceee032f",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_circles.py": "c2103d3cb0b4b4ad145a9c0517bf53c2f3b5c4b7642a20fce748f0b7be1836ab"
+  }
+}

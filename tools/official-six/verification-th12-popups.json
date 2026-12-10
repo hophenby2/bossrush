@@ -1,0 +1,7 @@
+{
+  "exe_sha256": "d8d644d2e64957a3031b1a1399d0502e1ddaa5252d2c4e492770ad6717827628",
+  "cases": 480,
+  "max_absolute_error": 4.218634330754867e-10,
+  "runtime_sha256": "06d5c8e5832b1488cce5661334c254a41010ddbbf02a662b747d71a8c780ff04",
+  "scope": "原始发布/更新/绘制三函数，负值/零/多位分数、0至61次更新、三倍率、距离透明度和52/56变色字形；BuildQuad/DrawAnimationVm为调用捕获边界，零帧的Inf/NaN位置也逐项比较，不覆盖GPU栅格化或整游戏验收。"
+}

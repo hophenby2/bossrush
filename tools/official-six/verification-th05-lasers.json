@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "series": 8,
+  "frames": 16384,
+  "compared_bytes": 13005244,
+  "trace_sha256": "dda8ba040008f5e74fe0bb1affc77ba2d6778c9ff37cc6eb22f1ac17dc8296c9",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_lasers.py": "c6f631d99ba8d6d8e49a1bc1a8334c4269298a6abdb0228b85b8b348e38d7e52",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_lasers.lua": "18ea71c32144815184251f969f3a183369490234619676aaf0d265f9848a4179",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_vm.py": "e8d9155f663180ec09ad67a5972aee09aed1c4d4cf4c89501cc378f8b9931666",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th02_original_machine.py": "d55bf4e71c156e3edef66e7dbcc2a8910c09288c86e3fd70e59f033e10195d9e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_lasers.lua": "1bf108a05814d723967e5cf34d7e781c3ad8715b85ba5404536ab954a5c060e8",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_bullets.lua": "e8818983cefd9b4e966d2c3d2b0b751b4038c6408b569ffbf6bf8da782d7b5f9",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_math.lua": "323ffb3f074fbf845caef6ddafc334edfd1cbc74a27e8751720f057be42293c5",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/bullet/laser_control.cpp": "445ddd9dd24c3d6608ec63e84da6834457c5c5c412716fa8429a21f851306e1f",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/bullet/laser_update.cpp": "84bcf12fef20c2b624322df0866c4ba173d53446ff74f93db248d755d988421e",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/bullet/laser_render_hit.asm": "c8ed2e270dc33a0e544d2c31968c498f50c5a96285e21cd2011366d0f329cb5a"
+  },
+  "scope": "实际原MAIN激光生成、固定/手动生长/停止、更新和原离散命中函数；完整32×24字节池、模板及命中/音效请求。覆盖BYTE宽度有符号收缩、WORD年龄与距离、清弹只衰减shootout、先增长后生效、原12像素方框按16像素步进命中。原矢量、速度修正直接执行，音频为明确服务；未含激光多边形绘制或原生游戏验收。"
+}

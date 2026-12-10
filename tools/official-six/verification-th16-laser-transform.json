@@ -1,0 +1,11 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 72,
+  "bytes": 62784,
+  "scope": "完整413860派生直线/无限激光，当前/瞄准/指定角与速度、两记录游标、EX整块复制及全部参数字节；执行原构造器，堆分配和两类initialize为显式边界，不含创建后生命周期、取消派生弹分支和像素。",
+  "code_sha256": {
+    "bullets.lua": "d836ab6536054a08346f61114e4218d6d28fdc1e920254ac5913c6c439cb95b7",
+    "laser_packets.lua": "8137baba552d0cb612b5561274e8dddc5767c94714de9251d2738514922fed91"
+  }
+}

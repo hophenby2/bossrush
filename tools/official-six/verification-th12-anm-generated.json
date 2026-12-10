@@ -1,0 +1,8 @@
+{
+  "frames": 360,
+  "vertices": 11880,
+  "max_absolute_error": 0,
+  "source_sha256": "620e01e590bdf0e86d2ea09f1a73dc361a3f3fab56f9b1433b9e2be35eed72ef",
+  "runtime_sha256": "60eab84db7430b057b3396dfb487fb1ecbf21f6d879e70d80d7693e4d9fdf921",
+  "scope": "原始生成/更新循环、随机状态/计数、半径、UV；极坐标使用宿主double三角函数，不宣称x87逐位一致，也不代表原生画面验收"
+}

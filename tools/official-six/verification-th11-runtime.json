@@ -1,0 +1,907 @@
+{
+  "diagnostic": true,
+  "scope": "TH11七面原始Boss完整击破、四面两段中Boss、六机体灵击；实际自机/激光/STD/ANM及返回标题清场；外部道具、HUD和部分舞台效果仍仅记录事件，不是六作完整验收",
+  "cases": [
+    {
+      "stage": 1,
+      "entry": "Boss",
+      "mode": "timeout",
+      "machine": 0,
+      "bomb_at": 180,
+      "source_fingerprint": "771ce7a18fdaf5e60d09b6f654b7cb13d42e8030266c48ff3e8868a205ca4a58",
+      "frames": 8944,
+      "renders": 559,
+      "background_renders": 559,
+      "emitted": 19808,
+      "max_bullets": 1392,
+      "phases": [
+        {
+          "start": 60,
+          "program": "Boss1",
+          "renders": 131,
+          "reason": "timeout",
+          "finish": 2160
+        },
+        {
+          "start": 2161,
+          "program": "BossCard1",
+          "renders": 131,
+          "reason": "timeout",
+          "finish": 4261
+        },
+        {
+          "start": 4262,
+          "program": "Boss2",
+          "renders": 131,
+          "reason": "timeout",
+          "finish": 6361
+        },
+        {
+          "start": 6362,
+          "program": "BossCard2",
+          "renders": 150,
+          "reason": "timeout",
+          "finish": 8762
+        }
+      ],
+      "remaining": 0,
+      "window": {
+        "visible": false,
+        "activation_policy": 2,
+        "focused": false
+      },
+      "special_ended": 1
+    },
+    {
+      "stage": 1,
+      "entry": "Boss",
+      "mode": "timeout",
+      "machine": 1,
+      "bomb_at": 180,
+      "source_fingerprint": "771ce7a18fdaf5e60d09b6f654b7cb13d42e8030266c48ff3e8868a205ca4a58",
+      "frames": 8944,
+      "renders": 559,
+      "background_renders": 559,
+      "emitted": 19808,
+      "max_bullets": 1391,
+      "phases": [
+        {
+          "start": 60,
+          "reason": "timeout",
+          "finish": 2160,
+          "renders": 131,
+          "program": "Boss1"
+        },
+        {
+          "start": 2161,
+          "reason": "timeout",
+          "finish": 4261,
+          "renders": 131,
+          "program": "BossCard1"
+        },
+        {
+          "start": 4262,
+          "reason": "timeout",
+          "finish": 6361,
+          "renders": 132,
+          "program": "Boss2"
+        },
+        {
+          "start": 6362,
+          "reason": "timeout",
+          "finish": 8762,
+          "renders": 150,
+          "program": "BossCard2"
+        }
+      ],
+      "remaining": 0,
+      "window": {
+        "focused": false,
+        "visible": false,
+        "activation_policy": 2
+      },
+      "special_ended": 1
+    },
+    {
+      "stage": 1,
+      "entry": "Boss",
+      "mode": "timeout",
+      "machine": 2,
+      "bomb_at": 180,
+      "source_fingerprint": "771ce7a18fdaf5e60d09b6f654b7cb13d42e8030266c48ff3e8868a205ca4a58",
+      "frames": 8944,
+      "renders": 559,
+      "background_renders": 559,
+      "emitted": 19808,
+      "max_bullets": 1388,
+      "phases": [
+        {
+          "start": 60,
+          "finish": 2160,
+          "program": "Boss1",
+          "renders": 131,
+          "reason": "timeout"
+        },
+        {
+          "start": 2161,
+          "finish": 4261,
+          "program": "BossCard1",
+          "renders": 132,
+          "reason": "timeout"
+        },
+        {
+          "start": 4262,
+          "finish": 6361,
+          "program": "Boss2",
+          "renders": 131,
+          "reason": "timeout"
+        },
+        {
+          "start": 6362,
+          "finish": 8762,
+          "program": "BossCard2",
+          "renders": 150,
+          "reason": "timeout"
+        }
+      ],
+      "remaining": 0,
+      "window": {
+        "visible": false,
+        "activation_policy": 2,
+        "focused": false
+      },
+      "special_ended": 1
+    },
+    {
+      "stage": 1,
+      "entry": "Boss",
+      "mode": "timeout",
+      "machine": 3,
+      "bomb_at": 180,
+      "source_fingerprint": "771ce7a18fdaf5e60d09b6f654b7cb13d42e8030266c48ff3e8868a205ca4a58",
+      "frames": 8944,
+      "renders": 559,
+      "background_renders": 559,
+      "emitted": 19808,
+      "max_bullets": 1391,
+      "phases": [
+        {
+          "reason": "timeout",
+          "finish": 2160,
+          "start": 60,
+          "program": "Boss1",
+          "renders": 131
+        },
+        {
+          "reason": "timeout",
+          "finish": 4261,
+          "start": 2161,
+          "program": "BossCard1",
+          "renders": 131
+        },
+        {
+          "reason": "timeout",
+          "finish": 6361,
+          "start": 4262,
+          "program": "Boss2",
+          "renders": 132
+        },
+        {
+          "reason": "timeout",
+          "finish": 8762,
+          "start": 6362,
+          "program": "BossCard2",
+          "renders": 150
+        }
+      ],
+      "remaining": 0,
+      "window": {
+        "focused": false,
+        "visible": false,
+        "activation_policy": 2
+      },
+      "special_ended": 1
+    },
+    {
+      "stage": 1,
+      "entry": "Boss",
+      "mode": "timeout",
+      "machine": 4,
+      "bomb_at": 180,
+      "source_fingerprint": "771ce7a18fdaf5e60d09b6f654b7cb13d42e8030266c48ff3e8868a205ca4a58",
+      "frames": 8944,
+      "renders": 559,
+      "background_renders": 559,
+      "emitted": 19808,
+      "max_bullets": 1392,
+      "phases": [
+        {
+          "renders": 131,
+          "finish": 2160,
+          "start": 60,
+          "reason": "timeout",
+          "program": "Boss1"
+        },
+        {
+          "renders": 131,
+          "finish": 4261,
+          "start": 2161,
+          "reason": "timeout",
+          "program": "BossCard1"
+        },
+        {
+          "renders": 132,
+          "finish": 6361,
+          "start": 4262,
+          "reason": "timeout",
+          "program": "Boss2"
+        },
+        {
+          "renders": 150,
+          "finish": 8762,
+          "start": 6362,
+          "reason": "timeout",
+          "program": "BossCard2"
+        }
+      ],
+      "remaining": 0,
+      "window": {
+        "visible": false,
+        "focused": false,
+        "activation_policy": 2
+      },
+      "special_ended": 1
+    },
+    {
+      "stage": 1,
+      "entry": "Boss",
+      "mode": "timeout",
+      "machine": 5,
+      "bomb_at": 180,
+      "source_fingerprint": "771ce7a18fdaf5e60d09b6f654b7cb13d42e8030266c48ff3e8868a205ca4a58",
+      "frames": 8944,
+      "renders": 559,
+      "background_renders": 559,
+      "emitted": 19808,
+      "max_bullets": 1392,
+      "phases": [
+        {
+          "program": "Boss1",
+          "renders": 131,
+          "reason": "timeout",
+          "finish": 2160,
+          "start": 60
+        },
+        {
+          "program": "BossCard1",
+          "renders": 131,
+          "reason": "timeout",
+          "finish": 4261,
+          "start": 2161
+        },
+        {
+          "program": "Boss2",
+          "renders": 131,
+          "reason": "timeout",
+          "finish": 6361,
+          "start": 4262
+        },
+        {
+          "program": "BossCard2",
+          "renders": 150,
+          "reason": "timeout",
+          "finish": 8762,
+          "start": 6362
+        }
+      ],
+      "remaining": 0,
+      "window": {
+        "visible": false,
+        "activation_policy": 2,
+        "focused": false
+      },
+      "special_ended": 1
+    },
+    {
+      "stage": 1,
+      "entry": "Boss",
+      "mode": "defeat",
+      "machine": 1,
+      "bomb_at": null,
+      "source_fingerprint": "771ce7a18fdaf5e60d09b6f654b7cb13d42e8030266c48ff3e8868a205ca4a58",
+      "frames": 3272,
+      "renders": 204,
+      "background_renders": 204,
+      "emitted": 7116,
+      "max_bullets": 1380,
+      "phases": [
+        {
+          "reason": "defeat",
+          "finish": 648,
+          "start": 60,
+          "program": "Boss1",
+          "renders": 36
+        },
+        {
+          "reason": "defeat",
+          "finish": 1478,
+          "start": 648,
+          "program": "BossCard1",
+          "renders": 52
+        },
+        {
+          "reason": "defeat",
+          "finish": 2130,
+          "start": 1478,
+          "program": "Boss2",
+          "renders": 41
+        },
+        {
+          "reason": "defeat",
+          "finish": 3091,
+          "start": 2130,
+          "program": "BossCard2",
+          "renders": 60
+        }
+      ],
+      "remaining": 0,
+      "window": {
+        "visible": false,
+        "activation_policy": 2,
+        "focused": false
+      },
+      "special_ended": 0
+    },
+    {
+      "stage": 2,
+      "entry": "Boss",
+      "mode": "defeat",
+      "machine": 1,
+      "bomb_at": null,
+      "source_fingerprint": "771ce7a18fdaf5e60d09b6f654b7cb13d42e8030266c48ff3e8868a205ca4a58",
+      "frames": 4263,
+      "renders": 267,
+      "background_renders": 267,
+      "emitted": 16776,
+      "max_bullets": 1653,
+      "phases": [
+        {
+          "start": 60,
+          "finish": 639,
+          "program": "Boss1",
+          "renders": 36,
+          "reason": "defeat"
+        },
+        {
+          "start": 639,
+          "finish": 1454,
+          "program": "BossCard1",
+          "renders": 51,
+          "reason": "defeat"
+        },
+        {
+          "start": 1454,
+          "finish": 2161,
+          "program": "Boss2",
+          "renders": 45,
+          "reason": "defeat"
+        },
+        {
+          "start": 2161,
+          "finish": 3165,
+          "program": "BossCard2",
+          "renders": 62,
+          "reason": "defeat"
+        },
+        {
+          "start": 3165,
+          "finish": 4082,
+          "program": "BossCard3",
+          "renders": 58,
+          "reason": "defeat"
+        }
+      ],
+      "remaining": 0,
+      "window": {
+        "focused": false,
+        "visible": false,
+        "activation_policy": 2
+      },
+      "special_ended": 0
+    },
+    {
+      "stage": 3,
+      "entry": "Boss",
+      "mode": "defeat",
+      "machine": 1,
+      "bomb_at": null,
+      "source_fingerprint": "771ce7a18fdaf5e60d09b6f654b7cb13d42e8030266c48ff3e8868a205ca4a58",
+      "frames": 6291,
+      "renders": 393,
+      "background_renders": 393,
+      "emitted": 12193,
+      "max_bullets": 1539,
+      "phases": [
+        {
+          "program": "Boss1",
+          "renders": 58,
+          "reason": "defeat",
+          "start": 60,
+          "finish": 976
+        },
+        {
+          "program": "BossCard1",
+          "renders": 66,
+          "reason": "defeat",
+          "start": 976,
+          "finish": 2040
+        },
+        {
+          "program": "Boss2",
+          "renders": 70,
+          "reason": "defeat",
+          "start": 2040,
+          "finish": 3156
+        },
+        {
+          "program": "BossCard2",
+          "renders": 62,
+          "reason": "defeat",
+          "start": 3156,
+          "finish": 4141
+        },
+        {
+          "program": "Boss3",
+          "renders": 35,
+          "reason": "defeat",
+          "start": 4141,
+          "finish": 4714
+        },
+        {
+          "program": "BossCard3",
+          "renders": 88,
+          "reason": "defeat",
+          "start": 4714,
+          "finish": 6110
+        }
+      ],
+      "remaining": 0,
+      "window": {
+        "focused": false,
+        "activation_policy": 2,
+        "visible": false
+      },
+      "special_ended": 0
+    },
+    {
+      "stage": 4,
+      "entry": "Boss",
+      "mode": "defeat",
+      "machine": 1,
+      "bomb_at": null,
+      "source_fingerprint": "771ce7a18fdaf5e60d09b6f654b7cb13d42e8030266c48ff3e8868a205ca4a58",
+      "frames": 6208,
+      "renders": 388,
+      "background_renders": 388,
+      "emitted": 14472,
+      "max_bullets": 957,
+      "phases": [
+        {
+          "finish": 595,
+          "start": 60,
+          "program": "Boss1",
+          "renders": 34,
+          "reason": "defeat"
+        },
+        {
+          "finish": 1592,
+          "start": 595,
+          "program": "BossCard1",
+          "renders": 62,
+          "reason": "defeat"
+        },
+        {
+          "finish": 2298,
+          "start": 1592,
+          "program": "Boss2",
+          "renders": 44,
+          "reason": "defeat"
+        },
+        {
+          "finish": 3220,
+          "start": 2298,
+          "program": "BossCard2_00B",
+          "renders": 58,
+          "reason": "defeat"
+        },
+        {
+          "finish": 4610,
+          "start": 3220,
+          "program": "BossCard3_00B",
+          "renders": 87,
+          "reason": "defeat"
+        },
+        {
+          "finish": 6027,
+          "start": 4610,
+          "program": "BossCard4_00B",
+          "renders": 88,
+          "reason": "defeat"
+        }
+      ],
+      "remaining": 0,
+      "window": {
+        "focused": false,
+        "visible": false,
+        "activation_policy": 2
+      },
+      "special_ended": 0
+    },
+    {
+      "stage": 5,
+      "entry": "Boss",
+      "mode": "defeat",
+      "machine": 1,
+      "bomb_at": null,
+      "source_fingerprint": "771ce7a18fdaf5e60d09b6f654b7cb13d42e8030266c48ff3e8868a205ca4a58",
+      "frames": 8925,
+      "renders": 558,
+      "background_renders": 558,
+      "emitted": 21498,
+      "max_bullets": 1142,
+      "phases": [
+        {
+          "program": "Boss1",
+          "renders": 55,
+          "reason": "defeat",
+          "start": 61,
+          "finish": 942
+        },
+        {
+          "program": "BossCard1",
+          "renders": 83,
+          "reason": "defeat",
+          "start": 942,
+          "finish": 2264
+        },
+        {
+          "program": "Boss2",
+          "renders": 40,
+          "reason": "defeat",
+          "start": 2264,
+          "finish": 2902
+        },
+        {
+          "program": "BossCard2",
+          "renders": 127,
+          "reason": "defeat",
+          "start": 2902,
+          "finish": 4935
+        },
+        {
+          "program": "Boss3",
+          "renders": 54,
+          "reason": "defeat",
+          "start": 4935,
+          "finish": 5803
+        },
+        {
+          "program": "BossCard3",
+          "renders": 77,
+          "reason": "defeat",
+          "start": 5803,
+          "finish": 7027
+        },
+        {
+          "program": "BossCard4",
+          "renders": 107,
+          "reason": "defeat",
+          "start": 7027,
+          "finish": 8744
+        }
+      ],
+      "remaining": 0,
+      "window": {
+        "visible": false,
+        "focused": false,
+        "activation_policy": 2
+      },
+      "special_ended": 0
+    },
+    {
+      "stage": 6,
+      "entry": "Boss",
+      "mode": "defeat",
+      "machine": 1,
+      "bomb_at": null,
+      "source_fingerprint": "771ce7a18fdaf5e60d09b6f654b7cb13d42e8030266c48ff3e8868a205ca4a58",
+      "frames": 16149,
+      "renders": 1009,
+      "background_renders": 1009,
+      "emitted": 42518,
+      "max_bullets": 1878,
+      "phases": [
+        {
+          "reason": "defeat",
+          "start": 60,
+          "program": "Boss1",
+          "renders": 51,
+          "finish": 876
+        },
+        {
+          "reason": "defeat",
+          "start": 876,
+          "program": "BossCard1",
+          "renders": 96,
+          "finish": 2422
+        },
+        {
+          "reason": "defeat",
+          "start": 2422,
+          "program": "Boss2",
+          "renders": 90,
+          "finish": 3867
+        },
+        {
+          "reason": "defeat",
+          "start": 3867,
+          "program": "BossCard2",
+          "renders": 82,
+          "finish": 5178
+        },
+        {
+          "reason": "defeat",
+          "start": 5178,
+          "program": "Boss3",
+          "renders": 55,
+          "finish": 6049
+        },
+        {
+          "reason": "defeat",
+          "start": 6049,
+          "program": "BossCard3",
+          "renders": 101,
+          "finish": 7662
+        },
+        {
+          "reason": "defeat",
+          "start": 7662,
+          "program": "Boss4",
+          "renders": 104,
+          "finish": 9339
+        },
+        {
+          "reason": "defeat",
+          "start": 9339,
+          "program": "BossCard4",
+          "renders": 130,
+          "finish": 11407
+        },
+        {
+          "reason": "defeat",
+          "start": 11407,
+          "program": "BossCard5",
+          "renders": 271,
+          "finish": 15750
+        }
+      ],
+      "remaining": 0,
+      "window": {
+        "visible": false,
+        "activation_policy": 2,
+        "focused": false
+      },
+      "special_ended": 0
+    },
+    {
+      "stage": 7,
+      "entry": "Boss",
+      "mode": "defeat",
+      "machine": 1,
+      "bomb_at": null,
+      "source_fingerprint": "771ce7a18fdaf5e60d09b6f654b7cb13d42e8030266c48ff3e8868a205ca4a58",
+      "frames": 31362,
+      "renders": 1960,
+      "background_renders": 1960,
+      "emitted": 44803,
+      "max_bullets": 2000,
+      "phases": [
+        {
+          "program": "Boss1",
+          "renders": 46,
+          "reason": "defeat",
+          "start": 60,
+          "finish": 795
+        },
+        {
+          "program": "BossCard1",
+          "renders": 97,
+          "reason": "defeat",
+          "start": 795,
+          "finish": 2342
+        },
+        {
+          "program": "Boss2",
+          "renders": 54,
+          "reason": "defeat",
+          "start": 2342,
+          "finish": 3204
+        },
+        {
+          "program": "BossCard2",
+          "renders": 111,
+          "reason": "defeat",
+          "start": 3204,
+          "finish": 4983
+        },
+        {
+          "program": "Boss3",
+          "renders": 54,
+          "reason": "defeat",
+          "start": 4983,
+          "finish": 5844
+        },
+        {
+          "program": "BossCard3",
+          "renders": 94,
+          "reason": "defeat",
+          "start": 5844,
+          "finish": 7357
+        },
+        {
+          "program": "Boss4",
+          "renders": 55,
+          "reason": "defeat",
+          "start": 7357,
+          "finish": 8229
+        },
+        {
+          "program": "BossCard4",
+          "renders": 107,
+          "reason": "defeat",
+          "start": 8229,
+          "finish": 9942
+        },
+        {
+          "program": "Boss5",
+          "renders": 55,
+          "reason": "defeat",
+          "start": 9942,
+          "finish": 10820
+        },
+        {
+          "program": "BossCard5",
+          "renders": 187,
+          "reason": "timeout",
+          "start": 10820,
+          "finish": 13820,
+          "survival": true
+        },
+        {
+          "program": "Boss6",
+          "renders": 50,
+          "reason": "defeat",
+          "start": 13821,
+          "finish": 14618
+        },
+        {
+          "program": "BossCard6",
+          "renders": 116,
+          "reason": "defeat",
+          "start": 14618,
+          "finish": 16476,
+          "survival": true
+        },
+        {
+          "program": "Boss7",
+          "renders": 50,
+          "reason": "defeat",
+          "start": 16476,
+          "finish": 17269
+        },
+        {
+          "program": "BossCard7",
+          "renders": 128,
+          "reason": "defeat",
+          "start": 17269,
+          "finish": 19316
+        },
+        {
+          "program": "Boss8",
+          "renders": 49,
+          "reason": "defeat",
+          "start": 19316,
+          "finish": 20107
+        },
+        {
+          "program": "BossCard8",
+          "renders": 84,
+          "reason": "defeat",
+          "start": 20107,
+          "finish": 21450
+        },
+        {
+          "program": "BossCard9",
+          "renders": 229,
+          "reason": "timeout",
+          "start": 21450,
+          "finish": 25110,
+          "survival": true
+        },
+        {
+          "program": "BossCard10",
+          "renders": 366,
+          "reason": "defeat",
+          "start": 25111,
+          "finish": 30963
+        }
+      ],
+      "remaining": 0,
+      "window": {
+        "focused": false,
+        "activation_policy": 2,
+        "visible": false
+      },
+      "special_ended": 0
+    },
+    {
+      "stage": 4,
+      "entry": "MBoss",
+      "mode": "timeout",
+      "machine": 1,
+      "bomb_at": null,
+      "source_fingerprint": "771ce7a18fdaf5e60d09b6f654b7cb13d42e8030266c48ff3e8868a205ca4a58",
+      "frames": 1121,
+      "renders": 70,
+      "background_renders": 70,
+      "emitted": 3576,
+      "max_bullets": 600,
+      "phases": [
+        {
+          "program": "MBoss",
+          "renders": 62,
+          "reason": "script_end",
+          "start": 0,
+          "finish": 1001,
+          "kind": "script"
+        }
+      ],
+      "remaining": 0,
+      "window": {
+        "focused": false,
+        "activation_policy": 2,
+        "visible": false
+      },
+      "special_ended": 0
+    },
+    {
+      "stage": 4,
+      "entry": "MBoss2",
+      "mode": "timeout",
+      "machine": 1,
+      "bomb_at": null,
+      "source_fingerprint": "771ce7a18fdaf5e60d09b6f654b7cb13d42e8030266c48ff3e8868a205ca4a58",
+      "frames": 1881,
+      "renders": 117,
+      "background_renders": 117,
+      "emitted": 2400,
+      "max_bullets": 1920,
+      "phases": [
+        {
+          "reason": "timeout",
+          "start": 0,
+          "program": "MBoss2",
+          "renders": 99,
+          "finish": 1590
+        }
+      ],
+      "remaining": 0,
+      "window": {
+        "visible": false,
+        "focused": false,
+        "activation_policy": 2
+      },
+      "special_ended": 0
+    }
+  ]
+}

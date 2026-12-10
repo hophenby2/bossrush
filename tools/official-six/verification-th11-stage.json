@@ -1,0 +1,12 @@
+{
+  "scope": "原始七面STD直接执行StageScript/StageTween；4倍率每4帧采样；不含StageUpdate网格与原生绘制",
+  "source_commit": "8c6b3f0310a59a249a302053616c5b3d9942e28c",
+  "sampled_frames": 84000,
+  "max_absolute_error": 4.999999969612645e-09,
+  "runtime_sha256": "7fdc200dfc02113c8b8f105b5de5e7d3458fe45d644f9ed23aa52c371cab7077",
+  "source_files": {
+    "StageScript.cpp": "c0a5459938379c777e0d2b6c00aba4d2205154dd6da56fc53b791ab5e25689c9",
+    "StageTween.cpp": "acfb620ef543803bb725ce1dae9fb0457cdba0c2547f7a22d1441dc9757b16ee",
+    "StageEasing.cpp": "14dc7d50de5fd7846ad94d6fccdcff27b6ea2427fce15a9fa196988eb352c2cc"
+  }
+}

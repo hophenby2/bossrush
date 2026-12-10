@@ -1,0 +1,24 @@
+{
+  "upstream_commit": "8468c6ff9d80b2d4b9afe419c05900f412f10c93",
+  "cases": 4600,
+  "tune": 600,
+  "spawn": 1600,
+  "update": 2400,
+  "pool_size": 440,
+  "entity_bytes": 26,
+  "pellet_pixels": 64,
+  "scope": "固定上游C++与Lua的完整440槽状态散列、随机游标、得分/擦弹/碰撞/慢速标志及顺序事件；CPU对照，不是原生游戏实测。",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th04/port64/bullet_contracts.cpp": "5eddfe933ddbb838c52f7b8ae2047cd21d380f0db4bbfca8f74b35e2cdeb988c",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/enemy_bullets.cpp": "6f4fda69a92dd80e573decdc9832d8c9e8cd43d3bf67d534f8f621be21897830",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/bullet_geometry.cpp": "1f7cdb549ea350e3641f726fabe56640bab35f240ec0c13cb81a00f61a7c7592",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/motion.cpp": "117157376f09dfec0bb44fdf7b59e98a08d064a5a0666b3f3cf2b403304009ac",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/random_ring.cpp": "6da6fe325c4c88d8fb26e51b95976395f95844183655361c5234eb07a26816a5",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/random_lcg.cpp": "6d30928c5bde4d3d869878cd26883b4a68f964afbeb57086216f5a81a02739a4",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_bullets.lua": "179a941a11ffc1750ed4938f434396ff67558e18bd74746a883125edc07608a6",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_vm.lua": "a3630cc4bb26da92feba089b5f3a58a4cc54504c2761c3345cc5e803c6d4dd6a",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/4/motion_tables.lua": "408074e5855a30d192ee4021414d723e2a1e6d1e78b9b0711c04c4cd3ef36e4e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_bullets.py": "aeca43dbeb098fd77d534441484e716693cd0f04efad924f6f4b67468f684ac7",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_bullets.lua": "f0f9f872fe809f6d61441e7be97a6dda7f999570a3cbb4414ddf6d91004fd8d1"
+  }
+}

@@ -43,6 +43,16 @@ LUA_REGISTER_FUNC_DEF(lstg, MacConfigureDisplay) {
     lua_pushinteger(L,width);lua_pushinteger(L,height);return 2;
 }
 
+// 采样结果记录真实窗口状态，不能仅凭环境变量宣称已无窗口运行。
+LUA_REGISTER_FUNC_DEF(lstg, MacWindowState) {
+    auto* window=bossrushMacGetWindow();
+    lua_createtable(L,0,3);
+    lua_pushboolean(L,glfwGetWindowAttrib(window,GLFW_VISIBLE));lua_setfield(L,-2,"visible");
+    lua_pushboolean(L,glfwGetWindowAttrib(window,GLFW_FOCUSED));lua_setfield(L,-2,"focused");
+    lua_pushinteger(L,[NSApp activationPolicy]);lua_setfield(L,-2,"activation_policy");
+    return 1;
+}
+
 // 窗口按屏幕工作区缩放，避免竖屏窗口超出桌面；回横屏恢复原客户区尺寸。
 LUA_REGISTER_FUNC_DEF(lstg, MacSetPortrait) {
     static bool portrait=false;

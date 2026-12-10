@@ -1,0 +1,4274 @@
+{
+  "run_id": "7639d578f3254c6690541b448501f56d",
+  "source_fingerprint": "3eda14c35b87be83af8a7bc2f9866e0c38ac355b6d66b6dd680a6c0c6b3df070",
+  "records": [
+    {
+      "completed": true,
+      "renders": 794,
+      "refreshes": 95803,
+      "game_frames": 94428,
+      "result": "good",
+      "character": 0,
+      "phases": [
+        {
+          "key": "0:orange:false:0:nil",
+          "dialog": "",
+          "game_frame": 1,
+          "active": false,
+          "phase": 0,
+          "expected": "snapshot/th04-session-1-001.rgba",
+          "screenshot": "snapshot/th04-session-1-001.png",
+          "stage": 0,
+          "boss": "orange"
+        },
+        {
+          "key": "0:orange:false:0:before",
+          "dialog": "before",
+          "game_frame": 6652,
+          "active": false,
+          "phase": 0,
+          "expected": "snapshot/th04-session-1-002.rgba",
+          "screenshot": "snapshot/th04-session-1-002.png",
+          "stage": 0,
+          "boss": "orange"
+        },
+        {
+          "key": "0:orange:true:0:nil",
+          "dialog": "",
+          "game_frame": 6653,
+          "active": true,
+          "phase": 0,
+          "expected": "snapshot/th04-session-1-003.rgba",
+          "screenshot": "snapshot/th04-session-1-003.png",
+          "stage": 0,
+          "boss": "orange"
+        },
+        {
+          "key": "0:orange:true:1:nil",
+          "dialog": "",
+          "game_frame": 7004,
+          "active": true,
+          "phase": 1,
+          "expected": "snapshot/th04-session-1-004.rgba",
+          "screenshot": "snapshot/th04-session-1-004.png",
+          "stage": 0,
+          "boss": "orange"
+        },
+        {
+          "key": "0:orange:true:2:nil",
+          "dialog": "",
+          "game_frame": 7036,
+          "active": true,
+          "phase": 2,
+          "expected": "snapshot/th04-session-1-005.rgba",
+          "screenshot": "snapshot/th04-session-1-005.png",
+          "stage": 0,
+          "boss": "orange"
+        },
+        {
+          "key": "0:orange:true:3:nil",
+          "dialog": "",
+          "game_frame": 8305,
+          "active": true,
+          "phase": 3,
+          "expected": "snapshot/th04-session-1-006.rgba",
+          "screenshot": "snapshot/th04-session-1-006.png",
+          "stage": 0,
+          "boss": "orange"
+        },
+        {
+          "key": "0:orange:true:4:nil",
+          "dialog": "",
+          "game_frame": 9936,
+          "active": true,
+          "phase": 4,
+          "expected": "snapshot/th04-session-1-007.rgba",
+          "screenshot": "snapshot/th04-session-1-007.png",
+          "stage": 0,
+          "boss": "orange"
+        },
+        {
+          "key": "0:orange:true:5:nil",
+          "dialog": "",
+          "game_frame": 10462,
+          "active": true,
+          "phase": 5,
+          "expected": "snapshot/th04-session-1-008.rgba",
+          "screenshot": "snapshot/th04-session-1-008.png",
+          "stage": 0,
+          "boss": "orange"
+        },
+        {
+          "key": "0:orange:true:254:nil",
+          "dialog": "",
+          "game_frame": 10494,
+          "active": true,
+          "phase": 254,
+          "expected": "snapshot/th04-session-1-009.rgba",
+          "screenshot": "snapshot/th04-session-1-009.png",
+          "stage": 0,
+          "boss": "orange"
+        },
+        {
+          "key": "0:orange:true:255:nil",
+          "dialog": "",
+          "game_frame": 10558,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-1-010.rgba",
+          "screenshot": "snapshot/th04-session-1-010.png",
+          "stage": 0,
+          "boss": "orange"
+        },
+        {
+          "key": "0:orange:true:255:after",
+          "dialog": "after",
+          "game_frame": 10558,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-1-011.rgba",
+          "screenshot": "snapshot/th04-session-1-011.png",
+          "stage": 0,
+          "boss": "orange"
+        },
+        {
+          "key": "0:orange:true:255:nil",
+          "dialog": "",
+          "game_frame": 10559,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-1-012.rgba",
+          "screenshot": "snapshot/th04-session-1-012.png",
+          "stage": 0,
+          "boss": "orange"
+        },
+        {
+          "key": "1:kurumi:false:0:nil",
+          "dialog": "",
+          "game_frame": 11048,
+          "active": false,
+          "phase": 0,
+          "expected": "snapshot/th04-session-1-013.rgba",
+          "screenshot": "snapshot/th04-session-1-013.png",
+          "stage": 1,
+          "boss": "kurumi"
+        },
+        {
+          "key": "1:kurumi:false:0:before",
+          "dialog": "before",
+          "game_frame": 18029,
+          "active": false,
+          "phase": 0,
+          "expected": "snapshot/th04-session-1-014.rgba",
+          "screenshot": "snapshot/th04-session-1-014.png",
+          "stage": 1,
+          "boss": "kurumi"
+        },
+        {
+          "key": "1:kurumi:true:0:nil",
+          "dialog": "",
+          "game_frame": 18030,
+          "active": true,
+          "phase": 0,
+          "expected": "snapshot/th04-session-1-015.rgba",
+          "screenshot": "snapshot/th04-session-1-015.png",
+          "stage": 1,
+          "boss": "kurumi"
+        },
+        {
+          "key": "1:kurumi:true:1:nil",
+          "dialog": "",
+          "game_frame": 18350,
+          "active": true,
+          "phase": 1,
+          "expected": "snapshot/th04-session-1-016.rgba",
+          "screenshot": "snapshot/th04-session-1-016.png",
+          "stage": 1,
+          "boss": "kurumi"
+        },
+        {
+          "key": "1:kurumi:true:2:nil",
+          "dialog": "",
+          "game_frame": 18381,
+          "active": true,
+          "phase": 2,
+          "expected": "snapshot/th04-session-1-017.rgba",
+          "screenshot": "snapshot/th04-session-1-017.png",
+          "stage": 1,
+          "boss": "kurumi"
+        },
+        {
+          "key": "1:kurumi:true:3:nil",
+          "dialog": "",
+          "game_frame": 19799,
+          "active": true,
+          "phase": 3,
+          "expected": "snapshot/th04-session-1-018.rgba",
+          "screenshot": "snapshot/th04-session-1-018.png",
+          "stage": 1,
+          "boss": "kurumi"
+        },
+        {
+          "key": "1:kurumi:true:4:nil",
+          "dialog": "",
+          "game_frame": 21255,
+          "active": true,
+          "phase": 4,
+          "expected": "snapshot/th04-session-1-019.rgba",
+          "screenshot": "snapshot/th04-session-1-019.png",
+          "stage": 1,
+          "boss": "kurumi"
+        },
+        {
+          "key": "1:kurumi:true:5:nil",
+          "dialog": "",
+          "game_frame": 22862,
+          "active": true,
+          "phase": 5,
+          "expected": "snapshot/th04-session-1-020.rgba",
+          "screenshot": "snapshot/th04-session-1-020.png",
+          "stage": 1,
+          "boss": "kurumi"
+        },
+        {
+          "key": "1:kurumi:true:6:nil",
+          "dialog": "",
+          "game_frame": 23456,
+          "active": true,
+          "phase": 6,
+          "expected": "snapshot/th04-session-1-021.rgba",
+          "screenshot": "snapshot/th04-session-1-021.png",
+          "stage": 1,
+          "boss": "kurumi"
+        },
+        {
+          "key": "1:kurumi:true:254:nil",
+          "dialog": "",
+          "game_frame": 23488,
+          "active": true,
+          "phase": 254,
+          "expected": "snapshot/th04-session-1-022.rgba",
+          "screenshot": "snapshot/th04-session-1-022.png",
+          "stage": 1,
+          "boss": "kurumi"
+        },
+        {
+          "key": "1:kurumi:true:255:nil",
+          "dialog": "",
+          "game_frame": 23552,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-1-023.rgba",
+          "screenshot": "snapshot/th04-session-1-023.png",
+          "stage": 1,
+          "boss": "kurumi"
+        },
+        {
+          "key": "1:kurumi:true:255:after",
+          "dialog": "after",
+          "game_frame": 23552,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-1-024.rgba",
+          "screenshot": "snapshot/th04-session-1-024.png",
+          "stage": 1,
+          "boss": "kurumi"
+        },
+        {
+          "key": "1:kurumi:true:255:nil",
+          "dialog": "",
+          "game_frame": 23553,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-1-025.rgba",
+          "screenshot": "snapshot/th04-session-1-025.png",
+          "stage": 1,
+          "boss": "kurumi"
+        },
+        {
+          "key": "2:elly:false:0:nil",
+          "dialog": "",
+          "game_frame": 24042,
+          "active": false,
+          "phase": 0,
+          "expected": "snapshot/th04-session-1-026.rgba",
+          "screenshot": "snapshot/th04-session-1-026.png",
+          "stage": 2,
+          "boss": "elly"
+        },
+        {
+          "key": "2:elly:false:0:before",
+          "dialog": "before",
+          "game_frame": 31875,
+          "active": false,
+          "phase": 0,
+          "expected": "snapshot/th04-session-1-027.rgba",
+          "screenshot": "snapshot/th04-session-1-027.png",
+          "stage": 2,
+          "boss": "elly"
+        },
+        {
+          "key": "2:elly:true:1:nil",
+          "dialog": "",
+          "game_frame": 31876,
+          "active": true,
+          "phase": 1,
+          "expected": "snapshot/th04-session-1-028.rgba",
+          "screenshot": "snapshot/th04-session-1-028.png",
+          "stage": 2,
+          "boss": "elly"
+        },
+        {
+          "key": "2:elly:true:2:nil",
+          "dialog": "",
+          "game_frame": 33282,
+          "active": true,
+          "phase": 2,
+          "expected": "snapshot/th04-session-1-029.rgba",
+          "screenshot": "snapshot/th04-session-1-029.png",
+          "stage": 2,
+          "boss": "elly"
+        },
+        {
+          "key": "2:elly:true:3:nil",
+          "dialog": "",
+          "game_frame": 33314,
+          "active": true,
+          "phase": 3,
+          "expected": "snapshot/th04-session-1-030.rgba",
+          "screenshot": "snapshot/th04-session-1-030.png",
+          "stage": 2,
+          "boss": "elly"
+        },
+        {
+          "key": "2:elly:true:4:nil",
+          "dialog": "",
+          "game_frame": 37650,
+          "active": true,
+          "phase": 4,
+          "expected": "snapshot/th04-session-1-031.rgba",
+          "screenshot": "snapshot/th04-session-1-031.png",
+          "stage": 2,
+          "boss": "elly"
+        },
+        {
+          "key": "2:elly:true:254:nil",
+          "dialog": "",
+          "game_frame": 37682,
+          "active": true,
+          "phase": 254,
+          "expected": "snapshot/th04-session-1-032.rgba",
+          "screenshot": "snapshot/th04-session-1-032.png",
+          "stage": 2,
+          "boss": "elly"
+        },
+        {
+          "key": "2:elly:true:255:nil",
+          "dialog": "",
+          "game_frame": 37746,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-1-033.rgba",
+          "screenshot": "snapshot/th04-session-1-033.png",
+          "stage": 2,
+          "boss": "elly"
+        },
+        {
+          "key": "2:elly:true:255:after",
+          "dialog": "after",
+          "game_frame": 37746,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-1-034.rgba",
+          "screenshot": "snapshot/th04-session-1-034.png",
+          "stage": 2,
+          "boss": "elly"
+        },
+        {
+          "key": "2:elly:true:255:nil",
+          "dialog": "",
+          "game_frame": 37747,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-1-035.rgba",
+          "screenshot": "snapshot/th04-session-1-035.png",
+          "stage": 2,
+          "boss": "elly"
+        },
+        {
+          "key": "3:marisa:false:0:nil",
+          "dialog": "",
+          "game_frame": 38236,
+          "active": false,
+          "phase": 0,
+          "expected": "snapshot/th04-session-1-036.rgba",
+          "screenshot": "snapshot/th04-session-1-036.png",
+          "stage": 3,
+          "boss": "marisa"
+        },
+        {
+          "key": "3:marisa:false:0:before",
+          "dialog": "before",
+          "game_frame": 51043,
+          "active": false,
+          "phase": 0,
+          "expected": "snapshot/th04-session-1-037.rgba",
+          "screenshot": "snapshot/th04-session-1-037.png",
+          "stage": 3,
+          "boss": "marisa"
+        },
+        {
+          "key": "3:marisa:true:0:nil",
+          "dialog": "",
+          "game_frame": 51044,
+          "active": true,
+          "phase": 0,
+          "expected": "snapshot/th04-session-1-038.rgba",
+          "screenshot": "snapshot/th04-session-1-038.png",
+          "stage": 3,
+          "boss": "marisa"
+        },
+        {
+          "key": "3:marisa:true:1:nil",
+          "dialog": "",
+          "game_frame": 51140,
+          "active": true,
+          "phase": 1,
+          "expected": "snapshot/th04-session-1-039.rgba",
+          "screenshot": "snapshot/th04-session-1-039.png",
+          "stage": 3,
+          "boss": "marisa"
+        },
+        {
+          "key": "3:marisa:true:2:nil",
+          "dialog": "",
+          "game_frame": 51204,
+          "active": true,
+          "phase": 2,
+          "expected": "snapshot/th04-session-1-040.rgba",
+          "screenshot": "snapshot/th04-session-1-040.png",
+          "stage": 3,
+          "boss": "marisa"
+        },
+        {
+          "key": "3:marisa:true:3:nil",
+          "dialog": "",
+          "game_frame": 62762,
+          "active": true,
+          "phase": 3,
+          "expected": "snapshot/th04-session-1-041.rgba",
+          "screenshot": "snapshot/th04-session-1-041.png",
+          "stage": 3,
+          "boss": "marisa"
+        },
+        {
+          "key": "3:marisa:true:254:nil",
+          "dialog": "",
+          "game_frame": 62794,
+          "active": true,
+          "phase": 254,
+          "expected": "snapshot/th04-session-1-042.rgba",
+          "screenshot": "snapshot/th04-session-1-042.png",
+          "stage": 3,
+          "boss": "marisa"
+        },
+        {
+          "key": "3:marisa:true:255:nil",
+          "dialog": "",
+          "game_frame": 62858,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-1-043.rgba",
+          "screenshot": "snapshot/th04-session-1-043.png",
+          "stage": 3,
+          "boss": "marisa"
+        },
+        {
+          "key": "3:marisa:true:255:after",
+          "dialog": "after",
+          "game_frame": 62858,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-1-044.rgba",
+          "screenshot": "snapshot/th04-session-1-044.png",
+          "stage": 3,
+          "boss": "marisa"
+        },
+        {
+          "key": "3:marisa:true:255:nil",
+          "dialog": "",
+          "game_frame": 62859,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-1-045.rgba",
+          "screenshot": "snapshot/th04-session-1-045.png",
+          "stage": 3,
+          "boss": "marisa"
+        },
+        {
+          "key": "4:yuuka5:false:0:nil",
+          "dialog": "",
+          "game_frame": 63348,
+          "active": false,
+          "phase": 0,
+          "expected": "snapshot/th04-session-1-046.rgba",
+          "screenshot": "snapshot/th04-session-1-046.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:false:0:before",
+          "dialog": "before",
+          "game_frame": 69427,
+          "active": false,
+          "phase": 0,
+          "expected": "snapshot/th04-session-1-047.rgba",
+          "screenshot": "snapshot/th04-session-1-047.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:0:nil",
+          "dialog": "",
+          "game_frame": 69428,
+          "active": true,
+          "phase": 0,
+          "expected": "snapshot/th04-session-1-048.rgba",
+          "screenshot": "snapshot/th04-session-1-048.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:1:nil",
+          "dialog": "",
+          "game_frame": 69556,
+          "active": true,
+          "phase": 1,
+          "expected": "snapshot/th04-session-1-049.rgba",
+          "screenshot": "snapshot/th04-session-1-049.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:2:nil",
+          "dialog": "",
+          "game_frame": 69620,
+          "active": true,
+          "phase": 2,
+          "expected": "snapshot/th04-session-1-050.rgba",
+          "screenshot": "snapshot/th04-session-1-050.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:3:nil",
+          "dialog": "",
+          "game_frame": 70712,
+          "active": true,
+          "phase": 3,
+          "expected": "snapshot/th04-session-1-051.rgba",
+          "screenshot": "snapshot/th04-session-1-051.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:4:nil",
+          "dialog": "",
+          "game_frame": 70785,
+          "active": true,
+          "phase": 4,
+          "expected": "snapshot/th04-session-1-052.rgba",
+          "screenshot": "snapshot/th04-session-1-052.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:5:nil",
+          "dialog": "",
+          "game_frame": 71281,
+          "active": true,
+          "phase": 5,
+          "expected": "snapshot/th04-session-1-053.rgba",
+          "screenshot": "snapshot/th04-session-1-053.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:6:nil",
+          "dialog": "",
+          "game_frame": 72213,
+          "active": true,
+          "phase": 6,
+          "expected": "snapshot/th04-session-1-054.rgba",
+          "screenshot": "snapshot/th04-session-1-054.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:7:nil",
+          "dialog": "",
+          "game_frame": 72286,
+          "active": true,
+          "phase": 7,
+          "expected": "snapshot/th04-session-1-055.rgba",
+          "screenshot": "snapshot/th04-session-1-055.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:8:nil",
+          "dialog": "",
+          "game_frame": 72787,
+          "active": true,
+          "phase": 8,
+          "expected": "snapshot/th04-session-1-056.rgba",
+          "screenshot": "snapshot/th04-session-1-056.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:9:nil",
+          "dialog": "",
+          "game_frame": 73781,
+          "active": true,
+          "phase": 9,
+          "expected": "snapshot/th04-session-1-057.rgba",
+          "screenshot": "snapshot/th04-session-1-057.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:10:nil",
+          "dialog": "",
+          "game_frame": 73854,
+          "active": true,
+          "phase": 10,
+          "expected": "snapshot/th04-session-1-058.rgba",
+          "screenshot": "snapshot/th04-session-1-058.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:11:nil",
+          "dialog": "",
+          "game_frame": 74355,
+          "active": true,
+          "phase": 11,
+          "expected": "snapshot/th04-session-1-059.rgba",
+          "screenshot": "snapshot/th04-session-1-059.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:12:nil",
+          "dialog": "",
+          "game_frame": 75372,
+          "active": true,
+          "phase": 12,
+          "expected": "snapshot/th04-session-1-060.rgba",
+          "screenshot": "snapshot/th04-session-1-060.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:13:nil",
+          "dialog": "",
+          "game_frame": 75476,
+          "active": true,
+          "phase": 13,
+          "expected": "snapshot/th04-session-1-061.rgba",
+          "screenshot": "snapshot/th04-session-1-061.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:14:nil",
+          "dialog": "",
+          "game_frame": 75764,
+          "active": true,
+          "phase": 14,
+          "expected": "snapshot/th04-session-1-062.rgba",
+          "screenshot": "snapshot/th04-session-1-062.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:15:nil",
+          "dialog": "",
+          "game_frame": 76781,
+          "active": true,
+          "phase": 15,
+          "expected": "snapshot/th04-session-1-063.rgba",
+          "screenshot": "snapshot/th04-session-1-063.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:16:nil",
+          "dialog": "",
+          "game_frame": 76885,
+          "active": true,
+          "phase": 16,
+          "expected": "snapshot/th04-session-1-064.rgba",
+          "screenshot": "snapshot/th04-session-1-064.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:17:nil",
+          "dialog": "",
+          "game_frame": 77173,
+          "active": true,
+          "phase": 17,
+          "expected": "snapshot/th04-session-1-065.rgba",
+          "screenshot": "snapshot/th04-session-1-065.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:18:nil",
+          "dialog": "",
+          "game_frame": 77721,
+          "active": true,
+          "phase": 18,
+          "expected": "snapshot/th04-session-1-066.rgba",
+          "screenshot": "snapshot/th04-session-1-066.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:254:nil",
+          "dialog": "",
+          "game_frame": 77753,
+          "active": true,
+          "phase": 254,
+          "expected": "snapshot/th04-session-1-067.rgba",
+          "screenshot": "snapshot/th04-session-1-067.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:255:nil",
+          "dialog": "",
+          "game_frame": 77817,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-1-068.rgba",
+          "screenshot": "snapshot/th04-session-1-068.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:255:after",
+          "dialog": "after",
+          "game_frame": 77817,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-1-069.rgba",
+          "screenshot": "snapshot/th04-session-1-069.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:255:nil",
+          "dialog": "",
+          "game_frame": 77818,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-1-070.rgba",
+          "screenshot": "snapshot/th04-session-1-070.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "5:yuuka6:false:0:nil",
+          "dialog": "",
+          "game_frame": 78307,
+          "active": false,
+          "phase": 0,
+          "expected": "snapshot/th04-session-1-071.rgba",
+          "screenshot": "snapshot/th04-session-1-071.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:false:0:before",
+          "dialog": "before",
+          "game_frame": 83504,
+          "active": false,
+          "phase": 0,
+          "expected": "snapshot/th04-session-1-072.rgba",
+          "screenshot": "snapshot/th04-session-1-072.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:0:nil",
+          "dialog": "",
+          "game_frame": 83505,
+          "active": true,
+          "phase": 0,
+          "expected": "snapshot/th04-session-1-073.rgba",
+          "screenshot": "snapshot/th04-session-1-073.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:1:nil",
+          "dialog": "",
+          "game_frame": 83633,
+          "active": true,
+          "phase": 1,
+          "expected": "snapshot/th04-session-1-074.rgba",
+          "screenshot": "snapshot/th04-session-1-074.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:2:nil",
+          "dialog": "",
+          "game_frame": 83697,
+          "active": true,
+          "phase": 2,
+          "expected": "snapshot/th04-session-1-075.rgba",
+          "screenshot": "snapshot/th04-session-1-075.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:3:nil",
+          "dialog": "",
+          "game_frame": 85275,
+          "active": true,
+          "phase": 3,
+          "expected": "snapshot/th04-session-1-076.rgba",
+          "screenshot": "snapshot/th04-session-1-076.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:4:nil",
+          "dialog": "",
+          "game_frame": 85403,
+          "active": true,
+          "phase": 4,
+          "expected": "snapshot/th04-session-1-077.rgba",
+          "screenshot": "snapshot/th04-session-1-077.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:5:nil",
+          "dialog": "",
+          "game_frame": 87590,
+          "active": true,
+          "phase": 5,
+          "expected": "snapshot/th04-session-1-078.rgba",
+          "screenshot": "snapshot/th04-session-1-078.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:6:nil",
+          "dialog": "",
+          "game_frame": 87627,
+          "active": true,
+          "phase": 6,
+          "expected": "snapshot/th04-session-1-079.rgba",
+          "screenshot": "snapshot/th04-session-1-079.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:7:nil",
+          "dialog": "",
+          "game_frame": 87948,
+          "active": true,
+          "phase": 7,
+          "expected": "snapshot/th04-session-1-080.rgba",
+          "screenshot": "snapshot/th04-session-1-080.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:8:nil",
+          "dialog": "",
+          "game_frame": 88043,
+          "active": true,
+          "phase": 8,
+          "expected": "snapshot/th04-session-1-081.rgba",
+          "screenshot": "snapshot/th04-session-1-081.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:9:nil",
+          "dialog": "",
+          "game_frame": 89368,
+          "active": true,
+          "phase": 9,
+          "expected": "snapshot/th04-session-1-082.rgba",
+          "screenshot": "snapshot/th04-session-1-082.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:10:nil",
+          "dialog": "",
+          "game_frame": 89405,
+          "active": true,
+          "phase": 10,
+          "expected": "snapshot/th04-session-1-083.rgba",
+          "screenshot": "snapshot/th04-session-1-083.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:11:nil",
+          "dialog": "",
+          "game_frame": 89726,
+          "active": true,
+          "phase": 11,
+          "expected": "snapshot/th04-session-1-084.rgba",
+          "screenshot": "snapshot/th04-session-1-084.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:12:nil",
+          "dialog": "",
+          "game_frame": 89818,
+          "active": true,
+          "phase": 12,
+          "expected": "snapshot/th04-session-1-085.rgba",
+          "screenshot": "snapshot/th04-session-1-085.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:13:nil",
+          "dialog": "",
+          "game_frame": 91100,
+          "active": true,
+          "phase": 13,
+          "expected": "snapshot/th04-session-1-086.rgba",
+          "screenshot": "snapshot/th04-session-1-086.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:14:nil",
+          "dialog": "",
+          "game_frame": 91188,
+          "active": true,
+          "phase": 14,
+          "expected": "snapshot/th04-session-1-087.rgba",
+          "screenshot": "snapshot/th04-session-1-087.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:15:nil",
+          "dialog": "",
+          "game_frame": 93136,
+          "active": true,
+          "phase": 15,
+          "expected": "snapshot/th04-session-1-088.rgba",
+          "screenshot": "snapshot/th04-session-1-088.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:16:nil",
+          "dialog": "",
+          "game_frame": 93264,
+          "active": true,
+          "phase": 16,
+          "expected": "snapshot/th04-session-1-089.rgba",
+          "screenshot": "snapshot/th04-session-1-089.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:17:nil",
+          "dialog": "",
+          "game_frame": 93916,
+          "active": true,
+          "phase": 17,
+          "expected": "snapshot/th04-session-1-090.rgba",
+          "screenshot": "snapshot/th04-session-1-090.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:254:nil",
+          "dialog": "",
+          "game_frame": 93948,
+          "active": true,
+          "phase": 254,
+          "expected": "snapshot/th04-session-1-091.rgba",
+          "screenshot": "snapshot/th04-session-1-091.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:255:nil",
+          "dialog": "",
+          "game_frame": 94012,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-1-092.rgba",
+          "screenshot": "snapshot/th04-session-1-092.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        }
+      ],
+      "audio_requests": 122918,
+      "rank": 1,
+      "index": 1
+    },
+    {
+      "completed": true,
+      "renders": 906,
+      "refreshes": 110576,
+      "game_frames": 109249,
+      "result": "good",
+      "character": 1,
+      "phases": [
+        {
+          "key": "0:orange:false:0:nil",
+          "dialog": "",
+          "game_frame": 1,
+          "active": false,
+          "phase": 0,
+          "expected": "snapshot/th04-session-2-001.rgba",
+          "screenshot": "snapshot/th04-session-2-001.png",
+          "stage": 0,
+          "boss": "orange"
+        },
+        {
+          "key": "0:orange:false:0:before",
+          "dialog": "before",
+          "game_frame": 6652,
+          "active": false,
+          "phase": 0,
+          "expected": "snapshot/th04-session-2-002.rgba",
+          "screenshot": "snapshot/th04-session-2-002.png",
+          "stage": 0,
+          "boss": "orange"
+        },
+        {
+          "key": "0:orange:true:0:nil",
+          "dialog": "",
+          "game_frame": 6653,
+          "active": true,
+          "phase": 0,
+          "expected": "snapshot/th04-session-2-003.rgba",
+          "screenshot": "snapshot/th04-session-2-003.png",
+          "stage": 0,
+          "boss": "orange"
+        },
+        {
+          "key": "0:orange:true:1:nil",
+          "dialog": "",
+          "game_frame": 7004,
+          "active": true,
+          "phase": 1,
+          "expected": "snapshot/th04-session-2-004.rgba",
+          "screenshot": "snapshot/th04-session-2-004.png",
+          "stage": 0,
+          "boss": "orange"
+        },
+        {
+          "key": "0:orange:true:2:nil",
+          "dialog": "",
+          "game_frame": 7036,
+          "active": true,
+          "phase": 2,
+          "expected": "snapshot/th04-session-2-005.rgba",
+          "screenshot": "snapshot/th04-session-2-005.png",
+          "stage": 0,
+          "boss": "orange"
+        },
+        {
+          "key": "0:orange:true:3:nil",
+          "dialog": "",
+          "game_frame": 8822,
+          "active": true,
+          "phase": 3,
+          "expected": "snapshot/th04-session-2-006.rgba",
+          "screenshot": "snapshot/th04-session-2-006.png",
+          "stage": 0,
+          "boss": "orange"
+        },
+        {
+          "key": "0:orange:true:4:nil",
+          "dialog": "",
+          "game_frame": 10453,
+          "active": true,
+          "phase": 4,
+          "expected": "snapshot/th04-session-2-007.rgba",
+          "screenshot": "snapshot/th04-session-2-007.png",
+          "stage": 0,
+          "boss": "orange"
+        },
+        {
+          "key": "0:orange:true:5:nil",
+          "dialog": "",
+          "game_frame": 11184,
+          "active": true,
+          "phase": 5,
+          "expected": "snapshot/th04-session-2-008.rgba",
+          "screenshot": "snapshot/th04-session-2-008.png",
+          "stage": 0,
+          "boss": "orange"
+        },
+        {
+          "key": "0:orange:true:254:nil",
+          "dialog": "",
+          "game_frame": 11216,
+          "active": true,
+          "phase": 254,
+          "expected": "snapshot/th04-session-2-009.rgba",
+          "screenshot": "snapshot/th04-session-2-009.png",
+          "stage": 0,
+          "boss": "orange"
+        },
+        {
+          "key": "0:orange:true:255:nil",
+          "dialog": "",
+          "game_frame": 11280,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-2-010.rgba",
+          "screenshot": "snapshot/th04-session-2-010.png",
+          "stage": 0,
+          "boss": "orange"
+        },
+        {
+          "key": "0:orange:true:255:after",
+          "dialog": "after",
+          "game_frame": 11280,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-2-011.rgba",
+          "screenshot": "snapshot/th04-session-2-011.png",
+          "stage": 0,
+          "boss": "orange"
+        },
+        {
+          "key": "0:orange:true:255:nil",
+          "dialog": "",
+          "game_frame": 11281,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-2-012.rgba",
+          "screenshot": "snapshot/th04-session-2-012.png",
+          "stage": 0,
+          "boss": "orange"
+        },
+        {
+          "key": "1:kurumi:false:0:nil",
+          "dialog": "",
+          "game_frame": 11770,
+          "active": false,
+          "phase": 0,
+          "expected": "snapshot/th04-session-2-013.rgba",
+          "screenshot": "snapshot/th04-session-2-013.png",
+          "stage": 1,
+          "boss": "kurumi"
+        },
+        {
+          "key": "1:kurumi:false:0:before",
+          "dialog": "before",
+          "game_frame": 18751,
+          "active": false,
+          "phase": 0,
+          "expected": "snapshot/th04-session-2-014.rgba",
+          "screenshot": "snapshot/th04-session-2-014.png",
+          "stage": 1,
+          "boss": "kurumi"
+        },
+        {
+          "key": "1:kurumi:true:0:nil",
+          "dialog": "",
+          "game_frame": 18752,
+          "active": true,
+          "phase": 0,
+          "expected": "snapshot/th04-session-2-015.rgba",
+          "screenshot": "snapshot/th04-session-2-015.png",
+          "stage": 1,
+          "boss": "kurumi"
+        },
+        {
+          "key": "1:kurumi:true:1:nil",
+          "dialog": "",
+          "game_frame": 19072,
+          "active": true,
+          "phase": 1,
+          "expected": "snapshot/th04-session-2-016.rgba",
+          "screenshot": "snapshot/th04-session-2-016.png",
+          "stage": 1,
+          "boss": "kurumi"
+        },
+        {
+          "key": "1:kurumi:true:2:nil",
+          "dialog": "",
+          "game_frame": 19103,
+          "active": true,
+          "phase": 2,
+          "expected": "snapshot/th04-session-2-017.rgba",
+          "screenshot": "snapshot/th04-session-2-017.png",
+          "stage": 1,
+          "boss": "kurumi"
+        },
+        {
+          "key": "1:kurumi:true:3:nil",
+          "dialog": "",
+          "game_frame": 21257,
+          "active": true,
+          "phase": 3,
+          "expected": "snapshot/th04-session-2-018.rgba",
+          "screenshot": "snapshot/th04-session-2-018.png",
+          "stage": 1,
+          "boss": "kurumi"
+        },
+        {
+          "key": "1:kurumi:true:4:nil",
+          "dialog": "",
+          "game_frame": 23387,
+          "active": true,
+          "phase": 4,
+          "expected": "snapshot/th04-session-2-019.rgba",
+          "screenshot": "snapshot/th04-session-2-019.png",
+          "stage": 1,
+          "boss": "kurumi"
+        },
+        {
+          "key": "1:kurumi:true:5:nil",
+          "dialog": "",
+          "game_frame": 25682,
+          "active": true,
+          "phase": 5,
+          "expected": "snapshot/th04-session-2-020.rgba",
+          "screenshot": "snapshot/th04-session-2-020.png",
+          "stage": 1,
+          "boss": "kurumi"
+        },
+        {
+          "key": "1:kurumi:true:6:nil",
+          "dialog": "",
+          "game_frame": 26447,
+          "active": true,
+          "phase": 6,
+          "expected": "snapshot/th04-session-2-021.rgba",
+          "screenshot": "snapshot/th04-session-2-021.png",
+          "stage": 1,
+          "boss": "kurumi"
+        },
+        {
+          "key": "1:kurumi:true:254:nil",
+          "dialog": "",
+          "game_frame": 26479,
+          "active": true,
+          "phase": 254,
+          "expected": "snapshot/th04-session-2-022.rgba",
+          "screenshot": "snapshot/th04-session-2-022.png",
+          "stage": 1,
+          "boss": "kurumi"
+        },
+        {
+          "key": "1:kurumi:true:255:nil",
+          "dialog": "",
+          "game_frame": 26543,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-2-023.rgba",
+          "screenshot": "snapshot/th04-session-2-023.png",
+          "stage": 1,
+          "boss": "kurumi"
+        },
+        {
+          "key": "1:kurumi:true:255:after",
+          "dialog": "after",
+          "game_frame": 26543,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-2-024.rgba",
+          "screenshot": "snapshot/th04-session-2-024.png",
+          "stage": 1,
+          "boss": "kurumi"
+        },
+        {
+          "key": "1:kurumi:true:255:nil",
+          "dialog": "",
+          "game_frame": 26544,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-2-025.rgba",
+          "screenshot": "snapshot/th04-session-2-025.png",
+          "stage": 1,
+          "boss": "kurumi"
+        },
+        {
+          "key": "2:elly:false:0:nil",
+          "dialog": "",
+          "game_frame": 27033,
+          "active": false,
+          "phase": 0,
+          "expected": "snapshot/th04-session-2-026.rgba",
+          "screenshot": "snapshot/th04-session-2-026.png",
+          "stage": 2,
+          "boss": "elly"
+        },
+        {
+          "key": "2:elly:false:0:before",
+          "dialog": "before",
+          "game_frame": 34866,
+          "active": false,
+          "phase": 0,
+          "expected": "snapshot/th04-session-2-027.rgba",
+          "screenshot": "snapshot/th04-session-2-027.png",
+          "stage": 2,
+          "boss": "elly"
+        },
+        {
+          "key": "2:elly:true:1:nil",
+          "dialog": "",
+          "game_frame": 34867,
+          "active": true,
+          "phase": 1,
+          "expected": "snapshot/th04-session-2-028.rgba",
+          "screenshot": "snapshot/th04-session-2-028.png",
+          "stage": 2,
+          "boss": "elly"
+        },
+        {
+          "key": "2:elly:true:2:nil",
+          "dialog": "",
+          "game_frame": 36273,
+          "active": true,
+          "phase": 2,
+          "expected": "snapshot/th04-session-2-029.rgba",
+          "screenshot": "snapshot/th04-session-2-029.png",
+          "stage": 2,
+          "boss": "elly"
+        },
+        {
+          "key": "2:elly:true:3:nil",
+          "dialog": "",
+          "game_frame": 36305,
+          "active": true,
+          "phase": 3,
+          "expected": "snapshot/th04-session-2-030.rgba",
+          "screenshot": "snapshot/th04-session-2-030.png",
+          "stage": 2,
+          "boss": "elly"
+        },
+        {
+          "key": "2:elly:true:4:nil",
+          "dialog": "",
+          "game_frame": 42312,
+          "active": true,
+          "phase": 4,
+          "expected": "snapshot/th04-session-2-031.rgba",
+          "screenshot": "snapshot/th04-session-2-031.png",
+          "stage": 2,
+          "boss": "elly"
+        },
+        {
+          "key": "2:elly:true:254:nil",
+          "dialog": "",
+          "game_frame": 42344,
+          "active": true,
+          "phase": 254,
+          "expected": "snapshot/th04-session-2-032.rgba",
+          "screenshot": "snapshot/th04-session-2-032.png",
+          "stage": 2,
+          "boss": "elly"
+        },
+        {
+          "key": "2:elly:true:255:nil",
+          "dialog": "",
+          "game_frame": 42408,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-2-033.rgba",
+          "screenshot": "snapshot/th04-session-2-033.png",
+          "stage": 2,
+          "boss": "elly"
+        },
+        {
+          "key": "2:elly:true:255:after",
+          "dialog": "after",
+          "game_frame": 42408,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-2-034.rgba",
+          "screenshot": "snapshot/th04-session-2-034.png",
+          "stage": 2,
+          "boss": "elly"
+        },
+        {
+          "key": "2:elly:true:255:nil",
+          "dialog": "",
+          "game_frame": 42409,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-2-035.rgba",
+          "screenshot": "snapshot/th04-session-2-035.png",
+          "stage": 2,
+          "boss": "elly"
+        },
+        {
+          "key": "3:reimu:false:0:nil",
+          "dialog": "",
+          "game_frame": 42898,
+          "active": false,
+          "phase": 0,
+          "expected": "snapshot/th04-session-2-036.rgba",
+          "screenshot": "snapshot/th04-session-2-036.png",
+          "stage": 3,
+          "boss": "reimu"
+        },
+        {
+          "key": "3:reimu:false:0:before",
+          "dialog": "before",
+          "game_frame": 55705,
+          "active": false,
+          "phase": 0,
+          "expected": "snapshot/th04-session-2-037.rgba",
+          "screenshot": "snapshot/th04-session-2-037.png",
+          "stage": 3,
+          "boss": "reimu"
+        },
+        {
+          "key": "3:reimu:true:0:nil",
+          "dialog": "",
+          "game_frame": 55706,
+          "active": true,
+          "phase": 0,
+          "expected": "snapshot/th04-session-2-038.rgba",
+          "screenshot": "snapshot/th04-session-2-038.png",
+          "stage": 3,
+          "boss": "reimu"
+        },
+        {
+          "key": "3:reimu:true:1:nil",
+          "dialog": "",
+          "game_frame": 55802,
+          "active": true,
+          "phase": 1,
+          "expected": "snapshot/th04-session-2-039.rgba",
+          "screenshot": "snapshot/th04-session-2-039.png",
+          "stage": 3,
+          "boss": "reimu"
+        },
+        {
+          "key": "3:reimu:true:2:nil",
+          "dialog": "",
+          "game_frame": 55866,
+          "active": true,
+          "phase": 2,
+          "expected": "snapshot/th04-session-2-040.rgba",
+          "screenshot": "snapshot/th04-session-2-040.png",
+          "stage": 3,
+          "boss": "reimu"
+        },
+        {
+          "key": "3:reimu:true:3:nil",
+          "dialog": "",
+          "game_frame": 57323,
+          "active": true,
+          "phase": 3,
+          "expected": "snapshot/th04-session-2-041.rgba",
+          "screenshot": "snapshot/th04-session-2-041.png",
+          "stage": 3,
+          "boss": "reimu"
+        },
+        {
+          "key": "3:reimu:true:4:nil",
+          "dialog": "",
+          "game_frame": 57387,
+          "active": true,
+          "phase": 4,
+          "expected": "snapshot/th04-session-2-042.rgba",
+          "screenshot": "snapshot/th04-session-2-042.png",
+          "stage": 3,
+          "boss": "reimu"
+        },
+        {
+          "key": "3:reimu:true:5:nil",
+          "dialog": "",
+          "game_frame": 60286,
+          "active": true,
+          "phase": 5,
+          "expected": "snapshot/th04-session-2-043.rgba",
+          "screenshot": "snapshot/th04-session-2-043.png",
+          "stage": 3,
+          "boss": "reimu"
+        },
+        {
+          "key": "3:reimu:true:6:nil",
+          "dialog": "",
+          "game_frame": 60350,
+          "active": true,
+          "phase": 6,
+          "expected": "snapshot/th04-session-2-044.rgba",
+          "screenshot": "snapshot/th04-session-2-044.png",
+          "stage": 3,
+          "boss": "reimu"
+        },
+        {
+          "key": "3:reimu:true:7:nil",
+          "dialog": "",
+          "game_frame": 62628,
+          "active": true,
+          "phase": 7,
+          "expected": "snapshot/th04-session-2-045.rgba",
+          "screenshot": "snapshot/th04-session-2-045.png",
+          "stage": 3,
+          "boss": "reimu"
+        },
+        {
+          "key": "3:reimu:true:8:nil",
+          "dialog": "",
+          "game_frame": 62692,
+          "active": true,
+          "phase": 8,
+          "expected": "snapshot/th04-session-2-046.rgba",
+          "screenshot": "snapshot/th04-session-2-046.png",
+          "stage": 3,
+          "boss": "reimu"
+        },
+        {
+          "key": "3:reimu:true:9:nil",
+          "dialog": "",
+          "game_frame": 64723,
+          "active": true,
+          "phase": 9,
+          "expected": "snapshot/th04-session-2-047.rgba",
+          "screenshot": "snapshot/th04-session-2-047.png",
+          "stage": 3,
+          "boss": "reimu"
+        },
+        {
+          "key": "3:reimu:true:10:nil",
+          "dialog": "",
+          "game_frame": 67156,
+          "active": true,
+          "phase": 10,
+          "expected": "snapshot/th04-session-2-048.rgba",
+          "screenshot": "snapshot/th04-session-2-048.png",
+          "stage": 3,
+          "boss": "reimu"
+        },
+        {
+          "key": "3:reimu:true:11:nil",
+          "dialog": "",
+          "game_frame": 67220,
+          "active": true,
+          "phase": 11,
+          "expected": "snapshot/th04-session-2-049.rgba",
+          "screenshot": "snapshot/th04-session-2-049.png",
+          "stage": 3,
+          "boss": "reimu"
+        },
+        {
+          "key": "3:reimu:true:12:nil",
+          "dialog": "",
+          "game_frame": 68220,
+          "active": true,
+          "phase": 12,
+          "expected": "snapshot/th04-session-2-050.rgba",
+          "screenshot": "snapshot/th04-session-2-050.png",
+          "stage": 3,
+          "boss": "reimu"
+        },
+        {
+          "key": "3:reimu:true:254:nil",
+          "dialog": "",
+          "game_frame": 68252,
+          "active": true,
+          "phase": 254,
+          "expected": "snapshot/th04-session-2-051.rgba",
+          "screenshot": "snapshot/th04-session-2-051.png",
+          "stage": 3,
+          "boss": "reimu"
+        },
+        {
+          "key": "3:reimu:true:255:nil",
+          "dialog": "",
+          "game_frame": 68316,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-2-052.rgba",
+          "screenshot": "snapshot/th04-session-2-052.png",
+          "stage": 3,
+          "boss": "reimu"
+        },
+        {
+          "key": "3:reimu:true:255:after",
+          "dialog": "after",
+          "game_frame": 68316,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-2-053.rgba",
+          "screenshot": "snapshot/th04-session-2-053.png",
+          "stage": 3,
+          "boss": "reimu"
+        },
+        {
+          "key": "3:reimu:true:255:nil",
+          "dialog": "",
+          "game_frame": 68317,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-2-054.rgba",
+          "screenshot": "snapshot/th04-session-2-054.png",
+          "stage": 3,
+          "boss": "reimu"
+        },
+        {
+          "key": "4:yuuka5:false:0:nil",
+          "dialog": "",
+          "game_frame": 68806,
+          "active": false,
+          "phase": 0,
+          "expected": "snapshot/th04-session-2-055.rgba",
+          "screenshot": "snapshot/th04-session-2-055.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:false:0:before",
+          "dialog": "before",
+          "game_frame": 74885,
+          "active": false,
+          "phase": 0,
+          "expected": "snapshot/th04-session-2-056.rgba",
+          "screenshot": "snapshot/th04-session-2-056.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:0:nil",
+          "dialog": "",
+          "game_frame": 74886,
+          "active": true,
+          "phase": 0,
+          "expected": "snapshot/th04-session-2-057.rgba",
+          "screenshot": "snapshot/th04-session-2-057.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:1:nil",
+          "dialog": "",
+          "game_frame": 75014,
+          "active": true,
+          "phase": 1,
+          "expected": "snapshot/th04-session-2-058.rgba",
+          "screenshot": "snapshot/th04-session-2-058.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:2:nil",
+          "dialog": "",
+          "game_frame": 75078,
+          "active": true,
+          "phase": 2,
+          "expected": "snapshot/th04-session-2-059.rgba",
+          "screenshot": "snapshot/th04-session-2-059.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:3:nil",
+          "dialog": "",
+          "game_frame": 76355,
+          "active": true,
+          "phase": 3,
+          "expected": "snapshot/th04-session-2-060.rgba",
+          "screenshot": "snapshot/th04-session-2-060.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:4:nil",
+          "dialog": "",
+          "game_frame": 76459,
+          "active": true,
+          "phase": 4,
+          "expected": "snapshot/th04-session-2-061.rgba",
+          "screenshot": "snapshot/th04-session-2-061.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:5:nil",
+          "dialog": "",
+          "game_frame": 76960,
+          "active": true,
+          "phase": 5,
+          "expected": "snapshot/th04-session-2-062.rgba",
+          "screenshot": "snapshot/th04-session-2-062.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:6:nil",
+          "dialog": "",
+          "game_frame": 78237,
+          "active": true,
+          "phase": 6,
+          "expected": "snapshot/th04-session-2-063.rgba",
+          "screenshot": "snapshot/th04-session-2-063.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:7:nil",
+          "dialog": "",
+          "game_frame": 78341,
+          "active": true,
+          "phase": 7,
+          "expected": "snapshot/th04-session-2-064.rgba",
+          "screenshot": "snapshot/th04-session-2-064.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:8:nil",
+          "dialog": "",
+          "game_frame": 78842,
+          "active": true,
+          "phase": 8,
+          "expected": "snapshot/th04-session-2-065.rgba",
+          "screenshot": "snapshot/th04-session-2-065.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:9:nil",
+          "dialog": "",
+          "game_frame": 80119,
+          "active": true,
+          "phase": 9,
+          "expected": "snapshot/th04-session-2-066.rgba",
+          "screenshot": "snapshot/th04-session-2-066.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:10:nil",
+          "dialog": "",
+          "game_frame": 80223,
+          "active": true,
+          "phase": 10,
+          "expected": "snapshot/th04-session-2-067.rgba",
+          "screenshot": "snapshot/th04-session-2-067.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:11:nil",
+          "dialog": "",
+          "game_frame": 80724,
+          "active": true,
+          "phase": 11,
+          "expected": "snapshot/th04-session-2-068.rgba",
+          "screenshot": "snapshot/th04-session-2-068.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:12:nil",
+          "dialog": "",
+          "game_frame": 81741,
+          "active": true,
+          "phase": 12,
+          "expected": "snapshot/th04-session-2-069.rgba",
+          "screenshot": "snapshot/th04-session-2-069.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:13:nil",
+          "dialog": "",
+          "game_frame": 81845,
+          "active": true,
+          "phase": 13,
+          "expected": "snapshot/th04-session-2-070.rgba",
+          "screenshot": "snapshot/th04-session-2-070.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:14:nil",
+          "dialog": "",
+          "game_frame": 82133,
+          "active": true,
+          "phase": 14,
+          "expected": "snapshot/th04-session-2-071.rgba",
+          "screenshot": "snapshot/th04-session-2-071.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:15:nil",
+          "dialog": "",
+          "game_frame": 83150,
+          "active": true,
+          "phase": 15,
+          "expected": "snapshot/th04-session-2-072.rgba",
+          "screenshot": "snapshot/th04-session-2-072.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:16:nil",
+          "dialog": "",
+          "game_frame": 83254,
+          "active": true,
+          "phase": 16,
+          "expected": "snapshot/th04-session-2-073.rgba",
+          "screenshot": "snapshot/th04-session-2-073.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:17:nil",
+          "dialog": "",
+          "game_frame": 83542,
+          "active": true,
+          "phase": 17,
+          "expected": "snapshot/th04-session-2-074.rgba",
+          "screenshot": "snapshot/th04-session-2-074.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:18:nil",
+          "dialog": "",
+          "game_frame": 84542,
+          "active": true,
+          "phase": 18,
+          "expected": "snapshot/th04-session-2-075.rgba",
+          "screenshot": "snapshot/th04-session-2-075.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:254:nil",
+          "dialog": "",
+          "game_frame": 84574,
+          "active": true,
+          "phase": 254,
+          "expected": "snapshot/th04-session-2-076.rgba",
+          "screenshot": "snapshot/th04-session-2-076.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:255:nil",
+          "dialog": "",
+          "game_frame": 84638,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-2-077.rgba",
+          "screenshot": "snapshot/th04-session-2-077.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:255:after",
+          "dialog": "after",
+          "game_frame": 84638,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-2-078.rgba",
+          "screenshot": "snapshot/th04-session-2-078.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "4:yuuka5:true:255:nil",
+          "dialog": "",
+          "game_frame": 84639,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-2-079.rgba",
+          "screenshot": "snapshot/th04-session-2-079.png",
+          "stage": 4,
+          "boss": "yuuka5"
+        },
+        {
+          "key": "5:yuuka6:false:0:nil",
+          "dialog": "",
+          "game_frame": 85128,
+          "active": false,
+          "phase": 0,
+          "expected": "snapshot/th04-session-2-080.rgba",
+          "screenshot": "snapshot/th04-session-2-080.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:false:0:before",
+          "dialog": "before",
+          "game_frame": 90325,
+          "active": false,
+          "phase": 0,
+          "expected": "snapshot/th04-session-2-081.rgba",
+          "screenshot": "snapshot/th04-session-2-081.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:0:nil",
+          "dialog": "",
+          "game_frame": 90326,
+          "active": true,
+          "phase": 0,
+          "expected": "snapshot/th04-session-2-082.rgba",
+          "screenshot": "snapshot/th04-session-2-082.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:1:nil",
+          "dialog": "",
+          "game_frame": 90454,
+          "active": true,
+          "phase": 1,
+          "expected": "snapshot/th04-session-2-083.rgba",
+          "screenshot": "snapshot/th04-session-2-083.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:2:nil",
+          "dialog": "",
+          "game_frame": 90518,
+          "active": true,
+          "phase": 2,
+          "expected": "snapshot/th04-session-2-084.rgba",
+          "screenshot": "snapshot/th04-session-2-084.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:3:nil",
+          "dialog": "",
+          "game_frame": 92506,
+          "active": true,
+          "phase": 3,
+          "expected": "snapshot/th04-session-2-085.rgba",
+          "screenshot": "snapshot/th04-session-2-085.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:4:nil",
+          "dialog": "",
+          "game_frame": 92634,
+          "active": true,
+          "phase": 4,
+          "expected": "snapshot/th04-session-2-086.rgba",
+          "screenshot": "snapshot/th04-session-2-086.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:5:nil",
+          "dialog": "",
+          "game_frame": 97435,
+          "active": true,
+          "phase": 5,
+          "expected": "snapshot/th04-session-2-087.rgba",
+          "screenshot": "snapshot/th04-session-2-087.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:6:nil",
+          "dialog": "",
+          "game_frame": 97472,
+          "active": true,
+          "phase": 6,
+          "expected": "snapshot/th04-session-2-088.rgba",
+          "screenshot": "snapshot/th04-session-2-088.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:7:nil",
+          "dialog": "",
+          "game_frame": 97793,
+          "active": true,
+          "phase": 7,
+          "expected": "snapshot/th04-session-2-089.rgba",
+          "screenshot": "snapshot/th04-session-2-089.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:8:nil",
+          "dialog": "",
+          "game_frame": 97946,
+          "active": true,
+          "phase": 8,
+          "expected": "snapshot/th04-session-2-090.rgba",
+          "screenshot": "snapshot/th04-session-2-090.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:9:nil",
+          "dialog": "",
+          "game_frame": 100653,
+          "active": true,
+          "phase": 9,
+          "expected": "snapshot/th04-session-2-091.rgba",
+          "screenshot": "snapshot/th04-session-2-091.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:10:nil",
+          "dialog": "",
+          "game_frame": 100690,
+          "active": true,
+          "phase": 10,
+          "expected": "snapshot/th04-session-2-092.rgba",
+          "screenshot": "snapshot/th04-session-2-092.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:11:nil",
+          "dialog": "",
+          "game_frame": 101011,
+          "active": true,
+          "phase": 11,
+          "expected": "snapshot/th04-session-2-093.rgba",
+          "screenshot": "snapshot/th04-session-2-093.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:12:nil",
+          "dialog": "",
+          "game_frame": 101066,
+          "active": true,
+          "phase": 12,
+          "expected": "snapshot/th04-session-2-094.rgba",
+          "screenshot": "snapshot/th04-session-2-094.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:13:nil",
+          "dialog": "",
+          "game_frame": 103729,
+          "active": true,
+          "phase": 13,
+          "expected": "snapshot/th04-session-2-095.rgba",
+          "screenshot": "snapshot/th04-session-2-095.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:14:nil",
+          "dialog": "",
+          "game_frame": 103800,
+          "active": true,
+          "phase": 14,
+          "expected": "snapshot/th04-session-2-096.rgba",
+          "screenshot": "snapshot/th04-session-2-096.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:15:nil",
+          "dialog": "",
+          "game_frame": 106394,
+          "active": true,
+          "phase": 15,
+          "expected": "snapshot/th04-session-2-097.rgba",
+          "screenshot": "snapshot/th04-session-2-097.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:16:nil",
+          "dialog": "",
+          "game_frame": 106522,
+          "active": true,
+          "phase": 16,
+          "expected": "snapshot/th04-session-2-098.rgba",
+          "screenshot": "snapshot/th04-session-2-098.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:17:nil",
+          "dialog": "",
+          "game_frame": 108737,
+          "active": true,
+          "phase": 17,
+          "expected": "snapshot/th04-session-2-099.rgba",
+          "screenshot": "snapshot/th04-session-2-099.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:254:nil",
+          "dialog": "",
+          "game_frame": 108769,
+          "active": true,
+          "phase": 254,
+          "expected": "snapshot/th04-session-2-100.rgba",
+          "screenshot": "snapshot/th04-session-2-100.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        },
+        {
+          "key": "5:yuuka6:true:255:nil",
+          "dialog": "",
+          "game_frame": 108833,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-2-101.rgba",
+          "screenshot": "snapshot/th04-session-2-101.png",
+          "stage": 5,
+          "boss": "yuuka6"
+        }
+      ],
+      "audio_requests": 140578,
+      "rank": 1,
+      "index": 2
+    },
+    {
+      "completed": true,
+      "renders": 272,
+      "refreshes": 32993,
+      "game_frames": 32567,
+      "result": "extra",
+      "character": 0,
+      "phases": [
+        {
+          "key": "6:mugetsu:false:0:nil",
+          "dialog": "",
+          "game_frame": 1,
+          "active": false,
+          "phase": 0,
+          "expected": "snapshot/th04-session-3-001.rgba",
+          "screenshot": "snapshot/th04-session-3-001.png",
+          "stage": 6,
+          "boss": "mugetsu"
+        },
+        {
+          "key": "6:mugetsu:false:0:before",
+          "dialog": "before",
+          "game_frame": 11196,
+          "active": false,
+          "phase": 0,
+          "expected": "snapshot/th04-session-3-002.rgba",
+          "screenshot": "snapshot/th04-session-3-002.png",
+          "stage": 6,
+          "boss": "mugetsu"
+        },
+        {
+          "key": "6:mugetsu:true:0:nil",
+          "dialog": "",
+          "game_frame": 11197,
+          "active": true,
+          "phase": 0,
+          "expected": "snapshot/th04-session-3-003.rgba",
+          "screenshot": "snapshot/th04-session-3-003.png",
+          "stage": 6,
+          "boss": "mugetsu"
+        },
+        {
+          "key": "6:mugetsu:true:1:nil",
+          "dialog": "",
+          "game_frame": 11325,
+          "active": true,
+          "phase": 1,
+          "expected": "snapshot/th04-session-3-004.rgba",
+          "screenshot": "snapshot/th04-session-3-004.png",
+          "stage": 6,
+          "boss": "mugetsu"
+        },
+        {
+          "key": "6:mugetsu:true:2:nil",
+          "dialog": "",
+          "game_frame": 11389,
+          "active": true,
+          "phase": 2,
+          "expected": "snapshot/th04-session-3-005.rgba",
+          "screenshot": "snapshot/th04-session-3-005.png",
+          "stage": 6,
+          "boss": "mugetsu"
+        },
+        {
+          "key": "6:mugetsu:true:3:nil",
+          "dialog": "",
+          "game_frame": 14869,
+          "active": true,
+          "phase": 3,
+          "expected": "snapshot/th04-session-3-006.rgba",
+          "screenshot": "snapshot/th04-session-3-006.png",
+          "stage": 6,
+          "boss": "mugetsu"
+        },
+        {
+          "key": "6:mugetsu:true:4:nil",
+          "dialog": "",
+          "game_frame": 14933,
+          "active": true,
+          "phase": 4,
+          "expected": "snapshot/th04-session-3-007.rgba",
+          "screenshot": "snapshot/th04-session-3-007.png",
+          "stage": 6,
+          "boss": "mugetsu"
+        },
+        {
+          "key": "6:mugetsu:true:5:nil",
+          "dialog": "",
+          "game_frame": 15125,
+          "active": true,
+          "phase": 5,
+          "expected": "snapshot/th04-session-3-008.rgba",
+          "screenshot": "snapshot/th04-session-3-008.png",
+          "stage": 6,
+          "boss": "mugetsu"
+        },
+        {
+          "key": "6:mugetsu:true:6:nil",
+          "dialog": "",
+          "game_frame": 15253,
+          "active": true,
+          "phase": 6,
+          "expected": "snapshot/th04-session-3-009.rgba",
+          "screenshot": "snapshot/th04-session-3-009.png",
+          "stage": 6,
+          "boss": "mugetsu"
+        },
+        {
+          "key": "6:mugetsu:true:7:nil",
+          "dialog": "",
+          "game_frame": 17029,
+          "active": true,
+          "phase": 7,
+          "expected": "snapshot/th04-session-3-010.rgba",
+          "screenshot": "snapshot/th04-session-3-010.png",
+          "stage": 6,
+          "boss": "mugetsu"
+        },
+        {
+          "key": "6:mugetsu:true:254:nil",
+          "dialog": "",
+          "game_frame": 17061,
+          "active": true,
+          "phase": 254,
+          "expected": "snapshot/th04-session-3-011.rgba",
+          "screenshot": "snapshot/th04-session-3-011.png",
+          "stage": 6,
+          "boss": "mugetsu"
+        },
+        {
+          "key": "6:mugetsu:true:255:nil",
+          "dialog": "",
+          "game_frame": 17125,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-3-012.rgba",
+          "screenshot": "snapshot/th04-session-3-012.png",
+          "stage": 6,
+          "boss": "mugetsu"
+        },
+        {
+          "key": "6:mugetsu:true:255:gengetsu",
+          "dialog": "gengetsu",
+          "game_frame": 17125,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-3-013.rgba",
+          "screenshot": "snapshot/th04-session-3-013.png",
+          "stage": 6,
+          "boss": "mugetsu"
+        },
+        {
+          "key": "6:gengetsu:true:0:nil",
+          "dialog": "",
+          "game_frame": 17126,
+          "active": true,
+          "phase": 0,
+          "expected": "snapshot/th04-session-3-014.rgba",
+          "screenshot": "snapshot/th04-session-3-014.png",
+          "stage": 6,
+          "boss": "gengetsu"
+        },
+        {
+          "key": "6:gengetsu:true:1:nil",
+          "dialog": "",
+          "game_frame": 17255,
+          "active": true,
+          "phase": 1,
+          "expected": "snapshot/th04-session-3-015.rgba",
+          "screenshot": "snapshot/th04-session-3-015.png",
+          "stage": 6,
+          "boss": "gengetsu"
+        },
+        {
+          "key": "6:gengetsu:true:2:nil",
+          "dialog": "",
+          "game_frame": 17319,
+          "active": true,
+          "phase": 2,
+          "expected": "snapshot/th04-session-3-016.rgba",
+          "screenshot": "snapshot/th04-session-3-016.png",
+          "stage": 6,
+          "boss": "gengetsu"
+        },
+        {
+          "key": "6:gengetsu:true:3:nil",
+          "dialog": "",
+          "game_frame": 20489,
+          "active": true,
+          "phase": 3,
+          "expected": "snapshot/th04-session-3-017.rgba",
+          "screenshot": "snapshot/th04-session-3-017.png",
+          "stage": 6,
+          "boss": "gengetsu"
+        },
+        {
+          "key": "6:gengetsu:true:4:nil",
+          "dialog": "",
+          "game_frame": 22293,
+          "active": true,
+          "phase": 4,
+          "expected": "snapshot/th04-session-3-018.rgba",
+          "screenshot": "snapshot/th04-session-3-018.png",
+          "stage": 6,
+          "boss": "gengetsu"
+        },
+        {
+          "key": "6:gengetsu:true:5:nil",
+          "dialog": "",
+          "game_frame": 25755,
+          "active": true,
+          "phase": 5,
+          "expected": "snapshot/th04-session-3-019.rgba",
+          "screenshot": "snapshot/th04-session-3-019.png",
+          "stage": 6,
+          "boss": "gengetsu"
+        },
+        {
+          "key": "6:gengetsu:true:6:nil",
+          "dialog": "",
+          "game_frame": 28791,
+          "active": true,
+          "phase": 6,
+          "expected": "snapshot/th04-session-3-020.rgba",
+          "screenshot": "snapshot/th04-session-3-020.png",
+          "stage": 6,
+          "boss": "gengetsu"
+        },
+        {
+          "key": "6:gengetsu:true:7:nil",
+          "dialog": "",
+          "game_frame": 28919,
+          "active": true,
+          "phase": 7,
+          "expected": "snapshot/th04-session-3-021.rgba",
+          "screenshot": "snapshot/th04-session-3-021.png",
+          "stage": 6,
+          "boss": "gengetsu"
+        },
+        {
+          "key": "6:gengetsu:true:8:nil",
+          "dialog": "",
+          "game_frame": 30310,
+          "active": true,
+          "phase": 8,
+          "expected": "snapshot/th04-session-3-022.rgba",
+          "screenshot": "snapshot/th04-session-3-022.png",
+          "stage": 6,
+          "boss": "gengetsu"
+        },
+        {
+          "key": "6:gengetsu:true:9:nil",
+          "dialog": "",
+          "game_frame": 32055,
+          "active": true,
+          "phase": 9,
+          "expected": "snapshot/th04-session-3-023.rgba",
+          "screenshot": "snapshot/th04-session-3-023.png",
+          "stage": 6,
+          "boss": "gengetsu"
+        },
+        {
+          "key": "6:gengetsu:true:254:nil",
+          "dialog": "",
+          "game_frame": 32087,
+          "active": true,
+          "phase": 254,
+          "expected": "snapshot/th04-session-3-024.rgba",
+          "screenshot": "snapshot/th04-session-3-024.png",
+          "stage": 6,
+          "boss": "gengetsu"
+        },
+        {
+          "key": "6:gengetsu:true:255:nil",
+          "dialog": "",
+          "game_frame": 32151,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-3-025.rgba",
+          "screenshot": "snapshot/th04-session-3-025.png",
+          "stage": 6,
+          "boss": "gengetsu"
+        },
+        {
+          "key": "6:gengetsu:true:255:extra_final",
+          "dialog": "extra_final",
+          "game_frame": 32151,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-3-026.rgba",
+          "screenshot": "snapshot/th04-session-3-026.png",
+          "stage": 6,
+          "boss": "gengetsu"
+        },
+        {
+          "key": "6:gengetsu:true:255:nil",
+          "dialog": "",
+          "game_frame": 32152,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-3-027.rgba",
+          "screenshot": "snapshot/th04-session-3-027.png",
+          "stage": 6,
+          "boss": "gengetsu"
+        }
+      ],
+      "audio_requests": 44808,
+      "rank": 4,
+      "index": 3
+    },
+    {
+      "completed": true,
+      "renders": 374,
+      "refreshes": 46052,
+      "game_frames": 45626,
+      "result": "extra",
+      "character": 1,
+      "phases": [
+        {
+          "key": "6:mugetsu:false:0:nil",
+          "dialog": "",
+          "game_frame": 1,
+          "active": false,
+          "phase": 0,
+          "expected": "snapshot/th04-session-4-001.rgba",
+          "screenshot": "snapshot/th04-session-4-001.png",
+          "stage": 6,
+          "boss": "mugetsu"
+        },
+        {
+          "key": "6:mugetsu:false:0:before",
+          "dialog": "before",
+          "game_frame": 11196,
+          "active": false,
+          "phase": 0,
+          "expected": "snapshot/th04-session-4-002.rgba",
+          "screenshot": "snapshot/th04-session-4-002.png",
+          "stage": 6,
+          "boss": "mugetsu"
+        },
+        {
+          "key": "6:mugetsu:true:0:nil",
+          "dialog": "",
+          "game_frame": 11197,
+          "active": true,
+          "phase": 0,
+          "expected": "snapshot/th04-session-4-003.rgba",
+          "screenshot": "snapshot/th04-session-4-003.png",
+          "stage": 6,
+          "boss": "mugetsu"
+        },
+        {
+          "key": "6:mugetsu:true:1:nil",
+          "dialog": "",
+          "game_frame": 11325,
+          "active": true,
+          "phase": 1,
+          "expected": "snapshot/th04-session-4-004.rgba",
+          "screenshot": "snapshot/th04-session-4-004.png",
+          "stage": 6,
+          "boss": "mugetsu"
+        },
+        {
+          "key": "6:mugetsu:true:2:nil",
+          "dialog": "",
+          "game_frame": 11389,
+          "active": true,
+          "phase": 2,
+          "expected": "snapshot/th04-session-4-005.rgba",
+          "screenshot": "snapshot/th04-session-4-005.png",
+          "stage": 6,
+          "boss": "mugetsu"
+        },
+        {
+          "key": "6:mugetsu:true:3:nil",
+          "dialog": "",
+          "game_frame": 15967,
+          "active": true,
+          "phase": 3,
+          "expected": "snapshot/th04-session-4-006.rgba",
+          "screenshot": "snapshot/th04-session-4-006.png",
+          "stage": 6,
+          "boss": "mugetsu"
+        },
+        {
+          "key": "6:mugetsu:true:4:nil",
+          "dialog": "",
+          "game_frame": 16031,
+          "active": true,
+          "phase": 4,
+          "expected": "snapshot/th04-session-4-007.rgba",
+          "screenshot": "snapshot/th04-session-4-007.png",
+          "stage": 6,
+          "boss": "mugetsu"
+        },
+        {
+          "key": "6:mugetsu:true:5:nil",
+          "dialog": "",
+          "game_frame": 16223,
+          "active": true,
+          "phase": 5,
+          "expected": "snapshot/th04-session-4-008.rgba",
+          "screenshot": "snapshot/th04-session-4-008.png",
+          "stage": 6,
+          "boss": "mugetsu"
+        },
+        {
+          "key": "6:mugetsu:true:6:nil",
+          "dialog": "",
+          "game_frame": 16351,
+          "active": true,
+          "phase": 6,
+          "expected": "snapshot/th04-session-4-009.rgba",
+          "screenshot": "snapshot/th04-session-4-009.png",
+          "stage": 6,
+          "boss": "mugetsu"
+        },
+        {
+          "key": "6:mugetsu:true:7:nil",
+          "dialog": "",
+          "game_frame": 20351,
+          "active": true,
+          "phase": 7,
+          "expected": "snapshot/th04-session-4-010.rgba",
+          "screenshot": "snapshot/th04-session-4-010.png",
+          "stage": 6,
+          "boss": "mugetsu"
+        },
+        {
+          "key": "6:mugetsu:true:254:nil",
+          "dialog": "",
+          "game_frame": 20383,
+          "active": true,
+          "phase": 254,
+          "expected": "snapshot/th04-session-4-011.rgba",
+          "screenshot": "snapshot/th04-session-4-011.png",
+          "stage": 6,
+          "boss": "mugetsu"
+        },
+        {
+          "key": "6:mugetsu:true:255:nil",
+          "dialog": "",
+          "game_frame": 20447,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-4-012.rgba",
+          "screenshot": "snapshot/th04-session-4-012.png",
+          "stage": 6,
+          "boss": "mugetsu"
+        },
+        {
+          "key": "6:mugetsu:true:255:gengetsu",
+          "dialog": "gengetsu",
+          "game_frame": 20447,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-4-013.rgba",
+          "screenshot": "snapshot/th04-session-4-013.png",
+          "stage": 6,
+          "boss": "mugetsu"
+        },
+        {
+          "key": "6:gengetsu:true:0:nil",
+          "dialog": "",
+          "game_frame": 20448,
+          "active": true,
+          "phase": 0,
+          "expected": "snapshot/th04-session-4-014.rgba",
+          "screenshot": "snapshot/th04-session-4-014.png",
+          "stage": 6,
+          "boss": "gengetsu"
+        },
+        {
+          "key": "6:gengetsu:true:1:nil",
+          "dialog": "",
+          "game_frame": 20577,
+          "active": true,
+          "phase": 1,
+          "expected": "snapshot/th04-session-4-015.rgba",
+          "screenshot": "snapshot/th04-session-4-015.png",
+          "stage": 6,
+          "boss": "gengetsu"
+        },
+        {
+          "key": "6:gengetsu:true:2:nil",
+          "dialog": "",
+          "game_frame": 20641,
+          "active": true,
+          "phase": 2,
+          "expected": "snapshot/th04-session-4-016.rgba",
+          "screenshot": "snapshot/th04-session-4-016.png",
+          "stage": 6,
+          "boss": "gengetsu"
+        },
+        {
+          "key": "6:gengetsu:true:3:nil",
+          "dialog": "",
+          "game_frame": 25218,
+          "active": true,
+          "phase": 3,
+          "expected": "snapshot/th04-session-4-017.rgba",
+          "screenshot": "snapshot/th04-session-4-017.png",
+          "stage": 6,
+          "boss": "gengetsu"
+        },
+        {
+          "key": "6:gengetsu:true:4:nil",
+          "dialog": "",
+          "game_frame": 29651,
+          "active": true,
+          "phase": 4,
+          "expected": "snapshot/th04-session-4-018.rgba",
+          "screenshot": "snapshot/th04-session-4-018.png",
+          "stage": 6,
+          "boss": "gengetsu"
+        },
+        {
+          "key": "6:gengetsu:true:5:nil",
+          "dialog": "",
+          "game_frame": 34084,
+          "active": true,
+          "phase": 5,
+          "expected": "snapshot/th04-session-4-019.rgba",
+          "screenshot": "snapshot/th04-session-4-019.png",
+          "stage": 6,
+          "boss": "gengetsu"
+        },
+        {
+          "key": "6:gengetsu:true:6:nil",
+          "dialog": "",
+          "game_frame": 38517,
+          "active": true,
+          "phase": 6,
+          "expected": "snapshot/th04-session-4-020.rgba",
+          "screenshot": "snapshot/th04-session-4-020.png",
+          "stage": 6,
+          "boss": "gengetsu"
+        },
+        {
+          "key": "6:gengetsu:true:7:nil",
+          "dialog": "",
+          "game_frame": 38645,
+          "active": true,
+          "phase": 7,
+          "expected": "snapshot/th04-session-4-021.rgba",
+          "screenshot": "snapshot/th04-session-4-021.png",
+          "stage": 6,
+          "boss": "gengetsu"
+        },
+        {
+          "key": "6:gengetsu:true:8:nil",
+          "dialog": "",
+          "game_frame": 40114,
+          "active": true,
+          "phase": 8,
+          "expected": "snapshot/th04-session-4-022.rgba",
+          "screenshot": "snapshot/th04-session-4-022.png",
+          "stage": 6,
+          "boss": "gengetsu"
+        },
+        {
+          "key": "6:gengetsu:true:9:nil",
+          "dialog": "",
+          "game_frame": 45114,
+          "active": true,
+          "phase": 9,
+          "expected": "snapshot/th04-session-4-023.rgba",
+          "screenshot": "snapshot/th04-session-4-023.png",
+          "stage": 6,
+          "boss": "gengetsu"
+        },
+        {
+          "key": "6:gengetsu:true:254:nil",
+          "dialog": "",
+          "game_frame": 45146,
+          "active": true,
+          "phase": 254,
+          "expected": "snapshot/th04-session-4-024.rgba",
+          "screenshot": "snapshot/th04-session-4-024.png",
+          "stage": 6,
+          "boss": "gengetsu"
+        },
+        {
+          "key": "6:gengetsu:true:255:nil",
+          "dialog": "",
+          "game_frame": 45210,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-4-025.rgba",
+          "screenshot": "snapshot/th04-session-4-025.png",
+          "stage": 6,
+          "boss": "gengetsu"
+        },
+        {
+          "key": "6:gengetsu:true:255:extra_final",
+          "dialog": "extra_final",
+          "game_frame": 45210,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-4-026.rgba",
+          "screenshot": "snapshot/th04-session-4-026.png",
+          "stage": 6,
+          "boss": "gengetsu"
+        },
+        {
+          "key": "6:gengetsu:true:255:nil",
+          "dialog": "",
+          "game_frame": 45211,
+          "active": true,
+          "phase": 255,
+          "expected": "snapshot/th04-session-4-027.rgba",
+          "screenshot": "snapshot/th04-session-4-027.png",
+          "stage": 6,
+          "boss": "gengetsu"
+        }
+      ],
+      "audio_requests": 61337,
+      "rank": 4,
+      "index": 4
+    }
+  ],
+  "renders": 2346,
+  "refreshes": 285424,
+  "game_frames": 281870,
+  "passed": true,
+  "finished": true,
+  "window": {
+    "activation_policy": 2,
+    "focused": false,
+    "visible": false
+  },
+  "scope": "两名原作自机的普通/Extra四条连续MAIN：真实资源、阻塞对话、HUD/标题/提示、全部对象池及实际Metal光栅显示；每个观察到的阶段保存640×400 GPU读回并与提交字节核对。显式关闭受弹消费、固定左右射击和两次Bomb。音频请求仅记录，不含正式练习、项目自机或六作验收。",
+  "run": "/private/tmp/th04-native-session-20261210eh",
+  "binary_sha256": "11f9179e020d1e6ededc22b32b42691ed281e9a3d718d6b8f58c9d9ab68cfbc0",
+  "rgba_bytes": 252928000,
+  "screenshots": [
+    {
+      "route": 1,
+      "key": "0:orange:false:0:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-001.png",
+      "sha256": "7691b732a38abb48a607417fae1ee2ed2f91c9e39a3cb221a09ad67feb5ff91f"
+    },
+    {
+      "route": 1,
+      "key": "0:orange:false:0:before",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-002.png",
+      "sha256": "ad6bd7205dff9d8b4c028e438de233a6829f914475579fa7e4ea7460bacb7016"
+    },
+    {
+      "route": 1,
+      "key": "0:orange:true:0:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-003.png",
+      "sha256": "436f57e98dbfc54f6c2b7dfa31470beb0c7bbc0e17738c7517f894b0cd24056a"
+    },
+    {
+      "route": 1,
+      "key": "0:orange:true:1:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-004.png",
+      "sha256": "b56660ecb34ab55ededca86d7a20fa60a5d2642e1bafa02fcdd291c521a67584"
+    },
+    {
+      "route": 1,
+      "key": "0:orange:true:2:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-005.png",
+      "sha256": "3517aa4b3bd8c3c25c5d1cef28108b2edaceb931200d18fe58c958205a8544fd"
+    },
+    {
+      "route": 1,
+      "key": "0:orange:true:3:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-006.png",
+      "sha256": "789d973cb3a79faf89f726bf5663cf98b5e3aa78e187bdc0535fea671a73bcf9"
+    },
+    {
+      "route": 1,
+      "key": "0:orange:true:4:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-007.png",
+      "sha256": "2930f32505d20514bcdec2a3a04e578923babb3c21367b47ae39ae9fcf529cb1"
+    },
+    {
+      "route": 1,
+      "key": "0:orange:true:5:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-008.png",
+      "sha256": "a076f1aded35d557343d8ea6489f9a9b7196177cafb4ddfba01fb7066a961bf2"
+    },
+    {
+      "route": 1,
+      "key": "0:orange:true:254:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-009.png",
+      "sha256": "17705a94b3abdb0a3cc8b9339eab18f6aa139df2eed7b1a64336be27a2d21696"
+    },
+    {
+      "route": 1,
+      "key": "0:orange:true:255:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-010.png",
+      "sha256": "96bd75b1a6266324428c4a6453cfe58e61404495bf8f273d1762d0a7646be952"
+    },
+    {
+      "route": 1,
+      "key": "0:orange:true:255:after",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-011.png",
+      "sha256": "96bd75b1a6266324428c4a6453cfe58e61404495bf8f273d1762d0a7646be952"
+    },
+    {
+      "route": 1,
+      "key": "0:orange:true:255:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-012.png",
+      "sha256": "84b3862feae26f41df2c2bb0cdd932b433c6e2565ac5165fb839d41f751dddef"
+    },
+    {
+      "route": 1,
+      "key": "1:kurumi:false:0:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-013.png",
+      "sha256": "97732f4ad803f9ac52fe8f214e715f88ef7c881f6d6f92182889f94dcf4ab582"
+    },
+    {
+      "route": 1,
+      "key": "1:kurumi:false:0:before",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-014.png",
+      "sha256": "4935d2f247bd19e0475d436c360f4ca36cbe7a59c692f75f31dd9a5250e33618"
+    },
+    {
+      "route": 1,
+      "key": "1:kurumi:true:0:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-015.png",
+      "sha256": "68729093d6160e54b609eb9d0834cc7574d617d0a14a787e1186e6354a5a4f18"
+    },
+    {
+      "route": 1,
+      "key": "1:kurumi:true:1:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-016.png",
+      "sha256": "7a6a8411933ae6d8648bc1cf0b6c3fb8fc54fa773308d6f847983fe14382891e"
+    },
+    {
+      "route": 1,
+      "key": "1:kurumi:true:2:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-017.png",
+      "sha256": "880b3d02163e1170dd85063cd87f6af3dd4d9b5a0d3b53a9a5f767428ebeeb22"
+    },
+    {
+      "route": 1,
+      "key": "1:kurumi:true:3:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-018.png",
+      "sha256": "025fda3e87b68826a403509e2724ee34e4226eb5f87f2f0a88f3aabb8939af08"
+    },
+    {
+      "route": 1,
+      "key": "1:kurumi:true:4:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-019.png",
+      "sha256": "9366782f6747645f70ec1fc28c366710a07f3150dbb7f9250bb99695be03cad3"
+    },
+    {
+      "route": 1,
+      "key": "1:kurumi:true:5:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-020.png",
+      "sha256": "adb911ae365f38747fc52368abfc460c696fa6e4754af5f9f80cdfd476d70488"
+    },
+    {
+      "route": 1,
+      "key": "1:kurumi:true:6:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-021.png",
+      "sha256": "fd7e87f5af0a7ce6ef93d9b62776717a49e60974201aa874a2b0f926c45b6644"
+    },
+    {
+      "route": 1,
+      "key": "1:kurumi:true:254:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-022.png",
+      "sha256": "180c93803377807b6b34d19ecfa0e16f8d495c22580785036955d91e51397c1d"
+    },
+    {
+      "route": 1,
+      "key": "1:kurumi:true:255:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-023.png",
+      "sha256": "5dbdbeea66e1142e434bc70b34f928ecf3902f67529895a05627a7f89b097c7e"
+    },
+    {
+      "route": 1,
+      "key": "1:kurumi:true:255:after",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-024.png",
+      "sha256": "5dbdbeea66e1142e434bc70b34f928ecf3902f67529895a05627a7f89b097c7e"
+    },
+    {
+      "route": 1,
+      "key": "1:kurumi:true:255:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-025.png",
+      "sha256": "08b39d3029996330b844d858bd4402e0f978f0b0eae346a25f69f1168a7cfe42"
+    },
+    {
+      "route": 1,
+      "key": "2:elly:false:0:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-026.png",
+      "sha256": "720a1f4f5fbb55337613e4d17eb6272fa21d7c0966e89d924e0d9fbbc8ff9e19"
+    },
+    {
+      "route": 1,
+      "key": "2:elly:false:0:before",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-027.png",
+      "sha256": "c7dc9affc3c4090b3e7875d80205d6a012ab886474f2f97c3cd8d1811d8dc685"
+    },
+    {
+      "route": 1,
+      "key": "2:elly:true:1:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-028.png",
+      "sha256": "6a260934d6a60eddb673c8ea6f23acacc30d8b8bf4f6e561ff37a7e2379a95b1"
+    },
+    {
+      "route": 1,
+      "key": "2:elly:true:2:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-029.png",
+      "sha256": "ac6fd7bc75696ce83c79369903232e648cd460537dfb4753af21a68858721195"
+    },
+    {
+      "route": 1,
+      "key": "2:elly:true:3:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-030.png",
+      "sha256": "5eb5d9a0a5f060258a2bd8feb4d68ee80cf8364d3bb93e49c73b1692a6b7b5f0"
+    },
+    {
+      "route": 1,
+      "key": "2:elly:true:4:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-031.png",
+      "sha256": "3291bcb61abd66a461fe5858f7227192435e0a87a3ac478ba3f861f6f6ac9145"
+    },
+    {
+      "route": 1,
+      "key": "2:elly:true:254:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-032.png",
+      "sha256": "f9eb2a056da64bfd0f6b7388484f3be65dd79c954bafc60242c308c1e61600f3"
+    },
+    {
+      "route": 1,
+      "key": "2:elly:true:255:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-033.png",
+      "sha256": "8b7495ed139fdeb190e5cbfe699ded064a9a9dbe7c51acc653032ed9cfa2efa0"
+    },
+    {
+      "route": 1,
+      "key": "2:elly:true:255:after",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-034.png",
+      "sha256": "8b7495ed139fdeb190e5cbfe699ded064a9a9dbe7c51acc653032ed9cfa2efa0"
+    },
+    {
+      "route": 1,
+      "key": "2:elly:true:255:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-035.png",
+      "sha256": "59a049d876910ddf3a901744208e0197e0158c6ebedeb0b5de42378a2dbf5cc4"
+    },
+    {
+      "route": 1,
+      "key": "3:marisa:false:0:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-036.png",
+      "sha256": "76c28ed23007b7cda20da053ecce9ad1108cd0c234b0eac7520fb312bdacb57e"
+    },
+    {
+      "route": 1,
+      "key": "3:marisa:false:0:before",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-037.png",
+      "sha256": "c6d80005849f90fe70f1cf7dca531a54562bc0c29045c50de926ff3812ec45b6"
+    },
+    {
+      "route": 1,
+      "key": "3:marisa:true:0:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-038.png",
+      "sha256": "39c4a0f2bae6a4b5408b0006ba6a41125330564393b7e4c4fb8eb5931d0ed8ee"
+    },
+    {
+      "route": 1,
+      "key": "3:marisa:true:1:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-039.png",
+      "sha256": "7b2a8401eaac2b07ad585f77b5152e45a078c0084b1e3db286004323eeab2682"
+    },
+    {
+      "route": 1,
+      "key": "3:marisa:true:2:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-040.png",
+      "sha256": "188ad704e068a1a02adf969497af1efcfc82334a845504199e703fe1696c6444"
+    },
+    {
+      "route": 1,
+      "key": "3:marisa:true:3:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-041.png",
+      "sha256": "9d3d2034e6ab4afa910ffc58fcc04e3d394d8cfa6a40717d6edf95f0d65a8f31"
+    },
+    {
+      "route": 1,
+      "key": "3:marisa:true:254:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-042.png",
+      "sha256": "9cc9c446e8fe6cf76381a449e6da8e37a5c5bbc882a3e61452bcba4fb2d8db1c"
+    },
+    {
+      "route": 1,
+      "key": "3:marisa:true:255:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-043.png",
+      "sha256": "86ee7403224f47436a52fe276ef2c8af99d0e2fc70d3bf3101de1f571df1c3f5"
+    },
+    {
+      "route": 1,
+      "key": "3:marisa:true:255:after",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-044.png",
+      "sha256": "86ee7403224f47436a52fe276ef2c8af99d0e2fc70d3bf3101de1f571df1c3f5"
+    },
+    {
+      "route": 1,
+      "key": "3:marisa:true:255:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-045.png",
+      "sha256": "22d01b8d39c8ff5abb955954ff30d1e668609ce13c8f15770a524ae0b59fe33e"
+    },
+    {
+      "route": 1,
+      "key": "4:yuuka5:false:0:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-046.png",
+      "sha256": "464841793b3aa49f7c15641ee74a292cbb2d1846b6bf962da418a4a279a5f26d"
+    },
+    {
+      "route": 1,
+      "key": "4:yuuka5:false:0:before",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-047.png",
+      "sha256": "1fa0926a20b0108b3e6b51572e14e8a96f5233171546777ce6ca9b9b210fee18"
+    },
+    {
+      "route": 1,
+      "key": "4:yuuka5:true:0:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-048.png",
+      "sha256": "f824aedf36a8fc8e77e7bb757a0a6b174a513302a0febfbb2f913778bae04a5d"
+    },
+    {
+      "route": 1,
+      "key": "4:yuuka5:true:1:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-049.png",
+      "sha256": "8df7a6790376c9dc840772dd45cb29027772534c0d2436f1d6981405ba245876"
+    },
+    {
+      "route": 1,
+      "key": "4:yuuka5:true:2:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-050.png",
+      "sha256": "09ddfea5d774fdc21931cd7542a22084e87ea8f6abb51537fdf8ab2a99480bf2"
+    },
+    {
+      "route": 1,
+      "key": "4:yuuka5:true:3:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-051.png",
+      "sha256": "94d734d1d0528ffed3c514f40909b5dcbf994d998fd0f1e5bb9a1c4b43947c9e"
+    },
+    {
+      "route": 1,
+      "key": "4:yuuka5:true:4:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-052.png",
+      "sha256": "81e3a171495cc2f2cb0515ee5a38598a4a0273eb202ff742e998313cc79e5c84"
+    },
+    {
+      "route": 1,
+      "key": "4:yuuka5:true:5:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-053.png",
+      "sha256": "b4075e6a5f69c775bc8735ada3f200d74a679489e543e7e9f7a682aa58aa4471"
+    },
+    {
+      "route": 1,
+      "key": "4:yuuka5:true:6:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-054.png",
+      "sha256": "67b3004f96c6cc2cb98c939053a95453eac8070f52f383c990ef7ffe774bc92d"
+    },
+    {
+      "route": 1,
+      "key": "4:yuuka5:true:7:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-055.png",
+      "sha256": "d8b3e4cbd610856cfa462435d7ff98f3c986cf41e4b740d819a1d8b63a7a06cb"
+    },
+    {
+      "route": 1,
+      "key": "4:yuuka5:true:8:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-056.png",
+      "sha256": "4ac94d2c8cb0f2eea48aaaf25662a3a9fe52394f5605e8f97e1a24edba33924a"
+    },
+    {
+      "route": 1,
+      "key": "4:yuuka5:true:9:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-057.png",
+      "sha256": "562e7fb42acfcf71688ce2fa32bb83ab4ab24385a90a0cac3c97e887510418ff"
+    },
+    {
+      "route": 1,
+      "key": "4:yuuka5:true:10:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-058.png",
+      "sha256": "a76e35d73111873f27db04213638748b6402d7d6a189fd6ffd623e4f11d95573"
+    },
+    {
+      "route": 1,
+      "key": "4:yuuka5:true:11:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-059.png",
+      "sha256": "179b7b5910fb0fa14be9ee7b918c6f9bc269496b2dda980078f9b368685e3891"
+    },
+    {
+      "route": 1,
+      "key": "4:yuuka5:true:12:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-060.png",
+      "sha256": "0a1fb631e237101eaadec994bde8a7ab202367a709210909455745c0c9aa7378"
+    },
+    {
+      "route": 1,
+      "key": "4:yuuka5:true:13:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-061.png",
+      "sha256": "5d7f76b448a12f4108d6309a069f7fd974211395d6651640e10c8935097504b7"
+    },
+    {
+      "route": 1,
+      "key": "4:yuuka5:true:14:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-062.png",
+      "sha256": "07e95b2a3e31383b6484bc557587b3846d45da0733f4d22204f9c7c8b6533a17"
+    },
+    {
+      "route": 1,
+      "key": "4:yuuka5:true:15:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-063.png",
+      "sha256": "552a8f95b237c51cc10d055e00a8c8976ed7aa4247279365d34d0823cce6cef6"
+    },
+    {
+      "route": 1,
+      "key": "4:yuuka5:true:16:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-064.png",
+      "sha256": "2b163b8095265176024268a8ac80c2e434ba9e9a7e5b08f1ef073c755298c79f"
+    },
+    {
+      "route": 1,
+      "key": "4:yuuka5:true:17:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-065.png",
+      "sha256": "29be6d2c0fff8ad0b0bc228c8c15f0dc93018b3120e981ca867421197c49ffa1"
+    },
+    {
+      "route": 1,
+      "key": "4:yuuka5:true:18:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-066.png",
+      "sha256": "4933794a42052f7b6ee95d317f14cef8c0b673a475a3c59f91d11c53eb3dc137"
+    },
+    {
+      "route": 1,
+      "key": "4:yuuka5:true:254:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-067.png",
+      "sha256": "58b2842311ac14c8122f6226b0903521ed25a7a67e000f40d24002d4cbd2c364"
+    },
+    {
+      "route": 1,
+      "key": "4:yuuka5:true:255:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-068.png",
+      "sha256": "7277c2f9e949b9ca6550fff6d1807933efde17e2a99c240dbbfcd41041c2131e"
+    },
+    {
+      "route": 1,
+      "key": "4:yuuka5:true:255:after",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-069.png",
+      "sha256": "7277c2f9e949b9ca6550fff6d1807933efde17e2a99c240dbbfcd41041c2131e"
+    },
+    {
+      "route": 1,
+      "key": "4:yuuka5:true:255:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-070.png",
+      "sha256": "48a9944facdaa269de63e0adde13c389bd5edd52751af813e3dedad6a9a349ce"
+    },
+    {
+      "route": 1,
+      "key": "5:yuuka6:false:0:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-071.png",
+      "sha256": "533f43cd38af4aefc925234ba3532ac981d98df87e05718947da03e4909e378f"
+    },
+    {
+      "route": 1,
+      "key": "5:yuuka6:false:0:before",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-072.png",
+      "sha256": "1ea67b270ada4cbcecc567fed0a29effd86ae565cefd2d77213513302e0d7aec"
+    },
+    {
+      "route": 1,
+      "key": "5:yuuka6:true:0:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-073.png",
+      "sha256": "26dae94c4960182c729ec828fb3e577ceab2f596c60087561c935d0aef12699e"
+    },
+    {
+      "route": 1,
+      "key": "5:yuuka6:true:1:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-074.png",
+      "sha256": "97519f3f3a8062e89008880869dac9ab21278fa2bde81c7879f979c69f7595e5"
+    },
+    {
+      "route": 1,
+      "key": "5:yuuka6:true:2:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-075.png",
+      "sha256": "7fcef20ad6fa2cdfc38414c71080c9a82dad3d43c8bae9ccb394ec359a674ec9"
+    },
+    {
+      "route": 1,
+      "key": "5:yuuka6:true:3:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-076.png",
+      "sha256": "5f489ed999e422936ed834fc17f1adcc0e9112b6a17c37ed0d5d5675c0961a07"
+    },
+    {
+      "route": 1,
+      "key": "5:yuuka6:true:4:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-077.png",
+      "sha256": "9fc5a3c872375a6309cb44a87c1cb95fb615521dbe38901f07d691351991e97c"
+    },
+    {
+      "route": 1,
+      "key": "5:yuuka6:true:5:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-078.png",
+      "sha256": "eeedadecb78bfe4ce52cb4a14a74b9cec51740b50f63d1bd26d4278691befcb8"
+    },
+    {
+      "route": 1,
+      "key": "5:yuuka6:true:6:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-079.png",
+      "sha256": "61f88da1304a12871b30fc3e71a10ba7a62ca9c567c3e9827350ab3048c3ca2b"
+    },
+    {
+      "route": 1,
+      "key": "5:yuuka6:true:7:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-080.png",
+      "sha256": "66275378abb2da13122007f85639bb26830e3b682effd6dd8bfbcb378dc614e1"
+    },
+    {
+      "route": 1,
+      "key": "5:yuuka6:true:8:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-081.png",
+      "sha256": "a3ff0ecb2b044883759a62c057b60a91bc736f8bcdcd607cef5a84d6bbe52340"
+    },
+    {
+      "route": 1,
+      "key": "5:yuuka6:true:9:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-082.png",
+      "sha256": "a60b60f1749273232ca2cd69b525604196623574797c6241bb666339eac78af3"
+    },
+    {
+      "route": 1,
+      "key": "5:yuuka6:true:10:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-083.png",
+      "sha256": "8390704e971a7c3909a0f42446753989cc00a54f133a5c0bd2dce435bac2707f"
+    },
+    {
+      "route": 1,
+      "key": "5:yuuka6:true:11:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-084.png",
+      "sha256": "544cdf212e7ba9ecc4ece6c8867c731453b5de7d3ee7f0daa8e5ac3d3575d0b4"
+    },
+    {
+      "route": 1,
+      "key": "5:yuuka6:true:12:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-085.png",
+      "sha256": "fdf48abf091c988840e319c1d6cf73a66afaf7e9373b5140c59ec0ba553c21ee"
+    },
+    {
+      "route": 1,
+      "key": "5:yuuka6:true:13:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-086.png",
+      "sha256": "5a672b49c4d3d93acb53bfbddd5e3ab8634b0e4dd780c007f323e069effe3f32"
+    },
+    {
+      "route": 1,
+      "key": "5:yuuka6:true:14:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-087.png",
+      "sha256": "d6fd4f92b2afc7fb49b3f8043e9e3f03c4ba88579983d1e1996a2c5c37cc4b2c"
+    },
+    {
+      "route": 1,
+      "key": "5:yuuka6:true:15:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-088.png",
+      "sha256": "271d242be3430c698c727275ab6a5470c34bcfdcf17daf13f60dddc226122076"
+    },
+    {
+      "route": 1,
+      "key": "5:yuuka6:true:16:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-089.png",
+      "sha256": "c8fa53fc0d858612cfd11a4a5be7654e560d720f42438672d5b354944fcdab29"
+    },
+    {
+      "route": 1,
+      "key": "5:yuuka6:true:17:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-090.png",
+      "sha256": "258d69b01fa87cdf26684356b4205e907926c80fa68daaca11ec3a1041ea2d9d"
+    },
+    {
+      "route": 1,
+      "key": "5:yuuka6:true:254:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-091.png",
+      "sha256": "6a03236fe3c244e54098f17f9b7945f04c41d397c4286dff6e7a01ad59889e09"
+    },
+    {
+      "route": 1,
+      "key": "5:yuuka6:true:255:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-1-092.png",
+      "sha256": "3b5fc1dcb9513ca77b2fa9296f358f9c87475eacac6ec40ff8181ed59b0986d1"
+    },
+    {
+      "route": 2,
+      "key": "0:orange:false:0:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-001.png",
+      "sha256": "f3ad50753bb292f796723476ff5f51d6dfa85cc0d648febd07b5cee016b2fe4c"
+    },
+    {
+      "route": 2,
+      "key": "0:orange:false:0:before",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-002.png",
+      "sha256": "b16085f0d31a14921cee832e45dece029890bc2293f5f79058cf62caab6c46a8"
+    },
+    {
+      "route": 2,
+      "key": "0:orange:true:0:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-003.png",
+      "sha256": "33bb6089d60449b0c6cf816c2e564c7f6ffb0220dfcf1769d9314d3a7a063a09"
+    },
+    {
+      "route": 2,
+      "key": "0:orange:true:1:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-004.png",
+      "sha256": "0cbf0d18467a5ee7a6b7d082e97c352aa5325aaa2e2a340ffb157ec210c0cc81"
+    },
+    {
+      "route": 2,
+      "key": "0:orange:true:2:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-005.png",
+      "sha256": "2c9d32ef4cb9ffc67e5e0a5a99ac8b1e489509f74256be2e84a6ca45171b3054"
+    },
+    {
+      "route": 2,
+      "key": "0:orange:true:3:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-006.png",
+      "sha256": "74e84341fca849433368fc926bc1070d8474b75ff7489e4f83a0e7fd23f6dbeb"
+    },
+    {
+      "route": 2,
+      "key": "0:orange:true:4:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-007.png",
+      "sha256": "f2430756cbd910746fccf2370c2c0b9df2b0ba7690f2ead2aec8e54393b4237e"
+    },
+    {
+      "route": 2,
+      "key": "0:orange:true:5:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-008.png",
+      "sha256": "318fbd1d85644bdf13ac6ce70a028fdc32367659aa54f6b16ee85a4118788251"
+    },
+    {
+      "route": 2,
+      "key": "0:orange:true:254:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-009.png",
+      "sha256": "d3600c6bc830f1777bebad2c0012cad09489341eb6b14dab5af05441e73ec28c"
+    },
+    {
+      "route": 2,
+      "key": "0:orange:true:255:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-010.png",
+      "sha256": "6b6c1048cc982ddaeff19d9e9956ca8bd5a61a69fcc02cea65285a764a262a20"
+    },
+    {
+      "route": 2,
+      "key": "0:orange:true:255:after",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-011.png",
+      "sha256": "6b6c1048cc982ddaeff19d9e9956ca8bd5a61a69fcc02cea65285a764a262a20"
+    },
+    {
+      "route": 2,
+      "key": "0:orange:true:255:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-012.png",
+      "sha256": "f301b08b827e6d93b755090d3e5d752bc18b90eb2fd1401b3a9a48278d2972a6"
+    },
+    {
+      "route": 2,
+      "key": "1:kurumi:false:0:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-013.png",
+      "sha256": "9964dfc783f0836463210596af2be34dea6a7de9d334093ea517a833b2b62537"
+    },
+    {
+      "route": 2,
+      "key": "1:kurumi:false:0:before",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-014.png",
+      "sha256": "fc10e60f20c744a9b6cba615d6babdd5d10bd41155d70767e85e321bd0224bae"
+    },
+    {
+      "route": 2,
+      "key": "1:kurumi:true:0:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-015.png",
+      "sha256": "092c1fad0d7bbd1aba30707865ca90a1e38ca0355e2f4820721bd87b6f314689"
+    },
+    {
+      "route": 2,
+      "key": "1:kurumi:true:1:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-016.png",
+      "sha256": "cdeded3730805dfb0226ba715d6331dd21479c6f8d93143d7cea92fa8df1f8d2"
+    },
+    {
+      "route": 2,
+      "key": "1:kurumi:true:2:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-017.png",
+      "sha256": "3794ec479800310abeebd08c9ccaf4773316bf96f9b1c622da9d77ce3bdc1627"
+    },
+    {
+      "route": 2,
+      "key": "1:kurumi:true:3:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-018.png",
+      "sha256": "ac629d87880d041c8398dbe41328e28761fcbc069033426b42f6a671e0e832d8"
+    },
+    {
+      "route": 2,
+      "key": "1:kurumi:true:4:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-019.png",
+      "sha256": "b0b77dfa7f956c60ed564bf06e89ac2d55dc07ce9d0a5bc5e63edf41b85731b9"
+    },
+    {
+      "route": 2,
+      "key": "1:kurumi:true:5:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-020.png",
+      "sha256": "bd31a43662e195b4cdd09e27e3df8f65a02ba0d1bc5b9876c0906a7d6d132292"
+    },
+    {
+      "route": 2,
+      "key": "1:kurumi:true:6:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-021.png",
+      "sha256": "117db63cb65a92160d0cf32e97a9967a0112442ce925efb0fb191ea4344042c3"
+    },
+    {
+      "route": 2,
+      "key": "1:kurumi:true:254:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-022.png",
+      "sha256": "f4a499d57fd182609c1a2e4992b3798d51e57d2f0924fa0a480d50a82d07d312"
+    },
+    {
+      "route": 2,
+      "key": "1:kurumi:true:255:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-023.png",
+      "sha256": "129e2c35925e722d7c351a4b7c05d35c0061b2167a2b3f7c82a9d4e6a7737230"
+    },
+    {
+      "route": 2,
+      "key": "1:kurumi:true:255:after",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-024.png",
+      "sha256": "129e2c35925e722d7c351a4b7c05d35c0061b2167a2b3f7c82a9d4e6a7737230"
+    },
+    {
+      "route": 2,
+      "key": "1:kurumi:true:255:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-025.png",
+      "sha256": "dd65af30bf5d976045a8abac59d4189543a9ee525bce74709621122289f3b147"
+    },
+    {
+      "route": 2,
+      "key": "2:elly:false:0:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-026.png",
+      "sha256": "9a9e8387efcd53b8c3c52f92cab7c1739e7a349f68350ea1f74742f9c1fc95d7"
+    },
+    {
+      "route": 2,
+      "key": "2:elly:false:0:before",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-027.png",
+      "sha256": "18b42d04ff18468347ff6782695db4e6ee32e9bcd0cf2cf1bc109b3245afbd73"
+    },
+    {
+      "route": 2,
+      "key": "2:elly:true:1:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-028.png",
+      "sha256": "6008d4c3e85cf8902cbf71597c7baff00dcc8b94f62d90cfb7eecffbf2e3b39e"
+    },
+    {
+      "route": 2,
+      "key": "2:elly:true:2:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-029.png",
+      "sha256": "ab705738c970d3740770eab976b13043e75907230428c7a0b124cfd195dd3b3d"
+    },
+    {
+      "route": 2,
+      "key": "2:elly:true:3:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-030.png",
+      "sha256": "a3d0abb710297e914e4b595d081e877e718640005841b51efc36e2458e6da961"
+    },
+    {
+      "route": 2,
+      "key": "2:elly:true:4:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-031.png",
+      "sha256": "18c18de84c8c61420b9925bcc088742ae31ad4e577b1caa605ef412f863a4b55"
+    },
+    {
+      "route": 2,
+      "key": "2:elly:true:254:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-032.png",
+      "sha256": "b857a9d6b2cb759beeee7dccc1effcac08eec4eecbb2a3751c47a6b77f051ac4"
+    },
+    {
+      "route": 2,
+      "key": "2:elly:true:255:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-033.png",
+      "sha256": "63c66ed2a56a0d38e1eac3c0856eeac069b2d592663ceb56e4c4a5249b186a88"
+    },
+    {
+      "route": 2,
+      "key": "2:elly:true:255:after",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-034.png",
+      "sha256": "63c66ed2a56a0d38e1eac3c0856eeac069b2d592663ceb56e4c4a5249b186a88"
+    },
+    {
+      "route": 2,
+      "key": "2:elly:true:255:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-035.png",
+      "sha256": "ffc6db1ccb099b2c15929452d1325c321da865eefb6af86a5c17e9d77d05b4c6"
+    },
+    {
+      "route": 2,
+      "key": "3:reimu:false:0:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-036.png",
+      "sha256": "5148087bf41b4e155c10fa3503b0a9c6046bbb8fbe974d34a74d3605b19d5f60"
+    },
+    {
+      "route": 2,
+      "key": "3:reimu:false:0:before",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-037.png",
+      "sha256": "850d9413b5e2a28cf0f4fea8993a37b336ec3af4a2d6e8c35ecbf00a834358d2"
+    },
+    {
+      "route": 2,
+      "key": "3:reimu:true:0:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-038.png",
+      "sha256": "6a4ae915f8d6f81cef55849621bb4459d1cc8cff888a1f5b00473e92b0cd2cda"
+    },
+    {
+      "route": 2,
+      "key": "3:reimu:true:1:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-039.png",
+      "sha256": "b19b596859fc1cda2e4c2404bf0911bdca321d7427038f5e9bcf7495ef2cbe49"
+    },
+    {
+      "route": 2,
+      "key": "3:reimu:true:2:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-040.png",
+      "sha256": "585d469611ef7530c1a6b995f2631d17941cef5d98f065ccaed63bace9ff8b58"
+    },
+    {
+      "route": 2,
+      "key": "3:reimu:true:3:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-041.png",
+      "sha256": "57de59fc107a06c6a6fd0d9e797eee0259bd17a9a3cae7543aecad9f58cf1941"
+    },
+    {
+      "route": 2,
+      "key": "3:reimu:true:4:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-042.png",
+      "sha256": "f1cc88799fceaed35f7973f759bc9b69c25c0b6bf1e9c512b3aad918bf59eaa4"
+    },
+    {
+      "route": 2,
+      "key": "3:reimu:true:5:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-043.png",
+      "sha256": "7595725f08969114c71227cf9ee0c3637f78f85093f7895744c9cacb773b44b2"
+    },
+    {
+      "route": 2,
+      "key": "3:reimu:true:6:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-044.png",
+      "sha256": "134342f30c254233116c42a89a5d8ff187939c9ae8c386dd8865de2ec434ba5e"
+    },
+    {
+      "route": 2,
+      "key": "3:reimu:true:7:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-045.png",
+      "sha256": "9ccda1b25f05d001798f756b13b8e0cad265eec19cfe5d10af2a64ce751f7dbb"
+    },
+    {
+      "route": 2,
+      "key": "3:reimu:true:8:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-046.png",
+      "sha256": "e9431016b3c057432033a560511bf5f65d4df8eb36e2a8302fedd4206b0de8e1"
+    },
+    {
+      "route": 2,
+      "key": "3:reimu:true:9:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-047.png",
+      "sha256": "10327dfcd09b2f3313684ea93d8fc1f148d6d0b482647bcc58a5c54afb48cd83"
+    },
+    {
+      "route": 2,
+      "key": "3:reimu:true:10:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-048.png",
+      "sha256": "e65152b56f982c9bd79e841a584d231d9b3b58e9af447c25ec8bb6b39deec298"
+    },
+    {
+      "route": 2,
+      "key": "3:reimu:true:11:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-049.png",
+      "sha256": "befabf636c4d742e59db33d7a3ff7745024d31c82b44f9c4e82ab7f02237e845"
+    },
+    {
+      "route": 2,
+      "key": "3:reimu:true:12:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-050.png",
+      "sha256": "ce52107eeefeca9ffc13b21e02478433c3adadff97da283e0c0d70e8d31dc348"
+    },
+    {
+      "route": 2,
+      "key": "3:reimu:true:254:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-051.png",
+      "sha256": "697c2449fbcd04da02028dda639c7c88b2dfc00f4a382b2cd3564669f36d392d"
+    },
+    {
+      "route": 2,
+      "key": "3:reimu:true:255:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-052.png",
+      "sha256": "4cb767ad9c463586dc1d8b7279aa42a9ae77092d4b2a5016fd1b2aadd912dfd3"
+    },
+    {
+      "route": 2,
+      "key": "3:reimu:true:255:after",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-053.png",
+      "sha256": "4cb767ad9c463586dc1d8b7279aa42a9ae77092d4b2a5016fd1b2aadd912dfd3"
+    },
+    {
+      "route": 2,
+      "key": "3:reimu:true:255:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-054.png",
+      "sha256": "694a1283aa1bfb9adcbb9d82ffc0fd0607b93ee9c1416f1e48f96b66c949c9ba"
+    },
+    {
+      "route": 2,
+      "key": "4:yuuka5:false:0:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-055.png",
+      "sha256": "a8d07b1e4b12e4d9bde9c3f9257e0631eb57b0fd7de3371feda7c213e51402db"
+    },
+    {
+      "route": 2,
+      "key": "4:yuuka5:false:0:before",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-056.png",
+      "sha256": "656110f363717c10a81b32cd9d788b3320e76625e504bd87835de8e2d358f49c"
+    },
+    {
+      "route": 2,
+      "key": "4:yuuka5:true:0:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-057.png",
+      "sha256": "80ca0a0d3a0d842e9bd3220782382812e8ded3ed15b68aed11eb9646ddf279d4"
+    },
+    {
+      "route": 2,
+      "key": "4:yuuka5:true:1:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-058.png",
+      "sha256": "dc707025b48ed3459d6679814bbfd2c3470ee2df51987efa99dc9c3a0c0a4b5d"
+    },
+    {
+      "route": 2,
+      "key": "4:yuuka5:true:2:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-059.png",
+      "sha256": "81d3dcd12587d2afeddc0687c3c6d67ddbc76644af89bd8ee2d326c615e3ac23"
+    },
+    {
+      "route": 2,
+      "key": "4:yuuka5:true:3:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-060.png",
+      "sha256": "30af694102b1e8406bbc865ce8929369ee177e84dc177657fa28a04885e7f489"
+    },
+    {
+      "route": 2,
+      "key": "4:yuuka5:true:4:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-061.png",
+      "sha256": "1ae7d8858f969d4a377a16aa8309611a2b5f278f9c522b46e9daa5998a8bdd6f"
+    },
+    {
+      "route": 2,
+      "key": "4:yuuka5:true:5:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-062.png",
+      "sha256": "77d6ea97ecf10efad62b94ae10d09a3f50a7bec47dc0af00cc434f8741ad989c"
+    },
+    {
+      "route": 2,
+      "key": "4:yuuka5:true:6:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-063.png",
+      "sha256": "33ffb5de90ab024ec93d83977a4b7158665c8d7884eff96bac418c1361fcde32"
+    },
+    {
+      "route": 2,
+      "key": "4:yuuka5:true:7:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-064.png",
+      "sha256": "895de119260bdadae01104bfd63e2945d5e67e0791a998379f8c2042e992dd3a"
+    },
+    {
+      "route": 2,
+      "key": "4:yuuka5:true:8:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-065.png",
+      "sha256": "d00c42123c4985eca86bd4c6c03fa6f8f2613d84f9162a88a9e9b8f6c306931c"
+    },
+    {
+      "route": 2,
+      "key": "4:yuuka5:true:9:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-066.png",
+      "sha256": "d82b271b5910a0f54fda6e9edb0c6a53d7763f11e91350b395bbee8bbb30f166"
+    },
+    {
+      "route": 2,
+      "key": "4:yuuka5:true:10:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-067.png",
+      "sha256": "80a7ea0c18758b06dc627c8ec11b479293be73ecf0fcd45dadd3b861c3a47eb4"
+    },
+    {
+      "route": 2,
+      "key": "4:yuuka5:true:11:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-068.png",
+      "sha256": "b55f3282e57b91593e4980d73a249cfc4011f05c4cee4523521c083049a60e09"
+    },
+    {
+      "route": 2,
+      "key": "4:yuuka5:true:12:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-069.png",
+      "sha256": "cc211abf32190cfa8d368fe2957bf888aa3718c82f48ef2e28620356f5ea3473"
+    },
+    {
+      "route": 2,
+      "key": "4:yuuka5:true:13:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-070.png",
+      "sha256": "199613103a2fd0babc232b5aa8d1148280e01cc20e78ef48e5670ec27f56d091"
+    },
+    {
+      "route": 2,
+      "key": "4:yuuka5:true:14:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-071.png",
+      "sha256": "523b5028b6e1bbb831ea6fbdd76766cc98b5362081c90437a7f55b328f482225"
+    },
+    {
+      "route": 2,
+      "key": "4:yuuka5:true:15:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-072.png",
+      "sha256": "f5af2c2f40fd3621c4adf7761c12e9b5c69587009586918ef97c75329dd0cd4a"
+    },
+    {
+      "route": 2,
+      "key": "4:yuuka5:true:16:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-073.png",
+      "sha256": "33e9506d7d7cb4e183e5c845ad1422a3d9b51c6c1b2ba9f3fa6b379376b99502"
+    },
+    {
+      "route": 2,
+      "key": "4:yuuka5:true:17:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-074.png",
+      "sha256": "ba3e3111d7d4706331d3cd820a6631052bd26d8c97d44efe69e5e34dbbb29f01"
+    },
+    {
+      "route": 2,
+      "key": "4:yuuka5:true:18:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-075.png",
+      "sha256": "222092b870d3051fa777bb6202bda01d6dd67314728236b02f781aa6990962bb"
+    },
+    {
+      "route": 2,
+      "key": "4:yuuka5:true:254:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-076.png",
+      "sha256": "650a6cf50cc862dc2ed8317f0fac8d3a57f4996a0f01b0aac5ad142dbee74d7d"
+    },
+    {
+      "route": 2,
+      "key": "4:yuuka5:true:255:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-077.png",
+      "sha256": "3723b540a521a9fe162bc49405472a44228167e237e4046f837a746ba5cae435"
+    },
+    {
+      "route": 2,
+      "key": "4:yuuka5:true:255:after",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-078.png",
+      "sha256": "3723b540a521a9fe162bc49405472a44228167e237e4046f837a746ba5cae435"
+    },
+    {
+      "route": 2,
+      "key": "4:yuuka5:true:255:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-079.png",
+      "sha256": "285a8424bd22dc66b9da8c6f32e666536656e810d8feb4a935f13518222ca261"
+    },
+    {
+      "route": 2,
+      "key": "5:yuuka6:false:0:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-080.png",
+      "sha256": "3ea9f313779e20389ba4102244e15f16db129e5fbe22b7fd6a54d28ffeebeac7"
+    },
+    {
+      "route": 2,
+      "key": "5:yuuka6:false:0:before",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-081.png",
+      "sha256": "d6f104993c425117dcbe493a02bf7eba22f4769fd67077d227d8fd88761f8252"
+    },
+    {
+      "route": 2,
+      "key": "5:yuuka6:true:0:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-082.png",
+      "sha256": "3fac7c130e766d9698852007430823d9736dd4d6bdb9efabdcb84ddcea0ca385"
+    },
+    {
+      "route": 2,
+      "key": "5:yuuka6:true:1:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-083.png",
+      "sha256": "1a4c23827ae7214cff66080dd15011adc42e1fc424677b177c0d80d3c0cc3358"
+    },
+    {
+      "route": 2,
+      "key": "5:yuuka6:true:2:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-084.png",
+      "sha256": "e1beec30ba8a5f1c6f8f84420a161bb6340d388539f37eb54a4bdc319f8efd86"
+    },
+    {
+      "route": 2,
+      "key": "5:yuuka6:true:3:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-085.png",
+      "sha256": "77c9e6b0d2b3a595b06c5cbdecff58d04041d20ec46998b27d76b8bdb005c27b"
+    },
+    {
+      "route": 2,
+      "key": "5:yuuka6:true:4:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-086.png",
+      "sha256": "702fcc3ff390f86c62196301b4f5fe367bd8faaef3cd552f9422ea97f360a315"
+    },
+    {
+      "route": 2,
+      "key": "5:yuuka6:true:5:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-087.png",
+      "sha256": "0bdff782bb103a3fb7e5a5484aeb3a9a542d67968f34be405917fc72c3af34b8"
+    },
+    {
+      "route": 2,
+      "key": "5:yuuka6:true:6:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-088.png",
+      "sha256": "85b8493e1e00e52c79cba574ddefab5c56d86dec1964b80f6efd4e136c974a1b"
+    },
+    {
+      "route": 2,
+      "key": "5:yuuka6:true:7:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-089.png",
+      "sha256": "03453986eef1b734e36539ce28f72cfd01ce16fc84d30a112f5b7832e187d619"
+    },
+    {
+      "route": 2,
+      "key": "5:yuuka6:true:8:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-090.png",
+      "sha256": "a6164b604e5e484f9c9777624c3eec28dcc8e84f99317ddfa71fbb8695d48d99"
+    },
+    {
+      "route": 2,
+      "key": "5:yuuka6:true:9:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-091.png",
+      "sha256": "8f152bf39ab99448f506b2fedf7d19aa28b69b0c5d443b53f7c15a439841da89"
+    },
+    {
+      "route": 2,
+      "key": "5:yuuka6:true:10:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-092.png",
+      "sha256": "75d414d24ce4189d50992536643501bc76fa86c074b717a91dbb22dff4036122"
+    },
+    {
+      "route": 2,
+      "key": "5:yuuka6:true:11:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-093.png",
+      "sha256": "8fcdd5e8ec924d39379a3196f0028db802fff236b7de830392d2b9fad74fa00b"
+    },
+    {
+      "route": 2,
+      "key": "5:yuuka6:true:12:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-094.png",
+      "sha256": "0c9e7c097f09795e6f8487f1ea7dfbda3d836892566ac7a62858cc5364f35c30"
+    },
+    {
+      "route": 2,
+      "key": "5:yuuka6:true:13:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-095.png",
+      "sha256": "7969ac18b688ff54eeb8c4fc05b1e9a7930969d72114d8d93bd2fe53c1fb148e"
+    },
+    {
+      "route": 2,
+      "key": "5:yuuka6:true:14:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-096.png",
+      "sha256": "0baae4682e387faaa97306d201e4a6b80fac532152cd9a98b61b5a09276d4f12"
+    },
+    {
+      "route": 2,
+      "key": "5:yuuka6:true:15:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-097.png",
+      "sha256": "4f4f6fea1a28a20da1373f165c1bfd5167c703d9cf523c1c537a3c54913dcca3"
+    },
+    {
+      "route": 2,
+      "key": "5:yuuka6:true:16:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-098.png",
+      "sha256": "f4ac300569f798ebb488ce4ecac7593b5ec1ee26a6d1fd9123824f9c65b998a0"
+    },
+    {
+      "route": 2,
+      "key": "5:yuuka6:true:17:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-099.png",
+      "sha256": "bb594568519204b1962421ff36873e9b73e30e79421360678a39179c06ac569b"
+    },
+    {
+      "route": 2,
+      "key": "5:yuuka6:true:254:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-100.png",
+      "sha256": "620decdebb7b4d4a49ed06a2b768b17f2224c1cf2d915e1a2bff725137be4671"
+    },
+    {
+      "route": 2,
+      "key": "5:yuuka6:true:255:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-2-101.png",
+      "sha256": "072b179db402ba8c4816f717a92e6e9643623326f6b9c55a8959dba45a19fb83"
+    },
+    {
+      "route": 3,
+      "key": "6:mugetsu:false:0:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-3-001.png",
+      "sha256": "2eed40741781c85ed33e762e197054314fee6afee10a0843f3141e71bacb3e7e"
+    },
+    {
+      "route": 3,
+      "key": "6:mugetsu:false:0:before",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-3-002.png",
+      "sha256": "30f4194b00720835f2fb6d218b75df7027f5baa05de248d13aa1c9a075019509"
+    },
+    {
+      "route": 3,
+      "key": "6:mugetsu:true:0:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-3-003.png",
+      "sha256": "cff88add3534d843d8e421954f92585ce94bf5ef977722bcdf56158f90538cda"
+    },
+    {
+      "route": 3,
+      "key": "6:mugetsu:true:1:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-3-004.png",
+      "sha256": "feafca892fc6d9435d874895234431376917784cc058547916e85d80d9658208"
+    },
+    {
+      "route": 3,
+      "key": "6:mugetsu:true:2:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-3-005.png",
+      "sha256": "87589a1587db6ab8879f53b843e965aba68928783a07ca2f5bcd3e415a3c29ce"
+    },
+    {
+      "route": 3,
+      "key": "6:mugetsu:true:3:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-3-006.png",
+      "sha256": "03bd4f764807ca9d6b2bd56241d407e3e9eb9cc722f50cf458ac52d19d745c79"
+    },
+    {
+      "route": 3,
+      "key": "6:mugetsu:true:4:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-3-007.png",
+      "sha256": "26cf156346d23363d312d894e7a3d4982031454211ba70aadb885130d00ac0b2"
+    },
+    {
+      "route": 3,
+      "key": "6:mugetsu:true:5:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-3-008.png",
+      "sha256": "f46c6f85b5c8ca6db1e1ab90dedb4692290ed5dfbe98a46d03d65fc6aded5352"
+    },
+    {
+      "route": 3,
+      "key": "6:mugetsu:true:6:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-3-009.png",
+      "sha256": "4fd63d470edb839bf019e379b24a6535213a1a0aa3afdba46083c87312d1114b"
+    },
+    {
+      "route": 3,
+      "key": "6:mugetsu:true:7:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-3-010.png",
+      "sha256": "cd133c61e5b48bf43581abe190d7e57ad262afaea693b4cdeab6c790c69b5556"
+    },
+    {
+      "route": 3,
+      "key": "6:mugetsu:true:254:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-3-011.png",
+      "sha256": "a20d71b5e3c5ab29204a9a71e4c20dedef85bb887d956daf2c15a6bf60654f2d"
+    },
+    {
+      "route": 3,
+      "key": "6:mugetsu:true:255:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-3-012.png",
+      "sha256": "a9d2f5101657d13e3e8662f2c1160555a27f52956b78bad53402d8ad04bcd16e"
+    },
+    {
+      "route": 3,
+      "key": "6:mugetsu:true:255:gengetsu",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-3-013.png",
+      "sha256": "12044ded10dab643ed9b05602c3d38dbbb5ad738f3f7f2277715fe2d05443e75"
+    },
+    {
+      "route": 3,
+      "key": "6:gengetsu:true:0:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-3-014.png",
+      "sha256": "f55075bdbe5678b70f812606cc61df062aeab4b5ee49aa5472a2de15258000f2"
+    },
+    {
+      "route": 3,
+      "key": "6:gengetsu:true:1:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-3-015.png",
+      "sha256": "1b1785022b22160e57c15f3ddc41ac10c4cf6b4e91d0954ef9b5a8edc7aa0d5d"
+    },
+    {
+      "route": 3,
+      "key": "6:gengetsu:true:2:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-3-016.png",
+      "sha256": "652260b30e6df2d98965df243fa46c39fccc2bf795059be4aa93cd772bdd5d50"
+    },
+    {
+      "route": 3,
+      "key": "6:gengetsu:true:3:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-3-017.png",
+      "sha256": "32d8976ef0ee69af05ee0fe978e4ddf2580bae492c1229d036cd4b94628376f8"
+    },
+    {
+      "route": 3,
+      "key": "6:gengetsu:true:4:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-3-018.png",
+      "sha256": "4ccd8f74b942344e17858fc5d1eaf6dd34127410ecb0d25e40d41a8c5d47ca28"
+    },
+    {
+      "route": 3,
+      "key": "6:gengetsu:true:5:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-3-019.png",
+      "sha256": "23ec510f0d1720e0ec78c18a04e0c4b058506b99aec51a8cec5703e637c67420"
+    },
+    {
+      "route": 3,
+      "key": "6:gengetsu:true:6:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-3-020.png",
+      "sha256": "540f32595c663c0578a8bf21e0bd72cf8ac32959c33478e667e96d072a748234"
+    },
+    {
+      "route": 3,
+      "key": "6:gengetsu:true:7:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-3-021.png",
+      "sha256": "339ab79fe65a6ed783b36359fac879eff7c8923c4e40925de7c26bccb4b0d278"
+    },
+    {
+      "route": 3,
+      "key": "6:gengetsu:true:8:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-3-022.png",
+      "sha256": "a680303e1047b4261032ee790295f184a86acf27227fe40e271e5e3103831c06"
+    },
+    {
+      "route": 3,
+      "key": "6:gengetsu:true:9:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-3-023.png",
+      "sha256": "95d2ce756a486f5db4a99ca6b49604fa5d9b6eff8eea6934974f3cc1b98e68d2"
+    },
+    {
+      "route": 3,
+      "key": "6:gengetsu:true:254:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-3-024.png",
+      "sha256": "e6aecf2e865192ba6b04902512fe3b68289497f3c5eb6c10e699b7f66108c932"
+    },
+    {
+      "route": 3,
+      "key": "6:gengetsu:true:255:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-3-025.png",
+      "sha256": "b1a0f46abf4f385f8a788dcc4879a7233846c682d02318dca78eb4108f8b7304"
+    },
+    {
+      "route": 3,
+      "key": "6:gengetsu:true:255:extra_final",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-3-026.png",
+      "sha256": "314165c953549dbe58f6efb259e1aa3ade798a2bcc5817dc131c426d094d86cc"
+    },
+    {
+      "route": 3,
+      "key": "6:gengetsu:true:255:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-3-027.png",
+      "sha256": "32916929208ae50bfb0dcdbf057e849a0927090c3f05bf67c3be85fc0b7f2cbf"
+    },
+    {
+      "route": 4,
+      "key": "6:mugetsu:false:0:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-4-001.png",
+      "sha256": "aeac0bfd9314e054f340052055ed826f8649b3db0b728b11f128236d617ddfc2"
+    },
+    {
+      "route": 4,
+      "key": "6:mugetsu:false:0:before",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-4-002.png",
+      "sha256": "9a7e83ceddc757c26297eb110d63a7a2efec6cf10b65cc2f33cc9d380f37db09"
+    },
+    {
+      "route": 4,
+      "key": "6:mugetsu:true:0:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-4-003.png",
+      "sha256": "68b472cf966b40f471fb5686fca1f22bd6afb6f687062e4db3453493d8d8975c"
+    },
+    {
+      "route": 4,
+      "key": "6:mugetsu:true:1:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-4-004.png",
+      "sha256": "82677335c31f3bfff9a9df8e67eea7cc61c6a7e6ace9491817da729d98575cf0"
+    },
+    {
+      "route": 4,
+      "key": "6:mugetsu:true:2:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-4-005.png",
+      "sha256": "872a528878131a753c2c57efd73a2a04ab73d8e8a9797c6726fbf58913747ecf"
+    },
+    {
+      "route": 4,
+      "key": "6:mugetsu:true:3:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-4-006.png",
+      "sha256": "eda032b51ec875012c45d9bed820b122dc3261634e057ec8dfedf8916cb1d56f"
+    },
+    {
+      "route": 4,
+      "key": "6:mugetsu:true:4:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-4-007.png",
+      "sha256": "1d4fbd9d7c8f26d32a82d8f30c547563c2f060703b7ce006d39b0fe8a3114029"
+    },
+    {
+      "route": 4,
+      "key": "6:mugetsu:true:5:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-4-008.png",
+      "sha256": "d0ad7be8a9c965e2ede5ffba2bcfb5f80147d79ba1a53d3e4f8bb17ebc41f3f4"
+    },
+    {
+      "route": 4,
+      "key": "6:mugetsu:true:6:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-4-009.png",
+      "sha256": "2cbfc2b3ce59479f95f203389f68e23625dfea8e457a6378907a677d338b28b8"
+    },
+    {
+      "route": 4,
+      "key": "6:mugetsu:true:7:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-4-010.png",
+      "sha256": "ccfe3ac60fb5fdf56a77b7333cec56071ab543bfcdd88bb01d721091c5aab673"
+    },
+    {
+      "route": 4,
+      "key": "6:mugetsu:true:254:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-4-011.png",
+      "sha256": "3e7eea1c0b09d8f5b019c15fc231ad600aea744b8071c09d8b60011171a46c92"
+    },
+    {
+      "route": 4,
+      "key": "6:mugetsu:true:255:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-4-012.png",
+      "sha256": "cb9f8e87ecf9d5cd7743be66f882ad13ecf575b6578d19b55ce49dc5386586c3"
+    },
+    {
+      "route": 4,
+      "key": "6:mugetsu:true:255:gengetsu",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-4-013.png",
+      "sha256": "b693a91b3f549b3e5f9f03a0b9393c03cd65c592d11edce540f9c01558d791f5"
+    },
+    {
+      "route": 4,
+      "key": "6:gengetsu:true:0:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-4-014.png",
+      "sha256": "1140f13fd2c13b435a2d913eca4120b1bcee4c6499d9d6748f1d4f330b6cd885"
+    },
+    {
+      "route": 4,
+      "key": "6:gengetsu:true:1:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-4-015.png",
+      "sha256": "0e79917ab892bc905c31cdcdf5b1f795b7b2ba5b56b4ea858f0b0b7592dda24d"
+    },
+    {
+      "route": 4,
+      "key": "6:gengetsu:true:2:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-4-016.png",
+      "sha256": "96467199d6e3c2a87d4d44d831452ea43b14b05d499c9083fbcbd53160d8f1af"
+    },
+    {
+      "route": 4,
+      "key": "6:gengetsu:true:3:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-4-017.png",
+      "sha256": "035da372ca3729aabbffd8de2f9853a00236373114cc4206c0dd608cfdc9c27e"
+    },
+    {
+      "route": 4,
+      "key": "6:gengetsu:true:4:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-4-018.png",
+      "sha256": "a6223755e31c44a091fe1d23729649f6bf51f9b3778deb89c4e0a7fa12662c53"
+    },
+    {
+      "route": 4,
+      "key": "6:gengetsu:true:5:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-4-019.png",
+      "sha256": "e6edc6805dfcc071e903fd4c15d661181a47c76acdd492be535858a2f1f985e7"
+    },
+    {
+      "route": 4,
+      "key": "6:gengetsu:true:6:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-4-020.png",
+      "sha256": "d5a77200f8075b91bfbfda698ae31843b4b4eced9d5231be2be2762f6aa4efe7"
+    },
+    {
+      "route": 4,
+      "key": "6:gengetsu:true:7:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-4-021.png",
+      "sha256": "9676a9f9d6a2676eb78fe658f1588ad6d6732dc3a04f64277f792354299352c7"
+    },
+    {
+      "route": 4,
+      "key": "6:gengetsu:true:8:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-4-022.png",
+      "sha256": "b89305a8fd65d4bc1562fb99eea57de66b92be59818eaa38ca39276762ab4785"
+    },
+    {
+      "route": 4,
+      "key": "6:gengetsu:true:9:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-4-023.png",
+      "sha256": "cc24d6afc83f689103c8233686a74ed61c8d34ac11e178804d9e084f01cd24e6"
+    },
+    {
+      "route": 4,
+      "key": "6:gengetsu:true:254:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-4-024.png",
+      "sha256": "e89375b8df7756ab4a66bdbbc85224df0a8f4b8995b6e667a5c35d44cbb35ed0"
+    },
+    {
+      "route": 4,
+      "key": "6:gengetsu:true:255:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-4-025.png",
+      "sha256": "e1c9c8f8062aeb556867c4487f8e6b1025cb84dd8abe79011d10623efd0327ea"
+    },
+    {
+      "route": 4,
+      "key": "6:gengetsu:true:255:extra_final",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-4-026.png",
+      "sha256": "78b651c0b16ffa15fd41e12ff2631b7f72a0fd7db0ecce29f9995b05565f7937"
+    },
+    {
+      "route": 4,
+      "key": "6:gengetsu:true:255:nil",
+      "path": "/private/tmp/th04-native-session-20261210eh/data/bossrush/snapshot/th04-session-4-027.png",
+      "sha256": "8e1f1d0b2e02e03abc530d6035ea9796a73e13eb4e961474fdea35ebe66c8641"
+    }
+  ],
+  "wall_seconds": 56.451435833238065
+}

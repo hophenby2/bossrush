@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "cases": 4227,
+  "upstream_commit": "b54e333d5f9594928fceaf7150483399f9c8a0b0",
+  "trace_sha256": "e805a2d61185beaa19d2c3ebc75e2cf8665ec5bd7bc8ebc4d93d6d610cb1b4ea",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/hud/hud.cpp": "6a1fbf2f6a5c58099c0f6be3034ec0603da408a1d0a048899f75bb082a11a852",
+    "/Users/happyelements/origin/workspace/tools/ReC98-native-six/th02/main/hud/overlay.cpp": "f1ae102dc8b4c6aa3867f694a9a3e8aaf7f39fc6cd7d8ef1b13519b36c4d1472",
+    "/Users/happyelements/origin/workspace/tools/ReC98-native-six/th02/gaiji/gaiji.h": "f0aaf39d02d990dd32b8983284362bc1f7eddec9c7cd6b23b3cbdea9a43c01d0",
+    "/Users/happyelements/origin/workspace/tools/ReC98-native-six/th02/gaiji/from_2.h": "35af145832fbd95c9a6f11b7c79842d43bb73d7975ed12b0c40a782038f4b269",
+    "/Users/happyelements/origin/workspace/tools/ReC98-native-six/th02/main/hud/hud.hpp": "97e1887c380e1fdfe7877d25240128eee01ef0ce09ae99487b3367e1c544d2ae",
+    "/Users/happyelements/origin/workspace/tools/ReC98-native-six/th02/gaiji/score_p.hpp": "bba01357db5e176b567e164ac728790ecd6507287d6bb4b0f2e63950f8f31141",
+    "/Users/happyelements/origin/workspace/tools/ReC98-native-six/th02/main/hud/overlay.hpp": "709e292e65d57119850b4adb0c7acba10f4774507798f45783b9f9d666f0b6bb",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_hud.py": "f842eac658e7596bafa8b9c6e8b7046844574463fc6944c905db04ebe8e7de0a",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_hud.lua": "d88fb9faac60c832ca1dc2911347ed6b58562c35eedd3ae779e14528da37a218",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_hud.lua": "86fbfda088be775986fc2334cb4976f17f7c390a382fb2fa2985f917b9b70dcf"
+  },
+  "scope": "原hud.cpp全部HUD函数及overlay.cpp数字/擦除；4096组五难度/Power/分数/续关/有符号残机Bomb，128组覆盖数字及3组渐变/擦除，完整2000字符与属性双库、shot_level及等待VF。像素字体复用已逐像素对照的master.lib文本实现；不含原生整关。"
+}

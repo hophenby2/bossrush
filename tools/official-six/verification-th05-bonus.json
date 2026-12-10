@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "cases": 8192,
+  "compared_bytes": 3621450,
+  "trace_sha256": "70d1ad5d541d1af66d1d98de930d9cf5aa8caa3926806bc4c297409e53c4b01f",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_bonus.py": "d874c838fa9569a6f4b9a8d57338756bcf4acd312dbbfae9b9251fef11a35380",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_bonus.lua": "26b3f932f57899cb43e1e1913ca94e271809026645faab335ccb359fee32214b",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/export_th05_bonus_text.py": "5bec906312485e97bbd2cda324d579a10e9ffa9619330d5c9ab9603f268af4b4",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_bonus.lua": "b6101ae2e6018ac9eb1ff792bf5851d956d8ced3c3a843a1d4e8f8a8ea5b9d51",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_bonus_text.lua": "ac779b7aee9e6c6b77934181be2d419488c4e1b5885265c2e07c8d91444d92f9",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_hud.lua": "700bc3dc6ce38c7da65e03aaa8c2a923957852b0e4e71d7e164fc65db3106d50",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_score.lua": "f2a9f422cc28cf7caf40d9b619ca7ced3f4f49d33dd8b438428886fa5881f856",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_playperf.lua": "fc2ef244e44b6d5d188e710b7ebc288239d9a8d1da9bd11326fba0333a971a8e",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/stage/bonus_full.cpp": "5459cb27282c2b5222eb164320aa03c4e4937e151c746e69e20df1c68a597b8a",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/stage/bonus_helpers.cpp": "1f1a2ef4c9702d059670ca8858d34d5ddc2973030afc4fc3c75d76403904a74d",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/stage/bonus_strings.cpp": "d07bcdaecfaaf5c66592c2c1a8f4071b117cbdb37cfc1f7c9865a25c4426cc89",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/stage/bonus_glyph_text.cpp": "6d3ceeb4ca04a9e570636c0fcac4d3628a66d1f4afa13cbc226179ed5f6be591",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/stage/bonus_pointers.cpp": "b36ade2e97b94d101d6f630f261d778ef9faccc66eb49b60e7e7082bd4a4302a"
+  },
+  "scope": "原MAIN关卡/全通结算完整函数，运行原HUD整数输出与表现值函数，比较结算统计、前关计数、扩展上限、共享数字缓冲与有序CP932/外字/调色板请求。覆盖全部难度、初始人数/续关倍率、超时归零、No Bomb与No Miss耦合、BYTE/WORD/DWORD溢出；字体像素、最终关卡转场与原生游戏不在此证明。"
+}

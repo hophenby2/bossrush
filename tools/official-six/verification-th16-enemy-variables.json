@@ -1,0 +1,12 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 4100,
+  "max_absolute_error": 0,
+  "scope": "完整423810/424110/423F80/424C10及原始Boss查找，无函数桩；五难度、有/无Boss、整数/浮点、可写/只读、RNG状态、位置与变量别名、符号/无符号ID与回放标志。排除必须存在主ANM的-9961及无Boss时会解引用空指针的整数Boss坐标；不含整游戏。",
+  "code_sha256": {
+    "enemy_variables.lua": "f6f9e0266fe2ed82fa7148ac5614210b894010a500a770f2728de7928935c68b",
+    "enemy_commands.lua": "7c6de5fb25a8a92d83583fd1e4493edf0f32fca5ddf8c21305049f8dc966c163",
+    "random.lua": "df2a441c6b198f93aae0e314994cc123b6e9aa1cc329ebcd2f330748400f1fb1"
+  }
+}

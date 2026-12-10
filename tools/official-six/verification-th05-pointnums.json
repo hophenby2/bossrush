@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "series": 4,
+  "frames": 2048,
+  "compared_bytes": 13056074,
+  "trace_sha256": "1f71c6998945d088850ccf11ae27738acc79e6551c626481d5a5d6921ef1a9e1",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_pointnums.py": "a4de667a164dc8f4121d66f8698a7ca2f5ce1bbdd62711a050631a3adffd213d",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_pointnums.lua": "cf231294963134ec50b357d4ef1d678c146ef9c0ea99ffb269ba7219954b9127",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th02_original_machine.py": "d55bf4e71c156e3edef66e7dbcc2a8910c09288c86e3fd70e59f033e10195d9e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_pointnums.lua": "572b8d612665fab78ff7e157a101481d75f31903b5058f55914e4bc7de89805c",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_circles.lua": "1a7d1a595fe85dfbfe5c502ef10353a8143a755aa72028a22445df3d8d54a139",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_math.lua": "323ffb3f074fbf845caef6ddafc334edfd1cbc74a27e8751720f057be42293c5",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/pointnum/init.inl": "7d35060fde4f260dc9c4a33a7a0f13e4d4160a1727649ca6005dc950e15606b2",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/pointnum/digits_register.asm": "693c7fe2e0a72b04a10d13c0939219e98260d1f5e498b96a4aa6b14ef3799aef",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/pointnum/add.asm": "54a98f0b0959ef8550a81445f7f788be6b5b8cb401086bd5458439cf9fc76740",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/pointnum/update.asm": "d5a459215d5dbf855eec134ca99ed59fcaeb6b87cf4a7b4c3ec1da5dfa733746",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/pointnum/render.asm": "f65843e7eca738b8aa1136c81ca6c26ba3f978e1b47ab0c872ba88952582ead6",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/pointnum/invalidate.asm": "d855d9c9df3bf1d5be12e83cdbfd05558b83e015aa22b0da80d8b5cbd300ef43",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/effects/circles.cpp": "8d6362c74ad6a3b6d5adf10576fc363be79003cd9a89e07c5e15bc16d3882caa"
+  },
+  "scope": "原MAIN 280×16字节得点数字的初始化/十进制编码/环回写入/更新、有效列表与首黄色指针、GRCG四平面颜色和数字/背景失效请求，另比较8×10字节圆环生成/更新/绘制请求。含满池覆盖、BYTE年龄回卷、负坐标的原C除法和原滚动转换。数字位图、圆像素与图块最终写入为明确服务边界；不是TH05完整原生关卡验收。"
+}

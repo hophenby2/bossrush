@@ -1,0 +1,7 @@
+{
+  "exe_sha256": "d8d644d2e64957a3031b1a1399d0502e1ddaa5252d2c4e492770ad6717827628",
+  "native_function": "0x40c480",
+  "cases": 5441,
+  "runtime_sha256": "71fdf8c5d5514143f68ba00423c00b6181063d40043afe381886f744d516a258",
+  "scope": "400变换的16×16精灵出屏轨迹、场边和随机位置方向；D3DXVec2Normalize以f32长度/除法实现替代，不宣称D3DX DLL逐位一致；不含游戏验收"
+}

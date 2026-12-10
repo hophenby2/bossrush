@@ -1,0 +1,14 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 2688,
+  "frames": 53760,
+  "max_absolute_error": 0,
+  "scope": "原始4643B0/464590/464080；整数、整数三维与角度，32模式、七倍率、零/负/正时长、int溢出与逐项取整、短弧及角度Hermite；非整ANM/游戏验收。",
+  "code_sha256": {
+    "mod/GAME/original/16/interpolation_typed.lua": "4c22a2cb15d0a3fd0b835516ea99500ba4c4f164925c0da1ed3e69172ac9daba",
+    "mod/GAME/original/16/interpolation.lua": "4df5b083c8c2736ca5787fde1c0f87be4e08b794cf8fdc81fd129016ebccdc58",
+    "mod/GAME/original/16/timer.lua": "d90f455f0aa652bfd3a49ca399515766a82d6fc769799fb21f59cc780c42893b",
+    "mod/GAME/original/modern_vm.lua": "de3319fa88fd94ff00dad77da2d5f3267d87c59582db3116305d72bb573ee456"
+  }
+}

@@ -170,6 +170,8 @@ def import_windows(game, windows, thtk, output):
             name = fields[0]
             if Path(name).name != name or '\\' in name:
                 raise ValueError('DAT 文件名包含路径')
+            if name in names:
+                raise ValueError(f'{dat}: DAT存在重复资料条目：{name}；先从原始压缩包重新提取，不能静默覆盖')
             names.append(name)
     run([thtk / 'thdat', '-C', output, '-x', game, dat, *names])
     for name in names:
@@ -183,14 +185,24 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--sources', type=Path, required=True)
     ap.add_argument('--windows-root', type=Path, required=True)
+    ap.add_argument('--windows-game-root',action='append',default=[],metavar='GAME=PATH',help='单作新解压的原始目录，覆盖其windows-root检索位置')
+    ap.add_argument('--source-archive',action='append',default=[],metavar='GAME=PATH',help='记录本次使用的来源压缩包身份')
     ap.add_argument('--hdi', type=Path, required=True)
     ap.add_argument('--thtk', type=Path, required=True, help='原生 thdat/thecl 所在目录')
     ap.add_argument('--output', type=Path, required=True, help='新的外部缓存目录，不能是源码仓库')
     args = ap.parse_args()
+    def overrides(values):
+        result={}
+        for value in values:
+            game,separator,path=value.partition('=')
+            if not separator or game not in('11','12','16')or int(game)in result:ap.error('需要不重复的Windows作品编号11/12/16及GAME=PATH')
+            result[int(game)]=Path(path).resolve()
+        return result
+    windows=overrides(args.windows_game_root);archives=overrides(args.source_archive)
     if args.output.exists():
         ap.error('输出目录已存在；使用新目录，避免覆盖已导入的资料')
     output = args.output.resolve()
-    protected = [args.sources.resolve(), args.windows_root.resolve(), args.hdi.resolve().parent]
+    protected = [args.sources.resolve(), args.windows_root.resolve(), args.hdi.resolve().parent,*windows.values(),*(p.parent for p in archives.values())]
     if any(output.is_relative_to(p) or p.is_relative_to(output) for p in protected):
         ap.error('输出目录必须与来源目录相互独立')
     fat = Fat12(args.hdi.read_bytes())
@@ -207,7 +219,8 @@ def main():
                      'commit': run(['git', '-C', repo, 'rev-parse', 'HEAD']).decode().strip(),
                      'branch': run(['git', '-C', repo, 'branch', '--show-current']).decode().strip()}
             entry['inputs'] = (import_pc98(game, repo, fat, dest) if game < 6 else
-                               import_windows(game, args.windows_root, args.thtk, dest))
+                               import_windows(game, windows.get(game,args.windows_root), args.thtk, dest))
+            if game in archives:entry['source_archive']={'path':str(archives[game]),**identity(archives[game])}
             receipt['games'][str(game)] = entry
             print(f'th{game:02}：原始资料导入完成', flush=True)
         (staging / 'sources.json').write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + '\n')

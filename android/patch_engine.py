@@ -23,6 +23,35 @@ def replace(path, before, after):
         raise RuntimeError(f'补丁上下文不匹配：{path}: {before[:80]}')
     target.write_text(text.replace(before, after), encoding='utf-8')
 
+# 兼容层约定3/4为MIN/MAX，保留原BlendOperation的0..2及ABI。
+# 不只导出Lua数值：各图形后端必须提交真正的硬件混合运算。
+replace('frameworks/LSTG/Util/UtilShader.cpp',
+        'return equation <= backend::BlendOperation::RESERVE_SUBTRACT;',
+        'return equation <= static_cast<backend::BlendOperation>(4);')
+replace('frameworks/LSTG/RenderMode.h',
+        'cocos2d::backend::BlendDescriptor getBlendDescriptor() const { return desc; }',
+        'cocos2d::backend::BlendDescriptor getBlendDescriptor() const { return desc; }\n'
+        '        void androidSetAlphaBlend(cocos2d::backend::BlendOperation operation,\n'
+        '            cocos2d::backend::BlendFactor source, cocos2d::backend::BlendFactor destination) {\n'
+        '            desc.alphaBlendOperation = operation;\n'
+        '            desc.sourceAlphaBlendFactor = source;\n'
+        '            desc.destinationAlphaBlendFactor = destination;\n'
+        '        }')
+replace('frameworks/cocos2d-x/cocos/renderer/backend/metal/RenderPipelineMTL.mm',
+        '    case BlendOperation::RESERVE_SUBTRACT:\n        return MTLBlendOperationReverseSubtract;',
+        '    case BlendOperation::RESERVE_SUBTRACT:\n        return MTLBlendOperationReverseSubtract;\n'
+        '    case static_cast<BlendOperation>(3):\n        return MTLBlendOperationMin;\n'
+        '    case static_cast<BlendOperation>(4):\n        return MTLBlendOperationMax;')
+replace('frameworks/cocos2d-x/cocos/renderer/backend/opengl/UtilsGL.cpp',
+        '    case BlendOperation::RESERVE_SUBTRACT:\n        ret = GL_FUNC_REVERSE_SUBTRACT;\n        break;',
+        '    case BlendOperation::RESERVE_SUBTRACT:\n        ret = GL_FUNC_REVERSE_SUBTRACT;\n        break;\n'
+        '    case static_cast<BlendOperation>(3):\n        ret = GL_MIN;\n        break;\n'
+        '    case static_cast<BlendOperation>(4):\n        ret = GL_MAX;\n        break;')
+replace('frameworks/cocos2d-x/cocos/renderer/backend/gfx/UtilsGFX.cpp',
+        '    case BlendOperation::RESERVE_SUBTRACT:\n        ret = BlendOp::REV_SUB;\n        break;',
+        '    case BlendOperation::RESERVE_SUBTRACT:\n        ret = BlendOp::REV_SUB;\n        break;\n'
+        '    case static_cast<BlendOperation>(3):\n        ret = BlendOp::MIN;\n        break;\n'
+        '    case static_cast<BlendOperation>(4):\n        ret = BlendOp::MAX;\n        break;')
 
 
 
@@ -780,6 +809,19 @@ updated = get + 'int GameObjectManager::SetAttr(lua_State* L)' + set_
 if updated != text:
     p.write_text(updated, encoding='utf-8')
 pool = 'frameworks/LSTG/Object/GameObjectPool.cpp'
+# Sub GameObject::isInRect包含四条边；x的严格不等式会删除停在±224的出生母弹。
+# https://github.com/Legacy-LuaSTG-Engine/LuaSTG-Sub/blob/master/LuaSTG/LuaSTG/GameObject/GameObject.hpp
+# 同时覆盖串行组件、批量边界、BoxCheck和曲线使用的IsInBound。
+replace(pool, 'x[i] > l && x[i] < r && y[i] > b && y[i] < t',
+        'x[i] >= l && x[i] <= r && y[i] >= b && y[i] <= t')
+replace(pool, 'x[id] > l && x[id] < r && y[id] > b && y[id] < t',
+        'x[id] >= l && x[id] <= r && y[id] >= b && y[id] <= t')
+replace('frameworks/LSTG/Component/ComponentManager.cpp',
+        'l < PROP(x) && PROP(x) < r && b < PROP(y) && PROP(y) < t',
+        'l <= PROP(x) && PROP(x) <= r && b <= PROP(y) && PROP(y) <= t')
+replace('frameworks/LSTG/Object/GameObjectManager.h',
+        '_boundLeft < x && x < _boundRight && _boundBottom < y && y < _boundTop',
+        '_boundLeft <= x && x <= _boundRight && _boundBottom <= y && y <= _boundTop')
 p = engine / pool
 text = p.read_text(encoding='utf-8-sig')
 if 'if (!obj[i]->androidFrozen)' not in text:
@@ -904,3 +946,37 @@ replace('frameworks/LSTG/Resource/ResTexture.cpp',
         'ResTexture* ResTexture::create(const std::string& name, const std::string& path)\n{\n    if (auto* image=androidTakePreparedTexture(path)) {\n        auto* tex=new Texture2D();tex->autorelease();\n        ResTexture* resource=nullptr;\n        if (tex->initWithImage(image)) {\n            resource=new (std::nothrow) ResTexture(name,tex);\n            if(resource) resource->resPath=path;\n        }\n        delete image;return resource;\n    }')
 
 # 手动积分弹体的零速度接口与上方碰撞分组接口统一插入。
+
+# PMD和芯片合成器只作为正式原生目标的一部分编译，运行包不依赖来源工程。
+_pmd_cmake = engine / 'CMakeLists.txt'
+_pmd_text = _pmd_cmake.read_text()
+_pmd_mark = '# Boss Rush HD PC98 PMD'
+if _pmd_mark not in _pmd_text:
+    _pmd_text += '\n' + _pmd_mark + r"""
+if(ANDROID)
+  set(BR_PC98_TARGET cocos2dlua)
+elseif(MACOSX)
+  set(BR_PC98_TARGET ${APP_NAME})
+endif()
+if(DEFINED BR_PC98_TARGET)
+  target_sources(${BR_PC98_TARGET} PRIVATE
+    android/pmd_clock.cpp
+    android/pmd_fm_effects.cpp
+    android/pmd_fm_player.cpp
+    android/pmd_musical_fm.cpp
+    android/pmd_musical_ssg.cpp
+    android/pmd_pcm.cpp
+    android/pmd_resident.cpp
+    android/pmd_rhythm.cpp
+    android/pmd_sequence.cpp
+    android/pmd_ssg_effects.cpp
+    android/pmd_timer_player.cpp
+    android/ymfm_adpcm.cpp
+    android/ymfm_opn.cpp
+    android/ymfm_ssg.cpp
+  )
+  target_include_directories(${BR_PC98_TARGET} PRIVATE android)
+  target_compile_features(${BR_PC98_TARGET} PRIVATE cxx_std_17)
+endif()
+"""
+    _pmd_cmake.write_text(_pmd_text)

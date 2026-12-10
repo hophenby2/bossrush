@@ -1,0 +1,238 @@
+{
+  "upstream_commit": "8468c6ff9d80b2d4b9afe419c05900f412f10c93",
+  "runs": [
+    {
+      "file": "ST00.STD",
+      "rank": 0,
+      "frames": 32768,
+      "source_sha256": "77dc598c4d2426f680f06186eadc9a5b2df2bd906c9f718a337692031798d94e"
+    },
+    {
+      "file": "ST00.STD",
+      "rank": 1,
+      "frames": 32768,
+      "source_sha256": "77dc598c4d2426f680f06186eadc9a5b2df2bd906c9f718a337692031798d94e"
+    },
+    {
+      "file": "ST00.STD",
+      "rank": 2,
+      "frames": 32768,
+      "source_sha256": "77dc598c4d2426f680f06186eadc9a5b2df2bd906c9f718a337692031798d94e"
+    },
+    {
+      "file": "ST00.STD",
+      "rank": 3,
+      "frames": 32768,
+      "source_sha256": "77dc598c4d2426f680f06186eadc9a5b2df2bd906c9f718a337692031798d94e"
+    },
+    {
+      "file": "ST00.STD",
+      "rank": 4,
+      "frames": 32768,
+      "source_sha256": "77dc598c4d2426f680f06186eadc9a5b2df2bd906c9f718a337692031798d94e"
+    },
+    {
+      "file": "ST01.STD",
+      "rank": 0,
+      "frames": 32768,
+      "source_sha256": "6da0b91c1f64efb0273bb91c9eb80c70da93ba073c0fdbe0b29feeb137e72e8f"
+    },
+    {
+      "file": "ST01.STD",
+      "rank": 1,
+      "frames": 32768,
+      "source_sha256": "6da0b91c1f64efb0273bb91c9eb80c70da93ba073c0fdbe0b29feeb137e72e8f"
+    },
+    {
+      "file": "ST01.STD",
+      "rank": 2,
+      "frames": 32768,
+      "source_sha256": "6da0b91c1f64efb0273bb91c9eb80c70da93ba073c0fdbe0b29feeb137e72e8f"
+    },
+    {
+      "file": "ST01.STD",
+      "rank": 3,
+      "frames": 32768,
+      "source_sha256": "6da0b91c1f64efb0273bb91c9eb80c70da93ba073c0fdbe0b29feeb137e72e8f"
+    },
+    {
+      "file": "ST01.STD",
+      "rank": 4,
+      "frames": 32768,
+      "source_sha256": "6da0b91c1f64efb0273bb91c9eb80c70da93ba073c0fdbe0b29feeb137e72e8f"
+    },
+    {
+      "file": "ST02.STD",
+      "rank": 0,
+      "frames": 32768,
+      "source_sha256": "a5c3694a3eada40caf2decbba738986155dff803d469badddedd4fd152770765"
+    },
+    {
+      "file": "ST02.STD",
+      "rank": 1,
+      "frames": 32768,
+      "source_sha256": "a5c3694a3eada40caf2decbba738986155dff803d469badddedd4fd152770765"
+    },
+    {
+      "file": "ST02.STD",
+      "rank": 2,
+      "frames": 32768,
+      "source_sha256": "a5c3694a3eada40caf2decbba738986155dff803d469badddedd4fd152770765"
+    },
+    {
+      "file": "ST02.STD",
+      "rank": 3,
+      "frames": 32768,
+      "source_sha256": "a5c3694a3eada40caf2decbba738986155dff803d469badddedd4fd152770765"
+    },
+    {
+      "file": "ST02.STD",
+      "rank": 4,
+      "frames": 32768,
+      "source_sha256": "a5c3694a3eada40caf2decbba738986155dff803d469badddedd4fd152770765"
+    },
+    {
+      "file": "ST03.STD",
+      "rank": 0,
+      "frames": 32768,
+      "source_sha256": "1a90307d778d602d455b3dae61e8b8b6f85a884122b8f12627bcbd8fda57391e"
+    },
+    {
+      "file": "ST03.STD",
+      "rank": 1,
+      "frames": 32768,
+      "source_sha256": "1a90307d778d602d455b3dae61e8b8b6f85a884122b8f12627bcbd8fda57391e"
+    },
+    {
+      "file": "ST03.STD",
+      "rank": 2,
+      "frames": 32768,
+      "source_sha256": "1a90307d778d602d455b3dae61e8b8b6f85a884122b8f12627bcbd8fda57391e"
+    },
+    {
+      "file": "ST03.STD",
+      "rank": 3,
+      "frames": 32768,
+      "source_sha256": "1a90307d778d602d455b3dae61e8b8b6f85a884122b8f12627bcbd8fda57391e"
+    },
+    {
+      "file": "ST03.STD",
+      "rank": 4,
+      "frames": 32768,
+      "source_sha256": "1a90307d778d602d455b3dae61e8b8b6f85a884122b8f12627bcbd8fda57391e"
+    },
+    {
+      "file": "ST04.STD",
+      "rank": 0,
+      "frames": 32768,
+      "source_sha256": "7603cc2460767b9e134b6d8e480ddce4f4e78230ae8ca12feb4f1acb1af54634"
+    },
+    {
+      "file": "ST04.STD",
+      "rank": 1,
+      "frames": 32768,
+      "source_sha256": "7603cc2460767b9e134b6d8e480ddce4f4e78230ae8ca12feb4f1acb1af54634"
+    },
+    {
+      "file": "ST04.STD",
+      "rank": 2,
+      "frames": 32768,
+      "source_sha256": "7603cc2460767b9e134b6d8e480ddce4f4e78230ae8ca12feb4f1acb1af54634"
+    },
+    {
+      "file": "ST04.STD",
+      "rank": 3,
+      "frames": 32768,
+      "source_sha256": "7603cc2460767b9e134b6d8e480ddce4f4e78230ae8ca12feb4f1acb1af54634"
+    },
+    {
+      "file": "ST04.STD",
+      "rank": 4,
+      "frames": 32768,
+      "source_sha256": "7603cc2460767b9e134b6d8e480ddce4f4e78230ae8ca12feb4f1acb1af54634"
+    },
+    {
+      "file": "ST05.STD",
+      "rank": 0,
+      "frames": 32768,
+      "source_sha256": "b4c54d1f35e0dd0ec5f4205eff82db4805265003512174c21da3af063ac6f2e2"
+    },
+    {
+      "file": "ST05.STD",
+      "rank": 1,
+      "frames": 32768,
+      "source_sha256": "b4c54d1f35e0dd0ec5f4205eff82db4805265003512174c21da3af063ac6f2e2"
+    },
+    {
+      "file": "ST05.STD",
+      "rank": 2,
+      "frames": 32768,
+      "source_sha256": "b4c54d1f35e0dd0ec5f4205eff82db4805265003512174c21da3af063ac6f2e2"
+    },
+    {
+      "file": "ST05.STD",
+      "rank": 3,
+      "frames": 32768,
+      "source_sha256": "b4c54d1f35e0dd0ec5f4205eff82db4805265003512174c21da3af063ac6f2e2"
+    },
+    {
+      "file": "ST05.STD",
+      "rank": 4,
+      "frames": 32768,
+      "source_sha256": "b4c54d1f35e0dd0ec5f4205eff82db4805265003512174c21da3af063ac6f2e2"
+    },
+    {
+      "file": "ST06.STD",
+      "rank": 0,
+      "frames": 32768,
+      "source_sha256": "e446dac5f042103d185b949d9d5567fe668c4d1762c124d008b8692de9d4be71"
+    },
+    {
+      "file": "ST06.STD",
+      "rank": 1,
+      "frames": 32768,
+      "source_sha256": "e446dac5f042103d185b949d9d5567fe668c4d1762c124d008b8692de9d4be71"
+    },
+    {
+      "file": "ST06.STD",
+      "rank": 2,
+      "frames": 32768,
+      "source_sha256": "e446dac5f042103d185b949d9d5567fe668c4d1762c124d008b8692de9d4be71"
+    },
+    {
+      "file": "ST06.STD",
+      "rank": 3,
+      "frames": 32768,
+      "source_sha256": "e446dac5f042103d185b949d9d5567fe668c4d1762c124d008b8692de9d4be71"
+    },
+    {
+      "file": "ST06.STD",
+      "rank": 4,
+      "frames": 32768,
+      "source_sha256": "e446dac5f042103d185b949d9d5567fe668c4d1762c124d008b8692de9d4be71"
+    }
+  ],
+  "frames": 1146880,
+  "enemy_slots": 32,
+  "bullet_slots": 440,
+  "scope": "CPU逐帧原始道中、敌机/子弹/火花/聚集、自机弹命中及共享随机环；沿上游私有向量固定放置一颗伤害2的自机弹并每96帧调用聚集生产器；不是正常游玩或原生验收。",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th04/port64/bullet_contracts.cpp": "5eddfe933ddbb838c52f7b8ae2047cd21d380f0db4bbfca8f74b35e2cdeb988c",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/enemy_bullets.cpp": "6f4fda69a92dd80e573decdc9832d8c9e8cd43d3bf67d534f8f621be21897830",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/bullet_geometry.cpp": "1f7cdb549ea350e3641f726fabe56640bab35f240ec0c13cb81a00f61a7c7592",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/motion.cpp": "117157376f09dfec0bb44fdf7b59e98a08d064a5a0666b3f3cf2b403304009ac",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/random_ring.cpp": "6da6fe325c4c88d8fb26e51b95976395f95844183655361c5234eb07a26816a5",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/random_lcg.cpp": "6d30928c5bde4d3d869878cd26883b4a68f964afbeb57086216f5a81a02739a4",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/stage_program.cpp": "f8c9a1a106a295bc127887a3e3ce5fd4156d3a5fec983bcf1602c094d111dfad",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/enemy_system.cpp": "799ba2ec35ac9af4fc2e8ed5c40538b32c063cc5914ee59073c92e58cbb0673e",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/player_shots.cpp": "6a5987ce89effe5fe2dfdfc55fd2f2f67afada889f5d946f86ebadbf17828c87",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/effects.cpp": "9797c6ff0b99db9a7eeba8140022dc95af30b158cd78bf23143addfc1503d0eb",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_vm.lua": "a3630cc4bb26da92feba089b5f3a58a4cc54504c2761c3345cc5e803c6d4dd6a",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_bullets.lua": "179a941a11ffc1750ed4938f434396ff67558e18bd74746a883125edc07608a6",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_enemies.lua": "53433ab06b49862a7a7c1af7d5bd057eee1d1616468c7ec8009428bb318833b9",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_effects.lua": "063aa4cd1ad5b2417ad211a82bd1d08401dfee373d6ed444dd551321ed61dfbd",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_shots.lua": "6d2a180ccd85331668779b21f869457be0ffd73a4ad68faac8cd0be974e04fcd",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_road_pools.lua": "35f35037fbf6629ef64e93b1a62c4e17464d141162cce8eaecb16847af9305be",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_road_pools.py": "ce03156a9b5e4737459ff3d0a16a77254a3065318c416ab2629e92ec5571ab29"
+  }
+}

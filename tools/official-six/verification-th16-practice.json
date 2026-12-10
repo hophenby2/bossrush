@@ -1,0 +1,3068 @@
+{
+  "passed": true,
+  "diagnostic": true,
+  "game": 16,
+  "cases": 78,
+  "flows": 156,
+  "total_frames": 472039,
+  "total_draws": 56554,
+  "source_fingerprint": "3447581f2a603636836f2189e7d455461fa5f41189d5b16185f74d6930c82451",
+  "binary_sha256": "f5144698d53aaa28f4bb0b11456cd0e21d6e7ec52d37d8c03c1af5ec83221c9a",
+  "machine": "original:pl0-season0；Extra由正式会话强制土用",
+  "entry": "main（包含协同Boss原始主根及阶段门）",
+  "coverage_path": "/tmp/th16-practice-continuation-20261210ch/coverage.json",
+  "coverage_sha256": "3f967e10011683630a35f2d8df198c18036e0713fcfed8b23c23c1dde00ff289",
+  "code_and_asset_fingerprints_sha256": "001e862175aa70a4f4e613fb7cd9223698b620f1fbade683fad12bdda19ecdf4",
+  "frozen_source": "/tmp/th16-practice-duo-20261210at/source",
+  "frozen_app": "/tmp/th16-practice-duo-20261210at/Boss Rush HD.app",
+  "interruption": "第一批133条完成后因可用磁盘低于192MiB保护阈值终止；以同一冻结源码/资源/程序补跑12个条目，停在两模式中间的117010两种模式均重跑。",
+  "records": [
+    {
+      "key": "16/111000/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 811,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 6612,
+      "id": 111000,
+      "kind": "road",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/111000/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 811,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 6616,
+      "id": 111000,
+      "kind": "road",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/111001/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 209,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1804,
+      "id": 111001,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/111001/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 123,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1102,
+      "id": 111001,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/111002/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 209,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1802,
+      "id": 111002,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/111002/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 97,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 901,
+      "id": 111002,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/111003/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 209,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1803,
+      "id": 111003,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/111003/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 122,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1099,
+      "id": 111003,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/111004/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 209,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1805,
+      "id": 111004,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/111004/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 86,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 806,
+      "id": 111004,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/111005/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 150,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1323,
+      "id": 111005,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/111005/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 67,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 659,
+      "id": 111005,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/112000/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 969,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 7881,
+      "id": 112000,
+      "kind": "road",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/112000/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 861,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 7019,
+      "id": 112000,
+      "kind": "road",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/112001/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 247,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 2100,
+      "id": 112001,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/112001/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 144,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1274,
+      "id": 112001,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/112002/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 209,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1802,
+      "id": 112002,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/112002/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 119,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1076,
+      "id": 112002,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/112003/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 247,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 2104,
+      "id": 112003,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/112003/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 152,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1338,
+      "id": 112003,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/112004/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 247,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 2102,
+      "id": 112004,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/112004/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 190,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1643,
+      "id": 112004,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/112005/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 209,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1801,
+      "id": 112005,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/112005/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 111,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1011,
+      "id": 112005,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/112006/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 209,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1805,
+      "id": 112006,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/112006/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 110,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1002,
+      "id": 112006,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/113000/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 986,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 8008,
+      "id": 113000,
+      "kind": "road",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/113000/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 986,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 8008,
+      "id": 113000,
+      "kind": "road",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/113001/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 263,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 2226,
+      "id": 113001,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/113001/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 138,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1233,
+      "id": 113001,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/113002/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 269,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 2283,
+      "id": 113002,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/113002/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 128,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1145,
+      "id": 113002,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/113003/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 269,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 2279,
+      "id": 113003,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/113003/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 144,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1270,
+      "id": 113003,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/113004/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 277,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 2342,
+      "id": 113004,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/113004/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 128,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1150,
+      "id": 113004,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/113005/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 323,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 2706,
+      "id": 113005,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/113005/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 123,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1107,
+      "id": 113005,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/113006/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 262,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 2221,
+      "id": 113006,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/113006/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 116,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1054,
+      "id": 113006,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/113007/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 195,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1686,
+      "id": 113007,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/113007/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 107,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 984,
+      "id": 113007,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/113008/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 187,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1620,
+      "id": 113008,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/113008/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 138,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1230,
+      "id": 113008,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/114000/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 1259,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 10188,
+      "id": 114000,
+      "kind": "road",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/114000/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 1258,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 10184,
+      "id": 114000,
+      "kind": "road",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/114001/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 247,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 2102,
+      "id": 114001,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/114001/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 154,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1359,
+      "id": 114001,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/114002/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 307,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 2585,
+      "id": 114002,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/114002/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 136,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1210,
+      "id": 114002,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/114003/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 307,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 2582,
+      "id": 114003,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/114003/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 148,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1310,
+      "id": 114003,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/114004/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 248,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 2106,
+      "id": 114004,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/114004/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 135,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1207,
+      "id": 114004,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/114005/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 329,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 2765,
+      "id": 114005,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/114005/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 154,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1356,
+      "id": 114005,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/114006/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 247,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 2104,
+      "id": 114006,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/114006/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 123,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1110,
+      "id": 114006,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/114007/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 248,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 2106,
+      "id": 114007,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/114007/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 168,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1471,
+      "id": 114007,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/115000/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 1161,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 9414,
+      "id": 115000,
+      "kind": "road",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/115000/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 1161,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 9408,
+      "id": 115000,
+      "kind": "road",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/115001/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 247,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 2099,
+      "id": 115001,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/115001/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 138,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1232,
+      "id": 115001,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/115002/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 337,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 2824,
+      "id": 115002,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/115002/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 121,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1095,
+      "id": 115002,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/115003/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 322,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 2705,
+      "id": 115003,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/115003/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 138,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1233,
+      "id": 115003,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/115004/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 374,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 3123,
+      "id": 115004,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/115004/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 143,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1267,
+      "id": 115004,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/115005/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 397,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 3305,
+      "id": 115005,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/115005/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 161,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1420,
+      "id": 115005,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/115006/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 397,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 3300,
+      "id": 115006,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/115006/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 207,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1783,
+      "id": 115006,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/115007/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 322,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 2704,
+      "id": 115007,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/115007/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 124,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1119,
+      "id": 115007,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/115008/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 248,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 2106,
+      "id": 115008,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/115008/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 139,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1237,
+      "id": 115008,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/115010/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 322,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 2699,
+      "id": 115010,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/115010/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 139,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1234,
+      "id": 115010,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/115014/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 194,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1682,
+      "id": 115014,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/115014/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 138,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1223,
+      "id": 115014,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/116000/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 581,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 4773,
+      "id": 116000,
+      "kind": "road",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/116000/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 581,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 4776,
+      "id": 116000,
+      "kind": "road",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/116001/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 359,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 3004,
+      "id": 116001,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/116001/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 157,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1384,
+      "id": 116001,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/116002/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 322,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 2700,
+      "id": 116002,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/116002/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 150,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1329,
+      "id": 116002,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/116003/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 397,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 3303,
+      "id": 116003,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/116003/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 160,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1403,
+      "id": 116003,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/116004/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 322,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 2701,
+      "id": 116004,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/116004/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 150,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1322,
+      "id": 116004,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/116005/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 397,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 3302,
+      "id": 116005,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/116005/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 164,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1444,
+      "id": 116005,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/116006/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 322,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 2700,
+      "id": 116006,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/116006/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 150,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1323,
+      "id": 116006,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/116007/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 397,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 3301,
+      "id": 116007,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/116007/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 190,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1649,
+      "id": 116007,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/116008/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 322,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 2703,
+      "id": 116008,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/116008/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 150,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1325,
+      "id": 116008,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/116009/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 472,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 3899,
+      "id": 116009,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/116009/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 252,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 2139,
+      "id": 116009,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/116010/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 922,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 7501,
+      "id": 116010,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/116010/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 435,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 3612,
+      "id": 116010,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/116011/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 922,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 7500,
+      "id": 116011,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/116011/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 436,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 3613,
+      "id": 116011,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/116012/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 922,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 7499,
+      "id": 116012,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/116012/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 465,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 3843,
+      "id": 116012,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/116013/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 922,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 7501,
+      "id": 116013,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/116013/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 460,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 3809,
+      "id": 116013,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/116014/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 292,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 2463,
+      "id": 116014,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/116014/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 141,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1256,
+      "id": 116014,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/117000/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 2413,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 19436,
+      "id": 117000,
+      "kind": "road",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/117000/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 1642,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 13264,
+      "id": 117000,
+      "kind": "road",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/117001/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 547,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 4500,
+      "id": 117001,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/117001/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 190,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1646,
+      "id": 117001,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/117002/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 473,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 3906,
+      "id": 117002,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/117002/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 122,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1103,
+      "id": 117002,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/117003/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 547,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 4505,
+      "id": 117003,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/117003/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 202,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1738,
+      "id": 117003,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/117004/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 472,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 3902,
+      "id": 117004,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/117004/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 121,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1093,
+      "id": 117004,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/117005/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 547,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 4499,
+      "id": 117005,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/117005/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 217,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1862,
+      "id": 117005,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/117006/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 473,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 3906,
+      "id": 117006,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/117006/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 121,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1096,
+      "id": 117006,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/117007/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 622,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 5104,
+      "id": 117007,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/117007/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 173,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1510,
+      "id": 117007,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/117008/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 548,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 4506,
+      "id": 117008,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/117008/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 123,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1112,
+      "id": 117008,
+      "kind": "nonspell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/117009/timeout",
+      "mode": "timeout",
+      "passed": true,
+      "renders": 622,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 5104,
+      "id": 117009,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "key": "16/117009/defeat",
+      "mode": "defeat",
+      "passed": true,
+      "renders": 138,
+      "initialized": 1,
+      "phase_completed": true,
+      "frames": 1226,
+      "id": 117009,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "mode": "timeout",
+      "renders": 547,
+      "key": "16/117010/timeout",
+      "frames": 4503,
+      "id": 117010,
+      "kind": "nonspell",
+      "passed": true,
+      "remaining": 0,
+      "phase_completed": true,
+      "initialized": 1,
+      "game": 16,
+      "ended": 1
+    },
+    {
+      "mode": "defeat",
+      "renders": 121,
+      "key": "16/117010/defeat",
+      "frames": 1093,
+      "id": 117010,
+      "kind": "nonspell",
+      "passed": true,
+      "remaining": 0,
+      "phase_completed": true,
+      "initialized": 1,
+      "game": 16,
+      "ended": 1
+    },
+    {
+      "key": "16/117011/timeout",
+      "frames": 5103,
+      "kind": "spell",
+      "initialized": 1,
+      "phase_completed": true,
+      "remaining": 0,
+      "mode": "timeout",
+      "renders": 622,
+      "game": 16,
+      "passed": true,
+      "ended": 1,
+      "id": 117011
+    },
+    {
+      "key": "16/117011/defeat",
+      "frames": 1650,
+      "kind": "spell",
+      "initialized": 1,
+      "phase_completed": true,
+      "remaining": 0,
+      "mode": "defeat",
+      "renders": 191,
+      "game": 16,
+      "passed": true,
+      "ended": 1,
+      "id": 117011
+    },
+    {
+      "mode": "timeout",
+      "game": 16,
+      "id": 117012,
+      "kind": "nonspell",
+      "key": "16/117012/timeout",
+      "initialized": 1,
+      "phase_completed": true,
+      "renders": 548,
+      "frames": 4506,
+      "ended": 1,
+      "passed": true,
+      "remaining": 0
+    },
+    {
+      "mode": "defeat",
+      "game": 16,
+      "id": 117012,
+      "kind": "nonspell",
+      "key": "16/117012/defeat",
+      "initialized": 1,
+      "phase_completed": true,
+      "renders": 121,
+      "frames": 1091,
+      "ended": 1,
+      "passed": true,
+      "remaining": 0
+    },
+    {
+      "initialized": 1,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "passed": true,
+      "key": "16/117013/timeout",
+      "frames": 5102,
+      "phase_completed": true,
+      "renders": 622,
+      "game": 16,
+      "id": 117013,
+      "mode": "timeout"
+    },
+    {
+      "initialized": 1,
+      "kind": "spell",
+      "remaining": 0,
+      "ended": 1,
+      "passed": true,
+      "key": "16/117013/defeat",
+      "frames": 1650,
+      "phase_completed": true,
+      "renders": 191,
+      "game": 16,
+      "id": 117013,
+      "mode": "defeat"
+    },
+    {
+      "renders": 547,
+      "passed": true,
+      "initialized": 1,
+      "game": 16,
+      "kind": "nonspell",
+      "ended": 1,
+      "frames": 4499,
+      "phase_completed": true,
+      "id": 117014,
+      "remaining": 0,
+      "mode": "timeout",
+      "key": "16/117014/timeout"
+    },
+    {
+      "renders": 121,
+      "passed": true,
+      "initialized": 1,
+      "game": 16,
+      "kind": "nonspell",
+      "ended": 1,
+      "frames": 1094,
+      "phase_completed": true,
+      "id": 117014,
+      "remaining": 0,
+      "mode": "defeat",
+      "key": "16/117014/defeat"
+    },
+    {
+      "frames": 5706,
+      "renders": 698,
+      "game": 16,
+      "phase_completed": true,
+      "initialized": 1,
+      "mode": "timeout",
+      "kind": "spell",
+      "passed": true,
+      "remaining": 0,
+      "id": 117015,
+      "ended": 1,
+      "key": "16/117015/timeout"
+    },
+    {
+      "frames": 1604,
+      "renders": 184,
+      "game": 16,
+      "phase_completed": true,
+      "initialized": 1,
+      "mode": "defeat",
+      "kind": "spell",
+      "passed": true,
+      "remaining": 0,
+      "id": 117015,
+      "ended": 1,
+      "key": "16/117015/defeat"
+    },
+    {
+      "key": "16/117016/timeout",
+      "initialized": 1,
+      "renders": 697,
+      "frames": 5705,
+      "passed": true,
+      "phase_completed": true,
+      "mode": "timeout",
+      "kind": "spell",
+      "game": 16,
+      "ended": 1,
+      "remaining": 0,
+      "id": 117016
+    },
+    {
+      "key": "16/117016/defeat",
+      "initialized": 1,
+      "renders": 697,
+      "frames": 5704,
+      "passed": true,
+      "phase_completed": true,
+      "mode": "defeat",
+      "kind": "spell",
+      "game": 16,
+      "ended": 1,
+      "remaining": 0,
+      "id": 117016
+    },
+    {
+      "phase_completed": true,
+      "remaining": 0,
+      "frames": 9300,
+      "key": "16/117017/timeout",
+      "renders": 1147,
+      "mode": "timeout",
+      "kind": "spell",
+      "initialized": 1,
+      "id": 117017,
+      "passed": true,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "phase_completed": true,
+      "remaining": 0,
+      "frames": 2836,
+      "key": "16/117017/defeat",
+      "renders": 338,
+      "mode": "defeat",
+      "kind": "spell",
+      "initialized": 1,
+      "id": 117017,
+      "passed": true,
+      "ended": 1,
+      "game": 16
+    },
+    {
+      "renders": 472,
+      "frames": 3902,
+      "mode": "timeout",
+      "key": "16/117018/timeout",
+      "initialized": 1,
+      "remaining": 0,
+      "ended": 1,
+      "passed": true,
+      "kind": "nonspell",
+      "game": 16,
+      "id": 117018,
+      "phase_completed": true
+    },
+    {
+      "renders": 109,
+      "frames": 994,
+      "mode": "defeat",
+      "key": "16/117018/defeat",
+      "initialized": 1,
+      "remaining": 0,
+      "ended": 1,
+      "passed": true,
+      "kind": "nonspell",
+      "game": 16,
+      "id": 117018,
+      "phase_completed": true
+    },
+    {
+      "game": 16,
+      "phase_completed": true,
+      "id": 117019,
+      "frames": 3304,
+      "renders": 397,
+      "kind": "spell",
+      "key": "16/117019/timeout",
+      "mode": "timeout",
+      "initialized": 1,
+      "ended": 1,
+      "remaining": 0,
+      "passed": true
+    },
+    {
+      "game": 16,
+      "phase_completed": true,
+      "id": 117019,
+      "frames": 1764,
+      "renders": 204,
+      "kind": "spell",
+      "key": "16/117019/defeat",
+      "mode": "defeat",
+      "initialized": 1,
+      "ended": 1,
+      "remaining": 0,
+      "passed": true
+    },
+    {
+      "id": 117020,
+      "key": "16/117020/timeout",
+      "kind": "spell",
+      "passed": true,
+      "frames": 3304,
+      "mode": "timeout",
+      "phase_completed": true,
+      "game": 16,
+      "initialized": 1,
+      "remaining": 0,
+      "ended": 1,
+      "renders": 397
+    },
+    {
+      "id": 117020,
+      "key": "16/117020/defeat",
+      "kind": "spell",
+      "passed": true,
+      "frames": 1692,
+      "mode": "defeat",
+      "phase_completed": true,
+      "game": 16,
+      "initialized": 1,
+      "remaining": 0,
+      "ended": 1,
+      "renders": 195
+    },
+    {
+      "game": 16,
+      "initialized": 1,
+      "phase_completed": true,
+      "passed": true,
+      "key": "16/117021/timeout",
+      "kind": "spell",
+      "remaining": 0,
+      "frames": 3901,
+      "ended": 1,
+      "id": 117021,
+      "mode": "timeout",
+      "renders": 472
+    },
+    {
+      "game": 16,
+      "initialized": 1,
+      "phase_completed": true,
+      "passed": true,
+      "key": "16/117021/defeat",
+      "kind": "spell",
+      "remaining": 0,
+      "frames": 1138,
+      "ended": 1,
+      "id": 117021,
+      "mode": "defeat",
+      "renders": 127
+    }
+  ],
+  "batches": [
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at",
+      "result_sha256": "f1234bf42e97b3777a85a62c7c3e2e1b7711268cd463732587fcc7d696f619ea",
+      "request_sha256": "f944ce741c03557fd9ea916c67cc445989a807716bc5921788f889c54bf3dc98",
+      "records": 133,
+      "interruption": "诊断可用磁盘低于192MiB，提前停止以保留结果与独立测试存档"
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117010",
+      "result_sha256": "178bfadcd787c37fa2960654cec68a7dfb09fdd126d6fc1437662419ed1c57e3",
+      "request_sha256": "7381ca93cd39d63507f5de076bca9faf3dd369409fad8c6580099e1824659225",
+      "records": 2
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117011",
+      "result_sha256": "f96e540d9eaf3f10d3d464ee7bc5efadfaffefdf0d7297d2dc33b427553451ab",
+      "request_sha256": "4ed7487a8b78be66deb506c1fdc2340adb49f5cfb55ab93e4eada912295cc7b7",
+      "records": 2
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117012",
+      "result_sha256": "0a72f95a3fceb9bd32cc4debd02e7585f6254bf5616ffb3d44bf60a29a9d6913",
+      "request_sha256": "79b91eddfafb11773b501720a6713ebc81def892015fe992ec25da300476db87",
+      "records": 2
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117013",
+      "result_sha256": "582e20de36d9ffd4306f549700152dc3e4f4510a1444ae3cc1edd45a8857a1dd",
+      "request_sha256": "f903382f1cfddb4f8a6a0e1a87f8cd708cca50a6f76623bcc18bbb23a04050f4",
+      "records": 2
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117014",
+      "result_sha256": "972c5c6436e0b0137a580789fc701b82d894186158eb69d89a410cfa8bdc90f6",
+      "request_sha256": "957c32a41c8342e1173fe6954667f31cc8e1b109ce7dd77328970f9579dbb86f",
+      "records": 2
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117015",
+      "result_sha256": "e201312e7d3a55a903c0a3ca1d05a4b1380345afd93ca42a90eb095f032587a1",
+      "request_sha256": "f35227594741be912c8e984dfef60e1f91d32cc2ccc7cd0dc7dd550781dd3446",
+      "records": 2
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117016",
+      "result_sha256": "bf2fe3084a53ffbd94c2021bcae38d0a1f8c4cb89be17186cce39b0e0b8afaf9",
+      "request_sha256": "c9a84e3cdb2c0bb5055ff36222bfb3b2d7f84e66725ea058e992a1777bc2f35c",
+      "records": 2
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117017",
+      "result_sha256": "384d179b1e724d9b505b1d85f67ea1a081bfaa57b75d1600ece380640e12802b",
+      "request_sha256": "53cdabccb5bf0689b55c7706e8989da63fd5a50017b84fb174d751e2e3748853",
+      "records": 2
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117018",
+      "result_sha256": "821193ce062ad2c8682b404b53a9c0039d5d7c8536e7298dd83fbe28c81f0a17",
+      "request_sha256": "0d6a2893c01d3734bb657e57b6b61a72c13ca6ec082e387f9fc0cbdc78496b06",
+      "records": 2
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117019",
+      "result_sha256": "f701ae28996c07569d5c852bf75d928a56ea6ffe2aa72a18dbcebfba59843cce",
+      "request_sha256": "28c17b909bfceb1f594c95993e330cdf56e55a7fc7e937949e97ab1fcfeda16f",
+      "records": 2
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117020",
+      "result_sha256": "7bd44df0f3db176e5be8578aef184c0d596775f0b39d3e300b3d4a688543354f",
+      "request_sha256": "64a0ed0338cb75c76eb35589997f7cff8eb52922d008092ed1ee2c15c6cfb492",
+      "records": 2
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117021",
+      "result_sha256": "20f91f7d774a8dffc55cbbca157a825a983263c40d8bfd66ddef923ec54c2016",
+      "request_sha256": "5ad09e7abd2c81e5b9f7caa05d9a8e5f4e4d51ffb581de7cb9b0da756765c51c",
+      "records": 2
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-113001-timeout.png",
+      "sha256": "c78dc07184a915a13a2702d53885124d7480f16c480333c62117d58292f8a812",
+      "bytes": 1066548
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-113001-defeat.png",
+      "sha256": "6bde893b2ec189d0c8610660e782a064d8905b97559cdc79d5579a3d98da2c08",
+      "bytes": 1066235
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-112002-defeat.png",
+      "sha256": "38655c07abbec3eb3f727c112b72e3aecb8708f2de80e401b4b2f17cef8959a4",
+      "bytes": 1042967
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-114004-defeat.png",
+      "sha256": "349f69f5441eec363183e3082e0b5a28534ba7647e8ed398fd201ce945f31295",
+      "bytes": 1046318
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-111002-timeout.png",
+      "sha256": "51e26b6e6167f8da20405163de17938a155b4c66f513542bcbf059db4d6dd80a",
+      "bytes": 1043122
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-115007-defeat.png",
+      "sha256": "614a24e49a5c11caaa0e35642c53dc9f33568c467e7b8eb5a0e1878702d0c49e",
+      "bytes": 965070
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-116002-defeat.png",
+      "sha256": "d68845366bc8eee3da5af4179f4a7d63f4eeda2836fe4a9620cc6e779e766f53",
+      "bytes": 1111288
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-117001-defeat.png",
+      "sha256": "7a8d70af034cb106abbea53af4e243bdcf4e1308ce44b56845b9f1a01a45190d",
+      "bytes": 1001526
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-112004-timeout.png",
+      "sha256": "28e1f0973d2d1e7ac4dd0b7742ae9a60f99b1ebff65c93d36ce9f72113bd2935",
+      "bytes": 1034664
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-113008-timeout.png",
+      "sha256": "cc74d2b732fb500955cab681a70471d8b91a769b7634bad800084c674f10384e",
+      "bytes": 1097031
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-114001-timeout.png",
+      "sha256": "ae45d1df399f55f3731f643a673ad56c741dce1a5e1b4012cc3456982cd5cfcc",
+      "bytes": 1110874
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-116013-defeat.png",
+      "sha256": "37bbfbbe52e05b169776a0806132d9fbeb8f60556b4d5b92060f873b43f0509d",
+      "bytes": 855331
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-117007-timeout.png",
+      "sha256": "3d796feb55ca4e4b6120a072788ecce0583a1aea9c7700208d1eeacd0bb5d186",
+      "bytes": 967000
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-116002-timeout.png",
+      "sha256": "0459305022de8b8cafc90493f0d42d6b7fadcf3a166788499e948c81e51bfa74",
+      "bytes": 1116093
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-115004-timeout.png",
+      "sha256": "2934945b0c956974b75b9ffc3928fae4f5c395de2b61bbcbc0150018ea70376b",
+      "bytes": 936687
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-117002-timeout.png",
+      "sha256": "2a176541e4ab9ac5e1a5f8ab3bad6f394f90dd29d8afbb0541fd9dd0135a8073",
+      "bytes": 878260
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-114004-timeout.png",
+      "sha256": "8d6d01b2b7886ba1965245f3c64174b19a2e843efe7996cf52eef338bf957bcf",
+      "bytes": 1041361
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-115001-timeout.png",
+      "sha256": "d421c35e928e161410e1641a8de7cfc07440f2105ab5589d4f6c7ef39ba69257",
+      "bytes": 1029593
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-117009-defeat.png",
+      "sha256": "405f27ff0be1c3b1d62f453ee624aea20f0a25538f74c99e7f42b08750b19106",
+      "bytes": 1007182
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-116007-timeout.png",
+      "sha256": "7c99e59b7dcc2bc138ed7d48240aede99d767781fe01eb6fd81275ed44051b31",
+      "bytes": 627480
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-113004-defeat.png",
+      "sha256": "9488f57971e450de8d448047c723c8a271d69b9d30375cad09bf65bb600b2425",
+      "bytes": 1046501
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-116012-timeout.png",
+      "sha256": "e7b9ff85c1cf5878a9d6b9e6328e06f5a72a32720cb5e6c87d948bfff2870b7f",
+      "bytes": 885890
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-111002-defeat.png",
+      "sha256": "925b692f9b02ebe651ef28e6d5f55d4b86f250df627094d6718eb5cea0130829",
+      "bytes": 1039251
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-113004-timeout.png",
+      "sha256": "e33cd26fd4d467635c9448bcf6bafa6a9e491a099095571d846e522ce6bcfd22",
+      "bytes": 1042331
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-115014-timeout.png",
+      "sha256": "8eafa26cbb5dd073b11b98f395dbdd2d0e6b47f62f9ba718a3eb41e05443b349",
+      "bytes": 820722
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-112001-timeout.png",
+      "sha256": "d1ba859731ea89d4673d125e696db8975eb9e7e75ef9ab22fd153f350e8c1c72",
+      "bytes": 1057565
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-115008-timeout.png",
+      "sha256": "163977dde7a17b3092b9701f92f46f100c238ed01f606c8e7dfea2665ec70f6b",
+      "bytes": 915288
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-116007-defeat.png",
+      "sha256": "b8aaf7b3781baf8de6245b3fa7014ea84bf94ff55bc30d7602d0022784ebe43e",
+      "bytes": 636299
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-117004-defeat.png",
+      "sha256": "6c6c1b5b49422275f88b0919ef1edffedc3be843b634befae07010382bd5bf53",
+      "bytes": 950523
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-114001-defeat.png",
+      "sha256": "9d7ed9419ec3bfe9f0c584c99c26e6a8f9654cc1edf29273a5c1f201569aedf3",
+      "bytes": 1111303
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-115002-defeat.png",
+      "sha256": "a8ab867325b0ed71ba9600204244b250a05e99fd849420593ecebafa36198dc6",
+      "bytes": 978960
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-114006-defeat.png",
+      "sha256": "3ac606b4cc33249f0fc4edc8bab768c25e9c4354b5e0512497fe0faddeb19d6f",
+      "bytes": 955494
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-115005-defeat.png",
+      "sha256": "39aaa6df753dda6434c59ced63219e601c4f1e0994d30800ffcc88b903d63b41",
+      "bytes": 965869
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-111004-timeout.png",
+      "sha256": "7dce687728b806af2e93063f5b5223f5782e8794620fb01f4552c3abd1bca949",
+      "bytes": 1022802
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-116000-defeat.png",
+      "sha256": "61f6ac915a25f694eb4afb0f8bb9434d2baeb1b99ff4af505bf7f9149eee10f4",
+      "bytes": 697480
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-112002-timeout.png",
+      "sha256": "099a2e14c9f2cbd9b89a42f8fd9b46b3fef056fc527e1cb34d122537551a5486",
+      "bytes": 1043565
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-117003-defeat.png",
+      "sha256": "0c3b8c61372be134cd87ce13d0e7731dd167a7caff5a26bfc438c7bb234cafc8",
+      "bytes": 992248
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-113007-timeout.png",
+      "sha256": "97c3baaf03b8e7f626ea8d1fa8b9477eb142f240608fb6c09c17191236cbe277",
+      "bytes": 1056041
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-116011-timeout.png",
+      "sha256": "c7ade7edcb4d2136a440bbb156333a5427aa50e553d303fc6d37380bcf2e8207",
+      "bytes": 865986
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-113003-defeat.png",
+      "sha256": "ce84aac39e1143f8c16a308392eefb60f88178b3b6a6ac0301cff4cb24ba85e8",
+      "bytes": 1077583
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-117008-timeout.png",
+      "sha256": "f4390d80dfae74d7819d90e119bebaaa95b68d893377b8c206686d1e65c97b69",
+      "bytes": 883074
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-112000-defeat.png",
+      "sha256": "7d9e9aa836142d1c58286a07f508ab3ebc23c6baed8633c4e53b40ced41aae57",
+      "bytes": 1032601
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-116004-timeout.png",
+      "sha256": "805b71bcfd144759d7f2a230b862480a5142d689871e0c78deb7e1d06a01cdbb",
+      "bytes": 1093271
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-115008-defeat.png",
+      "sha256": "9eab66c47a44d8a7e6e1dae32c7d6173a6725e5ae33d341ecc6a0475fc871f5d",
+      "bytes": 938038
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-115002-timeout.png",
+      "sha256": "3614cf420dd35288d7f99a29254c5d58e918db5671867ca6351410a462ff7d26",
+      "bytes": 960583
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-114007-timeout.png",
+      "sha256": "40996d1e7b77e80da0727c59a6359c23e71a0e56953a03a4408e3493cacbf507",
+      "bytes": 982231
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-116011-defeat.png",
+      "sha256": "e53ec89d34530a198d8a2034346bacc0c60c7099425b5466c5b0d242b4715cef",
+      "bytes": 873907
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-117001-timeout.png",
+      "sha256": "dfffeb1da1d39e0d00d3baa2749b66bf4452543d5cfaa64686062212213caacd",
+      "bytes": 992767
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-115014-defeat.png",
+      "sha256": "a0a37fcc676e609a264bbdc56e2df25b5d6b2aaf13b17f9a8667b21606293e42",
+      "bytes": 842236
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-115007-timeout.png",
+      "sha256": "b2ee660bbe3f9bc7f6f1212e26c5c12f40e494ed85e457bc51c0976b39d7f7a7",
+      "bytes": 951018
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-116001-timeout.png",
+      "sha256": "01dbc418c1436b435c76920cbfa27f074c1a83c08370a63cb22ac80e7e17384b",
+      "bytes": 955496
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-116008-defeat.png",
+      "sha256": "4a5546f6a14b3ea615576336b1bffcc53c84082422256303fc6e5dcfa93e445a",
+      "bytes": 1104118
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-117004-timeout.png",
+      "sha256": "757d5c17e60a14fb3135b88e7621d65d9a84cd2e0ec975ffe5497e9b93763642",
+      "bytes": 919333
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-114002-timeout.png",
+      "sha256": "cd26fa4461ae326700efcf34aaad9ebebc9e0d9a09a30a7d31986b7f97d1c9a7",
+      "bytes": 993780
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-116014-defeat.png",
+      "sha256": "dceb2973d6e00229733ad1312ca2b4f8235ae9debcf685db3c5c25da2ba15786",
+      "bytes": 914675
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-116005-defeat.png",
+      "sha256": "68fb2e290eedeb68ef891ba8c7fc4498e31adc683901020f21e5493951090d96",
+      "bytes": 933260
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-117006-defeat.png",
+      "sha256": "5e615d40cfc3888c86e997e9ed420ead6169d8dc7b4af0b60f2f0cb4e7809626",
+      "bytes": 904896
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-111001-timeout.png",
+      "sha256": "bba5b66fbf453930145d1529a4881f1bb6a4c5bdccdfb4a9d7be7f1054ff864d",
+      "bytes": 1009428
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-116008-timeout.png",
+      "sha256": "5bd98cdfca3f7c7a2575a75179c31f0b2e0fb35e5a6e97bb38dc88584572a86e",
+      "bytes": 1094630
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-114003-defeat.png",
+      "sha256": "e23aa0e92c6d682c1f721dbc30f83bcffa427263dcc5b83a32d4a4894e76a036",
+      "bytes": 1055226
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-115000-defeat.png",
+      "sha256": "18573a75d6dfa489c360f2869860dc7be50c25bf50bc337319c40d5620ca0b7f",
+      "bytes": 691355
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-113006-defeat.png",
+      "sha256": "e9b2983f88d899319ae99cef052d1d5a00620fe1aca2cda9b70f5f2ee66c4ce2",
+      "bytes": 1060033
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-112005-defeat.png",
+      "sha256": "de229457cb14aed9ea2d6e5600e97dd0a114504ef249739489826599ce78896f",
+      "bytes": 1076372
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-116014-timeout.png",
+      "sha256": "c31c24d46a10d43473323a8dfc6dad564a5ef826adcf50418cd1aba41221f8c6",
+      "bytes": 873353
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-111000-defeat.png",
+      "sha256": "5b3e71adabb7173f92fccc18c416b117c2296e0ba03a1adbd9b5aaf6a3d006e3",
+      "bytes": 1114272
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-113002-timeout.png",
+      "sha256": "495b95dccdc6a0aa456a76983634ba7f903f868c4fce9c829e883d1a727823ce",
+      "bytes": 1037942
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-113008-defeat.png",
+      "sha256": "090766104488b525b27b59deb4cc07ddab0b85a17741f0686a28228248f0661b",
+      "bytes": 1095294
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-112000-timeout.png",
+      "sha256": "6974e776f51762af6bfa3c787c17b50ae40528ab38427891c7cc5a9def2e9a9e",
+      "bytes": 1025045
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-117008-defeat.png",
+      "sha256": "28d929f99d897fdfc5d744666afa488353c67f8fcb90ee0b36271512c963d420",
+      "bytes": 883634
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-116013-timeout.png",
+      "sha256": "45390899adf872418ccee4a935924c32c786c0b235bf78d4996f8682dfff118a",
+      "bytes": 849070
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-113005-timeout.png",
+      "sha256": "11efdad6180f056ef1d3ab1479a4ce3fa96aa086e895fccebf7902a7cbfc718d",
+      "bytes": 1059037
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-115000-timeout.png",
+      "sha256": "44db1b7cd6a08a163524bba970fd0353a34e0e3d316f88bfd60d0293bdc137ad",
+      "bytes": 660262
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-111003-defeat.png",
+      "sha256": "cbd104ad054bc43c70ef1961a3679912b2b655e846a70366961dba491851a3d9",
+      "bytes": 1004259
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-113005-defeat.png",
+      "sha256": "12de8f3176c1ef6ee3e208dcb70e331de25d9a2a613666681a4e8ce24461c1c8",
+      "bytes": 1059881
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-116006-timeout.png",
+      "sha256": "e51a0cc24de808f3cab9c908851d18207f1e1fec4aba5d3514c8695168fc86e5",
+      "bytes": 996366
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-112006-defeat.png",
+      "sha256": "1144775a036427edd24c5a9624a408c2db6b980436f199e4aa3919fdad694572",
+      "bytes": 1020393
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-114000-defeat.png",
+      "sha256": "7d98b17eaa35798eb001f457ce15ad835492df346768c7d8b9d48d579d758fbc",
+      "bytes": 900265
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-117003-timeout.png",
+      "sha256": "8900424dc7d042d67c7f312ef96bdeb21e4a103eebc4df56fdc3ce66df69a3ce",
+      "bytes": 999535
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-115003-defeat.png",
+      "sha256": "5994380180ceb6bef5d466ddb64c514958dcb2a9c8b942fac4229aeabc946d9f",
+      "bytes": 934550
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-114005-timeout.png",
+      "sha256": "247499fe2834d380070534b2ae97042c9fae4947b46db468dfb266bfabe58422",
+      "bytes": 1058229
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-116006-defeat.png",
+      "sha256": "97049f13d5b1f77a171520d91ee7ae96dc0663cdc238e4fd9b2a7862c8a1ccc5",
+      "bytes": 1004201
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-117005-defeat.png",
+      "sha256": "92416a7e28c83d7751245ab2bcde0609a8e02be22edae23ed547ffad691f820c",
+      "bytes": 1007105
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-116003-timeout.png",
+      "sha256": "926197fce76896671731defdbb5bf7f7343b50c69bae6e278f1febc332241297",
+      "bytes": 920606
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-113000-defeat.png",
+      "sha256": "8150adcf65efe5c3c716306470120eb5c74a37c573e639a49e84a1b285b634b0",
+      "bytes": 862825
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-112003-defeat.png",
+      "sha256": "4bfb8098f6e46b4baca96dffbbceaeed991b2781e93047d31ee11b96ab26382e",
+      "bytes": 1030330
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-115005-timeout.png",
+      "sha256": "58944b3cd4737dc31983c81e0fbc9a643ab9a6b66620984056815dc80da4e49f",
+      "bytes": 952572
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-116003-defeat.png",
+      "sha256": "4fb8814a6d6d35bafcae75e3c84cf7f51b87b01d74c015af372e38ad07eb7418",
+      "bytes": 930324
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-117000-defeat.png",
+      "sha256": "57a0e34a2947d9730c849990598d7d18019fe07f602aa2da722bb96fce77812c",
+      "bytes": 787405
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-114000-timeout.png",
+      "sha256": "371c5435d9b62a4a634a215c9e20ef4d6545aa9732850cd93d01181a8ac23a99",
+      "bytes": 891622
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-114005-defeat.png",
+      "sha256": "22412532ebfaba7716a25108e062ae889e64295d06bbf9fadb59cc3e4f5af91f",
+      "bytes": 1056951
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-117006-timeout.png",
+      "sha256": "188965e3ef47e9c286d9f89ac6119cdbadbb006e93bc1fa6675840086bc77ebe",
+      "bytes": 887096
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-115006-defeat.png",
+      "sha256": "4f081356d52e40f519b841c31ae4908384f7fd3b45e5d3c67bdf2a476b8a995c",
+      "bytes": 967743
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-111003-timeout.png",
+      "sha256": "c1858bdb56cafc32cddd6b476490a43123271c1f370cca800c619ea8101ea5e7",
+      "bytes": 998629
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-112005-timeout.png",
+      "sha256": "723bd33c8f3f9fd7fa73c1f8d8d7ae6c1f87d5a30330de3047b3f97b9524abfe",
+      "bytes": 1081626
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-116012-defeat.png",
+      "sha256": "b32e4f508b6b73fdf91704ba30876f8211eeb034d392388aa2efd2f7c381f36d",
+      "bytes": 888207
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-113000-timeout.png",
+      "sha256": "7c0dce891f8cabe3500845e859cd51b141f422f9a7f49da16eb487181f498d9b",
+      "bytes": 919124
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-115010-timeout.png",
+      "sha256": "f3c9777664a871595e53161dedfa72c2fbf87dacde444f0ff88db9474e957f8d",
+      "bytes": 888533
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-116009-defeat.png",
+      "sha256": "c90dcef3b82a1f89d805eb84774506bc5d750954693aa8a0ad1c801127d34e15",
+      "bytes": 929001
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-113003-timeout.png",
+      "sha256": "37e8629dbe6d7068c036f4fd8cf3eb3cb0692ef9845ae31057b27b2beec49126",
+      "bytes": 1078426
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-112006-timeout.png",
+      "sha256": "15122ae2ecd6ef44a6c3eb81208b273f2d911dd9018915b6cf7b685dc3dd1f3b",
+      "bytes": 1017086
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-115010-defeat.png",
+      "sha256": "d9eb91679cd89a483039b3db900af405ad041f57536c7094ef05be4ad2c0ec93",
+      "bytes": 902287
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117010/data/bossrush/snapshot/official-six-16-117010-timeout.png",
+      "sha256": "41ae3c3739b1623aac40a9ca8e027eeb237241f90aeb1b570e77534942869db6",
+      "bytes": 900849
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-116009-timeout.png",
+      "sha256": "a8e0dd39c6b9a83ce00734387594593a17a7b72130af3e2bdece55191a811fef",
+      "bytes": 916705
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-111000-timeout.png",
+      "sha256": "1dba4fa5c9858143093b2187aabb2dfee81589829c554fabc0350e4f98fee7a1",
+      "bytes": 1114514
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-117005-timeout.png",
+      "sha256": "0a58adf2fb0ebb22854e139ccd20b220ffbfdfbd29b9b2c543665f754bb5cb0e",
+      "bytes": 990299
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-114002-defeat.png",
+      "sha256": "f5d7e4c095e63444e11b55d002985d589952306bb74cdd01ab0b011b920a5805",
+      "bytes": 1002729
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-115001-defeat.png",
+      "sha256": "ffd7f25722d21704c7c6c7cf04b5bb5a30c347cf4e778593a75f95359cd26c5b",
+      "bytes": 1037658
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-116004-defeat.png",
+      "sha256": "424bb77e234a25b9994f7cdbd34daf170fc0598a6b4e17cc5cb6058debc8cacd",
+      "bytes": 1099443
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-114003-timeout.png",
+      "sha256": "5dc2eb427867a83cdc67514d5150638af78d7626a8070f547927df0e763c0a54",
+      "bytes": 1055187
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-117007-defeat.png",
+      "sha256": "271cf18bfe3d66c5580a39f7bd8703d43c90394ca2c212e4b80faf4922c8a0dc",
+      "bytes": 960616
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-111001-defeat.png",
+      "sha256": "0e4e276b9f4f74ccfbd964765f39da0e8ed094b6d57c5520e79495d6b98ce633",
+      "bytes": 1009932
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-115006-timeout.png",
+      "sha256": "f9ee2008b6b74851bd8fdb2f61ccc30f436bf5afe3bc19ebfe5ad24e10b7641f",
+      "bytes": 941528
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-113007-defeat.png",
+      "sha256": "c4fcd78418b0e5cf30b4dd8564e7019e79d16a2ec85798582bd828f0d0373113",
+      "bytes": 1061238
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-116000-timeout.png",
+      "sha256": "cbe5db5c41c57b7b984b96b450c1c024efcfddef58969fedd89beca92e589f79",
+      "bytes": 593295
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-112004-defeat.png",
+      "sha256": "d47058957e6d227854059d9e8541f95d30a00a9709611575e4b31ce98a2c0021",
+      "bytes": 1035397
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-116001-defeat.png",
+      "sha256": "d44cd57f03236c11d7c131d15af3521ea1053160b53108f1bef4a3423698d950",
+      "bytes": 950658
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-114006-timeout.png",
+      "sha256": "8f5c6b3353e242ff773ce5a6d43c7a98d9a7e7f4c6450190e4428139f3abfaaa",
+      "bytes": 936889
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-117002-defeat.png",
+      "sha256": "7d2134fd9e2169b295d34ff4d8285c566efeff788d59986f98bf7e4af43be7e4",
+      "bytes": 909310
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-114007-defeat.png",
+      "sha256": "53f1195a383029fe5977f6868092ba84d70230984d73126c16b66ddbd0cfba11",
+      "bytes": 988197
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-115004-defeat.png",
+      "sha256": "e37ad1fe16eb593880b86e431361fc3aefa45601c961252970f97cf25aa639fd",
+      "bytes": 950675
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-117000-timeout.png",
+      "sha256": "cb5faaf57b3a3c5fd77ec6d90823ac25d07cd7cfc1c4a978769b0d94374a818b",
+      "bytes": 720465
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-113002-defeat.png",
+      "sha256": "832d17727607d098e2d035c2285e3ebf001146f55adf5cbda1644c4599c6bd47",
+      "bytes": 1054199
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-116005-timeout.png",
+      "sha256": "3cf945cd47247ec014c728647cabb59b9453b4702ddc609a11312b87900687af",
+      "bytes": 926629
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-112001-defeat.png",
+      "sha256": "013aebdff31a8bca8608d76659f09a27f0d9596f76d409add9999140b16736e8",
+      "bytes": 1060574
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-111004-defeat.png",
+      "sha256": "5de85c6c066673efca0f1e6192412012a46a845bfb0c8dc36839258230c5b0ed",
+      "bytes": 679379
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-115003-timeout.png",
+      "sha256": "3cfd5dd2fa8b7f82afb4ffe3682862a4f916c99de8ec94654ae082c87b3485e4",
+      "bytes": 927256
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-113006-timeout.png",
+      "sha256": "ca59a04f8ff4bab05b9f9d238850dc32209d239675fce64ce037162fc9cadec0",
+      "bytes": 1050393
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-117009-timeout.png",
+      "sha256": "a6d1bcb6f6256037721b0cc5158b4c54576e130d51e65f2d9e866c0fe7e99738",
+      "bytes": 1002579
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-116010-timeout.png",
+      "sha256": "7b339c3dbf6dbdcf553f344ed5798ede8e73150cb57e86f36a5ba2a182e03b79",
+      "bytes": 871267
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-111005-timeout.png",
+      "sha256": "3fc8bfbe93ed16433ed700916a35392d55d0c900f0712f073239e5b2e2eaa1c6",
+      "bytes": 795000
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-112003-timeout.png",
+      "sha256": "d6b4fa30ab801125322a441325e8c442830cd0bb04e45c0a7da193e3107965b2",
+      "bytes": 1027922
+    },
+    {
+      "path": "/private/tmp/th16-practice-full-20261210at/data/bossrush/snapshot/official-six-16-116010-defeat.png",
+      "sha256": "2e2ed878bb3f87bc06a53bd80b915e7d9ac231727a82bef987b735a7655bf9f3",
+      "bytes": 876666
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117010/data/bossrush/snapshot/official-six-16-117010-defeat.png",
+      "sha256": "d13858c0a5b496a81f1c21d57e889719b7e2b733305e1884b08f0b556df71dd3",
+      "bytes": 893600
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117011/data/bossrush/snapshot/official-six-16-117011-timeout.png",
+      "sha256": "ffb8d1de9e9dd422362b19257e72e9dc9ff2660b906658907cf63f08885cf484",
+      "bytes": 985094
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117011/data/bossrush/snapshot/official-six-16-117011-defeat.png",
+      "sha256": "e0f4505636de31e757f86b1e92684490885f856f04d7e85ab5251801da782752",
+      "bytes": 996096
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117012/data/bossrush/snapshot/official-six-16-117012-timeout.png",
+      "sha256": "7d56308a20512c0f2d321518b9d17ea1c72102a7ab311aefbfc2b4fac1ae2c4d",
+      "bytes": 928167
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117012/data/bossrush/snapshot/official-six-16-117012-defeat.png",
+      "sha256": "6008014ab11a3721dc12cd846fb61eee26f0dd9fddac6c10178c92aa8db1b743",
+      "bytes": 941602
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117013/data/bossrush/snapshot/official-six-16-117013-timeout.png",
+      "sha256": "e4b5816cf8af548a456d29063df0adeefdb7db2b2338a7da65846b0a6ddf6e7f",
+      "bytes": 1029022
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117013/data/bossrush/snapshot/official-six-16-117013-defeat.png",
+      "sha256": "d50383e25aafb1aed4c56935e1887396e3a5afcc327a43af1531dda624ff6559",
+      "bytes": 1027019
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117014/data/bossrush/snapshot/official-six-16-117014-timeout.png",
+      "sha256": "09780d3d2acb76d9c0d821a086ab662a12663af68b517d5992e08c399174c1ae",
+      "bytes": 905426
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117014/data/bossrush/snapshot/official-six-16-117014-defeat.png",
+      "sha256": "4d9f050862b6e019525af620575a7b2fd8723bd8fe0a0385cc6ae06c374cd8a3",
+      "bytes": 916055
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117015/data/bossrush/snapshot/official-six-16-117015-defeat.png",
+      "sha256": "fd39dd8c6810a775042d1050584efa51a0a92e12be570af26b598f7d693f04b9",
+      "bytes": 1017930
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117015/data/bossrush/snapshot/official-six-16-117015-timeout.png",
+      "sha256": "a35569d104af97a7856a92c2017ed508ca62def94b9acbd7479a4669221d31f8",
+      "bytes": 1030628
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117016/data/bossrush/snapshot/official-six-16-117016-timeout.png",
+      "sha256": "1c2d5b89a4f6f05c5e87fc5ed993f9a34aeed19771f9ff262d012b1733edd927",
+      "bytes": 928540
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117016/data/bossrush/snapshot/official-six-16-117016-defeat.png",
+      "sha256": "1eca52cbd76fc60fd27de9e4c55ba3c001d35bd1c6b79129a10655ea8ff2e7f7",
+      "bytes": 946451
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117017/data/bossrush/snapshot/official-six-16-117017-timeout.png",
+      "sha256": "f099fd1a045b1b96d127355cb5b0a1692931cf26a3df3b5823f1db1285892318",
+      "bytes": 941367
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117017/data/bossrush/snapshot/official-six-16-117017-defeat.png",
+      "sha256": "320741fdefe3d5e35033dd5d48bd00a271651e993b4eeb5442ed966123a6479d",
+      "bytes": 961726
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117018/data/bossrush/snapshot/official-six-16-117018-defeat.png",
+      "sha256": "1b0f1cfdba441e55892bc1b93d5d5b2720af878cf456ed9ea9b9fcbcdd2d36d0",
+      "bytes": 912430
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117018/data/bossrush/snapshot/official-six-16-117018-timeout.png",
+      "sha256": "17272beee0d933c967376fbdf6a5a1bcbf89ab817ef8ac110b846de199220bf1",
+      "bytes": 902601
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117019/data/bossrush/snapshot/official-six-16-117019-defeat.png",
+      "sha256": "e2ded9412680d38d9f775ef1a14826764fc4a6404503e4f097199023ca827124",
+      "bytes": 1009334
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117019/data/bossrush/snapshot/official-six-16-117019-timeout.png",
+      "sha256": "d412acc66a0dc2b16eaa4586c4129a21754bbb64f83c08911e24729688c49eb0",
+      "bytes": 1021201
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117020/data/bossrush/snapshot/official-six-16-117020-timeout.png",
+      "sha256": "df18bbb51534ad3433577449ebd44ebc7ae3936de095297313b67791ac6a0142",
+      "bytes": 1030209
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117020/data/bossrush/snapshot/official-six-16-117020-defeat.png",
+      "sha256": "e981ab0923e5ca5f695aa25032226f34544fe9f3d6bcc299e85807cb3f3a312d",
+      "bytes": 1016802
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117021/data/bossrush/snapshot/official-six-16-117021-timeout.png",
+      "sha256": "3df0dde824319495bd22df19ccf0c2b9e755388577888b25700bc10806403005",
+      "bytes": 1018697
+    },
+    {
+      "path": "/private/tmp/th16-practice-continuation-20261210ch/117021/data/bossrush/snapshot/official-six-16-117021-defeat.png",
+      "sha256": "cc8f0b75171bd594b21939baf5a0c840a3091e09d47da073339e4f7beca97854",
+      "bytes": 1019602
+    }
+  ],
+  "screenshot_count": 155,
+  "superseded_screenshot_names": [
+    "official-six-16-117010-timeout.png"
+  ],
+  "scope": "正式符卡练习入口、默认原作灵梦春季/EX土用、全部7道中/31非符/40符卡的超时与实际射击击破。真实Metal无头、初始化/绘制/阶段完成/清场；同一冻结版本下的分批完整覆盖，不是单进程连续完成或六作整体验收，亦不覆盖后续代码及其他机体/顺序/随机模式。"
+}

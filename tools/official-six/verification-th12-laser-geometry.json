@@ -1,0 +1,8 @@
+{
+  "exe_sha256": "d8d644d2e64957a3031b1a1399d0502e1ddaa5252d2c4e492770ad6717827628",
+  "cases": 96,
+  "vertices": 13296,
+  "max_absolute_error": 1.5749999988656782e-05,
+  "runtime_sha256": "422eb7784bbd32a0b6999ea01a33f21b826e73051308db2f1eaf4235acf1ac8c",
+  "scope": "原EXE 42CCA0的曲线节点→三角带顶点，含跨±π转角、原始包宽度、UV与逐次float32累加；渲染器45C3A0仅捕获顶点，不证明Metal像素/整游戏。"
+}

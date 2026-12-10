@@ -1,0 +1,15 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "clock_frames": 1536,
+  "schedule_frames": 4800,
+  "cases": 44,
+  "max_absolute_error": 0,
+  "scope": "完整4455D0时钟（445470为记录边界）及完整445470主/季节SHT调度（444E10创建为记录边界）；四倍率、四机体五季节、长短周期、快慢表。子弹池为空且持续激光未占用；不含子弹创建、动画、命中/射击画面。",
+  "code_sha256": {
+    "player_shooting.lua": "100a8c4f9b7adbb6067223daf18295644b97ff4894bc0a9c80dd0ed6cd86cc4f",
+    "players.lua": "45d0b67a67d3f55a357a1512e0848ffa591876ddfe410f76736ff87137509a8a",
+    "player_tables.lua": "f4643c6956ee89c94bb09e3549bd1e71c28b864f2e26c7c9e1935de29604a7cd",
+    "timer.lua": "504db32b34b67578603f0cd2797bb8bbeea08ebfec98774cee9d294d8c1c11cc"
+  }
+}

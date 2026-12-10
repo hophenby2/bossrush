@@ -1,0 +1,10 @@
+{
+  "scope": "原作SecondaryDamage普通矩形采样；三种实际SHT弹种、伤害限幅、伤害区域、灵击加成与时钟门；不含圆弧/绘制",
+  "cases": 1728,
+  "source_commit": "8c6b3f0310a59a249a302053616c5b3d9942e28c",
+  "source_sha256": "1114c3c9d9aefa9eaffed14884df717b5dae1828f4b5fcf807a59e34d21ff6fb",
+  "runtime": {
+    "controller.lua": "2d2045b70dbf9fd0f8f46a81ca4beafb44635ba96911237a5d21518db681c929",
+    "player.lua": "e22c099b1c290aed821374a27a42e425224a5c9fb68ae2de454a47bbaeb3dafe"
+  }
+}

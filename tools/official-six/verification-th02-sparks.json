@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "original_main": "/Users/happyelements/origin/workspace/native-six-inputs-pristine12-20261209/th02/MAIN.EXE",
+  "main_sha256": "9e9a323781e793738c8e3a5b575d99c0cb6a71bac8c3d581178976b4977f0a92",
+  "frames": 10240,
+  "series": 10,
+  "trace_sha256": "4bcd4f9cd3d1862785fc521ea87094fb93738af7d19f353f4941f5b6ea025132",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_sparks.py": "d53d4a8a2a3d9f1e0f44a46bf0d7f1e4cd9dc34641032285e3928c2fd21d352f",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_sparks.lua": "b75d0d7257f34c31679fe1dedb2f16fd34afeb4dba2681acf71174982e2732ca",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th02_original_machine.py": "dac52ce4406041a2234e6ba62e3b7c7d69be4f30d172de63be009cbd93841a33",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_sparks.lua": "4fa68cd2b307a39d2c27fd5dbd1d8cb387c663d838a245d8f43827aba5e25d4f"
+  },
+  "scope": "直接执行固定原版MAIN.EXE的4090火花生成、41AA更新和4288失效，连同原F562矢量函数及原三角表；标准MZ重定位。仅GRCG、点/精灵像素及图块失效为请求服务边界。逐帧比较64×20字节与全部有序请求，包含覆盖环、双页、0/负/超64生成数、单次Y回卷和两种效果配置；不代表完整MAIN场景或原生游戏。"
+}

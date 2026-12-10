@@ -1,0 +1,11 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 12960,
+  "max_absolute_error": 0,
+  "scope": "原始465C40/4660B0及406A70/406C40/464DD0；旋转/不旋转、9锚点、5分辨率模式、4原点、3层父链、三尺度、独立与父旋转标志，含自身角度回写；不含3D、着色/像素/整游戏。",
+  "code_sha256": {
+    "mod/GAME/original/16/anm_geometry.lua": "8fbd11190b2dde53875a57d8c651bf114dfa37afd933f143ac25508c76f4e937",
+    "mod/GAME/original/modern_vm.lua": "de3319fa88fd94ff00dad77da2d5f3267d87c59582db3116305d72bb573ee456"
+  }
+}

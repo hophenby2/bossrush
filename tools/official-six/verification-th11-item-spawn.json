@@ -1,0 +1,6 @@
+{
+  "scope": "完整SecondaryPlayerDrop原始槽池分配；11类别、火力转换、满池、位置截断、消弹延迟；不含移动与绘制",
+  "cases": 7920,
+  "source_sha256": "8c5cd2bd859e092fd530218cc04a9a509059d37a04f2998f63b76c67ebbc11e7",
+  "runtime_sha256": "ec6b300ea8ff2faee7c9ae30e867f413d69a7aeeead502de792c2a53ac31c8d6"
+}

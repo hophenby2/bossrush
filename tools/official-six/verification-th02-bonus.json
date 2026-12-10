@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "upstream_commit": "b54e333d5f9594928fceaf7150483399f9c8a0b0",
+  "cases": 8192,
+  "requests": 188416,
+  "trace_sha256": "a2caa7f46f52a9979cd8852b203c16f63c81932727f8d7374b51c417a629e4c2",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/stage/bonus.cpp": "eb5be56c7ff8d30d25aef547df5b03d1024a30709b9fc8c18822dac59fc6ee8d",
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/shiftjis/bonus_d.hpp": "da7450d16db19bd6ad2c89569ef32cfea92f4be9ddf6f6ce77123148c83cb800",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_bonus.py": "568e388e41a08518faa5de1a4cfe322c580cb3103f44c42e0914c7a8b945475d",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_bonus.lua": "725b1314071394554c7f734fe3785c4cf6962b0ee5da04b7ce971dd6c566f025",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_bonus.lua": "8a2f7591e5ca49db7713d68b849a56c27cc62dd48245616c6dad8dbbe68a155a",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/2/bonus_text.lua": "bf32d3e0efeca5cfb69a50ca3eb3ad88247860f84c55a7c4555fe332f6a2b8bd",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/export_th02_bonus.py": "3ef2d9728b53374dea4d9d1954dbfd825b325576a91e62f6d3edcafce8015e01"
+  },
+  "scope": "完整原bonus.cpp两种奖金控制：五难度/表现值、BYTE死亡/Bomb计数、初始资源、点道具与32位Sigma时钟边界。16位行求和/时间回卷和32位乘法、CP932标签/gaiji标题/全部数字字段、delta保留及提交顺序；标题char按原无符号字节编译。实际分数授予、音频/像素与按键等待为明确服务边界，非原生整关。"
+}

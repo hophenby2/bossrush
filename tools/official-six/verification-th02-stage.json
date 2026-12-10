@@ -1,0 +1,257 @@
+{
+  "passed": true,
+  "upstream_commit": "b54e333d5f9594928fceaf7150483399f9c8a0b0",
+  "series": [
+    {
+      "rank": 0,
+      "size_seed": 0,
+      "sha256": "5e72f3b5fe439229ff6ef46c35c258a4cb87e4e299d45396ce346b5a00cee766",
+      "bytes": 104119
+    },
+    {
+      "rank": 0,
+      "size_seed": 255,
+      "sha256": "c0f0aaef93bfcbb9f775ade715a18aea4e7cc66e1e1baad25af06f7c36b5707f",
+      "bytes": 104119
+    },
+    {
+      "rank": 0,
+      "size_seed": 256,
+      "sha256": "091f246567eae9b2aea9c9ceb4032185ea1b42c0b508cbc19a46b77d61b45898",
+      "bytes": 104119
+    },
+    {
+      "rank": 0,
+      "size_seed": 65535,
+      "sha256": "e063def44950623c649037ee65e95b992cfd973d4660843367096d9440e8d73c",
+      "bytes": 104119
+    },
+    {
+      "rank": 1,
+      "size_seed": 0,
+      "sha256": "90892a4bce51f4fd21c66ceeffa63ee450879c2bf2c2bc6dcf23b9a1cfe127f5",
+      "bytes": 104119
+    },
+    {
+      "rank": 1,
+      "size_seed": 255,
+      "sha256": "54b6116f986cec4772c8c0aee28a78f0c457603c39279bdec0efd168daacca92",
+      "bytes": 104119
+    },
+    {
+      "rank": 1,
+      "size_seed": 256,
+      "sha256": "cd271407f09b406d42e8fac4ebffc5cf3ad18e4d8a15de0cfd02702c8d6c9cae",
+      "bytes": 104119
+    },
+    {
+      "rank": 1,
+      "size_seed": 65535,
+      "sha256": "c1b757fa08bb1c6b7befd33579eef3b45690a04a6979a0001c9d2440ddf94d56",
+      "bytes": 104119
+    },
+    {
+      "rank": 2,
+      "size_seed": 0,
+      "sha256": "abb9423bd20a0eb4ef7e2766d8b4b597a2ed9f3f00698a884aba7ddff3341875",
+      "bytes": 104119
+    },
+    {
+      "rank": 2,
+      "size_seed": 255,
+      "sha256": "5f1dd801aef48a1ab227ec0b453f26b62aaf65dfab03633a7d605223fcef725e",
+      "bytes": 104119
+    },
+    {
+      "rank": 2,
+      "size_seed": 256,
+      "sha256": "57d78a88c9323cb5f7a60d019e923d88ccf602f89a243ede22c381b8337fa5f9",
+      "bytes": 104119
+    },
+    {
+      "rank": 2,
+      "size_seed": 65535,
+      "sha256": "b1696ad53258b7bcfce8057041afa31a56d9b170fb182a554d8116ab072d7d0b",
+      "bytes": 104119
+    },
+    {
+      "rank": 3,
+      "size_seed": 0,
+      "sha256": "abb9423bd20a0eb4ef7e2766d8b4b597a2ed9f3f00698a884aba7ddff3341875",
+      "bytes": 104119
+    },
+    {
+      "rank": 3,
+      "size_seed": 255,
+      "sha256": "5f1dd801aef48a1ab227ec0b453f26b62aaf65dfab03633a7d605223fcef725e",
+      "bytes": 104119
+    },
+    {
+      "rank": 3,
+      "size_seed": 256,
+      "sha256": "57d78a88c9323cb5f7a60d019e923d88ccf602f89a243ede22c381b8337fa5f9",
+      "bytes": 104119
+    },
+    {
+      "rank": 3,
+      "size_seed": 65535,
+      "sha256": "b1696ad53258b7bcfce8057041afa31a56d9b170fb182a554d8116ab072d7d0b",
+      "bytes": 104119
+    },
+    {
+      "rank": 4,
+      "size_seed": 0,
+      "sha256": "90892a4bce51f4fd21c66ceeffa63ee450879c2bf2c2bc6dcf23b9a1cfe127f5",
+      "bytes": 104119
+    },
+    {
+      "rank": 4,
+      "size_seed": 255,
+      "sha256": "54b6116f986cec4772c8c0aee28a78f0c457603c39279bdec0efd168daacca92",
+      "bytes": 104119
+    },
+    {
+      "rank": 4,
+      "size_seed": 256,
+      "sha256": "cd271407f09b406d42e8fac4ebffc5cf3ad18e4d8a15de0cfd02702c8d6c9cae",
+      "bytes": 104119
+    },
+    {
+      "rank": 4,
+      "size_seed": 65535,
+      "sha256": "c1b757fa08bb1c6b7befd33579eef3b45690a04a6979a0001c9d2440ddf94d56",
+      "bytes": 104119
+    },
+    {
+      "rank": 255,
+      "size_seed": 0,
+      "sha256": "90892a4bce51f4fd21c66ceeffa63ee450879c2bf2c2bc6dcf23b9a1cfe127f5",
+      "bytes": 104119
+    },
+    {
+      "rank": 255,
+      "size_seed": 255,
+      "sha256": "54b6116f986cec4772c8c0aee28a78f0c457603c39279bdec0efd168daacca92",
+      "bytes": 104119
+    },
+    {
+      "rank": 255,
+      "size_seed": 256,
+      "sha256": "cd271407f09b406d42e8fac4ebffc5cf3ad18e4d8a15de0cfd02702c8d6c9cae",
+      "bytes": 104119
+    },
+    {
+      "rank": 255,
+      "size_seed": 65535,
+      "sha256": "c1b757fa08bb1c6b7befd33579eef3b45690a04a6979a0001c9d2440ddf94d56",
+      "bytes": 104119
+    },
+    {
+      "rank": 256,
+      "size_seed": 0,
+      "sha256": "90892a4bce51f4fd21c66ceeffa63ee450879c2bf2c2bc6dcf23b9a1cfe127f5",
+      "bytes": 104119
+    },
+    {
+      "rank": 256,
+      "size_seed": 255,
+      "sha256": "54b6116f986cec4772c8c0aee28a78f0c457603c39279bdec0efd168daacca92",
+      "bytes": 104119
+    },
+    {
+      "rank": 256,
+      "size_seed": 256,
+      "sha256": "cd271407f09b406d42e8fac4ebffc5cf3ad18e4d8a15de0cfd02702c8d6c9cae",
+      "bytes": 104119
+    },
+    {
+      "rank": 256,
+      "size_seed": 65535,
+      "sha256": "c1b757fa08bb1c6b7befd33579eef3b45690a04a6979a0001c9d2440ddf94d56",
+      "bytes": 104119
+    },
+    {
+      "rank": 258,
+      "size_seed": 0,
+      "sha256": "abb9423bd20a0eb4ef7e2766d8b4b597a2ed9f3f00698a884aba7ddff3341875",
+      "bytes": 104119
+    },
+    {
+      "rank": 258,
+      "size_seed": 255,
+      "sha256": "5f1dd801aef48a1ab227ec0b453f26b62aaf65dfab03633a7d605223fcef725e",
+      "bytes": 104119
+    },
+    {
+      "rank": 258,
+      "size_seed": 256,
+      "sha256": "57d78a88c9323cb5f7a60d019e923d88ccf602f89a243ede22c381b8337fa5f9",
+      "bytes": 104119
+    },
+    {
+      "rank": 258,
+      "size_seed": 65535,
+      "sha256": "b1696ad53258b7bcfce8057041afa31a56d9b170fb182a554d8116ab072d7d0b",
+      "bytes": 104119
+    },
+    {
+      "rank": 259,
+      "size_seed": 0,
+      "sha256": "abb9423bd20a0eb4ef7e2766d8b4b597a2ed9f3f00698a884aba7ddff3341875",
+      "bytes": 104119
+    },
+    {
+      "rank": 259,
+      "size_seed": 255,
+      "sha256": "5f1dd801aef48a1ab227ec0b453f26b62aaf65dfab03633a7d605223fcef725e",
+      "bytes": 104119
+    },
+    {
+      "rank": 259,
+      "size_seed": 256,
+      "sha256": "57d78a88c9323cb5f7a60d019e923d88ccf602f89a243ede22c381b8337fa5f9",
+      "bytes": 104119
+    },
+    {
+      "rank": 259,
+      "size_seed": 65535,
+      "sha256": "b1696ad53258b7bcfce8057041afa31a56d9b170fb182a554d8116ab072d7d0b",
+      "bytes": 104119
+    },
+    {
+      "rank": -1,
+      "size_seed": 0,
+      "sha256": "90892a4bce51f4fd21c66ceeffa63ee450879c2bf2c2bc6dcf23b9a1cfe127f5",
+      "bytes": 104119
+    },
+    {
+      "rank": -1,
+      "size_seed": 255,
+      "sha256": "54b6116f986cec4772c8c0aee28a78f0c457603c39279bdec0efd168daacca92",
+      "bytes": 104119
+    },
+    {
+      "rank": -1,
+      "size_seed": 256,
+      "sha256": "cd271407f09b406d42e8fac4ebffc5cf3ad18e4d8a15de0cfd02702c8d6c9cae",
+      "bytes": 104119
+    },
+    {
+      "rank": -1,
+      "size_seed": 65535,
+      "sha256": "c1b757fa08bb1c6b7befd33579eef3b45690a04a6979a0001c9d2440ddf94d56",
+      "bytes": 104119
+    }
+  ],
+  "stage_loads": 480,
+  "unowned_spawn_bytes": 200,
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/units/main_05.cpp": "977b229c7b037cd601b3b291ad7270299dea1c7d8f16a61fbceecac58614fa17",
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/enemy/enemy.hpp": "3d63ddb72ce5fd89109d35328bfd94e972ddba24a0d52943e85ecbcea89b06d7",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_stage.py": "56e3f44f24a23002259a226bea8d1d869712472fda36676e35c60ed13ae6321e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_stage.lua": "6aaadd7bbe5335af48616668244fbf606429839d4044b782f024a9f40f977426",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_stage.lua": "e3a92473f4691e5cf7f1841005829c9a3694546cce6cb5bdc5356831b052d18f",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/pc98-raw-2-manifest.json": "1e4e9868bdc123a9e93358064be793cb6e16d6418f734e18798be3c2d39f8529"
+  },
+  "scope": "直接编译上游加载函数，六关连续装载的地图、编队全部字段、难度变换、图像尺寸、40×64字节跨关脚本库/别名、真实时间表逐字节核对。两种堆填充值证明STAGE3最后200字节不属于文件；Lua需显式选择截断该未拥有范围。无原始16位CPU、敌机执行、Boss、绘制或原生游戏验收。"
+}

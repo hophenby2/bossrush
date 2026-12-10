@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "main_sha256": "9e9a323781e793738c8e3a5b575d99c0cb6a71bac8c3d581178976b4977f0a92",
+  "frames": 20480,
+  "series": 10,
+  "trace_sha256": "f23118cbe07708b748ba365d1e18e41a4e5f81cf93e05e749cd9b0e9a3dafbfe",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_dots.py": "7cb0cb9928c64eb0d725662486033d4ad2d00ec7a6e8ec38279950d878b0ad77",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_dots.lua": "bb62f3368179859faafe0df7ae708a23eff8901e9d871fb6ff4abbf5ccc5b4df",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_dots.lua": "a44f77ad27088703aabf64efe887756a0516d1c1325393654f5dc4dfc29cb58d",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th02_original_machine.py": "d55bf4e71c156e3edef66e7dbcc2a8910c09288c86e3fd70e59f033e10195d9e"
+  },
+  "scope": "原MAIN的3DDE重置、3E1C新增、3EF4双页擦除、3F8A更新，原矢量及三角表实际执行；30×12字节及18字节全局、所有有序GRCG/点绘图请求。两种效果、五组速度/加速/旋转参数含BYTE溢出，像素函数为明确服务边界，不代表原生整关。"
+}

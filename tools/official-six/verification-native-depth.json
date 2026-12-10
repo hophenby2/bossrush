@@ -1,0 +1,284 @@
+{
+  "exit_code": 0,
+  "wall_seconds": 23.948096374981105,
+  "report": {
+    "passed": true,
+    "window": {
+      "focused": false,
+      "visible": false,
+      "activation_policy": 2
+    },
+    "finished": true,
+    "run_id": "73d6b621a5fa4205bfa055447897b23d",
+    "source_fingerprint": "4dd988dea6ddddc95e1e5a5415c76978d6d1f7dbd9cb005253c214488908a828",
+    "records": [
+      {
+        "path": "snapshot/depth-state-1.png",
+        "point": [
+          640,
+          360
+        ],
+        "index": 1
+      },
+      {
+        "path": "snapshot/depth-state-2.png",
+        "point": [
+          640,
+          360
+        ],
+        "index": 2
+      },
+      {
+        "path": "snapshot/depth-state-3.png",
+        "point": [
+          640,
+          360
+        ],
+        "index": 3
+      },
+      {
+        "path": "snapshot/depth-state-4.png",
+        "point": [
+          640,
+          360
+        ],
+        "index": 4
+      }
+    ]
+  },
+  "scope": "实际arm64/Metal固定像素：近物先画且写深度、只读深度、关闭深度，以及在同帧恢复二维状态；不含Android/Windows实测或完整游戏验收。",
+  "source_fingerprint": "4dd988dea6ddddc95e1e5a5415c76978d6d1f7dbd9cb005253c214488908a828",
+  "frozen_app_verified": true,
+  "screenshots": [
+    {
+      "index": 1,
+      "expected_rgb": [
+        231,
+        53,
+        29
+      ],
+      "pixels": [
+        [
+          231,
+          53,
+          29
+        ],
+        [
+          231,
+          53,
+          29
+        ],
+        [
+          231,
+          53,
+          29
+        ],
+        [
+          231,
+          53,
+          29
+        ],
+        [
+          231,
+          53,
+          29
+        ],
+        [
+          231,
+          53,
+          29
+        ],
+        [
+          231,
+          53,
+          29
+        ],
+        [
+          231,
+          53,
+          29
+        ],
+        [
+          231,
+          53,
+          29
+        ]
+      ],
+      "path": "/private/tmp/six-native-depth-20261211pl/data/bossrush/snapshot/depth-state-1.png",
+      "sha256": "bfe72727541e4a909ccfe03a1e981f6a399e7995f3b0a7d62e26f79e870728ff"
+    },
+    {
+      "index": 2,
+      "expected_rgb": [
+        37,
+        91,
+        211
+      ],
+      "pixels": [
+        [
+          37,
+          91,
+          211
+        ],
+        [
+          37,
+          91,
+          211
+        ],
+        [
+          37,
+          91,
+          211
+        ],
+        [
+          37,
+          91,
+          211
+        ],
+        [
+          37,
+          91,
+          211
+        ],
+        [
+          37,
+          91,
+          211
+        ],
+        [
+          37,
+          91,
+          211
+        ],
+        [
+          37,
+          91,
+          211
+        ],
+        [
+          37,
+          91,
+          211
+        ]
+      ],
+      "path": "/private/tmp/six-native-depth-20261211pl/data/bossrush/snapshot/depth-state-2.png",
+      "sha256": "f235c63cfe996d71ba7967023acc8b18725de2d422e9f7f83e166dce11bb1a54"
+    },
+    {
+      "index": 3,
+      "expected_rgb": [
+        37,
+        91,
+        211
+      ],
+      "pixels": [
+        [
+          37,
+          91,
+          211
+        ],
+        [
+          37,
+          91,
+          211
+        ],
+        [
+          37,
+          91,
+          211
+        ],
+        [
+          37,
+          91,
+          211
+        ],
+        [
+          37,
+          91,
+          211
+        ],
+        [
+          37,
+          91,
+          211
+        ],
+        [
+          37,
+          91,
+          211
+        ],
+        [
+          37,
+          91,
+          211
+        ],
+        [
+          37,
+          91,
+          211
+        ]
+      ],
+      "path": "/private/tmp/six-native-depth-20261211pl/data/bossrush/snapshot/depth-state-3.png",
+      "sha256": "f235c63cfe996d71ba7967023acc8b18725de2d422e9f7f83e166dce11bb1a54"
+    },
+    {
+      "index": 4,
+      "expected_rgb": [
+        37,
+        211,
+        91
+      ],
+      "pixels": [
+        [
+          37,
+          211,
+          91
+        ],
+        [
+          37,
+          211,
+          91
+        ],
+        [
+          37,
+          211,
+          91
+        ],
+        [
+          37,
+          211,
+          91
+        ],
+        [
+          37,
+          211,
+          91
+        ],
+        [
+          37,
+          211,
+          91
+        ],
+        [
+          37,
+          211,
+          91
+        ],
+        [
+          37,
+          211,
+          91
+        ],
+        [
+          37,
+          211,
+          91
+        ]
+      ],
+      "path": "/private/tmp/six-native-depth-20261211pl/data/bossrush/snapshot/depth-state-4.png",
+      "sha256": "9ce432e7071887ca97890f63c7c25f2a8f9f7ab266bf6488d6823bdd4f5cfdcc"
+    }
+  ],
+  "run": "/private/tmp/six-native-depth-20261211pl",
+  "native_source_sha256": "859c83217145a542b048a01f35d67d1124fa0a4dc75c76dfa19a84deac9e4b10"
+}

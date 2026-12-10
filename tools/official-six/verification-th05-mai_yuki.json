@@ -1,0 +1,2060 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "boss": "mai_yuki",
+  "series": 20,
+  "frames": 280000,
+  "coverage": [
+    {
+      "rank": 0,
+      "damage_mode": 0,
+      "active_frames": 9057,
+      "phases": [
+        0,
+        1,
+        2,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        [
+          0,
+          0
+        ],
+        [
+          10108,
+          10842
+        ],
+        [
+          10210,
+          10930
+        ],
+        [
+          10300,
+          11003
+        ],
+        [
+          10300,
+          11308
+        ],
+        [
+          10410,
+          11076
+        ],
+        [
+          10502,
+          10842
+        ],
+        [
+          10502,
+          10930
+        ],
+        [
+          10502,
+          11156
+        ],
+        [
+          10502,
+          11229
+        ],
+        [
+          10688,
+          11003
+        ],
+        [
+          10688,
+          11308
+        ],
+        [
+          11527,
+          11440
+        ]
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          253,
+          1
+        ],
+        [
+          254,
+          1
+        ],
+        [
+          255,
+          1
+        ]
+      ],
+      "special_motions": {
+        "10": 22
+      },
+      "laser_spawns": 5,
+      "laser_angles": [],
+      "survivor": "yuki",
+      "events": {
+        "t": 16,
+        "q": 17918,
+        "h": 9057,
+        "r": 4514,
+        "u": 2265,
+        "v": 2265,
+        "e": 971,
+        "g": 3420,
+        "b": 1519,
+        "s": 3,
+        "S": 2,
+        "C": 3543,
+        "F": 1040,
+        "L": 220,
+        "P": 820,
+        "c": 21087,
+        "z": 1,
+        "l": 16,
+        "D": 1,
+        "d": 1
+      }
+    },
+    {
+      "rank": 0,
+      "damage_mode": 1,
+      "active_frames": 932,
+      "phases": [
+        0,
+        1,
+        2,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        [
+          0,
+          0
+        ],
+        [
+          10108,
+          10842
+        ],
+        [
+          10210,
+          10930
+        ],
+        [
+          10300,
+          11003
+        ],
+        [
+          10502,
+          11156
+        ]
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          253,
+          1
+        ],
+        [
+          254,
+          1
+        ],
+        [
+          255,
+          1
+        ]
+      ],
+      "special_motions": {
+        "10": 5
+      },
+      "laser_spawns": 0,
+      "laser_angles": [],
+      "survivor": "yuki",
+      "events": {
+        "t": 16,
+        "q": 1669,
+        "e": 885,
+        "h": 932,
+        "r": 288,
+        "u": 233,
+        "v": 233,
+        "g": 342,
+        "w": 162,
+        "b": 59,
+        "s": 2,
+        "S": 1,
+        "z": 1,
+        "l": 16,
+        "D": 1,
+        "d": 1
+      }
+    },
+    {
+      "rank": 0,
+      "damage_mode": 2,
+      "active_frames": 932,
+      "phases": [
+        0,
+        1,
+        2,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        [
+          0,
+          0
+        ],
+        [
+          10108,
+          10842
+        ],
+        [
+          10210,
+          10930
+        ],
+        [
+          10300,
+          11003
+        ],
+        [
+          10502,
+          11156
+        ]
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          253,
+          1
+        ],
+        [
+          254,
+          1
+        ],
+        [
+          255,
+          1
+        ]
+      ],
+      "special_motions": {
+        "10": 5
+      },
+      "laser_spawns": 0,
+      "laser_angles": [],
+      "survivor": "mai",
+      "events": {
+        "t": 16,
+        "q": 1670,
+        "e": 885,
+        "h": 932,
+        "r": 288,
+        "u": 233,
+        "v": 233,
+        "g": 342,
+        "w": 162,
+        "b": 59,
+        "s": 1,
+        "S": 2,
+        "Z": 1,
+        "l": 16,
+        "D": 1,
+        "d": 1
+      }
+    },
+    {
+      "rank": 0,
+      "damage_mode": 3,
+      "active_frames": 9057,
+      "phases": [
+        0,
+        1,
+        2,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        [
+          0,
+          0
+        ],
+        [
+          10108,
+          10842
+        ],
+        [
+          10210,
+          10930
+        ],
+        [
+          10300,
+          11003
+        ],
+        [
+          10300,
+          11308
+        ],
+        [
+          10410,
+          11076
+        ],
+        [
+          10502,
+          10842
+        ],
+        [
+          10502,
+          10930
+        ],
+        [
+          10502,
+          11156
+        ],
+        [
+          10502,
+          11229
+        ],
+        [
+          10688,
+          11003
+        ],
+        [
+          10688,
+          11308
+        ],
+        [
+          11527,
+          11440
+        ]
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          253,
+          1
+        ],
+        [
+          254,
+          1
+        ],
+        [
+          255,
+          1
+        ]
+      ],
+      "special_motions": {
+        "10": 22
+      },
+      "laser_spawns": 5,
+      "laser_angles": [],
+      "survivor": "yuki",
+      "events": {
+        "t": 16,
+        "q": 17918,
+        "e": 18889,
+        "h": 9057,
+        "r": 4514,
+        "u": 2265,
+        "v": 2265,
+        "g": 3420,
+        "b": 1519,
+        "s": 3,
+        "S": 2,
+        "C": 3508,
+        "F": 1040,
+        "L": 220,
+        "P": 820,
+        "c": 20772,
+        "z": 1,
+        "l": 16,
+        "D": 1,
+        "d": 1
+      }
+    },
+    {
+      "rank": 0,
+      "damage_mode": 4,
+      "active_frames": 537,
+      "phases": [
+        0,
+        1,
+        2,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        [
+          0,
+          0
+        ],
+        [
+          10108,
+          10842
+        ]
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          253,
+          0
+        ],
+        [
+          254,
+          0
+        ],
+        [
+          255,
+          0
+        ]
+      ],
+      "special_motions": {
+        "10": 4
+      },
+      "laser_spawns": 0,
+      "laser_angles": [],
+      "survivor": "yuki",
+      "events": {
+        "t": 16,
+        "q": 879,
+        "e": 893,
+        "h": 537,
+        "r": 130,
+        "u": 135,
+        "v": 135,
+        "g": 94,
+        "w": 124,
+        "b": 13,
+        "s": 3,
+        "S": 2,
+        "z": 1,
+        "l": 16,
+        "D": 1,
+        "d": 1
+      }
+    },
+    {
+      "rank": 1,
+      "damage_mode": 0,
+      "active_frames": 9057,
+      "phases": [
+        0,
+        1,
+        2,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        [
+          0,
+          0
+        ],
+        [
+          10108,
+          10842
+        ],
+        [
+          10210,
+          10930
+        ],
+        [
+          10300,
+          11003
+        ],
+        [
+          10300,
+          11308
+        ],
+        [
+          10410,
+          11076
+        ],
+        [
+          10502,
+          10842
+        ],
+        [
+          10502,
+          10930
+        ],
+        [
+          10502,
+          11156
+        ],
+        [
+          10502,
+          11229
+        ],
+        [
+          10688,
+          11003
+        ],
+        [
+          10688,
+          11308
+        ],
+        [
+          11527,
+          11440
+        ]
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          253,
+          1
+        ],
+        [
+          254,
+          1
+        ],
+        [
+          255,
+          1
+        ]
+      ],
+      "special_motions": {
+        "10": 22
+      },
+      "laser_spawns": 5,
+      "laser_angles": [],
+      "survivor": "yuki",
+      "events": {
+        "t": 16,
+        "q": 17918,
+        "h": 9057,
+        "r": 4514,
+        "u": 2265,
+        "v": 2265,
+        "e": 971,
+        "g": 3420,
+        "b": 1519,
+        "s": 3,
+        "S": 2,
+        "C": 3401,
+        "F": 1040,
+        "L": 220,
+        "P": 820,
+        "c": 19865,
+        "z": 1,
+        "l": 16,
+        "D": 1,
+        "d": 1
+      }
+    },
+    {
+      "rank": 1,
+      "damage_mode": 1,
+      "active_frames": 932,
+      "phases": [
+        0,
+        1,
+        2,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        [
+          0,
+          0
+        ],
+        [
+          10108,
+          10842
+        ],
+        [
+          10210,
+          10930
+        ],
+        [
+          10300,
+          11003
+        ],
+        [
+          10502,
+          11156
+        ]
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          253,
+          1
+        ],
+        [
+          254,
+          1
+        ],
+        [
+          255,
+          1
+        ]
+      ],
+      "special_motions": {
+        "10": 5
+      },
+      "laser_spawns": 0,
+      "laser_angles": [],
+      "survivor": "yuki",
+      "events": {
+        "t": 16,
+        "q": 1669,
+        "e": 885,
+        "h": 932,
+        "r": 288,
+        "u": 233,
+        "v": 233,
+        "g": 342,
+        "w": 162,
+        "b": 59,
+        "s": 2,
+        "S": 1,
+        "z": 1,
+        "l": 16,
+        "D": 1,
+        "d": 1
+      }
+    },
+    {
+      "rank": 1,
+      "damage_mode": 2,
+      "active_frames": 932,
+      "phases": [
+        0,
+        1,
+        2,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        [
+          0,
+          0
+        ],
+        [
+          10108,
+          10842
+        ],
+        [
+          10210,
+          10930
+        ],
+        [
+          10300,
+          11003
+        ],
+        [
+          10502,
+          11156
+        ]
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          253,
+          1
+        ],
+        [
+          254,
+          1
+        ],
+        [
+          255,
+          1
+        ]
+      ],
+      "special_motions": {
+        "10": 5
+      },
+      "laser_spawns": 0,
+      "laser_angles": [],
+      "survivor": "mai",
+      "events": {
+        "t": 16,
+        "q": 1670,
+        "e": 885,
+        "h": 932,
+        "r": 288,
+        "u": 233,
+        "v": 233,
+        "g": 342,
+        "w": 162,
+        "b": 59,
+        "s": 1,
+        "S": 2,
+        "Z": 1,
+        "l": 16,
+        "D": 1,
+        "d": 1
+      }
+    },
+    {
+      "rank": 1,
+      "damage_mode": 3,
+      "active_frames": 9057,
+      "phases": [
+        0,
+        1,
+        2,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        [
+          0,
+          0
+        ],
+        [
+          10108,
+          10842
+        ],
+        [
+          10210,
+          10930
+        ],
+        [
+          10300,
+          11003
+        ],
+        [
+          10300,
+          11308
+        ],
+        [
+          10410,
+          11076
+        ],
+        [
+          10502,
+          10842
+        ],
+        [
+          10502,
+          10930
+        ],
+        [
+          10502,
+          11156
+        ],
+        [
+          10502,
+          11229
+        ],
+        [
+          10688,
+          11003
+        ],
+        [
+          10688,
+          11308
+        ],
+        [
+          11527,
+          11440
+        ]
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          253,
+          1
+        ],
+        [
+          254,
+          1
+        ],
+        [
+          255,
+          1
+        ]
+      ],
+      "special_motions": {
+        "10": 22
+      },
+      "laser_spawns": 5,
+      "laser_angles": [],
+      "survivor": "yuki",
+      "events": {
+        "t": 16,
+        "q": 17918,
+        "e": 18889,
+        "h": 9057,
+        "r": 4514,
+        "u": 2265,
+        "v": 2265,
+        "g": 3420,
+        "b": 1519,
+        "s": 3,
+        "S": 2,
+        "C": 3398,
+        "F": 1040,
+        "L": 220,
+        "P": 820,
+        "c": 19782,
+        "z": 1,
+        "l": 16,
+        "D": 1,
+        "d": 1
+      }
+    },
+    {
+      "rank": 1,
+      "damage_mode": 4,
+      "active_frames": 537,
+      "phases": [
+        0,
+        1,
+        2,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        [
+          0,
+          0
+        ],
+        [
+          10108,
+          10842
+        ]
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          253,
+          0
+        ],
+        [
+          254,
+          0
+        ],
+        [
+          255,
+          0
+        ]
+      ],
+      "special_motions": {
+        "10": 4
+      },
+      "laser_spawns": 0,
+      "laser_angles": [],
+      "survivor": "yuki",
+      "events": {
+        "t": 16,
+        "q": 879,
+        "e": 893,
+        "h": 537,
+        "r": 130,
+        "u": 135,
+        "v": 135,
+        "g": 94,
+        "w": 124,
+        "b": 13,
+        "s": 3,
+        "S": 2,
+        "z": 1,
+        "l": 16,
+        "D": 1,
+        "d": 1
+      }
+    },
+    {
+      "rank": 2,
+      "damage_mode": 0,
+      "active_frames": 9057,
+      "phases": [
+        0,
+        1,
+        2,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        [
+          0,
+          0
+        ],
+        [
+          10108,
+          10842
+        ],
+        [
+          10210,
+          10930
+        ],
+        [
+          10300,
+          11003
+        ],
+        [
+          10300,
+          11308
+        ],
+        [
+          10410,
+          11076
+        ],
+        [
+          10502,
+          10842
+        ],
+        [
+          10502,
+          10930
+        ],
+        [
+          10502,
+          11156
+        ],
+        [
+          10502,
+          11229
+        ],
+        [
+          10688,
+          11003
+        ],
+        [
+          10688,
+          11308
+        ],
+        [
+          11527,
+          11440
+        ]
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          253,
+          1
+        ],
+        [
+          254,
+          1
+        ],
+        [
+          255,
+          1
+        ]
+      ],
+      "special_motions": {
+        "10": 22
+      },
+      "laser_spawns": 5,
+      "laser_angles": [],
+      "survivor": "yuki",
+      "events": {
+        "t": 16,
+        "q": 17918,
+        "h": 9057,
+        "r": 4514,
+        "u": 2265,
+        "v": 2265,
+        "e": 971,
+        "g": 3420,
+        "b": 1519,
+        "s": 3,
+        "S": 2,
+        "C": 3414,
+        "F": 1040,
+        "L": 220,
+        "P": 820,
+        "c": 19926,
+        "z": 1,
+        "l": 16,
+        "D": 1,
+        "d": 1
+      }
+    },
+    {
+      "rank": 2,
+      "damage_mode": 1,
+      "active_frames": 932,
+      "phases": [
+        0,
+        1,
+        2,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        [
+          0,
+          0
+        ],
+        [
+          10108,
+          10842
+        ],
+        [
+          10210,
+          10930
+        ],
+        [
+          10300,
+          11003
+        ],
+        [
+          10502,
+          11156
+        ]
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          253,
+          1
+        ],
+        [
+          254,
+          1
+        ],
+        [
+          255,
+          1
+        ]
+      ],
+      "special_motions": {
+        "10": 5
+      },
+      "laser_spawns": 0,
+      "laser_angles": [],
+      "survivor": "yuki",
+      "events": {
+        "t": 16,
+        "q": 1669,
+        "e": 885,
+        "h": 932,
+        "r": 288,
+        "u": 233,
+        "v": 233,
+        "g": 342,
+        "w": 162,
+        "b": 59,
+        "s": 2,
+        "S": 1,
+        "z": 1,
+        "l": 16,
+        "D": 1,
+        "d": 1
+      }
+    },
+    {
+      "rank": 2,
+      "damage_mode": 2,
+      "active_frames": 932,
+      "phases": [
+        0,
+        1,
+        2,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        [
+          0,
+          0
+        ],
+        [
+          10108,
+          10842
+        ],
+        [
+          10210,
+          10930
+        ],
+        [
+          10300,
+          11003
+        ],
+        [
+          10502,
+          11156
+        ]
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          253,
+          1
+        ],
+        [
+          254,
+          1
+        ],
+        [
+          255,
+          1
+        ]
+      ],
+      "special_motions": {
+        "10": 5
+      },
+      "laser_spawns": 0,
+      "laser_angles": [],
+      "survivor": "mai",
+      "events": {
+        "t": 16,
+        "q": 1670,
+        "e": 885,
+        "h": 932,
+        "r": 288,
+        "u": 233,
+        "v": 233,
+        "g": 342,
+        "w": 162,
+        "b": 59,
+        "s": 1,
+        "S": 2,
+        "Z": 1,
+        "l": 16,
+        "D": 1,
+        "d": 1
+      }
+    },
+    {
+      "rank": 2,
+      "damage_mode": 3,
+      "active_frames": 9057,
+      "phases": [
+        0,
+        1,
+        2,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        [
+          0,
+          0
+        ],
+        [
+          10108,
+          10842
+        ],
+        [
+          10210,
+          10930
+        ],
+        [
+          10300,
+          11003
+        ],
+        [
+          10300,
+          11308
+        ],
+        [
+          10410,
+          11076
+        ],
+        [
+          10502,
+          10842
+        ],
+        [
+          10502,
+          10930
+        ],
+        [
+          10502,
+          11156
+        ],
+        [
+          10502,
+          11229
+        ],
+        [
+          10688,
+          11003
+        ],
+        [
+          10688,
+          11308
+        ],
+        [
+          11527,
+          11440
+        ]
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          253,
+          1
+        ],
+        [
+          254,
+          1
+        ],
+        [
+          255,
+          1
+        ]
+      ],
+      "special_motions": {
+        "10": 22
+      },
+      "laser_spawns": 5,
+      "laser_angles": [],
+      "survivor": "yuki",
+      "events": {
+        "t": 16,
+        "q": 17918,
+        "e": 18889,
+        "h": 9057,
+        "r": 4514,
+        "u": 2265,
+        "v": 2265,
+        "g": 3420,
+        "b": 1519,
+        "s": 3,
+        "S": 2,
+        "C": 3443,
+        "F": 1040,
+        "L": 220,
+        "P": 820,
+        "c": 20187,
+        "z": 1,
+        "l": 16,
+        "D": 1,
+        "d": 1
+      }
+    },
+    {
+      "rank": 2,
+      "damage_mode": 4,
+      "active_frames": 537,
+      "phases": [
+        0,
+        1,
+        2,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        [
+          0,
+          0
+        ],
+        [
+          10108,
+          10842
+        ]
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          253,
+          0
+        ],
+        [
+          254,
+          0
+        ],
+        [
+          255,
+          0
+        ]
+      ],
+      "special_motions": {
+        "10": 4
+      },
+      "laser_spawns": 0,
+      "laser_angles": [],
+      "survivor": "yuki",
+      "events": {
+        "t": 16,
+        "q": 879,
+        "e": 893,
+        "h": 537,
+        "r": 130,
+        "u": 135,
+        "v": 135,
+        "g": 94,
+        "w": 124,
+        "b": 13,
+        "s": 3,
+        "S": 2,
+        "z": 1,
+        "l": 16,
+        "D": 1,
+        "d": 1
+      }
+    },
+    {
+      "rank": 3,
+      "damage_mode": 0,
+      "active_frames": 9057,
+      "phases": [
+        0,
+        1,
+        2,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        [
+          0,
+          0
+        ],
+        [
+          10108,
+          10842
+        ],
+        [
+          10210,
+          10930
+        ],
+        [
+          10300,
+          11003
+        ],
+        [
+          10300,
+          11308
+        ],
+        [
+          10410,
+          11076
+        ],
+        [
+          10502,
+          10842
+        ],
+        [
+          10502,
+          10930
+        ],
+        [
+          10502,
+          11156
+        ],
+        [
+          10502,
+          11229
+        ],
+        [
+          10688,
+          11003
+        ],
+        [
+          10688,
+          11308
+        ],
+        [
+          11527,
+          11440
+        ]
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          253,
+          1
+        ],
+        [
+          254,
+          1
+        ],
+        [
+          255,
+          1
+        ]
+      ],
+      "special_motions": {
+        "10": 22
+      },
+      "laser_spawns": 5,
+      "laser_angles": [],
+      "survivor": "yuki",
+      "events": {
+        "t": 16,
+        "q": 17918,
+        "h": 9057,
+        "r": 4514,
+        "u": 2265,
+        "v": 2265,
+        "e": 971,
+        "g": 3420,
+        "b": 1519,
+        "s": 3,
+        "S": 2,
+        "C": 3373,
+        "F": 1040,
+        "L": 220,
+        "P": 820,
+        "c": 19557,
+        "z": 1,
+        "l": 16,
+        "D": 1,
+        "d": 1
+      }
+    },
+    {
+      "rank": 3,
+      "damage_mode": 1,
+      "active_frames": 932,
+      "phases": [
+        0,
+        1,
+        2,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        [
+          0,
+          0
+        ],
+        [
+          10108,
+          10842
+        ],
+        [
+          10210,
+          10930
+        ],
+        [
+          10300,
+          11003
+        ],
+        [
+          10502,
+          11156
+        ]
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          253,
+          1
+        ],
+        [
+          254,
+          1
+        ],
+        [
+          255,
+          1
+        ]
+      ],
+      "special_motions": {
+        "10": 5
+      },
+      "laser_spawns": 0,
+      "laser_angles": [],
+      "survivor": "yuki",
+      "events": {
+        "t": 16,
+        "q": 1669,
+        "e": 885,
+        "h": 932,
+        "r": 288,
+        "u": 233,
+        "v": 233,
+        "g": 342,
+        "w": 162,
+        "b": 59,
+        "s": 2,
+        "S": 1,
+        "z": 1,
+        "l": 16,
+        "D": 1,
+        "d": 1
+      }
+    },
+    {
+      "rank": 3,
+      "damage_mode": 2,
+      "active_frames": 932,
+      "phases": [
+        0,
+        1,
+        2,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        [
+          0,
+          0
+        ],
+        [
+          10108,
+          10842
+        ],
+        [
+          10210,
+          10930
+        ],
+        [
+          10300,
+          11003
+        ],
+        [
+          10502,
+          11156
+        ]
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          253,
+          1
+        ],
+        [
+          254,
+          1
+        ],
+        [
+          255,
+          1
+        ]
+      ],
+      "special_motions": {
+        "10": 5
+      },
+      "laser_spawns": 0,
+      "laser_angles": [],
+      "survivor": "mai",
+      "events": {
+        "t": 16,
+        "q": 1670,
+        "e": 885,
+        "h": 932,
+        "r": 288,
+        "u": 233,
+        "v": 233,
+        "g": 342,
+        "w": 162,
+        "b": 59,
+        "s": 1,
+        "S": 2,
+        "Z": 1,
+        "l": 16,
+        "D": 1,
+        "d": 1
+      }
+    },
+    {
+      "rank": 3,
+      "damage_mode": 3,
+      "active_frames": 9057,
+      "phases": [
+        0,
+        1,
+        2,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        [
+          0,
+          0
+        ],
+        [
+          10108,
+          10842
+        ],
+        [
+          10210,
+          10930
+        ],
+        [
+          10300,
+          11003
+        ],
+        [
+          10300,
+          11308
+        ],
+        [
+          10410,
+          11076
+        ],
+        [
+          10502,
+          10842
+        ],
+        [
+          10502,
+          10930
+        ],
+        [
+          10502,
+          11156
+        ],
+        [
+          10502,
+          11229
+        ],
+        [
+          10688,
+          11003
+        ],
+        [
+          10688,
+          11308
+        ],
+        [
+          11527,
+          11440
+        ]
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          253,
+          1
+        ],
+        [
+          254,
+          1
+        ],
+        [
+          255,
+          1
+        ]
+      ],
+      "special_motions": {
+        "10": 22
+      },
+      "laser_spawns": 5,
+      "laser_angles": [],
+      "survivor": "yuki",
+      "events": {
+        "t": 16,
+        "q": 17918,
+        "e": 18889,
+        "h": 9057,
+        "r": 4514,
+        "u": 2265,
+        "v": 2265,
+        "g": 3420,
+        "b": 1519,
+        "s": 3,
+        "S": 2,
+        "C": 3375,
+        "F": 1040,
+        "L": 220,
+        "P": 820,
+        "c": 19575,
+        "z": 1,
+        "l": 16,
+        "D": 1,
+        "d": 1
+      }
+    },
+    {
+      "rank": 3,
+      "damage_mode": 4,
+      "active_frames": 537,
+      "phases": [
+        0,
+        1,
+        2,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        [
+          0,
+          0
+        ],
+        [
+          10108,
+          10842
+        ]
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          253,
+          0
+        ],
+        [
+          254,
+          0
+        ],
+        [
+          255,
+          0
+        ]
+      ],
+      "special_motions": {
+        "10": 4
+      },
+      "laser_spawns": 0,
+      "laser_angles": [],
+      "survivor": "yuki",
+      "events": {
+        "t": 16,
+        "q": 879,
+        "e": 893,
+        "h": 537,
+        "r": 130,
+        "u": 135,
+        "v": 135,
+        "g": 94,
+        "w": 124,
+        "b": 13,
+        "s": 3,
+        "S": 2,
+        "z": 1,
+        "l": 16,
+        "D": 1,
+        "d": 1
+      }
+    }
+  ],
+  "compared_bytes": 958102903,
+  "trace_sha256": "958e5cb95de70d9606f7af12effc762ff11b6b64c9fcd3bf56b65c1e309113a9",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_mai_yuki.py": "f7f6af3a703c4ec6262a9cc745b188dd94a323aba9af71ee958ecea05fa7d018",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_mai_yuki.lua": "0b08c7a13bc86de25f4a3e51c7a52758e1439a4e64b91e6b49b05154cbcdc4f5",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th02_original_machine.py": "d55bf4e71c156e3edef66e7dbcc2a8910c09288c86e3fd70e59f033e10195d9e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_mai_yuki.lua": "52ed2b721fb984fe5277aecf9cc8ca983b6e90492d2d6c9b125e4aeea4097aab",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_boss.lua": "eed96c290cbf3e246ff54ffb3646e0bb4ed36ab204560b8a013ceef23845ef31",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_midboss.lua": "c4a07c6c13bbdfead596d3f1919e9feab4ab591609b64f957a8372dbed2047fa",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_lasers.lua": "7f3ccc4192ca919cf558b22ee5fde26ccdaff2709f6c86285dd40177fbd47a69",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_polygon.lua": "6faa5a55632ae52a0b3467774fb2c8bcba173e18be9d71551adfaeb2a5e440ee",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_math.lua": "3c7d9b73861ef577f3edf8c9e11487712a4991118ccd84f9e18ad042643a246f",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_tune.lua": "13fd946f6073b5b3c609c04c6d352bdc599f8c65e2b8efc2f00eada9e45dfde0",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_cheetos.lua": "3a76afe8f44b915ec63e7920ebd198d22b16990c7e651d2e90a3b9c6c983b358",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_bullets.lua": "2dd69305c3d08d6bef0e304aab57d5438bb59f87086f9c227d7f529eaa341e2b",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/mai_yuki/update.cpp": "9daeb7c45238139fc497b98406d08f958fe9c04b38c875f176dea694a8ac81c1",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/mai_yuki/initial_patterns.cpp": "4b862ce975294da0517f4953ea79d3c29ba6e369cccd885edd63e43b71dae86d",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/mai_yuki/remaining_patterns.inl": "d60b4103d3183a2417853e65b65ca7d5ae437c72e26c0162fbfa7fed4ade1c6e",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/mai_yuki/tracking_laser.cpp": "5e09a8f5763ab522ac2847013a4b5b10934bd22c8549e5e7b82e87edbc29de00",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/mai_yuki/hittest.cpp": "0e1a5ed50b0b6bcd03709b01ef6e295ea9f6e55bda36b025076dddeaeddf33c7",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/mai_yuki/mai_shared_tables.cpp": "0a3baa538eced26702e0403d0036c7eb7a823904b74dd68118e8578b79bcface",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/mai_yuki/yuki_shared_tables.cpp": "dd7c4a16bcb25cab00d77c6dbe11dccef7a35bdc7063dc3ef01564f3d748ae50",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/mai_yuki/foreground_body.inl": "245557a396fd6ece8c2d76e376e93ee9479bea1d9d1cfe7d5b77e1962a2c1aed",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/mai_yuki/sprite_put.cpp": "51869effb5763eb054c00c41637b6272ad1008de230fa20c8de4596c4e0f938d",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/mai_yuki/title_bank.c": "e388a137f8e9aa51e20d9b33bc42d8520e796a3cdc76e2411a2b11d277bedf35",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/mai_yuki.cpp": "18a176c33aeeca16ebe88082dda38caa8a52018f621463912be70e844f35e589",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/mai_yuki.hpp": "1f0dca2cb3660bffd9a251240e96be18095ce65ddf2b5785cb6e3d6fba1eb84e"
+  },
+  "scope": "原MAIN舞与雪双人战四难度、五类定向伤害、全部双人阶段、36轮回调耗尽与两种存活者交接；实际执行蛇弹/尾迹和32激光控制/更新/原裁切/逐帧绘制/离屏回收。比较完整Boss/Boss2、64 custom槽、8尾迹、随机游标、近/远回调、BGM标题指针、resident和全部共享状态。射击返回、普通发弹/聚集/爆炸/精灵像素/HP/音频和对话内部为明确服务边界；止于单人战交接，不是TH05完整原生关卡验收。"
+}

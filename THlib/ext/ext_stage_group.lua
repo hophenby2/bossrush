@@ -233,8 +233,10 @@ function stg.render()
 end
 
 function stg.Start(group,loadout,practice)
-    local projectPractice=practice and type(lstg.var.practice_player)=='string' and lstg.var.practice_player:match('^project:')
-    if not practice then lstg.var.practice_player=nil end
+    local projectChoice=type(lstg.var.practice_player)=='string' and lstg.var.practice_player:match('^project:')
+    local projectSequence=group.sequence_key and group.sequence_level>=42 and group.sequence_level<=47 and projectChoice
+    local projectPractice=(practice or projectSequence)and projectChoice
+    if not practice and not projectSequence then lstg.var.practice_player=nil end
     lstg.var.__original_practice_version=nil
     lstg.var.__miss_protect_version=2
     lstg.var.__drops_version=GameDrops.VERSION;lstg.var.upgrades=nil

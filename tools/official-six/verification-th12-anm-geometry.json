@@ -1,0 +1,11 @@
+{
+  "vertices": 6480,
+  "max_absolute_error": 0,
+  "source_files": {
+    "ScenePrimitiveRectangles.cpp": "1a9cd9b0aa6f3da1f3df580b9f21ad0e9a28e565ccd096213387fb89ef3e1c50",
+    "ScenePrimitiveCircles.cpp": "f342dd3e0f6147e5cf224b429fa0684c666b50f0840766cac69a78958295a343",
+    "AngleMath.cpp": "caa4317a79d5a155303e3007e9e2db816e849bfa7b7a65571dcfedb00bfcff6d"
+  },
+  "runtime_sha256": "96529fe24c29afa315881bb75a2d03faf9ae0d9e38a832ceb61d566c5a39b4f7",
+  "scope": "矩形与圆形扇顶点；底层x87极坐标原语替换为宿主double三角函数，不含原生绘制或像素验收"
+}

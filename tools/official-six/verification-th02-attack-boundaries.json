@@ -1,0 +1,646 @@
+{
+  "passed": true,
+  "seed": 17,
+  "observed_window": 6000,
+  "attacks": 74,
+  "endless": [
+    470003,
+    470004,
+    470005,
+    470016
+  ],
+  "rows": [
+    {
+      "id": 470003,
+      "boss": "rika",
+      "phase": 0,
+      "pattern": null,
+      "frames": 6000,
+      "result": "OBSERVED_STILL_ACTIVE"
+    },
+    {
+      "id": 470004,
+      "boss": "rika",
+      "phase": 1,
+      "pattern": null,
+      "frames": 6000,
+      "result": "OBSERVED_STILL_ACTIVE"
+    },
+    {
+      "id": 470005,
+      "boss": "rika",
+      "phase": 2,
+      "pattern": null,
+      "frames": 6000,
+      "result": "OBSERVED_STILL_ACTIVE"
+    },
+    {
+      "id": 470008,
+      "boss": "meira",
+      "phase": 0,
+      "pattern": 0,
+      "frames": 91,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470009,
+      "boss": "meira",
+      "phase": 0,
+      "pattern": 1,
+      "frames": 160,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470010,
+      "boss": "meira",
+      "phase": 0,
+      "pattern": 2,
+      "frames": 236,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470011,
+      "boss": "meira",
+      "phase": 0,
+      "pattern": 3,
+      "frames": 116,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470012,
+      "boss": "meira",
+      "phase": 1,
+      "pattern": 0,
+      "frames": 120,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470013,
+      "boss": "meira",
+      "phase": 1,
+      "pattern": 1,
+      "frames": 224,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470014,
+      "boss": "meira",
+      "phase": 1,
+      "pattern": 2,
+      "frames": 117,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470015,
+      "boss": "meira",
+      "phase": 2,
+      "pattern": 0,
+      "frames": 99,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470016,
+      "boss": "meira",
+      "phase": 2,
+      "pattern": 1,
+      "frames": 6000,
+      "result": "OBSERVED_STILL_ACTIVE"
+    },
+    {
+      "id": 470019,
+      "boss": "stones",
+      "phase": 1,
+      "pattern": null,
+      "frames": 1317,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470020,
+      "boss": "stones",
+      "phase": 2,
+      "pattern": null,
+      "frames": 1366,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470021,
+      "boss": "stones",
+      "phase": 4,
+      "pattern": 0,
+      "frames": 80,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470022,
+      "boss": "stones",
+      "phase": 4,
+      "pattern": 1,
+      "frames": 68,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470023,
+      "boss": "stones",
+      "phase": 4,
+      "pattern": 2,
+      "frames": 140,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470024,
+      "boss": "stones",
+      "phase": 4,
+      "pattern": 3,
+      "frames": 111,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470025,
+      "boss": "stones",
+      "phase": 4,
+      "pattern": 4,
+      "frames": 131,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470026,
+      "boss": "stones",
+      "phase": 4,
+      "pattern": 5,
+      "frames": 120,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470027,
+      "boss": "stones",
+      "phase": 6,
+      "pattern": 0,
+      "frames": 168,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470028,
+      "boss": "stones",
+      "phase": 6,
+      "pattern": 1,
+      "frames": 420,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470029,
+      "boss": "stones",
+      "phase": 6,
+      "pattern": 2,
+      "frames": 168,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470030,
+      "boss": "stones",
+      "phase": 6,
+      "pattern": 3,
+      "frames": 447,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470031,
+      "boss": "stones",
+      "phase": 8,
+      "pattern": 0,
+      "frames": 200,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470032,
+      "boss": "stones",
+      "phase": 8,
+      "pattern": 1,
+      "frames": 68,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470033,
+      "boss": "stones",
+      "phase": 8,
+      "pattern": 2,
+      "frames": 102,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470034,
+      "boss": "stones",
+      "phase": 8,
+      "pattern": 3,
+      "frames": 111,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470035,
+      "boss": "stones",
+      "phase": 8,
+      "pattern": 4,
+      "frames": 131,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470036,
+      "boss": "stones",
+      "phase": 8,
+      "pattern": 5,
+      "frames": 120,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470039,
+      "boss": "marisa",
+      "phase": 0,
+      "pattern": null,
+      "frames": 130,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470040,
+      "boss": "marisa",
+      "phase": 1,
+      "pattern": null,
+      "frames": 154,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470041,
+      "boss": "marisa",
+      "phase": 2,
+      "pattern": -3,
+      "frames": 129,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470042,
+      "boss": "marisa",
+      "phase": 2,
+      "pattern": -2,
+      "frames": 192,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470043,
+      "boss": "marisa",
+      "phase": 2,
+      "pattern": -1,
+      "frames": 129,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470044,
+      "boss": "marisa",
+      "phase": 2,
+      "pattern": 0,
+      "frames": 153,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470045,
+      "boss": "marisa",
+      "phase": 2,
+      "pattern": 1,
+      "frames": 266,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470046,
+      "boss": "marisa",
+      "phase": 2,
+      "pattern": 2,
+      "frames": 509,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470047,
+      "boss": "marisa",
+      "phase": 2,
+      "pattern": 3,
+      "frames": 299,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470048,
+      "boss": "marisa",
+      "phase": 2,
+      "pattern": 4,
+      "frames": 199,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470049,
+      "boss": "marisa",
+      "phase": 2,
+      "pattern": 5,
+      "frames": 419,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470050,
+      "boss": "marisa",
+      "phase": 2,
+      "pattern": 6,
+      "frames": 157,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470052,
+      "boss": "mima",
+      "phase": 1,
+      "pattern": 0,
+      "frames": 232,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470053,
+      "boss": "mima",
+      "phase": 1,
+      "pattern": 1,
+      "frames": 221,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470054,
+      "boss": "mima",
+      "phase": 1,
+      "pattern": 2,
+      "frames": 209,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470055,
+      "boss": "mima",
+      "phase": 3,
+      "pattern": 0,
+      "frames": 241,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470056,
+      "boss": "mima",
+      "phase": 3,
+      "pattern": 1,
+      "frames": 227,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470057,
+      "boss": "mima",
+      "phase": 3,
+      "pattern": 2,
+      "frames": 217,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470058,
+      "boss": "mima",
+      "phase": 5,
+      "pattern": 0,
+      "frames": 301,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470059,
+      "boss": "mima",
+      "phase": 5,
+      "pattern": 1,
+      "frames": 161,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470060,
+      "boss": "mima",
+      "phase": 5,
+      "pattern": 2,
+      "frames": 309,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470061,
+      "boss": "mima",
+      "phase": 7,
+      "pattern": 0,
+      "frames": 301,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470062,
+      "boss": "mima",
+      "phase": 7,
+      "pattern": 1,
+      "frames": 257,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470063,
+      "boss": "mima",
+      "phase": 7,
+      "pattern": 2,
+      "frames": 401,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470064,
+      "boss": "mima",
+      "phase": 7,
+      "pattern": 3,
+      "frames": 221,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470065,
+      "boss": "mima",
+      "phase": 7,
+      "pattern": 4,
+      "frames": 227,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470066,
+      "boss": "mima",
+      "phase": 7,
+      "pattern": 5,
+      "frames": 217,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470067,
+      "boss": "mima",
+      "phase": 7,
+      "pattern": 6,
+      "frames": 232,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470068,
+      "boss": "mima",
+      "phase": 7,
+      "pattern": 7,
+      "frames": 161,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470069,
+      "boss": "mima",
+      "phase": 9,
+      "pattern": 0,
+      "frames": 150,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470070,
+      "boss": "mima",
+      "phase": 9,
+      "pattern": 1,
+      "frames": 200,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470071,
+      "boss": "mima",
+      "phase": 9,
+      "pattern": 2,
+      "frames": 190,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470074,
+      "boss": "sigma",
+      "phase": 1,
+      "pattern": 0,
+      "frames": 440,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470075,
+      "boss": "sigma",
+      "phase": 1,
+      "pattern": 1,
+      "frames": 201,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470076,
+      "boss": "sigma",
+      "phase": 1,
+      "pattern": 2,
+      "frames": 306,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470077,
+      "boss": "sigma",
+      "phase": 3,
+      "pattern": 0,
+      "frames": 451,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470078,
+      "boss": "sigma",
+      "phase": 3,
+      "pattern": 1,
+      "frames": 306,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470079,
+      "boss": "sigma",
+      "phase": 5,
+      "pattern": 0,
+      "frames": 896,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470080,
+      "boss": "sigma",
+      "phase": 5,
+      "pattern": 1,
+      "frames": 306,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470081,
+      "boss": "sigma",
+      "phase": 7,
+      "pattern": 0,
+      "frames": 160,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470082,
+      "boss": "sigma",
+      "phase": 7,
+      "pattern": 1,
+      "frames": 306,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470083,
+      "boss": "sigma",
+      "phase": 9,
+      "pattern": 0,
+      "frames": 370,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470084,
+      "boss": "sigma",
+      "phase": 9,
+      "pattern": 1,
+      "frames": 370,
+      "result": "SOURCE_BOUNDARY"
+    },
+    {
+      "id": 470085,
+      "boss": "sigma",
+      "phase": 9,
+      "pattern": 2,
+      "frames": 370,
+      "result": "SOURCE_BOUNDARY"
+    }
+  ],
+  "trace": "/tmp/th02-attack-boundaries-20261211pr.txt",
+  "trace_sha256": "6df332067f682705f56e4613fe82c77ed6453ba64de893bba568d6d77493c588",
+  "sha256": {
+    "tools/official-six/check_th02_attack_boundaries.lua": "5b8bf51520f48c0bded510706657db3229f42fdd6e1d9a0f4f8f05e92fbffcb4",
+    "mod/GAME/original/2/practice.lua": "3aedf45f9837eb2f4e4ea285687466ba3b824ed3b88e598095e6478dd139afde",
+    "mod/GAME/original/pc98/th02_world.lua": "d9aedfae5cc0f37b57d37574f829ad572e30b0502d1f42a22caeff75a1238b0e",
+    "mod/GAME/original/pc98/th02_assets.lua": "4d4a58057e6ce184011e207a38c1f08a9f04a4b55050aa362a10debc9eb6cd78",
+    "mod/GAME/original/pc98/th02_bomb.lua": "6f5ef1436ba39ece53441c74e3f85affb72031f45d5015515481fe4c27eea94f",
+    "mod/GAME/original/pc98/th02_bonus.lua": "8a2f7591e5ca49db7713d68b849a56c27cc62dd48245616c6dad8dbbe68a155a",
+    "mod/GAME/original/pc98/th02_boss_common.lua": "52d2c1b93bf0984e42a8962b11751724f8caf3dcd5906dc7a7f173ce3bbb230b",
+    "mod/GAME/original/pc98/th02_bullets.lua": "cd5245803b8015f581735ddafc8d1704bc72ae883d0e6458fbbf636413c07d32",
+    "mod/GAME/original/pc98/th02_clock.lua": "3d63681e7861d5ffc130b9afef66281795e2bc00e50cd9e10dfb836d68693c21",
+    "mod/GAME/original/pc98/th02_dialog.lua": "228648b13067dc205ceb8e504ba6ef9d4fe92bd2ad216eace78c8877dafef624",
+    "mod/GAME/original/pc98/th02_dots.lua": "a44f77ad27088703aabf64efe887756a0516d1c1325393654f5dc4dfc29cb58d",
+    "mod/GAME/original/pc98/th02_enemies.lua": "3f63951790201bd1227305907dfaa1c3f94caa704b9d4e75183305dcb8fa0cdb",
+    "mod/GAME/original/pc98/th02_engine.lua": "8e99336b30d1ecb0f2bc8bc933c1a07da4914bf4a8d598f5bfde6e2b98935799",
+    "mod/GAME/original/pc98/th02_explode.lua": "c0abf8160da30854699c8f722e200afad10ce2218bbcf864f1d75b7cacefa25a",
+    "mod/GAME/original/pc98/th02_hud.lua": "86fbfda088be775986fc2334cb4976f17f7c390a382fb2fa2985f917b9b70dcf",
+    "mod/GAME/original/pc98/th02_items.lua": "e64f73273e2e35f0f343cb676f935d53418f7661803c45e4ab54016700e9ca76",
+    "mod/GAME/original/pc98/th02_marisa.lua": "943e888155fc0c4545852223d7d37575147c5bc7c6d22c2817ffe46020e337a0",
+    "mod/GAME/original/pc98/th02_math.lua": "520ab9f0ede55d98f8332aa32b8dead422d9642044748293e618518e06c403ed",
+    "mod/GAME/original/pc98/th02_meira.lua": "08b28189f2324f67d7ec4ee08334855343e64906575b01a8160e82cbd2dc27bb",
+    "mod/GAME/original/pc98/th02_mima.lua": "4443a1f521fc690a49ba21b38d1f545cb13d3ffbd050a80d072650249a190c62",
+    "mod/GAME/original/pc98/th02_pillars.lua": "481066e64ca9757b323f86e3fba1c2f2bb98e69a6dbf0ecd8a907f8bad3d1836",
+    "mod/GAME/original/pc98/th02_player.lua": "e8914bcc6f987b7b4d03e35d788b46cf633e70265d5c5d9ad9788df3023ce57c",
+    "mod/GAME/original/pc98/th02_pointnums.lua": "e4fa1b9d6adabe636e8130478c1b72c804565a22f28cefecc179058ac370d853",
+    "mod/GAME/original/pc98/th02_raster.lua": "95a5f030442b7511fb5ec7e2bff13d319d6a1d69c9ffa21b24836bb25fa211ac",
+    "mod/GAME/original/pc98/th02_rika.lua": "b49b4dd12608cd195122233afaed076687b94cbd4675a984c897eadccbbbe556",
+    "mod/GAME/original/pc98/th02_score.lua": "1736bd40e98a1f8ab8b92db29e5b32c9a76b332cc3771737edcaec831ecf8c18",
+    "mod/GAME/original/pc98/th02_session.lua": "5be1f3d451ef64ed8621790033c2eecafff0b1e92f15c1542b5bc90062e57652",
+    "mod/GAME/original/pc98/th02_shots.lua": "ef8a0d7985b5fa764bfa63f4363d58404744db9804c0633ea1ac3206c8fe8733",
+    "mod/GAME/original/pc98/th02_sigma.lua": "c5b2c03eed60a90c15f68c73ef8f95270ce92a81fa013f45dcd72dfdaa726dd8",
+    "mod/GAME/original/pc98/th02_sparks.lua": "4fa68cd2b307a39d2c27fd5dbd1d8cb387c663d838a245d8f43827aba5e25d4f",
+    "mod/GAME/original/pc98/th02_stage.lua": "e3a92473f4691e5cf7f1841005829c9a3694546cce6cb5bdc5356831b052d18f",
+    "mod/GAME/original/pc98/th02_stage3.lua": "129fa66b9b5db37358cf3370114cfbe6f9d91c48163016f487447d4ffadb47ef",
+    "mod/GAME/original/pc98/th02_stones.lua": "ac7c7eed228bd251de9ae55b7137635546698b65f50a9624cd80eae23848c3a6",
+    "mod/GAME/original/pc98/th02_tiles.lua": "c692512d0eefb21c8c90708da6ec050bd4bf3b37750693f77caf699976509481",
+    "mod/GAME/original/pc98/th02_vm.lua": "1af20260414b939c1472f0c5e6db863e5d1b3f573e5f283d68fdbdfeb6df46b5"
+  },
+  "scope": "正式TH02 MAIN逻辑及全部对象池的74个关底攻击，原等待/循环帧继续执行，显示/对话/音频为明确空服务；其余70项均观察到原状态机/函数表出口。4个持续项再由原Rika HP门和Meira phase2固定pattern1源码确认无自然出口。不是原生画面或实际射击证明，正式入口另验。"
+}

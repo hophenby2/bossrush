@@ -1,6 +1,12 @@
 -- 精简分支的内容边界；保留实际level和符卡ID，只接受当前版本与当前内容范围。
 local C={stages={'31','32','33','34','35','37','38','39','40','41','42','43'},ports={},levels={[29]=true,[30]=true,[31]=true,[32]=true,[33]=true,[35]=true,[36]=true,[37]=true,[38]=true,[39]=true,[40]=true,[41]=true}}
 local names={}
+table.insert(C.stages,'44');C.levels[42]=true
+table.insert(C.stages,'45');C.levels[43]=true
+table.insert(C.stages,'46');C.levels[44]=true
+table.insert(C.stages,'47');C.levels[45]=true
+table.insert(C.stages,'48');C.levels[46]=true
+table.insert(C.stages,'49');C.levels[47]=true
 for _,id in ipairs(C.stages) do names['TH'..id..'@BossRush']=true end
 local randomStages={['RogueTen@RogueTen']=true,['RogueTwo@RogueTwo']=true,['RogueAffixed@RogueAffixed']=true,['RogueDuo@RogueDuo']=true,['RogueChain@RogueChain']=true}
 function C.supportsRecord(record)

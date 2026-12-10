@@ -1,0 +1,4032 @@
+{
+  "game": 5,
+  "source": {
+    "repository": "https://github.com/N0zoM1z0/th05.git",
+    "commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+    "branch": "main",
+    "members": {
+      "a1/CAR.CD2": {
+        "archive": "怪綺談1.DAT",
+        "size": 656,
+        "sha256": "ec821112f1d816dd34d8ad2c92d55c76e31a2583f9333f5d025580786d929643"
+      },
+      "a1/CONG1.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 19207,
+        "sha256": "ea852b8e6502c9953fa81dc93f861ff3898e28a731376a5e995e9dd9f1959816"
+      },
+      "a1/ED00.M": {
+        "archive": "怪綺談1.DAT",
+        "size": 1043,
+        "sha256": "37b85fdb13ba39caf47b422fa7499330ab8d882a694e9c322e6b695f59b8778e"
+      },
+      "a1/ED00.M2": {
+        "archive": "怪綺談1.DAT",
+        "size": 1655,
+        "sha256": "5fac32002a817fa0e5b243ce49c23ba4197cee8446af257d1cac79fb9b6e7f7a"
+      },
+      "a1/ED01.M": {
+        "archive": "怪綺談1.DAT",
+        "size": 1079,
+        "sha256": "582434185cb30e0dec09a1081e393ee8e03e7a9aa2b8f035c69f7ff4bfd83fa3"
+      },
+      "a1/ED01.M2": {
+        "archive": "怪綺談1.DAT",
+        "size": 1521,
+        "sha256": "9bda1761ea3d82964600670e81fc15ad565870861a748defdf321f211edd8fa1"
+      },
+      "a1/ED01.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 9609,
+        "sha256": "752189fed2eb79aea87f530b496297526525c0f71246bbbabc62bf62ec867ef8"
+      },
+      "a1/ED02.M": {
+        "archive": "怪綺談1.DAT",
+        "size": 1528,
+        "sha256": "232841654d3d6535a826f3aac17158cf480ad743e0a81b7a40b8a9e9a2755d66"
+      },
+      "a1/ED02.M2": {
+        "archive": "怪綺談1.DAT",
+        "size": 2628,
+        "sha256": "193e6d62c6f4cfdf0c6359ff97e58ae1e6e4a58bb6247df289c68df5d7aa9ddb"
+      },
+      "a1/ED02.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 14607,
+        "sha256": "f52cae26afd4eb409b20025d64f368203a55441040ae8340af95f260d74a258f"
+      },
+      "a1/ED03.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 13886,
+        "sha256": "c1d1d8bf54581d5e1e038af938a7c681079bd4d075284d730668b10917f6fcc1"
+      },
+      "a1/ED04.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 35595,
+        "sha256": "d8338bbcd698916c332e9ca51ae8b457fb2808fb8260190d5dac815243488fd3"
+      },
+      "a1/ED05.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 9443,
+        "sha256": "e7a21feed99b38a648f3022288536a8fb6fac0511bb1716567c7ba02163ad38f"
+      },
+      "a1/ED06.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 10296,
+        "sha256": "c2da5838cd9ff57ed6f1076e6f4b3587ca4fb8c9f66afb315ec98adca09c9fd7"
+      },
+      "a1/ED07.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 31733,
+        "sha256": "42c35310d71c3f6031698efbda96ac07c16665d91f3465468d0f677e42feeb61"
+      },
+      "a1/ED08.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 31200,
+        "sha256": "6f9adb8154619e2c016752e75bfb30a16e635be42707b05ec54300f9e931f942"
+      },
+      "a1/ED09.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 16380,
+        "sha256": "e8dbfad3c0b3eb90431f1e81c35531c37fb63427fbb205150849df0853cee9f4"
+      },
+      "a1/ED10.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 11640,
+        "sha256": "65f90ef1984c28d317caba6ee61c86faf59965ffd75778e2bca5b19d62546710"
+      },
+      "a1/ED11.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 16052,
+        "sha256": "1b291fda88bc21f9bcffd2ef3dbe6eebc573e7818d740d314eeb44883aad75f9"
+      },
+      "a1/ED12.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 25608,
+        "sha256": "8ab15d3cd01b879952ce086e51cf9c5969be212af79a16c75f0fde3cf8f29b10"
+      },
+      "a1/ED13.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 7404,
+        "sha256": "0760faf7711175ff124de6706d7232b3e2377cfea0018cfc7b69c18464eea9d5"
+      },
+      "a1/ED14.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 20638,
+        "sha256": "194cb4580bba41c643a181ad060684a040b6a47eb8c45f562554ac9dbe917776"
+      },
+      "a1/ED15.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 22462,
+        "sha256": "b1d4f1ede64cccfa274fbc0038bb47c23bb6ad6bddee753a45703e823bb4d91f"
+      },
+      "a1/ED16.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 3609,
+        "sha256": "718844ca2cde9de80195d157de001e9208ad8c9f1cd3eb30785b34030e164bc1"
+      },
+      "a1/EDBK0.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 22091,
+        "sha256": "5f54e457f0884e157d9806c2d087a3e21c219729bc2394d2f10832439ff493f8"
+      },
+      "a1/EDBK1.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 41373,
+        "sha256": "7080cbe0b83054a9892094866184c67b39f0725fac45d41f2080e8e54adbc8eb"
+      },
+      "a1/EDBK2.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 43495,
+        "sha256": "f61363878e7735d736b1080df88b5da88cf312a72110b7f920b3d75da0893214"
+      },
+      "a1/EXED.M": {
+        "archive": "怪綺談1.DAT",
+        "size": 3011,
+        "sha256": "60384410fd3523044bbe50878e1dc223a5ecf5dc3de350345164301893dde4ea"
+      },
+      "a1/EXED.M2": {
+        "archive": "怪綺談1.DAT",
+        "size": 4634,
+        "sha256": "f7ec0fdb7511bc8423cfb4f405256f963d76405d0c6b65ac61a2dcf81cbd6e46"
+      },
+      "a1/EXED01.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 9097,
+        "sha256": "86c5c436aae11d26dee66a5f702dd3f2ec4079d024d45574ae2955848b31057a"
+      },
+      "a1/EXED02.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 14119,
+        "sha256": "cc122b6a7116a73a06a3ebdabbfa8c180a911c6e96f2d29999ab7a60b3f7ad0a"
+      },
+      "a1/EXED03.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 13337,
+        "sha256": "26af1829f044ce2c4c57b67ea0299a2203ce8e9725378a13e0fbbe9943b81066"
+      },
+      "a1/EXED04.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 35582,
+        "sha256": "70854d254209d23d4972ac4457a0ecfa178075278e610c2d128c9fc5e7badee0"
+      },
+      "a1/EXED05.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 9155,
+        "sha256": "c1afb572125c13a4d0efffee9afa01e83fff45344ffd2257852d295f8718fea5"
+      },
+      "a1/EXED06.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 9702,
+        "sha256": "6530e5185faf1d40dcc97d20a7e78e47961b61238997d25203034fb5df23a608"
+      },
+      "a1/EXED07.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 31684,
+        "sha256": "92115cae146a0d75a250848ce10a83aaa18d348f6366c486964538f0b619945e"
+      },
+      "a1/EXED08.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 30883,
+        "sha256": "6049a65b64cdaf4aff0acf131337b6c3e81de99426b6dbf3e1eedd50711a1df5"
+      },
+      "a1/EXED09.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 15396,
+        "sha256": "acfb0e1dc3b0e520a884e4adea2ef81a1ec263033def9779080d3b66057e4b26"
+      },
+      "a1/EXED10.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 10741,
+        "sha256": "70cedbe29814fca78ec012c415786efa492d519ec4c50564557d7e63298932d6"
+      },
+      "a1/EXED11.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 15654,
+        "sha256": "a9da8979197b9f29915562d81112d19632e2a2ea3b2d327297049273c8b49cb7"
+      },
+      "a1/EXED12.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 25078,
+        "sha256": "ffc6d5957ec120cdd74f44fd73fc63db5b167fe3967b5d58e1aaa84db11aae73"
+      },
+      "a1/EXED13.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 7399,
+        "sha256": "ee43a8f386e36f84639d8393b0a0de83c65e024e5e37dd6b342c9fd14b386c7d"
+      },
+      "a1/EXED14.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 19702,
+        "sha256": "21745370e5b39eeb84023c49d4b31e5557a462e37bdf99cb4fa7f2fa942c12c2"
+      },
+      "a1/EXED15.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 22186,
+        "sha256": "2d55d11a794eff850684436d94c01b32899e64a9a33b13bd2cb4c489bd05c739"
+      },
+      "a1/EXED16.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 24433,
+        "sha256": "385a14186fe38d5ba45dc42d366dcb9d8d44744440421dc0e1cca26cb922e4aa"
+      },
+      "a1/HI01.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 5427,
+        "sha256": "f5db4b0d2b09ffe633b321f8d86213f0917fd6af67647c8740ab935fa3126e28"
+      },
+      "a1/HI_M.BFT": {
+        "archive": "怪綺談1.DAT",
+        "size": 5200,
+        "sha256": "af63e32e1fb64effa9667676f2aad8c60fa24569a54f0e42343ed1981ff4e943"
+      },
+      "a1/LOGO.M": {
+        "archive": "怪綺談1.DAT",
+        "size": 521,
+        "sha256": "1e572f2677129bdc16bc79323c2e8369ca1c958d9c2685e3c48e21e74c2e66f7"
+      },
+      "a1/MIKO.EFC": {
+        "archive": "怪綺談1.DAT",
+        "size": 1046,
+        "sha256": "a84a089bfc47ec2fe8702b181e6bffcf70cca7db5a41a7d5039e05c2e75b2e6a"
+      },
+      "a1/MIKO.EFS": {
+        "archive": "怪綺談1.DAT",
+        "size": 8284,
+        "sha256": "12045fed57d7c5a07da0047ae13c6607cbc78155cfbf5baa719fc310131de607"
+      },
+      "a1/MS.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 15420,
+        "sha256": "cfbba1cbf05d9a986a71f805b37bb3c02696857d9feaae94f0008595be7b4f8a"
+      },
+      "a1/MSWIN.BFT": {
+        "archive": "怪綺談1.DAT",
+        "size": 1232,
+        "sha256": "aed3ebcdd6d23816ee0c12510b5582bd569256a9f78d0e17b0dddd2a414dc717"
+      },
+      "a1/MUSIC.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 14451,
+        "sha256": "f574a7d200836fa9efe8332e0e6e1fe4e0cd31832f583aa736d5bc4b736fe69b"
+      },
+      "a1/NAME.M": {
+        "archive": "怪綺談1.DAT",
+        "size": 1544,
+        "sha256": "151ee4c4c5031f12246214450e573d1aa24347a2556c235c3e4439845e6dd119"
+      },
+      "a1/NAME.M2": {
+        "archive": "怪綺談1.DAT",
+        "size": 2439,
+        "sha256": "f9975584b51fe83c90e407a96426b346559e95f50c40339575c91b559342374f"
+      },
+      "a1/OP.M": {
+        "archive": "怪綺談1.DAT",
+        "size": 2950,
+        "sha256": "f17abaa2231230fc09cf858b5ef51d583e1876e6e7160805856659c71f7f83ff"
+      },
+      "a1/OP.M2": {
+        "archive": "怪綺談1.DAT",
+        "size": 4901,
+        "sha256": "2d12cca02d136a770d35a0bd06ecf54e70ee5a596c025ab5e1c61189222fa67b"
+      },
+      "a1/OP1.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 24894,
+        "sha256": "41674c47d165e4da0fdba36c4caa72899adc4df406a882319aab6d808c4a0eb6"
+      },
+      "a1/OP2A.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 534,
+        "sha256": "846f1120fd8eebbeb8b44689280a8460cc88130f2463eec7cf895372fe921d6c"
+      },
+      "a1/OP2B.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 786,
+        "sha256": "2e76fdd936d7541d323f56be376494a1f7ab8613c95889b81349ed6844347fe7"
+      },
+      "a1/OP2C.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 986,
+        "sha256": "3d9c02dff914a54ef0596c8d4b8858497a5b7074a7b4f095a985e7a9ae06df3d"
+      },
+      "a1/OP2D.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 987,
+        "sha256": "a01e1d2da44cf62da48cf9098e71c285e94f8de515dff599f1bc9395a8c97f9f"
+      },
+      "a1/OP2E.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 854,
+        "sha256": "1d1f779f7c269b003d62ccc13c2b39e0264b9ed4fc711e6d7aed9a967a52fbf8"
+      },
+      "a1/OP2F.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 827,
+        "sha256": "71e3a8ae957c64306c59b68ab55be428dab733aa03dbea84d0e8162985faa087"
+      },
+      "a1/OP2G.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 751,
+        "sha256": "da9e75f08b5a4bdf997e1e548387bbc5061eb3053c68c8c0567ef2236df02819"
+      },
+      "a1/OP2H.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 683,
+        "sha256": "77e479407c7e3eb37176d6ff47ef95874293b024b72824679b37457167827fa6"
+      },
+      "a1/SCNUM.BFT": {
+        "archive": "怪綺談1.DAT",
+        "size": 2593,
+        "sha256": "f39647b35c676a93adb7c54734967d3dccab6fbdc23b2575a95efd24af9d49b3"
+      },
+      "a1/SCNUM2.BFT": {
+        "archive": "怪綺談1.DAT",
+        "size": 2641,
+        "sha256": "5c43dbd845fb14eb4aaaca136e1e55da217127593b47ddabca254d27ba8f6d96"
+      },
+      "a1/SCTM0.BFT": {
+        "archive": "怪綺談1.DAT",
+        "size": 4128,
+        "sha256": "5b037d56eb229230d4d7d66eb45c38e7c6f041706479db8a55734e2b5584d348"
+      },
+      "a1/SCTM1.BFT": {
+        "archive": "怪綺談1.DAT",
+        "size": 544,
+        "sha256": "b2aacb87f6855fd179feff7483679b9811c8f3e8d4a45bc5000a3b0089ca7361"
+      },
+      "a1/SFT1.CD2": {
+        "archive": "怪綺談1.DAT",
+        "size": 1936,
+        "sha256": "46f68c77349cae3c342a6d1338fe3400c2606e944149b05630db82c8401a0d83"
+      },
+      "a1/SFT2.CD2": {
+        "archive": "怪綺談1.DAT",
+        "size": 4816,
+        "sha256": "a839528475c4314a6d2a61f32206189108abe91a7a5394e1ad504eb1f84544d3"
+      },
+      "a1/SL00.CDG": {
+        "archive": "怪綺談1.DAT",
+        "size": 17936,
+        "sha256": "fb55617a75b5c37006cc24a77911ffaf171aa6cb23da9cb5695d33cea583430b"
+      },
+      "a1/SL01.CDG": {
+        "archive": "怪綺談1.DAT",
+        "size": 17936,
+        "sha256": "4b69e122098ac61860f9bf2521c171c52517baae35d0936c497507f6b18e98fa"
+      },
+      "a1/SL02.CDG": {
+        "archive": "怪綺談1.DAT",
+        "size": 17936,
+        "sha256": "f2edb1fdbe594c6db3dfe12090b9bdc720fa31af295ca2cd1d675d2aa784a261"
+      },
+      "a1/SL03.CDG": {
+        "archive": "怪綺談1.DAT",
+        "size": 17936,
+        "sha256": "76e014d08029fd99f467729585bb195718372b95700e7298d27957463acc6a13"
+      },
+      "a1/SL04.CDG": {
+        "archive": "怪綺談1.DAT",
+        "size": 17936,
+        "sha256": "1e102a4eb393115366ad417f837970148e5e74671415f0179e9b00475cf96a77"
+      },
+      "a1/SLB1.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 44720,
+        "sha256": "b88ab82f707a20cc76f043c94664354181eb713811e8449a737791884211c416"
+      },
+      "a1/SLCL.CDG": {
+        "archive": "怪綺談1.DAT",
+        "size": 656,
+        "sha256": "cf5ecbcea6f6e0fb1fbd66174f8bcadc5a8d4c786e983e872f9e8977eddf28b0"
+      },
+      "a1/STAFF.M": {
+        "archive": "怪綺談1.DAT",
+        "size": 2745,
+        "sha256": "89fd5975f146988b485fd1c2310377aa1c807b7416fa068821fe766fc3386e14"
+      },
+      "a1/STAFF.M2": {
+        "archive": "怪綺談1.DAT",
+        "size": 4545,
+        "sha256": "b29f54c147b9c5da1983d4210e29af7059d784c098e31c9d44180c082d506846"
+      },
+      "a1/STF00.BFT": {
+        "archive": "怪綺談1.DAT",
+        "size": 2128,
+        "sha256": "5389250ac279fd54f1281c7ed410713739e355bd804c72f87097d1baf9ca37d6"
+      },
+      "a1/STF00.CDG": {
+        "archive": "怪綺談1.DAT",
+        "size": 7696,
+        "sha256": "39c45e59338c465b2eee7d06d753b9f933e424a0851eeaf2801ebc7d245feb78"
+      },
+      "a1/STF01.BFT": {
+        "archive": "怪綺談1.DAT",
+        "size": 336,
+        "sha256": "ad275ce318d2a9acd0e8672952cc579587a0337cec292f3f087c4c3dde527933"
+      },
+      "a1/STF01.CDG": {
+        "archive": "怪綺談1.DAT",
+        "size": 3856,
+        "sha256": "b3ea4f93cf1a654a732a270b98327c52648115914de593cb0a04538a664737d7"
+      },
+      "a1/STF02.CDG": {
+        "archive": "怪綺談1.DAT",
+        "size": 2576,
+        "sha256": "0e1b176008cc1701acd000572c0751977074ac11b84d63c84617fd30ad6132ed"
+      },
+      "a1/STF03.CDG": {
+        "archive": "怪綺談1.DAT",
+        "size": 7696,
+        "sha256": "d8a0de68f536417ceabb2f8595ae50bbd02a41fb64f47745eb13d337cfd3bf23"
+      },
+      "a1/STF04.CDG": {
+        "archive": "怪綺談1.DAT",
+        "size": 9616,
+        "sha256": "1029df57632006925f717e86bbc6fca6dd4d17ba816691eab580bd17d7cde0d6"
+      },
+      "a1/STF05.CDG": {
+        "archive": "怪綺談1.DAT",
+        "size": 3856,
+        "sha256": "f0f9cdf7cd276aa3316c55a608b7e9d24a31fd0fdba8d3f37a6f77568cf678fb"
+      },
+      "a1/STF06.CDG": {
+        "archive": "怪綺談1.DAT",
+        "size": 2576,
+        "sha256": "931c240ffa8e0bab1a9ba4994d0334650fa7c37f62539cf737317df86a53b7ff"
+      },
+      "a1/STF07.CDG": {
+        "archive": "怪綺談1.DAT",
+        "size": 12816,
+        "sha256": "1f5d7c7361089161cd215b5865ce44f8c6a748b5ef5a409a2b8e299fbd8842b0"
+      },
+      "a1/STF08.CDG": {
+        "archive": "怪綺談1.DAT",
+        "size": 17616,
+        "sha256": "08ea98b2ee8fc3400b4669f9c461c560f85be668aae0846c1c37527679e5ef07"
+      },
+      "a1/STF09.CDG": {
+        "archive": "怪綺談1.DAT",
+        "size": 3216,
+        "sha256": "ef00b8c88b23830383a8d6797bd6dd828297dccad16866db888a72c6f1f35cec"
+      },
+      "a1/STF10.CDG": {
+        "archive": "怪綺談1.DAT",
+        "size": 4496,
+        "sha256": "abdbcd6252881ca814625f26023716aa86c7b10b15838cc66ad790acf402422d"
+      },
+      "a1/UDE.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 5657,
+        "sha256": "a12b975e2a7113e7001777572e6c7e122c7f72229a171e9e210b1f5f7c5c78ed"
+      },
+      "a1/WHITE.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 74,
+        "sha256": "70e9bf7e4b4c84901b1c56e649be828f4d0ef2d914a1f05cb7edc8827413d658"
+      },
+      "a1/ZUN00.PI": {
+        "archive": "怪綺談1.DAT",
+        "size": 5380,
+        "sha256": "09c1c0a8254b6fe785fd27fe2b6fa6dc8db5c44eb7a7a628190258c95fd10155"
+      },
+      "a1/ZUN01.BFT": {
+        "archive": "怪綺談1.DAT",
+        "size": 1104,
+        "sha256": "2f901e391745b789885472782ff1864b954faba18035713250b04b69d98bbe2a"
+      },
+      "a1/ZUN02.BFT": {
+        "archive": "怪綺談1.DAT",
+        "size": 1104,
+        "sha256": "21334d3b1e765c21f2c7c0c7b2c855f582e24fee091b488c31876e4834d5d728"
+      },
+      "a1/ZUN03.BFT": {
+        "archive": "怪綺談1.DAT",
+        "size": 1104,
+        "sha256": "8ecb4ca04eabd4ae229d1449fb98f7960fe7f371ea77f57ec1680badc9ccb60d"
+      },
+      "a1/ZUN04.BFT": {
+        "archive": "怪綺談1.DAT",
+        "size": 1104,
+        "sha256": "bd4d397189bb545d98a310411439b1bc5762c2b37d5c6acce0da27ba34d60114"
+      },
+      "a1/_ED00.TXT": {
+        "archive": "怪綺談1.DAT",
+        "size": 912,
+        "sha256": "341e705cebb849cad74511ac2328081b85ac32c6779f402b72fc25ec08f01f00"
+      },
+      "a1/_ED01.TXT": {
+        "archive": "怪綺談1.DAT",
+        "size": 1266,
+        "sha256": "f00232e832ab5d04835e7951c7a8603ddb0b89be0a12bf6d0a28eb016e58c6e7"
+      },
+      "a1/_ED02.TXT": {
+        "archive": "怪綺談1.DAT",
+        "size": 1155,
+        "sha256": "3815eac7cee6a22cd485d620e5f31c0c3a9047d1ebc300be0bf81e54837113a8"
+      },
+      "a1/_ED03.TXT": {
+        "archive": "怪綺談1.DAT",
+        "size": 1021,
+        "sha256": "baee26f1f0e52ce379255390340e3d972a9a0d143b13efad9cc1b2ec3ee9db04"
+      },
+      "a1/_ED10.TXT": {
+        "archive": "怪綺談1.DAT",
+        "size": 3152,
+        "sha256": "d091c516105ccdc300130ff0d718970cfdeba273eed45d5e9fd186cea646df7f"
+      },
+      "a1/_ED11.TXT": {
+        "archive": "怪綺談1.DAT",
+        "size": 2409,
+        "sha256": "281c169176070f86c28b2930a7aba7b98e2cd597e518e12720859ef0893a6554"
+      },
+      "a1/_ED12.TXT": {
+        "archive": "怪綺談1.DAT",
+        "size": 2164,
+        "sha256": "4ffc4c37a4d4caacf2f27a0beece802fe9b80b7eae138a5deed3102734fd1766"
+      },
+      "a1/_ED13.TXT": {
+        "archive": "怪綺談1.DAT",
+        "size": 2196,
+        "sha256": "40a3f1fb18cabd7c7edf731559a70af4e7747a7e1c6b4a511d50cf92e4ff8c85"
+      },
+      "a1/_ED20.TXT": {
+        "archive": "怪綺談1.DAT",
+        "size": 774,
+        "sha256": "ae2299eefe2b657f2c12a3dbcf53dfe23457cbf42c37af443020d515afb06984"
+      },
+      "a1/_ED21.TXT": {
+        "archive": "怪綺談1.DAT",
+        "size": 785,
+        "sha256": "9c46e79e7fcb62ef988b6029ad1ac61ca711ef83a4f0af78a24d66262836288c"
+      },
+      "a1/_ED22.TXT": {
+        "archive": "怪綺談1.DAT",
+        "size": 894,
+        "sha256": "9e97835c09d2661f6b56621b3f46da9ce51a2e7efc89f47e8d6abbbeb065e5ca"
+      },
+      "a1/_ED23.TXT": {
+        "archive": "怪綺談1.DAT",
+        "size": 753,
+        "sha256": "1e320be38eb6f842f9ce0ed329253b59840f249c231b1ecafa425eef5157e9d9"
+      },
+      "a1/_UDE.TXT": {
+        "archive": "怪綺談1.DAT",
+        "size": 1050,
+        "sha256": "11b9eee294d5533e9f0fc52e386801647317b929cad3464a1c9a6d273cb14073"
+      },
+      "a2/BB0.BB": {
+        "archive": "怪綺談2.DAT",
+        "size": 2048,
+        "sha256": "aa3960318a4f6131d1259c3edb6dc6b2ec9ee7f6ff12b787031334e186ec67d3"
+      },
+      "a2/BB0.CDG": {
+        "archive": "怪綺談2.DAT",
+        "size": 53008,
+        "sha256": "8076ede4e14ac6f4934f45987ea8b0b82f773edada47e4a6720c46eabf88f048"
+      },
+      "a2/BB1.BB": {
+        "archive": "怪綺談2.DAT",
+        "size": 2048,
+        "sha256": "589f1b12e93ebf43808cfc1b3d9270ab3a92cba275048dd9cd288e2c09f9b751"
+      },
+      "a2/BB1.CDG": {
+        "archive": "怪綺談2.DAT",
+        "size": 41232,
+        "sha256": "72154a56a9656ac41fa17955c4a2acffae00e5897d83f20bc617d3b4dee281e8"
+      },
+      "a2/BB2.BB": {
+        "archive": "怪綺談2.DAT",
+        "size": 2048,
+        "sha256": "de2a59a04ff1b6d5170ad207c55c4a86e6b67b5aaa69580b47c4457809497e54"
+      },
+      "a2/BB2.CDG": {
+        "archive": "怪綺談2.DAT",
+        "size": 43536,
+        "sha256": "6a24795dbfaa640bca6a318d9be06accd882a71b93e026a452344be87e803af4"
+      },
+      "a2/BB3.BB": {
+        "archive": "怪綺談2.DAT",
+        "size": 2048,
+        "sha256": "aa3960318a4f6131d1259c3edb6dc6b2ec9ee7f6ff12b787031334e186ec67d3"
+      },
+      "a2/BB3.CDG": {
+        "archive": "怪綺談2.DAT",
+        "size": 47120,
+        "sha256": "d61924f39024a52c524814bfd125f81a6e9c534cdeb16e3bf681f006e5ee51fb"
+      },
+      "a2/BOMB0.BFT": {
+        "archive": "怪綺談2.DAT",
+        "size": 2128,
+        "sha256": "be9b825aa04ab2b85049d786e66174fcc65f87e62fe12fec2200ca651212150d"
+      },
+      "a2/BOMB1.BFT": {
+        "archive": "怪綺談2.DAT",
+        "size": 2128,
+        "sha256": "0b0356b47b646ea055d701502185383f8460eb572e59ac64cc05369247a73b42"
+      },
+      "a2/BOMB3.BFT": {
+        "archive": "怪綺談2.DAT",
+        "size": 2128,
+        "sha256": "b169ff810dd33f06dcab917a90e6677a8f3a872807bf5aee68b852ee40455eb6"
+      },
+      "a2/BSS0.CD2": {
+        "archive": "怪綺談2.DAT",
+        "size": 40976,
+        "sha256": "6890c833f80918f9b864b3541da0b71795a76f3ff369f358c07e28d0f32e62da"
+      },
+      "a2/BSS1.CD2": {
+        "archive": "怪綺談2.DAT",
+        "size": 40976,
+        "sha256": "3f21fc4a8d2950f1302b56989535b16a570f52fb47157d96d9418a7ca89d1af2"
+      },
+      "a2/BSS2.CD2": {
+        "archive": "怪綺談2.DAT",
+        "size": 30736,
+        "sha256": "bfdcce9e37f042001c9dec7f9118120b58514c8047431d9c73236fecd82d0167"
+      },
+      "a2/BSS3.CD2": {
+        "archive": "怪綺談2.DAT",
+        "size": 61456,
+        "sha256": "195bd74f66049774abc63e117ffbc8c4a7c16d892cdbc1257e4411ea3a669774"
+      },
+      "a2/BSS4.CD2": {
+        "archive": "怪綺談2.DAT",
+        "size": 61456,
+        "sha256": "519b19a309b74fed36587833f1a27ca42a7482e67f8691b0c4402870ef46b2d3"
+      },
+      "a2/BSS5.CD2": {
+        "archive": "怪綺談2.DAT",
+        "size": 61456,
+        "sha256": "519b19a309b74fed36587833f1a27ca42a7482e67f8691b0c4402870ef46b2d3"
+      },
+      "a2/BSS6.CD2": {
+        "archive": "怪綺談2.DAT",
+        "size": 40976,
+        "sha256": "595647a5c1a9318b041d6a66e0cf3aeac258de4d7971a98417e06c80cfae7f34"
+      },
+      "a2/DEMO0.REC": {
+        "archive": "怪綺談2.DAT",
+        "size": 10000,
+        "sha256": "9df353322655dec818449d1960d31ade380564d453d894a441ba0a4d91cc15b1"
+      },
+      "a2/DEMO1.REC": {
+        "archive": "怪綺談2.DAT",
+        "size": 10000,
+        "sha256": "9259388bf7efdb8887392ed77bf9af548e65694c4bb751328cc942edf429deea"
+      },
+      "a2/DEMO2.REC": {
+        "archive": "怪綺談2.DAT",
+        "size": 10000,
+        "sha256": "dcd38d303d31444d8aaffa967531b55f511b08a706d2ca3b08626daf0fc3d42d"
+      },
+      "a2/DEMO3.REC": {
+        "archive": "怪綺談2.DAT",
+        "size": 10000,
+        "sha256": "2eb257ea0226ea2ba6a5b797374621d1ce8a1c096a11340cbb832a0c7b491451"
+      },
+      "a2/DEMO4.REC": {
+        "archive": "怪綺談2.DAT",
+        "size": 40000,
+        "sha256": "6ac78318757d3e19c66f049c1679b8551d5731351fb9c8095e346a284a9bf7ff"
+      },
+      "a2/DEMO5.REC": {
+        "archive": "怪綺談2.DAT",
+        "size": 40000,
+        "sha256": "b21b749896118852f336b2059cee8bf3e767be3471d3d00ba8e548b12e3570cd"
+      },
+      "a2/EYE.CDG": {
+        "archive": "怪綺談2.DAT",
+        "size": 18736,
+        "sha256": "e1173d07264218656bda4849d68ebc5465059abcb8f080cbe7018f5ab3b75533"
+      },
+      "a2/EYE.RGB": {
+        "archive": "怪綺談2.DAT",
+        "size": 48,
+        "sha256": "296b5fc179ebeb567164dc9a99647bc74493147e5918fd33712bb38ff88b46f4"
+      },
+      "a2/KAO0.CD2": {
+        "archive": "怪綺談2.DAT",
+        "size": 51216,
+        "sha256": "2a6e5213bd99287bae63090b7803d7dc15d0739ff129d360f483840ba80c1862"
+      },
+      "a2/KAO1.CD2": {
+        "archive": "怪綺談2.DAT",
+        "size": 51216,
+        "sha256": "202abb3c0afd05f6344f947ffbb300000f899ceaa214dc7aff335cf6a93577fb"
+      },
+      "a2/KAO2.CD2": {
+        "archive": "怪綺談2.DAT",
+        "size": 51216,
+        "sha256": "7b91581206d8f9c1e0f5581a5cc7981c1c7561b55316e3d20c37b77b19b89cc7"
+      },
+      "a2/KAO3.CD2": {
+        "archive": "怪綺談2.DAT",
+        "size": 40976,
+        "sha256": "eb3d85789f02ac574421858cc42081fe20ed1c98976dd66e9f1f724eabd79b1b"
+      },
+      "a2/LS00.BB": {
+        "archive": "怪綺談2.DAT",
+        "size": 2048,
+        "sha256": "77aa0211d7feb32fed6d5cca9a1c98342b68cbe92e22c5c2076cfd9a0b6e7eec"
+      },
+      "a2/MARI.BFT": {
+        "archive": "怪綺談2.DAT",
+        "size": 2384,
+        "sha256": "05d44f3aa9d32c8ca51358dc75415faf7a2e2589c9e33bc5d891fe949e98a193"
+      },
+      "a2/MARI16.BFT": {
+        "archive": "怪綺談2.DAT",
+        "size": 2129,
+        "sha256": "df1bc20b0c52d75cf9b6571c7b0807fa7f94437c7fcab33faef7b2b576f94077"
+      },
+      "a2/MIKO.EFC": {
+        "archive": "怪綺談2.DAT",
+        "size": 1046,
+        "sha256": "a84a089bfc47ec2fe8702b181e6bffcf70cca7db5a41a7d5039e05c2e75b2e6a"
+      },
+      "a2/MIKO.EFS": {
+        "archive": "怪綺談2.DAT",
+        "size": 8284,
+        "sha256": "12045fed57d7c5a07da0047ae13c6607cbc78155cfbf5baa719fc310131de607"
+      },
+      "a2/MIKO16.BFT": {
+        "archive": "怪綺談2.DAT",
+        "size": 18384,
+        "sha256": "2189ec034ef9aac0d99e80d8037e2e529551c7a90ce7088e36ce4b269d023e02"
+      },
+      "a2/MIKO32.BFT": {
+        "archive": "怪綺談2.DAT",
+        "size": 8272,
+        "sha256": "e9b8952da9df40c95ed5ee6c7bb785170144221fbff92481fbecbe79fc040a0c"
+      },
+      "a2/MIKOD.BFT": {
+        "archive": "怪綺談2.DAT",
+        "size": 1232,
+        "sha256": "9c2dd3a4d9dbe478b7e9c8edae771cf507ce738873c2d0398187b3c559e5da92"
+      },
+      "a2/MIMA.BFT": {
+        "archive": "怪綺談2.DAT",
+        "size": 2384,
+        "sha256": "ab707be8f5c63f2e02fc6b9ebcdb329ad6e1ccda95096ccff0d52f691eea4694"
+      },
+      "a2/MIMA16.BFT": {
+        "archive": "怪綺談2.DAT",
+        "size": 2128,
+        "sha256": "287436d9c1e3e6e9f3ae4c2a408108948dec880d4bce0a4f5dad2da67b42d7a1"
+      },
+      "a2/REIMU.BFT": {
+        "archive": "怪綺談2.DAT",
+        "size": 2384,
+        "sha256": "40064d9801e2be9fb8997d2df55dc8b85c46a38c5a6d8198d98c48221161589f"
+      },
+      "a2/REIMU16.BFT": {
+        "archive": "怪綺談2.DAT",
+        "size": 2128,
+        "sha256": "cf7a7d86dd577fd6c5c57e38905438f262695aba519409090196228f439e259f"
+      },
+      "a2/ST00.BB": {
+        "archive": "怪綺談2.DAT",
+        "size": 2048,
+        "sha256": "4b2f45a9589baa218cbd5333134b0f15d46d026f4d9b3f72a733c8cc70759ac4"
+      },
+      "a2/ST00.BB1": {
+        "archive": "怪綺談2.DAT",
+        "size": 24656,
+        "sha256": "b4d71636244fcc5b71db9001273c6098416361deb8c30818c19b7b9a8983a9a2"
+      },
+      "a2/ST00.BFT": {
+        "archive": "怪綺談2.DAT",
+        "size": 14416,
+        "sha256": "36dd22949a3730fe2341db293e8b04a4129ba0e81d90e2f4fcdb739b24688b53"
+      },
+      "a2/ST00.BMT": {
+        "archive": "怪綺談2.DAT",
+        "size": 16464,
+        "sha256": "3255d44e54ddc62c5ed9612308bd7d6d7c21f08f75ed57585fc0febbd9481201"
+      },
+      "a2/ST00.M": {
+        "archive": "怪綺談2.DAT",
+        "size": 5672,
+        "sha256": "76d007479480737ad6deee51cac786c10eacd776c280c446c13ab215878e76f0"
+      },
+      "a2/ST00.M2": {
+        "archive": "怪綺談2.DAT",
+        "size": 8030,
+        "sha256": "7e0e398a72a5c95beb964de8861f03326498369f9e435dc98bd68c3b4e523b97"
+      },
+      "a2/ST00.MAP": {
+        "archive": "怪綺談2.DAT",
+        "size": 5128,
+        "sha256": "e3d643efe6ac850cace85fdae1eee0e2b74dc5dd4d572ba187559e79ab11b9b9"
+      },
+      "a2/ST00.MPN": {
+        "archive": "怪綺談2.DAT",
+        "size": 12214,
+        "sha256": "2d007f60739f47980ca7fe75e9b9222d60d2468b74a87c314c2a89734bd79859"
+      },
+      "a2/ST00.STD": {
+        "archive": "怪綺談2.DAT",
+        "size": 3909,
+        "sha256": "c81a705bd4b54c92fbf2c1dccf2652b90d7383364422fd81a0fe64c5397d3729"
+      },
+      "a2/ST00B.M": {
+        "archive": "怪綺談2.DAT",
+        "size": 3354,
+        "sha256": "27d9880b232d6dfea88be232fe5718282fafa64182308d384bede2a7031241e7"
+      },
+      "a2/ST00B.M2": {
+        "archive": "怪綺談2.DAT",
+        "size": 4359,
+        "sha256": "6896f49bb1badba29235d458efc415768261554fd255bc561077cbf1bf4aabb6"
+      },
+      "a2/ST00BK.CDG": {
+        "archive": "怪綺談2.DAT",
+        "size": 30736,
+        "sha256": "7cea702cc9181d101d7a1d21d227b35a071ab051c68ce305908303c11ccdef00"
+      },
+      "a2/ST01.BB": {
+        "archive": "怪綺談2.DAT",
+        "size": 2048,
+        "sha256": "5c1de0936beceea515d828c6cdac41c5ed07855042d71e517c27e9fcbc334781"
+      },
+      "a2/ST01.BB1": {
+        "archive": "怪綺談2.DAT",
+        "size": 24656,
+        "sha256": "b593e2fcf1b894362c917501b4cf79d0e34be845e1e3dfdcb1237a8e8fcce06f"
+      },
+      "a2/ST01.BFT": {
+        "archive": "怪綺談2.DAT",
+        "size": 11344,
+        "sha256": "0e38e72e68acad2cde2e323af5d981eb3b5df0ce42807d0f88c49d2558656954"
+      },
+      "a2/ST01.BMT": {
+        "archive": "怪綺談2.DAT",
+        "size": 16464,
+        "sha256": "09bea96c034fe2df58433d9eb046f603a4143ae0da12a31838c03053d757b426"
+      },
+      "a2/ST01.M": {
+        "archive": "怪綺談2.DAT",
+        "size": 2537,
+        "sha256": "3bb003de880a29b0cdfe63274edff510714baf5c624206b62e3b6d9ea205e9e7"
+      },
+      "a2/ST01.M2": {
+        "archive": "怪綺談2.DAT",
+        "size": 3238,
+        "sha256": "beddc9cc4016de4fae0c1c0c913396bedadba00ddbbb7f0d56cf911fc8be715f"
+      },
+      "a2/ST01.MAP": {
+        "archive": "怪綺談2.DAT",
+        "size": 5128,
+        "sha256": "c590979c287ba2adcdd18ab252ec3975549dd8e20b179341b63f467914bc3b81"
+      },
+      "a2/ST01.MPN": {
+        "archive": "怪綺談2.DAT",
+        "size": 12214,
+        "sha256": "bcb3eec4445f344e870a3107060977871dd88b177de1b238a40ea8b7a9006193"
+      },
+      "a2/ST01.STD": {
+        "archive": "怪綺談2.DAT",
+        "size": 4386,
+        "sha256": "3748a9abeca1c984563b524af5cd61070c6cc587fe19d485272d44f193783372"
+      },
+      "a2/ST01B.M": {
+        "archive": "怪綺談2.DAT",
+        "size": 2884,
+        "sha256": "cc5c727cc90de82dd99613e8145a856c8bc5079b37d48da1e2da8bce0fa86ed9"
+      },
+      "a2/ST01B.M2": {
+        "archive": "怪綺談2.DAT",
+        "size": 3610,
+        "sha256": "45f1e66f43ae0689a0dbfe88d927a76e39ed258aaeff66b8ad68d2478b3cd3b9"
+      },
+      "a2/ST01BK.CDG": {
+        "archive": "怪綺談2.DAT",
+        "size": 36880,
+        "sha256": "02e5d3f1eb174d283a41ad85734fe7dc3a32c5269488bd3751bb9f82e173277d"
+      },
+      "a2/ST02.BB": {
+        "archive": "怪綺談2.DAT",
+        "size": 2048,
+        "sha256": "78d76561011d250a94e3b83610d66c4c281d2b9f139f5ad3196e2de2483665a5"
+      },
+      "a2/ST02.BB1": {
+        "archive": "怪綺談2.DAT",
+        "size": 20560,
+        "sha256": "40a307a0184ec01c23c4adc4dd2c7db06623d4aa8414824239b2cab7f42f83ad"
+      },
+      "a2/ST02.BB2": {
+        "archive": "怪綺談2.DAT",
+        "size": 3152,
+        "sha256": "d34a3ed67ac661e0e420dc97d08e458469e165ac6c37c4c1a63e98c31b530bc0"
+      },
+      "a2/ST02.BB3": {
+        "archive": "怪綺談2.DAT",
+        "size": 3152,
+        "sha256": "1e54503e69c9fe3ce7d19c806b6a09ce8cae9a64f110c7f3cefb739b8aa47638"
+      },
+      "a2/ST02.BFT": {
+        "archive": "怪綺談2.DAT",
+        "size": 14416,
+        "sha256": "5d811a8219543477a8672bacd45f1ffb42394d4077b49fef001dd49ea14de70b"
+      },
+      "a2/ST02.BMT": {
+        "archive": "怪綺談2.DAT",
+        "size": 24656,
+        "sha256": "3c3249388722d7ddc21cf26d6ebf8f7ce5fd3646f0d30be593b3940d4abc9d50"
+      },
+      "a2/ST02.M": {
+        "archive": "怪綺談2.DAT",
+        "size": 4142,
+        "sha256": "696d8fbe94008b4fcf81109e1681fc3032d59a7ac379461f032808acf8e7401b"
+      },
+      "a2/ST02.M2": {
+        "archive": "怪綺談2.DAT",
+        "size": 5485,
+        "sha256": "caf1a6f54faccfc21176bfc40892d163ea71e089abae533b62c9a2887ae7cfee"
+      },
+      "a2/ST02.MAP": {
+        "archive": "怪綺談2.DAT",
+        "size": 7688,
+        "sha256": "9f3c6d552eb1851135ea6300c515afce876bb1b2f94f80ab4ffd550871263381"
+      },
+      "a2/ST02.MPN": {
+        "archive": "怪綺談2.DAT",
+        "size": 10806,
+        "sha256": "dffa71bbac74e56e6342f726a0de3c58725342e1161815ed0dec7f0526855252"
+      },
+      "a2/ST02.STD": {
+        "archive": "怪綺談2.DAT",
+        "size": 3252,
+        "sha256": "9db5e3ca9770b6caaab998083ece7fa4d44438b6cb21d27cc246961e90be26d5"
+      },
+      "a2/ST02B.M": {
+        "archive": "怪綺談2.DAT",
+        "size": 2548,
+        "sha256": "97f9258093be444f2eae5268ccffb885bda09c9d1cf563fac68291aa858bcc69"
+      },
+      "a2/ST02B.M2": {
+        "archive": "怪綺談2.DAT",
+        "size": 3066,
+        "sha256": "6fb63bc74bbc30442b8114e18610c77e6ea6f2cd18b78b675130117843a665cf"
+      },
+      "a2/ST02BK.CDG": {
+        "archive": "怪綺談2.DAT",
+        "size": 31312,
+        "sha256": "6121d9167364b18afdd9b7054ef0235e2f2f2949ba98afc67a276d2f1b9793e4"
+      },
+      "a2/ST03.BB": {
+        "archive": "怪綺談2.DAT",
+        "size": 2048,
+        "sha256": "14c9daca8808bfc0ae3f05687316274e4f98d330ce53b6f4c1a0450576d9ea91"
+      },
+      "a2/ST03.BB1": {
+        "archive": "怪綺談2.DAT",
+        "size": 32848,
+        "sha256": "fd16faf88480dd73abd14a8f0db3edd2e25ee8828f1e175ef5ea8037db545db7"
+      },
+      "a2/ST03.BB2": {
+        "archive": "怪綺談2.DAT",
+        "size": 32848,
+        "sha256": "5840255ad08a2accb8aa6e18e6ebb0dab6f62fddcb1536a78dd608cc567ab609"
+      },
+      "a2/ST03.BB3": {
+        "archive": "怪綺談2.DAT",
+        "size": 8272,
+        "sha256": "8fda761d0bbd683e35e6350b39f4ac3c4e0f56c090e18c18de034c53e69a7858"
+      },
+      "a2/ST03.BFT": {
+        "archive": "怪綺談2.DAT",
+        "size": 14416,
+        "sha256": "18f766dcf61124d92bdd844d8ef5b3345d23b734e9271040a8964edd335cbfd5"
+      },
+      "a2/ST03.BMT": {
+        "archive": "怪綺談2.DAT",
+        "size": 16464,
+        "sha256": "aec229c2282efc0592851c829b0762b95f3d2b9b4b9780804431d2bada25e49c"
+      },
+      "a2/ST03.M": {
+        "archive": "怪綺談2.DAT",
+        "size": 3854,
+        "sha256": "a02cf0b0494467937bf5fc00e169c3280c56deea09f933082fc9b74db9321fa9"
+      },
+      "a2/ST03.M2": {
+        "archive": "怪綺談2.DAT",
+        "size": 5119,
+        "sha256": "2dd85daf9227f9ebaa1f2e3573ed1e36371826e38df352cead94ee5c291f0771"
+      },
+      "a2/ST03.MAP": {
+        "archive": "怪綺談2.DAT",
+        "size": 4488,
+        "sha256": "26151a1f3eaf0a85e7ad56c49aa0f409e4dfc657877d9e3c52e21b52de8fa6c1"
+      },
+      "a2/ST03.MPN": {
+        "archive": "怪綺談2.DAT",
+        "size": 12342,
+        "sha256": "a71b4223257a8c2072c8a19e2236a3526d4bfe009d966e8a2b9a120689218f2a"
+      },
+      "a2/ST03.STD": {
+        "archive": "怪綺談2.DAT",
+        "size": 5881,
+        "sha256": "8baec960a37cd284aed510b56447f82d19fa1240a04928dbb0e0f25c6d7111b9"
+      },
+      "a2/ST03B.M": {
+        "archive": "怪綺談2.DAT",
+        "size": 2310,
+        "sha256": "9ef6d14ba6d5322feac47e0fff8be9a28f92376f5cb769ff06b99559820f99b7"
+      },
+      "a2/ST03B.M2": {
+        "archive": "怪綺談2.DAT",
+        "size": 3095,
+        "sha256": "410b3fbd0f1f0769c90d1ef013543836889abb9fa2fd230e1737bc94f3498aa3"
+      },
+      "a2/ST03BK.CDG": {
+        "archive": "怪綺談2.DAT",
+        "size": 32784,
+        "sha256": "4d382b965d3c527929fb0bb135471555454d6adc83cdc20bc29ed907d871f186"
+      },
+      "a2/ST03C.M": {
+        "archive": "怪綺談2.DAT",
+        "size": 2234,
+        "sha256": "13ad3067169b8c9e75d4a9d617c528e378cecea980e5905787f785d5af372ef4"
+      },
+      "a2/ST03C.M2": {
+        "archive": "怪綺談2.DAT",
+        "size": 2656,
+        "sha256": "d9f0e27290868e6cf2ec7feb754ea3c39b9e6219c9a5c45a9723d910eca88c93"
+      },
+      "a2/ST03D.M": {
+        "archive": "怪綺談2.DAT",
+        "size": 2497,
+        "sha256": "3c75cfd4566c28bed3af161ab4e5853108af632b77e2eddda2c0c5896a5d64d1"
+      },
+      "a2/ST03D.M2": {
+        "archive": "怪綺談2.DAT",
+        "size": 3111,
+        "sha256": "5c92a3fa1b46c846d13bfc330962319cd063ce33515e37e0568f68b289041170"
+      },
+      "a2/ST04.BB": {
+        "archive": "怪綺談2.DAT",
+        "size": 2048,
+        "sha256": "118e03f7d2153086a1f0bc3372f59f3ca28720fb3a196d73c36c79b42a055b2d"
+      },
+      "a2/ST04.BB1": {
+        "archive": "怪綺談2.DAT",
+        "size": 26704,
+        "sha256": "26151f3a26ef2c82f0a4fee26dcc683c91ed62675051798623f3a3b19f7e82bc"
+      },
+      "a2/ST04.BB2": {
+        "archive": "怪綺談2.DAT",
+        "size": 18512,
+        "sha256": "e2517d3279987da3b121bff1e420ba416d57754eb41e1a300c4b4aea37d0d5d0"
+      },
+      "a2/ST04.BFT": {
+        "archive": "怪綺談2.DAT",
+        "size": 16464,
+        "sha256": "b0a11f7602ed8cc7d7ec88fdc18496138d0009a4371cdd38b1a6654c4cb6991e"
+      },
+      "a2/ST04.BMT": {
+        "archive": "怪綺談2.DAT",
+        "size": 16464,
+        "sha256": "cc63de1b6032e4ac16d723c82eeac8a2ad2a161dc21d314642e7495798a17e7a"
+      },
+      "a2/ST04.M": {
+        "archive": "怪綺談2.DAT",
+        "size": 4017,
+        "sha256": "b9bb6c4d885143d5b10a2d8089a30c013e444e4954b9d60c6b26506587bc7aed"
+      },
+      "a2/ST04.M2": {
+        "archive": "怪綺談2.DAT",
+        "size": 5571,
+        "sha256": "25088af6900cf1e1c72c7240fefe0247eba0fa96c0b276a07cb894045f76e265"
+      },
+      "a2/ST04.MAP": {
+        "archive": "怪綺談2.DAT",
+        "size": 4488,
+        "sha256": "04b4a059a193b237c7ab9f694fe56ec9946ae11558875a8fc1fa7a11be2f6872"
+      },
+      "a2/ST04.MPN": {
+        "archive": "怪綺談2.DAT",
+        "size": 12854,
+        "sha256": "ada5da7baa2024ab3ce9b79ca7a8d5036858c4debd0d0f6f4812e2abd5dc296b"
+      },
+      "a2/ST04.STD": {
+        "archive": "怪綺談2.DAT",
+        "size": 4547,
+        "sha256": "99491d7832cb8a180267fc8576857cb613a22ff672345b1b0e4ccb7c21379dd3"
+      },
+      "a2/ST04B.M": {
+        "archive": "怪綺談2.DAT",
+        "size": 3480,
+        "sha256": "966deee81de81c017171f5a4cf9fe59f0f588254eb9219a05081efeaeebd08be"
+      },
+      "a2/ST04B.M2": {
+        "archive": "怪綺談2.DAT",
+        "size": 4825,
+        "sha256": "cbe7a57e730bd76a32043d12c683904d417ca3cab7922c8a2b91bb73e4b1aecf"
+      },
+      "a2/ST04BK.CDG": {
+        "archive": "怪綺談2.DAT",
+        "size": 36880,
+        "sha256": "154b1ac1eb643c7d6432cabdaffa74cfe0f4706fbd0bf9b3a46ba732133347a5"
+      },
+      "a2/ST05.BB": {
+        "archive": "怪綺談2.DAT",
+        "size": 2048,
+        "sha256": "eadbb79bf703d944342dc0d751811bede3de72122dbe119b83e65873a8e1c21d"
+      },
+      "a2/ST05.BB1": {
+        "archive": "怪綺談2.DAT",
+        "size": 8272,
+        "sha256": "7adff7cbbcbac7ad1ed68f65674019d9ccc496fdb1b40c8f881e7eddb31f3aa3"
+      },
+      "a2/ST05.BB2": {
+        "archive": "怪綺談2.DAT",
+        "size": 24656,
+        "sha256": "a7ac12bf2325ab15d7245a3c5280e6124049403b43b7df367f435b0308931cb6"
+      },
+      "a2/ST05.BB3": {
+        "archive": "怪綺談2.DAT",
+        "size": 24656,
+        "sha256": "1c2d5e4bb1c0c73a203e3a31277f3161ab39654b4a33faefb8312a01781387ac"
+      },
+      "a2/ST05.BB4": {
+        "archive": "怪綺談2.DAT",
+        "size": 4176,
+        "sha256": "ee1562bf5f74b673940792a0f754387a5d752e2d945ebcbcc04347b33735ac6c"
+      },
+      "a2/ST05.M": {
+        "archive": "怪綺談2.DAT",
+        "size": 1056,
+        "sha256": "704263e358bb30ee844a8be7faed4bf0a97bf6210737539d5aa1498ffb987f43"
+      },
+      "a2/ST05.M2": {
+        "archive": "怪綺談2.DAT",
+        "size": 1340,
+        "sha256": "9a925d1e48e6135f0cf8bcc75cbbab57d9e0434c41b603b6ba32a3da1d860c97"
+      },
+      "a2/ST05.MAP": {
+        "archive": "怪綺談2.DAT",
+        "size": 4488,
+        "sha256": "04b4a059a193b237c7ab9f694fe56ec9946ae11558875a8fc1fa7a11be2f6872"
+      },
+      "a2/ST05.STD": {
+        "archive": "怪綺談2.DAT",
+        "size": 1250,
+        "sha256": "c2abde1ccceb53956bd8036733894aae79efce36f4cbd7c8629d853911f633b0"
+      },
+      "a2/ST05B.M": {
+        "archive": "怪綺談2.DAT",
+        "size": 3306,
+        "sha256": "f5a5a9a7a493ba0ae7e589b8d177d6fe8389c2f02863a82bc721ced171c98eb7"
+      },
+      "a2/ST05B.M2": {
+        "archive": "怪綺談2.DAT",
+        "size": 4238,
+        "sha256": "d85f593668fba3a19313a807d4a98c77812c5d5132723ae5954313ea617c5c68"
+      },
+      "a2/ST05BK.CDG": {
+        "archive": "怪綺談2.DAT",
+        "size": 36880,
+        "sha256": "4e3ddb08cf7003a4840e60ed647d3efdf4b4498193b5b19848a0ff15a657fa5e"
+      },
+      "a2/ST05BK2.CDG": {
+        "archive": "怪綺談2.DAT",
+        "size": 24592,
+        "sha256": "0daa76d085535b6a7a453f13101d1e857dcb75969cc74f31bc162eae524689ad"
+      },
+      "a2/ST06.BB1": {
+        "archive": "怪綺談2.DAT",
+        "size": 32848,
+        "sha256": "f876bb51429cdf52ed0f4aa257615a0cc2bb0a25f201dc4fb999d0d7433e3b92"
+      },
+      "a2/ST06.BB2": {
+        "archive": "怪綺談2.DAT",
+        "size": 16464,
+        "sha256": "53f2fd51f8beae89c2d9615b4e4200ba273e7dcd253826b87040abb754cb1f06"
+      },
+      "a2/ST06.BFT": {
+        "archive": "怪綺談2.DAT",
+        "size": 20560,
+        "sha256": "28a8adaaf9416da0dc104e28aaeb2efc21da79fe901c4cac19aa9035161d292b"
+      },
+      "a2/ST06.BMT": {
+        "archive": "怪綺談2.DAT",
+        "size": 8272,
+        "sha256": "f7cc98cc782eb5e4d270d0e597036778dd4528ca7dfc3098f796f470b7b19fba"
+      },
+      "a2/ST06.M": {
+        "archive": "怪綺談2.DAT",
+        "size": 4100,
+        "sha256": "72ce6a4eb7397126fefa063b9457de61899fa153c79a9761fa01d53438f974fa"
+      },
+      "a2/ST06.M2": {
+        "archive": "怪綺談2.DAT",
+        "size": 5985,
+        "sha256": "21b6dafa63605955f4192afe811434b2b04d72b63fcdc64b777dbedcf534c0b8"
+      },
+      "a2/ST06.MAP": {
+        "archive": "怪綺談2.DAT",
+        "size": 7688,
+        "sha256": "a287d0e56b02aaf41e72f1cb9268806a904feb94e7ca235ba73d7220a25cb498"
+      },
+      "a2/ST06.MPN": {
+        "archive": "怪綺談2.DAT",
+        "size": 11830,
+        "sha256": "d8c7468efb6cb0b83dabdf9fddf99462fdbcfb43031475399737650d5f51272b"
+      },
+      "a2/ST06.STD": {
+        "archive": "怪綺談2.DAT",
+        "size": 4263,
+        "sha256": "c37026e2001f4df58b51b7f5512d6b580834225d56781c172d00b7a4d67d1225"
+      },
+      "a2/ST06B.M": {
+        "archive": "怪綺談2.DAT",
+        "size": 2912,
+        "sha256": "4f5f33f750128f1233bcac2dd2763471d60a15f8a762d262dd0a4fb50e5a2b4e"
+      },
+      "a2/ST06B.M2": {
+        "archive": "怪綺談2.DAT",
+        "size": 3898,
+        "sha256": "59a4025582c7fd0573cc101af8aecfb1aa575e64e936af3b22b6c15416db6d00"
+      },
+      "a2/ST06_16.BFT": {
+        "archive": "怪綺談2.DAT",
+        "size": 18384,
+        "sha256": "e8b1a49bf61d7a22cfa261729d150634da8cb3808b67f769e854f46afedf6fc8"
+      },
+      "a2/TXT1.BB": {
+        "archive": "怪綺談2.DAT",
+        "size": 2048,
+        "sha256": "759cd4842048f866bcc7575e675892f6346b0336e352525a3c81b488cf1c0205"
+      },
+      "a2/TXT2.BB": {
+        "archive": "怪綺談2.DAT",
+        "size": 2048,
+        "sha256": "10fb2e81761b955ba543fbf4c2ec5c9cf02b2f53bd7d3639be3cd74067a416ec"
+      },
+      "a2/YUKA.BFT": {
+        "archive": "怪綺談2.DAT",
+        "size": 2384,
+        "sha256": "94a3d31170bda74c64ac4a60bec21e685f8a02fbb797ea15ed73292243dc3d2b"
+      },
+      "a2/YUKA16.BFT": {
+        "archive": "怪綺談2.DAT",
+        "size": 2129,
+        "sha256": "b8094b97a1b5c16d995f8584448a60cb91ed8f9ae4e86c97b71fa51f3453528d"
+      },
+      "a2/_DM00.TX2": {
+        "archive": "怪綺談2.DAT",
+        "size": 2148,
+        "sha256": "86b259cc043380dab28e6059dc8572f896942184f6b65102e0412f486ef02f5e"
+      },
+      "a2/_DM01.TX2": {
+        "archive": "怪綺談2.DAT",
+        "size": 2061,
+        "sha256": "88b8f1f2525e01f77be3fec9cf39d5b7b7cc695f8d073125b3791fd25070efb7"
+      },
+      "a2/_DM02.TX2": {
+        "archive": "怪綺談2.DAT",
+        "size": 2146,
+        "sha256": "3ab02a2c3e5be48853f3ae69a70e157240f69172ec82b4f0d8bc1c687497859a"
+      },
+      "a2/_DM03.TX2": {
+        "archive": "怪綺談2.DAT",
+        "size": 2510,
+        "sha256": "7c5722b2dd2a9f31397fed126fe444bf73b0cb81dc050b59d05e8edc4cbd07f6"
+      },
+      "a2/_DM04.TX2": {
+        "archive": "怪綺談2.DAT",
+        "size": 4993,
+        "sha256": "d4e0deb9e4acd727eaad1a1a0cc2f340c7e6b9eec3c715dad7f9d8080200be95"
+      },
+      "a2/_DM05.TX2": {
+        "archive": "怪綺談2.DAT",
+        "size": 3970,
+        "sha256": "a8c059596600a149c3bd4f45a8f3e06edb9d6f75e96b94a9c144d671895cb823"
+      },
+      "a2/_DM06.TX2": {
+        "archive": "怪綺談2.DAT",
+        "size": 2414,
+        "sha256": "3489376aa851e880038a09538af936570d1e066c5ba4af8843e90792ad056143"
+      },
+      "a2/_DM08.TX2": {
+        "archive": "怪綺談2.DAT",
+        "size": 1366,
+        "sha256": "9463580f8b4b80c48c0c53f6eafd13599f20152a1a4a2a0f03963474d0fcf416"
+      },
+      "a2/_DM09.TX2": {
+        "archive": "怪綺談2.DAT",
+        "size": 1146,
+        "sha256": "ac0771e392f48aa4cd53c2d2d7e031dc2d1867d8a4a1729dbfbf700cb4d87319"
+      },
+      "a3/ED00.M": {
+        "archive": "MUSIC.DAT",
+        "size": 1043,
+        "sha256": "37b85fdb13ba39caf47b422fa7499330ab8d882a694e9c322e6b695f59b8778e"
+      },
+      "a3/ED00.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 1655,
+        "sha256": "5fac32002a817fa0e5b243ce49c23ba4197cee8446af257d1cac79fb9b6e7f7a"
+      },
+      "a3/ED01.M": {
+        "archive": "MUSIC.DAT",
+        "size": 1079,
+        "sha256": "582434185cb30e0dec09a1081e393ee8e03e7a9aa2b8f035c69f7ff4bfd83fa3"
+      },
+      "a3/ED01.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 1521,
+        "sha256": "9bda1761ea3d82964600670e81fc15ad565870861a748defdf321f211edd8fa1"
+      },
+      "a3/ED02.M": {
+        "archive": "MUSIC.DAT",
+        "size": 1528,
+        "sha256": "232841654d3d6535a826f3aac17158cf480ad743e0a81b7a40b8a9e9a2755d66"
+      },
+      "a3/ED02.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 2628,
+        "sha256": "193e6d62c6f4cfdf0c6359ff97e58ae1e6e4a58bb6247df289c68df5d7aa9ddb"
+      },
+      "a3/EXED.M": {
+        "archive": "MUSIC.DAT",
+        "size": 3011,
+        "sha256": "60384410fd3523044bbe50878e1dc223a5ecf5dc3de350345164301893dde4ea"
+      },
+      "a3/EXED.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 4634,
+        "sha256": "f7ec0fdb7511bc8423cfb4f405256f963d76405d0c6b65ac61a2dcf81cbd6e46"
+      },
+      "a3/G_END1.M": {
+        "archive": "MUSIC.DAT",
+        "size": 717,
+        "sha256": "2e26e2cdc984a690281c746f24b466d2995d6c47724578a84dc798b27850c30a"
+      },
+      "a3/G_END1.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 895,
+        "sha256": "07c705cac24d31c58b1f52f157777947d0a392d3b88796c34dd6c2dd8530cb89"
+      },
+      "a3/G_END2.M": {
+        "archive": "MUSIC.DAT",
+        "size": 1029,
+        "sha256": "c2ad1110b81fa242d575c7ad2c4432b57f30c0212a7fa48f33c79acb772c7d80"
+      },
+      "a3/G_END2.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 1210,
+        "sha256": "5d1a0ea53feec993509ec6a75ed943b29a6751f5d3d5fa68ffa44eb212ba1b78"
+      },
+      "a3/G_NAME.M": {
+        "archive": "MUSIC.DAT",
+        "size": 1575,
+        "sha256": "7398fd6fb04660a726e0430737cbb4d48b05f9a2f6fea0645a617a7b1e59ccf8"
+      },
+      "a3/G_NAME.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 2605,
+        "sha256": "a84b983142d25355733a92d0b41fbdaf992d24f7233ec447e17182a201f41f56"
+      },
+      "a3/G_NG00.M": {
+        "archive": "MUSIC.DAT",
+        "size": 6018,
+        "sha256": "2684f96b4d8720a5d7aa0c064b1d94785f71de481f4b9fab00a053cde2ea0188"
+      },
+      "a3/G_NG00.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 5109,
+        "sha256": "2e4e3f88381f5872b297a83b0f6f13a0657f045ee0149ecab0134d435e4b4bbd"
+      },
+      "a3/G_NG01.M": {
+        "archive": "MUSIC.DAT",
+        "size": 4215,
+        "sha256": "cc06deced8932c14b7a50f759c903ccfe1f1d64db81040b62ed4528e7e096818"
+      },
+      "a3/G_NG01.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 5147,
+        "sha256": "812f6a88aa857aeb0c755b03025058795d4747d0564a3fb2683db30ad6f5efb4"
+      },
+      "a3/G_NG02.M": {
+        "archive": "MUSIC.DAT",
+        "size": 3612,
+        "sha256": "62c9a4d6fbe6c8f85afb442356a164138111965448504e9d8d15a0600ec9787d"
+      },
+      "a3/G_NG02.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 4410,
+        "sha256": "f92321e6a763da102f2af03cf0c69e4c6027d1e1175f5c3943253a33af91626e"
+      },
+      "a3/G_NG03.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2719,
+        "sha256": "ca570dbca2172c2bf455f4563b74ae78176a12a01a2d497ed87f0335c33bf171"
+      },
+      "a3/G_NG03.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 3521,
+        "sha256": "edf354d6c194fbac5f95ddd036f0d2037a1fca858e8199323977951f88ff5628"
+      },
+      "a3/G_NG04.M": {
+        "archive": "MUSIC.DAT",
+        "size": 5573,
+        "sha256": "f07dfdae03d16c07d7c7ce065befcb902aa8cf877a992b1047ccb66e32228972"
+      },
+      "a3/G_NG04.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 7947,
+        "sha256": "2418eab1ca43148aa64342628f689e7fbb7d96b47ffeff323ee3f3ef8a67eff6"
+      },
+      "a3/G_NG05.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2092,
+        "sha256": "f6fbbdc67c12d0c9f82d6213528ee06c5cfde8fe9a1c5a7ff88253ad2520be54"
+      },
+      "a3/G_NG05.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 3441,
+        "sha256": "74c4bc3e6afe01b24c6f360d5634f3ae56bdd6d949e845d43e7ff41cc0590843"
+      },
+      "a3/G_OP.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2840,
+        "sha256": "2d2eb4170154dd1694d2a0add916ad34c69c8586f2f03d4808c0376fbc05b544"
+      },
+      "a3/G_OP.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 3711,
+        "sha256": "09fa2fd5b755ce2e1702df1a0ffc196c4e6955a8a9a40d8a92f8616bdce45b71"
+      },
+      "a3/G_ST00.M": {
+        "archive": "MUSIC.DAT",
+        "size": 3976,
+        "sha256": "6a5d5f5cd75c7ea47f87add1eb87c34ddc23bb96e10191e93eb396752875d7cf"
+      },
+      "a3/G_ST00.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 5150,
+        "sha256": "81cb6a7b813c08affd9c08be554b75cd0d99d062e07143549b9b6152847f01ab"
+      },
+      "a3/G_ST00B.M": {
+        "archive": "MUSIC.DAT",
+        "size": 4500,
+        "sha256": "ea989f03652e83a61da1b1db00071c7abc6b34cbe2db574439098319e51fe0b2"
+      },
+      "a3/G_ST00B.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 4854,
+        "sha256": "d497e49fbd26a169112cdddc50973936ff502f622c31643f94f50623334e3b7f"
+      },
+      "a3/G_ST01.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2627,
+        "sha256": "00a8ffe94bf77e74697d4892c2bba8146d2f5d4e5f663451a2e486553673ab05"
+      },
+      "a3/G_ST01.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 3535,
+        "sha256": "6a51d200d9efe653c8e74041a08d475eece444deab9ebe70a1484ec99d0daa33"
+      },
+      "a3/G_ST01B.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2975,
+        "sha256": "e7957afba2d22e73d68e9241c02cb2ff864f8222bbcc27ccd5c4454508fdfd58"
+      },
+      "a3/G_ST01B.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 4064,
+        "sha256": "3d9c071e1f6169f048a75e8ab74c16026a136f94743e4f74138d50e9ce2762d1"
+      },
+      "a3/G_ST02.M": {
+        "archive": "MUSIC.DAT",
+        "size": 3520,
+        "sha256": "e47225519da53badde97be0d970056f9f093f4eb42ef34d850d958bdfeee8197"
+      },
+      "a3/G_ST02.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 4352,
+        "sha256": "60e0e4e9742db3d97bd02238f2602ad7f671c71077479d71593e69710be8f130"
+      },
+      "a3/G_ST02B.M": {
+        "archive": "MUSIC.DAT",
+        "size": 3323,
+        "sha256": "84d251f4289686682f9586bd89ce9bd10e3c03b38eeb391ec673570edcc41f19"
+      },
+      "a3/G_ST02B.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 4377,
+        "sha256": "8d77e5c41d514ee87f14f82b5da78688a20c7453d09c3ccd38a25500b4f2b616"
+      },
+      "a3/G_ST03.M": {
+        "archive": "MUSIC.DAT",
+        "size": 5642,
+        "sha256": "34f155750970a2a3b405339efa5ec2722b28e67a2ea89aa82c0d161dc4e28866"
+      },
+      "a3/G_ST03.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 7552,
+        "sha256": "ea83e639019f869738fc0e814e282bba52ae38b5d219171f6936ca4fceaea0d3"
+      },
+      "a3/G_ST03B.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2743,
+        "sha256": "91362634abe1d33d8fe3a18d13327b7cef51b04ea18221aa5cc5dc7c105a2cfc"
+      },
+      "a3/G_ST03B.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 3675,
+        "sha256": "3eee37c71991f708dddc0c790e0c1850e57445d0d24beab90e33ad3f16d095e7"
+      },
+      "a3/G_ST03C.M": {
+        "archive": "MUSIC.DAT",
+        "size": 3177,
+        "sha256": "79bbfee8fe2aa7699f556ea50b0c3189e422ecb1e2e1ac6340567a66742e10e4"
+      },
+      "a3/G_ST03C.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 4323,
+        "sha256": "a561de5e6c15921c6f4470992d44ec81fbb036b9a5b2dc082c366a6eef039681"
+      },
+      "a3/G_ST04.M": {
+        "archive": "MUSIC.DAT",
+        "size": 3844,
+        "sha256": "2685a7eb67da74299188acda9524b1cf545b7b02db1a4a51fbf54f909b2e490a"
+      },
+      "a3/G_ST04.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 5218,
+        "sha256": "5591141ef48d7c46f22ce4d2a9fb1abb1778acfceb6b7e30ad903556c7962ed4"
+      },
+      "a3/G_ST04B.M": {
+        "archive": "MUSIC.DAT",
+        "size": 5187,
+        "sha256": "8e4b021b09e2c48e8c68bb24d2df16031666700dbc6076580e994dac5b0cc28a"
+      },
+      "a3/G_ST04B.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 6917,
+        "sha256": "ae0f560937d51b8f16a1178ac68d5555fad102447b0dcd8687bdd344505ab180"
+      },
+      "a3/G_ST05.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2598,
+        "sha256": "47d7efb16859aa84e024b51937c12b6359caa6ef23ba7160ac1ad155f8db7085"
+      },
+      "a3/G_ST05.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 3354,
+        "sha256": "7e049cf5ee425238ed5b571a9b0afc1d3e50d048cbf37bbea20a7bd608ce054a"
+      },
+      "a3/G_ST05B.M": {
+        "archive": "MUSIC.DAT",
+        "size": 5652,
+        "sha256": "3d14c16a33f46ffd40d813ef9a587b4738eb1baa15aacc44077274b8a7d891b1"
+      },
+      "a3/G_ST05B.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 8099,
+        "sha256": "b025833624ae638448ec5da45d9e49a56dad9d3e73d96c24687e40702e185c9a"
+      },
+      "a3/G_ST06.M": {
+        "archive": "MUSIC.DAT",
+        "size": 3630,
+        "sha256": "cb7c9fe5f9a947a25e8117febfffab519f7c607afbae8f47f0f4a2e4ceea7302"
+      },
+      "a3/G_ST06.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 5099,
+        "sha256": "125ea19abf7909096df0ac77538f9424eee6fd5fe59e245dfd08b2897963fa2c"
+      },
+      "a3/G_ST06B.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2834,
+        "sha256": "6d837ce58825fe8289a3d7cc1d164e1066236beb1037485fe28988832a601dd5"
+      },
+      "a3/G_ST06B.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 3601,
+        "sha256": "d4a60728d74842b36e9199b796c1a9f07a8d9977e75f0e0a37a45bf1892a4631"
+      },
+      "a3/G_ST06C.M": {
+        "archive": "MUSIC.DAT",
+        "size": 3729,
+        "sha256": "88dbc3c37cd5fdee4636952f87eae1e0e9eabf40a2bd3e4c0287da0d96f69d08"
+      },
+      "a3/G_ST06C.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 4853,
+        "sha256": "dbc638fed816cb2f38c0dcef470b689ff3061148a72139b9deb93ef42ba56861"
+      },
+      "a3/G_ST10.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2588,
+        "sha256": "447dbd21ce8a8563d11f9443af96107e03f74ce80f36885916b71a8db430b89d"
+      },
+      "a3/G_ST10.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 3419,
+        "sha256": "5833aa3b8fb67bbf249ed9964aa88bc651aa76445a599eea70d91044c04b693f"
+      },
+      "a3/G_STAFF.M": {
+        "archive": "MUSIC.DAT",
+        "size": 3255,
+        "sha256": "30b3da00e227a372078445cc9472ebe1bf4879d05616dff74259fe532646511d"
+      },
+      "a3/G_STAFF.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 4695,
+        "sha256": "edc7513f8fde1cf6f1d56f964781f07cb72d12e67fb581a4511558f723a6b68a"
+      },
+      "a3/H_END.M": {
+        "archive": "MUSIC.DAT",
+        "size": 1212,
+        "sha256": "6c90887c12d632cce23d26826c87fe6e12dc17511a1bfd5c452cea9e0e8ff296"
+      },
+      "a3/H_NG00.M": {
+        "archive": "MUSIC.DAT",
+        "size": 3059,
+        "sha256": "60b82b045385261a41ef7247b2e01bfaf61f12cccf434f600468a90972ad09b4"
+      },
+      "a3/H_NG01.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2552,
+        "sha256": "b532f59a14ec6803b902c6ee639e7c28ff0a5b12736cc6ddd43207bec9675197"
+      },
+      "a3/H_NG02.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2251,
+        "sha256": "7c8bda7fdbb496292c1e1d942e7eb3e8614af7fcb2302b55baf7325954efd063"
+      },
+      "a3/H_OP.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2950,
+        "sha256": "b52919dfb2490ce6d68fb7312248d8d49cb2fc1f5874a60d746bb5ae78399bd9"
+      },
+      "a3/H_ST00.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2331,
+        "sha256": "61cac6a8b307a4b682ce87f2a110eed2f12c143f0a4cb943d0539184f28309d8"
+      },
+      "a3/H_ST00B.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2075,
+        "sha256": "a179c6b159a3feda1aa0e91b4697d37168fc46bbdbcf9ccb86a5255137667c7f"
+      },
+      "a3/H_ST01.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2828,
+        "sha256": "2d08c117025b6e1ac2379095ee707b007a8ecad56c2f96cbc85470761fa1198b"
+      },
+      "a3/H_ST01B.M": {
+        "archive": "MUSIC.DAT",
+        "size": 3085,
+        "sha256": "a171f6408b73d89deedd27c084086b6c7d5b7f10777acf99862d3cc92a8b86e1"
+      },
+      "a3/H_ST02.M": {
+        "archive": "MUSIC.DAT",
+        "size": 1779,
+        "sha256": "6c39a5606b033de590ec8df8bbbd60552078ce131ad59e3e431ec7b5bd4a0a6b"
+      },
+      "a3/H_ST02B.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2115,
+        "sha256": "5e7c4592c68d77fcc91e6dfcaedf6d3f1aadbaa829fc3c59d32247e9194d3ae4"
+      },
+      "a3/H_ST03.M": {
+        "archive": "MUSIC.DAT",
+        "size": 4102,
+        "sha256": "c3d3021ef977da0e19369f5146cb009ecb28fef59dbad64dbf65966383200ac0"
+      },
+      "a3/H_ST03B.M": {
+        "archive": "MUSIC.DAT",
+        "size": 4091,
+        "sha256": "76df1c8d539a1a43eafac992ecdc4a2339a13e354f93c2b39d0fe67042c6b73a"
+      },
+      "a3/H_ST04.M": {
+        "archive": "MUSIC.DAT",
+        "size": 4681,
+        "sha256": "42d4d1a4e06a7d68e5e995c00984437902cb9c344ac1d45b6dfd4e01483f27ea"
+      },
+      "a3/H_ST04B.M": {
+        "archive": "MUSIC.DAT",
+        "size": 3555,
+        "sha256": "4d4160512e71e47475a3efe9084e19e38da09d26ddc89016e857e73e18e93e50"
+      },
+      "a3/H_ST05.M": {
+        "archive": "MUSIC.DAT",
+        "size": 4056,
+        "sha256": "1a744f2f8873e721eacca00b5e063d4ef5e502bcdbbff5f70e52eb77fadeb02a"
+      },
+      "a3/H_ST05B.M": {
+        "archive": "MUSIC.DAT",
+        "size": 3860,
+        "sha256": "4abe83fb1a17b4989c0e6b391ccfda2c9ab44b32250c3970c0d50119924bf08c"
+      },
+      "a3/H_STAFF.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2925,
+        "sha256": "8686b89db2b4de853c086bfdb440282d30f7e7e3c0d76e099b54c2dde9b84d08"
+      },
+      "a3/NAME.M": {
+        "archive": "MUSIC.DAT",
+        "size": 1544,
+        "sha256": "151ee4c4c5031f12246214450e573d1aa24347a2556c235c3e4439845e6dd119"
+      },
+      "a3/NAME.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 2439,
+        "sha256": "f9975584b51fe83c90e407a96426b346559e95f50c40339575c91b559342374f"
+      },
+      "a3/OP.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2950,
+        "sha256": "f17abaa2231230fc09cf858b5ef51d583e1876e6e7160805856659c71f7f83ff"
+      },
+      "a3/OP.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 4901,
+        "sha256": "2d12cca02d136a770d35a0bd06ecf54e70ee5a596c025ab5e1c61189222fa67b"
+      },
+      "a3/R_00.M": {
+        "archive": "MUSIC.DAT",
+        "size": 1484,
+        "sha256": "e6bbb413b1ec7f7386107c6b165227bcb419d8c43101ab59ec8f2da4dd5caf2c"
+      },
+      "a3/R_00.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 2144,
+        "sha256": "578a29744f1f2add0bee8093c40c2906a8b47c11826d55c0a63f75ef17c96161"
+      },
+      "a3/R_01.M": {
+        "archive": "MUSIC.DAT",
+        "size": 1804,
+        "sha256": "6295c6fc14fdff36af2ca2629d74ca474177e372339e504e0981be75a650825b"
+      },
+      "a3/R_01.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 2351,
+        "sha256": "8e04f9323bc2d9238e61ae4791e03c8ee56d7898f6b08c81a893914292690969"
+      },
+      "a3/R_02.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2022,
+        "sha256": "abc15f74ba2efb4fc17f4d4ff61a63b1a5878fb7b1a62383c4d5df3a49eb6e88"
+      },
+      "a3/R_02.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 2372,
+        "sha256": "9f9c7ef05319e5861110c705705968470c0f8f93cc411e89d5a4bc4182b909ba"
+      },
+      "a3/R_03.M": {
+        "archive": "MUSIC.DAT",
+        "size": 1526,
+        "sha256": "9441070c756d47eeb0dcac4251d0f16fce7b1e60ffbb4c5f490b90357658942c"
+      },
+      "a3/R_03.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 2415,
+        "sha256": "0df281ec21a42405f7b1f7e5027e93156636cdac2ab3449abfa937ab09760475"
+      },
+      "a3/R_04.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2710,
+        "sha256": "22f2048105ec8bb8cb91ee28bf33f012d96aaa7630146283bbc4649662cbcfd1"
+      },
+      "a3/R_04.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 3186,
+        "sha256": "7435dc97764b8b542aa4c8a6185b6f4705cf6547908e181332001054a0ed6645"
+      },
+      "a3/R_05.M": {
+        "archive": "MUSIC.DAT",
+        "size": 1977,
+        "sha256": "bb53d987f083f6281e3f14828687cf9dfbc7839633018500e707304473bfa84e"
+      },
+      "a3/R_05.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 3153,
+        "sha256": "3a94de1a9a3e16f6e57f97d0059bbf51cac76560020851c9b620396a1f59864f"
+      },
+      "a3/R_06.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2079,
+        "sha256": "1ed0590a71e6c0af7dfb3bf610f8943abfb80fffe63807a699cd14453e6f925d"
+      },
+      "a3/R_06.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 3099,
+        "sha256": "3255252d9d6700521d1ff4fc314fa8682d2e00cd556a0d5b5cf3fc1f8a1b2ea1"
+      },
+      "a3/R_07.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2692,
+        "sha256": "d8fe8a115b370749419b9e19e09403a9ea3e06663ddf78828b6f290d24097f36"
+      },
+      "a3/R_07.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 4038,
+        "sha256": "05fa23adc007e6b28e538c770b3786e512176f24b1d4c624399c29e77f857a6f"
+      },
+      "a3/R_08.M": {
+        "archive": "MUSIC.DAT",
+        "size": 3035,
+        "sha256": "9a719a06c1652fc49ced9265f207a96c7fc1a19fcc58f279eb290608ca016190"
+      },
+      "a3/R_08.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 4232,
+        "sha256": "80f62fb83ee491ddec44581e81c19acc48c9bad20f0517675a24ef20c9cf744f"
+      },
+      "a3/R_09.M": {
+        "archive": "MUSIC.DAT",
+        "size": 3085,
+        "sha256": "afc068491822566fb5784d79e6ef8d6c654eca4d663daf9f3a3c9dbb801ea218"
+      },
+      "a3/R_09.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 3863,
+        "sha256": "acfe0a83365b6868cc21234bc4dc71492abf0f525d460086c01247e00da03244"
+      },
+      "a3/R_10.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2606,
+        "sha256": "6fa9d8d8ce1da3b3b38b4b506c4209e341409c9d5cafe8ab809d21b43419dd35"
+      },
+      "a3/R_10.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 3414,
+        "sha256": "0c27fd3c4336b66aac1693fdb4aa1cc08ff7e9b1cb619175cf30732d7d60a39d"
+      },
+      "a3/R_11.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2522,
+        "sha256": "28e3e2fd3d8c0a16786f09cd96ab2597264808d6a7e8d204fccfee77e2eaa49e"
+      },
+      "a3/R_11.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 3715,
+        "sha256": "4ffc4f23c52ad79f566d3a41295909206d0c4a9b8209f340511a9340da4122df"
+      },
+      "a3/R_12.M": {
+        "archive": "MUSIC.DAT",
+        "size": 4162,
+        "sha256": "94712071ab5d9518256008a5b650eb7f94891008c5b438bea9074be792fc1b40"
+      },
+      "a3/R_12.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 5748,
+        "sha256": "0954eaaca7b9cf0c56f5a440eff6e8bbb6f24fe701d61144a2c23c717382b2d6"
+      },
+      "a3/R_13.M": {
+        "archive": "MUSIC.DAT",
+        "size": 683,
+        "sha256": "bbecb6ab1af41c0012b7db79c9e06f57b1943b9be231ca5c222754579c4a3f80"
+      },
+      "a3/R_13.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 961,
+        "sha256": "c644a92bd496b477bb156e7152083a0df3e1980aee7fb9d06b925587e07f079d"
+      },
+      "a3/ST00.M": {
+        "archive": "MUSIC.DAT",
+        "size": 5672,
+        "sha256": "76d007479480737ad6deee51cac786c10eacd776c280c446c13ab215878e76f0"
+      },
+      "a3/ST00.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 8030,
+        "sha256": "7e0e398a72a5c95beb964de8861f03326498369f9e435dc98bd68c3b4e523b97"
+      },
+      "a3/ST00B.M": {
+        "archive": "MUSIC.DAT",
+        "size": 3354,
+        "sha256": "27d9880b232d6dfea88be232fe5718282fafa64182308d384bede2a7031241e7"
+      },
+      "a3/ST00B.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 4359,
+        "sha256": "6896f49bb1badba29235d458efc415768261554fd255bc561077cbf1bf4aabb6"
+      },
+      "a3/ST01.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2537,
+        "sha256": "3bb003de880a29b0cdfe63274edff510714baf5c624206b62e3b6d9ea205e9e7"
+      },
+      "a3/ST01.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 3238,
+        "sha256": "beddc9cc4016de4fae0c1c0c913396bedadba00ddbbb7f0d56cf911fc8be715f"
+      },
+      "a3/ST01B.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2884,
+        "sha256": "cc5c727cc90de82dd99613e8145a856c8bc5079b37d48da1e2da8bce0fa86ed9"
+      },
+      "a3/ST01B.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 3610,
+        "sha256": "45f1e66f43ae0689a0dbfe88d927a76e39ed258aaeff66b8ad68d2478b3cd3b9"
+      },
+      "a3/ST02.M": {
+        "archive": "MUSIC.DAT",
+        "size": 4142,
+        "sha256": "696d8fbe94008b4fcf81109e1681fc3032d59a7ac379461f032808acf8e7401b"
+      },
+      "a3/ST02.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 5485,
+        "sha256": "caf1a6f54faccfc21176bfc40892d163ea71e089abae533b62c9a2887ae7cfee"
+      },
+      "a3/ST02B.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2548,
+        "sha256": "97f9258093be444f2eae5268ccffb885bda09c9d1cf563fac68291aa858bcc69"
+      },
+      "a3/ST02B.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 3066,
+        "sha256": "6fb63bc74bbc30442b8114e18610c77e6ea6f2cd18b78b675130117843a665cf"
+      },
+      "a3/ST03.M": {
+        "archive": "MUSIC.DAT",
+        "size": 3854,
+        "sha256": "a02cf0b0494467937bf5fc00e169c3280c56deea09f933082fc9b74db9321fa9"
+      },
+      "a3/ST03.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 5119,
+        "sha256": "2dd85daf9227f9ebaa1f2e3573ed1e36371826e38df352cead94ee5c291f0771"
+      },
+      "a3/ST03B.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2310,
+        "sha256": "9ef6d14ba6d5322feac47e0fff8be9a28f92376f5cb769ff06b99559820f99b7"
+      },
+      "a3/ST03B.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 3095,
+        "sha256": "410b3fbd0f1f0769c90d1ef013543836889abb9fa2fd230e1737bc94f3498aa3"
+      },
+      "a3/ST03C.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2234,
+        "sha256": "13ad3067169b8c9e75d4a9d617c528e378cecea980e5905787f785d5af372ef4"
+      },
+      "a3/ST03C.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 2656,
+        "sha256": "d9f0e27290868e6cf2ec7feb754ea3c39b9e6219c9a5c45a9723d910eca88c93"
+      },
+      "a3/ST03D.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2497,
+        "sha256": "3c75cfd4566c28bed3af161ab4e5853108af632b77e2eddda2c0c5896a5d64d1"
+      },
+      "a3/ST03D.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 3111,
+        "sha256": "5c92a3fa1b46c846d13bfc330962319cd063ce33515e37e0568f68b289041170"
+      },
+      "a3/ST04.M": {
+        "archive": "MUSIC.DAT",
+        "size": 4017,
+        "sha256": "170a935a73d460f7654332e2ccf1e6f707123362c81f96a84d74c2ca12f42efa"
+      },
+      "a3/ST04.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 5571,
+        "sha256": "25088af6900cf1e1c72c7240fefe0247eba0fa96c0b276a07cb894045f76e265"
+      },
+      "a3/ST04B.M": {
+        "archive": "MUSIC.DAT",
+        "size": 3480,
+        "sha256": "966deee81de81c017171f5a4cf9fe59f0f588254eb9219a05081efeaeebd08be"
+      },
+      "a3/ST04B.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 4825,
+        "sha256": "cbe7a57e730bd76a32043d12c683904d417ca3cab7922c8a2b91bb73e4b1aecf"
+      },
+      "a3/ST05.M": {
+        "archive": "MUSIC.DAT",
+        "size": 1056,
+        "sha256": "704263e358bb30ee844a8be7faed4bf0a97bf6210737539d5aa1498ffb987f43"
+      },
+      "a3/ST05.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 1340,
+        "sha256": "9a925d1e48e6135f0cf8bcc75cbbab57d9e0434c41b603b6ba32a3da1d860c97"
+      },
+      "a3/ST05B.M": {
+        "archive": "MUSIC.DAT",
+        "size": 3306,
+        "sha256": "f5a5a9a7a493ba0ae7e589b8d177d6fe8389c2f02863a82bc721ced171c98eb7"
+      },
+      "a3/ST05B.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 4238,
+        "sha256": "d85f593668fba3a19313a807d4a98c77812c5d5132723ae5954313ea617c5c68"
+      },
+      "a3/ST06.M": {
+        "archive": "MUSIC.DAT",
+        "size": 4100,
+        "sha256": "72ce6a4eb7397126fefa063b9457de61899fa153c79a9761fa01d53438f974fa"
+      },
+      "a3/ST06.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 5985,
+        "sha256": "21b6dafa63605955f4192afe811434b2b04d72b63fcdc64b777dbedcf534c0b8"
+      },
+      "a3/ST06B.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2912,
+        "sha256": "4f5f33f750128f1233bcac2dd2763471d60a15f8a762d262dd0a4fb50e5a2b4e"
+      },
+      "a3/ST06B.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 3898,
+        "sha256": "59a4025582c7fd0573cc101af8aecfb1aa575e64e936af3b22b6c15416db6d00"
+      },
+      "a3/STAFF.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2745,
+        "sha256": "89fd5975f146988b485fd1c2310377aa1c807b7416fa068821fe766fc3386e14"
+      },
+      "a3/STAFF.M2": {
+        "archive": "MUSIC.DAT",
+        "size": 4545,
+        "sha256": "b29f54c147b9c5da1983d4210e29af7059d784c098e31c9d44180c082d506846"
+      },
+      "a3/Y_00MM.M": {
+        "archive": "MUSIC.DAT",
+        "size": 3989,
+        "sha256": "26562a7398a553e6c13623c0393da1ae786d69301f1bbccbaae51fbd85759c1f"
+      },
+      "a3/Y_01MM.M": {
+        "archive": "MUSIC.DAT",
+        "size": 4865,
+        "sha256": "54a07e1a23064a26861302625098efd155dbc5692b65e00ad28a4716710faa72"
+      },
+      "a3/Y_02MM.M": {
+        "archive": "MUSIC.DAT",
+        "size": 4911,
+        "sha256": "37b0aad8aec9143aa31da55489ef3fe33c6ae0d28d38bcf9ab6747c80fde5972"
+      },
+      "a3/Y_03MM.M": {
+        "archive": "MUSIC.DAT",
+        "size": 4913,
+        "sha256": "53ec094a55b1601d858b442a423bca3a9f5ab3d1850206cef91c9196cf1bb691"
+      },
+      "a3/Y_04MM.M": {
+        "archive": "MUSIC.DAT",
+        "size": 4883,
+        "sha256": "71cd3814a93c9d6bbd28d443b85b85d7fb7146f095586d02cd8d9ba8e99c6a23"
+      },
+      "a3/Y_05MM.M": {
+        "archive": "MUSIC.DAT",
+        "size": 4745,
+        "sha256": "99cdb116c06b6782f61ca8c1e1b714887e015f7cd904f71972604cc0b30a4bc4"
+      },
+      "a3/Y_06MM.M": {
+        "archive": "MUSIC.DAT",
+        "size": 7443,
+        "sha256": "35ab682f2ffd04c1819aff370544b4d5f92855a34241005e0bd38a207c5b2a90"
+      },
+      "a3/Y_07MM.M": {
+        "archive": "MUSIC.DAT",
+        "size": 4061,
+        "sha256": "a60273ce3f315f598b86886cd429d0c7b9c3faf2f13a56a2b5b40a8623cfe095"
+      },
+      "a3/Y_08MM.M": {
+        "archive": "MUSIC.DAT",
+        "size": 4572,
+        "sha256": "8462f132b8ad58eb5de10d75075ecbe1b3512352cf366851d89e8b396d442ab1"
+      },
+      "a3/Y_DEC.M": {
+        "archive": "MUSIC.DAT",
+        "size": 3376,
+        "sha256": "7aded34c6f6ffc5e3a2fce34f697be9adb661a55738279f216f382958d1f5fae"
+      },
+      "a3/Y_DEMO1.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2322,
+        "sha256": "ae3e390040ee57289576a297f658e657c2c24fe16a666ba31dcf762f31512234"
+      },
+      "a3/Y_DEMO2.M": {
+        "archive": "MUSIC.DAT",
+        "size": 1148,
+        "sha256": "cf2f44462c5872706d592573ecc86912800a18ddc3db1fd2fe55bb17694651cf"
+      },
+      "a3/Y_DEMO3.M": {
+        "archive": "MUSIC.DAT",
+        "size": 1293,
+        "sha256": "94bf981b633e62b30cd31acb5a4290fd3fc4f8d7c5b43d75aae0a99cbf3c7ab0"
+      },
+      "a3/Y_DEMO4.M": {
+        "archive": "MUSIC.DAT",
+        "size": 830,
+        "sha256": "a96b9fd67f72f54d38d04d39ae21e37e6bd5a0ce8151cfc49dd87c0922d980fb"
+      },
+      "a3/Y_DEMO5.M": {
+        "archive": "MUSIC.DAT",
+        "size": 1202,
+        "sha256": "bbf72c1ae37f1d5deb01f6b37484fcf91ebcc1aa2090101360fd9935002339a3"
+      },
+      "a3/Y_ED.M": {
+        "archive": "MUSIC.DAT",
+        "size": 3387,
+        "sha256": "16f2e0ca81be9e6d3b782b0f85b0e9794931560fb20aa5456891d7f6a04bca10"
+      },
+      "a3/Y_NG00.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2671,
+        "sha256": "4ceed1ecfe61fbdace03a87fe141ac053751d1b5dcceae2bfebcc147174bef60"
+      },
+      "a3/Y_NG01.M": {
+        "archive": "MUSIC.DAT",
+        "size": 4155,
+        "sha256": "95a62fa91bfa97223c6a354aa1e844a04ff6e4144356ef9232e40d949c48be1f"
+      },
+      "a3/Y_NG02.M": {
+        "archive": "MUSIC.DAT",
+        "size": 3851,
+        "sha256": "eb6e9e3f5eec1edeee8b4f0acf07da3e8e0cac7b099e31d968633825a17f1e81"
+      },
+      "a3/Y_OP.M": {
+        "archive": "MUSIC.DAT",
+        "size": 4431,
+        "sha256": "209902b5d35f65d3be2fc2156c92c9032dc3cb72756c4d110c2ccb22633381a3"
+      },
+      "a3/Y_OVER.M": {
+        "archive": "MUSIC.DAT",
+        "size": 517,
+        "sha256": "723d710c8ca4fb7a5c0d04c374f400a58765b4ff09715aa6453ce1a468d19b11"
+      },
+      "a3/Y_SCORE.M": {
+        "archive": "MUSIC.DAT",
+        "size": 992,
+        "sha256": "c815e7c4bcc6ec3e08dcac7dc8447135d5933049d3b9c3fea78ec50fdd323fc6"
+      },
+      "a3/Y_SELECT.M": {
+        "archive": "MUSIC.DAT",
+        "size": 2437,
+        "sha256": "041b29a5bb95084d5c267eaffb9c4a2886070a24f16d916d856cfd34c9cabb75"
+      },
+      "a3/Y_WIN.M": {
+        "archive": "MUSIC.DAT",
+        "size": 897,
+        "sha256": "342b7a60c8801fd87974a58e5ba26fc0d337c0cfa364d197583eabc5474b8fbe"
+      },
+      "a3/_MUSIC0.TXT": {
+        "archive": "MUSIC.DAT",
+        "size": 5600,
+        "sha256": "b12eb59802423114c58794138938e36f1a3ce0b617bf0ded8d3bf9313a957c57"
+      },
+      "a3/_MUSIC1.TXT": {
+        "archive": "MUSIC.DAT",
+        "size": 7200,
+        "sha256": "44f50040cf5ad2b06b9adc506cc4fe1f3abdbd8eedb5fb070dbdfca2f22ff630"
+      },
+      "a3/_MUSIC2.TXT": {
+        "archive": "MUSIC.DAT",
+        "size": 9600,
+        "sha256": "3f785bfde7fc36fd8ad7295cf4c51213ef1b99c4b46e31bbb91e18b204730d05"
+      },
+      "a3/_MUSIC3.TXT": {
+        "archive": "MUSIC.DAT",
+        "size": 11200,
+        "sha256": "ca8d2499bb6598df113936f6aeb45b0d6e79035e2c804c5db7ac71a6f42d05d3"
+      },
+      "a3/_MUSIC4.TXT": {
+        "archive": "MUSIC.DAT",
+        "size": 9200,
+        "sha256": "1924e8bc179916f2dc512c28c6fd1d210032f718f714de8062741ee26dac913d"
+      }
+    },
+    "exported": {
+      "a1/HI_M.BFT": "bfnt",
+      "a1/MSWIN.BFT": "bfnt",
+      "a1/SCNUM.BFT": "bfnt",
+      "a1/SCNUM2.BFT": "bfnt",
+      "a1/SCTM0.BFT": "bfnt",
+      "a1/SCTM1.BFT": "bfnt",
+      "a1/STF00.BFT": "bfnt",
+      "a1/STF01.BFT": "bfnt",
+      "a1/ZUN01.BFT": "bfnt",
+      "a1/ZUN02.BFT": "bfnt",
+      "a1/ZUN03.BFT": "bfnt",
+      "a1/ZUN04.BFT": "bfnt",
+      "a2/BOMB0.BFT": "bfnt",
+      "a2/BOMB1.BFT": "bfnt",
+      "a2/BOMB3.BFT": "bfnt",
+      "a2/MARI.BFT": "bfnt",
+      "a2/MARI16.BFT": "bfnt",
+      "a2/MIKO16.BFT": "bfnt",
+      "a2/MIKO32.BFT": "bfnt",
+      "a2/MIKOD.BFT": "bfnt",
+      "a2/MIMA.BFT": "bfnt",
+      "a2/MIMA16.BFT": "bfnt",
+      "a2/REIMU.BFT": "bfnt",
+      "a2/REIMU16.BFT": "bfnt",
+      "a2/ST00.BB1": "bfnt",
+      "a2/ST00.BFT": "bfnt",
+      "a2/ST00.BMT": "bfnt",
+      "a2/ST01.BB1": "bfnt",
+      "a2/ST01.BFT": "bfnt",
+      "a2/ST01.BMT": "bfnt",
+      "a2/ST02.BB1": "bfnt",
+      "a2/ST02.BB2": "bfnt",
+      "a2/ST02.BB3": "bfnt",
+      "a2/ST02.BFT": "bfnt",
+      "a2/ST02.BMT": "bfnt",
+      "a2/ST03.BB1": "bfnt",
+      "a2/ST03.BB2": "bfnt",
+      "a2/ST03.BB3": "bfnt",
+      "a2/ST03.BFT": "bfnt",
+      "a2/ST03.BMT": "bfnt",
+      "a2/ST04.BB1": "bfnt",
+      "a2/ST04.BB2": "bfnt",
+      "a2/ST04.BFT": "bfnt",
+      "a2/ST04.BMT": "bfnt",
+      "a2/ST05.BB1": "bfnt",
+      "a2/ST05.BB2": "bfnt",
+      "a2/ST05.BB3": "bfnt",
+      "a2/ST05.BB4": "bfnt",
+      "a2/ST06.BB1": "bfnt",
+      "a2/ST06.BB2": "bfnt",
+      "a2/ST06.BFT": "bfnt",
+      "a2/ST06.BMT": "bfnt",
+      "a2/ST06_16.BFT": "bfnt",
+      "a2/YUKA.BFT": "bfnt",
+      "a2/YUKA16.BFT": "bfnt"
+    }
+  },
+  "members": {
+    "a1/CAR.CD2": {
+      "size": 656,
+      "sha256": "ec821112f1d816dd34d8ad2c92d55c76e31a2583f9333f5d025580786d929643"
+    },
+    "a1/CONG1.PI": {
+      "size": 19207,
+      "sha256": "ea852b8e6502c9953fa81dc93f861ff3898e28a731376a5e995e9dd9f1959816"
+    },
+    "a1/ED00.M": {
+      "size": 1043,
+      "sha256": "37b85fdb13ba39caf47b422fa7499330ab8d882a694e9c322e6b695f59b8778e"
+    },
+    "a1/ED00.M2": {
+      "size": 1655,
+      "sha256": "5fac32002a817fa0e5b243ce49c23ba4197cee8446af257d1cac79fb9b6e7f7a"
+    },
+    "a1/ED01.M": {
+      "size": 1079,
+      "sha256": "582434185cb30e0dec09a1081e393ee8e03e7a9aa2b8f035c69f7ff4bfd83fa3"
+    },
+    "a1/ED01.M2": {
+      "size": 1521,
+      "sha256": "9bda1761ea3d82964600670e81fc15ad565870861a748defdf321f211edd8fa1"
+    },
+    "a1/ED01.PI": {
+      "size": 9609,
+      "sha256": "752189fed2eb79aea87f530b496297526525c0f71246bbbabc62bf62ec867ef8"
+    },
+    "a1/ED02.M": {
+      "size": 1528,
+      "sha256": "232841654d3d6535a826f3aac17158cf480ad743e0a81b7a40b8a9e9a2755d66"
+    },
+    "a1/ED02.M2": {
+      "size": 2628,
+      "sha256": "193e6d62c6f4cfdf0c6359ff97e58ae1e6e4a58bb6247df289c68df5d7aa9ddb"
+    },
+    "a1/ED02.PI": {
+      "size": 14607,
+      "sha256": "f52cae26afd4eb409b20025d64f368203a55441040ae8340af95f260d74a258f"
+    },
+    "a1/ED03.PI": {
+      "size": 13886,
+      "sha256": "c1d1d8bf54581d5e1e038af938a7c681079bd4d075284d730668b10917f6fcc1"
+    },
+    "a1/ED04.PI": {
+      "size": 35595,
+      "sha256": "d8338bbcd698916c332e9ca51ae8b457fb2808fb8260190d5dac815243488fd3"
+    },
+    "a1/ED05.PI": {
+      "size": 9443,
+      "sha256": "e7a21feed99b38a648f3022288536a8fb6fac0511bb1716567c7ba02163ad38f"
+    },
+    "a1/ED06.PI": {
+      "size": 10296,
+      "sha256": "c2da5838cd9ff57ed6f1076e6f4b3587ca4fb8c9f66afb315ec98adca09c9fd7"
+    },
+    "a1/ED07.PI": {
+      "size": 31733,
+      "sha256": "42c35310d71c3f6031698efbda96ac07c16665d91f3465468d0f677e42feeb61"
+    },
+    "a1/ED08.PI": {
+      "size": 31200,
+      "sha256": "6f9adb8154619e2c016752e75bfb30a16e635be42707b05ec54300f9e931f942"
+    },
+    "a1/ED09.PI": {
+      "size": 16380,
+      "sha256": "e8dbfad3c0b3eb90431f1e81c35531c37fb63427fbb205150849df0853cee9f4"
+    },
+    "a1/ED10.PI": {
+      "size": 11640,
+      "sha256": "65f90ef1984c28d317caba6ee61c86faf59965ffd75778e2bca5b19d62546710"
+    },
+    "a1/ED11.PI": {
+      "size": 16052,
+      "sha256": "1b291fda88bc21f9bcffd2ef3dbe6eebc573e7818d740d314eeb44883aad75f9"
+    },
+    "a1/ED12.PI": {
+      "size": 25608,
+      "sha256": "8ab15d3cd01b879952ce086e51cf9c5969be212af79a16c75f0fde3cf8f29b10"
+    },
+    "a1/ED13.PI": {
+      "size": 7404,
+      "sha256": "0760faf7711175ff124de6706d7232b3e2377cfea0018cfc7b69c18464eea9d5"
+    },
+    "a1/ED14.PI": {
+      "size": 20638,
+      "sha256": "194cb4580bba41c643a181ad060684a040b6a47eb8c45f562554ac9dbe917776"
+    },
+    "a1/ED15.PI": {
+      "size": 22462,
+      "sha256": "b1d4f1ede64cccfa274fbc0038bb47c23bb6ad6bddee753a45703e823bb4d91f"
+    },
+    "a1/ED16.PI": {
+      "size": 3609,
+      "sha256": "718844ca2cde9de80195d157de001e9208ad8c9f1cd3eb30785b34030e164bc1"
+    },
+    "a1/EDBK0.PI": {
+      "size": 22091,
+      "sha256": "5f54e457f0884e157d9806c2d087a3e21c219729bc2394d2f10832439ff493f8"
+    },
+    "a1/EDBK1.PI": {
+      "size": 41373,
+      "sha256": "7080cbe0b83054a9892094866184c67b39f0725fac45d41f2080e8e54adbc8eb"
+    },
+    "a1/EDBK2.PI": {
+      "size": 43495,
+      "sha256": "f61363878e7735d736b1080df88b5da88cf312a72110b7f920b3d75da0893214"
+    },
+    "a1/EXED.M": {
+      "size": 3011,
+      "sha256": "60384410fd3523044bbe50878e1dc223a5ecf5dc3de350345164301893dde4ea"
+    },
+    "a1/EXED.M2": {
+      "size": 4634,
+      "sha256": "f7ec0fdb7511bc8423cfb4f405256f963d76405d0c6b65ac61a2dcf81cbd6e46"
+    },
+    "a1/EXED01.PI": {
+      "size": 9097,
+      "sha256": "86c5c436aae11d26dee66a5f702dd3f2ec4079d024d45574ae2955848b31057a"
+    },
+    "a1/EXED02.PI": {
+      "size": 14119,
+      "sha256": "cc122b6a7116a73a06a3ebdabbfa8c180a911c6e96f2d29999ab7a60b3f7ad0a"
+    },
+    "a1/EXED03.PI": {
+      "size": 13337,
+      "sha256": "26af1829f044ce2c4c57b67ea0299a2203ce8e9725378a13e0fbbe9943b81066"
+    },
+    "a1/EXED04.PI": {
+      "size": 35582,
+      "sha256": "70854d254209d23d4972ac4457a0ecfa178075278e610c2d128c9fc5e7badee0"
+    },
+    "a1/EXED05.PI": {
+      "size": 9155,
+      "sha256": "c1afb572125c13a4d0efffee9afa01e83fff45344ffd2257852d295f8718fea5"
+    },
+    "a1/EXED06.PI": {
+      "size": 9702,
+      "sha256": "6530e5185faf1d40dcc97d20a7e78e47961b61238997d25203034fb5df23a608"
+    },
+    "a1/EXED07.PI": {
+      "size": 31684,
+      "sha256": "92115cae146a0d75a250848ce10a83aaa18d348f6366c486964538f0b619945e"
+    },
+    "a1/EXED08.PI": {
+      "size": 30883,
+      "sha256": "6049a65b64cdaf4aff0acf131337b6c3e81de99426b6dbf3e1eedd50711a1df5"
+    },
+    "a1/EXED09.PI": {
+      "size": 15396,
+      "sha256": "acfb0e1dc3b0e520a884e4adea2ef81a1ec263033def9779080d3b66057e4b26"
+    },
+    "a1/EXED10.PI": {
+      "size": 10741,
+      "sha256": "70cedbe29814fca78ec012c415786efa492d519ec4c50564557d7e63298932d6"
+    },
+    "a1/EXED11.PI": {
+      "size": 15654,
+      "sha256": "a9da8979197b9f29915562d81112d19632e2a2ea3b2d327297049273c8b49cb7"
+    },
+    "a1/EXED12.PI": {
+      "size": 25078,
+      "sha256": "ffc6d5957ec120cdd74f44fd73fc63db5b167fe3967b5d58e1aaa84db11aae73"
+    },
+    "a1/EXED13.PI": {
+      "size": 7399,
+      "sha256": "ee43a8f386e36f84639d8393b0a0de83c65e024e5e37dd6b342c9fd14b386c7d"
+    },
+    "a1/EXED14.PI": {
+      "size": 19702,
+      "sha256": "21745370e5b39eeb84023c49d4b31e5557a462e37bdf99cb4fa7f2fa942c12c2"
+    },
+    "a1/EXED15.PI": {
+      "size": 22186,
+      "sha256": "2d55d11a794eff850684436d94c01b32899e64a9a33b13bd2cb4c489bd05c739"
+    },
+    "a1/EXED16.PI": {
+      "size": 24433,
+      "sha256": "385a14186fe38d5ba45dc42d366dcb9d8d44744440421dc0e1cca26cb922e4aa"
+    },
+    "a1/HI01.PI": {
+      "size": 5427,
+      "sha256": "f5db4b0d2b09ffe633b321f8d86213f0917fd6af67647c8740ab935fa3126e28"
+    },
+    "a1/HI_M.BFT": {
+      "size": 5200,
+      "sha256": "af63e32e1fb64effa9667676f2aad8c60fa24569a54f0e42343ed1981ff4e943"
+    },
+    "a1/LOGO.M": {
+      "size": 521,
+      "sha256": "1e572f2677129bdc16bc79323c2e8369ca1c958d9c2685e3c48e21e74c2e66f7"
+    },
+    "a1/MIKO.EFC": {
+      "size": 1046,
+      "sha256": "a84a089bfc47ec2fe8702b181e6bffcf70cca7db5a41a7d5039e05c2e75b2e6a"
+    },
+    "a1/MIKO.EFS": {
+      "size": 8284,
+      "sha256": "12045fed57d7c5a07da0047ae13c6607cbc78155cfbf5baa719fc310131de607"
+    },
+    "a1/MS.PI": {
+      "size": 15420,
+      "sha256": "cfbba1cbf05d9a986a71f805b37bb3c02696857d9feaae94f0008595be7b4f8a"
+    },
+    "a1/MSWIN.BFT": {
+      "size": 1232,
+      "sha256": "aed3ebcdd6d23816ee0c12510b5582bd569256a9f78d0e17b0dddd2a414dc717"
+    },
+    "a1/MUSIC.PI": {
+      "size": 14451,
+      "sha256": "f574a7d200836fa9efe8332e0e6e1fe4e0cd31832f583aa736d5bc4b736fe69b"
+    },
+    "a1/NAME.M": {
+      "size": 1544,
+      "sha256": "151ee4c4c5031f12246214450e573d1aa24347a2556c235c3e4439845e6dd119"
+    },
+    "a1/NAME.M2": {
+      "size": 2439,
+      "sha256": "f9975584b51fe83c90e407a96426b346559e95f50c40339575c91b559342374f"
+    },
+    "a1/OP.M": {
+      "size": 2950,
+      "sha256": "f17abaa2231230fc09cf858b5ef51d583e1876e6e7160805856659c71f7f83ff"
+    },
+    "a1/OP.M2": {
+      "size": 4901,
+      "sha256": "2d12cca02d136a770d35a0bd06ecf54e70ee5a596c025ab5e1c61189222fa67b"
+    },
+    "a1/OP1.PI": {
+      "size": 24894,
+      "sha256": "41674c47d165e4da0fdba36c4caa72899adc4df406a882319aab6d808c4a0eb6"
+    },
+    "a1/OP2A.PI": {
+      "size": 534,
+      "sha256": "846f1120fd8eebbeb8b44689280a8460cc88130f2463eec7cf895372fe921d6c"
+    },
+    "a1/OP2B.PI": {
+      "size": 786,
+      "sha256": "2e76fdd936d7541d323f56be376494a1f7ab8613c95889b81349ed6844347fe7"
+    },
+    "a1/OP2C.PI": {
+      "size": 986,
+      "sha256": "3d9c02dff914a54ef0596c8d4b8858497a5b7074a7b4f095a985e7a9ae06df3d"
+    },
+    "a1/OP2D.PI": {
+      "size": 987,
+      "sha256": "a01e1d2da44cf62da48cf9098e71c285e94f8de515dff599f1bc9395a8c97f9f"
+    },
+    "a1/OP2E.PI": {
+      "size": 854,
+      "sha256": "1d1f779f7c269b003d62ccc13c2b39e0264b9ed4fc711e6d7aed9a967a52fbf8"
+    },
+    "a1/OP2F.PI": {
+      "size": 827,
+      "sha256": "71e3a8ae957c64306c59b68ab55be428dab733aa03dbea84d0e8162985faa087"
+    },
+    "a1/OP2G.PI": {
+      "size": 751,
+      "sha256": "da9e75f08b5a4bdf997e1e548387bbc5061eb3053c68c8c0567ef2236df02819"
+    },
+    "a1/OP2H.PI": {
+      "size": 683,
+      "sha256": "77e479407c7e3eb37176d6ff47ef95874293b024b72824679b37457167827fa6"
+    },
+    "a1/SCNUM.BFT": {
+      "size": 2593,
+      "sha256": "f39647b35c676a93adb7c54734967d3dccab6fbdc23b2575a95efd24af9d49b3"
+    },
+    "a1/SCNUM2.BFT": {
+      "size": 2641,
+      "sha256": "5c43dbd845fb14eb4aaaca136e1e55da217127593b47ddabca254d27ba8f6d96"
+    },
+    "a1/SCTM0.BFT": {
+      "size": 4128,
+      "sha256": "5b037d56eb229230d4d7d66eb45c38e7c6f041706479db8a55734e2b5584d348"
+    },
+    "a1/SCTM1.BFT": {
+      "size": 544,
+      "sha256": "b2aacb87f6855fd179feff7483679b9811c8f3e8d4a45bc5000a3b0089ca7361"
+    },
+    "a1/SFT1.CD2": {
+      "size": 1936,
+      "sha256": "46f68c77349cae3c342a6d1338fe3400c2606e944149b05630db82c8401a0d83"
+    },
+    "a1/SFT2.CD2": {
+      "size": 4816,
+      "sha256": "a839528475c4314a6d2a61f32206189108abe91a7a5394e1ad504eb1f84544d3"
+    },
+    "a1/SL00.CDG": {
+      "size": 17936,
+      "sha256": "fb55617a75b5c37006cc24a77911ffaf171aa6cb23da9cb5695d33cea583430b"
+    },
+    "a1/SL01.CDG": {
+      "size": 17936,
+      "sha256": "4b69e122098ac61860f9bf2521c171c52517baae35d0936c497507f6b18e98fa"
+    },
+    "a1/SL02.CDG": {
+      "size": 17936,
+      "sha256": "f2edb1fdbe594c6db3dfe12090b9bdc720fa31af295ca2cd1d675d2aa784a261"
+    },
+    "a1/SL03.CDG": {
+      "size": 17936,
+      "sha256": "76e014d08029fd99f467729585bb195718372b95700e7298d27957463acc6a13"
+    },
+    "a1/SL04.CDG": {
+      "size": 17936,
+      "sha256": "1e102a4eb393115366ad417f837970148e5e74671415f0179e9b00475cf96a77"
+    },
+    "a1/SLB1.PI": {
+      "size": 44720,
+      "sha256": "b88ab82f707a20cc76f043c94664354181eb713811e8449a737791884211c416"
+    },
+    "a1/SLCL.CDG": {
+      "size": 656,
+      "sha256": "cf5ecbcea6f6e0fb1fbd66174f8bcadc5a8d4c786e983e872f9e8977eddf28b0"
+    },
+    "a1/STAFF.M": {
+      "size": 2745,
+      "sha256": "89fd5975f146988b485fd1c2310377aa1c807b7416fa068821fe766fc3386e14"
+    },
+    "a1/STAFF.M2": {
+      "size": 4545,
+      "sha256": "b29f54c147b9c5da1983d4210e29af7059d784c098e31c9d44180c082d506846"
+    },
+    "a1/STF00.BFT": {
+      "size": 2128,
+      "sha256": "5389250ac279fd54f1281c7ed410713739e355bd804c72f87097d1baf9ca37d6"
+    },
+    "a1/STF00.CDG": {
+      "size": 7696,
+      "sha256": "39c45e59338c465b2eee7d06d753b9f933e424a0851eeaf2801ebc7d245feb78"
+    },
+    "a1/STF01.BFT": {
+      "size": 336,
+      "sha256": "ad275ce318d2a9acd0e8672952cc579587a0337cec292f3f087c4c3dde527933"
+    },
+    "a1/STF01.CDG": {
+      "size": 3856,
+      "sha256": "b3ea4f93cf1a654a732a270b98327c52648115914de593cb0a04538a664737d7"
+    },
+    "a1/STF02.CDG": {
+      "size": 2576,
+      "sha256": "0e1b176008cc1701acd000572c0751977074ac11b84d63c84617fd30ad6132ed"
+    },
+    "a1/STF03.CDG": {
+      "size": 7696,
+      "sha256": "d8a0de68f536417ceabb2f8595ae50bbd02a41fb64f47745eb13d337cfd3bf23"
+    },
+    "a1/STF04.CDG": {
+      "size": 9616,
+      "sha256": "1029df57632006925f717e86bbc6fca6dd4d17ba816691eab580bd17d7cde0d6"
+    },
+    "a1/STF05.CDG": {
+      "size": 3856,
+      "sha256": "f0f9cdf7cd276aa3316c55a608b7e9d24a31fd0fdba8d3f37a6f77568cf678fb"
+    },
+    "a1/STF06.CDG": {
+      "size": 2576,
+      "sha256": "931c240ffa8e0bab1a9ba4994d0334650fa7c37f62539cf737317df86a53b7ff"
+    },
+    "a1/STF07.CDG": {
+      "size": 12816,
+      "sha256": "1f5d7c7361089161cd215b5865ce44f8c6a748b5ef5a409a2b8e299fbd8842b0"
+    },
+    "a1/STF08.CDG": {
+      "size": 17616,
+      "sha256": "08ea98b2ee8fc3400b4669f9c461c560f85be668aae0846c1c37527679e5ef07"
+    },
+    "a1/STF09.CDG": {
+      "size": 3216,
+      "sha256": "ef00b8c88b23830383a8d6797bd6dd828297dccad16866db888a72c6f1f35cec"
+    },
+    "a1/STF10.CDG": {
+      "size": 4496,
+      "sha256": "abdbcd6252881ca814625f26023716aa86c7b10b15838cc66ad790acf402422d"
+    },
+    "a1/UDE.PI": {
+      "size": 5657,
+      "sha256": "a12b975e2a7113e7001777572e6c7e122c7f72229a171e9e210b1f5f7c5c78ed"
+    },
+    "a1/WHITE.PI": {
+      "size": 74,
+      "sha256": "70e9bf7e4b4c84901b1c56e649be828f4d0ef2d914a1f05cb7edc8827413d658"
+    },
+    "a1/ZUN00.PI": {
+      "size": 5380,
+      "sha256": "09c1c0a8254b6fe785fd27fe2b6fa6dc8db5c44eb7a7a628190258c95fd10155"
+    },
+    "a1/ZUN01.BFT": {
+      "size": 1104,
+      "sha256": "2f901e391745b789885472782ff1864b954faba18035713250b04b69d98bbe2a"
+    },
+    "a1/ZUN02.BFT": {
+      "size": 1104,
+      "sha256": "21334d3b1e765c21f2c7c0c7b2c855f582e24fee091b488c31876e4834d5d728"
+    },
+    "a1/ZUN03.BFT": {
+      "size": 1104,
+      "sha256": "8ecb4ca04eabd4ae229d1449fb98f7960fe7f371ea77f57ec1680badc9ccb60d"
+    },
+    "a1/ZUN04.BFT": {
+      "size": 1104,
+      "sha256": "bd4d397189bb545d98a310411439b1bc5762c2b37d5c6acce0da27ba34d60114"
+    },
+    "a1/_ED00.TXT": {
+      "size": 912,
+      "sha256": "341e705cebb849cad74511ac2328081b85ac32c6779f402b72fc25ec08f01f00"
+    },
+    "a1/_ED01.TXT": {
+      "size": 1266,
+      "sha256": "f00232e832ab5d04835e7951c7a8603ddb0b89be0a12bf6d0a28eb016e58c6e7"
+    },
+    "a1/_ED02.TXT": {
+      "size": 1155,
+      "sha256": "3815eac7cee6a22cd485d620e5f31c0c3a9047d1ebc300be0bf81e54837113a8"
+    },
+    "a1/_ED03.TXT": {
+      "size": 1021,
+      "sha256": "baee26f1f0e52ce379255390340e3d972a9a0d143b13efad9cc1b2ec3ee9db04"
+    },
+    "a1/_ED10.TXT": {
+      "size": 3152,
+      "sha256": "d091c516105ccdc300130ff0d718970cfdeba273eed45d5e9fd186cea646df7f"
+    },
+    "a1/_ED11.TXT": {
+      "size": 2409,
+      "sha256": "281c169176070f86c28b2930a7aba7b98e2cd597e518e12720859ef0893a6554"
+    },
+    "a1/_ED12.TXT": {
+      "size": 2164,
+      "sha256": "4ffc4c37a4d4caacf2f27a0beece802fe9b80b7eae138a5deed3102734fd1766"
+    },
+    "a1/_ED13.TXT": {
+      "size": 2196,
+      "sha256": "40a3f1fb18cabd7c7edf731559a70af4e7747a7e1c6b4a511d50cf92e4ff8c85"
+    },
+    "a1/_ED20.TXT": {
+      "size": 774,
+      "sha256": "ae2299eefe2b657f2c12a3dbcf53dfe23457cbf42c37af443020d515afb06984"
+    },
+    "a1/_ED21.TXT": {
+      "size": 785,
+      "sha256": "9c46e79e7fcb62ef988b6029ad1ac61ca711ef83a4f0af78a24d66262836288c"
+    },
+    "a1/_ED22.TXT": {
+      "size": 894,
+      "sha256": "9e97835c09d2661f6b56621b3f46da9ce51a2e7efc89f47e8d6abbbeb065e5ca"
+    },
+    "a1/_ED23.TXT": {
+      "size": 753,
+      "sha256": "1e320be38eb6f842f9ce0ed329253b59840f249c231b1ecafa425eef5157e9d9"
+    },
+    "a1/_UDE.TXT": {
+      "size": 1050,
+      "sha256": "11b9eee294d5533e9f0fc52e386801647317b929cad3464a1c9a6d273cb14073"
+    },
+    "a2/BB0.BB": {
+      "size": 2048,
+      "sha256": "aa3960318a4f6131d1259c3edb6dc6b2ec9ee7f6ff12b787031334e186ec67d3"
+    },
+    "a2/BB0.CDG": {
+      "size": 53008,
+      "sha256": "8076ede4e14ac6f4934f45987ea8b0b82f773edada47e4a6720c46eabf88f048"
+    },
+    "a2/BB1.BB": {
+      "size": 2048,
+      "sha256": "589f1b12e93ebf43808cfc1b3d9270ab3a92cba275048dd9cd288e2c09f9b751"
+    },
+    "a2/BB1.CDG": {
+      "size": 41232,
+      "sha256": "72154a56a9656ac41fa17955c4a2acffae00e5897d83f20bc617d3b4dee281e8"
+    },
+    "a2/BB2.BB": {
+      "size": 2048,
+      "sha256": "de2a59a04ff1b6d5170ad207c55c4a86e6b67b5aaa69580b47c4457809497e54"
+    },
+    "a2/BB2.CDG": {
+      "size": 43536,
+      "sha256": "6a24795dbfaa640bca6a318d9be06accd882a71b93e026a452344be87e803af4"
+    },
+    "a2/BB3.BB": {
+      "size": 2048,
+      "sha256": "aa3960318a4f6131d1259c3edb6dc6b2ec9ee7f6ff12b787031334e186ec67d3"
+    },
+    "a2/BB3.CDG": {
+      "size": 47120,
+      "sha256": "d61924f39024a52c524814bfd125f81a6e9c534cdeb16e3bf681f006e5ee51fb"
+    },
+    "a2/BOMB0.BFT": {
+      "size": 2128,
+      "sha256": "be9b825aa04ab2b85049d786e66174fcc65f87e62fe12fec2200ca651212150d"
+    },
+    "a2/BOMB1.BFT": {
+      "size": 2128,
+      "sha256": "0b0356b47b646ea055d701502185383f8460eb572e59ac64cc05369247a73b42"
+    },
+    "a2/BOMB3.BFT": {
+      "size": 2128,
+      "sha256": "b169ff810dd33f06dcab917a90e6677a8f3a872807bf5aee68b852ee40455eb6"
+    },
+    "a2/BSS0.CD2": {
+      "size": 40976,
+      "sha256": "6890c833f80918f9b864b3541da0b71795a76f3ff369f358c07e28d0f32e62da"
+    },
+    "a2/BSS1.CD2": {
+      "size": 40976,
+      "sha256": "3f21fc4a8d2950f1302b56989535b16a570f52fb47157d96d9418a7ca89d1af2"
+    },
+    "a2/BSS2.CD2": {
+      "size": 30736,
+      "sha256": "bfdcce9e37f042001c9dec7f9118120b58514c8047431d9c73236fecd82d0167"
+    },
+    "a2/BSS3.CD2": {
+      "size": 61456,
+      "sha256": "195bd74f66049774abc63e117ffbc8c4a7c16d892cdbc1257e4411ea3a669774"
+    },
+    "a2/BSS4.CD2": {
+      "size": 61456,
+      "sha256": "519b19a309b74fed36587833f1a27ca42a7482e67f8691b0c4402870ef46b2d3"
+    },
+    "a2/BSS5.CD2": {
+      "size": 61456,
+      "sha256": "519b19a309b74fed36587833f1a27ca42a7482e67f8691b0c4402870ef46b2d3"
+    },
+    "a2/BSS6.CD2": {
+      "size": 40976,
+      "sha256": "595647a5c1a9318b041d6a66e0cf3aeac258de4d7971a98417e06c80cfae7f34"
+    },
+    "a2/DEMO0.REC": {
+      "size": 10000,
+      "sha256": "9df353322655dec818449d1960d31ade380564d453d894a441ba0a4d91cc15b1"
+    },
+    "a2/DEMO1.REC": {
+      "size": 10000,
+      "sha256": "9259388bf7efdb8887392ed77bf9af548e65694c4bb751328cc942edf429deea"
+    },
+    "a2/DEMO2.REC": {
+      "size": 10000,
+      "sha256": "dcd38d303d31444d8aaffa967531b55f511b08a706d2ca3b08626daf0fc3d42d"
+    },
+    "a2/DEMO3.REC": {
+      "size": 10000,
+      "sha256": "2eb257ea0226ea2ba6a5b797374621d1ce8a1c096a11340cbb832a0c7b491451"
+    },
+    "a2/DEMO4.REC": {
+      "size": 40000,
+      "sha256": "6ac78318757d3e19c66f049c1679b8551d5731351fb9c8095e346a284a9bf7ff"
+    },
+    "a2/DEMO5.REC": {
+      "size": 40000,
+      "sha256": "b21b749896118852f336b2059cee8bf3e767be3471d3d00ba8e548b12e3570cd"
+    },
+    "a2/EYE.CDG": {
+      "size": 18736,
+      "sha256": "e1173d07264218656bda4849d68ebc5465059abcb8f080cbe7018f5ab3b75533"
+    },
+    "a2/EYE.RGB": {
+      "size": 48,
+      "sha256": "296b5fc179ebeb567164dc9a99647bc74493147e5918fd33712bb38ff88b46f4"
+    },
+    "a2/KAO0.CD2": {
+      "size": 51216,
+      "sha256": "2a6e5213bd99287bae63090b7803d7dc15d0739ff129d360f483840ba80c1862"
+    },
+    "a2/KAO1.CD2": {
+      "size": 51216,
+      "sha256": "202abb3c0afd05f6344f947ffbb300000f899ceaa214dc7aff335cf6a93577fb"
+    },
+    "a2/KAO2.CD2": {
+      "size": 51216,
+      "sha256": "7b91581206d8f9c1e0f5581a5cc7981c1c7561b55316e3d20c37b77b19b89cc7"
+    },
+    "a2/KAO3.CD2": {
+      "size": 40976,
+      "sha256": "eb3d85789f02ac574421858cc42081fe20ed1c98976dd66e9f1f724eabd79b1b"
+    },
+    "a2/LS00.BB": {
+      "size": 2048,
+      "sha256": "77aa0211d7feb32fed6d5cca9a1c98342b68cbe92e22c5c2076cfd9a0b6e7eec"
+    },
+    "a2/MARI.BFT": {
+      "size": 2384,
+      "sha256": "05d44f3aa9d32c8ca51358dc75415faf7a2e2589c9e33bc5d891fe949e98a193"
+    },
+    "a2/MARI16.BFT": {
+      "size": 2129,
+      "sha256": "df1bc20b0c52d75cf9b6571c7b0807fa7f94437c7fcab33faef7b2b576f94077"
+    },
+    "a2/MIKO.EFC": {
+      "size": 1046,
+      "sha256": "a84a089bfc47ec2fe8702b181e6bffcf70cca7db5a41a7d5039e05c2e75b2e6a"
+    },
+    "a2/MIKO.EFS": {
+      "size": 8284,
+      "sha256": "12045fed57d7c5a07da0047ae13c6607cbc78155cfbf5baa719fc310131de607"
+    },
+    "a2/MIKO16.BFT": {
+      "size": 18384,
+      "sha256": "2189ec034ef9aac0d99e80d8037e2e529551c7a90ce7088e36ce4b269d023e02"
+    },
+    "a2/MIKO32.BFT": {
+      "size": 8272,
+      "sha256": "e9b8952da9df40c95ed5ee6c7bb785170144221fbff92481fbecbe79fc040a0c"
+    },
+    "a2/MIKOD.BFT": {
+      "size": 1232,
+      "sha256": "9c2dd3a4d9dbe478b7e9c8edae771cf507ce738873c2d0398187b3c559e5da92"
+    },
+    "a2/MIMA.BFT": {
+      "size": 2384,
+      "sha256": "ab707be8f5c63f2e02fc6b9ebcdb329ad6e1ccda95096ccff0d52f691eea4694"
+    },
+    "a2/MIMA16.BFT": {
+      "size": 2128,
+      "sha256": "287436d9c1e3e6e9f3ae4c2a408108948dec880d4bce0a4f5dad2da67b42d7a1"
+    },
+    "a2/REIMU.BFT": {
+      "size": 2384,
+      "sha256": "40064d9801e2be9fb8997d2df55dc8b85c46a38c5a6d8198d98c48221161589f"
+    },
+    "a2/REIMU16.BFT": {
+      "size": 2128,
+      "sha256": "cf7a7d86dd577fd6c5c57e38905438f262695aba519409090196228f439e259f"
+    },
+    "a2/ST00.BB": {
+      "size": 2048,
+      "sha256": "4b2f45a9589baa218cbd5333134b0f15d46d026f4d9b3f72a733c8cc70759ac4"
+    },
+    "a2/ST00.BB1": {
+      "size": 24656,
+      "sha256": "b4d71636244fcc5b71db9001273c6098416361deb8c30818c19b7b9a8983a9a2"
+    },
+    "a2/ST00.BFT": {
+      "size": 14416,
+      "sha256": "36dd22949a3730fe2341db293e8b04a4129ba0e81d90e2f4fcdb739b24688b53"
+    },
+    "a2/ST00.BMT": {
+      "size": 16464,
+      "sha256": "3255d44e54ddc62c5ed9612308bd7d6d7c21f08f75ed57585fc0febbd9481201"
+    },
+    "a2/ST00.M": {
+      "size": 5672,
+      "sha256": "76d007479480737ad6deee51cac786c10eacd776c280c446c13ab215878e76f0"
+    },
+    "a2/ST00.M2": {
+      "size": 8030,
+      "sha256": "7e0e398a72a5c95beb964de8861f03326498369f9e435dc98bd68c3b4e523b97"
+    },
+    "a2/ST00.MAP": {
+      "size": 5128,
+      "sha256": "e3d643efe6ac850cace85fdae1eee0e2b74dc5dd4d572ba187559e79ab11b9b9"
+    },
+    "a2/ST00.MPN": {
+      "size": 12214,
+      "sha256": "2d007f60739f47980ca7fe75e9b9222d60d2468b74a87c314c2a89734bd79859"
+    },
+    "a2/ST00.STD": {
+      "size": 3909,
+      "sha256": "c81a705bd4b54c92fbf2c1dccf2652b90d7383364422fd81a0fe64c5397d3729"
+    },
+    "a2/ST00B.M": {
+      "size": 3354,
+      "sha256": "27d9880b232d6dfea88be232fe5718282fafa64182308d384bede2a7031241e7"
+    },
+    "a2/ST00B.M2": {
+      "size": 4359,
+      "sha256": "6896f49bb1badba29235d458efc415768261554fd255bc561077cbf1bf4aabb6"
+    },
+    "a2/ST00BK.CDG": {
+      "size": 30736,
+      "sha256": "7cea702cc9181d101d7a1d21d227b35a071ab051c68ce305908303c11ccdef00"
+    },
+    "a2/ST01.BB": {
+      "size": 2048,
+      "sha256": "5c1de0936beceea515d828c6cdac41c5ed07855042d71e517c27e9fcbc334781"
+    },
+    "a2/ST01.BB1": {
+      "size": 24656,
+      "sha256": "b593e2fcf1b894362c917501b4cf79d0e34be845e1e3dfdcb1237a8e8fcce06f"
+    },
+    "a2/ST01.BFT": {
+      "size": 11344,
+      "sha256": "0e38e72e68acad2cde2e323af5d981eb3b5df0ce42807d0f88c49d2558656954"
+    },
+    "a2/ST01.BMT": {
+      "size": 16464,
+      "sha256": "09bea96c034fe2df58433d9eb046f603a4143ae0da12a31838c03053d757b426"
+    },
+    "a2/ST01.M": {
+      "size": 2537,
+      "sha256": "3bb003de880a29b0cdfe63274edff510714baf5c624206b62e3b6d9ea205e9e7"
+    },
+    "a2/ST01.M2": {
+      "size": 3238,
+      "sha256": "beddc9cc4016de4fae0c1c0c913396bedadba00ddbbb7f0d56cf911fc8be715f"
+    },
+    "a2/ST01.MAP": {
+      "size": 5128,
+      "sha256": "c590979c287ba2adcdd18ab252ec3975549dd8e20b179341b63f467914bc3b81"
+    },
+    "a2/ST01.MPN": {
+      "size": 12214,
+      "sha256": "bcb3eec4445f344e870a3107060977871dd88b177de1b238a40ea8b7a9006193"
+    },
+    "a2/ST01.STD": {
+      "size": 4386,
+      "sha256": "3748a9abeca1c984563b524af5cd61070c6cc587fe19d485272d44f193783372"
+    },
+    "a2/ST01B.M": {
+      "size": 2884,
+      "sha256": "cc5c727cc90de82dd99613e8145a856c8bc5079b37d48da1e2da8bce0fa86ed9"
+    },
+    "a2/ST01B.M2": {
+      "size": 3610,
+      "sha256": "45f1e66f43ae0689a0dbfe88d927a76e39ed258aaeff66b8ad68d2478b3cd3b9"
+    },
+    "a2/ST01BK.CDG": {
+      "size": 36880,
+      "sha256": "02e5d3f1eb174d283a41ad85734fe7dc3a32c5269488bd3751bb9f82e173277d"
+    },
+    "a2/ST02.BB": {
+      "size": 2048,
+      "sha256": "78d76561011d250a94e3b83610d66c4c281d2b9f139f5ad3196e2de2483665a5"
+    },
+    "a2/ST02.BB1": {
+      "size": 20560,
+      "sha256": "40a307a0184ec01c23c4adc4dd2c7db06623d4aa8414824239b2cab7f42f83ad"
+    },
+    "a2/ST02.BB2": {
+      "size": 3152,
+      "sha256": "d34a3ed67ac661e0e420dc97d08e458469e165ac6c37c4c1a63e98c31b530bc0"
+    },
+    "a2/ST02.BB3": {
+      "size": 3152,
+      "sha256": "1e54503e69c9fe3ce7d19c806b6a09ce8cae9a64f110c7f3cefb739b8aa47638"
+    },
+    "a2/ST02.BFT": {
+      "size": 14416,
+      "sha256": "5d811a8219543477a8672bacd45f1ffb42394d4077b49fef001dd49ea14de70b"
+    },
+    "a2/ST02.BMT": {
+      "size": 24656,
+      "sha256": "3c3249388722d7ddc21cf26d6ebf8f7ce5fd3646f0d30be593b3940d4abc9d50"
+    },
+    "a2/ST02.M": {
+      "size": 4142,
+      "sha256": "696d8fbe94008b4fcf81109e1681fc3032d59a7ac379461f032808acf8e7401b"
+    },
+    "a2/ST02.M2": {
+      "size": 5485,
+      "sha256": "caf1a6f54faccfc21176bfc40892d163ea71e089abae533b62c9a2887ae7cfee"
+    },
+    "a2/ST02.MAP": {
+      "size": 7688,
+      "sha256": "9f3c6d552eb1851135ea6300c515afce876bb1b2f94f80ab4ffd550871263381"
+    },
+    "a2/ST02.MPN": {
+      "size": 10806,
+      "sha256": "dffa71bbac74e56e6342f726a0de3c58725342e1161815ed0dec7f0526855252"
+    },
+    "a2/ST02.STD": {
+      "size": 3252,
+      "sha256": "9db5e3ca9770b6caaab998083ece7fa4d44438b6cb21d27cc246961e90be26d5"
+    },
+    "a2/ST02B.M": {
+      "size": 2548,
+      "sha256": "97f9258093be444f2eae5268ccffb885bda09c9d1cf563fac68291aa858bcc69"
+    },
+    "a2/ST02B.M2": {
+      "size": 3066,
+      "sha256": "6fb63bc74bbc30442b8114e18610c77e6ea6f2cd18b78b675130117843a665cf"
+    },
+    "a2/ST02BK.CDG": {
+      "size": 31312,
+      "sha256": "6121d9167364b18afdd9b7054ef0235e2f2f2949ba98afc67a276d2f1b9793e4"
+    },
+    "a2/ST03.BB": {
+      "size": 2048,
+      "sha256": "14c9daca8808bfc0ae3f05687316274e4f98d330ce53b6f4c1a0450576d9ea91"
+    },
+    "a2/ST03.BB1": {
+      "size": 32848,
+      "sha256": "fd16faf88480dd73abd14a8f0db3edd2e25ee8828f1e175ef5ea8037db545db7"
+    },
+    "a2/ST03.BB2": {
+      "size": 32848,
+      "sha256": "5840255ad08a2accb8aa6e18e6ebb0dab6f62fddcb1536a78dd608cc567ab609"
+    },
+    "a2/ST03.BB3": {
+      "size": 8272,
+      "sha256": "8fda761d0bbd683e35e6350b39f4ac3c4e0f56c090e18c18de034c53e69a7858"
+    },
+    "a2/ST03.BFT": {
+      "size": 14416,
+      "sha256": "18f766dcf61124d92bdd844d8ef5b3345d23b734e9271040a8964edd335cbfd5"
+    },
+    "a2/ST03.BMT": {
+      "size": 16464,
+      "sha256": "aec229c2282efc0592851c829b0762b95f3d2b9b4b9780804431d2bada25e49c"
+    },
+    "a2/ST03.M": {
+      "size": 3854,
+      "sha256": "a02cf0b0494467937bf5fc00e169c3280c56deea09f933082fc9b74db9321fa9"
+    },
+    "a2/ST03.M2": {
+      "size": 5119,
+      "sha256": "2dd85daf9227f9ebaa1f2e3573ed1e36371826e38df352cead94ee5c291f0771"
+    },
+    "a2/ST03.MAP": {
+      "size": 4488,
+      "sha256": "26151a1f3eaf0a85e7ad56c49aa0f409e4dfc657877d9e3c52e21b52de8fa6c1"
+    },
+    "a2/ST03.MPN": {
+      "size": 12342,
+      "sha256": "a71b4223257a8c2072c8a19e2236a3526d4bfe009d966e8a2b9a120689218f2a"
+    },
+    "a2/ST03.STD": {
+      "size": 5881,
+      "sha256": "8baec960a37cd284aed510b56447f82d19fa1240a04928dbb0e0f25c6d7111b9"
+    },
+    "a2/ST03B.M": {
+      "size": 2310,
+      "sha256": "9ef6d14ba6d5322feac47e0fff8be9a28f92376f5cb769ff06b99559820f99b7"
+    },
+    "a2/ST03B.M2": {
+      "size": 3095,
+      "sha256": "410b3fbd0f1f0769c90d1ef013543836889abb9fa2fd230e1737bc94f3498aa3"
+    },
+    "a2/ST03BK.CDG": {
+      "size": 32784,
+      "sha256": "4d382b965d3c527929fb0bb135471555454d6adc83cdc20bc29ed907d871f186"
+    },
+    "a2/ST03C.M": {
+      "size": 2234,
+      "sha256": "13ad3067169b8c9e75d4a9d617c528e378cecea980e5905787f785d5af372ef4"
+    },
+    "a2/ST03C.M2": {
+      "size": 2656,
+      "sha256": "d9f0e27290868e6cf2ec7feb754ea3c39b9e6219c9a5c45a9723d910eca88c93"
+    },
+    "a2/ST03D.M": {
+      "size": 2497,
+      "sha256": "3c75cfd4566c28bed3af161ab4e5853108af632b77e2eddda2c0c5896a5d64d1"
+    },
+    "a2/ST03D.M2": {
+      "size": 3111,
+      "sha256": "5c92a3fa1b46c846d13bfc330962319cd063ce33515e37e0568f68b289041170"
+    },
+    "a2/ST04.BB": {
+      "size": 2048,
+      "sha256": "118e03f7d2153086a1f0bc3372f59f3ca28720fb3a196d73c36c79b42a055b2d"
+    },
+    "a2/ST04.BB1": {
+      "size": 26704,
+      "sha256": "26151f3a26ef2c82f0a4fee26dcc683c91ed62675051798623f3a3b19f7e82bc"
+    },
+    "a2/ST04.BB2": {
+      "size": 18512,
+      "sha256": "e2517d3279987da3b121bff1e420ba416d57754eb41e1a300c4b4aea37d0d5d0"
+    },
+    "a2/ST04.BFT": {
+      "size": 16464,
+      "sha256": "b0a11f7602ed8cc7d7ec88fdc18496138d0009a4371cdd38b1a6654c4cb6991e"
+    },
+    "a2/ST04.BMT": {
+      "size": 16464,
+      "sha256": "cc63de1b6032e4ac16d723c82eeac8a2ad2a161dc21d314642e7495798a17e7a"
+    },
+    "a2/ST04.M": {
+      "size": 4017,
+      "sha256": "b9bb6c4d885143d5b10a2d8089a30c013e444e4954b9d60c6b26506587bc7aed"
+    },
+    "a2/ST04.M2": {
+      "size": 5571,
+      "sha256": "25088af6900cf1e1c72c7240fefe0247eba0fa96c0b276a07cb894045f76e265"
+    },
+    "a2/ST04.MAP": {
+      "size": 4488,
+      "sha256": "04b4a059a193b237c7ab9f694fe56ec9946ae11558875a8fc1fa7a11be2f6872"
+    },
+    "a2/ST04.MPN": {
+      "size": 12854,
+      "sha256": "ada5da7baa2024ab3ce9b79ca7a8d5036858c4debd0d0f6f4812e2abd5dc296b"
+    },
+    "a2/ST04.STD": {
+      "size": 4547,
+      "sha256": "99491d7832cb8a180267fc8576857cb613a22ff672345b1b0e4ccb7c21379dd3"
+    },
+    "a2/ST04B.M": {
+      "size": 3480,
+      "sha256": "966deee81de81c017171f5a4cf9fe59f0f588254eb9219a05081efeaeebd08be"
+    },
+    "a2/ST04B.M2": {
+      "size": 4825,
+      "sha256": "cbe7a57e730bd76a32043d12c683904d417ca3cab7922c8a2b91bb73e4b1aecf"
+    },
+    "a2/ST04BK.CDG": {
+      "size": 36880,
+      "sha256": "154b1ac1eb643c7d6432cabdaffa74cfe0f4706fbd0bf9b3a46ba732133347a5"
+    },
+    "a2/ST05.BB": {
+      "size": 2048,
+      "sha256": "eadbb79bf703d944342dc0d751811bede3de72122dbe119b83e65873a8e1c21d"
+    },
+    "a2/ST05.BB1": {
+      "size": 8272,
+      "sha256": "7adff7cbbcbac7ad1ed68f65674019d9ccc496fdb1b40c8f881e7eddb31f3aa3"
+    },
+    "a2/ST05.BB2": {
+      "size": 24656,
+      "sha256": "a7ac12bf2325ab15d7245a3c5280e6124049403b43b7df367f435b0308931cb6"
+    },
+    "a2/ST05.BB3": {
+      "size": 24656,
+      "sha256": "1c2d5e4bb1c0c73a203e3a31277f3161ab39654b4a33faefb8312a01781387ac"
+    },
+    "a2/ST05.BB4": {
+      "size": 4176,
+      "sha256": "ee1562bf5f74b673940792a0f754387a5d752e2d945ebcbcc04347b33735ac6c"
+    },
+    "a2/ST05.M": {
+      "size": 1056,
+      "sha256": "704263e358bb30ee844a8be7faed4bf0a97bf6210737539d5aa1498ffb987f43"
+    },
+    "a2/ST05.M2": {
+      "size": 1340,
+      "sha256": "9a925d1e48e6135f0cf8bcc75cbbab57d9e0434c41b603b6ba32a3da1d860c97"
+    },
+    "a2/ST05.MAP": {
+      "size": 4488,
+      "sha256": "04b4a059a193b237c7ab9f694fe56ec9946ae11558875a8fc1fa7a11be2f6872"
+    },
+    "a2/ST05.STD": {
+      "size": 1250,
+      "sha256": "c2abde1ccceb53956bd8036733894aae79efce36f4cbd7c8629d853911f633b0"
+    },
+    "a2/ST05B.M": {
+      "size": 3306,
+      "sha256": "f5a5a9a7a493ba0ae7e589b8d177d6fe8389c2f02863a82bc721ced171c98eb7"
+    },
+    "a2/ST05B.M2": {
+      "size": 4238,
+      "sha256": "d85f593668fba3a19313a807d4a98c77812c5d5132723ae5954313ea617c5c68"
+    },
+    "a2/ST05BK.CDG": {
+      "size": 36880,
+      "sha256": "4e3ddb08cf7003a4840e60ed647d3efdf4b4498193b5b19848a0ff15a657fa5e"
+    },
+    "a2/ST05BK2.CDG": {
+      "size": 24592,
+      "sha256": "0daa76d085535b6a7a453f13101d1e857dcb75969cc74f31bc162eae524689ad"
+    },
+    "a2/ST06.BB1": {
+      "size": 32848,
+      "sha256": "f876bb51429cdf52ed0f4aa257615a0cc2bb0a25f201dc4fb999d0d7433e3b92"
+    },
+    "a2/ST06.BB2": {
+      "size": 16464,
+      "sha256": "53f2fd51f8beae89c2d9615b4e4200ba273e7dcd253826b87040abb754cb1f06"
+    },
+    "a2/ST06.BFT": {
+      "size": 20560,
+      "sha256": "28a8adaaf9416da0dc104e28aaeb2efc21da79fe901c4cac19aa9035161d292b"
+    },
+    "a2/ST06.BMT": {
+      "size": 8272,
+      "sha256": "f7cc98cc782eb5e4d270d0e597036778dd4528ca7dfc3098f796f470b7b19fba"
+    },
+    "a2/ST06.M": {
+      "size": 4100,
+      "sha256": "72ce6a4eb7397126fefa063b9457de61899fa153c79a9761fa01d53438f974fa"
+    },
+    "a2/ST06.M2": {
+      "size": 5985,
+      "sha256": "21b6dafa63605955f4192afe811434b2b04d72b63fcdc64b777dbedcf534c0b8"
+    },
+    "a2/ST06.MAP": {
+      "size": 7688,
+      "sha256": "a287d0e56b02aaf41e72f1cb9268806a904feb94e7ca235ba73d7220a25cb498"
+    },
+    "a2/ST06.MPN": {
+      "size": 11830,
+      "sha256": "d8c7468efb6cb0b83dabdf9fddf99462fdbcfb43031475399737650d5f51272b"
+    },
+    "a2/ST06.STD": {
+      "size": 4263,
+      "sha256": "c37026e2001f4df58b51b7f5512d6b580834225d56781c172d00b7a4d67d1225"
+    },
+    "a2/ST06B.M": {
+      "size": 2912,
+      "sha256": "4f5f33f750128f1233bcac2dd2763471d60a15f8a762d262dd0a4fb50e5a2b4e"
+    },
+    "a2/ST06B.M2": {
+      "size": 3898,
+      "sha256": "59a4025582c7fd0573cc101af8aecfb1aa575e64e936af3b22b6c15416db6d00"
+    },
+    "a2/ST06_16.BFT": {
+      "size": 18384,
+      "sha256": "e8b1a49bf61d7a22cfa261729d150634da8cb3808b67f769e854f46afedf6fc8"
+    },
+    "a2/TXT1.BB": {
+      "size": 2048,
+      "sha256": "759cd4842048f866bcc7575e675892f6346b0336e352525a3c81b488cf1c0205"
+    },
+    "a2/TXT2.BB": {
+      "size": 2048,
+      "sha256": "10fb2e81761b955ba543fbf4c2ec5c9cf02b2f53bd7d3639be3cd74067a416ec"
+    },
+    "a2/YUKA.BFT": {
+      "size": 2384,
+      "sha256": "94a3d31170bda74c64ac4a60bec21e685f8a02fbb797ea15ed73292243dc3d2b"
+    },
+    "a2/YUKA16.BFT": {
+      "size": 2129,
+      "sha256": "b8094b97a1b5c16d995f8584448a60cb91ed8f9ae4e86c97b71fa51f3453528d"
+    },
+    "a2/_DM00.TX2": {
+      "size": 2148,
+      "sha256": "86b259cc043380dab28e6059dc8572f896942184f6b65102e0412f486ef02f5e"
+    },
+    "a2/_DM01.TX2": {
+      "size": 2061,
+      "sha256": "88b8f1f2525e01f77be3fec9cf39d5b7b7cc695f8d073125b3791fd25070efb7"
+    },
+    "a2/_DM02.TX2": {
+      "size": 2146,
+      "sha256": "3ab02a2c3e5be48853f3ae69a70e157240f69172ec82b4f0d8bc1c687497859a"
+    },
+    "a2/_DM03.TX2": {
+      "size": 2510,
+      "sha256": "7c5722b2dd2a9f31397fed126fe444bf73b0cb81dc050b59d05e8edc4cbd07f6"
+    },
+    "a2/_DM04.TX2": {
+      "size": 4993,
+      "sha256": "d4e0deb9e4acd727eaad1a1a0cc2f340c7e6b9eec3c715dad7f9d8080200be95"
+    },
+    "a2/_DM05.TX2": {
+      "size": 3970,
+      "sha256": "a8c059596600a149c3bd4f45a8f3e06edb9d6f75e96b94a9c144d671895cb823"
+    },
+    "a2/_DM06.TX2": {
+      "size": 2414,
+      "sha256": "3489376aa851e880038a09538af936570d1e066c5ba4af8843e90792ad056143"
+    },
+    "a2/_DM08.TX2": {
+      "size": 1366,
+      "sha256": "9463580f8b4b80c48c0c53f6eafd13599f20152a1a4a2a0f03963474d0fcf416"
+    },
+    "a2/_DM09.TX2": {
+      "size": 1146,
+      "sha256": "ac0771e392f48aa4cd53c2d2d7e031dc2d1867d8a4a1729dbfbf700cb4d87319"
+    },
+    "a3/ED00.M": {
+      "size": 1043,
+      "sha256": "37b85fdb13ba39caf47b422fa7499330ab8d882a694e9c322e6b695f59b8778e"
+    },
+    "a3/ED00.M2": {
+      "size": 1655,
+      "sha256": "5fac32002a817fa0e5b243ce49c23ba4197cee8446af257d1cac79fb9b6e7f7a"
+    },
+    "a3/ED01.M": {
+      "size": 1079,
+      "sha256": "582434185cb30e0dec09a1081e393ee8e03e7a9aa2b8f035c69f7ff4bfd83fa3"
+    },
+    "a3/ED01.M2": {
+      "size": 1521,
+      "sha256": "9bda1761ea3d82964600670e81fc15ad565870861a748defdf321f211edd8fa1"
+    },
+    "a3/ED02.M": {
+      "size": 1528,
+      "sha256": "232841654d3d6535a826f3aac17158cf480ad743e0a81b7a40b8a9e9a2755d66"
+    },
+    "a3/ED02.M2": {
+      "size": 2628,
+      "sha256": "193e6d62c6f4cfdf0c6359ff97e58ae1e6e4a58bb6247df289c68df5d7aa9ddb"
+    },
+    "a3/EXED.M": {
+      "size": 3011,
+      "sha256": "60384410fd3523044bbe50878e1dc223a5ecf5dc3de350345164301893dde4ea"
+    },
+    "a3/EXED.M2": {
+      "size": 4634,
+      "sha256": "f7ec0fdb7511bc8423cfb4f405256f963d76405d0c6b65ac61a2dcf81cbd6e46"
+    },
+    "a3/G_END1.M": {
+      "size": 717,
+      "sha256": "2e26e2cdc984a690281c746f24b466d2995d6c47724578a84dc798b27850c30a"
+    },
+    "a3/G_END1.M2": {
+      "size": 895,
+      "sha256": "07c705cac24d31c58b1f52f157777947d0a392d3b88796c34dd6c2dd8530cb89"
+    },
+    "a3/G_END2.M": {
+      "size": 1029,
+      "sha256": "c2ad1110b81fa242d575c7ad2c4432b57f30c0212a7fa48f33c79acb772c7d80"
+    },
+    "a3/G_END2.M2": {
+      "size": 1210,
+      "sha256": "5d1a0ea53feec993509ec6a75ed943b29a6751f5d3d5fa68ffa44eb212ba1b78"
+    },
+    "a3/G_NAME.M": {
+      "size": 1575,
+      "sha256": "7398fd6fb04660a726e0430737cbb4d48b05f9a2f6fea0645a617a7b1e59ccf8"
+    },
+    "a3/G_NAME.M2": {
+      "size": 2605,
+      "sha256": "a84b983142d25355733a92d0b41fbdaf992d24f7233ec447e17182a201f41f56"
+    },
+    "a3/G_NG00.M": {
+      "size": 6018,
+      "sha256": "2684f96b4d8720a5d7aa0c064b1d94785f71de481f4b9fab00a053cde2ea0188"
+    },
+    "a3/G_NG00.M2": {
+      "size": 5109,
+      "sha256": "2e4e3f88381f5872b297a83b0f6f13a0657f045ee0149ecab0134d435e4b4bbd"
+    },
+    "a3/G_NG01.M": {
+      "size": 4215,
+      "sha256": "cc06deced8932c14b7a50f759c903ccfe1f1d64db81040b62ed4528e7e096818"
+    },
+    "a3/G_NG01.M2": {
+      "size": 5147,
+      "sha256": "812f6a88aa857aeb0c755b03025058795d4747d0564a3fb2683db30ad6f5efb4"
+    },
+    "a3/G_NG02.M": {
+      "size": 3612,
+      "sha256": "62c9a4d6fbe6c8f85afb442356a164138111965448504e9d8d15a0600ec9787d"
+    },
+    "a3/G_NG02.M2": {
+      "size": 4410,
+      "sha256": "f92321e6a763da102f2af03cf0c69e4c6027d1e1175f5c3943253a33af91626e"
+    },
+    "a3/G_NG03.M": {
+      "size": 2719,
+      "sha256": "ca570dbca2172c2bf455f4563b74ae78176a12a01a2d497ed87f0335c33bf171"
+    },
+    "a3/G_NG03.M2": {
+      "size": 3521,
+      "sha256": "edf354d6c194fbac5f95ddd036f0d2037a1fca858e8199323977951f88ff5628"
+    },
+    "a3/G_NG04.M": {
+      "size": 5573,
+      "sha256": "f07dfdae03d16c07d7c7ce065befcb902aa8cf877a992b1047ccb66e32228972"
+    },
+    "a3/G_NG04.M2": {
+      "size": 7947,
+      "sha256": "2418eab1ca43148aa64342628f689e7fbb7d96b47ffeff323ee3f3ef8a67eff6"
+    },
+    "a3/G_NG05.M": {
+      "size": 2092,
+      "sha256": "f6fbbdc67c12d0c9f82d6213528ee06c5cfde8fe9a1c5a7ff88253ad2520be54"
+    },
+    "a3/G_NG05.M2": {
+      "size": 3441,
+      "sha256": "74c4bc3e6afe01b24c6f360d5634f3ae56bdd6d949e845d43e7ff41cc0590843"
+    },
+    "a3/G_OP.M": {
+      "size": 2840,
+      "sha256": "2d2eb4170154dd1694d2a0add916ad34c69c8586f2f03d4808c0376fbc05b544"
+    },
+    "a3/G_OP.M2": {
+      "size": 3711,
+      "sha256": "09fa2fd5b755ce2e1702df1a0ffc196c4e6955a8a9a40d8a92f8616bdce45b71"
+    },
+    "a3/G_ST00.M": {
+      "size": 3976,
+      "sha256": "6a5d5f5cd75c7ea47f87add1eb87c34ddc23bb96e10191e93eb396752875d7cf"
+    },
+    "a3/G_ST00.M2": {
+      "size": 5150,
+      "sha256": "81cb6a7b813c08affd9c08be554b75cd0d99d062e07143549b9b6152847f01ab"
+    },
+    "a3/G_ST00B.M": {
+      "size": 4500,
+      "sha256": "ea989f03652e83a61da1b1db00071c7abc6b34cbe2db574439098319e51fe0b2"
+    },
+    "a3/G_ST00B.M2": {
+      "size": 4854,
+      "sha256": "d497e49fbd26a169112cdddc50973936ff502f622c31643f94f50623334e3b7f"
+    },
+    "a3/G_ST01.M": {
+      "size": 2627,
+      "sha256": "00a8ffe94bf77e74697d4892c2bba8146d2f5d4e5f663451a2e486553673ab05"
+    },
+    "a3/G_ST01.M2": {
+      "size": 3535,
+      "sha256": "6a51d200d9efe653c8e74041a08d475eece444deab9ebe70a1484ec99d0daa33"
+    },
+    "a3/G_ST01B.M": {
+      "size": 2975,
+      "sha256": "e7957afba2d22e73d68e9241c02cb2ff864f8222bbcc27ccd5c4454508fdfd58"
+    },
+    "a3/G_ST01B.M2": {
+      "size": 4064,
+      "sha256": "3d9c071e1f6169f048a75e8ab74c16026a136f94743e4f74138d50e9ce2762d1"
+    },
+    "a3/G_ST02.M": {
+      "size": 3520,
+      "sha256": "e47225519da53badde97be0d970056f9f093f4eb42ef34d850d958bdfeee8197"
+    },
+    "a3/G_ST02.M2": {
+      "size": 4352,
+      "sha256": "60e0e4e9742db3d97bd02238f2602ad7f671c71077479d71593e69710be8f130"
+    },
+    "a3/G_ST02B.M": {
+      "size": 3323,
+      "sha256": "84d251f4289686682f9586bd89ce9bd10e3c03b38eeb391ec673570edcc41f19"
+    },
+    "a3/G_ST02B.M2": {
+      "size": 4377,
+      "sha256": "8d77e5c41d514ee87f14f82b5da78688a20c7453d09c3ccd38a25500b4f2b616"
+    },
+    "a3/G_ST03.M": {
+      "size": 5642,
+      "sha256": "34f155750970a2a3b405339efa5ec2722b28e67a2ea89aa82c0d161dc4e28866"
+    },
+    "a3/G_ST03.M2": {
+      "size": 7552,
+      "sha256": "ea83e639019f869738fc0e814e282bba52ae38b5d219171f6936ca4fceaea0d3"
+    },
+    "a3/G_ST03B.M": {
+      "size": 2743,
+      "sha256": "91362634abe1d33d8fe3a18d13327b7cef51b04ea18221aa5cc5dc7c105a2cfc"
+    },
+    "a3/G_ST03B.M2": {
+      "size": 3675,
+      "sha256": "3eee37c71991f708dddc0c790e0c1850e57445d0d24beab90e33ad3f16d095e7"
+    },
+    "a3/G_ST03C.M": {
+      "size": 3177,
+      "sha256": "79bbfee8fe2aa7699f556ea50b0c3189e422ecb1e2e1ac6340567a66742e10e4"
+    },
+    "a3/G_ST03C.M2": {
+      "size": 4323,
+      "sha256": "a561de5e6c15921c6f4470992d44ec81fbb036b9a5b2dc082c366a6eef039681"
+    },
+    "a3/G_ST04.M": {
+      "size": 3844,
+      "sha256": "2685a7eb67da74299188acda9524b1cf545b7b02db1a4a51fbf54f909b2e490a"
+    },
+    "a3/G_ST04.M2": {
+      "size": 5218,
+      "sha256": "5591141ef48d7c46f22ce4d2a9fb1abb1778acfceb6b7e30ad903556c7962ed4"
+    },
+    "a3/G_ST04B.M": {
+      "size": 5187,
+      "sha256": "8e4b021b09e2c48e8c68bb24d2df16031666700dbc6076580e994dac5b0cc28a"
+    },
+    "a3/G_ST04B.M2": {
+      "size": 6917,
+      "sha256": "ae0f560937d51b8f16a1178ac68d5555fad102447b0dcd8687bdd344505ab180"
+    },
+    "a3/G_ST05.M": {
+      "size": 2598,
+      "sha256": "47d7efb16859aa84e024b51937c12b6359caa6ef23ba7160ac1ad155f8db7085"
+    },
+    "a3/G_ST05.M2": {
+      "size": 3354,
+      "sha256": "7e049cf5ee425238ed5b571a9b0afc1d3e50d048cbf37bbea20a7bd608ce054a"
+    },
+    "a3/G_ST05B.M": {
+      "size": 5652,
+      "sha256": "3d14c16a33f46ffd40d813ef9a587b4738eb1baa15aacc44077274b8a7d891b1"
+    },
+    "a3/G_ST05B.M2": {
+      "size": 8099,
+      "sha256": "b025833624ae638448ec5da45d9e49a56dad9d3e73d96c24687e40702e185c9a"
+    },
+    "a3/G_ST06.M": {
+      "size": 3630,
+      "sha256": "cb7c9fe5f9a947a25e8117febfffab519f7c607afbae8f47f0f4a2e4ceea7302"
+    },
+    "a3/G_ST06.M2": {
+      "size": 5099,
+      "sha256": "125ea19abf7909096df0ac77538f9424eee6fd5fe59e245dfd08b2897963fa2c"
+    },
+    "a3/G_ST06B.M": {
+      "size": 2834,
+      "sha256": "6d837ce58825fe8289a3d7cc1d164e1066236beb1037485fe28988832a601dd5"
+    },
+    "a3/G_ST06B.M2": {
+      "size": 3601,
+      "sha256": "d4a60728d74842b36e9199b796c1a9f07a8d9977e75f0e0a37a45bf1892a4631"
+    },
+    "a3/G_ST06C.M": {
+      "size": 3729,
+      "sha256": "88dbc3c37cd5fdee4636952f87eae1e0e9eabf40a2bd3e4c0287da0d96f69d08"
+    },
+    "a3/G_ST06C.M2": {
+      "size": 4853,
+      "sha256": "dbc638fed816cb2f38c0dcef470b689ff3061148a72139b9deb93ef42ba56861"
+    },
+    "a3/G_ST10.M": {
+      "size": 2588,
+      "sha256": "447dbd21ce8a8563d11f9443af96107e03f74ce80f36885916b71a8db430b89d"
+    },
+    "a3/G_ST10.M2": {
+      "size": 3419,
+      "sha256": "5833aa3b8fb67bbf249ed9964aa88bc651aa76445a599eea70d91044c04b693f"
+    },
+    "a3/G_STAFF.M": {
+      "size": 3255,
+      "sha256": "30b3da00e227a372078445cc9472ebe1bf4879d05616dff74259fe532646511d"
+    },
+    "a3/G_STAFF.M2": {
+      "size": 4695,
+      "sha256": "edc7513f8fde1cf6f1d56f964781f07cb72d12e67fb581a4511558f723a6b68a"
+    },
+    "a3/H_END.M": {
+      "size": 1212,
+      "sha256": "6c90887c12d632cce23d26826c87fe6e12dc17511a1bfd5c452cea9e0e8ff296"
+    },
+    "a3/H_NG00.M": {
+      "size": 3059,
+      "sha256": "60b82b045385261a41ef7247b2e01bfaf61f12cccf434f600468a90972ad09b4"
+    },
+    "a3/H_NG01.M": {
+      "size": 2552,
+      "sha256": "b532f59a14ec6803b902c6ee639e7c28ff0a5b12736cc6ddd43207bec9675197"
+    },
+    "a3/H_NG02.M": {
+      "size": 2251,
+      "sha256": "7c8bda7fdbb496292c1e1d942e7eb3e8614af7fcb2302b55baf7325954efd063"
+    },
+    "a3/H_OP.M": {
+      "size": 2950,
+      "sha256": "b52919dfb2490ce6d68fb7312248d8d49cb2fc1f5874a60d746bb5ae78399bd9"
+    },
+    "a3/H_ST00.M": {
+      "size": 2331,
+      "sha256": "61cac6a8b307a4b682ce87f2a110eed2f12c143f0a4cb943d0539184f28309d8"
+    },
+    "a3/H_ST00B.M": {
+      "size": 2075,
+      "sha256": "a179c6b159a3feda1aa0e91b4697d37168fc46bbdbcf9ccb86a5255137667c7f"
+    },
+    "a3/H_ST01.M": {
+      "size": 2828,
+      "sha256": "2d08c117025b6e1ac2379095ee707b007a8ecad56c2f96cbc85470761fa1198b"
+    },
+    "a3/H_ST01B.M": {
+      "size": 3085,
+      "sha256": "a171f6408b73d89deedd27c084086b6c7d5b7f10777acf99862d3cc92a8b86e1"
+    },
+    "a3/H_ST02.M": {
+      "size": 1779,
+      "sha256": "6c39a5606b033de590ec8df8bbbd60552078ce131ad59e3e431ec7b5bd4a0a6b"
+    },
+    "a3/H_ST02B.M": {
+      "size": 2115,
+      "sha256": "5e7c4592c68d77fcc91e6dfcaedf6d3f1aadbaa829fc3c59d32247e9194d3ae4"
+    },
+    "a3/H_ST03.M": {
+      "size": 4102,
+      "sha256": "c3d3021ef977da0e19369f5146cb009ecb28fef59dbad64dbf65966383200ac0"
+    },
+    "a3/H_ST03B.M": {
+      "size": 4091,
+      "sha256": "76df1c8d539a1a43eafac992ecdc4a2339a13e354f93c2b39d0fe67042c6b73a"
+    },
+    "a3/H_ST04.M": {
+      "size": 4681,
+      "sha256": "42d4d1a4e06a7d68e5e995c00984437902cb9c344ac1d45b6dfd4e01483f27ea"
+    },
+    "a3/H_ST04B.M": {
+      "size": 3555,
+      "sha256": "4d4160512e71e47475a3efe9084e19e38da09d26ddc89016e857e73e18e93e50"
+    },
+    "a3/H_ST05.M": {
+      "size": 4056,
+      "sha256": "1a744f2f8873e721eacca00b5e063d4ef5e502bcdbbff5f70e52eb77fadeb02a"
+    },
+    "a3/H_ST05B.M": {
+      "size": 3860,
+      "sha256": "4abe83fb1a17b4989c0e6b391ccfda2c9ab44b32250c3970c0d50119924bf08c"
+    },
+    "a3/H_STAFF.M": {
+      "size": 2925,
+      "sha256": "8686b89db2b4de853c086bfdb440282d30f7e7e3c0d76e099b54c2dde9b84d08"
+    },
+    "a3/NAME.M": {
+      "size": 1544,
+      "sha256": "151ee4c4c5031f12246214450e573d1aa24347a2556c235c3e4439845e6dd119"
+    },
+    "a3/NAME.M2": {
+      "size": 2439,
+      "sha256": "f9975584b51fe83c90e407a96426b346559e95f50c40339575c91b559342374f"
+    },
+    "a3/OP.M": {
+      "size": 2950,
+      "sha256": "f17abaa2231230fc09cf858b5ef51d583e1876e6e7160805856659c71f7f83ff"
+    },
+    "a3/OP.M2": {
+      "size": 4901,
+      "sha256": "2d12cca02d136a770d35a0bd06ecf54e70ee5a596c025ab5e1c61189222fa67b"
+    },
+    "a3/R_00.M": {
+      "size": 1484,
+      "sha256": "e6bbb413b1ec7f7386107c6b165227bcb419d8c43101ab59ec8f2da4dd5caf2c"
+    },
+    "a3/R_00.M2": {
+      "size": 2144,
+      "sha256": "578a29744f1f2add0bee8093c40c2906a8b47c11826d55c0a63f75ef17c96161"
+    },
+    "a3/R_01.M": {
+      "size": 1804,
+      "sha256": "6295c6fc14fdff36af2ca2629d74ca474177e372339e504e0981be75a650825b"
+    },
+    "a3/R_01.M2": {
+      "size": 2351,
+      "sha256": "8e04f9323bc2d9238e61ae4791e03c8ee56d7898f6b08c81a893914292690969"
+    },
+    "a3/R_02.M": {
+      "size": 2022,
+      "sha256": "abc15f74ba2efb4fc17f4d4ff61a63b1a5878fb7b1a62383c4d5df3a49eb6e88"
+    },
+    "a3/R_02.M2": {
+      "size": 2372,
+      "sha256": "9f9c7ef05319e5861110c705705968470c0f8f93cc411e89d5a4bc4182b909ba"
+    },
+    "a3/R_03.M": {
+      "size": 1526,
+      "sha256": "9441070c756d47eeb0dcac4251d0f16fce7b1e60ffbb4c5f490b90357658942c"
+    },
+    "a3/R_03.M2": {
+      "size": 2415,
+      "sha256": "0df281ec21a42405f7b1f7e5027e93156636cdac2ab3449abfa937ab09760475"
+    },
+    "a3/R_04.M": {
+      "size": 2710,
+      "sha256": "22f2048105ec8bb8cb91ee28bf33f012d96aaa7630146283bbc4649662cbcfd1"
+    },
+    "a3/R_04.M2": {
+      "size": 3186,
+      "sha256": "7435dc97764b8b542aa4c8a6185b6f4705cf6547908e181332001054a0ed6645"
+    },
+    "a3/R_05.M": {
+      "size": 1977,
+      "sha256": "bb53d987f083f6281e3f14828687cf9dfbc7839633018500e707304473bfa84e"
+    },
+    "a3/R_05.M2": {
+      "size": 3153,
+      "sha256": "3a94de1a9a3e16f6e57f97d0059bbf51cac76560020851c9b620396a1f59864f"
+    },
+    "a3/R_06.M": {
+      "size": 2079,
+      "sha256": "1ed0590a71e6c0af7dfb3bf610f8943abfb80fffe63807a699cd14453e6f925d"
+    },
+    "a3/R_06.M2": {
+      "size": 3099,
+      "sha256": "3255252d9d6700521d1ff4fc314fa8682d2e00cd556a0d5b5cf3fc1f8a1b2ea1"
+    },
+    "a3/R_07.M": {
+      "size": 2692,
+      "sha256": "d8fe8a115b370749419b9e19e09403a9ea3e06663ddf78828b6f290d24097f36"
+    },
+    "a3/R_07.M2": {
+      "size": 4038,
+      "sha256": "05fa23adc007e6b28e538c770b3786e512176f24b1d4c624399c29e77f857a6f"
+    },
+    "a3/R_08.M": {
+      "size": 3035,
+      "sha256": "9a719a06c1652fc49ced9265f207a96c7fc1a19fcc58f279eb290608ca016190"
+    },
+    "a3/R_08.M2": {
+      "size": 4232,
+      "sha256": "80f62fb83ee491ddec44581e81c19acc48c9bad20f0517675a24ef20c9cf744f"
+    },
+    "a3/R_09.M": {
+      "size": 3085,
+      "sha256": "afc068491822566fb5784d79e6ef8d6c654eca4d663daf9f3a3c9dbb801ea218"
+    },
+    "a3/R_09.M2": {
+      "size": 3863,
+      "sha256": "acfe0a83365b6868cc21234bc4dc71492abf0f525d460086c01247e00da03244"
+    },
+    "a3/R_10.M": {
+      "size": 2606,
+      "sha256": "6fa9d8d8ce1da3b3b38b4b506c4209e341409c9d5cafe8ab809d21b43419dd35"
+    },
+    "a3/R_10.M2": {
+      "size": 3414,
+      "sha256": "0c27fd3c4336b66aac1693fdb4aa1cc08ff7e9b1cb619175cf30732d7d60a39d"
+    },
+    "a3/R_11.M": {
+      "size": 2522,
+      "sha256": "28e3e2fd3d8c0a16786f09cd96ab2597264808d6a7e8d204fccfee77e2eaa49e"
+    },
+    "a3/R_11.M2": {
+      "size": 3715,
+      "sha256": "4ffc4f23c52ad79f566d3a41295909206d0c4a9b8209f340511a9340da4122df"
+    },
+    "a3/R_12.M": {
+      "size": 4162,
+      "sha256": "94712071ab5d9518256008a5b650eb7f94891008c5b438bea9074be792fc1b40"
+    },
+    "a3/R_12.M2": {
+      "size": 5748,
+      "sha256": "0954eaaca7b9cf0c56f5a440eff6e8bbb6f24fe701d61144a2c23c717382b2d6"
+    },
+    "a3/R_13.M": {
+      "size": 683,
+      "sha256": "bbecb6ab1af41c0012b7db79c9e06f57b1943b9be231ca5c222754579c4a3f80"
+    },
+    "a3/R_13.M2": {
+      "size": 961,
+      "sha256": "c644a92bd496b477bb156e7152083a0df3e1980aee7fb9d06b925587e07f079d"
+    },
+    "a3/ST00.M": {
+      "size": 5672,
+      "sha256": "76d007479480737ad6deee51cac786c10eacd776c280c446c13ab215878e76f0"
+    },
+    "a3/ST00.M2": {
+      "size": 8030,
+      "sha256": "7e0e398a72a5c95beb964de8861f03326498369f9e435dc98bd68c3b4e523b97"
+    },
+    "a3/ST00B.M": {
+      "size": 3354,
+      "sha256": "27d9880b232d6dfea88be232fe5718282fafa64182308d384bede2a7031241e7"
+    },
+    "a3/ST00B.M2": {
+      "size": 4359,
+      "sha256": "6896f49bb1badba29235d458efc415768261554fd255bc561077cbf1bf4aabb6"
+    },
+    "a3/ST01.M": {
+      "size": 2537,
+      "sha256": "3bb003de880a29b0cdfe63274edff510714baf5c624206b62e3b6d9ea205e9e7"
+    },
+    "a3/ST01.M2": {
+      "size": 3238,
+      "sha256": "beddc9cc4016de4fae0c1c0c913396bedadba00ddbbb7f0d56cf911fc8be715f"
+    },
+    "a3/ST01B.M": {
+      "size": 2884,
+      "sha256": "cc5c727cc90de82dd99613e8145a856c8bc5079b37d48da1e2da8bce0fa86ed9"
+    },
+    "a3/ST01B.M2": {
+      "size": 3610,
+      "sha256": "45f1e66f43ae0689a0dbfe88d927a76e39ed258aaeff66b8ad68d2478b3cd3b9"
+    },
+    "a3/ST02.M": {
+      "size": 4142,
+      "sha256": "696d8fbe94008b4fcf81109e1681fc3032d59a7ac379461f032808acf8e7401b"
+    },
+    "a3/ST02.M2": {
+      "size": 5485,
+      "sha256": "caf1a6f54faccfc21176bfc40892d163ea71e089abae533b62c9a2887ae7cfee"
+    },
+    "a3/ST02B.M": {
+      "size": 2548,
+      "sha256": "97f9258093be444f2eae5268ccffb885bda09c9d1cf563fac68291aa858bcc69"
+    },
+    "a3/ST02B.M2": {
+      "size": 3066,
+      "sha256": "6fb63bc74bbc30442b8114e18610c77e6ea6f2cd18b78b675130117843a665cf"
+    },
+    "a3/ST03.M": {
+      "size": 3854,
+      "sha256": "a02cf0b0494467937bf5fc00e169c3280c56deea09f933082fc9b74db9321fa9"
+    },
+    "a3/ST03.M2": {
+      "size": 5119,
+      "sha256": "2dd85daf9227f9ebaa1f2e3573ed1e36371826e38df352cead94ee5c291f0771"
+    },
+    "a3/ST03B.M": {
+      "size": 2310,
+      "sha256": "9ef6d14ba6d5322feac47e0fff8be9a28f92376f5cb769ff06b99559820f99b7"
+    },
+    "a3/ST03B.M2": {
+      "size": 3095,
+      "sha256": "410b3fbd0f1f0769c90d1ef013543836889abb9fa2fd230e1737bc94f3498aa3"
+    },
+    "a3/ST03C.M": {
+      "size": 2234,
+      "sha256": "13ad3067169b8c9e75d4a9d617c528e378cecea980e5905787f785d5af372ef4"
+    },
+    "a3/ST03C.M2": {
+      "size": 2656,
+      "sha256": "d9f0e27290868e6cf2ec7feb754ea3c39b9e6219c9a5c45a9723d910eca88c93"
+    },
+    "a3/ST03D.M": {
+      "size": 2497,
+      "sha256": "3c75cfd4566c28bed3af161ab4e5853108af632b77e2eddda2c0c5896a5d64d1"
+    },
+    "a3/ST03D.M2": {
+      "size": 3111,
+      "sha256": "5c92a3fa1b46c846d13bfc330962319cd063ce33515e37e0568f68b289041170"
+    },
+    "a3/ST04.M": {
+      "size": 4017,
+      "sha256": "170a935a73d460f7654332e2ccf1e6f707123362c81f96a84d74c2ca12f42efa"
+    },
+    "a3/ST04.M2": {
+      "size": 5571,
+      "sha256": "25088af6900cf1e1c72c7240fefe0247eba0fa96c0b276a07cb894045f76e265"
+    },
+    "a3/ST04B.M": {
+      "size": 3480,
+      "sha256": "966deee81de81c017171f5a4cf9fe59f0f588254eb9219a05081efeaeebd08be"
+    },
+    "a3/ST04B.M2": {
+      "size": 4825,
+      "sha256": "cbe7a57e730bd76a32043d12c683904d417ca3cab7922c8a2b91bb73e4b1aecf"
+    },
+    "a3/ST05.M": {
+      "size": 1056,
+      "sha256": "704263e358bb30ee844a8be7faed4bf0a97bf6210737539d5aa1498ffb987f43"
+    },
+    "a3/ST05.M2": {
+      "size": 1340,
+      "sha256": "9a925d1e48e6135f0cf8bcc75cbbab57d9e0434c41b603b6ba32a3da1d860c97"
+    },
+    "a3/ST05B.M": {
+      "size": 3306,
+      "sha256": "f5a5a9a7a493ba0ae7e589b8d177d6fe8389c2f02863a82bc721ced171c98eb7"
+    },
+    "a3/ST05B.M2": {
+      "size": 4238,
+      "sha256": "d85f593668fba3a19313a807d4a98c77812c5d5132723ae5954313ea617c5c68"
+    },
+    "a3/ST06.M": {
+      "size": 4100,
+      "sha256": "72ce6a4eb7397126fefa063b9457de61899fa153c79a9761fa01d53438f974fa"
+    },
+    "a3/ST06.M2": {
+      "size": 5985,
+      "sha256": "21b6dafa63605955f4192afe811434b2b04d72b63fcdc64b777dbedcf534c0b8"
+    },
+    "a3/ST06B.M": {
+      "size": 2912,
+      "sha256": "4f5f33f750128f1233bcac2dd2763471d60a15f8a762d262dd0a4fb50e5a2b4e"
+    },
+    "a3/ST06B.M2": {
+      "size": 3898,
+      "sha256": "59a4025582c7fd0573cc101af8aecfb1aa575e64e936af3b22b6c15416db6d00"
+    },
+    "a3/STAFF.M": {
+      "size": 2745,
+      "sha256": "89fd5975f146988b485fd1c2310377aa1c807b7416fa068821fe766fc3386e14"
+    },
+    "a3/STAFF.M2": {
+      "size": 4545,
+      "sha256": "b29f54c147b9c5da1983d4210e29af7059d784c098e31c9d44180c082d506846"
+    },
+    "a3/Y_00MM.M": {
+      "size": 3989,
+      "sha256": "26562a7398a553e6c13623c0393da1ae786d69301f1bbccbaae51fbd85759c1f"
+    },
+    "a3/Y_01MM.M": {
+      "size": 4865,
+      "sha256": "54a07e1a23064a26861302625098efd155dbc5692b65e00ad28a4716710faa72"
+    },
+    "a3/Y_02MM.M": {
+      "size": 4911,
+      "sha256": "37b0aad8aec9143aa31da55489ef3fe33c6ae0d28d38bcf9ab6747c80fde5972"
+    },
+    "a3/Y_03MM.M": {
+      "size": 4913,
+      "sha256": "53ec094a55b1601d858b442a423bca3a9f5ab3d1850206cef91c9196cf1bb691"
+    },
+    "a3/Y_04MM.M": {
+      "size": 4883,
+      "sha256": "71cd3814a93c9d6bbd28d443b85b85d7fb7146f095586d02cd8d9ba8e99c6a23"
+    },
+    "a3/Y_05MM.M": {
+      "size": 4745,
+      "sha256": "99cdb116c06b6782f61ca8c1e1b714887e015f7cd904f71972604cc0b30a4bc4"
+    },
+    "a3/Y_06MM.M": {
+      "size": 7443,
+      "sha256": "35ab682f2ffd04c1819aff370544b4d5f92855a34241005e0bd38a207c5b2a90"
+    },
+    "a3/Y_07MM.M": {
+      "size": 4061,
+      "sha256": "a60273ce3f315f598b86886cd429d0c7b9c3faf2f13a56a2b5b40a8623cfe095"
+    },
+    "a3/Y_08MM.M": {
+      "size": 4572,
+      "sha256": "8462f132b8ad58eb5de10d75075ecbe1b3512352cf366851d89e8b396d442ab1"
+    },
+    "a3/Y_DEC.M": {
+      "size": 3376,
+      "sha256": "7aded34c6f6ffc5e3a2fce34f697be9adb661a55738279f216f382958d1f5fae"
+    },
+    "a3/Y_DEMO1.M": {
+      "size": 2322,
+      "sha256": "ae3e390040ee57289576a297f658e657c2c24fe16a666ba31dcf762f31512234"
+    },
+    "a3/Y_DEMO2.M": {
+      "size": 1148,
+      "sha256": "cf2f44462c5872706d592573ecc86912800a18ddc3db1fd2fe55bb17694651cf"
+    },
+    "a3/Y_DEMO3.M": {
+      "size": 1293,
+      "sha256": "94bf981b633e62b30cd31acb5a4290fd3fc4f8d7c5b43d75aae0a99cbf3c7ab0"
+    },
+    "a3/Y_DEMO4.M": {
+      "size": 830,
+      "sha256": "a96b9fd67f72f54d38d04d39ae21e37e6bd5a0ce8151cfc49dd87c0922d980fb"
+    },
+    "a3/Y_DEMO5.M": {
+      "size": 1202,
+      "sha256": "bbf72c1ae37f1d5deb01f6b37484fcf91ebcc1aa2090101360fd9935002339a3"
+    },
+    "a3/Y_ED.M": {
+      "size": 3387,
+      "sha256": "16f2e0ca81be9e6d3b782b0f85b0e9794931560fb20aa5456891d7f6a04bca10"
+    },
+    "a3/Y_NG00.M": {
+      "size": 2671,
+      "sha256": "4ceed1ecfe61fbdace03a87fe141ac053751d1b5dcceae2bfebcc147174bef60"
+    },
+    "a3/Y_NG01.M": {
+      "size": 4155,
+      "sha256": "95a62fa91bfa97223c6a354aa1e844a04ff6e4144356ef9232e40d949c48be1f"
+    },
+    "a3/Y_NG02.M": {
+      "size": 3851,
+      "sha256": "eb6e9e3f5eec1edeee8b4f0acf07da3e8e0cac7b099e31d968633825a17f1e81"
+    },
+    "a3/Y_OP.M": {
+      "size": 4431,
+      "sha256": "209902b5d35f65d3be2fc2156c92c9032dc3cb72756c4d110c2ccb22633381a3"
+    },
+    "a3/Y_OVER.M": {
+      "size": 517,
+      "sha256": "723d710c8ca4fb7a5c0d04c374f400a58765b4ff09715aa6453ce1a468d19b11"
+    },
+    "a3/Y_SCORE.M": {
+      "size": 992,
+      "sha256": "c815e7c4bcc6ec3e08dcac7dc8447135d5933049d3b9c3fea78ec50fdd323fc6"
+    },
+    "a3/Y_SELECT.M": {
+      "size": 2437,
+      "sha256": "041b29a5bb95084d5c267eaffb9c4a2886070a24f16d916d856cfd34c9cabb75"
+    },
+    "a3/Y_WIN.M": {
+      "size": 897,
+      "sha256": "342b7a60c8801fd87974a58e5ba26fc0d337c0cfa364d197583eabc5474b8fbe"
+    },
+    "a3/_MUSIC0.TXT": {
+      "size": 5600,
+      "sha256": "b12eb59802423114c58794138938e36f1a3ce0b617bf0ded8d3bf9313a957c57"
+    },
+    "a3/_MUSIC1.TXT": {
+      "size": 7200,
+      "sha256": "44f50040cf5ad2b06b9adc506cc4fe1f3abdbd8eedb5fb070dbdfca2f22ff630"
+    },
+    "a3/_MUSIC2.TXT": {
+      "size": 9600,
+      "sha256": "3f785bfde7fc36fd8ad7295cf4c51213ef1b99c4b46e31bbb91e18b204730d05"
+    },
+    "a3/_MUSIC3.TXT": {
+      "size": 11200,
+      "sha256": "ca8d2499bb6598df113936f6aeb45b0d6e79035e2c804c5db7ac71a6f42d05d3"
+    },
+    "a3/_MUSIC4.TXT": {
+      "size": 9200,
+      "sha256": "1924e8bc179916f2dc512c28c6fd1d210032f718f714de8062741ee26dac913d"
+    }
+  },
+  "output": "mod/GAME/original/5/raw_assets.lua",
+  "output_sha256": "2da251e45f8c728b85306167548de1c1d62c7090a9f2c2e08f0ab8c2a08ef7c8",
+  "exporter_sha256": "b2b2c83ecfbc548a2b5078807125b34ca3bcdacbde0ae9c7d929461211c69398"
+}

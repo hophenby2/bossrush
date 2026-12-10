@@ -1,0 +1,15 @@
+{
+  "game": 11,
+  "exe_sha256": "2978b17f6184d100d249d4311348dd30c5c32ec75c014b667a525b797d3d8813",
+  "source_commit": "8c6b3f0310a59a249a302053616c5b3d9942e28c",
+  "virtual_address": 4865728,
+  "record_size": 208,
+  "records": 29,
+  "byte_count": 6032,
+  "data_sha256": "64bdb732341d631146ab1ef7e34927bac2704cf0fdbfd79d89199520e4ce3c4b",
+  "source_files": {
+    "config/match-units.toml": "e4c36e40c95679199f226a42691e022d718d8ed78ad022257848cc1134dd9be2",
+    "src/BulletCommands.hpp": "1990605535a0a8046ae68f426745ac25dd239fd4da9452fd401092201df37a62"
+  },
+  "boundary": "起点g_BulletTypes至下一符号g_BulletClearScripts；不导出未确认长度的消弹脚本表"
+}

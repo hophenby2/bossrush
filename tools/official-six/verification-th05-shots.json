@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "series": 8,
+  "frames": 8192,
+  "compared_bytes": 13406352,
+  "trace_sha256": "b775d0c30b11f090e1aa5aa08d08c7c559be8178ec387380bf3d81e71b73c4c3",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_shots.py": "85289707952c9bd86e1216b1e00bb3eaad95e710e6c9f8ae0c2846b51a3b371e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_shots.lua": "45d9d27d6d470bd9f56908234e35841c2182c964f02d09c69ec60ed38d5f7607",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_vm.py": "e8d9155f663180ec09ad67a5972aee09aed1c4d4cf4c89501cc378f8b9931666",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th02_original_machine.py": "d55bf4e71c156e3edef66e7dbcc2a8910c09288c86e3fd70e59f033e10195d9e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_shots.lua": "f55871c48436c9b6f3b3c91db57ca483cd5694929a06a264f6759e90bf1922b2",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_math.lua": "323ffb3f074fbf845caef6ddafc334edfd1cbc74a27e8751720f057be42293c5",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/player/shot_helpers.asm": "29076ea8d4a6ab0d765add4bd429ab610df46c25fbea9c41f84e15a2a6746902",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/player/common.cpp": "ec740418f8ab0f0184250677435a79422a1dbd7beef9d2666c7eb9b621877a92",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/player/shot_update.cpp": "dd06cac930c471b7d0ac2cd13d1a63b11f812997b2eea4fb5f242a25da73947e",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/player/shot_collision.cpp": "0a55025261de47a2b890ab55e57861fbcbd4b06cc573429cbbff6a465f2cc002",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/player/hitshot_from.cpp": "056d565434fd90af9404e451c4ff5d316c4f00b5ee353466d6f0c867e098dee1"
+  },
+  "scope": "实际MAIN基础0/1级、射击分配、64槽运动/追踪/导弹、24命中特效、普通/激光命中和四角色伤害比例。比较全部射击记录及其后72字节未用区、命中特效、活弹缓存拥有前缀、WORD/BYTE环绕与分数；显式覆盖分配器跨到第64索引未用区、占用命中特效仍推进环、原除以命中数递减和激光反射模板。音频/火花/最终反射弹生成仅为服务边界；不含角色2..9级武器、图形或原生游戏验收。"
+}

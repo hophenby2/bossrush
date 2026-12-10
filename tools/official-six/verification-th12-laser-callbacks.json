@@ -1,0 +1,8 @@
+{
+  "exe_sha256": "d8d644d2e64957a3031b1a1399d0502e1ddaa5252d2c4e492770ad6717827628",
+  "cases": 96,
+  "requests": 264,
+  "max_absolute_error": 1.140463866988739e-05,
+  "runtime_sha256": "f277fc4540ef055ee8f0542a35e91bcd7ed42c53f8d76b868149f1de64a0f54a",
+  "scope": "原始回调3/5发出的完整532字节请求与RNG调用状态；40B5E0捕获请求，Transition只记录删除。不含发弹后的整帧、得分回调、绘制或整游戏验收。"
+}

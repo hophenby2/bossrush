@@ -1,0 +1,157 @@
+{
+  "run": "/private/tmp/th16-jagged-native-20261210j",
+  "scope": "原始蓝/灰折线的ANM/工厂、unsafe RNG、三倍率、LINE_STRIP逐点RGBA及回收的实际Metal诊断；不含Bomb、完整关卡或D3D/Metal线段覆盖逐像素一致性。",
+  "source_fingerprint": "58afeb8ca75c5415f3b444aee509cf89914d6bf8c8b47ce5e238452f11d100b8",
+  "frozen_app_verified": true,
+  "wall_seconds": 13.186908249743283,
+  "frames": 960,
+  "renders": 239,
+  "records": [
+    {
+      "line_submissions": 93,
+      "remaining": 0,
+      "screenshot": "snapshot/th16-jagged-0.png",
+      "viewport": [
+        384,
+        61.333333333333,
+        896,
+        658.66666666667
+      ],
+      "renders": 39,
+      "frames": 160,
+      "kind": 2,
+      "scale": 0.5,
+      "index": 0,
+      "created": 3
+    },
+    {
+      "line_submissions": 45,
+      "remaining": 0,
+      "screenshot": "snapshot/th16-jagged-1.png",
+      "viewport": [
+        384,
+        61.333333333333,
+        896,
+        658.66666666667
+      ],
+      "renders": 40,
+      "frames": 160,
+      "kind": 2,
+      "scale": 1,
+      "index": 1,
+      "created": 3
+    },
+    {
+      "line_submissions": 30,
+      "remaining": 0,
+      "screenshot": "snapshot/th16-jagged-2.png",
+      "viewport": [
+        384,
+        61.333333333333,
+        896,
+        658.66666666667
+      ],
+      "renders": 40,
+      "frames": 160,
+      "kind": 2,
+      "scale": 1.5,
+      "index": 2,
+      "created": 3
+    },
+    {
+      "line_submissions": 93,
+      "remaining": 0,
+      "screenshot": "snapshot/th16-jagged-3.png",
+      "viewport": [
+        384,
+        61.333333333333,
+        896,
+        658.66666666667
+      ],
+      "renders": 40,
+      "frames": 160,
+      "kind": 3,
+      "scale": 0.5,
+      "index": 3,
+      "created": 3
+    },
+    {
+      "line_submissions": 45,
+      "remaining": 0,
+      "screenshot": "snapshot/th16-jagged-4.png",
+      "viewport": [
+        384,
+        61.333333333333,
+        896,
+        658.66666666667
+      ],
+      "renders": 40,
+      "frames": 160,
+      "kind": 3,
+      "scale": 1,
+      "index": 4,
+      "created": 3
+    },
+    {
+      "line_submissions": 30,
+      "remaining": 0,
+      "screenshot": "snapshot/th16-jagged-5.png",
+      "viewport": [
+        384,
+        61.333333333333,
+        896,
+        658.66666666667
+      ],
+      "renders": 40,
+      "frames": 160,
+      "kind": 3,
+      "scale": 1.5,
+      "index": 5,
+      "created": 3
+    }
+  ],
+  "screenshots": [
+    {
+      "index": 0,
+      "path": "/private/tmp/th16-jagged-native-20261210j/data/bossrush/snapshot/th16-jagged-0.png",
+      "sha256": "7d7f5ff7e11f6d4450c534cfcbf4b506c05843ae5157697250c23281c9941739",
+      "foreground_pixels": 305
+    },
+    {
+      "index": 1,
+      "path": "/private/tmp/th16-jagged-native-20261210j/data/bossrush/snapshot/th16-jagged-1.png",
+      "sha256": "a5471ff4c5a7bc090677c14ccf613282b53f8e0cd7dc226a2f0c03281094efc1",
+      "foreground_pixels": 393
+    },
+    {
+      "index": 2,
+      "path": "/private/tmp/th16-jagged-native-20261210j/data/bossrush/snapshot/th16-jagged-2.png",
+      "sha256": "87e747c04669abc02fd2eb4b377af96f34bc6ca3c96233753ee59664b3eb2efc",
+      "foreground_pixels": 343
+    },
+    {
+      "index": 3,
+      "path": "/private/tmp/th16-jagged-native-20261210j/data/bossrush/snapshot/th16-jagged-3.png",
+      "sha256": "13d87a0614738d764ba256a30995f327b6374bb9982682df1eb912b26efef694",
+      "foreground_pixels": 305
+    },
+    {
+      "index": 4,
+      "path": "/private/tmp/th16-jagged-native-20261210j/data/bossrush/snapshot/th16-jagged-4.png",
+      "sha256": "af6decdcab07a17d00b5a18be4948e64179edd854249746b48170cf6f334d972",
+      "foreground_pixels": 378
+    },
+    {
+      "index": 5,
+      "path": "/private/tmp/th16-jagged-native-20261210j/data/bossrush/snapshot/th16-jagged-5.png",
+      "sha256": "c2fb291e49e0e2ee03ef85993fe47c9758da33b77d5fb1f62bdd05ce007eee33",
+      "foreground_pixels": 498
+    }
+  ],
+  "window": {
+    "visible": false,
+    "focused": false,
+    "activation_policy": 2
+  },
+  "native_source_sha256": "ef86a78939aa4b7bd78faa2b91b76fe39d019c77d9a7d67bcd0e11ca02c0dcb3"
+}

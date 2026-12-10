@@ -1,0 +1,1266 @@
+{
+  "game": 2,
+  "source": {
+    "repository": "https://github.com/N0zoM1z0/th02.git",
+    "commit": "b54e333d5f9594928fceaf7150483399f9c8a0b0",
+    "branch": "main",
+    "members": {
+      "a1/ALL.PI": {
+        "archive": "東方封魔.録",
+        "size": 7341,
+        "sha256": "2cb0d5bd6d0d9a8a05a84c38c4ff07ce4a2d1557705ba80c495f671dd6060e3f"
+      },
+      "a1/BOMB1.BFT": {
+        "archive": "東方封魔.録",
+        "size": 5264,
+        "sha256": "e35dcf00b16f5e7312d04134d8a523b5269363f56a1f3ff6225e5f877be437e3"
+      },
+      "a1/BOMB1.PI": {
+        "archive": "東方封魔.録",
+        "size": 3793,
+        "sha256": "c0e739ac5b397a0c1d3a5434f02b2cb1f03031d71ba87a9035b2ad9eafa04fb3"
+      },
+      "a1/BOMB2.PI": {
+        "archive": "東方封魔.録",
+        "size": 10522,
+        "sha256": "68bd1e37eb9509f9b51aba9dd98d66c3ae6eec2bb75d12860cefd0a28b5f3c4d"
+      },
+      "a1/BOMB3.PI": {
+        "archive": "東方封魔.録",
+        "size": 7101,
+        "sha256": "5474ea7cbd331c9341f720bfb5011b7f8c29ddb65819fb587eb7fb93c0604d49"
+      },
+      "a1/BOMBS.BFT": {
+        "archive": "東方封魔.録",
+        "size": 1112,
+        "sha256": "14ddfc8c8d04115e588afaf5c7ea3cb9f89a1785af06f3da004b87e5fa97b9c1"
+      },
+      "a1/BOSS1.M": {
+        "archive": "東方封魔.録",
+        "size": 2066,
+        "sha256": "c3baf374aef5763106da5eb9afa4ed2a8d52d8c955dcfc24de8942dea4b57d89"
+      },
+      "a1/BOSS1.MMD": {
+        "archive": "東方封魔.録",
+        "size": 2920,
+        "sha256": "5f3b463b6ded98d5b52e4a799422f899fbbddaa26c61a2ed0d6f934d8c182232"
+      },
+      "a1/BOSS2.M": {
+        "archive": "東方封魔.録",
+        "size": 2106,
+        "sha256": "97c1bd6d79afaecb80346f8059c9ccc1421bac412ef360c292c96e972fe79a1d"
+      },
+      "a1/BOSS2.MMD": {
+        "archive": "東方封魔.録",
+        "size": 2315,
+        "sha256": "153c16d6b0b83a347aeb77489f4f42aeeea2f30fde94180679f3e7274702ad3a"
+      },
+      "a1/BOSS3.M": {
+        "archive": "東方封魔.録",
+        "size": 4080,
+        "sha256": "b3aaccd06ad5430f89d4d9b3488cce4b1c810b9d9d8010c58d210396298a2670"
+      },
+      "a1/BOSS3.MMD": {
+        "archive": "東方封魔.録",
+        "size": 4843,
+        "sha256": "ba5ef85d6b1eca0a310e7d586503dd4aba954819b5547d120995d4c0ca2219b4"
+      },
+      "a1/BOSS4.M": {
+        "archive": "東方封魔.録",
+        "size": 3076,
+        "sha256": "d533c3e139b3a019194557384dd304fd9fd7248e9e4e9d2f08d3d93286dd742b"
+      },
+      "a1/BOSS4.MMD": {
+        "archive": "東方封魔.録",
+        "size": 2639,
+        "sha256": "4e233e9bd85e0878945cf4dedab3057371414ef337dacc7710a7a3b2a321a9f5"
+      },
+      "a1/BOSS5.M": {
+        "archive": "東方封魔.録",
+        "size": 3851,
+        "sha256": "47a8a83a4fd0bbb1d1f9a63df0226f2a97ee885599ee2e53fc56f7ae995444c6"
+      },
+      "a1/BOSS5.MMD": {
+        "archive": "東方封魔.録",
+        "size": 6818,
+        "sha256": "d4fca74a1df27fc555d9dddfc4af2b1ad431fedaa1c0071c968ab1d217a00a10"
+      },
+      "a1/BUT.PI": {
+        "archive": "東方封魔.録",
+        "size": 1218,
+        "sha256": "0457e36cffcc542833079a58c1654730650388b9125134a580e42d30af559d4d"
+      },
+      "a1/DEMO1.REC": {
+        "archive": "東方封魔.録",
+        "size": 14000,
+        "sha256": "420233da2d030226471d27b1411a791713fb5313bb28a8f67c14b3285dc3d58f"
+      },
+      "a1/DEMO2.REC": {
+        "archive": "東方封魔.録",
+        "size": 14000,
+        "sha256": "21eb02164011ad513c53c849ef9e247c95c8acc0fc3f2a87da4f4d7f3c5f7dda"
+      },
+      "a1/DEMO3.REC": {
+        "archive": "東方封魔.録",
+        "size": 14000,
+        "sha256": "d11be53ea58633b3e3221d8a002bfd5ce30c1c89a052366a840e08d4d933a272"
+      },
+      "a1/ED01.PI": {
+        "archive": "東方封魔.録",
+        "size": 19420,
+        "sha256": "edab172a8e575e5a002d56bb717bbf50225c7aee91444e3a8989c9561dee7865"
+      },
+      "a1/ED02.PI": {
+        "archive": "東方封魔.録",
+        "size": 13717,
+        "sha256": "4051e1f106f5356ba160f47310cb87e187b3b6cd68c6a9925e0080d9ebe49a45"
+      },
+      "a1/ED03.PI": {
+        "archive": "東方封魔.録",
+        "size": 20738,
+        "sha256": "acb37e600027af560c9acfa8c39a400c26aec937168e467e7b5e276a34bae4b5"
+      },
+      "a1/ED03A.RGB": {
+        "archive": "東方封魔.録",
+        "size": 48,
+        "sha256": "394c5d37b4625fee0f103025ece768ce7ae4b118905e6f5bec2ee3ebf8e243d2"
+      },
+      "a1/ED04.PI": {
+        "archive": "東方封魔.録",
+        "size": 11029,
+        "sha256": "3696c3925a0896d21ca2570ab3eb849ee86ece72e7b4ae893a87a61812c2738d"
+      },
+      "a1/ED05.PI": {
+        "archive": "東方封魔.録",
+        "size": 12354,
+        "sha256": "a847495bb37ba9f9de5e168d0ea63b184fa6243e120bbf931423f15e8504268b"
+      },
+      "a1/ED06.PI": {
+        "archive": "東方封魔.録",
+        "size": 16291,
+        "sha256": "f05686ec4253781ad05f3a1494537b564c602a9c18d182d849c90032c67fedff"
+      },
+      "a1/ED06A.RGB": {
+        "archive": "東方封魔.録",
+        "size": 48,
+        "sha256": "2865cc7b55037dc9fb94c2754b4b200b6ba2215fd75ed623e1fa9ca13caa330f"
+      },
+      "a1/ED06B.RGB": {
+        "archive": "東方封魔.録",
+        "size": 48,
+        "sha256": "dc98608f9278993610fd11e6d74c1f6e44b4c952b6c491451aec679aeb4bafcc"
+      },
+      "a1/ED06C.RGB": {
+        "archive": "東方封魔.録",
+        "size": 48,
+        "sha256": "b39cc5fcae9b76f9a34a6d851de87e7de51b7aeacaf6f64c4c2196ba22d8bbd5"
+      },
+      "a1/ED07.PI": {
+        "archive": "東方封魔.録",
+        "size": 14672,
+        "sha256": "bd3df42ad753c66a81e6650bc59112d2b799949b9470e8798b8e75454833cda6"
+      },
+      "a1/ED07A.RGB": {
+        "archive": "東方封魔.録",
+        "size": 48,
+        "sha256": "b39cc5fcae9b76f9a34a6d851de87e7de51b7aeacaf6f64c4c2196ba22d8bbd5"
+      },
+      "a1/ED07B.RGB": {
+        "archive": "東方封魔.録",
+        "size": 48,
+        "sha256": "6b1d422f516a0249f26e95c108fc9ad7c5950b5a45a4996f489569821b33ede7"
+      },
+      "a1/ED08.PI": {
+        "archive": "東方封魔.録",
+        "size": 26588,
+        "sha256": "217e403f7fea5fdf97ba78803bb02ad5d9526bfe671ed9f184c2233f2b4f2aff"
+      },
+      "a1/ED08A.RGB": {
+        "archive": "東方封魔.録",
+        "size": 48,
+        "sha256": "c94360ab24fea49fc4f7dfbad146401cc24fe5dc6fdda4f7f13c514522ce4b6f"
+      },
+      "a1/ED08B.RGB": {
+        "archive": "東方封魔.録",
+        "size": 48,
+        "sha256": "37481bb16cc2ebffdbebba754e4b67a7e325172784e48638568a88f602be2cf4"
+      },
+      "a1/ED08C.RGB": {
+        "archive": "東方封魔.録",
+        "size": 48,
+        "sha256": "23e577eee0e5449d3c49addeb26ae96073f56ed6020708ce619210b64158b939"
+      },
+      "a1/ED09.PI": {
+        "archive": "東方封魔.録",
+        "size": 11998,
+        "sha256": "35ba9ed5166317be0908ff00f53659d58c8000ec1f7dd167b4240a5f45adfb1d"
+      },
+      "a1/END1.M": {
+        "archive": "東方封魔.録",
+        "size": 1203,
+        "sha256": "35a3fba0d8eefa525fb78c1906fd719dd4c4b6d99db0621ae64d5e89c14a78cd"
+      },
+      "a1/END1.MMD": {
+        "archive": "東方封魔.録",
+        "size": 1117,
+        "sha256": "4fc15bb9aff36975783357c26f4f030796c8cec07ab21c2e1d8d0f9ea301f2e9"
+      },
+      "a1/END1.TXT": {
+        "archive": "東方封魔.録",
+        "size": 2346,
+        "sha256": "be641e539ed46b93e3498e4109b34c5111f3d5e2005ac4174016b72c2c956aa7"
+      },
+      "a1/END2.TXT": {
+        "archive": "東方封魔.録",
+        "size": 4324,
+        "sha256": "d503e8993fdd115b35f970ca83818d7dedc70880351ecc312cf40b322262a17a"
+      },
+      "a1/END3.TXT": {
+        "archive": "東方封魔.録",
+        "size": 552,
+        "sha256": "16d60ff7ee23fbbf86122f93a3f59da1417662c5fcb093aacc6dd7da1f37158b"
+      },
+      "a1/ENDFT.BFT": {
+        "archive": "東方封魔.録",
+        "size": 15440,
+        "sha256": "aaefe0932ad470a3810e07881db9ffd81e85f27b5f6aa3a007398a67da0e7b71"
+      },
+      "a1/ENDING.M": {
+        "archive": "東方封魔.録",
+        "size": 2908,
+        "sha256": "b1d263cff1489c49ef6a668bbb87a2c7f6213b27837f47c1e52c99b48403cf27"
+      },
+      "a1/ENDING.MMD": {
+        "archive": "東方封魔.録",
+        "size": 10571,
+        "sha256": "11d5162032f93a103aba78e1ae1bc1cb35553a6edd06abe8250f263fa9cf8eb5"
+      },
+      "a1/EXTRA.PI": {
+        "archive": "東方封魔.録",
+        "size": 1270,
+        "sha256": "f97a892c6d01e9c03a986d92a93a17b049fc453a75825e5935ffb2d3f15a227f"
+      },
+      "a1/EYE.PI": {
+        "archive": "東方封魔.録",
+        "size": 2080,
+        "sha256": "1d129c328ba61cfae6a7fe0de6a14e64d15cd1c8ba784d8b81fa914ea43668fa"
+      },
+      "a1/GMINIT.MMD": {
+        "archive": "東方封魔.録",
+        "size": 408,
+        "sha256": "a87c7fcc5fba0bf8614be4f79058b372730f6641a1d701bfd1633f5b7ea17f48"
+      },
+      "a1/HUUMA.EFC": {
+        "archive": "東方封魔.録",
+        "size": 1127,
+        "sha256": "8bb2e609a0b8789728c431000b2d17de9e15969177e525ed4cd104928aedc830"
+      },
+      "a1/MIKO.BFT": {
+        "archive": "東方封魔.録",
+        "size": 7760,
+        "sha256": "e62cca542491b6b411573be97c98fb14a903823e2b222857ff1d8877b2bc67d6"
+      },
+      "a1/MIKO16.BFT": {
+        "archive": "東方封魔.録",
+        "size": 10321,
+        "sha256": "7276ec62a91ebb8498b2922338810b3a7511a206c865db69c7257b9facdc3d09"
+      },
+      "a1/MIKO32.BFT": {
+        "archive": "東方封魔.録",
+        "size": 19536,
+        "sha256": "64b7eaea29171c8722a5fb82edf65fa41e435a05fb3ac39a675d0705aedb93f8"
+      },
+      "a1/MIKOFT.BFT": {
+        "archive": "東方封魔.録",
+        "size": 8224,
+        "sha256": "95589207a23b99b0560e282bb14b9a9967c5d529c47c736578662697e3649cd1"
+      },
+      "a1/MIKO_K.MPN": {
+        "archive": "東方封魔.録",
+        "size": 32822,
+        "sha256": "9320f30dc60712a3dde594a9f59a75bbd3ac72802abea0abbaef1534c37c47f1"
+      },
+      "a1/MIMA.BFT": {
+        "archive": "東方封魔.録",
+        "size": 32848,
+        "sha256": "262bd65dcc794120654929793cca66edc4044aeec06abe0e13da7c57b2dd78bd"
+      },
+      "a1/MIMA.M": {
+        "archive": "東方封魔.録",
+        "size": 3546,
+        "sha256": "4f15eae02b63d6dc254d498f9f5872912943e30dca08621443d689162e0c52d4"
+      },
+      "a1/MIMA.MMD": {
+        "archive": "東方封魔.録",
+        "size": 5137,
+        "sha256": "15c470c271ce33008ba746092663f88f3293d3aedd8e35c73a4a281c54cabc41"
+      },
+      "a1/MIMA1.BFT": {
+        "archive": "東方封魔.録",
+        "size": 27728,
+        "sha256": "a365784bf3afb093012e8ddc24643ff1ffe97d443aa897832bd53c8de65c2c82"
+      },
+      "a1/MIMA2.BFT": {
+        "archive": "東方封魔.録",
+        "size": 9296,
+        "sha256": "a4b0bd7a654ba89488ef989ce35fd0b3e2418fec140785df5f441b8b25eae16f"
+      },
+      "a1/MUSIC.TXT": {
+        "archive": "東方封魔.録",
+        "size": 12600,
+        "sha256": "9b0e7725e52d5279be358e14d7cc11396a7a77060a129c080f20ae160cba55e0"
+      },
+      "a1/OP.M": {
+        "archive": "東方封魔.録",
+        "size": 2941,
+        "sha256": "65308fa8ff99b7f6c42e5f87eeb1d5c8a58c1e9f98e93484dc84b7db009a5e99"
+      },
+      "a1/OP.MMD": {
+        "archive": "東方封魔.録",
+        "size": 3994,
+        "sha256": "4dafe853009cbb1c2d218144635e2c9ec1906391fbc56eae8478933ad1e3f515"
+      },
+      "a1/OP.PI": {
+        "archive": "東方封魔.録",
+        "size": 11849,
+        "sha256": "33f1b6824d059b9b44c93e7a97864a657142bbbafb15cc52d17b2e4440da7ddc"
+      },
+      "a1/OP.RGB": {
+        "archive": "東方封魔.録",
+        "size": 48,
+        "sha256": "940636cf77c1789e9bfafbd8d43589fa5f824345dd8c63014ddd107306f1c795"
+      },
+      "a1/OP2.PI": {
+        "archive": "東方封魔.録",
+        "size": 14297,
+        "sha256": "5b265d3d814ca3e4ad69864ffd0604a1951d78fe71faa5254907e096dc84287a"
+      },
+      "a1/OP3.PI": {
+        "archive": "東方封魔.録",
+        "size": 13512,
+        "sha256": "47285606193c39cb862511372797acb1ca3fdc9a9db1b0ee49a04d879983325a"
+      },
+      "a1/OPA.PI": {
+        "archive": "東方封魔.録",
+        "size": 9566,
+        "sha256": "29fd078fe8c4385e613a243d9ce0f712d554b08a6ab13307766ff09c30ff94f8"
+      },
+      "a1/OPB.PI": {
+        "archive": "東方封魔.録",
+        "size": 9116,
+        "sha256": "4b9bff8bfdb1d3d27ce88e5e8ecb5ea071bdbdc0f91523fea25e16989d66be30"
+      },
+      "a1/OPC.PI": {
+        "archive": "東方封魔.録",
+        "size": 8509,
+        "sha256": "9c7ab8806dc9b5c11477fc53118799582e6f0832ea63e5440d8943171be3eba2"
+      },
+      "a1/OP_H.BFT": {
+        "archive": "東方封魔.録",
+        "size": 2080,
+        "sha256": "6a982c932baf750867afd0035fcff42236cde5473dbfbab9d10b93955d35508c"
+      },
+      "a1/OP_H.RGB": {
+        "archive": "東方封魔.録",
+        "size": 48,
+        "sha256": "a44f530d2f8a7a3aa7e9c85e463f63f05cdea3593af15ad6b575f94a5a71085a"
+      },
+      "a1/STAGE0.BBT": {
+        "archive": "東方封魔.録",
+        "size": 12368,
+        "sha256": "59d9c8aad9ca267cd86b42beed9c1340bd80fa46076f9b5f5842e39e8526e003"
+      },
+      "a1/STAGE0.BFT": {
+        "archive": "東方封魔.録",
+        "size": 10320,
+        "sha256": "2ef2c03acda46e2c61956071adb734ef542437491825e1c4043ac8cbed3a3e07"
+      },
+      "a1/STAGE0.BMT": {
+        "archive": "東方封魔.録",
+        "size": 6224,
+        "sha256": "4fb282215066e8f92a542024fb86862bc28ab6baa30996a71723d003deeaab50"
+      },
+      "a1/STAGE0.DT1": {
+        "archive": "東方封魔.録",
+        "size": 5478,
+        "sha256": "c58cfd055ef69330bef4fce93f8c77be61a9045e76f1ed849180ab5529d6613f"
+      },
+      "a1/STAGE0.M": {
+        "archive": "東方封魔.録",
+        "size": 2322,
+        "sha256": "9e21a9a19fa3ff697945a8e10edd18a6081f1669d3efb25b3bf932c07f4d1b12"
+      },
+      "a1/STAGE0.MAP": {
+        "archive": "東方封魔.録",
+        "size": 3082,
+        "sha256": "b0842b4ac0c1236eec1d93d40423d76d9faad220ec4364713597b0758dd3b6e4"
+      },
+      "a1/STAGE0.MMD": {
+        "archive": "東方封魔.録",
+        "size": 4501,
+        "sha256": "01297b936c6b766b3780b652cfefcfed677f7fc34e0399f43a3c2710a094dd0b"
+      },
+      "a1/STAGE0.MPN": {
+        "archive": "東方封魔.録",
+        "size": 11830,
+        "sha256": "9a2a61058406a8e907b5a7f6e72c460700feb8c8c54e5ff492c14a8018e1ae3a"
+      },
+      "a1/STAGE0.TXT": {
+        "archive": "東方封魔.録",
+        "size": 1920,
+        "sha256": "d186f0432d3d283eed0f76f43dcb2c7dd485824db4a7d5c2576ef77c98c79dbc"
+      },
+      "a1/STAGE1.BBT": {
+        "archive": "東方封魔.録",
+        "size": 18512,
+        "sha256": "80c844ea9bf4c29df177fb6f78dfd5ac53e8885649af5ce58eba429c68b24638"
+      },
+      "a1/STAGE1.BFT": {
+        "archive": "東方封魔.録",
+        "size": 4176,
+        "sha256": "5136680505ad087d98c2224a5abf285c6cebb1bade322acc2392b246f178438b"
+      },
+      "a1/STAGE1.BMT": {
+        "archive": "東方封魔.録",
+        "size": 10320,
+        "sha256": "f44f6e14d76756e80e28a6cd534ae9917096453fbf69945cf24e0f82618ea1d4"
+      },
+      "a1/STAGE1.DT1": {
+        "archive": "東方封魔.録",
+        "size": 4806,
+        "sha256": "c82c6a0fbd7ef4abdeb4f19e8dab58906c259a6e0c7c5f7f533e148f8d9f6f46"
+      },
+      "a1/STAGE1.M": {
+        "archive": "東方封魔.録",
+        "size": 2819,
+        "sha256": "c495961a0a1dd6ac351f67252c427a1e32eadddf32f723af74484818d7ae66ee"
+      },
+      "a1/STAGE1.MAP": {
+        "archive": "東方封魔.録",
+        "size": 3082,
+        "sha256": "1ebcf8936f0a7d27db49d5ab96f0f8abbb8c50c0137c1bc380e6f42646d7a622"
+      },
+      "a1/STAGE1.MMD": {
+        "archive": "東方封魔.録",
+        "size": 2950,
+        "sha256": "bcb4c0a78f47f648ad98d699d8e8f5e8868e2a5b28abe1520b6d258d2290f8d7"
+      },
+      "a1/STAGE1.MPN": {
+        "archive": "東方封魔.録",
+        "size": 12342,
+        "sha256": "b1631fd762323458fb1e0645bbfaf44fe5fb310c85b628cbdfb8b955c3109144"
+      },
+      "a1/STAGE1.TXT": {
+        "archive": "東方封魔.録",
+        "size": 2800,
+        "sha256": "162da24837600ebbb054745a72375df62757cee8936d36e8eb72aec27d5546f1"
+      },
+      "a1/STAGE2.BBT": {
+        "archive": "東方封魔.録",
+        "size": 8272,
+        "sha256": "9d3a7f7c264ecee044914147f458f2c097a86deca698ea77ee89ae3a7e50a1b3"
+      },
+      "a1/STAGE2.BFT": {
+        "archive": "東方封魔.録",
+        "size": 8272,
+        "sha256": "8fcfd05406ee13768f168ea2622d374412caf1166036f6473ab6ebbde701197b"
+      },
+      "a1/STAGE2.BMT": {
+        "archive": "東方封魔.録",
+        "size": 4176,
+        "sha256": "33b9d98fbfe7e2b361ff8c901b8523f6003eb80b6fbb1d92340b15e2d5777236"
+      },
+      "a1/STAGE2.DT1": {
+        "archive": "東方封魔.録",
+        "size": 7518,
+        "sha256": "e6968f19760261e4bbb195f191692c944c609f3f8e9754acc1ae458b01708acd"
+      },
+      "a1/STAGE2.M": {
+        "archive": "東方封魔.録",
+        "size": 1782,
+        "sha256": "3afeec0b5540b0ac4df255638922c77889fa7058d27e49b2dc2d1e6136a430da"
+      },
+      "a1/STAGE2.MAP": {
+        "archive": "東方封魔.録",
+        "size": 3082,
+        "sha256": "0ef1b365a478aafa6d00681420520f54aaa3b87f48aaf37dd7f5a7b8c435d092"
+      },
+      "a1/STAGE2.MMD": {
+        "archive": "東方封魔.録",
+        "size": 3664,
+        "sha256": "70135b66f76f127144ea74b7af63c270b85acfecbba91c71cc23d13e966a8529"
+      },
+      "a1/STAGE2.MPN": {
+        "archive": "東方封魔.録",
+        "size": 10038,
+        "sha256": "1c9d212753e3082cb01406a75a40f09481a36e7fb65398ff2afafc1ef4e0cff2"
+      },
+      "a1/STAGE2.TXT": {
+        "archive": "東方封魔.録",
+        "size": 880,
+        "sha256": "07108c5b4496a3901dbe0da60bb044f95ac5603fc9288050c9f374aed4d35faa"
+      },
+      "a1/STAGE2_B.BBT": {
+        "archive": "東方封魔.録",
+        "size": 14416,
+        "sha256": "9d993587ce9b683c82275a06514e932079590b525e49fabe5bcc49e4ba599e90"
+      },
+      "a1/STAGE3.BBT": {
+        "archive": "東方封魔.録",
+        "size": 592,
+        "sha256": "d33ab0d89e28c21e2c6efbd57ee6bf598abf25cb816689f82e448ef853131216"
+      },
+      "a1/STAGE3.BFT": {
+        "archive": "東方封魔.録",
+        "size": 10320,
+        "sha256": "9891d7302e660bee5eb7bda0e17b6015a44a1b6769614f8e2e4b0eba72306546"
+      },
+      "a1/STAGE3.BMT": {
+        "archive": "東方封魔.録",
+        "size": 6224,
+        "sha256": "228e2d780ef8c312a17a67a3ac03a43be1f211f857c93602747a582195e39b9e"
+      },
+      "a1/STAGE3.DT1": {
+        "archive": "東方封魔.録",
+        "size": 14025,
+        "sha256": "71b696a01c42d55112220e1620b35d9bb51adde0bf7a2cd0602fec014c2900a2"
+      },
+      "a1/STAGE3.M": {
+        "archive": "東方封魔.録",
+        "size": 4073,
+        "sha256": "46664afd7b473092841dd962d17df4883d5346ce0c946930824fd049fab976e5"
+      },
+      "a1/STAGE3.MAP": {
+        "archive": "東方封魔.録",
+        "size": 3082,
+        "sha256": "5dea08a3f6fe03e2fccbf6770d531f724034c2b19bc3c7dffda2df6ce6cdf1f0"
+      },
+      "a1/STAGE3.MMD": {
+        "archive": "東方封魔.録",
+        "size": 4279,
+        "sha256": "9aab5990925bdec6242c3057b8aa047231ce841959a127853c5f109e517143c1"
+      },
+      "a1/STAGE3.MPN": {
+        "archive": "東方封魔.録",
+        "size": 12086,
+        "sha256": "1ab458211a780c9176c0e6489bdadcde868d0c17789b1eb687ab51687c428fa6"
+      },
+      "a1/STAGE3.TXT": {
+        "archive": "東方封魔.録",
+        "size": 4160,
+        "sha256": "8dd9dfe08ce64c648643c47a96581f7bfa9cb762f262d01219b8feb27e119a79"
+      },
+      "a1/STAGE3_B.BFT": {
+        "archive": "東方封魔.録",
+        "size": 23120,
+        "sha256": "a280b22b173292288dd38b5106bad580f3ce7415b496e319dcd996e6e8be7964"
+      },
+      "a1/STAGE3_B.BTT": {
+        "archive": "東方封魔.録",
+        "size": 2128,
+        "sha256": "e7fdfa201c90552c1a9150c2fc0c788c5e76f6b9f04c5b1a10f18a9e73d7f863"
+      },
+      "a1/STAGE4.BBT": {
+        "archive": "東方封魔.録",
+        "size": 112,
+        "sha256": "b01669ee2e1d604a2cc02acd4eb50d115418d47a3f7e0bc04b835d0860899d59"
+      },
+      "a1/STAGE4.BFT": {
+        "archive": "東方封魔.録",
+        "size": 8272,
+        "sha256": "e2faa8d0d5f8f052ca7ecd92461fb7179385983235cc4d9650a15789e5006605"
+      },
+      "a1/STAGE4.BMT": {
+        "archive": "東方封魔.録",
+        "size": 112,
+        "sha256": "0dd74c8c7b501259bb735f3d5f1c1c42b910028dcb77543f51045d6551211bd7"
+      },
+      "a1/STAGE4.DT1": {
+        "archive": "東方封魔.録",
+        "size": 4214,
+        "sha256": "d86d472a84ad6b373c2195f26e87b303aaf83e787655513555da48028522bb36"
+      },
+      "a1/STAGE4.M": {
+        "archive": "東方封魔.録",
+        "size": 4674,
+        "sha256": "41b189dc062ab3376468f325fe2207a979c837b401c5a9a3f9251bf4e2067708"
+      },
+      "a1/STAGE4.MAP": {
+        "archive": "東方封魔.録",
+        "size": 3082,
+        "sha256": "3080adc9335f3b5ecd2d307bfe29e5b6c13e87d4f4e0af2efb6aa06210737017"
+      },
+      "a1/STAGE4.MMD": {
+        "archive": "東方封魔.録",
+        "size": 2020,
+        "sha256": "55f213a8d76ee7904ef18965ad9e74a3ac1961328b2a7c3b8419e3fc1d6af085"
+      },
+      "a1/STAGE4.MPN": {
+        "archive": "東方封魔.録",
+        "size": 5942,
+        "sha256": "e7dbf03ec2a6d22c5b8224648ca922791bf2c2014925b171b4ef3268ddedb974"
+      },
+      "a1/STAGE4.TXT": {
+        "archive": "東方封魔.録",
+        "size": 4560,
+        "sha256": "d96ada7d47521af734bd7331cb495de2e713bc0b81beff97feb1fdd868189139"
+      },
+      "a1/STAGE5.BBT": {
+        "archive": "東方封魔.録",
+        "size": 112,
+        "sha256": "b01669ee2e1d604a2cc02acd4eb50d115418d47a3f7e0bc04b835d0860899d59"
+      },
+      "a1/STAGE5.BFT": {
+        "archive": "東方封魔.録",
+        "size": 16464,
+        "sha256": "92f97b748bcd72516036fadd5636efec38260685090a310eca5553876453f01e"
+      },
+      "a1/STAGE5.BMT": {
+        "archive": "東方封魔.録",
+        "size": 112,
+        "sha256": "0dd74c8c7b501259bb735f3d5f1c1c42b910028dcb77543f51045d6551211bd7"
+      },
+      "a1/STAGE5.DT1": {
+        "archive": "東方封魔.録",
+        "size": 12360,
+        "sha256": "fb2e735dacbba93469351369e9b479ece5828ce7e5ed5859c684383ca9016e30"
+      },
+      "a1/STAGE5.M": {
+        "archive": "東方封魔.録",
+        "size": 4051,
+        "sha256": "8e1def06c11b66dd4ada1faf2b08ae0b81cc360c4a6e60b86f546add7a0c01ba"
+      },
+      "a1/STAGE5.MAP": {
+        "archive": "東方封魔.録",
+        "size": 3082,
+        "sha256": "c6c474304d453598c6348264d7ac2c537af4e2b7f57ff3937413a85cdcad84d5"
+      },
+      "a1/STAGE5.MMD": {
+        "archive": "東方封魔.録",
+        "size": 6823,
+        "sha256": "1e24f10fe5479be157382a4e41db7c026d4fe81fdf08df18e60d21d8272cb38e"
+      },
+      "a1/STAGE5.MPN": {
+        "archive": "東方封魔.録",
+        "size": 3254,
+        "sha256": "e87893971fba8f098610c00e26763258b6cec8d9a313da5974ef6eab955f7fcd"
+      },
+      "a1/STAGE5.TXT": {
+        "archive": "東方封魔.録",
+        "size": 2480,
+        "sha256": "cf3aa52e598c130ed87b703b05592df64fa8aad313ae1e530bed932a506ffbb6"
+      },
+      "a1/STAGE5B1.BFT": {
+        "archive": "東方封魔.録",
+        "size": 24656,
+        "sha256": "cbc0472ecd3ccc0917018e4cb6fc58c0f94ed25570ba92b2b575e90820c5dbce"
+      },
+      "a1/STAGE5B2.BFT": {
+        "archive": "東方封魔.録",
+        "size": 18512,
+        "sha256": "b334803d48261db6f1f48bae88ffa07821a6f9e68431ed6f0ff12247d2545da5"
+      },
+      "a1/TS1.PI": {
+        "archive": "東方封魔.録",
+        "size": 6692,
+        "sha256": "129b2d9dbad7060e54d3e3dfc3e7e05b6f2d1337099f7800f6752a297189a72b"
+      },
+      "a1/TS2.PI": {
+        "archive": "東方封魔.録",
+        "size": 4689,
+        "sha256": "911fab6ca0ef4abe357f5ac035fdff09c931c6ce3620526b45a637bf99c4f17d"
+      },
+      "a1/TS3.PI": {
+        "archive": "東方封魔.録",
+        "size": 3524,
+        "sha256": "83d747180cdbc7711f23295df6d9ff7071c98f44961075ced65abdb0c3eaa215"
+      },
+      "a1/TSELECT.PI": {
+        "archive": "東方封魔.録",
+        "size": 29035,
+        "sha256": "3e935b53d10ac427583fe5bdc61bf29f5ec3440b87fa8fee9cd933c8ab47ce43"
+      }
+    },
+    "exported": {
+      "a1/BOMB1.BFT": "bfnt",
+      "a1/BOMBS.BFT": "bfnt",
+      "a1/ENDFT.BFT": "bfnt",
+      "a1/MIKO.BFT": "bfnt",
+      "a1/MIKO16.BFT": "bfnt",
+      "a1/MIKO32.BFT": "bfnt",
+      "a1/MIKOFT.BFT": "bfnt",
+      "a1/MIMA.BFT": "bfnt",
+      "a1/MIMA1.BFT": "bfnt",
+      "a1/MIMA2.BFT": "bfnt",
+      "a1/OP_H.BFT": "bfnt",
+      "a1/STAGE0.BBT": "bfnt",
+      "a1/STAGE0.BFT": "bfnt",
+      "a1/STAGE0.BMT": "bfnt",
+      "a1/STAGE1.BBT": "bfnt",
+      "a1/STAGE1.BFT": "bfnt",
+      "a1/STAGE1.BMT": "bfnt",
+      "a1/STAGE2.BBT": "bfnt",
+      "a1/STAGE2.BFT": "bfnt",
+      "a1/STAGE2.BMT": "bfnt",
+      "a1/STAGE2_B.BBT": "bfnt",
+      "a1/STAGE3.BBT": "bfnt",
+      "a1/STAGE3.BFT": "bfnt",
+      "a1/STAGE3.BMT": "bfnt",
+      "a1/STAGE3_B.BFT": "bfnt",
+      "a1/STAGE3_B.BTT": "bfnt",
+      "a1/STAGE4.BBT": "bfnt",
+      "a1/STAGE4.BFT": "bfnt",
+      "a1/STAGE4.BMT": "bfnt",
+      "a1/STAGE5.BBT": "bfnt",
+      "a1/STAGE5.BFT": "bfnt",
+      "a1/STAGE5.BMT": "bfnt",
+      "a1/STAGE5B1.BFT": "bfnt",
+      "a1/STAGE5B2.BFT": "bfnt"
+    }
+  },
+  "members": {
+    "a1/ALL.PI": {
+      "size": 7341,
+      "sha256": "2cb0d5bd6d0d9a8a05a84c38c4ff07ce4a2d1557705ba80c495f671dd6060e3f"
+    },
+    "a1/BOMB1.BFT": {
+      "size": 5264,
+      "sha256": "e35dcf00b16f5e7312d04134d8a523b5269363f56a1f3ff6225e5f877be437e3"
+    },
+    "a1/BOMB1.PI": {
+      "size": 3793,
+      "sha256": "c0e739ac5b397a0c1d3a5434f02b2cb1f03031d71ba87a9035b2ad9eafa04fb3"
+    },
+    "a1/BOMB2.PI": {
+      "size": 10522,
+      "sha256": "68bd1e37eb9509f9b51aba9dd98d66c3ae6eec2bb75d12860cefd0a28b5f3c4d"
+    },
+    "a1/BOMB3.PI": {
+      "size": 7101,
+      "sha256": "5474ea7cbd331c9341f720bfb5011b7f8c29ddb65819fb587eb7fb93c0604d49"
+    },
+    "a1/BOMBS.BFT": {
+      "size": 1112,
+      "sha256": "14ddfc8c8d04115e588afaf5c7ea3cb9f89a1785af06f3da004b87e5fa97b9c1"
+    },
+    "a1/BOSS1.M": {
+      "size": 2066,
+      "sha256": "c3baf374aef5763106da5eb9afa4ed2a8d52d8c955dcfc24de8942dea4b57d89"
+    },
+    "a1/BOSS1.MMD": {
+      "size": 2920,
+      "sha256": "5f3b463b6ded98d5b52e4a799422f899fbbddaa26c61a2ed0d6f934d8c182232"
+    },
+    "a1/BOSS2.M": {
+      "size": 2106,
+      "sha256": "97c1bd6d79afaecb80346f8059c9ccc1421bac412ef360c292c96e972fe79a1d"
+    },
+    "a1/BOSS2.MMD": {
+      "size": 2315,
+      "sha256": "153c16d6b0b83a347aeb77489f4f42aeeea2f30fde94180679f3e7274702ad3a"
+    },
+    "a1/BOSS3.M": {
+      "size": 4080,
+      "sha256": "b3aaccd06ad5430f89d4d9b3488cce4b1c810b9d9d8010c58d210396298a2670"
+    },
+    "a1/BOSS3.MMD": {
+      "size": 4843,
+      "sha256": "ba5ef85d6b1eca0a310e7d586503dd4aba954819b5547d120995d4c0ca2219b4"
+    },
+    "a1/BOSS4.M": {
+      "size": 3076,
+      "sha256": "d533c3e139b3a019194557384dd304fd9fd7248e9e4e9d2f08d3d93286dd742b"
+    },
+    "a1/BOSS4.MMD": {
+      "size": 2639,
+      "sha256": "4e233e9bd85e0878945cf4dedab3057371414ef337dacc7710a7a3b2a321a9f5"
+    },
+    "a1/BOSS5.M": {
+      "size": 3851,
+      "sha256": "47a8a83a4fd0bbb1d1f9a63df0226f2a97ee885599ee2e53fc56f7ae995444c6"
+    },
+    "a1/BOSS5.MMD": {
+      "size": 6818,
+      "sha256": "d4fca74a1df27fc555d9dddfc4af2b1ad431fedaa1c0071c968ab1d217a00a10"
+    },
+    "a1/BUT.PI": {
+      "size": 1218,
+      "sha256": "0457e36cffcc542833079a58c1654730650388b9125134a580e42d30af559d4d"
+    },
+    "a1/DEMO1.REC": {
+      "size": 14000,
+      "sha256": "420233da2d030226471d27b1411a791713fb5313bb28a8f67c14b3285dc3d58f"
+    },
+    "a1/DEMO2.REC": {
+      "size": 14000,
+      "sha256": "21eb02164011ad513c53c849ef9e247c95c8acc0fc3f2a87da4f4d7f3c5f7dda"
+    },
+    "a1/DEMO3.REC": {
+      "size": 14000,
+      "sha256": "d11be53ea58633b3e3221d8a002bfd5ce30c1c89a052366a840e08d4d933a272"
+    },
+    "a1/ED01.PI": {
+      "size": 19420,
+      "sha256": "edab172a8e575e5a002d56bb717bbf50225c7aee91444e3a8989c9561dee7865"
+    },
+    "a1/ED02.PI": {
+      "size": 13717,
+      "sha256": "4051e1f106f5356ba160f47310cb87e187b3b6cd68c6a9925e0080d9ebe49a45"
+    },
+    "a1/ED03.PI": {
+      "size": 20738,
+      "sha256": "acb37e600027af560c9acfa8c39a400c26aec937168e467e7b5e276a34bae4b5"
+    },
+    "a1/ED03A.RGB": {
+      "size": 48,
+      "sha256": "394c5d37b4625fee0f103025ece768ce7ae4b118905e6f5bec2ee3ebf8e243d2"
+    },
+    "a1/ED04.PI": {
+      "size": 11029,
+      "sha256": "3696c3925a0896d21ca2570ab3eb849ee86ece72e7b4ae893a87a61812c2738d"
+    },
+    "a1/ED05.PI": {
+      "size": 12354,
+      "sha256": "a847495bb37ba9f9de5e168d0ea63b184fa6243e120bbf931423f15e8504268b"
+    },
+    "a1/ED06.PI": {
+      "size": 16291,
+      "sha256": "f05686ec4253781ad05f3a1494537b564c602a9c18d182d849c90032c67fedff"
+    },
+    "a1/ED06A.RGB": {
+      "size": 48,
+      "sha256": "2865cc7b55037dc9fb94c2754b4b200b6ba2215fd75ed623e1fa9ca13caa330f"
+    },
+    "a1/ED06B.RGB": {
+      "size": 48,
+      "sha256": "dc98608f9278993610fd11e6d74c1f6e44b4c952b6c491451aec679aeb4bafcc"
+    },
+    "a1/ED06C.RGB": {
+      "size": 48,
+      "sha256": "b39cc5fcae9b76f9a34a6d851de87e7de51b7aeacaf6f64c4c2196ba22d8bbd5"
+    },
+    "a1/ED07.PI": {
+      "size": 14672,
+      "sha256": "bd3df42ad753c66a81e6650bc59112d2b799949b9470e8798b8e75454833cda6"
+    },
+    "a1/ED07A.RGB": {
+      "size": 48,
+      "sha256": "b39cc5fcae9b76f9a34a6d851de87e7de51b7aeacaf6f64c4c2196ba22d8bbd5"
+    },
+    "a1/ED07B.RGB": {
+      "size": 48,
+      "sha256": "6b1d422f516a0249f26e95c108fc9ad7c5950b5a45a4996f489569821b33ede7"
+    },
+    "a1/ED08.PI": {
+      "size": 26588,
+      "sha256": "217e403f7fea5fdf97ba78803bb02ad5d9526bfe671ed9f184c2233f2b4f2aff"
+    },
+    "a1/ED08A.RGB": {
+      "size": 48,
+      "sha256": "c94360ab24fea49fc4f7dfbad146401cc24fe5dc6fdda4f7f13c514522ce4b6f"
+    },
+    "a1/ED08B.RGB": {
+      "size": 48,
+      "sha256": "37481bb16cc2ebffdbebba754e4b67a7e325172784e48638568a88f602be2cf4"
+    },
+    "a1/ED08C.RGB": {
+      "size": 48,
+      "sha256": "23e577eee0e5449d3c49addeb26ae96073f56ed6020708ce619210b64158b939"
+    },
+    "a1/ED09.PI": {
+      "size": 11998,
+      "sha256": "35ba9ed5166317be0908ff00f53659d58c8000ec1f7dd167b4240a5f45adfb1d"
+    },
+    "a1/END1.M": {
+      "size": 1203,
+      "sha256": "35a3fba0d8eefa525fb78c1906fd719dd4c4b6d99db0621ae64d5e89c14a78cd"
+    },
+    "a1/END1.MMD": {
+      "size": 1117,
+      "sha256": "4fc15bb9aff36975783357c26f4f030796c8cec07ab21c2e1d8d0f9ea301f2e9"
+    },
+    "a1/END1.TXT": {
+      "size": 2346,
+      "sha256": "be641e539ed46b93e3498e4109b34c5111f3d5e2005ac4174016b72c2c956aa7"
+    },
+    "a1/END2.TXT": {
+      "size": 4324,
+      "sha256": "d503e8993fdd115b35f970ca83818d7dedc70880351ecc312cf40b322262a17a"
+    },
+    "a1/END3.TXT": {
+      "size": 552,
+      "sha256": "16d60ff7ee23fbbf86122f93a3f59da1417662c5fcb093aacc6dd7da1f37158b"
+    },
+    "a1/ENDFT.BFT": {
+      "size": 15440,
+      "sha256": "aaefe0932ad470a3810e07881db9ffd81e85f27b5f6aa3a007398a67da0e7b71"
+    },
+    "a1/ENDING.M": {
+      "size": 2908,
+      "sha256": "b1d263cff1489c49ef6a668bbb87a2c7f6213b27837f47c1e52c99b48403cf27"
+    },
+    "a1/ENDING.MMD": {
+      "size": 10571,
+      "sha256": "11d5162032f93a103aba78e1ae1bc1cb35553a6edd06abe8250f263fa9cf8eb5"
+    },
+    "a1/EXTRA.PI": {
+      "size": 1270,
+      "sha256": "f97a892c6d01e9c03a986d92a93a17b049fc453a75825e5935ffb2d3f15a227f"
+    },
+    "a1/EYE.PI": {
+      "size": 2080,
+      "sha256": "1d129c328ba61cfae6a7fe0de6a14e64d15cd1c8ba784d8b81fa914ea43668fa"
+    },
+    "a1/GMINIT.MMD": {
+      "size": 408,
+      "sha256": "a87c7fcc5fba0bf8614be4f79058b372730f6641a1d701bfd1633f5b7ea17f48"
+    },
+    "a1/HUUMA.EFC": {
+      "size": 1127,
+      "sha256": "8bb2e609a0b8789728c431000b2d17de9e15969177e525ed4cd104928aedc830"
+    },
+    "a1/MIKO.BFT": {
+      "size": 7760,
+      "sha256": "e62cca542491b6b411573be97c98fb14a903823e2b222857ff1d8877b2bc67d6"
+    },
+    "a1/MIKO16.BFT": {
+      "size": 10321,
+      "sha256": "7276ec62a91ebb8498b2922338810b3a7511a206c865db69c7257b9facdc3d09"
+    },
+    "a1/MIKO32.BFT": {
+      "size": 19536,
+      "sha256": "64b7eaea29171c8722a5fb82edf65fa41e435a05fb3ac39a675d0705aedb93f8"
+    },
+    "a1/MIKOFT.BFT": {
+      "size": 8224,
+      "sha256": "95589207a23b99b0560e282bb14b9a9967c5d529c47c736578662697e3649cd1"
+    },
+    "a1/MIKO_K.MPN": {
+      "size": 32822,
+      "sha256": "9320f30dc60712a3dde594a9f59a75bbd3ac72802abea0abbaef1534c37c47f1"
+    },
+    "a1/MIMA.BFT": {
+      "size": 32848,
+      "sha256": "262bd65dcc794120654929793cca66edc4044aeec06abe0e13da7c57b2dd78bd"
+    },
+    "a1/MIMA.M": {
+      "size": 3546,
+      "sha256": "4f15eae02b63d6dc254d498f9f5872912943e30dca08621443d689162e0c52d4"
+    },
+    "a1/MIMA.MMD": {
+      "size": 5137,
+      "sha256": "15c470c271ce33008ba746092663f88f3293d3aedd8e35c73a4a281c54cabc41"
+    },
+    "a1/MIMA1.BFT": {
+      "size": 27728,
+      "sha256": "a365784bf3afb093012e8ddc24643ff1ffe97d443aa897832bd53c8de65c2c82"
+    },
+    "a1/MIMA2.BFT": {
+      "size": 9296,
+      "sha256": "a4b0bd7a654ba89488ef989ce35fd0b3e2418fec140785df5f441b8b25eae16f"
+    },
+    "a1/MUSIC.TXT": {
+      "size": 12600,
+      "sha256": "9b0e7725e52d5279be358e14d7cc11396a7a77060a129c080f20ae160cba55e0"
+    },
+    "a1/OP.M": {
+      "size": 2941,
+      "sha256": "65308fa8ff99b7f6c42e5f87eeb1d5c8a58c1e9f98e93484dc84b7db009a5e99"
+    },
+    "a1/OP.MMD": {
+      "size": 3994,
+      "sha256": "4dafe853009cbb1c2d218144635e2c9ec1906391fbc56eae8478933ad1e3f515"
+    },
+    "a1/OP.PI": {
+      "size": 11849,
+      "sha256": "33f1b6824d059b9b44c93e7a97864a657142bbbafb15cc52d17b2e4440da7ddc"
+    },
+    "a1/OP.RGB": {
+      "size": 48,
+      "sha256": "940636cf77c1789e9bfafbd8d43589fa5f824345dd8c63014ddd107306f1c795"
+    },
+    "a1/OP2.PI": {
+      "size": 14297,
+      "sha256": "5b265d3d814ca3e4ad69864ffd0604a1951d78fe71faa5254907e096dc84287a"
+    },
+    "a1/OP3.PI": {
+      "size": 13512,
+      "sha256": "47285606193c39cb862511372797acb1ca3fdc9a9db1b0ee49a04d879983325a"
+    },
+    "a1/OPA.PI": {
+      "size": 9566,
+      "sha256": "29fd078fe8c4385e613a243d9ce0f712d554b08a6ab13307766ff09c30ff94f8"
+    },
+    "a1/OPB.PI": {
+      "size": 9116,
+      "sha256": "4b9bff8bfdb1d3d27ce88e5e8ecb5ea071bdbdc0f91523fea25e16989d66be30"
+    },
+    "a1/OPC.PI": {
+      "size": 8509,
+      "sha256": "9c7ab8806dc9b5c11477fc53118799582e6f0832ea63e5440d8943171be3eba2"
+    },
+    "a1/OP_H.BFT": {
+      "size": 2080,
+      "sha256": "6a982c932baf750867afd0035fcff42236cde5473dbfbab9d10b93955d35508c"
+    },
+    "a1/OP_H.RGB": {
+      "size": 48,
+      "sha256": "a44f530d2f8a7a3aa7e9c85e463f63f05cdea3593af15ad6b575f94a5a71085a"
+    },
+    "a1/STAGE0.BBT": {
+      "size": 12368,
+      "sha256": "59d9c8aad9ca267cd86b42beed9c1340bd80fa46076f9b5f5842e39e8526e003"
+    },
+    "a1/STAGE0.BFT": {
+      "size": 10320,
+      "sha256": "2ef2c03acda46e2c61956071adb734ef542437491825e1c4043ac8cbed3a3e07"
+    },
+    "a1/STAGE0.BMT": {
+      "size": 6224,
+      "sha256": "4fb282215066e8f92a542024fb86862bc28ab6baa30996a71723d003deeaab50"
+    },
+    "a1/STAGE0.DT1": {
+      "size": 5478,
+      "sha256": "c58cfd055ef69330bef4fce93f8c77be61a9045e76f1ed849180ab5529d6613f"
+    },
+    "a1/STAGE0.M": {
+      "size": 2322,
+      "sha256": "9e21a9a19fa3ff697945a8e10edd18a6081f1669d3efb25b3bf932c07f4d1b12"
+    },
+    "a1/STAGE0.MAP": {
+      "size": 3082,
+      "sha256": "b0842b4ac0c1236eec1d93d40423d76d9faad220ec4364713597b0758dd3b6e4"
+    },
+    "a1/STAGE0.MMD": {
+      "size": 4501,
+      "sha256": "01297b936c6b766b3780b652cfefcfed677f7fc34e0399f43a3c2710a094dd0b"
+    },
+    "a1/STAGE0.MPN": {
+      "size": 11830,
+      "sha256": "9a2a61058406a8e907b5a7f6e72c460700feb8c8c54e5ff492c14a8018e1ae3a"
+    },
+    "a1/STAGE0.TXT": {
+      "size": 1920,
+      "sha256": "d186f0432d3d283eed0f76f43dcb2c7dd485824db4a7d5c2576ef77c98c79dbc"
+    },
+    "a1/STAGE1.BBT": {
+      "size": 18512,
+      "sha256": "80c844ea9bf4c29df177fb6f78dfd5ac53e8885649af5ce58eba429c68b24638"
+    },
+    "a1/STAGE1.BFT": {
+      "size": 4176,
+      "sha256": "5136680505ad087d98c2224a5abf285c6cebb1bade322acc2392b246f178438b"
+    },
+    "a1/STAGE1.BMT": {
+      "size": 10320,
+      "sha256": "f44f6e14d76756e80e28a6cd534ae9917096453fbf69945cf24e0f82618ea1d4"
+    },
+    "a1/STAGE1.DT1": {
+      "size": 4806,
+      "sha256": "c82c6a0fbd7ef4abdeb4f19e8dab58906c259a6e0c7c5f7f533e148f8d9f6f46"
+    },
+    "a1/STAGE1.M": {
+      "size": 2819,
+      "sha256": "c495961a0a1dd6ac351f67252c427a1e32eadddf32f723af74484818d7ae66ee"
+    },
+    "a1/STAGE1.MAP": {
+      "size": 3082,
+      "sha256": "1ebcf8936f0a7d27db49d5ab96f0f8abbb8c50c0137c1bc380e6f42646d7a622"
+    },
+    "a1/STAGE1.MMD": {
+      "size": 2950,
+      "sha256": "bcb4c0a78f47f648ad98d699d8e8f5e8868e2a5b28abe1520b6d258d2290f8d7"
+    },
+    "a1/STAGE1.MPN": {
+      "size": 12342,
+      "sha256": "b1631fd762323458fb1e0645bbfaf44fe5fb310c85b628cbdfb8b955c3109144"
+    },
+    "a1/STAGE1.TXT": {
+      "size": 2800,
+      "sha256": "162da24837600ebbb054745a72375df62757cee8936d36e8eb72aec27d5546f1"
+    },
+    "a1/STAGE2.BBT": {
+      "size": 8272,
+      "sha256": "9d3a7f7c264ecee044914147f458f2c097a86deca698ea77ee89ae3a7e50a1b3"
+    },
+    "a1/STAGE2.BFT": {
+      "size": 8272,
+      "sha256": "8fcfd05406ee13768f168ea2622d374412caf1166036f6473ab6ebbde701197b"
+    },
+    "a1/STAGE2.BMT": {
+      "size": 4176,
+      "sha256": "33b9d98fbfe7e2b361ff8c901b8523f6003eb80b6fbb1d92340b15e2d5777236"
+    },
+    "a1/STAGE2.DT1": {
+      "size": 7518,
+      "sha256": "e6968f19760261e4bbb195f191692c944c609f3f8e9754acc1ae458b01708acd"
+    },
+    "a1/STAGE2.M": {
+      "size": 1782,
+      "sha256": "3afeec0b5540b0ac4df255638922c77889fa7058d27e49b2dc2d1e6136a430da"
+    },
+    "a1/STAGE2.MAP": {
+      "size": 3082,
+      "sha256": "0ef1b365a478aafa6d00681420520f54aaa3b87f48aaf37dd7f5a7b8c435d092"
+    },
+    "a1/STAGE2.MMD": {
+      "size": 3664,
+      "sha256": "70135b66f76f127144ea74b7af63c270b85acfecbba91c71cc23d13e966a8529"
+    },
+    "a1/STAGE2.MPN": {
+      "size": 10038,
+      "sha256": "1c9d212753e3082cb01406a75a40f09481a36e7fb65398ff2afafc1ef4e0cff2"
+    },
+    "a1/STAGE2.TXT": {
+      "size": 880,
+      "sha256": "07108c5b4496a3901dbe0da60bb044f95ac5603fc9288050c9f374aed4d35faa"
+    },
+    "a1/STAGE2_B.BBT": {
+      "size": 14416,
+      "sha256": "9d993587ce9b683c82275a06514e932079590b525e49fabe5bcc49e4ba599e90"
+    },
+    "a1/STAGE3.BBT": {
+      "size": 592,
+      "sha256": "d33ab0d89e28c21e2c6efbd57ee6bf598abf25cb816689f82e448ef853131216"
+    },
+    "a1/STAGE3.BFT": {
+      "size": 10320,
+      "sha256": "9891d7302e660bee5eb7bda0e17b6015a44a1b6769614f8e2e4b0eba72306546"
+    },
+    "a1/STAGE3.BMT": {
+      "size": 6224,
+      "sha256": "228e2d780ef8c312a17a67a3ac03a43be1f211f857c93602747a582195e39b9e"
+    },
+    "a1/STAGE3.DT1": {
+      "size": 14025,
+      "sha256": "71b696a01c42d55112220e1620b35d9bb51adde0bf7a2cd0602fec014c2900a2"
+    },
+    "a1/STAGE3.M": {
+      "size": 4073,
+      "sha256": "46664afd7b473092841dd962d17df4883d5346ce0c946930824fd049fab976e5"
+    },
+    "a1/STAGE3.MAP": {
+      "size": 3082,
+      "sha256": "5dea08a3f6fe03e2fccbf6770d531f724034c2b19bc3c7dffda2df6ce6cdf1f0"
+    },
+    "a1/STAGE3.MMD": {
+      "size": 4279,
+      "sha256": "9aab5990925bdec6242c3057b8aa047231ce841959a127853c5f109e517143c1"
+    },
+    "a1/STAGE3.MPN": {
+      "size": 12086,
+      "sha256": "1ab458211a780c9176c0e6489bdadcde868d0c17789b1eb687ab51687c428fa6"
+    },
+    "a1/STAGE3.TXT": {
+      "size": 4160,
+      "sha256": "8dd9dfe08ce64c648643c47a96581f7bfa9cb762f262d01219b8feb27e119a79"
+    },
+    "a1/STAGE3_B.BFT": {
+      "size": 23120,
+      "sha256": "a280b22b173292288dd38b5106bad580f3ce7415b496e319dcd996e6e8be7964"
+    },
+    "a1/STAGE3_B.BTT": {
+      "size": 2128,
+      "sha256": "e7fdfa201c90552c1a9150c2fc0c788c5e76f6b9f04c5b1a10f18a9e73d7f863"
+    },
+    "a1/STAGE4.BBT": {
+      "size": 112,
+      "sha256": "b01669ee2e1d604a2cc02acd4eb50d115418d47a3f7e0bc04b835d0860899d59"
+    },
+    "a1/STAGE4.BFT": {
+      "size": 8272,
+      "sha256": "e2faa8d0d5f8f052ca7ecd92461fb7179385983235cc4d9650a15789e5006605"
+    },
+    "a1/STAGE4.BMT": {
+      "size": 112,
+      "sha256": "0dd74c8c7b501259bb735f3d5f1c1c42b910028dcb77543f51045d6551211bd7"
+    },
+    "a1/STAGE4.DT1": {
+      "size": 4214,
+      "sha256": "d86d472a84ad6b373c2195f26e87b303aaf83e787655513555da48028522bb36"
+    },
+    "a1/STAGE4.M": {
+      "size": 4674,
+      "sha256": "41b189dc062ab3376468f325fe2207a979c837b401c5a9a3f9251bf4e2067708"
+    },
+    "a1/STAGE4.MAP": {
+      "size": 3082,
+      "sha256": "3080adc9335f3b5ecd2d307bfe29e5b6c13e87d4f4e0af2efb6aa06210737017"
+    },
+    "a1/STAGE4.MMD": {
+      "size": 2020,
+      "sha256": "55f213a8d76ee7904ef18965ad9e74a3ac1961328b2a7c3b8419e3fc1d6af085"
+    },
+    "a1/STAGE4.MPN": {
+      "size": 5942,
+      "sha256": "e7dbf03ec2a6d22c5b8224648ca922791bf2c2014925b171b4ef3268ddedb974"
+    },
+    "a1/STAGE4.TXT": {
+      "size": 4560,
+      "sha256": "d96ada7d47521af734bd7331cb495de2e713bc0b81beff97feb1fdd868189139"
+    },
+    "a1/STAGE5.BBT": {
+      "size": 112,
+      "sha256": "b01669ee2e1d604a2cc02acd4eb50d115418d47a3f7e0bc04b835d0860899d59"
+    },
+    "a1/STAGE5.BFT": {
+      "size": 16464,
+      "sha256": "92f97b748bcd72516036fadd5636efec38260685090a310eca5553876453f01e"
+    },
+    "a1/STAGE5.BMT": {
+      "size": 112,
+      "sha256": "0dd74c8c7b501259bb735f3d5f1c1c42b910028dcb77543f51045d6551211bd7"
+    },
+    "a1/STAGE5.DT1": {
+      "size": 12360,
+      "sha256": "fb2e735dacbba93469351369e9b479ece5828ce7e5ed5859c684383ca9016e30"
+    },
+    "a1/STAGE5.M": {
+      "size": 4051,
+      "sha256": "8e1def06c11b66dd4ada1faf2b08ae0b81cc360c4a6e60b86f546add7a0c01ba"
+    },
+    "a1/STAGE5.MAP": {
+      "size": 3082,
+      "sha256": "c6c474304d453598c6348264d7ac2c537af4e2b7f57ff3937413a85cdcad84d5"
+    },
+    "a1/STAGE5.MMD": {
+      "size": 6823,
+      "sha256": "1e24f10fe5479be157382a4e41db7c026d4fe81fdf08df18e60d21d8272cb38e"
+    },
+    "a1/STAGE5.MPN": {
+      "size": 3254,
+      "sha256": "e87893971fba8f098610c00e26763258b6cec8d9a313da5974ef6eab955f7fcd"
+    },
+    "a1/STAGE5.TXT": {
+      "size": 2480,
+      "sha256": "cf3aa52e598c130ed87b703b05592df64fa8aad313ae1e530bed932a506ffbb6"
+    },
+    "a1/STAGE5B1.BFT": {
+      "size": 24656,
+      "sha256": "cbc0472ecd3ccc0917018e4cb6fc58c0f94ed25570ba92b2b575e90820c5dbce"
+    },
+    "a1/STAGE5B2.BFT": {
+      "size": 18512,
+      "sha256": "b334803d48261db6f1f48bae88ffa07821a6f9e68431ed6f0ff12247d2545da5"
+    },
+    "a1/TS1.PI": {
+      "size": 6692,
+      "sha256": "129b2d9dbad7060e54d3e3dfc3e7e05b6f2d1337099f7800f6752a297189a72b"
+    },
+    "a1/TS2.PI": {
+      "size": 4689,
+      "sha256": "911fab6ca0ef4abe357f5ac035fdff09c931c6ce3620526b45a637bf99c4f17d"
+    },
+    "a1/TS3.PI": {
+      "size": 3524,
+      "sha256": "83d747180cdbc7711f23295df6d9ff7071c98f44961075ced65abdb0c3eaa215"
+    },
+    "a1/TSELECT.PI": {
+      "size": 29035,
+      "sha256": "3e935b53d10ac427583fe5bdc61bf29f5ec3440b87fa8fee9cd933c8ab47ce43"
+    }
+  },
+  "output": "mod/GAME/original/2/raw_assets.lua",
+  "output_sha256": "e4d3479bbe69447c2aca308a95cbd6d1b215cb5b0242bff44a419e989ea64242",
+  "exporter_sha256": "b2b2c83ecfbc548a2b5078807125b34ca3bcdacbde0ae9c7d929461211c69398"
+}

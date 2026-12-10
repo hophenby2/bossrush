@@ -1,0 +1,10 @@
+{
+  "exe_sha256": "d8d644d2e64957a3031b1a1399d0502e1ddaa5252d2c4e492770ad6717827628",
+  "frames": 309,
+  "compared_bytes": 2076480,
+  "runtime_sha256": {
+    "mod/GAME/original/12/audio.lua": "f0c498d5ff14d2e70118ab13796243b6a9d8a3002e24511195e9219ad21c0314",
+    "mod/GAME/original/12/audio_data.lua": "81cfed1d0846fec74cf7767c7aec7f6377f92f6d0d46a99fc053c8bc11303a35"
+  },
+  "scope": "453D90/453E20/453F10队列和453FA0消费、4544B0真实音量/声像/循环参数；DirectSound COM为记录服务；原作Stop后再入队越界写另作修复回归，不与未定义行为比较；不含实际声学或整游戏验收"
+}

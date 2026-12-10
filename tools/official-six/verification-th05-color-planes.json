@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "cases": 1024,
+  "coverage": [
+    256,
+    256,
+    256,
+    256
+  ],
+  "compared_bytes": 134217728,
+  "trace_sha256": "37b92bc96bb901bc5a5b6d13409f31a9c83e6d98924051c391c30c251df86469",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_color_planes.py": "cee82a19528cde9d708bad1d37fbfb89a1e7aebd3376ebf2639ee7d506c3eb06",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_color_planes.lua": "8c7bd3a9302b4ca090fa824589bc86de229095f4d4b6d4739715b878ab1645d1",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_raster.lua": "77a948685610f794da7ea10099329d7f1d9129efc14634a894b42ce183722a29",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_graphics.lua": "b5d6258c4f5350d48dc6deebc9ddae22218fef6bbf1d1cd45716431320173943"
+  },
+  "scope": "原MAIN凸多边形、线、圆和实心圆真实显存写入，按GRCG RMW控制位合成四平面；覆盖全部16种平面选择及非均匀8点瓦片寄存器。正式th05_raster输出整页四平面逐字节一致，不把单色覆盖掩码当作最终颜色证明。精灵/位图/EGC及设备音频另验。"
+}

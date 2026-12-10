@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "cases": 51,
+  "frames": 44032,
+  "compared_bytes": 92379136,
+  "timeline_frames": 55737,
+  "timeline_spawns": 2094,
+  "trace_sha256": "af5f4825d574e82a23f7752c6a0a865dcb12c41c9e7ba540f66137aafd786982",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_enemies.py": "2c3e4868e61d7b30993ccb314459f913c12c317cbf6f304993f1e128cd093bd1",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_enemies.lua": "c96a9149868d99c38178b95835bef4dce9a4eba586348979d4dd4a990d436603",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_vm.py": "e8d9155f663180ec09ad67a5972aee09aed1c4d4cf4c89501cc378f8b9931666",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th02_original_machine.py": "d55bf4e71c156e3edef66e7dbcc2a8910c09288c86e3fd70e59f033e10195d9e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_enemies.lua": "dca9ac1f3738dc38980336ee78265f5d25d05bc160a7a2adbd95db00d058c99a",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_stage.lua": "74d4796a7ebaa6ac3b651e17ae4f97b4f2b8db9f636eab031c80cccf87fd64bf",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_vm.lua": "3348c40316e2bd33934607ce6f3c4acad95ed006e7eceb692b22563e0a22ab3f",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_math.lua": "3c65f7ce28d5f94adcf9f68100b28ca085c22f7824a3a9624cbd3c32339415d9",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/enemy/lifecycle.cpp": "f672e4521c929780ac949c7825009c1c743d8b663d5656f9cab45f6d782dfac3",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/enemy/spawn.inl": "43cdee0cba0b9146e290e1e764bdce63b6934e4beff23e4abd63167a78679465",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/enemy/enemies_render.cpp": "1878ef20af691249795d84865beb66b9b04603dc43a494a38e4a2cdb5a7256eb",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/enemy/invalidate.cpp": "8cd67cc6128aa3952ef115289a8f5adfd560c5e7068a3776bd13926dfc254e12"
+  },
+  "scope": "直接执行原MAIN生成、更新、绘制及失效函数，逐帧核对完整32×64字节池、游标、共享模板、原分数/死亡/梦值/追踪目标和全部服务请求。七关时间表另执行至结束，显式道中头目服务覆盖跳过生成；图形/音频/掉落/火花/自机弹命中/难度调节为明确服务边界。不是TH05完整道中或原生游戏验收。"
+}

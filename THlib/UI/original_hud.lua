@@ -10,6 +10,12 @@ function H.enabled(scene)
         and screen.width>screen.height and not (AndroidPortrait and AndroidPortrait.enabled())
 end
 function H.layout(scene)
+    if TH49 and TH49.hud.active()then TH49.hud.layout();H.shifted=true;return end
+    if TH47 and TH47.hud.active()then TH47.hud.layout();H.shifted=true;return end
+    if TH48 and TH48.hud.active()then TH48.hud.layout();H.shifted=true;return end
+    if TH46 and TH46.hud.active()then TH46.hud.layout();H.shifted=true;return end
+    if TH45 and TH45.hud.active()then TH45.hud.layout();H.shifted=true;return end
+    if TH44 and TH44.hud.active()then TH44.hud.layout();H.shifted=true;return end
     local w=lstg.world
     if screen.width<=screen.height or AndroidPortrait and AndroidPortrait.enabled() then
         H.shifted=false
@@ -176,6 +182,11 @@ local function current()
 end
 function H.frame()
     H.layout()
+    if TH49 and TH49.hud.active()then return true end
+    if TH47 and TH47.hud.active()then return true end
+    if TH48 and TH48.hud.active()then return true end
+    if TH46 and TH46.hud.active()then return true end
+    if TH45 and TH45.hud.active()then return true end
     if not H.enabled() then return false end
     local o=current();if not o then return false end
     SetViewMode('ui')
@@ -261,6 +272,11 @@ local function modernPanel(o,s)
     faithPanel(o,s)
 end
 function H.draw()
+    if TH49 and TH49.hud.active()then return true end
+    if TH47 and TH47.hud.active()then return true end
+    if TH48 and TH48.hud.active()then return true end
+    if TH46 and TH46.hud.active()then return true end
+    if TH45 and TH45.hud.active()then return true end
     if not H.enabled() then return false end
     local o=current();if not o then return false end
     SetViewMode('ui')

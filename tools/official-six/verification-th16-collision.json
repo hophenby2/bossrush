@@ -1,0 +1,12 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 6144,
+  "calls": 18432,
+  "max_absolute_error": 0,
+  "scope": "完整4438C0/4439E0/443AF0；圆形的半径平方相加、缩放标志、矩形独立24像素擦弹、激光16倍半宽、对话/状态/无敌/only门控。443F10中弹入口为计数边界，不执行其动画/符卡/死亡状态变化；不证明原生画面。",
+  "code_sha256": {
+    "mod/GAME/original/16/collision.lua": "4773c2ff9b7acbb57981f690288e138b9aa79ea10dc7897cbc4490a866f6ca8b",
+    "mod/GAME/original/modern_vm.lua": "d3f0cf3e98b9330b1251c981c753fddb6f38bdec4272c935f581589fba46fa68"
+  }
+}

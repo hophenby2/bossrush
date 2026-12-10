@@ -1,0 +1,13 @@
+{
+  "frames": 77760,
+  "max_absolute_error": 0,
+  "source_files": {
+    "AngleMath.cpp": "caa4317a79d5a155303e3007e9e2db816e849bfa7b7a65571dcfedb00bfcff6d",
+    "SecondaryMotionMath.cpp": "3f55dcac7f340e298546875362d5b4f4fd5a0baea1ee90c17f846b31ae387cb7",
+    "SecondaryMotionAngle.cpp": "71d1666183609e3707b3f98c3cdef93cf1fc6665f67215128de8de4434ba093a",
+    "SecondaryMotionPolar.cpp": "2371c807fca4e6b9acfb8d3767077b62e5a1506b823e50bad4e67ace1b408d29",
+    "SecondaryMotion.cpp": "5604eafd6e4c4c7ab12a62f76de7275306411c8ae91486255745ac8cd80090f5"
+  },
+  "runtime_sha256": "aa0e1b922693fa8ed1b90df22f7859b49de9e527ca17d50a96583c72b0dcc66b",
+  "scope": "笛卡尔、圆与椭圆运动内核；x87 FSINCOS原语替换为宿主double三角函数，不宣称x87逐位一致；不含运动指令、插值、场景、碰撞和游戏验收"
+}

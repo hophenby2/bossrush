@@ -1,0 +1,397 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "series": 14,
+  "frames": 10752,
+  "coverage": [
+    {
+      "stage": 0,
+      "bonus_flag": 0,
+      "phases": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        253,
+        254,
+        255
+      ],
+      "events": {
+        "q": 64,
+        "e": 49,
+        "s": 7,
+        "i": 10,
+        "b": 1,
+        "d": 1,
+        "c": 1,
+        "k": 1,
+        "f": 1
+      }
+    },
+    {
+      "stage": 0,
+      "bonus_flag": 1,
+      "phases": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        253,
+        254,
+        255
+      ],
+      "events": {
+        "q": 64,
+        "e": 49,
+        "s": 7,
+        "i": 10,
+        "b": 1,
+        "n": 35,
+        "d": 1,
+        "c": 1,
+        "k": 1,
+        "f": 1
+      }
+    },
+    {
+      "stage": 1,
+      "bonus_flag": 0,
+      "phases": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        253,
+        254,
+        255
+      ],
+      "events": {
+        "q": 64,
+        "e": 49,
+        "s": 7,
+        "i": 10,
+        "b": 1,
+        "d": 1,
+        "c": 1,
+        "k": 1,
+        "f": 1
+      }
+    },
+    {
+      "stage": 1,
+      "bonus_flag": 1,
+      "phases": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        253,
+        254,
+        255
+      ],
+      "events": {
+        "q": 64,
+        "e": 49,
+        "s": 7,
+        "i": 10,
+        "b": 1,
+        "n": 35,
+        "d": 1,
+        "c": 1,
+        "k": 1,
+        "f": 1
+      }
+    },
+    {
+      "stage": 2,
+      "bonus_flag": 0,
+      "phases": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        253,
+        254,
+        255
+      ],
+      "events": {
+        "q": 64,
+        "e": 49,
+        "s": 7,
+        "i": 10,
+        "b": 1,
+        "d": 1,
+        "c": 1,
+        "k": 1,
+        "f": 1
+      }
+    },
+    {
+      "stage": 2,
+      "bonus_flag": 1,
+      "phases": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        253,
+        254,
+        255
+      ],
+      "events": {
+        "q": 64,
+        "e": 49,
+        "s": 7,
+        "i": 10,
+        "b": 1,
+        "n": 35,
+        "d": 1,
+        "c": 1,
+        "k": 1,
+        "f": 1
+      }
+    },
+    {
+      "stage": 3,
+      "bonus_flag": 0,
+      "phases": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        253,
+        254,
+        255
+      ],
+      "events": {
+        "q": 64,
+        "e": 49,
+        "s": 7,
+        "i": 10,
+        "b": 1,
+        "d": 1,
+        "c": 1,
+        "k": 1,
+        "f": 1
+      }
+    },
+    {
+      "stage": 3,
+      "bonus_flag": 1,
+      "phases": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        253,
+        254,
+        255
+      ],
+      "events": {
+        "q": 64,
+        "e": 49,
+        "s": 7,
+        "i": 10,
+        "b": 1,
+        "n": 35,
+        "d": 1,
+        "c": 1,
+        "k": 1,
+        "f": 1
+      }
+    },
+    {
+      "stage": 4,
+      "bonus_flag": 0,
+      "phases": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        253,
+        254,
+        255
+      ],
+      "events": {
+        "q": 64,
+        "e": 49,
+        "s": 7,
+        "i": 10,
+        "b": 1,
+        "d": 1,
+        "c": 1,
+        "k": 1,
+        "f": 1
+      }
+    },
+    {
+      "stage": 4,
+      "bonus_flag": 1,
+      "phases": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        253,
+        254,
+        255
+      ],
+      "events": {
+        "q": 64,
+        "e": 49,
+        "s": 7,
+        "i": 10,
+        "b": 1,
+        "n": 35,
+        "d": 1,
+        "c": 1,
+        "k": 1,
+        "f": 1
+      }
+    },
+    {
+      "stage": 5,
+      "bonus_flag": 0,
+      "phases": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        253,
+        254,
+        255
+      ],
+      "events": {
+        "q": 64,
+        "e": 49,
+        "s": 7,
+        "i": 10,
+        "b": 1,
+        "a": 1,
+        "g": 1,
+        "k": 1,
+        "f": 1
+      }
+    },
+    {
+      "stage": 5,
+      "bonus_flag": 1,
+      "phases": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        253,
+        254,
+        255
+      ],
+      "events": {
+        "q": 64,
+        "e": 49,
+        "s": 7,
+        "i": 10,
+        "b": 1,
+        "n": 35,
+        "a": 1,
+        "g": 1,
+        "k": 1,
+        "f": 1
+      }
+    },
+    {
+      "stage": 6,
+      "bonus_flag": 0,
+      "phases": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        253,
+        254,
+        255
+      ],
+      "events": {
+        "q": 64,
+        "e": 49,
+        "s": 7,
+        "i": 10,
+        "b": 1,
+        "d": 1,
+        "a": 1,
+        "x": 1,
+        "k": 1,
+        "f": 1
+      }
+    },
+    {
+      "stage": 6,
+      "bonus_flag": 1,
+      "phases": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        253,
+        254,
+        255
+      ],
+      "events": {
+        "q": 64,
+        "e": 49,
+        "s": 7,
+        "i": 10,
+        "b": 1,
+        "n": 35,
+        "d": 1,
+        "a": 1,
+        "x": 1,
+        "k": 1,
+        "f": 1
+      }
+    }
+  ],
+  "compared_bytes": 2123407,
+  "trace_sha256": "06f8befe5ee9fcf1eaae7d05a908d14c7320f2a624faf126ffb217afdcb3e84c",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_boss.py": "1e0e07fec3f60f3d0d5960756856598f6bc324e0c021352d27c3c6dca93f64c8",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_boss.lua": "a22febbc99ee524697b950f8823a70acbbeed554d0a5ffa751e9fcf43b450ed9",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th02_original_machine.py": "d55bf4e71c156e3edef66e7dbcc2a8910c09288c86e3fd70e59f033e10195d9e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_boss.lua": "ba68a2978a66ff3dca473d69f3df6a7ebe679c217415fe5280f3e4da243f4d59",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_midboss.lua": "c4a07c6c13bbdfead596d3f1919e9feab4ab591609b64f957a8372dbed2047fa",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_math.lua": "3c7d9b73861ef577f3edf8c9e11487712a4991118ccd84f9e18ad042643a246f",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/generic.cpp": "1027772366b6e64f73725cf5d75dbf962a50226478d32b2d403eec0f96f06ae4",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/collision_body.inl": "595dc56965c32d994d5bd4821ba8c2d214869c040e1a1121a2e209315a5776a0",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/midboss/lifecycle.cpp": "7ce84af78777d590c13fc1f214a9718b36b432a8dfaa763c858b7f18ec3aa399"
+  },
+  "scope": "原MAIN Boss通用命中/体术、BYTE伤害/无敌命中、六种爆炸类型换段与五道具/满Power点道具、大小爆炸/奖励后488帧退出；七关各含有/无击破奖励，比较24字节Boss、128字节resident完整区、阶段/分数/库存/调色板及所有有序服务。明确断言经过253/254/255和next-stage、六面结局与Extra分支。射击、爆炸实体、物品/点数、对话/结算/结局/音频/延时的内部执行为服务边界；不是TH05完整原生关卡验收。"
+}

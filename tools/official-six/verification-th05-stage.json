@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "cases": 112,
+  "compared_bytes": 450112,
+  "services": {
+    "open": 112,
+    "read": 224,
+    "close": 112,
+    "alloc": 112,
+    "free": 112
+  },
+  "assets": {
+    "ST00.STD": "c81a705bd4b54c92fbf2c1dccf2652b90d7383364422fd81a0fe64c5397d3729",
+    "ST01.STD": "3748a9abeca1c984563b524af5cd61070c6cc587fe19d485272d44f193783372",
+    "ST02.STD": "9db5e3ca9770b6caaab998083ece7fa4d44438b6cb21d27cc246961e90be26d5",
+    "ST03.STD": "8baec960a37cd284aed510b56447f82d19fa1240a04928dbb0e0f25c6d7111b9",
+    "ST04.STD": "99491d7832cb8a180267fc8576857cb613a22ff672345b1b0e4ccb7c21379dd3",
+    "ST05.STD": "c2abde1ccceb53956bd8036733894aae79efce36f4cbd7c8629d853911f633b0",
+    "ST06.STD": "c37026e2001f4df58b51b7f5512d6b580834225d56781c172d00b7a4d67d1225"
+  },
+  "trace_sha256": "32cd130aa6949d354b384ee2333ce4a2f56f8a2a165c5910216e2f72683367d9",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_stage.py": "dfc3c62dedb5b453d2ff4ddbf3fe507b6080e3903dbad131db561afb45a35df0",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_stage.lua": "8f41d0de4cb1fc62167e19ac0bf094ebf3c25f5794c031fa5b7b7811f96a9888",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th02_original_machine.py": "d55bf4e71c156e3edef66e7dbcc2a8910c09288c86e3fd70e59f033e10195d9e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_stage.lua": "75ebbea08a13460edd6e66a13e3a790c2069768e534f74ac95da6ec17414fba5",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/formats/std_load.cpp": "f0a16b022bae427e3e25d50e76e88c109612eb212c496e973045c7f8bba34617",
+    "/Users/happyelements/origin/touhou-sources/th05/probes/units/std_load_bindings.asm": "4efa2d36403d4a0be56d5773553d532de3a665a41ce638180b23975d79b95df4"
+  },
+  "scope": "实际日文MAIN std_load完整16位函数，七关循环112次。对照三个CP932标题远指针、原预乘地图下标/滚动指针、初始速度、时间表/代码远指针、32槽跨关脚本指针尾部及全部原STD负载；DOS文件/内存分配为明确服务边界。不是TH05敌机VM、Boss或原生游戏验收。"
+}

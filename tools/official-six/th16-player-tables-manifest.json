@@ -1,0 +1,334 @@
+{
+  "game": 16,
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "main_layouts": [
+    [
+      0,
+      1,
+      3,
+      6,
+      10,
+      11,
+      13,
+      16
+    ],
+    [
+      0,
+      1,
+      3,
+      6,
+      10,
+      11,
+      13,
+      16
+    ],
+    [
+      0,
+      1,
+      3,
+      6,
+      10,
+      11,
+      13,
+      16
+    ],
+    [
+      0,
+      1,
+      3,
+      6,
+      10,
+      11,
+      13,
+      16
+    ]
+  ],
+  "season_layouts": [
+    [
+      0,
+      1,
+      3,
+      6,
+      10,
+      15,
+      21,
+      28
+    ],
+    [
+      0,
+      1,
+      3,
+      6,
+      10,
+      15,
+      21,
+      28
+    ],
+    [
+      0,
+      1,
+      3,
+      6,
+      10,
+      15,
+      21,
+      28
+    ],
+    [
+      0,
+      1,
+      3,
+      6,
+      10,
+      15,
+      21,
+      28
+    ],
+    [
+      0,
+      1,
+      3,
+      6,
+      10,
+      15,
+      21,
+      28
+    ]
+  ],
+  "main_scripts": [
+    8,
+    7,
+    11,
+    11
+  ],
+  "main_glow_scripts": [
+    9,
+    8,
+    12,
+    13
+  ],
+  "season_scripts": [
+    1,
+    1,
+    1,
+    18,
+    1,
+    0,
+    0,
+    0
+  ],
+  "directions": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      -1
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      -1,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      -1,
+      -1
+    ],
+    [
+      1,
+      -1
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "attract_radii": [
+    100.0,
+    100.0,
+    100.0,
+    100.0
+  ],
+  "graze_radii": [
+    5.0,
+    5.0,
+    5.0,
+    5.0
+  ],
+  "item_radii": [
+    60.0,
+    60.0,
+    60.0,
+    60.0
+  ],
+  "hitbox_radii": [
+    3.0,
+    3.0,
+    3.0,
+    3.0
+  ],
+  "main_files": [
+    "pl00",
+    "pl02",
+    "pl03",
+    "pl01"
+  ],
+  "season_files": [
+    "pl00sub",
+    "pl02sub",
+    "pl03sub",
+    "pl01sub",
+    "pl04sub"
+  ],
+  "tables": {
+    "main_layout_0": {
+      "address": 4873808,
+      "size": 32,
+      "sha256": "34a2d0eeaef530ae6f8e7983c1bca90f9e5acaf13cb780f9defc0b4d8b22bacf"
+    },
+    "main_layout_1": {
+      "address": 4873840,
+      "size": 32,
+      "sha256": "34a2d0eeaef530ae6f8e7983c1bca90f9e5acaf13cb780f9defc0b4d8b22bacf"
+    },
+    "main_layout_2": {
+      "address": 4873872,
+      "size": 32,
+      "sha256": "34a2d0eeaef530ae6f8e7983c1bca90f9e5acaf13cb780f9defc0b4d8b22bacf"
+    },
+    "main_layout_3": {
+      "address": 4873904,
+      "size": 32,
+      "sha256": "34a2d0eeaef530ae6f8e7983c1bca90f9e5acaf13cb780f9defc0b4d8b22bacf"
+    },
+    "season_layout_0": {
+      "address": 4873648,
+      "size": 32,
+      "sha256": "c97a79d8ed1a5b095c669daecb5af19e2e00d21d17ca38598cdce9ded054ea47"
+    },
+    "season_layout_1": {
+      "address": 4873680,
+      "size": 32,
+      "sha256": "c97a79d8ed1a5b095c669daecb5af19e2e00d21d17ca38598cdce9ded054ea47"
+    },
+    "season_layout_2": {
+      "address": 4873712,
+      "size": 32,
+      "sha256": "c97a79d8ed1a5b095c669daecb5af19e2e00d21d17ca38598cdce9ded054ea47"
+    },
+    "season_layout_3": {
+      "address": 4873744,
+      "size": 32,
+      "sha256": "c97a79d8ed1a5b095c669daecb5af19e2e00d21d17ca38598cdce9ded054ea47"
+    },
+    "season_layout_4": {
+      "address": 4873776,
+      "size": 32,
+      "sha256": "c97a79d8ed1a5b095c669daecb5af19e2e00d21d17ca38598cdce9ded054ea47"
+    },
+    "main_scripts": {
+      "address": 4795392,
+      "size": 16,
+      "sha256": "1129db1b6b2ef3d26bfc4f299f5a53ff3ad38b5cead8609cf03984ed8fffbc5b"
+    },
+    "main_glow_scripts": {
+      "address": 4795408,
+      "size": 16,
+      "sha256": "da12ad48aa72b1308834fbe6c5920cdf5737e0467c8d05b0637397c110633db0"
+    },
+    "season_scripts": {
+      "address": 4795360,
+      "size": 32,
+      "sha256": "3415afda3d10c5b79a8da029712d2fcb0de1bd36d4fa7cb4e9b2b8df76bc692f"
+    },
+    "direction_0": {
+      "address": 4795424,
+      "size": 8,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+    },
+    "direction_1": {
+      "address": 4795432,
+      "size": 8,
+      "sha256": "5981693c8df83eea16da42a0f748facb299546688544a0c2887ed5ffbf086e86"
+    },
+    "direction_2": {
+      "address": 4795440,
+      "size": 8,
+      "sha256": "01acecb507abfe1a354aa8064f4af5d3f1acd019e37db3c11c97523b71c76e9d"
+    },
+    "direction_3": {
+      "address": 4795448,
+      "size": 8,
+      "sha256": "72a4fa3544e43a836ffcb268ce06ccdbc55d44d5e6b1b1c19216a53ea98301fd"
+    },
+    "direction_4": {
+      "address": 4795456,
+      "size": 8,
+      "sha256": "7c9fa136d4413fa6173637e883b6998d32e1d675f88cddff9dcbcf331820f4b8"
+    },
+    "direction_5": {
+      "address": 4795464,
+      "size": 8,
+      "sha256": "12a3ae445661ce5dee78d0650d33362dec29c4f82af05e7e57fb595bbbacf0ca"
+    },
+    "direction_6": {
+      "address": 4795472,
+      "size": 8,
+      "sha256": "b15348c8f462384c01e83b6d499c6faf3f96808f5aa07c6bab4b65b36b4445d4"
+    },
+    "direction_7": {
+      "address": 4795480,
+      "size": 8,
+      "sha256": "3bdcf6187bab53fc6e18b7f3e8ea4a666f06f545460189157c6f1ef1e5d85ebc"
+    },
+    "direction_8": {
+      "address": 4795488,
+      "size": 8,
+      "sha256": "64ed86b909d6d0502b64b28db0ea1272ffb358e20e9b1d88b63ccb07fa900cf5"
+    },
+    "attract_radii": {
+      "address": 4795496,
+      "size": 16,
+      "sha256": "ce01496f8a4adcfa660c10c1e7d7c763f73b975f2d2f10d2e8dd5e89a5e090c7"
+    },
+    "graze_radii": {
+      "address": 4795512,
+      "size": 16,
+      "sha256": "5fdb61506fefb405ba3fb47deb9a1e2b1a4b5b5cb26a016c5ba550961bfbff1a"
+    },
+    "item_radii": {
+      "address": 4795528,
+      "size": 16,
+      "sha256": "01d1cb62ced223cabe058508f47a359f1b86b698d78f9b2446736ec7505ae6f0"
+    },
+    "hitbox_radii": {
+      "address": 4795544,
+      "size": 16,
+      "sha256": "24c60715698663563d76ecaf262778712879423eb057d12b74a037150009d619"
+    },
+    "main_files": {
+      "address": 4795560,
+      "size": 16,
+      "sha256": "37326ff09c796f99af01aa427a5541929a7b92e115326ec37a33ac554593391e"
+    },
+    "season_files": {
+      "address": 4795576,
+      "size": 20,
+      "sha256": "f018365709cc99733cb6c274fb11391e8c574fffa9b07ec0ec7261659ec5e18e"
+    }
+  },
+  "output_sha256": "f4643c6956ee89c94bb09e3549bd1e71c28b864f2e26c7c9e1935de29604a7cd"
+}

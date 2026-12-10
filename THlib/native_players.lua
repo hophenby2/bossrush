@@ -56,6 +56,12 @@ for _,list in pairs(profiles) do
     end
 end
 function P.machines(level) return profiles[level] end
+-- 独立原作控制器可在作品载入时登记，不改已有机体和录像编号。
+function P.register(level,stage,machines,adapter)
+    assert(not profiles[level] and not stages[stage],'原作自机重复登记')
+    assert(#machines>0 and type(adapter.spawn)=='function','独立原作自机缺少生成器')
+    profiles[level],stages[stage],P.adapters[level]=machines,level,adapter
+end
 function P.machine(level,id)
     local list=profiles[level]
     if not list then return end

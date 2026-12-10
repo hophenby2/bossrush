@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "upstream_commit": "8468c6ff9d80b2d4b9afe419c05900f412f10c93",
+  "text_cases": 713,
+  "font_rows": 1052672,
+  "records": 66505,
+  "pixel_cases": 16,
+  "pixel_bytes": 12288000,
+  "foreground_cutout_pixels": 4096000,
+  "trace_sha256": "1055b21130a165aa06615d3d5570daddfc44f7940167d6a4d869388e8b59569c",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th04/port64/hud.cpp": "f2bc5e3fb84e78c79bdd6142131a5003506ba09fd002519e3e819a6944782255",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/registration_render.cpp": "c1a3d73c6b5474727fb7a44210bc6c987788f021502a031440c53db53acc7811",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/dialog.cpp": "98024cbca790c694c3d3d17836fb1acc59b34b66f037188786a02a8cd7eef6f5",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_hud.lua": "6ad383f66f84ba89c68d46910b00d7df33d8744fad1baf1bfa66bd896e7d2f70",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_text.lua": "6e9755bd88072b4908a9b77648b3a91fa9c99b9ba63b7db30793b71ece35f408",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_font.lua": "d2acc9c8048096b238bfac62888be10f3246ce9c3a08a63b3c162b2ebc228c99",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_text.lua": "1c999011f74fbe2dbfb6f1894c73419b7edc1cec28ab5b3ead6799a8d9aeabc5",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_text.py": "533ce1e9f9c76ccb56b1552079ee4f7aef53755cfe724c7d4d44ceb37421fdd2"
+  },
+  "scope": "HUD字形请求、完整80×25字符/属性双库、所有16位Shift-JIS值和256 ANK的字体行，以及16组整屏RGB文本合成逐字节对照，含外字/标准字/ANK、左右半部、独立属性、反显和闪烁。另逐像素核对TRAM覆盖处的前景RGBA挖空，不含游戏帧顺序或原生正式场景。"
+}

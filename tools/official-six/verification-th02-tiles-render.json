@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "main_sha256": "9e9a323781e793738c8e3a5b575d99c0cb6a71bac8c3d581178976b4977f0a92",
+  "cases": 3072,
+  "requests": 1222202,
+  "trace_sha256": "aef7b429098409e9640cb19929209916829b576589c73e8c1effc4edc7c9c2b0",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_tiles_render.py": "ac2971bf9cf562de53bfa7bc7cda8999b201b0e9cb181848d79476bb4a323758",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_tiles.lua": "11d7eb56de5b784a5103b0d50ba4580271b9f605fcc3f88731f279df5af54d1c",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_tiles.lua": "c692512d0eefb21c8c90708da6ec050bd4bf3b37750693f77caf699976509481",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th02_original_machine.py": "d55bf4e71c156e3edef66e7dbcc2a8910c09288c86e3fd70e59f033e10195d9e"
+  },
+  "scope": "原MAIN 45FC失效后实际4692图块重绘控制，比较1251字节与所有GRCG/单块拷贝/清零请求。包括三种模式、全量标志严格==1、原列优先顺序与脏数组复位。4419/4441的实际像素拷贝为明确边界；滚动和原生完整MAIN尚未由此检查证明。"
+}

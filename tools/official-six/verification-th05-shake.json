@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "cases": 8192,
+  "compared_bytes": 326692,
+  "trace_sha256": "edb7bacd42b60d9396c3e2284293c0f5de266271cebb9a7c726abdb470cf195a",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_shake.py": "755b477784a5988a93f5a56433e8884d87b14b092157ff7946eb2957d94c8f76",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_shake.lua": "b54df327c767a350dd14ecf62feaf9cec650b84929905d5be07096d64ed27166",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_shake.lua": "eb0c5b01ff950006eb430c3041aead66a5c1645b51af09df166d2d3fff1cebba",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/playfield/shake.cpp": "0deb081b9f27c5b3c74aae038996decb79eb93ad17c202e1d263cf86bd2958b0",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/playfield/shake.hpp": "e72636cf2333030cbb23581e6a83525503c6cc4d5a47fd8d304ff80d91bfe7f9"
+  },
+  "scope": "原MAIN完整震屏入口；比较WORD/BYTE时钟、坐标归零、有序EGC位移方向/矩形/点数及重绘请求，覆盖TH05重复左移、静止/滚动区间与负值溢出。EGC实际VRAM像素及原生TH05整局另验。"
+}

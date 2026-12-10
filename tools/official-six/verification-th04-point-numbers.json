@@ -1,0 +1,19 @@
+{
+  "upstream_commit": "8468c6ff9d80b2d4b9afe419c05900f412f10c93",
+  "main_sha256": "077440a3c4e9ab52e72e9bae411276c47edc11995b5c2b83dfc83fbc039dc58b",
+  "cases": 830,
+  "pixel_bytes": 126464000,
+  "trace_sha256": "a9cfec021537362604b2f6e4155ed82a2e91757b7661c2617529eca1c9fbba29",
+  "scope": "CPU上游全部分数数字状态及有序绘制请求、原始MAIN字库和640×400索引像素合成；含上游原始CPU产生的39帧池生命周期。不是原生Metal或完整游戏。",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th04/port64/pointnum_contracts.cpp": "758c3a3571a89d615a2d8125b5d6c00f695e4b3f428779907a70fa605e83d0b2",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/point_numbers.cpp": "498714cb2371a3faf80d34ebf2c10adbc811c9dca8b232663c15c6f9c220441a",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/motion.cpp": "117157376f09dfec0bb44fdf7b59e98a08d064a5a0666b3f3cf2b403304009ac",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/verify_point_numbers.py": "4838e46f8c45141fef825ed9f89f515aee8a45b8c094f6765676601a39b04ac9",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_point_numbers.lua": "bea62c6a39debe2e6b69229b674caf55d464872e49ba90b0e02060dd005b4c8f",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/4/point_font.lua": "02c29acdb8f4fe46124515a61ec54adb3f4a0178fe07b1d1106bb8d910c8ed84",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th04-point-font-manifest.json": "35a117e3b79f9da45796b690d41f31b94fd83da57d21e1a184736e7045cc9d04",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_point_numbers.lua": "e5235edee7e96f1029f1c7350d3a09f4509be7d4f1a3ec44040274a040a441e1",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_point_numbers.py": "4778dcf1e07929a925f0644ced88030093be43793c51efda681098476a75578c"
+  }
+}

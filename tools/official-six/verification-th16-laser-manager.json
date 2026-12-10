@@ -1,0 +1,12 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 40,
+  "states": 480,
+  "max_absolute_error": 0,
+  "scope": "完整431510/41AA40，活动链/头尾/查询、两位pending_delete含3到0回卷、取消/冻结/完成和五倍率时钟；虚方法tick/contact/destroy及sized-delete为显式边界，不含分配器、具体激光内部和绘制。",
+  "code_sha256": {
+    "laser_manager.lua": "a77d063f959a2743d38714e28f276608ec5e24c32e0c58d10965f5de2a855eba",
+    "timer.lua": "d90f455f0aa652bfd3a49ca399515766a82d6fc769799fb21f59cc780c42893b"
+  }
+}

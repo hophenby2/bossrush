@@ -1,0 +1,67 @@
+{
+  "finished": true,
+  "window": {
+    "focused": false,
+    "activation_policy": 2,
+    "visible": false
+  },
+  "scope": "独立纹理的实际Metal RGBA上传、绘制、原纹理GPU读回与资源释放；不含TH04完整会话。",
+  "run_id": "bc22e44e2b444f89a72a19f39d544e44",
+  "source_fingerprint": "4cabacd3b5767f7ed764848ab6be9f22745ace0c2913a43cb7168f32897b5f84",
+  "records": [
+    {
+      "renders": 6,
+      "height": 2,
+      "index": 1,
+      "width": 3,
+      "reused": false,
+      "expected": "snapshot/pc98-pixels-1.rgba",
+      "actual": "snapshot/pc98-pixels-1.png",
+      "sha256": "97cf3813da122b760822dd0c21c0fda64b767e8335cce6a976b0f9bee677bb7a"
+    },
+    {
+      "renders": 6,
+      "height": 400,
+      "index": 2,
+      "width": 640,
+      "reused": false,
+      "expected": "snapshot/pc98-pixels-2.rgba",
+      "actual": "snapshot/pc98-pixels-2.png",
+      "sha256": "d15e49fcf91b3332882b086108f82741f5079385342917aaf23afb291e5b9199"
+    },
+    {
+      "renders": 6,
+      "height": 400,
+      "index": 3,
+      "width": 640,
+      "reused": true,
+      "expected": "snapshot/pc98-pixels-3.rgba",
+      "actual": "snapshot/pc98-pixels-3.png",
+      "sha256": "751d13030947ea8e712ed55a4d62719c5832d13b005712ca7d93fc17076b8d8a"
+    },
+    {
+      "renders": 6,
+      "height": 19,
+      "index": 4,
+      "width": 17,
+      "reused": false,
+      "expected": "snapshot/pc98-pixels-4.rgba",
+      "actual": "snapshot/pc98-pixels-4.png",
+      "sha256": "fe29090bc865d93fa65f5512d8c902e9bcfef78d144579dd528362e0ea5ab308"
+    },
+    {
+      "renders": 6,
+      "height": 400,
+      "index": 5,
+      "width": 640,
+      "reused": false,
+      "expected": "snapshot/pc98-pixels-5.rgba",
+      "actual": "snapshot/pc98-pixels-5.png",
+      "sha256": "38f7b642529daadebac59169f292e6115b52dd4d3f9130090a933a3eebabd789"
+    }
+  ],
+  "passed": true,
+  "run": "/private/tmp/pc98-pixels-native-20261210ea",
+  "binary_sha256": "dd68bc4cead8e8c7f3aa27e25f4022fb60ecee1136e335c76a9fa57fada78331",
+  "rgba_bytes": 3073316
+}

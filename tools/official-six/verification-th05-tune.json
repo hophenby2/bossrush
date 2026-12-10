@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "cases": 122880,
+  "compared_bytes": 1720320,
+  "trace_sha256": "e98328f58ac2ba69435eaa9bc8819442f2a54e2369234b6cd0a2bbf7201299b0",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_tune.py": "e34adbc94e1ddafa046e02373bdccc66a8c6e61a37b5eecc0d10627cc8a3729a",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_tune.lua": "0a171ec3497e7de1be286549aa8fc0fce34bc93c458cea627a88f93ee82dca12",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_tune.lua": "13fd946f6073b5b3c609c04c6d352bdc599f8c65e2b8efc2f00eada9e45dfde0",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th02_original_machine.py": "d55bf4e71c156e3edef66e7dbcc2a8910c09288c86e3fd70e59f033e10195d9e",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/bullet/tune.cpp": "5c1d4c6ff4e7c5a30b5567c1e4df15d43f7594fb6decb4487d4bd81fd90988c0",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/bullet/spawn_raw.asm": "67fd8c6e541b0104c529ccaf0bdcc9341f45686b44bb09c3df625244c5c02a62",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/runtime/gameplay_session_init_body.inl": "44a836d7f59ccf19d99613224460cf8a024799f3f8f4bd0f9361660e0b71c623"
+  },
+  "scope": "直接执行原MAIN五种模板修正入口，包括Extra采用Normal函数、256种group字节、12种playperf及八组0/255/残留字段边界。逐项比较完整14字节；覆盖Easy残留展开角差分支及BYTE环绕。不代表子弹池或完整原生游戏。"
+}

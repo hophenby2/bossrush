@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "series": 8,
+  "frames": 8192,
+  "compared_bytes": 15971888,
+  "trace_sha256": "b84a3e395c623c8a44999a24a98c5017dfd58d58f64a138d0f1a7ee376998ddb",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_b4balls.py": "970cb047354c3cd23b22c28d3ba3dc1f9789b795cfb84ad9421a9b14a3c6da60",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_b4balls.lua": "55fe99cdd94e7eb2b4a22ae43f2c49cf611b8a196ef7d789c08647aed3f49684",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th02_original_machine.py": "d55bf4e71c156e3edef66e7dbcc2a8910c09288c86e3fd70e59f033e10195d9e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_b4balls.lua": "c72b80d5e7ba8ee04810eb2cc6a44dc63cfd5e8594f4ffec29d8a6c46179a18d",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_cheetos.lua": "3a76afe8f44b915ec63e7920ebd198d22b16990c7e651d2e90a3b9c6c983b358",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_math.lua": "3c7d9b73861ef577f3edf8c9e11487712a4991118ccd84f9e18ad042643a246f",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_bullets.lua": "2dd69305c3d08d6bef0e304aab57d5438bb59f87086f9c227d7f529eaa341e2b",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/mai_yuki/b4ball_spawn.cpp": "80aef593491323d4d8ebd920295f47b78ccb50603bdd545a90e6d1c96952b406",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/mai_yuki/b4ball_update.cpp": "3325b2e4f94bd669b80f62a967f2b090d72b5f0da8c22469f79e4a10654c2631",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/mai_yuki/b4ball_render.cpp": "02e0b13ede05ce0e1b08017177c4d89b828732bd1e2c5304f2a2d6e83c6cd10f",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/mai_yuki/b4ball.hpp": "05bd39de7bec991c5999fe576cd068fb1ec14660078f67799a69d6138935aea3"
+  },
+  "scope": "原MAIN雪弹63活动槽及模板：分配/完整26字节保留/游玩表现速度/运动/原16位射击伤害/反击发弹/550计分/死亡减速与四帧消散/滚动绘制/绘制复位伤害。原射击返回、声音与最终精灵像素为明确服务边界；不是TH05完整原生关卡验收。"
+}

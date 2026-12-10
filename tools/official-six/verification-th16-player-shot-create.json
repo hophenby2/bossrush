@@ -1,0 +1,8 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 312,
+  "max_absolute_error": 0,
+  "scope": "完整444E10及实际SHT创建回调、402FF0、444B20；全部九份SHT记录，主/季节、子机、随机角速、三个倍率、持久字段和原始伤害源。ANM创建/ID查询及声音为显式内存/记录边界；不包含动画、逐帧子弹或画面验收。",
+  "code_sha256": "44817e01788bbece6038886cca1172098bc748c299aef36de476dee91eeb4262"
+}

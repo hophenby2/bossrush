@@ -1,0 +1,30 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "commands": 520,
+  "opcodes": [
+    319,
+    325,
+    326,
+    327,
+    328,
+    329,
+    330,
+    331,
+    332,
+    333,
+    335,
+    336,
+    337
+  ],
+  "max_absolute_error": 0,
+  "scope": "41DCB0/4233A0及实际参数、写指针、RNG和ANM插值辅助函数；VM ID查询为显式外部边界，覆盖槽号越界/缺失VM、颜色字节、layer/blend、参数求值顺序及插值所有状态；不含ANM创建/绘制或整游戏。",
+  "code_sha256": {
+    "object_commands.lua": "82229c0475ba258f82e30b576216baae6953f20b7e3d4a651bd85dacc5c5883d",
+    "anm_vm.lua": "7405dd1bf3cfa5b2d541d1c5eddc4a5a06ee134a38226e85fc10b2e0a5a41e0f",
+    "anm_manager.lua": "42c6183c0dcdebae881a17196ce3e08f0e085bc391ca8f6e92d5479791cd4b76",
+    "interpolation.lua": "4df5b083c8c2736ca5787fde1c0f87be4e08b794cf8fdc81fd129016ebccdc58",
+    "interpolation_typed.lua": "4c22a2cb15d0a3fd0b835516ea99500ba4c4f164925c0da1ed3e69172ac9daba",
+    "timer.lua": "d90f455f0aa652bfd3a49ca399515766a82d6fc769799fb21f59cc780c42893b"
+  }
+}

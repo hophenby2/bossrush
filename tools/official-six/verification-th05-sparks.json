@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "series": 4,
+  "frames": 4096,
+  "compared_bytes": 10702873,
+  "trace_sha256": "fff208550eb6281a19f76d04a584e4ca3edff613c01e0c3a9335c7fe3505e81b",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_sparks.py": "137311481080f66fbdeaa796451241486131c2238fad7fd7c56236687c28232a",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_sparks.lua": "eb2fa4c76807cd422eee4b10be7d97b94ba5bff44cc2b3300c266f1c264e6c63",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_bullets.py": "b56a85a3b2e2ddf4b925a8c12f1947843cbbf5c27d46a73055ed928078a6a7c9",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_vm.py": "e8d9155f663180ec09ad67a5972aee09aed1c4d4cf4c89501cc378f8b9931666",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th02_original_machine.py": "d55bf4e71c156e3edef66e7dbcc2a8910c09288c86e3fd70e59f033e10195d9e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_sparks.lua": "6faf8b930bc3d9e26a90bd3acda41602fd8a15b1f3af738ba017f867860d4086",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_bullets.lua": "2ac2c3a548f35053b0ad923ba6eb83d4bf784fd7ec28db0b73ba80f508d0c60c",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_math.lua": "323ffb3f074fbf845caef6ddafc334edfd1cbc74a27e8751720f057be42293c5",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/effects/spark/lifecycle.cpp": "1a84d5d597d9dba88244570894a4b3595609a025e94dcddd615f3706c24f0ab5",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/effects/spark/update.asm": "a840367cb318cbe27140eaa7710fc458a52ee1cfd7b3a3db4803de6e356ff726",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/effects/spark/scene_render.asm": "9f119e156cc988598ac75dce8412bb9699fb95697bfe73d34b1c7a48b1c08d21",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/sparks_add_circle.asm": "abc73b2e1f2fb22e67a6915dfb2c89b7ebb0d5196149054c3b1f793aab1f27d3",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/sparks_add_random.asm": "d2ae643fa26f77a749f96435ca8d321dd48b85b8edd768a4f60abd4bbc402caf"
+  },
+  "scope": "原MAIN完整火花生成/更新/绘制/初始化/失效。逐帧比较96×16字节物理跨度，明确含64火花、4未使用记录和14颗32字节子弹的地址别名；初始化96个低字节角度会写入子弹group及distance低字节，失效会把子弹speed/timer/pattern当成火花字段。覆盖部分WORD游标清零、0/负随机数量、BYTE圆周数量回卷、原WORD极坐标及有序图形/背景请求。IRand为明确确定性服务；不代表完整TH05场景或原生验收。"
+}

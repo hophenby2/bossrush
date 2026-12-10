@@ -1,0 +1,14 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 28,
+  "frames": 336000,
+  "samples": 84000,
+  "max_absolute_error": 0,
+  "scope": "七面原始STD、四倍率、40B3B0完整脚本/镜头/插值/振荡及40C040真实ECL标签跳转；叠层ANM复制/更新、网格构造/析构/分配与全体ANM中断为显式外部边界，不含背景绘制、网格逐帧变形或整游戏。",
+  "code_sha256": {
+    "stage_script.lua": "cca21c32f30fdac8c4b5f676e880f0d4b5e6ea065cc84bc4ed389cf2803efb8e",
+    "interpolation.lua": "4df5b083c8c2736ca5787fde1c0f87be4e08b794cf8fdc81fd129016ebccdc58",
+    "timer.lua": "d90f455f0aa652bfd3a49ca399515766a82d6fc769799fb21f59cc780c42893b"
+  }
+}

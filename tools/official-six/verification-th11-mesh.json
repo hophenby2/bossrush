@@ -1,0 +1,11 @@
+{
+  "scope": "原作StageMesh重置与StageUpdate的两类网格；18尺寸组合、各120帧，每13个顶点采样；不含GPU绘制",
+  "sampled_vertices": 29760,
+  "max_absolute_error": 3.100000003541936e-05,
+  "source_commit": "8c6b3f0310a59a249a302053616c5b3d9942e28c",
+  "runtime_sha256": "f4fffeb850d2297a7e54b5e02dc5bd492db15c0b25f41daf611e4e8a0e7ff425",
+  "source_files": {
+    "StageUpdate.cpp": "e5e19526780f64dbd4adf5e4bef3c7c7e2ab41640d66cd9c697b6825b19b1dad",
+    "StageMesh.cpp": "38c3ea62262318c2845515b09d81600aee2273a1dbafb3ac4316eadc62d90937"
+  }
+}

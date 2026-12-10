@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "upstream_commit": "b54e333d5f9594928fceaf7150483399f9c8a0b0",
+  "records": 880040,
+  "series": 40,
+  "attacks": [
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    127
+  ],
+  "mid_patterns": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "finished_series": 40,
+  "trace_sha256": "c98b3b89941ac89554f9cc1f4422eb5968fc703af46cc8fc63d68912a61f0a85",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/boss/marisa.cpp": "1a7f4b3aa17acc3ca96469ff27ac90cd9dc851b81557286c31995f57eb4d99a6",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_marisa.py": "c2fb9f8e7b757a2bda2b44a783d721ccd36dd80e4bf7820bf7d4152b3eaf6b82",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_marisa.lua": "5f31072ad6856432d34709e9add1e8928e2e2bd793d5117cf0bb4fe7a73dec9d",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_marisa.lua": "a4e550b1543716dc5af8fbaa36b281d6c74698f4aec851e29f19901f74f9fea7",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_boss_common.lua": "52d2c1b93bf0984e42a8962b11751724f8caf3dcd5906dc7a7f173ce3bbb230b"
+  },
+  "scope": "完整原marisa.cpp控制/数值，五难度×效果开关×四伤害输入；双页四魔法球、全部攻击/破坏/无伤超时、道中五攻击、入场150帧漩涡/对话和离场逐帧对照。闪光掩码直接VRAM写入与其他像素、命中/移动点池、音频、等待/对话为明确服务边界，不是完整MAIN或原生游戏。"
+}

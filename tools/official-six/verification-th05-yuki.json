@@ -1,0 +1,1949 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "boss": "yuki",
+  "series": 16,
+  "frames": 384000,
+  "coverage": [
+    {
+      "rank": 0,
+      "damage_mode": 0,
+      "active_frames": 14560,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        0,
+        13050,
+        13259,
+        13415,
+        13559,
+        13781,
+        13931
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          253,
+          1
+        ],
+        [
+          254,
+          1
+        ],
+        [
+          255,
+          1
+        ]
+      ],
+      "special_motions": {
+        "10": 624,
+        "3": 498
+      },
+      "laser_spawns": 0,
+      "laser_angles": [
+        0
+      ],
+      "events": {
+        "q": 57060,
+        "h": 13976,
+        "r": 3624,
+        "u": 3640,
+        "v": 3640,
+        "e": 2118,
+        "j": 1,
+        "s": 7,
+        "b": 2606,
+        "g": 620,
+        "T": 43088,
+        "z": 1,
+        "l": 16,
+        "d": 1,
+        "c": 1,
+        "k": 1,
+        "f": 1
+      }
+    },
+    {
+      "rank": 0,
+      "damage_mode": 1,
+      "active_frames": 1930,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        0,
+        13050,
+        13259,
+        13415,
+        13781,
+        13931
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          253,
+          1
+        ],
+        [
+          254,
+          1
+        ],
+        [
+          255,
+          1
+        ]
+      ],
+      "special_motions": {
+        "10": 104,
+        "3": 69
+      },
+      "laser_spawns": 0,
+      "laser_angles": [
+        0
+      ],
+      "events": {
+        "q": 2780,
+        "e": 2970,
+        "h": 1346,
+        "r": 184,
+        "u": 483,
+        "v": 483,
+        "j": 1,
+        "s": 7,
+        "w": 283,
+        "b": 256,
+        "n": 80,
+        "i": 15,
+        "g": 31,
+        "T": 1434,
+        "z": 1,
+        "l": 16,
+        "d": 1,
+        "c": 1,
+        "k": 1,
+        "f": 1
+      }
+    },
+    {
+      "rank": 0,
+      "damage_mode": 2,
+      "active_frames": 14717,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        0,
+        13050,
+        13259,
+        13415,
+        13559,
+        13781,
+        13931
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          253,
+          1
+        ],
+        [
+          254,
+          1
+        ],
+        [
+          255,
+          1
+        ]
+      ],
+      "special_motions": {
+        "10": 624,
+        "3": 498
+      },
+      "laser_spawns": 0,
+      "laser_angles": [
+        0
+      ],
+      "events": {
+        "q": 57709,
+        "e": 59827,
+        "h": 14133,
+        "r": 3664,
+        "u": 3680,
+        "v": 3680,
+        "j": 1,
+        "s": 7,
+        "b": 2606,
+        "g": 620,
+        "T": 43580,
+        "z": 1,
+        "l": 16,
+        "d": 1,
+        "c": 1,
+        "k": 1,
+        "f": 1
+      }
+    },
+    {
+      "rank": 0,
+      "damage_mode": 3,
+      "active_frames": 1243,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        0,
+        13050,
+        13415,
+        13781
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          253,
+          0
+        ],
+        [
+          254,
+          0
+        ],
+        [
+          255,
+          0
+        ]
+      ],
+      "special_motions": {
+        "10": 68,
+        "3": 25
+      },
+      "laser_spawns": 0,
+      "laser_angles": [
+        0
+      ],
+      "events": {
+        "q": 1415,
+        "e": 1490,
+        "h": 659,
+        "r": 187,
+        "u": 311,
+        "v": 311,
+        "j": 1,
+        "s": 7,
+        "w": 108,
+        "b": 97,
+        "n": 80,
+        "i": 15,
+        "g": 31,
+        "T": 756,
+        "z": 1,
+        "l": 16,
+        "d": 1,
+        "c": 1,
+        "k": 1,
+        "f": 1
+      }
+    },
+    {
+      "rank": 1,
+      "damage_mode": 0,
+      "active_frames": 14605,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        0,
+        13050,
+        13259,
+        13415,
+        13559,
+        13781,
+        13931
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          253,
+          1
+        ],
+        [
+          254,
+          1
+        ],
+        [
+          255,
+          1
+        ]
+      ],
+      "special_motions": {
+        "10": 624,
+        "3": 498
+      },
+      "laser_spawns": 0,
+      "laser_angles": [
+        0
+      ],
+      "events": {
+        "q": 56787,
+        "h": 14021,
+        "r": 3636,
+        "u": 3652,
+        "v": 3652,
+        "e": 2118,
+        "j": 1,
+        "s": 7,
+        "b": 2606,
+        "g": 620,
+        "T": 42770,
+        "z": 1,
+        "l": 16,
+        "d": 1,
+        "c": 1,
+        "k": 1,
+        "f": 1
+      }
+    },
+    {
+      "rank": 1,
+      "damage_mode": 1,
+      "active_frames": 1930,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        0,
+        13050,
+        13259,
+        13415,
+        13781,
+        13931
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          253,
+          1
+        ],
+        [
+          254,
+          1
+        ],
+        [
+          255,
+          1
+        ]
+      ],
+      "special_motions": {
+        "10": 104,
+        "3": 69
+      },
+      "laser_spawns": 0,
+      "laser_angles": [
+        0
+      ],
+      "events": {
+        "q": 2711,
+        "e": 2901,
+        "h": 1346,
+        "r": 184,
+        "u": 483,
+        "v": 483,
+        "j": 1,
+        "s": 7,
+        "w": 283,
+        "b": 256,
+        "n": 80,
+        "i": 15,
+        "g": 31,
+        "T": 1365,
+        "z": 1,
+        "l": 16,
+        "d": 1,
+        "c": 1,
+        "k": 1,
+        "f": 1
+      }
+    },
+    {
+      "rank": 1,
+      "damage_mode": 2,
+      "active_frames": 14550,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        0,
+        13050,
+        13259,
+        13415,
+        13559,
+        13781,
+        13931
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          253,
+          1
+        ],
+        [
+          254,
+          1
+        ],
+        [
+          255,
+          1
+        ]
+      ],
+      "special_motions": {
+        "10": 624,
+        "3": 498
+      },
+      "laser_spawns": 0,
+      "laser_angles": [
+        0
+      ],
+      "events": {
+        "q": 57120,
+        "e": 59238,
+        "h": 13966,
+        "r": 3622,
+        "u": 3638,
+        "v": 3638,
+        "j": 1,
+        "s": 7,
+        "b": 2606,
+        "g": 620,
+        "T": 43158,
+        "z": 1,
+        "l": 16,
+        "d": 1,
+        "c": 1,
+        "k": 1,
+        "f": 1
+      }
+    },
+    {
+      "rank": 1,
+      "damage_mode": 3,
+      "active_frames": 1243,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        0,
+        13050,
+        13415,
+        13781
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          253,
+          0
+        ],
+        [
+          254,
+          0
+        ],
+        [
+          255,
+          0
+        ]
+      ],
+      "special_motions": {
+        "10": 68,
+        "3": 25
+      },
+      "laser_spawns": 0,
+      "laser_angles": [
+        0
+      ],
+      "events": {
+        "q": 1415,
+        "e": 1490,
+        "h": 659,
+        "r": 187,
+        "u": 311,
+        "v": 311,
+        "j": 1,
+        "s": 7,
+        "w": 108,
+        "b": 97,
+        "n": 80,
+        "i": 15,
+        "g": 31,
+        "T": 756,
+        "z": 1,
+        "l": 16,
+        "d": 1,
+        "c": 1,
+        "k": 1,
+        "f": 1
+      }
+    },
+    {
+      "rank": 2,
+      "damage_mode": 0,
+      "active_frames": 14716,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        0,
+        13050,
+        13259,
+        13415,
+        13559,
+        13781,
+        13931
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          253,
+          1
+        ],
+        [
+          254,
+          1
+        ],
+        [
+          255,
+          1
+        ]
+      ],
+      "special_motions": {
+        "10": 624,
+        "3": 498
+      },
+      "laser_spawns": 0,
+      "laser_angles": [
+        0
+      ],
+      "events": {
+        "q": 57794,
+        "h": 14132,
+        "r": 3663,
+        "u": 3679,
+        "v": 3679,
+        "e": 2118,
+        "j": 1,
+        "s": 7,
+        "b": 2606,
+        "g": 620,
+        "T": 43666,
+        "z": 1,
+        "l": 16,
+        "d": 1,
+        "c": 1,
+        "k": 1,
+        "f": 1
+      }
+    },
+    {
+      "rank": 2,
+      "damage_mode": 1,
+      "active_frames": 1930,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        0,
+        13050,
+        13259,
+        13415,
+        13781,
+        13931
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          253,
+          1
+        ],
+        [
+          254,
+          1
+        ],
+        [
+          255,
+          1
+        ]
+      ],
+      "special_motions": {
+        "10": 104,
+        "3": 69
+      },
+      "laser_spawns": 0,
+      "laser_angles": [
+        0
+      ],
+      "events": {
+        "q": 2780,
+        "e": 2970,
+        "h": 1346,
+        "r": 184,
+        "u": 483,
+        "v": 483,
+        "j": 1,
+        "s": 7,
+        "w": 283,
+        "b": 256,
+        "n": 80,
+        "i": 15,
+        "g": 31,
+        "T": 1434,
+        "z": 1,
+        "l": 16,
+        "d": 1,
+        "c": 1,
+        "k": 1,
+        "f": 1
+      }
+    },
+    {
+      "rank": 2,
+      "damage_mode": 2,
+      "active_frames": 14635,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        0,
+        13050,
+        13259,
+        13415,
+        13559,
+        13781,
+        13931
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          253,
+          1
+        ],
+        [
+          254,
+          1
+        ],
+        [
+          255,
+          1
+        ]
+      ],
+      "special_motions": {
+        "10": 624,
+        "3": 498
+      },
+      "laser_spawns": 0,
+      "laser_angles": [
+        0
+      ],
+      "events": {
+        "q": 55805,
+        "e": 57923,
+        "h": 14051,
+        "r": 3643,
+        "u": 3659,
+        "v": 3659,
+        "j": 1,
+        "s": 7,
+        "b": 2606,
+        "g": 620,
+        "T": 41758,
+        "z": 1,
+        "l": 16,
+        "d": 1,
+        "c": 1,
+        "k": 1,
+        "f": 1
+      }
+    },
+    {
+      "rank": 2,
+      "damage_mode": 3,
+      "active_frames": 1243,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        0,
+        13050,
+        13415,
+        13781
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          253,
+          0
+        ],
+        [
+          254,
+          0
+        ],
+        [
+          255,
+          0
+        ]
+      ],
+      "special_motions": {
+        "10": 68,
+        "3": 25
+      },
+      "laser_spawns": 0,
+      "laser_angles": [
+        0
+      ],
+      "events": {
+        "q": 1415,
+        "e": 1490,
+        "h": 659,
+        "r": 187,
+        "u": 311,
+        "v": 311,
+        "j": 1,
+        "s": 7,
+        "w": 108,
+        "b": 97,
+        "n": 80,
+        "i": 15,
+        "g": 31,
+        "T": 756,
+        "z": 1,
+        "l": 16,
+        "d": 1,
+        "c": 1,
+        "k": 1,
+        "f": 1
+      }
+    },
+    {
+      "rank": 3,
+      "damage_mode": 0,
+      "active_frames": 14578,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        0,
+        13050,
+        13259,
+        13415,
+        13559,
+        13781,
+        13931
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          253,
+          1
+        ],
+        [
+          254,
+          1
+        ],
+        [
+          255,
+          1
+        ]
+      ],
+      "special_motions": {
+        "10": 624,
+        "3": 498
+      },
+      "laser_spawns": 0,
+      "laser_angles": [
+        0
+      ],
+      "events": {
+        "q": 57257,
+        "h": 13994,
+        "r": 3629,
+        "u": 3645,
+        "v": 3645,
+        "e": 2118,
+        "j": 1,
+        "s": 7,
+        "b": 2606,
+        "g": 620,
+        "T": 43267,
+        "z": 1,
+        "l": 16,
+        "d": 1,
+        "c": 1,
+        "k": 1,
+        "f": 1
+      }
+    },
+    {
+      "rank": 3,
+      "damage_mode": 1,
+      "active_frames": 1930,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        0,
+        13050,
+        13259,
+        13415,
+        13781,
+        13931
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          253,
+          1
+        ],
+        [
+          254,
+          1
+        ],
+        [
+          255,
+          1
+        ]
+      ],
+      "special_motions": {
+        "10": 104,
+        "3": 69
+      },
+      "laser_spawns": 0,
+      "laser_angles": [
+        0
+      ],
+      "events": {
+        "q": 2950,
+        "e": 3140,
+        "h": 1346,
+        "r": 184,
+        "u": 483,
+        "v": 483,
+        "j": 1,
+        "s": 7,
+        "w": 283,
+        "b": 256,
+        "n": 80,
+        "i": 15,
+        "g": 31,
+        "T": 1604,
+        "z": 1,
+        "l": 16,
+        "d": 1,
+        "c": 1,
+        "k": 1,
+        "f": 1
+      }
+    },
+    {
+      "rank": 3,
+      "damage_mode": 2,
+      "active_frames": 14534,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        0,
+        13050,
+        13259,
+        13415,
+        13559,
+        13781,
+        13931
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          253,
+          1
+        ],
+        [
+          254,
+          1
+        ],
+        [
+          255,
+          1
+        ]
+      ],
+      "special_motions": {
+        "10": 624,
+        "3": 498
+      },
+      "laser_spawns": 0,
+      "laser_angles": [
+        0
+      ],
+      "events": {
+        "q": 57109,
+        "e": 59227,
+        "h": 13950,
+        "r": 3618,
+        "u": 3634,
+        "v": 3634,
+        "j": 1,
+        "s": 7,
+        "b": 2606,
+        "g": 620,
+        "T": 43163,
+        "z": 1,
+        "l": 16,
+        "d": 1,
+        "c": 1,
+        "k": 1,
+        "f": 1
+      }
+    },
+    {
+      "rank": 3,
+      "damage_mode": 3,
+      "active_frames": 1243,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        253,
+        254,
+        255
+      ],
+      "patterns": [
+        0,
+        13050,
+        13415,
+        13781
+      ],
+      "phase_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          253,
+          0
+        ],
+        [
+          254,
+          0
+        ],
+        [
+          255,
+          0
+        ]
+      ],
+      "special_motions": {
+        "10": 68,
+        "3": 25
+      },
+      "laser_spawns": 0,
+      "laser_angles": [
+        0
+      ],
+      "events": {
+        "q": 1415,
+        "e": 1490,
+        "h": 659,
+        "r": 187,
+        "u": 311,
+        "v": 311,
+        "j": 1,
+        "s": 7,
+        "w": 108,
+        "b": 97,
+        "n": 80,
+        "i": 15,
+        "g": 31,
+        "T": 756,
+        "z": 1,
+        "l": 16,
+        "d": 1,
+        "c": 1,
+        "k": 1,
+        "f": 1
+      }
+    }
+  ],
+  "compared_bytes": 1063409803,
+  "trace_sha256": "e3cd270639e9b1dca36e6a5a0adcdfb3efddf4dfd5c98b61ff445bb2e9478d02",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_yuki.py": "3cfc0248ff9aef3fd78acd5477a5e625683a8844aaed64949d8be111f3446eca",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_yuki.lua": "67de87b0c1757bdba630c37eb443f1a723bbf11b868e4e8e3cb16289ec6c2250",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th02_original_machine.py": "d55bf4e71c156e3edef66e7dbcc2a8910c09288c86e3fd70e59f033e10195d9e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_yuki.lua": "071a4eb7cdd37644a468829841cd36ed7e0d4064f6c732c22a3ad6854442a111",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_boss.lua": "eed96c290cbf3e246ff54ffb3646e0bb4ed36ab204560b8a013ceef23845ef31",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_midboss.lua": "c4a07c6c13bbdfead596d3f1919e9feab4ab591609b64f957a8372dbed2047fa",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_lasers.lua": "7f3ccc4192ca919cf558b22ee5fde26ccdaff2709f6c86285dd40177fbd47a69",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_polygon.lua": "6faa5a55632ae52a0b3467774fb2c8bcba173e18be9d71551adfaeb2a5e440ee",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_math.lua": "3c7d9b73861ef577f3edf8c9e11487712a4991118ccd84f9e18ad042643a246f",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_tune.lua": "13fd946f6073b5b3c609c04c6d352bdc599f8c65e2b8efc2f00eada9e45dfde0",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_b4balls.lua": "c72b80d5e7ba8ee04810eb2cc6a44dc63cfd5e8594f4ffec29d8a6c46179a18d",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_bullets.lua": "2dd69305c3d08d6bef0e304aab57d5438bb59f87086f9c227d7f529eaa341e2b",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_cheetos.lua": "3a76afe8f44b915ec63e7920ebd198d22b16990c7e651d2e90a3b9c6c983b358",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/mai_yuki/yuki_update.cpp": "1bad546e16de8a60f23b3345f6d36f040fbf308725f73a6cc4aab44ab6258b54",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/mai_yuki/yuki_patterns_initial.inl": "7824b4613eba2bde3ff01b449d7733a0309df8a22efbc282cecab03c0fa841c2",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/mai_yuki/yuki_patterns_later.inl": "57090c99dff2efd3f0d97b7998f39c09da2a63beb34046aa9950ea8d0a8ff378",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/mai_yuki/b4ball_spawn.cpp": "80aef593491323d4d8ebd920295f47b78ccb50603bdd545a90e6d1c96952b406",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/mai_yuki/b4ball_update.cpp": "3325b2e4f94bd669b80f62a967f2b090d72b5f0da8c22469f79e4a10654c2631",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/mai_yuki/b4ball_render.cpp": "02e0b13ede05ce0e1b08017177c4d89b828732bd1e2c5304f2a2d6e83c6cd10f",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/mai_yuki/survivor_render.cpp": "8f20cb59f7b5c1fd5f1b1d2fd9758580d263e61ef06948522281d1cfac233b24",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/mai_yuki/solo_pattern_tables.cpp": "5eb721227d7f6f0bdddcbbc9da28528aecf53ab5a21c0f8d8876ec499d891e1e"
+  },
+  "scope": "原MAIN雪单人战四难度、全部十阶段、12轮与24轮独立计数、加速攻击、36轮末段雪弹十字与矢量弹以及击破/超时/退出。实际执行全部63雪弹的分配/原速度调整/运动/碰撞/射击响应/消散/绘制与闪光复位。比较完整Boss/Boss2、64 custom槽、随机游标、回调、resident及全部共享状态和有序服务。射击返回、普通发弹/聚集/爆炸/精灵像素/HP/物品/点数/音频和对话内部为明确服务边界；不是TH05完整原生关卡验收。"
+}

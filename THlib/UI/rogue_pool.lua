@@ -8,16 +8,18 @@ local works={
     {'TH32','红魔乡'},{'TH34','妖妖梦'},{'TH31','永夜抄'},{'TH35','风神录'},
     {'TH40','夏夜祭'},{'TH38','雪莲华'},{'TH41','祈华梦'},{'TH43','栖霞园'},
     {'TH37','幕华祭春雪篇'},{'TH39','幕华祭永夜篇'},
-    {'TH42','Like Dreamer'}}
+    {'TH42','Like Dreamer'},
+    {'TH44','地灵殿'},{'TH45','星莲船'},{'TH46','天空璋'},
+    {'TH47','封魔录'},{'TH48','幻想乡'},{'TH49','怪绮谈'}}
 for i,work in ipairs(works) do
-    options[#options+1]={group='stages',key=work[1],text=work[2],x=505+((i-1)%3)*141,
-        y=376-math.floor((i-1)/3)*30,width=133}
+    options[#options+1]={group='stages',key=work[1],text=work[2],x=505+((i-1)%4)*106,
+        y=376-math.floor((i-1)/4)*22,width=100,height=10}
 end
 for _,work in ipairs(works) do
     if work[1]~='TH42' then
         local i=#stagedOptions
-        stagedOptions[#stagedOptions+1]={group='stages',key=work[1],text=work[2],x=505+(i%3)*141,
-            y=376-math.floor(i/3)*30,width=133}
+        stagedOptions[#stagedOptions+1]={group='stages',key=work[1],text=work[2],x=505+(i%4)*106,
+            y=376-math.floor(i/4)*22,width=100,height=10}
     end
 end
 for _,entry in ipairs({
@@ -50,7 +52,7 @@ local function entries(o)
 end
 U.entries=entries
 local function over(mouse,entry)
-    return sp.math.PointBoundCheck(mouse.x,mouse.y,entry.x,entry.x+(entry.width or 200),entry.y-14,entry.y+14)
+    return sp.math.PointBoundCheck(mouse.x,mouse.y,entry.x,entry.x+(entry.width or 200),entry.y-(entry.height or 14),entry.y+(entry.height or 14))
 end
 local function refresh(o) o.pool_status=RogueTen.poolStatus(o.pool_options,nil,o.pool_variant) end
 local function notice(o,message)
@@ -208,8 +210,8 @@ function U.render(o)
             local focused=o.pool_focus==index+1
             local hovered=over(ext.mouse,entry)
             local right=entry.x+(entry.width or 200)
-            reference.button({x1=entry.x,x2=right,y1=entry.y-14,y2=entry.y+14,
-                label=entry.text,checked=checked,size=entry.width==133 and .58 or .65},
+            reference.button({x1=entry.x,x2=right,y1=entry.y-(entry.height or 14),y2=entry.y+(entry.height or 14),
+                label=entry.text,checked=checked,size=entry.group=='stages'and .52 or .65},
                 alpha,focused and 1 or hovered and .5 or 0,true)
         end
         reference.panelGlow(panel,alpha,o.timer,{189,252,201})

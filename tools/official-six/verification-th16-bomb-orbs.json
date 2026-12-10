@@ -1,0 +1,8 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "cases": 162,
+  "frames": 7776,
+  "max_absolute_error": 0,
+  "scope": "完整410550，真实PosVel/计时/最近敌机查找/引用/atan2/sqrt；覆盖三倍率、盘旋/发射/追踪/出界减速及不可锁定敌机，ANM查询为明确边界。不含球创建/爆炸、Bomb总调度、GPU或整游戏。",
+  "code_sha256": "2321d6966f8dafc1083e660b08cd4ed0199b7faa1bc7e9e8f610d934b9f3318f"
+}

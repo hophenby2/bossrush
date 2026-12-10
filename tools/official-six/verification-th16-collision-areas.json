@@ -1,0 +1,8 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 16384,
+  "max_absolute_error": 0,
+  "scope": "完整403D30/4049C0，无外部桩；旋转、圆边/圆角、含零尺寸的矩形、包围圆与角点/边相交。LTCG前四float为XMM0..3，其余在栈；不含玩家/敌机状态或原生画面。",
+  "code_sha256": "2f911089196c5201a1c58f882fcdb4f2ae6fc6cfcc31f428780c1cf9ea2c22eb"
+}

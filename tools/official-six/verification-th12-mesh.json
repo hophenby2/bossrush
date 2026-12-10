@@ -1,0 +1,12 @@
+{
+  "exe_sha256": "d8d644d2e64957a3031b1a1399d0502e1ddaa5252d2c4e492770ad6717827628",
+  "cases": 12,
+  "frames": 1440,
+  "vertices": 55760,
+  "max_absolute_error": 3.1007812481220753e-05,
+  "runtime_sha256": {
+    "mod/GAME/original/12/mesh.lua": "72c7715a20b514f4096c587707f43c49f920ffb6d34e4c00f52338521de60a04",
+    "mod/GAME/original/11/mesh.lua": "a72f16f71426b67888f2c8554bf2f93d34dda6bbd7aeda79fb74126807e8214a"
+  },
+  "scope": "原EXE 403020/410020/4101F0网格更新、相位、RNG、UV、颜色，含17×7/17×17和隔帧扭曲门；D3DXVec3Normalize用明确float32数学提供，动画/脚本由原始过渡状态跳过。不是原DLL逐位、绘制或游戏内验收。"
+}

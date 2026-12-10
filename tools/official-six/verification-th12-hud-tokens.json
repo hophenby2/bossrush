@@ -1,0 +1,6 @@
+{
+  "exe_sha256": "d8d644d2e64957a3031b1a1399d0502e1ddaa5252d2c4e492770ad6717827628",
+  "cases": 1536,
+  "runtime_sha256": "91c13f6a23eef65427f598f0037e0aadee1f1de34cb3277af2d2bd13912e0b79",
+  "scope": "三张原始函数完整执行，三种cursor、全部4^3色值、收取/闪烁/轮换顺序；ANM工厂、查找、Execute和sprite绑定为调用记录边界，VM文件有效且回调为空；不含动画像素或整游戏验收。"
+}

@@ -301,7 +301,7 @@ function M.begin(scene,entry)
     M.stop(scene)
     restoreBackground()
     local run=lstg.var.rogue_run
-    local enabled=entry.level>=35 and entry.level<=41
+    local enabled=entry.level>=35 and entry.level<=47
     run.encounter,run.source_hp=entry,enabled
     run.source_damage=enabled and assert(ports.damageUnits[entry.level]) or nil
     run.source_boss_damage=enabled and ports.bossDamageUnits[entry.level] or nil

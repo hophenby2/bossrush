@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "upstream_commit": "b54e333d5f9594928fceaf7150483399f9c8a0b0",
+  "frames": 61440,
+  "series": 60,
+  "trace_sha256": "fdefa1a265bc1e3f430b46504084f226a2fc166eb129898e94501db01ac87868",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/player/shot.cpp": "4752f818c92dda42800b8044e82f2d061366169ea2c9ecda7d6b49bf6a36d5a6",
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/player/player.cpp": "c077f2f012475a1a56f151be0621373d2e52a78ab0aa949a222a3755829d418d",
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/units/main_01e.cpp": "2c944271bc6f2aa653d561edd89d91f7273ed07faf101bf7bdacb1834629de94",
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/units/main_01d.cpp": "d91e3d9cb40b9f3537f7fa3f5a6b60a0edb25b5d1ac53596660c4eb78a09a285",
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/player/shot.hpp": "fa7ea26a7864d7c16657149fdd2fa12fc65b141c462aa92ed44261d4715ce602",
+    "/Users/happyelements/origin/workspace/tools/ReC98-native-six/th02/hardware/input.hpp": "c0909fcfebc5bfd3996c1953f73ed87dfb02fa3e4b4376b4835f9393126215c1",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_player.py": "edeee92cc8fdb3a8a5ba17ab97fb3493cc4df3e459ce43539ee5318704ca92c4",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_player.lua": "9ac1f55f6850a417ec99e71ef19542b9a02daacfc6bf5ebd5f85ffdf3e391151",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_shots.lua": "ef8a0d7985b5fa764bfa63f4363d58404744db9804c0633ea1ac3206c8fe8733",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_player.lua": "e77535299869d57a492f9341c520e5c86c73b96368ab2e8f2cd1ce3b31da0d19"
+  },
+  "scope": "编译原player.cpp/shot.cpp/player_invalidate及sub_C5B0；三型×十等级×两种效果，真实双周期发射、38槽推进、两页位置、18种按键组合、受弹锁存/无敌/死亡/复活/残机耗尽和全部显示/失效请求逐帧核对。Bomb启动、计分提交、火花和掉落作为有序请求边界，火力等级使用原HUD表；不是完整MAIN或原生游戏。"
+}

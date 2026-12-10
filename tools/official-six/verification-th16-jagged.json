@@ -1,0 +1,8 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "cases": 24,
+  "states": 2424,
+  "max_absolute_error": 0,
+  "scope": "完整406510/406930/406690，核对蓝/灰两类、三倍率、unsafe RNG、64点全部坐标/颜色、折线时间、VM层/标志/位置；malloc/memset为边界，不核对蓝线alpha插值器或LineStrip GPU绘制、Bomb、整游戏。",
+  "code_sha256": "71a66fdb062a2af2afc541ae9e9194c6afef9d9bf42f02302e606d7a44fe15e9"
+}

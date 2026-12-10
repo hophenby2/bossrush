@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "upstream_commit": "b54e333d5f9594928fceaf7150483399f9c8a0b0",
+  "frames": 10560,
+  "series": 12,
+  "bombs": 48,
+  "trace_sha256": "294d73cc07dce7eb75d2a698c99f71e3d19c07ed22eb4d605ae23114e26edd66",
+  "unowned_bft_requests": 3456,
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/player/bombanim.cpp": "ce3eb15be899ea2dea99d138895a4974a787456849e062ccc56fd4c78e793617",
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/player/bomb.cpp": "f8da0cd17dd8336c578960b0619e589a376d9ce562946e60ef34c3698c0cc43e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_bomb.py": "9e520ea57e014d38c5ede0d9e64267d81872390c29b9d731e78ad0ed75efd7ae",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_bomb.lua": "a258c46abcbb1c6520806ee3a5fda2b9bc6e66ada7fecb64f57e609827b023fa",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_bomb.lua": "6f5ef1436ba39ece53441c74e3f85affb72031f45d5015515481fe4c27eea94f"
+  },
+  "scope": "原bombanim.cpp和bomb_update_and_render，三型×效果开关×两种明确的DOS堆尾部，连续48次完整Bomb；全部状态、调色板、共享RNG、列/粒子池及图形/声音/消弹请求。BOMBS.BFT仅15帧，原frame31的72个越界dots不比较，坐标和数量仍比较；Lua明确启用修复以最后有效帧代替并逐字节断言。图形像素、真实消弹池、PI与音频为服务边界，不代表完整MAIN或原生游戏。"
+}

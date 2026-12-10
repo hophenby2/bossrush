@@ -1,0 +1,15 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 900,
+  "frames": 14400,
+  "max_absolute_error": 0,
+  "scope": "原始41BB50/41C1F0，绝对/相对五种运动与混合插值、相机delta、限位、前帧状态和出屏门；主ANM ID=0，方向动画分支未覆盖；不含ECL/伤害/整游戏。",
+  "code_sha256": {
+    "mod/GAME/original/16/actor_motion.lua": "3cd27c031f4b13cfb346b952b3c035e334b2e3f11e1b53d31dc6d171d4577e5b",
+    "mod/GAME/original/16/position.lua": "06198cf041c8d5e88dcb654e51a24a2b55a249f12330551a4d8f66c9f6c0d81b",
+    "mod/GAME/original/16/interpolation.lua": "4df5b083c8c2736ca5787fde1c0f87be4e08b794cf8fdc81fd129016ebccdc58",
+    "mod/GAME/original/16/timer.lua": "d90f455f0aa652bfd3a49ca399515766a82d6fc769799fb21f59cc780c42893b",
+    "mod/GAME/original/modern_vm.lua": "de3319fa88fd94ff00dad77da2d5f3267d87c59582db3116305d72bb573ee456"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "upstream_commit": "b54e333d5f9594928fceaf7150483399f9c8a0b0",
+  "frames": 81920,
+  "series": 40,
+  "trace_sha256": "1ffbca0e4d993732cb11fb0eaa08134f5a446b9f6e9e111d92803065166bc44c",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/item/item.cpp": "67b458b6175fe874ed860d163d60af677b61b75a2b31147f2b94fa44ef2f1016",
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/pointnum/pointnum.cpp": "01d5fc12cda12407cbbddb91365257571db1e5cca15c467eb8ffd1ee772ef1a2",
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/score.cpp": "68d5d7dbfdf99845c8925c0a2948257cf38d922ebe511214fffdbc6f8aedf377",
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/hud/hud.cpp": "6a1fbf2f6a5c58099c0f6be3034ec0603da408a1d0a048899f75bb082a11a852",
+    "/Users/happyelements/origin/workspace/tools/ReC98-native-six/th02/main/item/item.hpp": "5f71ed3ef443a514cba7ef05c3f790e4cfb93c8b051bf69d8600863c5a98e16d",
+    "/Users/happyelements/origin/workspace/tools/ReC98-native-six/th02/sprites/pointnum.h": "2dd67b35c55f73294a97dbceb943ac9a9ac16c0781526c9abbe67c9e16103486",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_items_score.py": "0b931cd3bf7717394d01d5bc2345f1acfd575cd6f3bccafce8e109947df7eb82",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_items_score.lua": "f7a5f2ce5aca36a1b0ce41a0c59f05a340bd1f518d30f06d6faf1e7d2833ec92",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_items.lua": "e64f73273e2e35f0f343cb676f935d53418f7661803c45e4ab54016700e9ca76",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_pointnums.lua": "e4fa1b9d6adabe636e8130478c1b72c804565a22f28cefecc179058ac370d853",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_score.lua": "1736bd40e98a1f8ab8b92db29e5b32c9a76b332cc3771737edcaec831ecf8c18"
+  },
+  "scope": "原完整item.cpp/pointnum.cpp/score.cpp；五难度×效果开关×四初始火力，20槽道具全16字节及204字节数字池、跨关BSS、半随机/死亡掉落、实际拾取/上限、倍率、追赶计分/即时提交/双加奖金及加残机/封顶转Bomb，有序图形/音频/HUD服务请求逐帧核对。含随机0..65535数字的原异常首位请求，不含其ASM字形像素；不代表完整MAIN/原生游戏。"
+}

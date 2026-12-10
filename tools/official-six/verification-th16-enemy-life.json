@@ -1,0 +1,16 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 6260,
+  "groups": {
+    "receive": 540,
+    "life": 812,
+    "time": 4908
+  },
+  "scope": "完整41A6D0/424F00/425010，无原作函数桩；七分之一生命、溢出、八槽顺序、计时器初始化、HUD钳位、超时奖励/早雷/生存符及章节统计；不含转段后ECL或整游戏。",
+  "code_sha256": {
+    "mod/GAME/original/16/enemy_life.lua": "2a232c451f4c49c7117863b1f06b05db4549a9ee43e72b1ed75970e0ea81b85d",
+    "mod/GAME/original/16/timer.lua": "d90f455f0aa652bfd3a49ca399515766a82d6fc769799fb21f59cc780c42893b",
+    "mod/GAME/original/modern_vm.lua": "de3319fa88fd94ff00dad77da2d5f3267d87c59582db3116305d72bb573ee456"
+  }
+}

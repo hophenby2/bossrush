@@ -1,0 +1,13 @@
+{
+  "scope": "TH11三维StageVectorTween，18模式、4时长、4倍率；不是x87逐位一致验证",
+  "source_commit": "8c6b3f0310a59a249a302053616c5b3d9942e28c",
+  "frames": 3942,
+  "max_absolute_error": 8.000000008223651e-06,
+  "runtime_sha256": "a76d098ac228da28687125dab7ff652ce5ae815527c05a73377903f08b2c2a52",
+  "source_files": {
+    "StageTween.cpp": "acfb620ef543803bb725ce1dae9fb0457cdba0c2547f7a22d1441dc9757b16ee",
+    "StageEasing.cpp": "14dc7d50de5fd7846ad94d6fccdcff27b6ea2427fce15a9fa196988eb352c2cc",
+    "StageTimer.cpp": "0a1850c930b241941a25e3ff32c06bffb19e490e1b762697849c6a0b700024f7",
+    "StageTimerSet.cpp": "95ab4c5af1d87567cd768b71fa516d2d5e9b3765d69e9fd809291249cca5c90a"
+  }
+}

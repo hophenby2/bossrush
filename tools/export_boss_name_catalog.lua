@@ -47,6 +47,8 @@ return function(output)
         elseif level==41 then
             -- createFullCardBoss把同一份本地化姓名传给boss.Define/boss.init。
             return {assert(class.name)}
+        elseif level>=42 and level<=47 then
+            return {assert(class.name)}
         end
         error('卡片没有明确登记的Boss名单：'..level..'/'..id)
     end

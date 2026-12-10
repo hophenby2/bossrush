@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "upstream_commit": "b54e333d5f9594928fceaf7150483399f9c8a0b0",
+  "records": 528030,
+  "series": 30,
+  "phases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "attacks": [
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      7,
+      0
+    ],
+    [
+      7,
+      1
+    ],
+    [
+      9,
+      0
+    ],
+    [
+      9,
+      1
+    ],
+    [
+      9,
+      2
+    ]
+  ],
+  "finished_series": 30,
+  "trace_sha256": "0f5290e07599b050892f68f41f832eead0d0ebfc7648d9ba9a1af8c6b18facce",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/boss/sigma.cpp": "e783a9a9b5736c60872376df9f09133a1e565850acab121c3ec94ea753b16a05",
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/boss/marisa.cpp": "1a7f4b3aa17acc3ca96469ff27ac90cd9dc851b81557286c31995f57eb4d99a6",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_sigma.py": "09a269ead9769e84e974b0485bee433ada0ba1e5b1356b0e2e6fde1e9afdb4e1",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_sigma.lua": "dd080e5a30f556a3bdc570594f291c23eee79dafa7140653ae5f2870e942b912",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_sigma.lua": "c5b2c03eed60a90c15f68c73ef8f95270ce92a81fa013f45dcd72dfdaa726dd8",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_marisa.lua": "efe10b76add4ce3763d714777d3ca11c287c7d7a7741a5b2400764f95833709f"
+  },
+  "scope": "完整原sigma.cpp及原共用自机入场辅助。五难度×效果开关×三种伤害（含完整一轮后才射击）；30槽图块、16槽圆形池全部字节、十阶段/12攻击、运动/球体与光束受弹、柱蓄力逐请求、击破GDC错位/减速与原Extra结束请求。命中、音频/像素/对话/等待/结算/MAINE交接为明确服务边界，不代表原生完整MAIN。"
+}

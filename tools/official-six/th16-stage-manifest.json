@@ -1,0 +1,163 @@
+{
+  "game": 16,
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "layout_source": "N0zoM1z0/th16/src/Stage.h, Stage.cpp",
+  "files": [
+    {
+      "name": "st01.std",
+      "sha256": "4b3646694053aa391af94649a73f9f809dd64cf1459fee638eb5f14c840cb778",
+      "output_sha256": "619e8c84e4fe9b9fdb53628de9fbac7d38c19bbe33f463f0fb091c8f638591aa",
+      "objects": 1,
+      "instances": 8,
+      "commands": 49,
+      "opcodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        13,
+        14,
+        16,
+        17,
+        19
+      ]
+    },
+    {
+      "name": "st02.std",
+      "sha256": "ecc70cc329720ebac9474b9222df6002b08c418009d9d9063f5947c2a4529698",
+      "output_sha256": "109ed8f6682eed1885411d1b5185f130fd15b25159e24ee5eeaa9566107518de",
+      "objects": 2,
+      "instances": 24,
+      "commands": 38,
+      "opcodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        13,
+        14,
+        16,
+        19
+      ]
+    },
+    {
+      "name": "st03.std",
+      "sha256": "1e8567a1eb5d046326114d0c4d196e5b1bc92d48d5111372cff1a2935671ae9f",
+      "output_sha256": "b6316189bef6ab974f74a44f488a050b5942efeb235f0a3f70a92b3bce36b2f7",
+      "objects": 4,
+      "instances": 28,
+      "commands": 32,
+      "opcodes": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        12,
+        16
+      ]
+    },
+    {
+      "name": "st04.std",
+      "sha256": "6073d9127a18ecda32b1f09e3e489f4c8e8fa4a73c2835ad36feff005250cee1",
+      "output_sha256": "71832a889fbe75f31150f919f89570c164b427aee66c4e6b6690bc486c933db8",
+      "objects": 3,
+      "instances": 24,
+      "commands": 69,
+      "opcodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        16
+      ]
+    },
+    {
+      "name": "st05.std",
+      "sha256": "e724e8141c8ed72bcdd4cd1ee5d5a4469450bb7980d17ea06efb385c868812f7",
+      "output_sha256": "cc6e43c6ab260c866b542deed35659c00281f918c49956bfd691b27ec552f700",
+      "objects": 2,
+      "instances": 16,
+      "commands": 41,
+      "opcodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        16,
+        18,
+        19
+      ]
+    },
+    {
+      "name": "st06.std",
+      "sha256": "93914b15f2aeecc960f6fba57bc311e928c004293756cbdd4ef3caff86cb4bd8",
+      "output_sha256": "8fe0f949b3807352394dfa1008082c3926b421a6193ab523fc0a70a5dc7b81a5",
+      "objects": 14,
+      "instances": 59,
+      "commands": 144,
+      "opcodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        12,
+        13,
+        14,
+        16,
+        18,
+        19
+      ]
+    },
+    {
+      "name": "st07.std",
+      "sha256": "55e4a45238b19df049c22b4e01e444269aa4985398b5b0d98fa5dbcdf9b925d4",
+      "output_sha256": "d6a901d4fcb834f5fce15dda2bba48f47708a9bffbfdf68ac615f01dfbf5e5e5",
+      "objects": 2,
+      "instances": 16,
+      "commands": 64,
+      "opcodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        12,
+        16,
+        18,
+        19
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 24,
+  "frames": 2400,
+  "samples": 44928,
+  "max_absolute_error": 3.0517578125e-05,
+  "scope": "真实405670初始化、405700两段Bezier/RNG/颜色/时钟、405F20中断及405ED0析构；子VM创建、ID查询和明确float32 D3DX归一化为外部边界，子VM脚本时间用相同夹具输入，不含绘制、回放快照和整游戏。",
+  "code_sha256": {
+    "effects.lua": "68bb17aafff1613c85cb1e1e2c20966ed998b52a26e2f03302e407f3d5391dfa",
+    "anm_vm.lua": "7405dd1bf3cfa5b2d541d1c5eddc4a5a06ee134a38226e85fc10b2e0a5a41e0f",
+    "anm_manager.lua": "2463e7625469d31ae45dd6db1de0c7493e9ba51b1d1b382ff3bc7510885d957c",
+    "random.lua": "df2a441c6b198f93aae0e314994cc123b6e9aa1cc329ebcd2f330748400f1fb1",
+    "timer.lua": "504db32b34b67578603f0cd2797bb8bbeea08ebfec98774cee9d294d8c1c11cc"
+  }
+}

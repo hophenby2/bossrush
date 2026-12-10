@@ -1,0 +1,29 @@
+{
+  "upstream_commit": "8468c6ff9d80b2d4b9afe419c05900f412f10c93",
+  "results": {
+    "vectors": {
+      "cases": 6637,
+      "bytes": 143925,
+      "sha256": "51200acf17421a71d89557337995c64dfaa72472452cf8bff28e9fe793def007"
+    },
+    "pixels": {
+      "cases": 259,
+      "bytes": 66304000,
+      "sha256": "4aef30abab8f8d3730eec9254e1da65506dea58b96d18a93d5c1b9dc206c9733"
+    }
+  },
+  "scope": "CPU完整自机有序请求及全部上游像素向量，原始双方自机/死亡/子机素材640×400索引字节；不含Metal场景上传、完整实战或显示调色。",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th04/port64/player_render_contracts.cpp": "1a36ce06d2ab930d1338d61ec6c6077b8e79bedc8e552c37bfda3663e01af2b1",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/player_render.cpp": "ebbb538d8cb630201ba2da13c8f787d7e223c5f9b67aac186494e48287365131",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/sprite_sheet.cpp": "1b0918243ab2f6415b2a8a6918099853265cdb1b9899d3c5d6120beb2a574a40",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/motion.cpp": "117157376f09dfec0bb44fdf7b59e98a08d064a5a0666b3f3cf2b403304009ac",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/verify_player_render.py": "6643ab422a867136a959ec1d515061190dd3b4a1bf55cd4dfeed8107859bdcb1",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_player_render.lua": "5f05566522cce1610a8cb2113a93d3e605d7e568e817c82500329e1a08ac7f3c",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_sprites.lua": "417d85156ee85172d10ea3802a0e88c8373bcc8c8ab8aa3f9df38a3ddbdeb23b",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/assets.lua": "6b09efc53b6c12d1d5895f4083132c575240f19181b66b86b3d7c689a4b6ee4c",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_player_render.lua": "d27f37f4c856454ce549bda1779dd792916106fa519ffbd3eecd1d7faf6fbb77",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/pc98-raw-4-manifest.json": "89365fa9242d08efaa73f97ad220ef3d0c59008d7094bf87625113da62e7ce8c",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_player_render.py": "46025ca279b4d91948b193817c65b170207e6cded8484f4bb1958a6433414014"
+  }
+}

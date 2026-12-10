@@ -1,0 +1,24 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "d3dx_sha256": "0b28546be22c71834501f7d7185ede5d79742457331c7ee09efc14490dd64f5f",
+  "cases": 768,
+  "max_absolute_error_billboard_world_strip": [
+    0.0025634765625,
+    5.960464477539063e-08,
+    1.1920928955078125e-07
+  ],
+  "windows_calls": {
+    "msvcrt.dll!??2@YAPAXI@Z": 2,
+    "msvcrt.dll!??3@YAXPAX@Z": 3,
+    "ADVAPI32.dll!RegOpenKeyA": 2,
+    "msvcrt.dll!memset": 2,
+    "KERNEL32.dll!GetVersionExA": 2,
+    "KERNEL32.dll!IsProcessorFeaturePresent": 1
+  },
+  "scope": "466390广告牌四角及467410/467D00至D3DTS_WORLD提交的CPU前缀，真实D3DX；覆盖六种旋转顺序、父链、保留矩阵、缩放/分辨率/锚点和条带特有的原点/矩阵重置。明确跳过GPU状态、批次刷新、纹理及提交后的代码，不含GPU像素或整游戏。",
+  "code_sha256": {
+    "mod/GAME/original/16/anm_3d.lua": "5ba9e8beebb8ab09b28bf9fa8603f551e1f84c98b4513d94db0e12749ca34f1c",
+    "mod/GAME/original/16/matrix.lua": "e0e7bee414a9c81172c030267ec30667c978d4c25167277754f1bec0054825e7",
+    "mod/GAME/original/16/anm_geometry.lua": "8fbd11190b2dde53875a57d8c651bf114dfa37afd933f143ac25508c76f4e937"
+  }
+}

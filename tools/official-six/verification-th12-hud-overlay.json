@@ -1,0 +1,7 @@
+{
+  "exe_sha256": "d8d644d2e64957a3031b1a1399d0502e1ddaa5252d2c4e492770ad6717827628",
+  "cases": 216,
+  "max_absolute_error": 2.1094592739245854e-10,
+  "runtime_sha256": "91c13f6a23eef65427f598f0037e0aadee1f1de34cb3277af2d2bd13912e0b79",
+  "scope": "完整41F040函数的血条矩形、四条颜色覆盖、四张UFO VM、倒计时两张VM和八项常驻/两项计时ASCII请求；绘图与ASCII请求为捕获边界，包含无Boss显示/隐藏/对话和负秒数，不含动画执行、ASCII字形像素或整游戏验收。"
+}

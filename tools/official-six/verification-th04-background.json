@@ -1,0 +1,40 @@
+{
+  "upstream_commit": "8468c6ff9d80b2d4b9afe419c05900f412f10c93",
+  "frames": 57195,
+  "records": 57210,
+  "trace_sha256": "06a9833bb49cb9b926009e6f25b64983e49f8e7a902d516fd218b71e30e1f55c",
+  "asset_sha256": {
+    "ST06.MAP": "d78b8e65dc2e5cc2549f8e8a5ce09852c6ea33897a9a508cdebfa50ae0b0a151",
+    "ST04.MAP": "0a85a07ca4fa10345b6a45c1d53f7b1abbbbb1ba65dbc756f55f11329ac586e3",
+    "ST05.MAP": "7f2b8ea90c10c031d04120e569a698780e84f3c71619e2e3e1e37f9272434a60",
+    "ST01.MAP": "517332a6ba411935aa601dd36d37a2b95e42a3d88c42d3a2fa713b6ef42a5a1a",
+    "ST00.MAP": "b4db6fb890a4d6ac5ada1bd05df497e9aa81b9fbf8ae3da82eaff08dd47a486f",
+    "ST02.MAP": "21d7d90085fd9be498477b2a7a03f3980cecffff5182998dbd3ab969162032c5",
+    "ST03.MAP": "0da389950fdd6a954d7a37f6c3ba61d0727e3a731eab47e066d7787d921ad8d0",
+    "ST03.STD": "1a90307d778d602d455b3dae61e8b8b6f85a884122b8f12627bcbd8fda57391e",
+    "ST02.STD": "a5c3694a3eada40caf2decbba738986155dff803d469badddedd4fd152770765",
+    "ST00.STD": "77dc598c4d2426f680f06186eadc9a5b2df2bd906c9f718a337692031798d94e",
+    "ST01.STD": "6da0b91c1f64efb0273bb91c9eb80c70da93ba073c0fdbe0b29feeb137e72e8f",
+    "ST05.STD": "b4c54d1f35e0dd0ec5f4205eff82db4805265003512174c21da3af063ac6f2e2",
+    "ST04.STD": "7603cc2460767b9e134b6d8e480ddce4f4e78230ae8ca12feb4f1acb1af54634",
+    "ST06.STD": "e446dac5f042103d185b949d9d5567fe668c4d1762c124d008b8692de9d4be71",
+    "ST03.MPN": "358d62bf244738fa251a347357f1dc6a6b30c92f3364c222d9889497c6a67fbe",
+    "ST02.MPN": "425fe25a725b203c2da975b19a4458a5358787aff41e0d3ed3bdc1b049d2ea8c",
+    "ST00.MPN": "5f1c828881249ba508e86e0f52b1f3ab0a1d1b123e3df6146d4224c6860dc5d1",
+    "ST01.MPN": "3870012b55e46195addd7f376d406eef068393e2acb062dda6ba1595201d7758",
+    "ST05.MPN": "92309f3aea095635515051a2624a137361fdc6bac80d12d297ba1a25645117d3",
+    "ST04.MPN": "214c868d066e53f0a881befce520e44dbcb3b506328f827c721c8ff0f575a12d",
+    "ST10.MPN": "ff0f18fa46c445e874cf3c5aa2d9815d9d2389a562c0a2a47c555855efd70138",
+    "ST06.MPN": "3d1fe92d482cf1434eff58f6b6960d85e832ba0d9c26ba0b80ad0162c55e3779"
+  },
+  "scope": "CPU七面至滚动结束后64帧，完整25×24图块环、暂缓滚动显示和前后图块重绘视图、定期图块改写、释放流后保留画面；八套MPN全部调色板及全部索引像素字节。非实际原生场景合成。",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th04/port64/stage_background.cpp": "2290966672194532dbbbec710b1520c5bab9d1b8fc77215e6e5af71d7689cd1f",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/stage_background.hpp": "44969c30afa76b0e5875c8f91650a524050ad578e81a09559b1417dc77e54fa9",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_background.lua": "29bde1e970d3d84ef8f1e613cfdfe874a2adf7a38fe500f465ffddaa7209293e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/assets.lua": "6b09efc53b6c12d1d5895f4083132c575240f19181b66b86b3d7c689a4b6ee4c",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_background.lua": "bed1b6cbfbc08094bdeb5ab49cb7268cd22d9017c81181d28249e981636fe9b4",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/pc98-raw-4-manifest.json": "89365fa9242d08efaa73f97ad220ef3d0c59008d7094bf87625113da62e7ce8c",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_background.py": "d4e41febabe21d99ff603b8a1e1a5f512e22cd921a44061f55dae173a83e7635"
+  }
+}

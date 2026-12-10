@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "series": 14,
+  "frames": 14336,
+  "compared_bytes": 2355712,
+  "trace_sha256": "061bb5d4f1598b597de05ff0c7c7634529a8aebf44d0ca7dd7683faa20c71548",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_overlay.py": "53d9a5d0e775cd3fd993b4f78cb49aa9e4330c4eb67432dcbc31c776f360f23e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_overlay.lua": "284b36c4a2b9913c89fe04565e06c192a7a9732fc6f22ffde688415014cd8649",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_overlay.lua": "58ed8ccbd86c2d070b7a164d37de7217718a93c653a79793491aacb9d33363ab",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_hud.lua": "700bc3dc6ce38c7da65e03aaa8c2a923957852b0e4e71d7e164fc65db3106d50",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_score.lua": "f2a9f422cc28cf7caf40d9b619ca7ced3f4f49d33dd8b438428886fa5881f856",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_draw.lua": "6a6c38245cf91c3a5930671217a8e48091746b74a274a59e4c0a4b682384b4c8",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_math.lua": "3c7d9b73861ef577f3edf8c9e11487712a4991118ccd84f9e18ad042643a246f",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/hud/overlay.cpp": "7bfaa48b0f5c697f4ac2d387b15a6e4e9f2f2ed2805d8a9a6ed1851f5988f0c1",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/hud/overlay.hpp": "9e872a76955e959ee048684d4625e5f826fe9704fd5fb6cb6b8368ee69f2c981",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/hud/overlay_data.c": "01e96d0592ff54a9f4e3e346e629d3323718268d5d04aa4fae929e0a3ac1635f",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/hud/overlay_data.h": "337cec6082ea8680f7dac64387f682ea9d1522beceb05eed5590e158f62dbd61"
+  },
+  "scope": "原MAIN overlay1/2完整入口及标题失效，实际运行strlen、滚动换算和HUD数字输出；比较全部淡入/标题/弹窗时钟、缓冲、位置、回调与有序CP932/外字/BB文字请求，覆盖七关、Demo分支、全五类弹窗和最小64帧替换。最终TRAM/VRAM像素及整局另验。"
+}

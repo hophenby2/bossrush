@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "fixtures": 74,
+  "segments": 138,
+  "compared_bytes": 1390993,
+  "trace_sha256": "3ca88f14091518103da460509e4e84a82fb1b4421c32839e6d6573adfb0957dd",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_dialog.py": "69b577eded1f42ebf92d19e7e10ae4552880b9629523982d1ef7521ca3a7b512",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_dialog.lua": "db7aac8d116db73a39f87877f04f67ce9075148930a7508f1125db1a7c3ee02f",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_dialog.lua": "eb3c465f9974b765516941417a8c23c8c0d9a4e96a2ec1010b8e02559812b603",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/dialog/run.inl": "e1b9a72bb8416ee177d9429d4355cdad61772d4c62c884980c054004b97d5e63",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/dialog/opcode.inl": "ab886b3bb03832a765f7fc5d5387734384cf372256aa3b8e9450e3bad53df936",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/dialog/runtime.hpp": "657b210649d8946fc48faa308e498f290681c975a07516ff51d36c3c97f3db25",
+    "/Users/happyelements/origin/touhou-sources/th05/src/shared/hardware/input_sense.asm": "a009d21f065e81fa6270b800e84230ccb82d435c387bb20e07db8ab715f2e77a"
+  },
+  "scope": "实际原MAIN dialog_run、dialog_op、Extra清理分支、文字擦除和overlay_wipe；比较TX2游标、正文坐标/侧别及全部有序素材/音乐/文字/外字/延迟请求，覆盖持续按键无逐字等待。字体像素、白色淡变和头像装载内部另作服务边界。"
+}

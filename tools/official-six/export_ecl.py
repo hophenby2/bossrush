@@ -73,9 +73,22 @@ def export(path, game):
             argc = binary[row.address + 11]
             if argc != len(args):
                 raise ValueError(f'{path.name}/{name}@{row.address:x}: 参数个数不同 {argc}/{len(args)}')
+            if row.op in (11,15,16):
+                first=2 if row.op==16 else 1
+                length=int.from_bytes(binary[row.address+16:row.address+20],'little')
+                at=row.address+20+length+(4 if row.op==16 else 0)
+                for argument in args[first:]:
+                    source_type,target_type=map(chr,binary[at:at+2]);at+=8
+                    if source_type not in ('i','f','g') or target_type not in ('i','f'):
+                        raise ValueError(f'{path.name}@{row.address:x}: 调用类型描述符未知')
+                    argument['source_type']='f'if source_type in ('f','g')else'i'
+                    argument['target_type']=target_type
             counts[row.op] += 1
-            result.append({'at': row.address, 'time': row.time, 'op': row.op,
-                           'mask': row.mask, 'args': args})
+            instruction = {'at': row.address, 'time': row.time, 'op': row.op,
+                           'mask': row.mask, 'args': args}
+            if game == 16 and binary[row.address + 12]:
+                instruction['stack_refs'] = binary[row.address + 12]
+            result.append(instruction)
         programs[name] = result
     expected = len(re.findall(r'\bins_\d+\(', text))
     if sum(counts.values()) != expected:
@@ -98,7 +111,13 @@ def main():
         count = Counter()
         programs = 0
         files = {}
-        for path in sorted((args.inputs / f'th{game}').glob('*.ecl')):
+        paths=sorted((args.inputs / f'th{game}').glob('*.ecl'))
+        expected={p.stem for p in paths}
+        for previous in dest.glob('*.lua'):
+            if previous.stem not in expected:
+                if not previous.read_text().startswith('-- 原始 ECL 离线导出；'):raise ValueError(f'拒绝删除非本工具生成文件：{previous}')
+                previous.unlink()
+        for path in paths:
             data, ops = export(path, game)
             count.update(ops); programs += len(data['programs'])
             (dest / (path.stem + '.lua')).write_text('-- 原始 ECL 离线导出；保留来源字节身份，不表示运行时已完成。\nreturn ' + lua(data) + '\n')

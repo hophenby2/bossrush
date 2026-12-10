@@ -1,0 +1,1735 @@
+{
+  "scope": "TH16全部44种弹型的原始发射几何、变换、ANM、托管消弹动画与Metal绘制；固定靶点，声音仅记录；不含ECL关卡、原作自机/判定/季节及完整游戏验收。",
+  "run": "/private/tmp/th16-components-native-20261210c",
+  "source_fingerprint": "674d591432503cc70fcceb674bf9ad356929a084e702bb1ecad0c747ae8960e2",
+  "frozen_app_verified": true,
+  "binary_sha256": "106330e98cdafaa573fda3bc27a0b28a02a7e574b6fb385c96179c058785ab0a",
+  "wall_seconds": 28.08497695811093,
+  "records": [
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 44,
+      "sprite_submissions": 617,
+      "screenshot": "snapshot/th16-bullet-00.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 0,
+      "kind": 0,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 883,
+      "screenshot": "snapshot/th16-bullet-01.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 18,
+      "kind": 1,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 687,
+      "screenshot": "snapshot/th16-bullet-02.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 36,
+      "kind": 2,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 716,
+      "screenshot": "snapshot/th16-bullet-03.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 54,
+      "kind": 3,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 771,
+      "screenshot": "snapshot/th16-bullet-04.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 72,
+      "kind": 4,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 737,
+      "screenshot": "snapshot/th16-bullet-05.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 90,
+      "kind": 5,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 1087,
+      "screenshot": "snapshot/th16-bullet-06.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 108,
+      "kind": 6,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 492,
+      "screenshot": "snapshot/th16-bullet-07.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 126,
+      "kind": 7,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 936,
+      "screenshot": "snapshot/th16-bullet-08.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 144,
+      "kind": 8,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 856,
+      "screenshot": "snapshot/th16-bullet-09.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 162,
+      "kind": 9,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 917,
+      "screenshot": "snapshot/th16-bullet-10.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 180,
+      "kind": 10,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 1060,
+      "screenshot": "snapshot/th16-bullet-11.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 198,
+      "kind": 11,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 983,
+      "screenshot": "snapshot/th16-bullet-12.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 216,
+      "kind": 12,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 733,
+      "screenshot": "snapshot/th16-bullet-13.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 234,
+      "kind": 13,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 1099,
+      "screenshot": "snapshot/th16-bullet-14.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 252,
+      "kind": 14,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 687,
+      "screenshot": "snapshot/th16-bullet-15.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 270,
+      "kind": 15,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 721,
+      "screenshot": "snapshot/th16-bullet-16.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 288,
+      "kind": 16,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 497,
+      "screenshot": "snapshot/th16-bullet-17.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 306,
+      "kind": 17,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 769,
+      "screenshot": "snapshot/th16-bullet-18.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 324,
+      "kind": 18,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 1092,
+      "screenshot": "snapshot/th16-bullet-19.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 342,
+      "kind": 19,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 529,
+      "screenshot": "snapshot/th16-bullet-20.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 360,
+      "kind": 20,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 909,
+      "screenshot": "snapshot/th16-bullet-21.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 378,
+      "kind": 21,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 911,
+      "screenshot": "snapshot/th16-bullet-22.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 396,
+      "kind": 22,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 932,
+      "screenshot": "snapshot/th16-bullet-23.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 414,
+      "kind": 23,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 1111,
+      "screenshot": "snapshot/th16-bullet-24.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 432,
+      "kind": 24,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 1005,
+      "screenshot": "snapshot/th16-bullet-25.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 450,
+      "kind": 25,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 755,
+      "screenshot": "snapshot/th16-bullet-26.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 468,
+      "kind": 26,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 1102,
+      "screenshot": "snapshot/th16-bullet-27.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 486,
+      "kind": 27,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 727,
+      "screenshot": "snapshot/th16-bullet-28.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 504,
+      "kind": 28,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 732,
+      "screenshot": "snapshot/th16-bullet-29.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 522,
+      "kind": 29,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 772,
+      "screenshot": "snapshot/th16-bullet-30.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 540,
+      "kind": 30,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 773,
+      "screenshot": "snapshot/th16-bullet-31.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 558,
+      "kind": 31,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 1807,
+      "screenshot": "snapshot/th16-bullet-32.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 576,
+      "kind": 32,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 549,
+      "screenshot": "snapshot/th16-bullet-33.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 594,
+      "kind": 33,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 934,
+      "screenshot": "snapshot/th16-bullet-34.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 612,
+      "kind": 34,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 866,
+      "screenshot": "snapshot/th16-bullet-35.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 630,
+      "kind": 35,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 921,
+      "screenshot": "snapshot/th16-bullet-36.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 648,
+      "kind": 36,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 1070,
+      "screenshot": "snapshot/th16-bullet-37.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 666,
+      "kind": 37,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 965,
+      "screenshot": "snapshot/th16-bullet-38.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 684,
+      "kind": 38,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 747,
+      "screenshot": "snapshot/th16-bullet-39.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 702,
+      "kind": 39,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 1103,
+      "screenshot": "snapshot/th16-bullet-40.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 720,
+      "kind": 40,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 715,
+      "screenshot": "snapshot/th16-bullet-41.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 738,
+      "kind": 41,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 727,
+      "screenshot": "snapshot/th16-bullet-42.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 756,
+      "kind": 42,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    },
+    {
+      "ticks": 180,
+      "remaining": 0,
+      "draws": 45,
+      "sprite_submissions": 778,
+      "screenshot": "snapshot/th16-bullet-43.png",
+      "emitted": 18,
+      "max_bullets": 18,
+      "remaining_animations": 0,
+      "emitted_before": 774,
+      "kind": 43,
+      "viewport": [
+        512,
+        122.66666666667,
+        1536,
+        1317.3333333333
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "kind": 0,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-00.png",
+      "sha256": "56bf684210e9a72f8566a77614c645dea537f15d29935255a5ec348934d68d46",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        233,
+        84,
+        379,
+        407
+      ]
+    },
+    {
+      "kind": 1,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-01.png",
+      "sha256": "ff2b52e004a96e4b5ba384a2e7bb3ce7153788ac358f35689d9e02c180cc946b",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        342,
+        387,
+        662,
+        534
+      ]
+    },
+    {
+      "kind": 2,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-02.png",
+      "sha256": "cd81744dc733cabcfc625c0ec847983950b2b4ea7ebc4a65b3e274272e6ccbcf",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        237,
+        38,
+        787,
+        520
+      ]
+    },
+    {
+      "kind": 3,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-03.png",
+      "sha256": "0e95508825a9059c01b1968dab3eb35b6d7679f737869d0fc1a492235827efe5",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        234,
+        17,
+        776,
+        530
+      ]
+    },
+    {
+      "kind": 4,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-04.png",
+      "sha256": "4b917dcbb3d7ef063d480057dccff8bfd59cddd38929cbb771239c54b76b2212",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        227,
+        0,
+        790,
+        540
+      ]
+    },
+    {
+      "kind": 5,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-05.png",
+      "sha256": "1f3662569b773d909b5da91396b7a78ea095e255cfcc11c3d2835052554f2b86",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        240,
+        0,
+        797,
+        539
+      ]
+    },
+    {
+      "kind": 6,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-06.png",
+      "sha256": "1dc87428001169d8cab34edec9323c0f3f6e3d348daaf308de7802bdc5759476",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        451,
+        407,
+        539,
+        540
+      ]
+    },
+    {
+      "kind": 7,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-07.png",
+      "sha256": "6772ed22e11b8da0061f3d089f17a11e9d68be6b6987413a8ba5fa3fe7f360a1",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        95,
+        67,
+        918,
+        687
+      ]
+    },
+    {
+      "kind": 8,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-08.png",
+      "sha256": "453fb9f6e1eca744a950485fb7583f7305b337f0c458be0ef477f32f7a92ba15",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        447,
+        444,
+        556,
+        700
+      ]
+    },
+    {
+      "kind": 9,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-09.png",
+      "sha256": "2fa12f4be9369fd22fba0da8c2d604fff8bbd4d1a825504a62064b47a60de29a",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        323,
+        69,
+        695,
+        444
+      ]
+    },
+    {
+      "kind": 10,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-10.png",
+      "sha256": "d27c35faf587548f845bb6bd69e153c9a6982118c272712cf176a4e58696092f",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        323,
+        72,
+        699,
+        445
+      ]
+    },
+    {
+      "kind": 11,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-11.png",
+      "sha256": "da6e7506fd56c15a73efd8c5fc1d165b159465de5ff0262be63968b001791ff1",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        262,
+        146,
+        762,
+        544
+      ]
+    },
+    {
+      "kind": 12,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-12.png",
+      "sha256": "ca7b3d01582eae57d1bb70b17202ae787cf8f218973359cc7619b343d1280d2d",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        260,
+        0,
+        761,
+        363
+      ]
+    },
+    {
+      "kind": 13,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-13.png",
+      "sha256": "5a9c65eab161f1d9ad3a64f568aeff5a1f17fcde5b297426c2aa9a4a2c92d455",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        227,
+        80,
+        390,
+        413
+      ]
+    },
+    {
+      "kind": 14,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-14.png",
+      "sha256": "a842adb35141bc795e6a9ffb45e61e9c7183564494f6ec7496911c9e7989b255",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        331,
+        376,
+        674,
+        542
+      ]
+    },
+    {
+      "kind": 15,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-15.png",
+      "sha256": "78839f337cbfa800aad4294a129e26aca2ab33db616ad75145a1e7430f6ad7ac",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        229,
+        0,
+        795,
+        530
+      ]
+    },
+    {
+      "kind": 16,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-16.png",
+      "sha256": "351864c7a00203d6e770a2d2b46e4defbf10c81cf28cf3d5b160a651ff66cad8",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        228,
+        0,
+        784,
+        538
+      ]
+    },
+    {
+      "kind": 17,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-17.png",
+      "sha256": "48ed2003580adb0b8be7e03b25a8428ad98a6040ad62baa6951f88b81a84e8ca",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        227,
+        0,
+        790,
+        540
+      ]
+    },
+    {
+      "kind": 18,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-18.png",
+      "sha256": "036200a624850d3619d4faaa6856b3d63862f1d3f555e7cc30f3314964e9f10b",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        223,
+        0,
+        813,
+        554
+      ]
+    },
+    {
+      "kind": 19,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-19.png",
+      "sha256": "ac4d86980bf75321206816841fb7bf25f4a1158919f88daee3a5af90f80c306d",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        430,
+        392,
+        561,
+        560
+      ]
+    },
+    {
+      "kind": 20,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-20.png",
+      "sha256": "ae53b3e658bfd2ac83500e72277e19caa27097735f7aeb58b6464339073f612b",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        201,
+        0,
+        933,
+        698
+      ]
+    },
+    {
+      "kind": 21,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-21.png",
+      "sha256": "9a8be2692ef3001c0074f75be0779aac0f38b582f3f23ec346bc7e764e3a51cb",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        424,
+        408,
+        563,
+        710
+      ]
+    },
+    {
+      "kind": 22,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-22.png",
+      "sha256": "4199a1173b92efb1f8b4471eda5b77760d1b03ed7d51be1d3e8637f8b4c6f861",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        303,
+        51,
+        717,
+        465
+      ]
+    },
+    {
+      "kind": 23,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-23.png",
+      "sha256": "04a013a1c82ea73de04fc831cfd24eb29dd75db9ca5b129ddeee886e113c5975",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        302,
+        50,
+        716,
+        460
+      ]
+    },
+    {
+      "kind": 24,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-24.png",
+      "sha256": "e010a23ad7942adf982f794049fe2f741026220e1da5016737f29fceb65ac8e7",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        248,
+        128,
+        779,
+        555
+      ]
+    },
+    {
+      "kind": 25,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-25.png",
+      "sha256": "e5e721a4abaf5f994424f4efdb96114bd1fb778f6c769398997d940f4ced7cc3",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        234,
+        0,
+        787,
+        381
+      ]
+    },
+    {
+      "kind": 26,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-26.png",
+      "sha256": "8b561f33d2b6cff2e582b44518bb8bc4631f086d64f0ef31065fbaaf76718bd8",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        214,
+        64,
+        418,
+        441
+      ]
+    },
+    {
+      "kind": 27,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-27.png",
+      "sha256": "1e8974231005da2bd47b3f3e29e43956c955f3df34d2416aeae8024a4e0f0378",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        319,
+        354,
+        696,
+        554
+      ]
+    },
+    {
+      "kind": 28,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-28.png",
+      "sha256": "4cd33a88905092e76b8ba4970d2b180c1c5925811094b822de66a5082ada1c78",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        214,
+        0,
+        805,
+        545
+      ]
+    },
+    {
+      "kind": 29,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-29.png",
+      "sha256": "dedfe62c0d54da9d93ff894be2c8f0cfdaf89b62fc6a60efabf732b1542d42af",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        209,
+        0,
+        798,
+        553
+      ]
+    },
+    {
+      "kind": 30,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-30.png",
+      "sha256": "393e423f5365552a8900de49bb5d33175c0b51e2f352c13f3cbc03def6c23748",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        220,
+        0,
+        801,
+        552
+      ]
+    },
+    {
+      "kind": 31,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-31.png",
+      "sha256": "807edb3be86179224fbe839e42658c798f0b05b929ca48d45271c9a8ded498be",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        243,
+        0,
+        794,
+        536
+      ]
+    },
+    {
+      "kind": 32,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-32.png",
+      "sha256": "ac31c48e1fe82ebd020b24a888704845f05a219276211592f8ee20398f177617",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        402,
+        360,
+        586,
+        593
+      ]
+    },
+    {
+      "kind": 33,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-33.png",
+      "sha256": "9b6836e6427551799ac5b0a5b2c96bf7140f1503323ba9ccb5dcabbc0ec8e53a",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        39,
+        0,
+        981,
+        664
+      ]
+    },
+    {
+      "kind": 34,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-34.png",
+      "sha256": "8a5a75c21ad275af5b2a8a40892809340154a051fa1f6daa2748df9615ee9149",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        433,
+        417,
+        557,
+        685
+      ]
+    },
+    {
+      "kind": 35,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-35.png",
+      "sha256": "2a69327247ce8d4c2c28a36e1311e6db8fcc30ce78fb5f0da06519eff7d6bb58",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        322,
+        70,
+        695,
+        441
+      ]
+    },
+    {
+      "kind": 36,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-36.png",
+      "sha256": "e4951284e19c5a6faeaad490030e214b470f5529c6e119283581ab723e120ad7",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        322,
+        74,
+        699,
+        443
+      ]
+    },
+    {
+      "kind": 37,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-37.png",
+      "sha256": "5c467b50acee5f589013cf70ae3bcddce1e97fb2a4f81eea26ccb7525920416a",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        260,
+        150,
+        761,
+        543
+      ]
+    },
+    {
+      "kind": 38,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-38.png",
+      "sha256": "3d0dd5736ecb8982f363290adc6ccef468e715c67f846c24af47a9ccf6d31fd9",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        261,
+        0,
+        758,
+        361
+      ]
+    },
+    {
+      "kind": 39,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-39.png",
+      "sha256": "520198d67d9623a5e7ba985c1950bab76efece2abd2b858984b750db95fad9b7",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        222,
+        40,
+        403,
+        410
+      ]
+    },
+    {
+      "kind": 40,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-40.png",
+      "sha256": "94be4879b64b5ef3dd23e3f202ad425f94cdc2fe7837f9546a63d8504a80f1b2",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        331,
+        339,
+        683,
+        538
+      ]
+    },
+    {
+      "kind": 41,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-41.png",
+      "sha256": "dcc1ee7071b3c83e15678b52d4714f2ef12c5b0fda03cdc27be8a8c282e71ee6",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        228,
+        0,
+        806,
+        522
+      ]
+    },
+    {
+      "kind": 42,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-42.png",
+      "sha256": "c81bf38cb957ba8d50031a8147812e192cd78d2d02f6cbc82361a77d370f7973",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        222,
+        0,
+        795,
+        532
+      ]
+    },
+    {
+      "kind": 43,
+      "path": "/private/tmp/th16-components-native-20261210c/data/bossrush/snapshot/th16-bullet-43.png",
+      "sha256": "3ae80beca6fdd232064d7612a2483590216a6712780ceeac083bdb2a20641cbd",
+      "size": [
+        2560,
+        1440
+      ],
+      "field_box": [
+        514,
+        124,
+        1534,
+        1315
+      ],
+      "foreground_box": [
+        214,
+        0,
+        807,
+        558
+      ]
+    }
+  ],
+  "frames": 7920,
+  "renders": 1979,
+  "window": {
+    "visible": false,
+    "activation_policy": 2,
+    "focused": false
+  }
+}

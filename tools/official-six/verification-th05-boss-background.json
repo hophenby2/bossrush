@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "series": 14,
+  "frames": 57344,
+  "compared_bytes": 98576723,
+  "trace_sha256": "d764f732e75d76f2a8d728c1c23df93025e1494af9d5c0235b9769ee7f6c9f47",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_boss_background.py": "161e135d154f132679cf3da95eb801fbc0f141a45efa9223d1e7966f56554c4c",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_boss_background.lua": "883b49a0099120478125a9faeb751195fddad0e7f792b91a6d7d08b0a2ee633e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_boss_background.lua": "444f20db4091d669675d9deda3a7fe632461e306507f2252549d85607a7ca3d5",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_math.lua": "3c7d9b73861ef577f3edf8c9e11487712a4991118ccd84f9e18ad042643a246f",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/background.cpp": "8d77ec2a7679539f7aff0a51a28675cc6fe1e19861a8ed332da5860853831da9",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/background.hpp": "5191a70895bcbb214c054e09421b219d9e328c8c75e758dec41116ae8416700f",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/shinki/background_rules.h": "7ff4fce9bdacbc72198880b75c43d716f7681a1a5b60af5ae21e7f886707d56b",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/exalice/hexagram_rules.hpp": "1879eaa47df83318455fe0f8462625e8303d7c103edd71d663619df90e10c837"
+  },
+  "scope": "原MAIN七种Boss背景入口，实际执行主随机环与极坐标；比较4×20线条历史、64粒子全部状态、初始化/方向/缩放时钟、共享绘制点/三角点/BB状态、随机游标及有序图形请求，覆盖神绮A/B/C/D演变和EX六芒星翻转。贴图/BB/图块/颜色填充与master图元为明确服务边界，最终像素和完整原生游戏另验。"
+}

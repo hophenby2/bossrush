@@ -1,0 +1,15 @@
+{
+  "upstream_commit": "8468c6ff9d80b2d4b9afe419c05900f412f10c93",
+  "cases": 19784,
+  "scope": "CPU全道具计分/死亡掉落、32槽完整实体、拾取扩散与有序回调；含满池、坐标边界、100次重置和连续90帧拾取。非原生游戏。",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th04/port64/item_system.cpp": "34f81c503de1b486b44a661e13c26bb68c0edeb804c1b954d13d623ac1791e1a",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/item_pool.cpp": "4ecc56d68d3eb83cd2ff14d75e5aeb67a4aa0a3ac87af6714486a2d513b004af",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/motion.cpp": "117157376f09dfec0bb44fdf7b59e98a08d064a5a0666b3f3cf2b403304009ac",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/random_ring.cpp": "6da6fe325c4c88d8fb26e51b95976395f95844183655361c5234eb07a26816a5",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/random_lcg.cpp": "6d30928c5bde4d3d869878cd26883b4a68f964afbeb57086216f5a81a02739a4",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_items.lua": "53167ebf7219852da4a45b344f1414c97335d920852d0e9c80cb199309e2a96d",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_items.lua": "571bc01d75fe3b228c8a48d6804409a744d43ab57b953610e1b1aeb86053afe3",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_items.py": "47b869f8180b022f884f25e971fb33c31a3daacd1a90fcaadb4d7bf48d87dc75"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "upstream_commit": "8468c6ff9d80b2d4b9afe419c05900f412f10c93",
+  "cases": 1820,
+  "pixel_cases": 504,
+  "pixel_plane_bytes": 16128000,
+  "trace_sha256": "7eaeb25aa51fa6614e9690d352596aa82d7ab4ee9e6509bc624b1566c7eb2fe2",
+  "scope": "CPU上游五面星全部边界状态、800帧连续轨迹及504组CDG原始I平面合成和其他颜色位保留；非原生完整场景。",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th04/port64/stage5_contracts.cpp": "b7f3cf66063de610447441f7ef70feae4ba28d4d61871632fac47c18400bf2a0",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/stage5.cpp": "dcefd6bff4486cef6765bbe19723ff7c8104821429e962dff5c9395dc09a8fa1",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/stage6.cpp": "e75480807e66dcd88d5cd1fc8e610a6bcd8b08be5f29d297cdf4fbbe3802631e",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/stagex.cpp": "51f5c9d22cfc0618d46e550aeb4574636651c3fd9be2ba28a05809b2a1e5e708",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/motion.cpp": "117157376f09dfec0bb44fdf7b59e98a08d064a5a0666b3f3cf2b403304009ac",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/verify_stage5.py": "5bc118dfbc8d82518a73ca0371323e9a6b593ac6ce94a7274a729aba1173a379",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_stage5_stars.lua": "7c4d64e43ee98ccd2f118221d2d90b8b22d61356c945c0d5c5e76be5c0b5cc5e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_stage5_stars.lua": "a5bf5ff9368f61430942df47dd5553b3761217588d711625de2c608ad699bf2a",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_stage5_stars.py": "9bcef1845fac943a9326f138e5076eb38b4015c61010a467b82b5816fbbc4d71"
+  }
+}

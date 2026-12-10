@@ -1,0 +1,7 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "cases": 1280,
+  "max_absolute_error": 0,
+  "scope": "真实43DDF0/43DE50/43DF20/43DF70/43DFB0/43DFF0/43E080/430DC0，HUD/声音/通知为记录边界；正常配额范围逐项对照。额外Lua回归验证修复的封顶哨兵越表门，不声称该修复与原作越界内存行为相同。",
+  "code_sha256": "52f356b7e180fbb2b8a2edb4419ade139123972a34b61f2e07ebbd0f8e4a4cbd"
+}

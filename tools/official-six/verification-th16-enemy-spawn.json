@@ -1,0 +1,23 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "commands": 144,
+  "opcodes": [
+    300,
+    301,
+    304,
+    305,
+    309,
+    310,
+    311,
+    312,
+    321
+  ],
+  "max_absolute_error": 0,
+  "scope": "完整41DCB0/423050及真实参数读取、全局/RNG与Boss查询；仅41AA70分配器为外部边界。九种创建、F门、数量上限、绝对/相对与父镜像顺序、完整变量继承和父ID；不含新敌机首帧与整游戏。",
+  "code_sha256": {
+    "object_commands.lua": "82229c0475ba258f82e30b576216baae6953f20b7e3d4a651bd85dacc5c5883d",
+    "enemy_commands.lua": "7c6de5fb25a8a92d83583fd1e4493edf0f32fca5ddf8c21305049f8dc966c163",
+    "random.lua": "df2a441c6b198f93aae0e314994cc123b6e9aa1cc329ebcd2f330748400f1fb1"
+  }
+}

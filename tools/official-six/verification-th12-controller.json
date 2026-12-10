@@ -1,0 +1,12 @@
+{
+  "exe_sha256": "d8d644d2e64957a3031b1a1399d0502e1ddaa5252d2c4e492770ad6717827628",
+  "cases": 48,
+  "frames": 6348,
+  "max_absolute_error": 5.000000555810402e-07,
+  "runtime_sha256": {
+    "mod/GAME/original/12/controller.lua": "c3f1db92842a2244745cdc25d951c3039ee155ef79e75d2cc7e00de24cce6f13",
+    "mod/GAME/original/12/player.lua": "ca9b0a04817e05217384b2c491a0df475706e70d2d7993cc43a9d9ad533c7f22",
+    "mod/GAME/original/12/player_areas.lua": "54c8cff120abfc3eee937e27bc32db70dbac562800886d40232864376610fed1"
+  },
+  "scope": "原436BA0完整控制器、438370中弹、4381E0死亡、复活和伤害区；六机体四倍率、残机耗尽/复活；渲染、空弹幕清除、掉落分配、UI及动画服务为边界，不含Bomb和整游戏验收"
+}

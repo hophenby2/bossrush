@@ -1,0 +1,12 @@
+{
+  "upstream_commit": "8468c6ff9d80b2d4b9afe419c05900f412f10c93",
+  "cases": 2501,
+  "scope": "CPU计分全字段、字节AAA、原作逐位加残及有序HUD/音效事件；含1000帧连续分数清算。非原生游戏。",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th04/port64/score.cpp": "4a5958ce6fb276c42afca5afce7a592895034e38f756e6a0421ea15332d3deb1",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/score_contracts.cpp": "5c6b3a9d0c0ca966d8330ab4d842e37206fbfd24618e7d59ace7874c9ec4c62b",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_score.lua": "70e88ca5db64f9c7a7098c396b70e73a14985674b5b93669ab33f5ac0f36bd37",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_score.lua": "77403dc0ff917356e39b9ff0352c2f253eef5d3bbcc27586e8ac7e492fd057f2",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_score.py": "e306d4e0d4f629555da2cc08113dfb2e861afd308e1b8df49bf71b29e5c75a15"
+  }
+}

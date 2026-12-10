@@ -1,0 +1,14 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 1296,
+  "max_absolute_error": 0,
+  "scope": "完整433510/435610/437CF0；缩边/门限、三倍率时钟、逐三帧擦弹、曲线单次擦弹、404220投影及命中取消参数。玩家矩形接触返回序列、do_graze和矩形取消为显式边界。曲线临时mid.z未初始化且在循环内累积，查询和擦弹的该未定义字段排除比较；其余XY及直线/无限Z均比较。不含玩家判定/资源或实际命中画面。",
+  "code_sha256": {
+    "laser_line.lua": "531871dab8cf9bd1304db77bfcba5e2efdd26df58674490a42a156483f09b745",
+    "laser_infinite.lua": "611450d57f18387e59d3261516d99283fe8927922df96a9f8d44a70d9fa38c1a",
+    "laser_curve.lua": "6de0bb986016001d7fed0bd0d6ea3c0d7940bee6277a6a2e38ca9b341511e441",
+    "collision_geometry.lua": "dc929df44320500acdea718e2eae9d9c857d08b76ad873ab4757198df265310a",
+    "timer.lua": "504db32b34b67578603f0cd2797bb8bbeea08ebfec98774cee9d294d8c1c11cc"
+  }
+}

@@ -244,6 +244,7 @@ local function start()
             local beforeLogic = clock()
             -- 仅私有 input 诊断使用保护，防止测试轨迹被死亡/重生中断；正式运行不进入此分支。
             if diagnosticsMode and diagnosticsMode:match('input') and player and IsValid(player) then player.protect=120 end
+            if PC98NativeAudio then PC98NativeAudio.frame(clock()) end
             local quit = FrameFunc()
             local afterLogic = clock()
             if diagnosticsMode and diagnosticsMode:match('graphics') and not graphicsStarted and

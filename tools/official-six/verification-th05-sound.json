@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "frames": 32768,
+  "trace_sha256": "f3600743417191dd2b3034f9ec8464ec2f03936604c7257a0d295b6d1180f2fa",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_sound.py": "496429936aa46fd0999e00f4662f9c618a3f6b0561b8eae3604531314c9a5620",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_sound.lua": "463d4a5adca552e48e79ea8368ef425931befcdec478827786473abeabf960e4",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/audio.lua": "48257f5e42d92a3efc45e8c88bc78a6966247782fbe4c755fd041168fe37433e",
+    "/Users/happyelements/origin/touhou-sources/th05/src/shared/sound/se_play_body.inl": "13e2b983482b89be07210b093532d69b6cca08aa3cb0c730eb9a7981b9bfe2ac",
+    "/Users/happyelements/origin/touhou-sources/th05/src/shared/sound/se_update_body.inl": "2b54397192b40e6c710b77c93dbebfa9bdd713b94e35a5a72e77314e4f6dd43b",
+    "/Users/happyelements/origin/touhou-sources/th05/src/shared/sound/se_priority_data.cpp": "7ac3e5b16d07c698cc4671c1eb43d59f2b43f508d4c38b43cc3887a246968ca8"
+  },
+  "scope": "原MAIN实际执行reset/play/update，覆盖全17音效优先级、同帧四请求抢占、重复触发和释放。比较playing/frame字节和INT60 AX请求；PMD芯片合成与实际音频设备另验。"
+}

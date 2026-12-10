@@ -1,0 +1,10 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "cases": 1440,
+  "max_absolute_error": 0,
+  "scope": "完整430100/4303A0/4304A0/430620以及实际Globals计分/火力/残机，涵盖机体回收线、自动收集、满火、取整及重复计分/满价值统计；弹出文字、声音、HUD和子机重建是记录边界。不含其他物品拾取分支或整游戏。",
+  "code_sha256": {
+    "mod/GAME/original/16/item_collect.lua": "68f38cc8cb8145a879d8a3d9822a8eab8211e1618a57ca2f9eb059e7a785eebd",
+    "mod/GAME/original/16/resources.lua": "f4d0b038188b7a4e0d005a1c1242610b8f526ab8746186358bdfde3e12f6b679"
+  }
+}

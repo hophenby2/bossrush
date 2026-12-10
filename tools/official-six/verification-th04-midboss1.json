@@ -1,0 +1,23 @@
+{
+  "upstream_commit": "8468c6ff9d80b2d4b9afe419c05900f412f10c93",
+  "cases": 699,
+  "frames": 699,
+  "trace_sha256": "a6ba1d77b04fa6c3390cdcca008b803cffa3cf3cee4854b16cc8bb7423d675e1",
+  "scope": "CPU全部上游向量及其连续路径；道中Boss、弹池、随机与有序事件、滚动前景请求；非原生画面验收。",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th04/port64/midboss_contracts.cpp": "d1d796cea77d82ef33657796752e3dbd0053550d40bf3d9c753e9a214c187a51",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/midboss.cpp": "7a4c1a4cb00b31bd43ae8cd95ca63949794c076e94cea1b5ce6be50bb2916d71",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/enemy_bullets.cpp": "6f4fda69a92dd80e573decdc9832d8c9e8cd43d3bf67d534f8f621be21897830",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/bullet_geometry.cpp": "1f7cdb549ea350e3641f726fabe56640bab35f240ec0c13cb81a00f61a7c7592",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/motion.cpp": "117157376f09dfec0bb44fdf7b59e98a08d064a5a0666b3f3cf2b403304009ac",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/random_ring.cpp": "6da6fe325c4c88d8fb26e51b95976395f95844183655361c5234eb07a26816a5",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/random_lcg.cpp": "6d30928c5bde4d3d869878cd26883b4a68f964afbeb57086216f5a81a02739a4",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/verify_midboss.py": "3bedfefe5685359b1c9977be7cca4adcb5457d5bd0b7b66b5992f4b896db0639",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_midboss1.lua": "5ab6996baa8b00536de080acbe74b5c956a8cea89344555e4e14af540f54986b",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_midboss_common.lua": "49d6126f37c9be7d8b7da354325a9c860cff0ac890da19afb6058072c56f949e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_midboss1.lua": "7af60045ad84ff1982d0f87115ea8558631daa89935ebce8c387b90b9d4477c8",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_midboss_wire.lua": "97000c29ef0665d1a7f9c81846cb9f8f04e3eea89cc7d5c2b188aaf217eb9f2d",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_boss_wire.lua": "02e72368f791c84b798a6cf940c79ce5eb86e5c0d4cbbfd048e25a4afefbdd6d",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_midboss.py": "9be160a088213ab5101ec4adf6aa6bd0ccb918392bd1cc5c9bdd65c5ed4083bd"
+  }
+}

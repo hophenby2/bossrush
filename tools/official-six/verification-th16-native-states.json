@@ -1,0 +1,2354 @@
+{
+  "scope": "TH16四机体×五季节的真实自机中弹、8帧死亡Bomb窗口、掉火、复活、无敌闪烁、射击门及Metal绘制；固定敌机，Bomb激活/物品创建/声音/HUD为显式记录边界，不含实际Bomb、释放、拾取、ECL关卡或完整游戏验收。",
+  "run": "/private/tmp/th16-states-native-20261210f",
+  "source_fingerprint": "37db106e787ed713cd96a9ca6ffdc8e815d9fe1c7f71cf95ed281d8d6b24f97c",
+  "frozen_app_verified": true,
+  "texture_count": 368,
+  "texture_fingerprint": "00caa46ebc7fdf7af8c9838ecf0e67cd8624ae90ac68503b225f032c0d502117",
+  "binary_sha256": "2eaa567c3b7b8112bd330e111d0312f16b766e7fef60c48ec75b653cc3b844e3",
+  "wall_seconds": 31.96865062508732,
+  "records": [
+    {
+      "bombs_used": 2,
+      "score": 2072,
+      "final_lives": 2,
+      "resource_updates": 4,
+      "sprite_submissions": 7352,
+      "emitted_before": 0,
+      "emitted": 383,
+      "max_bullets": 128,
+      "final_power": 350,
+      "remaining_animations": 0,
+      "remaining": 0,
+      "items": 7,
+      "draws": 114,
+      "primitive_submissions": 104,
+      "misses": 1,
+      "hits": 334,
+      "shooters": {
+        "67072": true,
+        "67073": true,
+        "67074": true,
+        "67075": true,
+        "2306": true,
+        "2307": true,
+        "2308": true,
+        "67076": true,
+        "67077": true,
+        "2305": true,
+        "1794": true,
+        "1795": true,
+        "66304": true,
+        "66305": true,
+        "2304": true,
+        "1024": true,
+        "1025": true,
+        "1792": true,
+        "1793": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "2309": true,
+        "66306": true
+      },
+      "hit_callbacks": {
+        "0": 334
+      },
+      "screenshot": "snapshot/th16-state-00.png",
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "state_images": [
+        {
+          "state": 1,
+          "frame": 112,
+          "path": "snapshot/th16-state-00-112.png"
+        },
+        {
+          "state": 1,
+          "frame": 168,
+          "path": "snapshot/th16-state-00-168.png"
+        }
+      ],
+      "kind": 0,
+      "damage": 4042,
+      "character": 0,
+      "ticks": 460,
+      "season": 0,
+      "shots_created": 383
+    },
+    {
+      "bombs_used": 0,
+      "score": 997,
+      "final_lives": 2,
+      "resource_updates": 4,
+      "sprite_submissions": 3691,
+      "emitted_before": 0,
+      "emitted": 209,
+      "max_bullets": 88,
+      "final_power": 350,
+      "remaining_animations": 0,
+      "remaining": 0,
+      "items": 7,
+      "draws": 115,
+      "primitive_submissions": 104,
+      "misses": 1,
+      "hits": 100,
+      "shooters": {
+        "67072": true,
+        "67073": true,
+        "67074": true,
+        "67075": true,
+        "772": true,
+        "768": true,
+        "769": true,
+        "2306": true,
+        "2307": true,
+        "2308": true,
+        "2309": true,
+        "67077": true,
+        "2305": true,
+        "67078": true,
+        "67079": true,
+        "67080": true,
+        "67081": true,
+        "67082": true,
+        "67083": true,
+        "770": true,
+        "771": true,
+        "2304": true,
+        "1794": true,
+        "66307": true,
+        "66308": true,
+        "66309": true,
+        "66304": true,
+        "66305": true,
+        "1795": true,
+        "1024": true,
+        "1025": true,
+        "1792": true,
+        "1793": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "67076": true,
+        "66306": true
+      },
+      "hit_callbacks": {
+        "0": 100
+      },
+      "screenshot": "snapshot/th16-state-01.png",
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "state_images": [
+        {
+          "state": 2,
+          "frame": 112,
+          "path": "snapshot/th16-state-01-112.png"
+        },
+        {
+          "state": 0,
+          "frame": 168,
+          "path": "snapshot/th16-state-01-168.png"
+        }
+      ],
+      "kind": 1,
+      "damage": 2274,
+      "character": 0,
+      "ticks": 460,
+      "season": 1,
+      "shots_created": 209
+    },
+    {
+      "bombs_used": 2,
+      "score": 2055,
+      "final_lives": 2,
+      "resource_updates": 4,
+      "sprite_submissions": 6504,
+      "emitted_before": 0,
+      "emitted": 418,
+      "max_bullets": 109,
+      "final_power": 350,
+      "remaining_animations": 0,
+      "remaining": 0,
+      "items": 7,
+      "draws": 115,
+      "primitive_submissions": 104,
+      "misses": 1,
+      "hits": 287,
+      "shooters": {
+        "67072": true,
+        "67073": true,
+        "67074": true,
+        "67075": true,
+        "2306": true,
+        "2307": true,
+        "2308": true,
+        "67076": true,
+        "67077": true,
+        "2305": true,
+        "66307": true,
+        "1794": true,
+        "1795": true,
+        "66304": true,
+        "66305": true,
+        "2304": true,
+        "1024": true,
+        "1025": true,
+        "1792": true,
+        "1793": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "2309": true,
+        "66306": true
+      },
+      "hit_callbacks": {
+        "0": 287
+      },
+      "screenshot": "snapshot/th16-state-02.png",
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "state_images": [
+        {
+          "state": 1,
+          "frame": 112,
+          "path": "snapshot/th16-state-02-112.png"
+        },
+        {
+          "state": 1,
+          "frame": 168,
+          "path": "snapshot/th16-state-02-168.png"
+        }
+      ],
+      "kind": 2,
+      "damage": 4368,
+      "character": 0,
+      "ticks": 460,
+      "season": 2,
+      "shots_created": 418
+    },
+    {
+      "bombs_used": 0,
+      "score": 953,
+      "final_lives": 2,
+      "resource_updates": 4,
+      "sprite_submissions": 3174,
+      "emitted_before": 0,
+      "emitted": 141,
+      "max_bullets": 57,
+      "final_power": 350,
+      "remaining_animations": 0,
+      "remaining": 0,
+      "items": 7,
+      "draws": 115,
+      "primitive_submissions": 104,
+      "misses": 1,
+      "hits": 106,
+      "shooters": {
+        "67072": true,
+        "771": true,
+        "772": true,
+        "768": true,
+        "769": true,
+        "2306": true,
+        "2307": true,
+        "2308": true,
+        "2309": true,
+        "2304": true,
+        "2305": true,
+        "1794": true,
+        "1795": true,
+        "66304": true,
+        "1024": true,
+        "1025": true,
+        "1792": true,
+        "1793": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "770": true
+      },
+      "hit_callbacks": {
+        "2": 14,
+        "0": 92
+      },
+      "screenshot": "snapshot/th16-state-03.png",
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "state_images": [
+        {
+          "state": 2,
+          "frame": 112,
+          "path": "snapshot/th16-state-03-112.png"
+        },
+        {
+          "state": 0,
+          "frame": 168,
+          "path": "snapshot/th16-state-03-168.png"
+        }
+      ],
+      "kind": 3,
+      "damage": 2199,
+      "character": 0,
+      "ticks": 460,
+      "season": 3,
+      "shots_created": 141
+    },
+    {
+      "bombs_used": 2,
+      "score": 1917,
+      "final_lives": 2,
+      "resource_updates": 4,
+      "sprite_submissions": 5387,
+      "emitted_before": 0,
+      "emitted": 634,
+      "max_bullets": 106,
+      "final_power": 350,
+      "remaining_animations": 0,
+      "remaining": 0,
+      "items": 7,
+      "draws": 115,
+      "primitive_submissions": 104,
+      "misses": 1,
+      "hits": 229,
+      "shooters": {
+        "67072": true,
+        "67073": true,
+        "67074": true,
+        "67075": true,
+        "2306": true,
+        "2307": true,
+        "2308": true,
+        "67076": true,
+        "67077": true,
+        "2305": true,
+        "1794": true,
+        "1795": true,
+        "66304": true,
+        "66305": true,
+        "2304": true,
+        "1024": true,
+        "1025": true,
+        "1792": true,
+        "1793": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "2309": true,
+        "66306": true
+      },
+      "hit_callbacks": {
+        "0": 229
+      },
+      "screenshot": "snapshot/th16-state-04.png",
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "state_images": [
+        {
+          "state": 1,
+          "frame": 112,
+          "path": "snapshot/th16-state-04-112.png"
+        },
+        {
+          "state": 1,
+          "frame": 168,
+          "path": "snapshot/th16-state-04-168.png"
+        }
+      ],
+      "kind": 4,
+      "damage": 3672,
+      "character": 0,
+      "ticks": 460,
+      "season": 4,
+      "shots_created": 634
+    },
+    {
+      "bombs_used": 0,
+      "screenshot": "snapshot/th16-state-05.png",
+      "final_lives": 2,
+      "resource_updates": 4,
+      "sprite_submissions": 4744,
+      "emitted_before": 0,
+      "emitted": 255,
+      "max_bullets": 117,
+      "final_power": 350,
+      "remaining_animations": 0,
+      "remaining": 0,
+      "items": 7,
+      "draws": 115,
+      "primitive_submissions": 104,
+      "misses": 1,
+      "hits": 122,
+      "shooters": {
+        "67072": true,
+        "67073": true,
+        "67074": true,
+        "67075": true,
+        "772": true,
+        "768": true,
+        "769": true,
+        "2306": true,
+        "2307": true,
+        "2308": true,
+        "67076": true,
+        "67077": true,
+        "2305": true,
+        "1030": true,
+        "1031": true,
+        "1032": true,
+        "1033": true,
+        "1034": true,
+        "1035": true,
+        "1036": true,
+        "1037": true,
+        "1797": true,
+        "1798": true,
+        "1796": true,
+        "1799": true,
+        "777": true,
+        "776": true,
+        "775": true,
+        "2310": true,
+        "2311": true,
+        "2312": true,
+        "2313": true,
+        "2314": true,
+        "2316": true,
+        "2317": true,
+        "774": true,
+        "773": true,
+        "771": true,
+        "770": true,
+        "2304": true,
+        "1794": true,
+        "1795": true,
+        "66304": true,
+        "66305": true,
+        "2315": true,
+        "1024": true,
+        "1025": true,
+        "1792": true,
+        "1793": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "2309": true,
+        "66306": true
+      },
+      "hit_callbacks": {
+        "0": 122
+      },
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "score": 1091,
+      "state_images": [
+        {
+          "state": 2,
+          "frame": 112,
+          "path": "snapshot/th16-state-05-112.png"
+        },
+        {
+          "state": 0,
+          "frame": 168,
+          "path": "snapshot/th16-state-05-168.png"
+        }
+      ],
+      "kind": 5,
+      "damage": 2295,
+      "character": 1,
+      "ticks": 460,
+      "season": 0,
+      "shots_created": 255
+    },
+    {
+      "bombs_used": 2,
+      "screenshot": "snapshot/th16-state-06.png",
+      "final_lives": 2,
+      "resource_updates": 4,
+      "sprite_submissions": 6829,
+      "emitted_before": 0,
+      "emitted": 552,
+      "max_bullets": 114,
+      "final_power": 350,
+      "remaining_animations": 0,
+      "remaining": 0,
+      "items": 7,
+      "draws": 115,
+      "primitive_submissions": 104,
+      "misses": 1,
+      "hits": 159,
+      "shooters": {
+        "67072": true,
+        "67073": true,
+        "67074": true,
+        "67075": true,
+        "2306": true,
+        "2307": true,
+        "2308": true,
+        "67076": true,
+        "67077": true,
+        "2305": true,
+        "1030": true,
+        "1031": true,
+        "1032": true,
+        "1033": true,
+        "1034": true,
+        "1035": true,
+        "1036": true,
+        "1037": true,
+        "2304": true,
+        "1797": true,
+        "67078": true,
+        "67079": true,
+        "67080": true,
+        "67081": true,
+        "67082": true,
+        "67083": true,
+        "2315": true,
+        "2310": true,
+        "2311": true,
+        "2312": true,
+        "2313": true,
+        "2314": true,
+        "2316": true,
+        "2317": true,
+        "2309": true,
+        "1799": true,
+        "1796": true,
+        "1798": true,
+        "66307": true,
+        "66308": true,
+        "66309": true,
+        "66304": true,
+        "66305": true,
+        "1795": true,
+        "1024": true,
+        "1025": true,
+        "1792": true,
+        "1793": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "1794": true,
+        "66306": true
+      },
+      "hit_callbacks": {
+        "0": 159
+      },
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "score": 1434,
+      "state_images": [
+        {
+          "state": 1,
+          "frame": 112,
+          "path": "snapshot/th16-state-06-112.png"
+        },
+        {
+          "state": 1,
+          "frame": 168,
+          "path": "snapshot/th16-state-06-168.png"
+        }
+      ],
+      "kind": 6,
+      "damage": 3381,
+      "character": 1,
+      "ticks": 460,
+      "season": 1,
+      "shots_created": 552
+    },
+    {
+      "bombs_used": 0,
+      "screenshot": "snapshot/th16-state-07.png",
+      "final_lives": 2,
+      "resource_updates": 4,
+      "sprite_submissions": 4305,
+      "emitted_before": 0,
+      "emitted": 278,
+      "max_bullets": 113,
+      "final_power": 350,
+      "remaining_animations": 0,
+      "remaining": 0,
+      "items": 7,
+      "draws": 115,
+      "primitive_submissions": 104,
+      "misses": 1,
+      "hits": 103,
+      "shooters": {
+        "67072": true,
+        "67073": true,
+        "67074": true,
+        "67075": true,
+        "772": true,
+        "768": true,
+        "769": true,
+        "2306": true,
+        "2307": true,
+        "2308": true,
+        "67076": true,
+        "67077": true,
+        "2305": true,
+        "1030": true,
+        "1031": true,
+        "1032": true,
+        "1033": true,
+        "1034": true,
+        "1035": true,
+        "1036": true,
+        "1037": true,
+        "1797": true,
+        "1798": true,
+        "1796": true,
+        "1799": true,
+        "777": true,
+        "776": true,
+        "775": true,
+        "774": true,
+        "2310": true,
+        "2311": true,
+        "2312": true,
+        "2313": true,
+        "2314": true,
+        "2316": true,
+        "2317": true,
+        "773": true,
+        "771": true,
+        "770": true,
+        "2304": true,
+        "66307": true,
+        "1794": true,
+        "1795": true,
+        "66304": true,
+        "66305": true,
+        "2315": true,
+        "1024": true,
+        "1025": true,
+        "1792": true,
+        "1793": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "2309": true,
+        "66306": true
+      },
+      "hit_callbacks": {
+        "0": 103
+      },
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "score": 952,
+      "state_images": [
+        {
+          "state": 2,
+          "frame": 112,
+          "path": "snapshot/th16-state-07-112.png"
+        },
+        {
+          "state": 0,
+          "frame": 168,
+          "path": "snapshot/th16-state-07-168.png"
+        }
+      ],
+      "kind": 7,
+      "damage": 2512,
+      "character": 1,
+      "ticks": 460,
+      "season": 2,
+      "shots_created": 278
+    },
+    {
+      "bombs_used": 2,
+      "screenshot": "snapshot/th16-state-08.png",
+      "final_lives": 2,
+      "resource_updates": 4,
+      "sprite_submissions": 6020,
+      "emitted_before": 0,
+      "emitted": 412,
+      "max_bullets": 87,
+      "final_power": 350,
+      "remaining_animations": 0,
+      "remaining": 0,
+      "items": 7,
+      "draws": 115,
+      "primitive_submissions": 104,
+      "misses": 1,
+      "hits": 256,
+      "shooters": {
+        "67072": true,
+        "2306": true,
+        "2307": true,
+        "2308": true,
+        "2309": true,
+        "2304": true,
+        "2305": true,
+        "1030": true,
+        "1031": true,
+        "1032": true,
+        "1033": true,
+        "1034": true,
+        "1035": true,
+        "1036": true,
+        "1037": true,
+        "1797": true,
+        "1798": true,
+        "1796": true,
+        "1799": true,
+        "2310": true,
+        "2311": true,
+        "2312": true,
+        "2313": true,
+        "2314": true,
+        "2316": true,
+        "2317": true,
+        "1794": true,
+        "1795": true,
+        "66304": true,
+        "1024": true,
+        "1025": true,
+        "1792": true,
+        "1793": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "2315": true
+      },
+      "hit_callbacks": {
+        "2": 112,
+        "0": 144
+      },
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "score": 1515,
+      "state_images": [
+        {
+          "state": 1,
+          "frame": 112,
+          "path": "snapshot/th16-state-08-112.png"
+        },
+        {
+          "state": 1,
+          "frame": 168,
+          "path": "snapshot/th16-state-08-168.png"
+        }
+      ],
+      "kind": 8,
+      "damage": 3576,
+      "character": 1,
+      "ticks": 460,
+      "season": 3,
+      "shots_created": 412
+    },
+    {
+      "bombs_used": 0,
+      "screenshot": "snapshot/th16-state-09.png",
+      "final_lives": 2,
+      "resource_updates": 4,
+      "sprite_submissions": 3647,
+      "emitted_before": 0,
+      "emitted": 380,
+      "max_bullets": 109,
+      "final_power": 350,
+      "remaining_animations": 0,
+      "remaining": 0,
+      "items": 7,
+      "draws": 115,
+      "primitive_submissions": 104,
+      "misses": 1,
+      "hits": 70,
+      "shooters": {
+        "67072": true,
+        "67073": true,
+        "67074": true,
+        "67075": true,
+        "772": true,
+        "768": true,
+        "769": true,
+        "2306": true,
+        "2307": true,
+        "2308": true,
+        "67076": true,
+        "67077": true,
+        "2305": true,
+        "1030": true,
+        "1031": true,
+        "1032": true,
+        "1033": true,
+        "1034": true,
+        "1035": true,
+        "1036": true,
+        "1037": true,
+        "1797": true,
+        "1798": true,
+        "1796": true,
+        "1799": true,
+        "777": true,
+        "776": true,
+        "775": true,
+        "2310": true,
+        "2311": true,
+        "2312": true,
+        "2313": true,
+        "2314": true,
+        "2316": true,
+        "2317": true,
+        "774": true,
+        "773": true,
+        "771": true,
+        "770": true,
+        "2304": true,
+        "1794": true,
+        "1795": true,
+        "66304": true,
+        "66305": true,
+        "2315": true,
+        "1024": true,
+        "1025": true,
+        "1792": true,
+        "1793": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "2309": true,
+        "66306": true
+      },
+      "hit_callbacks": {
+        "0": 70
+      },
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "score": 796,
+      "state_images": [
+        {
+          "state": 2,
+          "frame": 112,
+          "path": "snapshot/th16-state-09-112.png"
+        },
+        {
+          "state": 0,
+          "frame": 168,
+          "path": "snapshot/th16-state-09-168.png"
+        }
+      ],
+      "kind": 9,
+      "damage": 2120,
+      "character": 1,
+      "ticks": 460,
+      "season": 4,
+      "shots_created": 380
+    },
+    {
+      "bombs_used": 2,
+      "score": 1279,
+      "final_lives": 2,
+      "resource_updates": 4,
+      "sprite_submissions": 6282,
+      "emitted_before": 0,
+      "emitted": 388,
+      "max_bullets": 107,
+      "final_power": 350,
+      "remaining_animations": 0,
+      "remaining": 0,
+      "items": 7,
+      "draws": 115,
+      "primitive_submissions": 104,
+      "misses": 1,
+      "hits": 152,
+      "shooters": {
+        "67072": true,
+        "67073": true,
+        "67074": true,
+        "67075": true,
+        "2306": true,
+        "67076": true,
+        "67077": true,
+        "2305": true,
+        "1794": true,
+        "66304": true,
+        "1030": true,
+        "2304": true,
+        "1024": true,
+        "1025": true,
+        "1792": true,
+        "1793": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "66305": true,
+        "66306": true
+      },
+      "hit_callbacks": {
+        "0": 152
+      },
+      "screenshot": "snapshot/th16-state-10.png",
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "state_images": [
+        {
+          "state": 1,
+          "frame": 112,
+          "path": "snapshot/th16-state-10-112.png"
+        },
+        {
+          "state": 1,
+          "frame": 168,
+          "path": "snapshot/th16-state-10-168.png"
+        }
+      ],
+      "kind": 10,
+      "damage": 1911,
+      "character": 2,
+      "ticks": 460,
+      "season": 0,
+      "shots_created": 388
+    },
+    {
+      "bombs_used": 0,
+      "score": 575,
+      "final_lives": 2,
+      "resource_updates": 4,
+      "sprite_submissions": 3151,
+      "emitted_before": 0,
+      "emitted": 196,
+      "max_bullets": 61,
+      "final_power": 350,
+      "remaining_animations": 0,
+      "remaining": 0,
+      "items": 7,
+      "draws": 115,
+      "primitive_submissions": 104,
+      "misses": 1,
+      "hits": 39,
+      "shooters": {
+        "67072": true,
+        "67073": true,
+        "67074": true,
+        "67075": true,
+        "772": true,
+        "768": true,
+        "769": true,
+        "2306": true,
+        "67076": true,
+        "2304": true,
+        "2305": true,
+        "1030": true,
+        "67078": true,
+        "67079": true,
+        "67080": true,
+        "67081": true,
+        "67082": true,
+        "67083": true,
+        "770": true,
+        "773": true,
+        "771": true,
+        "66307": true,
+        "66308": true,
+        "66309": true,
+        "66304": true,
+        "66305": true,
+        "1794": true,
+        "1024": true,
+        "1025": true,
+        "1792": true,
+        "1793": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "67077": true,
+        "66306": true
+      },
+      "hit_callbacks": {
+        "5": 16,
+        "0": 23
+      },
+      "screenshot": "snapshot/th16-state-11.png",
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "state_images": [
+        {
+          "state": 2,
+          "frame": 112,
+          "path": "snapshot/th16-state-11-112.png"
+        },
+        {
+          "state": 0,
+          "frame": 168,
+          "path": "snapshot/th16-state-11-168.png"
+        }
+      ],
+      "kind": 11,
+      "damage": 1581,
+      "character": 2,
+      "ticks": 460,
+      "season": 1,
+      "shots_created": 196
+    },
+    {
+      "bombs_used": 2,
+      "score": 1110,
+      "final_lives": 2,
+      "resource_updates": 4,
+      "sprite_submissions": 5346,
+      "emitted_before": 0,
+      "emitted": 423,
+      "max_bullets": 86,
+      "final_power": 350,
+      "remaining_animations": 0,
+      "remaining": 0,
+      "items": 7,
+      "draws": 115,
+      "primitive_submissions": 104,
+      "misses": 1,
+      "hits": 102,
+      "shooters": {
+        "67072": true,
+        "67073": true,
+        "67074": true,
+        "67075": true,
+        "2306": true,
+        "67076": true,
+        "67077": true,
+        "2305": true,
+        "66307": true,
+        "1794": true,
+        "66304": true,
+        "1030": true,
+        "2304": true,
+        "1024": true,
+        "1025": true,
+        "1792": true,
+        "1793": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "66305": true,
+        "66306": true
+      },
+      "hit_callbacks": {
+        "0": 102
+      },
+      "screenshot": "snapshot/th16-state-12.png",
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "state_images": [
+        {
+          "state": 1,
+          "frame": 112,
+          "path": "snapshot/th16-state-12-112.png"
+        },
+        {
+          "state": 1,
+          "frame": 168,
+          "path": "snapshot/th16-state-12-168.png"
+        }
+      ],
+      "kind": 12,
+      "damage": 2176,
+      "character": 2,
+      "ticks": 460,
+      "season": 2,
+      "shots_created": 423
+    },
+    {
+      "bombs_used": 0,
+      "score": 496,
+      "final_lives": 2,
+      "resource_updates": 4,
+      "sprite_submissions": 2660,
+      "emitted_before": 0,
+      "emitted": 128,
+      "max_bullets": 37,
+      "final_power": 350,
+      "remaining_animations": 0,
+      "remaining": 0,
+      "items": 7,
+      "draws": 115,
+      "primitive_submissions": 104,
+      "misses": 1,
+      "hits": 31,
+      "shooters": {
+        "67072": true,
+        "771": true,
+        "772": true,
+        "768": true,
+        "769": true,
+        "770": true,
+        "2304": true,
+        "2305": true,
+        "1794": true,
+        "66304": true,
+        "1030": true,
+        "1024": true,
+        "1025": true,
+        "1792": true,
+        "1793": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "773": true,
+        "2306": true
+      },
+      "hit_callbacks": {
+        "5": 16,
+        "0": 15
+      },
+      "screenshot": "snapshot/th16-state-13.png",
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "state_images": [
+        {
+          "state": 2,
+          "frame": 112,
+          "path": "snapshot/th16-state-13-112.png"
+        },
+        {
+          "state": 0,
+          "frame": 168,
+          "path": "snapshot/th16-state-13-168.png"
+        }
+      ],
+      "kind": 13,
+      "damage": 1461,
+      "character": 2,
+      "ticks": 460,
+      "season": 3,
+      "shots_created": 128
+    },
+    {
+      "bombs_used": 2,
+      "score": 823,
+      "final_lives": 2,
+      "resource_updates": 4,
+      "sprite_submissions": 4198,
+      "emitted_before": 0,
+      "emitted": 639,
+      "max_bullets": 82,
+      "final_power": 350,
+      "remaining_animations": 0,
+      "remaining": 0,
+      "items": 7,
+      "draws": 115,
+      "primitive_submissions": 104,
+      "misses": 1,
+      "hits": 51,
+      "shooters": {
+        "67072": true,
+        "67073": true,
+        "67074": true,
+        "67075": true,
+        "2306": true,
+        "67076": true,
+        "67077": true,
+        "2305": true,
+        "1794": true,
+        "66304": true,
+        "1030": true,
+        "2304": true,
+        "1024": true,
+        "1025": true,
+        "1792": true,
+        "1793": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "66305": true,
+        "66306": true
+      },
+      "hit_callbacks": {
+        "0": 51
+      },
+      "screenshot": "snapshot/th16-state-14.png",
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "state_images": [
+        {
+          "state": 1,
+          "frame": 112,
+          "path": "snapshot/th16-state-14-112.png"
+        },
+        {
+          "state": 1,
+          "frame": 168,
+          "path": "snapshot/th16-state-14-168.png"
+        }
+      ],
+      "kind": 14,
+      "damage": 1564,
+      "character": 2,
+      "ticks": 460,
+      "season": 4,
+      "shots_created": 639
+    },
+    {
+      "bombs_used": 0,
+      "score": 842,
+      "final_lives": 2,
+      "resource_updates": 4,
+      "sprite_submissions": 3624,
+      "emitted_before": 0,
+      "emitted": 138,
+      "max_bullets": 54,
+      "final_power": 350,
+      "remaining_animations": 0,
+      "remaining": 0,
+      "items": 7,
+      "draws": 115,
+      "primitive_submissions": 104,
+      "misses": 1,
+      "hits": 101,
+      "shooters": {
+        "67072": true,
+        "67073": true,
+        "67074": true,
+        "67075": true,
+        "772": true,
+        "768": true,
+        "769": true,
+        "2306": true,
+        "2307": true,
+        "2308": true,
+        "67076": true,
+        "67077": true,
+        "2305": true,
+        "771": true,
+        "770": true,
+        "1794": true,
+        "1795": true,
+        "66304": true,
+        "66305": true,
+        "2309": true,
+        "1024": true,
+        "1025": true,
+        "1792": true,
+        "1793": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "2304": true,
+        "66306": true
+      },
+      "hit_callbacks": {
+        "0": 69,
+        "2": 32
+      },
+      "screenshot": "snapshot/th16-state-15.png",
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "state_images": [
+        {
+          "state": 2,
+          "frame": 112,
+          "path": "snapshot/th16-state-15-112.png"
+        },
+        {
+          "state": 0,
+          "frame": 168,
+          "path": "snapshot/th16-state-15-168.png"
+        }
+      ],
+      "kind": 15,
+      "damage": 1639,
+      "character": 3,
+      "ticks": 460,
+      "season": 0,
+      "shots_created": 138
+    },
+    {
+      "bombs_used": 2,
+      "score": 1315,
+      "final_lives": 2,
+      "resource_updates": 4,
+      "sprite_submissions": 4761,
+      "emitted_before": 0,
+      "emitted": 288,
+      "max_bullets": 54,
+      "final_power": 350,
+      "remaining_animations": 0,
+      "remaining": 0,
+      "items": 7,
+      "draws": 115,
+      "primitive_submissions": 104,
+      "misses": 1,
+      "hits": 284,
+      "shooters": {
+        "67072": true,
+        "67073": true,
+        "67074": true,
+        "67075": true,
+        "2306": true,
+        "2307": true,
+        "2308": true,
+        "2309": true,
+        "2304": true,
+        "2305": true,
+        "67078": true,
+        "67079": true,
+        "67080": true,
+        "67081": true,
+        "67082": true,
+        "67083": true,
+        "67077": true,
+        "1794": true,
+        "66307": true,
+        "66308": true,
+        "66309": true,
+        "66304": true,
+        "66305": true,
+        "1795": true,
+        "1024": true,
+        "1025": true,
+        "1792": true,
+        "1793": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "67076": true,
+        "66306": true
+      },
+      "hit_callbacks": {
+        "2": 226,
+        "0": 58
+      },
+      "screenshot": "snapshot/th16-state-16.png",
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "state_images": [
+        {
+          "state": 1,
+          "frame": 112,
+          "path": "snapshot/th16-state-16-112.png"
+        },
+        {
+          "state": 1,
+          "frame": 168,
+          "path": "snapshot/th16-state-16-168.png"
+        }
+      ],
+      "kind": 16,
+      "damage": 2588,
+      "character": 3,
+      "ticks": 460,
+      "season": 1,
+      "shots_created": 288
+    },
+    {
+      "bombs_used": 0,
+      "score": 642,
+      "final_lives": 2,
+      "resource_updates": 4,
+      "sprite_submissions": 3136,
+      "emitted_before": 0,
+      "emitted": 161,
+      "max_bullets": 50,
+      "final_power": 350,
+      "remaining_animations": 0,
+      "remaining": 0,
+      "items": 7,
+      "draws": 115,
+      "primitive_submissions": 104,
+      "misses": 1,
+      "hits": 75,
+      "shooters": {
+        "67072": true,
+        "67073": true,
+        "67074": true,
+        "67075": true,
+        "772": true,
+        "768": true,
+        "769": true,
+        "771": true,
+        "2306": true,
+        "2307": true,
+        "2308": true,
+        "67076": true,
+        "67077": true,
+        "2305": true,
+        "770": true,
+        "66307": true,
+        "1794": true,
+        "1795": true,
+        "66304": true,
+        "66305": true,
+        "2309": true,
+        "1024": true,
+        "1025": true,
+        "1792": true,
+        "1793": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "2304": true,
+        "66306": true
+      },
+      "hit_callbacks": {
+        "0": 43,
+        "2": 32
+      },
+      "screenshot": "snapshot/th16-state-17.png",
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "state_images": [
+        {
+          "state": 2,
+          "frame": 112,
+          "path": "snapshot/th16-state-17-112.png"
+        },
+        {
+          "state": 0,
+          "frame": 168,
+          "path": "snapshot/th16-state-17-168.png"
+        }
+      ],
+      "kind": 17,
+      "damage": 1744,
+      "character": 3,
+      "ticks": 460,
+      "season": 2,
+      "shots_created": 161
+    },
+    {
+      "bombs_used": 2,
+      "score": 1204,
+      "final_lives": 2,
+      "resource_updates": 4,
+      "sprite_submissions": 3746,
+      "emitted_before": 0,
+      "emitted": 148,
+      "max_bullets": 24,
+      "final_power": 350,
+      "remaining_animations": 0,
+      "remaining": 0,
+      "items": 7,
+      "draws": 115,
+      "primitive_submissions": 104,
+      "misses": 1,
+      "hits": 269,
+      "shooters": {
+        "67072": true,
+        "2306": true,
+        "2307": true,
+        "2308": true,
+        "2309": true,
+        "2304": true,
+        "2305": true,
+        "1794": true,
+        "1795": true,
+        "66304": true,
+        "1024": true,
+        "1025": true,
+        "1792": true,
+        "1793": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true
+      },
+      "hit_callbacks": {
+        "0": 43,
+        "2": 226
+      },
+      "screenshot": "snapshot/th16-state-18.png",
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "state_images": [
+        {
+          "state": 1,
+          "frame": 112,
+          "path": "snapshot/th16-state-18-112.png"
+        },
+        {
+          "state": 1,
+          "frame": 168,
+          "path": "snapshot/th16-state-18-168.png"
+        }
+      ],
+      "kind": 18,
+      "damage": 2363,
+      "character": 3,
+      "ticks": 460,
+      "season": 3,
+      "shots_created": 148
+    },
+    {
+      "bombs_used": 0,
+      "score": 530,
+      "final_lives": 2,
+      "resource_updates": 4,
+      "sprite_submissions": 2470,
+      "emitted_before": 0,
+      "emitted": 263,
+      "max_bullets": 49,
+      "final_power": 350,
+      "remaining_animations": 0,
+      "remaining": 0,
+      "items": 7,
+      "draws": 115,
+      "primitive_submissions": 104,
+      "misses": 1,
+      "hits": 53,
+      "shooters": {
+        "67072": true,
+        "67073": true,
+        "67074": true,
+        "67075": true,
+        "772": true,
+        "768": true,
+        "769": true,
+        "2306": true,
+        "2307": true,
+        "2308": true,
+        "67076": true,
+        "67077": true,
+        "2305": true,
+        "771": true,
+        "770": true,
+        "1794": true,
+        "1795": true,
+        "66304": true,
+        "66305": true,
+        "2309": true,
+        "1024": true,
+        "1025": true,
+        "1792": true,
+        "1793": true,
+        "1026": true,
+        "1027": true,
+        "1028": true,
+        "1029": true,
+        "2304": true,
+        "66306": true
+      },
+      "hit_callbacks": {
+        "0": 21,
+        "2": 32
+      },
+      "screenshot": "snapshot/th16-state-19.png",
+      "viewport": [
+        256,
+        61.333333333333,
+        768,
+        658.66666666667
+      ],
+      "state_images": [
+        {
+          "state": 2,
+          "frame": 112,
+          "path": "snapshot/th16-state-19-112.png"
+        },
+        {
+          "state": 0,
+          "frame": 168,
+          "path": "snapshot/th16-state-19-168.png"
+        }
+      ],
+      "kind": 19,
+      "damage": 1480,
+      "character": 3,
+      "ticks": 460,
+      "season": 4,
+      "shots_created": 263
+    }
+  ],
+  "screenshots": [
+    {
+      "kind": 0,
+      "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-00.png",
+      "sha256": "9b89b457f8831efd0c64d70d308c55e427b290f567ffcd53e894659941c0d1c0",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        59,
+        0,
+        274,
+        567
+      ],
+      "state_images": [
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-00-112.png",
+          "sha256": "c9129df368441e58cf780ad092bdec6abd1abd1ca4f1cde8c560c7bfbff60de1",
+          "frame": 112,
+          "state": 1
+        },
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-00-168.png",
+          "sha256": "e845b21eb923e42998db1e11cbde46a3b99cde3a490826e8addec327b4fa7f3b",
+          "frame": 168,
+          "state": 1
+        }
+      ]
+    },
+    {
+      "kind": 1,
+      "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-01.png",
+      "sha256": "f825c07059c6e46af9938a80b5ec09a981763ffa12ae6375c55bd9a16637f4ad",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        7,
+        0,
+        498,
+        550
+      ],
+      "state_images": [
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-01-112.png",
+          "sha256": "daafe05cd40aec536515fc2b471fafc9e3823a67932b74a894ccb24ff05b5248",
+          "frame": 112,
+          "state": 2
+        },
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-01-168.png",
+          "sha256": "e9663da622e30d30decdf86da57df85152e9fb0c5c3e2e6f2435c741aebefcce",
+          "frame": 168,
+          "state": 0
+        }
+      ]
+    },
+    {
+      "kind": 2,
+      "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-02.png",
+      "sha256": "9f1918fff185174d25b1051d7e6a1ccc07522d2441406b3f49bbfc6fa3023dab",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        28,
+        0,
+        274,
+        589
+      ],
+      "state_images": [
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-02-112.png",
+          "sha256": "c7a691863b98b30b31792fb06fe914897acab676971a066e8a03d71fcef68ab4",
+          "frame": 112,
+          "state": 1
+        },
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-02-168.png",
+          "sha256": "ade6bacc02bf4d50a097cb2dd4d9a74c2b08b3c7b179e383332a6954d9986b6b",
+          "frame": 168,
+          "state": 1
+        }
+      ]
+    },
+    {
+      "kind": 3,
+      "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-03.png",
+      "sha256": "3bc462d6cff54f8a520f254cd457e90b372563cee519f34104dd97eac9f34a97",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        59,
+        0,
+        274,
+        571
+      ],
+      "state_images": [
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-03-112.png",
+          "sha256": "648cce05c238885f4b657afaa00275ce61000891086eef3abe1e9ad24591d759",
+          "frame": 112,
+          "state": 2
+        },
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-03-168.png",
+          "sha256": "54b91fea8919215b5aac863b9700e217e1188e5c38c593f0991447147c64a9cd",
+          "frame": 168,
+          "state": 0
+        }
+      ]
+    },
+    {
+      "kind": 4,
+      "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-04.png",
+      "sha256": "886b15adbedd533ff6e4c5ab1534054d04a2ccee5ecc6529de6ca13fb51d0751",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        59,
+        0,
+        274,
+        593
+      ],
+      "state_images": [
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-04-112.png",
+          "sha256": "fdb5ce1ba787d2a5e45e6fd5b90546088c23990b4cfe9a93794a9c9f4c5c6561",
+          "frame": 112,
+          "state": 1
+        },
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-04-168.png",
+          "sha256": "31e29aea791b6e5847af3ba1d36a73d790939b4182e0b599c66679636dc66335",
+          "frame": 168,
+          "state": 1
+        }
+      ]
+    },
+    {
+      "kind": 5,
+      "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-05.png",
+      "sha256": "1e5af0a91f4abfb39703333a89e08884f07950ba7f679ef35f692d6d9ec2f03c",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        4,
+        0,
+        483,
+        567
+      ],
+      "state_images": [
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-05-112.png",
+          "sha256": "731343df986aa2d0d4bf8138e765a9e3b88e3ae7a0717223d55354c3ea929a5c",
+          "frame": 112,
+          "state": 2
+        },
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-05-168.png",
+          "sha256": "8f820aaee98c3dfddbd3facf0a97c6dd0e47410086429ba3997172cb660c3c1b",
+          "frame": 168,
+          "state": 0
+        }
+      ]
+    },
+    {
+      "kind": 6,
+      "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-06.png",
+      "sha256": "9b4988505afadd7af0b597aff58df1577611deb2b98a9c4a9fee76db028e2d9d",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        4,
+        0,
+        508,
+        550
+      ],
+      "state_images": [
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-06-112.png",
+          "sha256": "e43ff78a6a9adbebc805af3b96d4ed76bd368c4db23c2a2a1f7d7e0e8153e1e9",
+          "frame": 112,
+          "state": 1
+        },
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-06-168.png",
+          "sha256": "4eabcba69d958d7dcbed9efe7c0d72b61313dc690e4ed2f5a8adee24692b1b95",
+          "frame": 168,
+          "state": 1
+        }
+      ]
+    },
+    {
+      "kind": 7,
+      "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-07.png",
+      "sha256": "abc8eb0cbacbba7b5f6430721da0553cff021e3a5eb9f6dce6a9ecce76f2e6e2",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        4,
+        0,
+        483,
+        590
+      ],
+      "state_images": [
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-07-112.png",
+          "sha256": "f971ddc9f875fc5a0a0cf8690a4367e982aa459deff780e69dd5372dc82d19d2",
+          "frame": 112,
+          "state": 2
+        },
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-07-168.png",
+          "sha256": "18c19aa07c50e21f3ed8220fdba579a219c337f47eceebe68e3f3a3a403f8e7e",
+          "frame": 168,
+          "state": 0
+        }
+      ]
+    },
+    {
+      "kind": 8,
+      "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-08.png",
+      "sha256": "8e0b6576b320ef443477cbd064479aa7fd1979720323646aa843a716080100c4",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        4,
+        0,
+        483,
+        571
+      ],
+      "state_images": [
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-08-112.png",
+          "sha256": "56dcb1ded176dcef17e4e303ae47c8be63e1f73ddff20eab5a7e0c16bd5914ae",
+          "frame": 112,
+          "state": 1
+        },
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-08-168.png",
+          "sha256": "512808b5d27a7061c723bf76b51a50a8cf25c08fdc0a0a45c9c753a0b57db926",
+          "frame": 168,
+          "state": 1
+        }
+      ]
+    },
+    {
+      "kind": 9,
+      "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-09.png",
+      "sha256": "2cc2eeea828e72d8d57237a29f8cb521629f08a386412495619798f414b53ab5",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        4,
+        0,
+        483,
+        593
+      ],
+      "state_images": [
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-09-112.png",
+          "sha256": "9cf39086ef11c268ee415b0fbc250f795d16680956576de4dc2a9715a2adebed",
+          "frame": 112,
+          "state": 2
+        },
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-09-168.png",
+          "sha256": "caf1f4bfffe2e4a2d55e47c32480dbb87a8272b3fb38c709169368a28f36c979",
+          "frame": 168,
+          "state": 0
+        }
+      ]
+    },
+    {
+      "kind": 10,
+      "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-10.png",
+      "sha256": "13935c8ffd76011a20b7c9f6d68baaa93f9c2fe059b1d78190116ab8a65068ac",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        1,
+        0,
+        202,
+        567
+      ],
+      "state_images": [
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-10-112.png",
+          "sha256": "b4ef23ca0811ee63d3799781771046e08ab6763d111ea5717195b61b483d6eb5",
+          "frame": 112,
+          "state": 1
+        },
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-10-168.png",
+          "sha256": "8677947048cd9207abcacf500a3c610e35d30c5dd4dd9ee6c620ba79cbf46b37",
+          "frame": 168,
+          "state": 1
+        }
+      ]
+    },
+    {
+      "kind": 11,
+      "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-11.png",
+      "sha256": "a381bc7f5764ba4edd66d4bbeec02a2c875779eeb2bbc1b9aaca961d54331a2b",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        1,
+        0,
+        475,
+        550
+      ],
+      "state_images": [
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-11-112.png",
+          "sha256": "486ef0ae1749493e112aa05c08d4a25b46782ef076e6aa98e17797db6c62d558",
+          "frame": 112,
+          "state": 2
+        },
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-11-168.png",
+          "sha256": "75e6dc4bf1360f396830e6ba2c70179959e373d848b330c34645625490453bff",
+          "frame": 168,
+          "state": 0
+        }
+      ]
+    },
+    {
+      "kind": 12,
+      "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-12.png",
+      "sha256": "d5329796767867f60da3bf69c99867cb1ab15dd8d2f4e1569be323308690a077",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        0,
+        0,
+        202,
+        590
+      ],
+      "state_images": [
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-12-112.png",
+          "sha256": "e5f80591e1c47d0dfde58453dd0856a62d6efd49d8b4510f79e104e555e7d7b5",
+          "frame": 112,
+          "state": 1
+        },
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-12-168.png",
+          "sha256": "b0d24e4f89416d33fdd9195f0b966ab6fbb8f92912ccaf26bf68c113151c9068",
+          "frame": 168,
+          "state": 1
+        }
+      ]
+    },
+    {
+      "kind": 13,
+      "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-13.png",
+      "sha256": "0f5a9c17364d1219e20c9457f1566c55f976155bdbdba9d4a056bcc138587abe",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        1,
+        0,
+        202,
+        571
+      ],
+      "state_images": [
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-13-112.png",
+          "sha256": "528bcce829792471973aab057e544f59dc10c38275c2e4e5b9f867de00743516",
+          "frame": 112,
+          "state": 2
+        },
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-13-168.png",
+          "sha256": "85bbfe7a95be30be3ffca6082ef81256303f1e66f57f7ad45d4d4cb98838b981",
+          "frame": 168,
+          "state": 0
+        }
+      ]
+    },
+    {
+      "kind": 14,
+      "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-14.png",
+      "sha256": "86b2d8a2387ff85bf3442dcc59be796ca1d59b6a5f9ab0668d1658ab7322e26d",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        1,
+        0,
+        202,
+        593
+      ],
+      "state_images": [
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-14-112.png",
+          "sha256": "d50ba2b45c1f2ef152c06c590a09e31421a6dfe3da2eb6ad558fe93c87d2bbe7",
+          "frame": 112,
+          "state": 1
+        },
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-14-168.png",
+          "sha256": "d10e5a05abcaff2479a001fdd6e7d87b632d9a33e57d3b951391fba06e4e7ad0",
+          "frame": 168,
+          "state": 1
+        }
+      ]
+    },
+    {
+      "kind": 15,
+      "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-15.png",
+      "sha256": "9b9e7d315205bad0f0e37df72719b767fcb2a93d579f31d3e9e1c4521d2198ff",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        41,
+        0,
+        188,
+        567
+      ],
+      "state_images": [
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-15-112.png",
+          "sha256": "b0f71a8f6e147b0f58134432b04808fb33f2472e30a4994412aa0bb6c3845341",
+          "frame": 112,
+          "state": 2
+        },
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-15-168.png",
+          "sha256": "7ff393de4fb4dd6662f87c7176f4cc1a59d74f9ecb61067b99e97d6a6d36ea3d",
+          "frame": 168,
+          "state": 0
+        }
+      ]
+    },
+    {
+      "kind": 16,
+      "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-16.png",
+      "sha256": "8950d5f028dc12e14e1cf009bb43315f72c7e0fd318ca259faf56a639e80f367",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        0,
+        0,
+        486,
+        550
+      ],
+      "state_images": [
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-16-112.png",
+          "sha256": "d2b5b170b17c1fd648da64df684754665a29c6b598fd43c628a8d736c0311304",
+          "frame": 112,
+          "state": 1
+        },
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-16-168.png",
+          "sha256": "649391ec5813d83f5dd3c8f491952c3af6d2f34cd73bc439207e928d0671f6ea",
+          "frame": 168,
+          "state": 1
+        }
+      ]
+    },
+    {
+      "kind": 17,
+      "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-17.png",
+      "sha256": "e2bdfa5158d34d95cf7c09396918b9b813c3abbad33dd8eb56710782923e965f",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        11,
+        0,
+        210,
+        590
+      ],
+      "state_images": [
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-17-112.png",
+          "sha256": "23aefb4446856971b77e9fc1d07924d0beae506e3f50bd674b65e710ef8548e1",
+          "frame": 112,
+          "state": 2
+        },
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-17-168.png",
+          "sha256": "985dca190168e6de70b41269f0273f87cd2bc2410e1367b1442d2da907996737",
+          "frame": 168,
+          "state": 0
+        }
+      ]
+    },
+    {
+      "kind": 18,
+      "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-18.png",
+      "sha256": "e3f039dee8a647b30dc08912f4d607288ef3123e1b11d888852a9a6f779d581b",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        44,
+        0,
+        142,
+        571
+      ],
+      "state_images": [
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-18-112.png",
+          "sha256": "5d7b82cc6128843e4338421865980a4e40aa567c44feb41fb93935af049f8940",
+          "frame": 112,
+          "state": 1
+        },
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-18-168.png",
+          "sha256": "a26f4ea0342379a1874e41f7ae41e6a13b6f09fc9f298437aac0b33b8200add5",
+          "frame": 168,
+          "state": 1
+        }
+      ]
+    },
+    {
+      "kind": 19,
+      "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-19.png",
+      "sha256": "32d86d3e0d68b253fba25db9428ac90ad5d2c727ee06ea116cff0b6879636c82",
+      "size": [
+        1280,
+        720
+      ],
+      "field_box": [
+        258,
+        63,
+        766,
+        656
+      ],
+      "foreground_box": [
+        44,
+        0,
+        142,
+        593
+      ],
+      "state_images": [
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-19-112.png",
+          "sha256": "1ae60bf8291cdbb344defe01a8a8da0f270778f16daa6e6d9323d8451f5ffecc",
+          "frame": 112,
+          "state": 2
+        },
+        {
+          "path": "/private/tmp/th16-states-native-20261210f/data/bossrush/snapshot/th16-state-19-168.png",
+          "sha256": "976d8a6871414270459e84627defbaa7d31a75fe5fce2bf27487a5b61e681396",
+          "frame": 168,
+          "state": 0
+        }
+      ]
+    }
+  ],
+  "frames": 9200,
+  "renders": 2299,
+  "window": {
+    "focused": false,
+    "visible": false,
+    "activation_policy": 2
+  }
+}

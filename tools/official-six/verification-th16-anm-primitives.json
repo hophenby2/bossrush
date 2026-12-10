@@ -1,0 +1,9 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 512,
+  "vertices": 25984,
+  "max_absolute_error": 0,
+  "scope": "468C70/469640/469A00/469BD0入口至CPU矩形/圆扇/圆轮廓/环带顶点完成；真实x87 sincos和逐段角回卷、九种矩形锚点、左右/中心/边缘颜色、零半径与不同段数。465A80批次刷新为空边界；468ED8/46977D/469B12/469D40开始的GPU状态/提交跳到原函数退出，不证明GPU、混合或画面。",
+  "code_sha256": "cdefaea8d06848145493babcaae5b10af22fe10ca427921808f59545ae0c0f68"
+}

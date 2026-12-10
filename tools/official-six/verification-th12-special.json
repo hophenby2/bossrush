@@ -1,0 +1,11 @@
+{
+  "exe_sha256": "d8d644d2e64957a3031b1a1399d0502e1ddaa5252d2c4e492770ad6717827628",
+  "cases": 4272,
+  "samples": 36400,
+  "max_absolute_error": 5.927582187195693e-39,
+  "runtime_sha256": {
+    "mod/GAME/original/12/special.lua": "591d7bd9eb63c58078ccb27516b5c0276edbed7a831ba689e885e822eac5b938",
+    "mod/GAME/original/12/effects.lua": "a759452e5a817a6883a0bf7b4ea6dc732a65a48325c0dbb36c1040ca66c1e84b"
+  },
+  "scope": "406CE0六机体完整更新、机体0全部网格顶点、八颗追踪弹407B80原始运动（无敌机）、消弹矩形/圆形、伤害区分配、六机体406DE0伤害；ANM查找/特效分配/音频/震动/网格发布为服务边界，不含像素或原生整游戏验收"
+}

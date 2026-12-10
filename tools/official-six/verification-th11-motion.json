@@ -1,0 +1,21 @@
+{
+  "scope": "TH11减速、矢量/角加速、相对/绝对/瞄准转向、追踪和等待；不含反弹、插值、动画、位置积分及碰撞",
+  "source_commit": "8c6b3f0310a59a249a302053616c5b3d9942e28c",
+  "cases": 432,
+  "frames": 25920,
+  "max_absolute_error": 0.06299999996554106,
+  "max_normalized_error": 1.0918770989080954e-06,
+  "absolute_tolerance": 1e-05,
+  "relative_tolerance": 2e-06,
+  "source_files": {
+    "BulletMotionPatterns.cpp": "bf55fb7c4e3cc1d83b56ba819a0dfb8dd3ea8f9890fb041f0ec09258512b2be6",
+    "BulletCommands.cpp": "3199fabd33d74e9ff3a89e2c466304be9d5bc11d4ef5cdf13d9872fed745cf7e",
+    "StageResource.hpp": "968cce93eb28bde60691ea3b29ceca8fa77f4ed4490a4d09808de70dbe3862c1",
+    "StageTimer.cpp": "0a1850c930b241941a25e3ff32c06bffb19e490e1b762697849c6a0b700024f7",
+    "StageTimerSet.cpp": "95ab4c5af1d87567cd768b71fa516d2d5e9b3765d69e9fd809291249cca5c90a",
+    "SecondaryActorMotion.cpp": "821f3b53e6954566b5dc467741c3ab9e0974afd4953415bd95a3db03d454b087",
+    "AngleMath.cpp": "b99cd5758785556c2bbc0fe45eb8ba795007d93da4d8d3613b81093c93249d1d",
+    "SecondaryAngleDifference40B830.cpp": "a2d552f4cc9bd5b7c6022b3d96fc29905dcf0142f8c1840afb218342777364bb"
+  },
+  "runtime_sha256": "f35d2c543e33e66bbf2158f8ae3af1a1bb4ab009ef8b4b81f7560371678d0b99"
+}

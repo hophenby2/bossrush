@@ -1,0 +1,31 @@
+{
+  "upstream_commit": "8468c6ff9d80b2d4b9afe419c05900f412f10c93",
+  "cases": 5305,
+  "frames": 39757,
+  "trace_sha256": "6f085d760bdb3fbc0842576dfbf28c8bc389c3ef6ce42af270fadfade8b00f0b",
+  "scope": "CPU五聚集及十二攻击、完整Boss35字节/追加数据/440子弹/16聚集/双激光/32专属槽、RNG与顺序事件。独立池更新和完整Boss会话不在本批内。",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th04/port64/yuuka6_attack_contracts.cpp": "805e10d37200fe5df26654edc2b75ba0c345c7ad4c2f0263736953930834a92c",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/yuuka6.cpp": "10149c3190486650576af348d0517267036112f62fe79da8b19347d7650e57b3",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/yuuka6_attacks.cpp": "b1ec74404148fc38cf204e5cd34ef0b1c9091cc900f3dd142fc6cd50aae16df5",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/yuuka6_entities.cpp": "beeee8005fb930bdeec4a2166a80887b1fa92eae707c1ca983677d7e4423d48c",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/thick_lasers.cpp": "b9ed8db026dd1f9f34f84efde207d90b286fe4801f96c3e380751462c5ca6c4c",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/enemy_bullets.cpp": "6f4fda69a92dd80e573decdc9832d8c9e8cd43d3bf67d534f8f621be21897830",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/bullet_geometry.cpp": "1f7cdb549ea350e3641f726fabe56640bab35f240ec0c13cb81a00f61a7c7592",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/effects.cpp": "9797c6ff0b99db9a7eeba8140022dc95af30b158cd78bf23143addfc1503d0eb",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/motion.cpp": "117157376f09dfec0bb44fdf7b59e98a08d064a5a0666b3f3cf2b403304009ac",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/random_ring.cpp": "6da6fe325c4c88d8fb26e51b95976395f95844183655361c5234eb07a26816a5",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/random_lcg.cpp": "6d30928c5bde4d3d869878cd26883b4a68f964afbeb57086216f5a81a02739a4",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/verify_yuuka6_attacks.py": "2ff53f9597377e3d7acd3c3d7948619d2ed7419b0852b2a7dca80e1d69b222fb",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_yuuka6.lua": "4f4f2578a9504cb57cc94fa44eb4b3885685d6919952464a8dd6e2fa90acdc3e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_yuuka6_attacks.lua": "3df34f12b3a7af38192e5e9ebfeb39b5379de387ba7f554756506a2d4d84a373",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_yuuka6_entities.lua": "371a610273d4f45822df0fcf40caaedb1acd63c54a79b2834a688d50e8c02978",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_lasers.lua": "255d60c1e87e5687667bcd2313df18300bff48cfc6254b56364d7321bf98f10b",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_bullets.lua": "179a941a11ffc1750ed4938f434396ff67558e18bd74746a883125edc07608a6",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_effects.lua": "2632bd6b97a99a029bf395d80adac7e1f3220504fe2268ef9a8467d1a3210da4",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_yuuka6_attacks.lua": "f6f90b9a8f24773c03c7138c52367673588b64ef26b7a14fc14c60902df2b649",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_yuuka6_wire.lua": "6c794bc34498d8e058c5f8ff33603d40a7026fd2f2868586a361d7e3d52d32e9",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_boss_wire.lua": "02e72368f791c84b798a6cf940c79ce5eb86e5c0d4cbbfd048e25a4afefbdd6d",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_yuuka6_attacks.py": "0a38db4e863d4cf144d87190ac3316d831354fba7369571e2fca3a1666786be1"
+  }
+}

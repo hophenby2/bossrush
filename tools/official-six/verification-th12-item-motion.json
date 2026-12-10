@@ -1,0 +1,8 @@
+{
+  "exe_sha256": "d8d644d2e64957a3031b1a1399d0502e1ddaa5252d2c4e492770ad6717827628",
+  "cases": 266,
+  "frames": 9281,
+  "max_absolute_error": 0.0001220703125,
+  "runtime_sha256": "cc6a88c1829659fcca8bca5197aecfc6b47fdf2a4fe47021da19314398703f90",
+  "scope": "425C20逐帧移动/吸收/反弹/延迟/收取清理，4271C0 UFO接纳及原计时器；ANM执行/分配/回收、奖励和音频为服务边界；不含UFO生成生命周期或原生游戏验收"
+}

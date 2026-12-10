@@ -1,0 +1,10 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "cases": 280,
+  "max_absolute_error": 0,
+  "scope": "五季节完整begin/on_tick/cancel，0至6等级，实际世界坐标和伤害源创建/冷却；ANM创建/查找、声音及消弹副作用为明确记录边界。不含ANM逐帧/实际物品/GPU或整游戏。",
+  "code_sha256": {
+    "mod/GAME/original/16/bomb_sub.lua": "8983b3472795f80e2b0d2b8ac957bd2c2493123dde814e71bbd4893dc92604fc",
+    "mod/GAME/original/16/anm_world.lua": "076553b59f842063da152b840d51e08eef5e280d2345972cf1c8635a8b379c83"
+  }
+}

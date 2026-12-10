@@ -1,0 +1,13 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 2572,
+  "max_absolute_error": 1.1920928955078125e-07,
+  "scope": "完整41C330及原始生命/阈值/随机/定时器；伤害采样、接触分类、死亡、托管VM查询/替换、声音/掉落及ECL生命周期为显式外部边界。覆盖弹盾、即死、伤害乘数/统计/无敌/早雷/季节掉落、超时与生命转段顺序、体术/擦弹和主VM颜色闪烁；不含真实自机命中或整游戏。",
+  "code_sha256": {
+    "enemy_logic.lua": "135c6b21503e4599e5ed5ec6358268af63aab374c747357b2fe1f49b19dc9545",
+    "enemy_life.lua": "2a232c451f4c49c7117863b1f06b05db4549a9ee43e72b1ed75970e0ea81b85d",
+    "timer.lua": "d90f455f0aa652bfd3a49ca399515766a82d6fc769799fb21f59cc780c42893b",
+    "random.lua": "df2a441c6b198f93aae0e314994cc123b6e9aa1cc329ebcd2f330748400f1fb1"
+  }
+}

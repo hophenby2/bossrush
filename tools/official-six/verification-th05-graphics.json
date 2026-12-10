@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "cases": 8192,
+  "coverage": [
+    2048,
+    2048,
+    2048,
+    2048
+  ],
+  "compared_bytes": 268435456,
+  "trace_sha256": "d15978a856d757f71d5c6b626a45349cef3f5c4016b2c90568fc2aa1e391b736",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_graphics.py": "f972cf410758798a78641bcc99c05d4292dbe4742761c6d333ae791541fe2040",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_graphics.lua": "bdc7d7b01f50d818385a7a3169ff57bfc85ccea375439365d613d52c05c22ed6",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_graphics.lua": "b5d6258c4f5350d48dc6deebc9ddae22218fef6bbf1d1cd45716431320173943",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_polygon.lua": "6faa5a55632ae52a0b3467774fb2c8bcba173e18be9d71551adfaeb2a5e440ee",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_math.lua": "3c7d9b73861ef577f3edf8c9e11487712a4991118ccd84f9e18ad042643a246f",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_circles.lua": "062d594607c4ae221c91eec68736e0e0c2d2fdb955b27cf4e84405fdc0da7ef8",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_grcg.lua": "196d8030e05f131e6e8111e9243f1d0b9816e51dbf20acf13190d8dbe2334012",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_vm.lua": "a3630cc4bb26da92feba089b5f3a58a4cc54504c2761c3345cc5e803c6d4dd6a"
+  },
+  "scope": "原MAIN真实master凸多边形、裁切线、圆及实心圆，捕获全部实际VRAM mask写入并合成最终32768字节掩码面；比较整数DDA/边端点/裁切/像素。仅证明图元覆盖掩码，GRCG色平面和整局原生画面另验。"
+}

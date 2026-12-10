@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "original_main": "/Users/happyelements/origin/workspace/native-six-inputs-pristine12-20261209/th02/MAIN.EXE",
+  "main_sha256": "9e9a323781e793738c8e3a5b575d99c0cb6a71bac8c3d581178976b4977f0a92",
+  "cases": 5632,
+  "series": 88,
+  "trace_sha256": "ea9f7db66ca30b67808079aa179fa179c0eaf658ae1fb03e08ac7aee054c0844",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_explode.py": "915623883c2686ed02be62425d714e3fa7c273f4cc6d6837ec17e258d6a9e1c6",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_explode.lua": "46508142077c313c6906dd5cb1cb4b8e6885786ad5a9fb573ee3c0654a5ff6ba",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th02_original_machine.py": "d55bf4e71c156e3edef66e7dbcc2a8910c09288c86e3fd70e59f033e10195d9e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_explode.lua": "c0abf8160da30854699c8f722e200afad10ce2218bbcf864f1d75b7cacefa25a"
+  },
+  "scope": "直接执行固定原MAIN的FFF8及内部FF91边栏清除，保留原整数三角表/乘法/移位和全部分支。记录真实A6访问页OUT、圈形请求、发散精灵/失效、GDC错位、PaletteTone和slowdown；原图形函数和声音作为服务边界，包含WORD坐标极值及负帧。不是圈形/精灵像素、音频或完整原生关卡验收。"
+}

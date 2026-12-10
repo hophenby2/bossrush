@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "series": 8,
+  "frames": 8192,
+  "compared_bytes": 11953297,
+  "trace_sha256": "9dc1bb79bf65dad1549653f1a8783c9c903f0d2c4fe307ca15dd394872e23356",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_items.py": "c2a6aeee72fd50050f5dbfa5fd24f873b16facfc4ad0a55dd0d1a08ee46520c1",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_items.lua": "35b574b67dd6ec0c1edb840910eb1220b0bc26d2fe9cf9d2aa1f721c106902ab",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th02_original_machine.py": "d55bf4e71c156e3edef66e7dbcc2a8910c09288c86e3fd70e59f033e10195d9e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_items.lua": "fa0ffd0a9f50aa84cbe3f5c3258fda3bc036fa12272cada45f14a286f512f4ac",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_math.lua": "323ffb3f074fbf845caef6ddafc334edfd1cbc74a27e8751720f057be42293c5",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_playperf.lua": "fc2ef244e44b6d5d188e710b7ebc288239d9a8d1da9bd11326fba0333a971a8e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_shots.lua": "f55871c48436c9b6f3b3c91db57ca483cd5694929a06a264f6759e90bf1922b2",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/item/family.cpp": "dc8b52b9bbdae20fb7d7c5b0df11b4d39c7d69366d591b3608c494faf8bc2247",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/item/initialization.cpp": "8cf05aa734dcea92b683c4c7782cad5d02863f2e9922a5c9fbcf631348d94131",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/item/spawn.cpp": "29fa68e4ba6326f733e3af7c38bcb4fdc7420ecf4e5af23661c62bc55a824cd7",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/item/extend.cpp": "6714191f29e5de53807418939fab276ee575cbda309520b3c86eae568e65cd55",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/item/collect.cpp": "da9372f5c1d8dacb806b06886db728e36bfe4fca859acbfca9877358cc92e023",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/item/update.cpp": "533b7c8f02fa2166e38eb9328f676a5fe137df2b7ec68b1c7e2dec576001129f",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/item/splash.cpp": "beacd8e211c1f05a2c14540f81b975a7eb459d110755c4911340cabccaac1048",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/item/reward_tables.cpp": "0aeaab99da20a445d916d0978bd7ae7eb002eb85d229459f5d764fbad0422046",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/item/miss_velocity_data.cpp": "eee443a20947d1fb8e4b06f33c29a30a13e01ff61f85ecf9760700c801ff624f",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/item/enemy_drop_data.cpp": "601d0c737bb4151878a847261f5b0798fca5d44fb0e17910612d4e1f3c16dc5b",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/item/render.cpp": "7bc2705519caf77027d9a186b62e5b9ba2bbba60860a48dcd7a9f4d31f2ff134",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/item/splash_render.cpp": "0893e6c495d8126f77312e69794708fb86b57cbd04f28f8886fee875bb094f08",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/item/invalidate.cpp": "eef4cb46cee181ceb1a6c6fd3e7c0131962f0facc440f427bcf9de96e5b887a5"
+  },
+  "scope": "原MAIN完整40道具、初始化、自动掉落/死亡五道具、七类奖励、梦值/加命/得点计数、8水花及更新。比较所有物理记录、全局计数、随机环游标、实际射击等级/表现值、HUD/声音/点数/绘制/失效请求；保留最后8道具不失效、奖励表相邻读取、拾取使用钳位前Y和BYTE计数回卷。初始化IRand返回值、最终HUD/声音/点数/点/精灵/图块绘制为明确服务边界；不是TH05完整原生关卡验收。"
+}

@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "series": 16,
+  "frames": 32768,
+  "compared_bytes": 1562525,
+  "trace_sha256": "d006859365a87020c66642069ae90fc70e20e5e0bd4ec8ead802245db2cb440a",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_player.py": "ccff4e309c11bc877c4f13e762d42d1e3d9cc4526c77795224f6602e23c9d087",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_player.lua": "d6d6694c167fbb899cfb0f4d0b5c6cd657367026d5972231a6bb8a40d3b96c48",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_vm.py": "e8d9155f663180ec09ad67a5972aee09aed1c4d4cf4c89501cc378f8b9931666",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th02_original_machine.py": "d55bf4e71c156e3edef66e7dbcc2a8910c09288c86e3fd70e59f033e10195d9e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_player.lua": "9e9f3b3c07e08f34e19fe7c7c5fa2383bcb0e86353950171af37160dc7a8a79e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_math.lua": "323ffb3f074fbf845caef6ddafc334edfd1cbc74a27e8751720f057be42293c5",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/player/move.cpp": "18729b2d09f3fe174a25c9455a49c491244da92558e2d7d3e69990359e094754",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/player/position.cpp": "327540fcffd1afecb72e04f64b185af4e652705bf5388f58844ac5e9f15ed6ec",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/player/update.cpp": "2e3c8fc8b2f7868e44d9de71e17f8e925b5448d71bb9e1b8b92906782797c9da",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/player/miss.cpp": "958336c5ba73f084545c878878d7ce83cd229ed9de4d3cbed5568a53c4590f78"
+  },
+  "scope": "实际MAIN完整自机update及其原移动/位置/死亡函数，包含高位输入忽略、无效组合去重试、带符号速度/Shift、18帧射击、option前后位置、72/192复活/无敌、40帧死亡窗口及32帧特效/梦值/库存/调色板/统计。武器、Bomb、物品、火力等级、表现值下限、HUD、游戏结束为明确服务；Bomb边界可在当帧取消死亡以检验顺序。不是四机体武器、Bomb实体或完整原生游戏验收。"
+}

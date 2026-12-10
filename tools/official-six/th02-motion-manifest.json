@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/nmlgc/ReC98",
+  "commit": "b6ba5b0a529edbb31efdf8c0e939263804f8ee47",
+  "sources": {
+    "libs/master.lib/sin8[data].asm": "f0840bd0a674d0bea61cba242d957be4456ad33dd67bb3098a0ced08913ffc84",
+    "libs/master.lib/atan8[data].asm": "32fa99e4d17731cca123c8934a875c92866a5ed90aa4b1bbdccf6ee7e40cb724"
+  },
+  "license": "源文件标为public domain，作者A.Koizuka",
+  "output": "mod/GAME/original/2/motion_tables.lua",
+  "output_sha256": "a9436bd48eaa422861e19113966746c58c26f64f42a0225ec2ab77e6948ab64b",
+  "exporter_sha256": "af2599695cd6492890f658b1c19a9a5ad84b04b9d8335a91a492205c76ef0c3f"
+}

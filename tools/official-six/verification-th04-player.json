@@ -1,0 +1,20 @@
+{
+  "upstream_commit": "8468c6ff9d80b2d4b9afe419c05900f412f10c93",
+  "cases": 2728,
+  "scope": "CPU完整移动/生命/资源状态和顺序事件；含连续死亡/复活、死亡Bomb与完整227帧Bomb；角色Bomb回调及显示为明确边界，非原生游戏实测。",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th04/port64/player_lifecycle.cpp": "667ad29f55a7487c5186133d378a3c2dcbfe53ac43560bb42208b0ac0d5185a5",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/player_motion.cpp": "f3ee1c817391d2e88f91a288749924651ef584d8079a7aa8d322b850e4cbd047",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/player_shots.cpp": "6a5987ce89effe5fe2dfdfc55fd2f2f67afada889f5d946f86ebadbf17828c87",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/motion.cpp": "117157376f09dfec0bb44fdf7b59e98a08d064a5a0666b3f3cf2b403304009ac",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/random_ring.cpp": "6da6fe325c4c88d8fb26e51b95976395f95844183655361c5234eb07a26816a5",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/random_lcg.cpp": "6d30928c5bde4d3d869878cd26883b4a68f964afbeb57086216f5a81a02739a4",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/player_lifecycle_contracts.cpp": "4bd1ec36f88c108f12342fb2296137f1804fcd293a9eabbd4ee6ed2ef1e329e1",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_player.lua": "f3d5118889af0c793229ee8c17e33795cc9e5a35a8aacecf1afe01a432c2686c",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_shots.lua": "6d2a180ccd85331668779b21f869457be0ffd73a4ad68faac8cd0be974e04fcd",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_vm.lua": "a3630cc4bb26da92feba089b5f3a58a4cc54504c2761c3345cc5e803c6d4dd6a",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/4/motion_tables.lua": "408074e5855a30d192ee4021414d723e2a1e6d1e78b9b0711c04c4cd3ef36e4e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_player.lua": "c3142980cdc25d61a9a34fb35f4a94fc30384da7896663317667bf1039771d99",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_player.py": "f97e99fcc9ffe911f8dd2cf13cf1ed82651927a30ef40833697ab646d84cc227"
+  }
+}

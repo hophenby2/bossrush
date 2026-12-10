@@ -1,0 +1,8 @@
+{
+  "exe_sha256": "d8d644d2e64957a3031b1a1399d0502e1ddaa5252d2c4e492770ad6717827628",
+  "cases": 240,
+  "frames": 57600,
+  "max_absolute_error": 0,
+  "runtime_sha256": "0a7cc4f70342a425afcf51aa719a9dcc3d158ba11deba639a12f0cb2cdf9f3f3",
+  "scope": "40DB40完整原始更新、60/120/300帧边界、四倍率、暂停保护位、正负分数截断、跟随位置；ANM查找/事件为服务边界，不含启动、字体、像素或原生整游戏验收"
+}

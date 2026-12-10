@@ -1,0 +1,215 @@
+{
+  "passed": true,
+  "game": 5,
+  "members": [
+    {
+      "name": "ST00.M",
+      "main": {
+        "size": 5672,
+        "sha256": "76d007479480737ad6deee51cac786c10eacd776c280c446c13ab215878e76f0"
+      },
+      "music": {
+        "size": 5672,
+        "sha256": "76d007479480737ad6deee51cac786c10eacd776c280c446c13ab215878e76f0"
+      },
+      "selected": "a3/ST00.M",
+      "equal": true
+    },
+    {
+      "name": "ST00B.M",
+      "main": {
+        "size": 3354,
+        "sha256": "27d9880b232d6dfea88be232fe5718282fafa64182308d384bede2a7031241e7"
+      },
+      "music": {
+        "size": 3354,
+        "sha256": "27d9880b232d6dfea88be232fe5718282fafa64182308d384bede2a7031241e7"
+      },
+      "selected": "a3/ST00B.M",
+      "equal": true
+    },
+    {
+      "name": "ST01.M",
+      "main": {
+        "size": 2537,
+        "sha256": "3bb003de880a29b0cdfe63274edff510714baf5c624206b62e3b6d9ea205e9e7"
+      },
+      "music": {
+        "size": 2537,
+        "sha256": "3bb003de880a29b0cdfe63274edff510714baf5c624206b62e3b6d9ea205e9e7"
+      },
+      "selected": "a3/ST01.M",
+      "equal": true
+    },
+    {
+      "name": "ST01B.M",
+      "main": {
+        "size": 2884,
+        "sha256": "cc5c727cc90de82dd99613e8145a856c8bc5079b37d48da1e2da8bce0fa86ed9"
+      },
+      "music": {
+        "size": 2884,
+        "sha256": "cc5c727cc90de82dd99613e8145a856c8bc5079b37d48da1e2da8bce0fa86ed9"
+      },
+      "selected": "a3/ST01B.M",
+      "equal": true
+    },
+    {
+      "name": "ST02.M",
+      "main": {
+        "size": 4142,
+        "sha256": "696d8fbe94008b4fcf81109e1681fc3032d59a7ac379461f032808acf8e7401b"
+      },
+      "music": {
+        "size": 4142,
+        "sha256": "696d8fbe94008b4fcf81109e1681fc3032d59a7ac379461f032808acf8e7401b"
+      },
+      "selected": "a3/ST02.M",
+      "equal": true
+    },
+    {
+      "name": "ST02B.M",
+      "main": {
+        "size": 2548,
+        "sha256": "97f9258093be444f2eae5268ccffb885bda09c9d1cf563fac68291aa858bcc69"
+      },
+      "music": {
+        "size": 2548,
+        "sha256": "97f9258093be444f2eae5268ccffb885bda09c9d1cf563fac68291aa858bcc69"
+      },
+      "selected": "a3/ST02B.M",
+      "equal": true
+    },
+    {
+      "name": "ST03.M",
+      "main": {
+        "size": 3854,
+        "sha256": "a02cf0b0494467937bf5fc00e169c3280c56deea09f933082fc9b74db9321fa9"
+      },
+      "music": {
+        "size": 3854,
+        "sha256": "a02cf0b0494467937bf5fc00e169c3280c56deea09f933082fc9b74db9321fa9"
+      },
+      "selected": "a3/ST03.M",
+      "equal": true
+    },
+    {
+      "name": "ST03B.M",
+      "main": {
+        "size": 2310,
+        "sha256": "9ef6d14ba6d5322feac47e0fff8be9a28f92376f5cb769ff06b99559820f99b7"
+      },
+      "music": {
+        "size": 2310,
+        "sha256": "9ef6d14ba6d5322feac47e0fff8be9a28f92376f5cb769ff06b99559820f99b7"
+      },
+      "selected": "a3/ST03B.M",
+      "equal": true
+    },
+    {
+      "name": "ST03C.M",
+      "main": {
+        "size": 2234,
+        "sha256": "13ad3067169b8c9e75d4a9d617c528e378cecea980e5905787f785d5af372ef4"
+      },
+      "music": {
+        "size": 2234,
+        "sha256": "13ad3067169b8c9e75d4a9d617c528e378cecea980e5905787f785d5af372ef4"
+      },
+      "selected": "a3/ST03C.M",
+      "equal": true
+    },
+    {
+      "name": "ST03D.M",
+      "main": {
+        "size": 2497,
+        "sha256": "3c75cfd4566c28bed3af161ab4e5853108af632b77e2eddda2c0c5896a5d64d1"
+      },
+      "music": {
+        "size": 2497,
+        "sha256": "3c75cfd4566c28bed3af161ab4e5853108af632b77e2eddda2c0c5896a5d64d1"
+      },
+      "selected": "a3/ST03D.M",
+      "equal": true
+    },
+    {
+      "name": "ST04.M",
+      "main": {
+        "size": 4017,
+        "sha256": "b9bb6c4d885143d5b10a2d8089a30c013e444e4954b9d60c6b26506587bc7aed"
+      },
+      "music": {
+        "size": 4017,
+        "sha256": "170a935a73d460f7654332e2ccf1e6f707123362c81f96a84d74c2ca12f42efa"
+      },
+      "selected": "a3/ST04.M",
+      "equal": false
+    },
+    {
+      "name": "ST04B.M",
+      "main": {
+        "size": 3480,
+        "sha256": "966deee81de81c017171f5a4cf9fe59f0f588254eb9219a05081efeaeebd08be"
+      },
+      "music": {
+        "size": 3480,
+        "sha256": "966deee81de81c017171f5a4cf9fe59f0f588254eb9219a05081efeaeebd08be"
+      },
+      "selected": "a3/ST04B.M",
+      "equal": true
+    },
+    {
+      "name": "ST05.M",
+      "main": {
+        "size": 1056,
+        "sha256": "704263e358bb30ee844a8be7faed4bf0a97bf6210737539d5aa1498ffb987f43"
+      },
+      "music": {
+        "size": 1056,
+        "sha256": "704263e358bb30ee844a8be7faed4bf0a97bf6210737539d5aa1498ffb987f43"
+      },
+      "selected": "a3/ST05.M",
+      "equal": true
+    },
+    {
+      "name": "ST05B.M",
+      "main": {
+        "size": 3306,
+        "sha256": "f5a5a9a7a493ba0ae7e589b8d177d6fe8389c2f02863a82bc721ced171c98eb7"
+      },
+      "music": {
+        "size": 3306,
+        "sha256": "f5a5a9a7a493ba0ae7e589b8d177d6fe8389c2f02863a82bc721ced171c98eb7"
+      },
+      "selected": "a3/ST05B.M",
+      "equal": true
+    },
+    {
+      "name": "ST06.M",
+      "main": {
+        "size": 4100,
+        "sha256": "72ce6a4eb7397126fefa063b9457de61899fa153c79a9761fa01d53438f974fa"
+      },
+      "music": {
+        "size": 4100,
+        "sha256": "72ce6a4eb7397126fefa063b9457de61899fa153c79a9761fa01d53438f974fa"
+      },
+      "selected": "a3/ST06.M",
+      "equal": true
+    },
+    {
+      "name": "ST06B.M",
+      "main": {
+        "size": 2912,
+        "sha256": "4f5f33f750128f1233bcac2dd2763471d60a15f8a762d262dd0a4fb50e5a2b4e"
+      },
+      "music": {
+        "size": 2912,
+        "sha256": "4f5f33f750128f1233bcac2dd2763471d60a15f8a762d262dd0a4fb50e5a2b4e"
+      },
+      "selected": "a3/ST06B.M",
+      "equal": true
+    }
+  ],
+  "scope": "TH05独立MUSIC.DAT的16首游戏内FM26曲目优先；MAIN归档内ST04.M另有52处差异，原COM独立执行也跳出曲目缓冲。保留所有原归档字节，不改曲目，仅使用完整音乐归档的正确成员。其它15首同名成员逐哈希相同。"
+}

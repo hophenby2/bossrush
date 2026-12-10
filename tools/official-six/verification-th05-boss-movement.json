@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "series": 12,
+  "frames": 12288,
+  "compared_bytes": 344064,
+  "trace_sha256": "ba0e7f409a232f2a6dfcdfda08aeab567133fcc17419635c361f24c8378fa068",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_boss_movement.py": "cf4e30bd49cb50247726c585687fffa509d89ff839b168885dd8f28e00f9b1a1",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_boss_movement.lua": "704e3d9f86572578eedc10b5a1e21dd30c72dc90e502223c370517faada004fb",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th02_original_machine.py": "d55bf4e71c156e3edef66e7dbcc2a8910c09288c86e3fd70e59f033e10195d9e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_boss.lua": "eed96c290cbf3e246ff54ffb3646e0bb4ed36ab204560b8a013ceef23845ef31",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_math.lua": "3c7d9b73861ef577f3edf8c9e11487712a4991118ccd84f9e18ad042643a246f",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/movement.cpp": "aeb313436b0b9f19e5faaab7b60044425bfe68f3b86e842bb85550db380600bf",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/boss/movement.hpp": "bb0198336b9a0441bec14d0d31b1f21b59d0030b4d5a9fd779197d070c8a6045"
+  },
+  "scope": "原MAIN随机飞步和逐轴趋近完整函数，比较24字节Boss、随机游标、Y方向锁存与返回值。包含负帧不动、左右区域的原96掩码、原带符号除法、28帧结束和原Y后X钳位；不是完整Boss或原生关卡验收。"
+}

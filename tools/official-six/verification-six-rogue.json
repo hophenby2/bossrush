@@ -1,0 +1,254 @@
+{
+  "window": {
+    "visible": false,
+    "focused": false,
+    "activation_policy": 2
+  },
+  "frames": 51809,
+  "inventory": {
+    "TH47": 86,
+    "TH44": 94,
+    "TH49": 65,
+    "TH45": 78,
+    "TH48": 63,
+    "TH46": 78
+  },
+  "finished": true,
+  "total": 464,
+  "run_id": "848f016a1c0a438da933156840e58031",
+  "source_fingerprint": "f9ee76db3b34415eb804e3ba4512d4ca8be74d068d9c6ffa5193c2e2d5017d9b",
+  "records": [
+    {
+      "draws": 699,
+      "key": "TH44:91000",
+      "root_seen": true,
+      "ticks": 5592,
+      "passed": true,
+      "frames": 5702,
+      "captured": true,
+      "level": 42,
+      "source_reason": "script_boundary"
+    },
+    {
+      "draws": 54,
+      "key": "TH44:91001",
+      "root_seen": true,
+      "ticks": 494,
+      "passed": true,
+      "frames": 435,
+      "captured": true,
+      "level": 42,
+      "source_reason": "defeat"
+    },
+    {
+      "draws": 60,
+      "key": "TH44:91002",
+      "root_seen": true,
+      "ticks": 540,
+      "passed": true,
+      "frames": 481,
+      "captured": true,
+      "level": 42,
+      "source_reason": "defeat"
+    },
+    {
+      "draws": 47,
+      "key": "TH44:97001",
+      "root_seen": true,
+      "ticks": 438,
+      "passed": true,
+      "frames": 379,
+      "captured": true,
+      "level": 42,
+      "source_reason": "defeat"
+    },
+    {
+      "draws": 716,
+      "key": "TH45:101000",
+      "root_seen": true,
+      "ticks": 5732,
+      "passed": true,
+      "frames": 5734,
+      "captured": true,
+      "level": 43,
+      "source_reason": "script_boundary"
+    },
+    {
+      "draws": 37,
+      "key": "TH45:101001",
+      "root_seen": true,
+      "ticks": 361,
+      "passed": true,
+      "frames": 302,
+      "captured": true,
+      "level": 43,
+      "source_reason": "defeat"
+    },
+    {
+      "draws": 38,
+      "key": "TH45:101002",
+      "root_seen": true,
+      "ticks": 364,
+      "passed": true,
+      "frames": 305,
+      "captured": true,
+      "level": 43,
+      "source_reason": "defeat"
+    },
+    {
+      "draws": 34,
+      "key": "TH45:107001",
+      "root_seen": true,
+      "ticks": 437,
+      "passed": true,
+      "frames": 277,
+      "captured": true,
+      "level": 43,
+      "source_reason": "defeat"
+    },
+    {
+      "draws": 789,
+      "key": "TH46:111000",
+      "root_seen": true,
+      "ticks": 6313,
+      "passed": true,
+      "frames": 6315,
+      "captured": true,
+      "level": 44,
+      "source_reason": "script_boundary"
+    },
+    {
+      "draws": 50,
+      "key": "TH46:111002",
+      "root_seen": true,
+      "ticks": 6838,
+      "passed": true,
+      "frames": 406,
+      "captured": true,
+      "level": 44,
+      "source_reason": "defeat"
+    },
+    {
+      "draws": 60,
+      "key": "TH46:111001",
+      "root_seen": true,
+      "ticks": 592,
+      "passed": true,
+      "frames": 478,
+      "captured": true,
+      "level": 44,
+      "source_reason": "defeat"
+    },
+    {
+      "draws": 88,
+      "key": "TH46:117001",
+      "root_seen": true,
+      "ticks": 824,
+      "passed": true,
+      "frames": 705,
+      "captured": true,
+      "level": 44,
+      "source_reason": "defeat"
+    },
+    {
+      "draws": 2314,
+      "key": "TH47:470001",
+      "root_seen": true,
+      "ticks": 8705,
+      "passed": true,
+      "frames": 9260,
+      "captured": true,
+      "level": 45,
+      "source_reason": "script_boundary"
+    },
+    {
+      "draws": 30,
+      "passed": true,
+      "source_reason": "script_boundary",
+      "ticks": 111,
+      "frames": 122,
+      "root_seen": true,
+      "key": "TH47:470002",
+      "level": 45
+    },
+    {
+      "draws": 112,
+      "key": "TH47:470073",
+      "root_seen": true,
+      "ticks": 421,
+      "passed": true,
+      "frames": 451,
+      "captured": true,
+      "level": 45,
+      "source_reason": "script_boundary"
+    },
+    {
+      "draws": 1696,
+      "key": "TH48:480001",
+      "root_seen": true,
+      "ticks": 6375,
+      "passed": true,
+      "frames": 6783,
+      "captured": true,
+      "level": 46,
+      "source_reason": "script_boundary"
+    },
+    {
+      "draws": 140,
+      "key": "TH48:480002",
+      "root_seen": true,
+      "ticks": 525,
+      "passed": true,
+      "frames": 562,
+      "captured": true,
+      "level": 46,
+      "source_reason": "defeat"
+    },
+    {
+      "draws": 690,
+      "key": "TH48:480053",
+      "root_seen": true,
+      "ticks": 2593,
+      "passed": true,
+      "frames": 2761,
+      "captured": true,
+      "level": 46,
+      "source_reason": "script_boundary"
+    },
+    {
+      "draws": 2300,
+      "key": "TH49:490001",
+      "root_seen": true,
+      "ticks": 8653,
+      "passed": true,
+      "frames": 9205,
+      "captured": true,
+      "level": 47,
+      "source_reason": "script_boundary"
+    },
+    {
+      "draws": 48,
+      "passed": true,
+      "source_reason": "defeat",
+      "ticks": 176,
+      "frames": 191,
+      "root_seen": true,
+      "key": "TH49:490002",
+      "level": 47
+    },
+    {
+      "draws": 138,
+      "key": "TH49:490056",
+      "root_seen": true,
+      "ticks": 519,
+      "passed": true,
+      "frames": 555,
+      "captured": true,
+      "level": 47,
+      "source_reason": "defeat"
+    }
+  ],
+  "passed": true,
+  "run": "/private/tmp/six-rogue-native-20261211or",
+  "binary_sha256": "bdeba117c70d6b39adb7c7f3b72f2d58a22f41d9f6d62f2ec64ba19f524feded"
+}

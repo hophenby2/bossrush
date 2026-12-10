@@ -41,6 +41,18 @@ addNative('likedreamer_nightmare','Like Dreamer · Nightmare',40,'nightmare','li
 addNative('likedreamer_chaos','Like Dreamer · Chaos',40,'chaos','likedreamer')
 addNative('thbdb_lunatic','栖霞园 · Lunatic',41,'lunatic','thbdb')
 addNative('thbdb_extra','栖霞园 · Extra',41,'extra','thbdb')
+addNative('th11_lunatic','地灵殿 · Lunatic',42,'lunatic','th11')
+addNative('th11_extra','地灵殿 · Extra',42,'extra','th11')
+addNative('th12_lunatic','星莲船 · Lunatic',43,'lunatic','th12')
+addNative('th12_extra','星莲船 · Extra',43,'extra','th12')
+addNative('th16_lunatic','天空璋 · Lunatic',44,'lunatic','th16')
+addNative('th16_extra','天空璋 · Extra',44,'extra','th16')
+addNative('th02_lunatic','封魔录 · Lunatic',45,'lunatic','th02')
+addNative('th02_extra','封魔录 · Extra',45,'extra','th02')
+addNative('th04_lunatic','幻想乡 · Lunatic',46,'lunatic','th04')
+addNative('th04_extra','幻想乡 · Extra',46,'extra','th04')
+addNative('th05_lunatic','怪绮谈 · Lunatic',47,'lunatic','th05')
+addNative('th05_extra','怪绮谈 · Extra',47,'extra','th05')
 C.byKey={}
 for _,entry in ipairs(C.entries) do C.byKey[entry.key]=entry end
 function C.get(key) return C.byKey[key] end

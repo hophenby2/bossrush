@@ -1,0 +1,12 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 896,
+  "states": 8064,
+  "max_absolute_error": 0,
+  "scope": "完整416A00，七模式、边界内外、主符卡/季节释放状态、连续取消计数与RNG；物品工厂430960为显式外部边界，不含物品运动、拾取和游戏内验收。",
+  "code_sha256": {
+    "cancel_items.lua": "a786f49d5dc8e9fb69e64d5c1ad67e2d9708a54fa0a7c0a7c622ffbfd9bc0a18",
+    "random.lua": "df2a441c6b198f93aae0e314994cc123b6e9aa1cc329ebcd2f330748400f1fb1"
+  }
+}

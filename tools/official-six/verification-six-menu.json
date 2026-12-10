@@ -1,0 +1,148 @@
+{
+  "run_id": "a6412e8a10d64951864a869f55aa7633",
+  "source_fingerprint": "e9a9ad314e4c2876d794116120d851ff5f4fb29fdf0cd9004f6bdf19849425d1",
+  "records": [
+    {
+      "variant": "single",
+      "stages": 17,
+      "path": "snapshot/six-menu-single.png"
+    },
+    {
+      "variant": "staged",
+      "stages": 16,
+      "path": "snapshot/six-menu-staged.png"
+    },
+    {
+      "variant": "affixed",
+      "stages": 16,
+      "path": "snapshot/six-menu-affixed.png"
+    },
+    {
+      "variant": "machines-42",
+      "path": "snapshot/six-menu-machines-42.png",
+      "project": 4,
+      "machines": 10,
+      "level": 42
+    },
+    {
+      "variant": "machines-43",
+      "path": "snapshot/six-menu-machines-43.png",
+      "project": 4,
+      "machines": 10,
+      "level": 43
+    },
+    {
+      "variant": "machines-44",
+      "path": "snapshot/six-menu-machines-44.png",
+      "project": 4,
+      "machines": 20,
+      "level": 44
+    },
+    {
+      "variant": "machines-45",
+      "path": "snapshot/six-menu-machines-45.png",
+      "project": 4,
+      "machines": 7,
+      "level": 45
+    },
+    {
+      "variant": "machines-46",
+      "path": "snapshot/six-menu-machines-46.png",
+      "project": 4,
+      "machines": 8,
+      "level": 46
+    },
+    {
+      "variant": "machines-47",
+      "path": "snapshot/six-menu-machines-47.png",
+      "project": 4,
+      "machines": 8,
+      "level": 47
+    }
+  ],
+  "passed": true,
+  "names": 1901,
+  "finished": true,
+  "window": {
+    "focused": false,
+    "visible": false,
+    "activation_policy": 2
+  },
+  "run": "/private/tmp/six-machine-menu-final-20261211ql",
+  "screenshots": [
+    {
+      "path": "snapshot/six-menu-single.png",
+      "sha256": "b5512f832475c519d50380e6820203fe36bfcea92a57577d608ed128c97ab80f",
+      "size": [
+        2560,
+        1440
+      ]
+    },
+    {
+      "path": "snapshot/six-menu-staged.png",
+      "sha256": "5112f9a4ed1c936f5eea22e37e670ce8f5a5b526252ce7a9270fa7933cfc514f",
+      "size": [
+        2560,
+        1440
+      ]
+    },
+    {
+      "path": "snapshot/six-menu-affixed.png",
+      "sha256": "dc8816f7f0a6e048d8c7cccdd3d1e45324e5f0b4fb6bc5cd1ac9e83712fa8001",
+      "size": [
+        2560,
+        1440
+      ]
+    },
+    {
+      "path": "snapshot/six-menu-machines-42.png",
+      "sha256": "faa6e7d321574157857d074ae6a2a60b75c5eb82ba453194e1da124e0facf5e3",
+      "size": [
+        2560,
+        1440
+      ]
+    },
+    {
+      "path": "snapshot/six-menu-machines-43.png",
+      "sha256": "bc4a04b8e5296baa47a21d2538c913f7a87a661ba00052781821ca778596f49b",
+      "size": [
+        2560,
+        1440
+      ]
+    },
+    {
+      "path": "snapshot/six-menu-machines-44.png",
+      "sha256": "c9254e6865177e656edd91e6882e7c39e50bcf6e0a5764c85b4dfefef4b3bfb0",
+      "size": [
+        2560,
+        1440
+      ]
+    },
+    {
+      "path": "snapshot/six-menu-machines-45.png",
+      "sha256": "9ac10b11a886510700766019878f5b8f8109e3ea610c7f6e0c820f5092506073",
+      "size": [
+        2560,
+        1440
+      ]
+    },
+    {
+      "path": "snapshot/six-menu-machines-46.png",
+      "sha256": "9079b5497fd119313a05262529cd7687a7083cd51dc3b97d63d9367db2ab638e",
+      "size": [
+        2560,
+        1440
+      ]
+    },
+    {
+      "path": "snapshot/six-menu-machines-47.png",
+      "sha256": "6a54eae38b414dc60281a080710b80d2dfb9ddd87794d530b32a578ec37208f7",
+      "size": [
+        2560,
+        1440
+      ]
+    }
+  ],
+  "binary_sha256": "e2e5bf12721008fa2db69da6c42370b7627d2bc2b684d381f7009bfc4aa5df7a",
+  "exporter_sha256": "6728c84725d4f7feaec31eed101f5b8cd844e7d408846904f2b4714ff30bbd5b"
+}

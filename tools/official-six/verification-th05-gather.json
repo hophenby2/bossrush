@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "series": 8,
+  "frames": 4096,
+  "compared_bytes": 5158356,
+  "trace_sha256": "ec583aee01f77d1c2ccc4984c076fb3440539a69cfca5b3908c1591ad4c01a4b",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_gather.py": "b144465d91182277e4f0b22e43d0eca999d91ca4ab8877a6787ce45e7c8c46bf",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_gather.lua": "c2d84090dd7091f81228ad74fe5c895bb6082fb7cc4cd40876dc9538629d5f8d",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th02_original_machine.py": "d55bf4e71c156e3edef66e7dbcc2a8910c09288c86e3fd70e59f033e10195d9e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_gather.lua": "fc5e2a5b2a8bc03b9232dee97ac9630dc9a1a8a131ab61052430ca1bdbbf13f2",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_bullets.lua": "2ac2c3a548f35053b0ad923ba6eb83d4bf784fd7ec28db0b73ba80f508d0c60c",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_math.lua": "323ffb3f074fbf845caef6ddafc334edfd1cbc74a27e8751720f057be42293c5",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/gather/gather.cpp": "895e2c64170238a3123730ebfd083d517538ffad1e26b4b8d2e5d045cb90e2a9",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/gather/copy_from_bullet.cpp": "3f810118860751e5c075f90f6a6a094aea210b1aa07b747ce2bd4d3c7de168b5",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/gather/copy_to_bullet.cpp": "0448c7f826477a191cebec9024e1dbc979150c91fed842508b343e5b33485c4c"
+  },
+  "scope": "实际原MAIN聚集圈生成/三层生成/更新/绘制，逐帧比较16×38字节、未遍历8槽尾部、模板/绘制点和全部GRCG颜色/点/普通或特殊发弹请求。包含半径符号/0、零/负/超过128环点、原短除法和BYTE角差；原运动、三角及滚动转换直接执行，像素和最终子弹生成仅为服务边界。不代表TH05完整道中或原生验收。"
+}

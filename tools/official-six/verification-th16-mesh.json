@@ -1,0 +1,15 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 40,
+  "frames": 4800,
+  "samples": 122880,
+  "published_vertices": 230400,
+  "max_absolute_error": 0,
+  "scope": "完整418DF0/418F40、40C4A0场景两模式及41CBD0敌机网格：时钟、波相、RNG、颜色、UV、裁边和条带发布；D3DXVec3Normalize由明确float32边界提供，不代表原DLL逐位、屏幕采样绘制或游戏内验收。",
+  "code_sha256": {
+    "mesh.lua": "f06df9a02b36ce43c916c482ca6b64f595038edf96d1a6072461a5fb121e62ca",
+    "random.lua": "df2a441c6b198f93aae0e314994cc123b6e9aa1cc329ebcd2f330748400f1fb1",
+    "timer.lua": "d90f455f0aa652bfd3a49ca399515766a82d6fc769799fb21f59cc780c42893b"
+  }
+}

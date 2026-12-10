@@ -1,0 +1,12 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 180,
+  "frames": 10800,
+  "max_absolute_error": 0,
+  "scope": "原始402FF0/403110/4033D0；五种PosVel、六倍率、负坐标、径向/椭圆/波形、中心重置及逐帧1/100像素向下取整；不含敌机插值/指令、场地边界或游戏绘制。",
+  "code_sha256": {
+    "mod/GAME/original/16/position.lua": "06198cf041c8d5e88dcb654e51a24a2b55a249f12330551a4d8f66c9f6c0d81b",
+    "mod/GAME/original/modern_vm.lua": "de3319fa88fd94ff00dad77da2d5f3267d87c59582db3116305d72bb573ee456"
+  }
+}

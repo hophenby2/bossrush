@@ -4,11 +4,19 @@ local M={sources={
     {level=37,code='TH39',title='幕华祭永夜'}, {level=38,code='TH40',title='夏夜祭'},
     {level=39,code='TH41',title='祈华梦'}, {level=40,code='TH42',title='Like Dreamer'},
     {level=41,code='TH43',title='栖霞园'},
+    {level=42,code='TH44',title='地灵殿'}, {level=43,code='TH45',title='星莲船'},
+    {level=44,code='TH46',title='天空璋'}, {level=45,code='TH47',title='封魔录'},
+    {level=46,code='TH48',title='幻想乡'}, {level=47,code='TH49',title='怪绮谈'},
 }}
 local difficulties={[4]='lunatic',[5]='extra',[6]='phantasm'}
 -- 原作可选机体完整低速输出的活跃TTK中位数；保留原HP域，见生成表及报告。
 local calibration=dofile('mod/rogue_ttk_hp.lua')
 M.damageUnits,M.bossDamageUnits=calibration.damageUnits,calibration.bossDamageUnits
+-- 六作与正式练习共用同一满火力标定；随机受伤桥完成换算后，各作桥不再重复除倍率。
+for index,game in ipairs({11,12,16,2,4,5})do
+    local hp=dofile('mod/GAME/original/th'..string.format('%02d',game)..'_low_speed_hp.lua')
+    M.damageUnits[41+index]=1/(type(hp.scale)=='table'and hp.scale.normal or hp.scale)
+end
 function M.tags()
     local out={}
     local function add(code,id,difficulty,role,survival,chapter,lastword)
@@ -59,6 +67,14 @@ function M.tags()
     if TH43 then for _,row in ipairs(TH43.rows) do
         add('TH43',row.id,difficulties[row.difficulty],row.role,nil,row.chapter)
     end end
+    for index,work in ipairs({TH44,TH45,TH46,TH47,TH48,TH49})do
+        if work then for _,row in ipairs(work.validation_manifest.cases)do
+            local chapter=row.chapter or(row.stage==6 and'EX'or tostring(row.stage+1))
+            local extra=chapter=='EX'or row.rank==4 or index<=3 and row.difficulty==4
+            add('TH'..(43+index),row.id,extra and'extra'or'lunatic',row.role or row.kind,
+                row.survival==true,chapter)
+        end end
+    end
     return out
 end
 return M

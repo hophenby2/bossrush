@@ -1,0 +1,639 @@
+{
+  "font": "THlib/UI/font/NotoSansCJKjp-Bold.otf",
+  "font_sha256": "e53dcb0dcb2922e45d01aae1ebd2f382bb81d4229b18b6b883bd170678af1f76",
+  "names": {
+    "「コンプリートクラリフィケイション」": {
+      "id": 0,
+      "path": "Resources/Original/12/names/spell-000.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 36,
+      "x": 32,
+      "sha256": "a8a7cfff85fa353e582fa1fb3eaeb94c36a2190c3c77b4f330ef80f1638ab83c"
+    },
+    "「平安京の悪夢」": {
+      "id": 1,
+      "path": "Resources/Original/12/names/spell-001.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 16,
+      "x": 192,
+      "sha256": "4ff8b1afd3ca13890f09b57baeff46c84bf7f95496258c1767b9151336bccd95"
+    },
+    "「聖尼公のエア巻物」": {
+      "id": 2,
+      "path": "Resources/Original/12/names/spell-002.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 20,
+      "x": 160,
+      "sha256": "d6a2c3e84d65e427eadf61d58245191d2446930bff80bc7d19713185de481927"
+    },
+    "傘符「パラソルスターシンフォニー」": {
+      "id": 3,
+      "path": "Resources/Original/12/names/spell-003.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 34,
+      "x": 48,
+      "sha256": "39f9d5acdc09e092a60180e2989066c3a57c37c997521f267d159065d54d4529"
+    },
+    "傘符「パラソルスターメモリーズ」": {
+      "id": 4,
+      "path": "Resources/Original/12/names/spell-004.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 32,
+      "x": 64,
+      "sha256": "8aeb121d20df3e377d43ad19e7e8e21dbec48980c7be5c945ed7d09ef2baf0cc"
+    },
+    "傘符「大粒の涙雨」": {
+      "id": 5,
+      "path": "Resources/Original/12/names/spell-005.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 18,
+      "x": 176,
+      "sha256": "19cd15c67b34334afb302712767e25354753d965afcd6cd71b0c2d6de0986cf3"
+    },
+    "光符「アブソリュートジャスティス」": {
+      "id": 6,
+      "path": "Resources/Original/12/names/spell-006.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 34,
+      "x": 48,
+      "sha256": "06800c0df06fa3550eac43344a48c101749107c82766781567c60da7b3857265"
+    },
+    "光符「正義の威光」": {
+      "id": 7,
+      "path": "Resources/Original/12/names/spell-007.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 18,
+      "x": 176,
+      "sha256": "c916618c0dd029ee1f5c8f08ab5e8d726716eade1f7835434388593d0c0808e1"
+    },
+    "光符「浄化の魔」": {
+      "id": 8,
+      "path": "Resources/Original/12/names/spell-008.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 16,
+      "x": 192,
+      "sha256": "0ff3d7f38515a339579990893cdb6298ee0af3b5c956ec2888cc410fe13f43b5"
+    },
+    "光魔「スターメイルシュトロム」": {
+      "id": 9,
+      "path": "Resources/Original/12/names/spell-009.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 30,
+      "x": 80,
+      "sha256": "e8fa8c7fafa4687e194058f739e05b6a91d4946c2e1c84d9c1200681fc8388b8"
+    },
+    "光魔「魔法銀河系」": {
+      "id": 10,
+      "path": "Resources/Original/12/names/spell-010.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 18,
+      "x": 176,
+      "sha256": "5085174936757ca89132981d7afa6c514e2bca8cd03dc2c34ab0e2d250d6322a"
+    },
+    "化符「忘れ傘の夜行列車」": {
+      "id": 11,
+      "path": "Resources/Original/12/names/spell-011.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 24,
+      "x": 128,
+      "sha256": "3781b4a530d49db95005cf6a6b352b267a17b89f75d81516f4cf6f6a06690531"
+    },
+    "化鉄「置き傘特急ナイトカーニバル」": {
+      "id": 12,
+      "path": "Resources/Original/12/names/spell-012.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 34,
+      "x": 48,
+      "sha256": "10e7bbff2706c2bb0864f456a7c0f33ed0688c02f4e45f1ef124e0ac9980d014"
+    },
+    "吉兆「極楽の紫の雲路」": {
+      "id": 13,
+      "path": "Resources/Original/12/names/spell-013.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 22,
+      "x": 144,
+      "sha256": "1e89d755d4eb942a45c97e7efa23c596027ac6c2dea7dae8b82cefe189cfa883"
+    },
+    "吉兆「紫の雲路」": {
+      "id": 14,
+      "path": "Resources/Original/12/names/spell-014.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 16,
+      "x": 192,
+      "sha256": "412ffaab6526ebc112d6e9788c801ddeec1036cbaa3cecedc0506c454b34007e"
+    },
+    "大喝「時代親父大目玉」": {
+      "id": 15,
+      "path": "Resources/Original/12/names/spell-015.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 22,
+      "x": 144,
+      "sha256": "5020d0358a3f33ac2f472a317c1236d1385ced9d00dfc90e9614f5bef6f83007"
+    },
+    "大輪「からかさ後光」": {
+      "id": 16,
+      "path": "Resources/Original/12/names/spell-016.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 20,
+      "x": 160,
+      "sha256": "8f96274959ad558d6a0b480aaf62982b2911bb18f6540854b673a9474c76ee02"
+    },
+    "大輪「ハロウフォゴットンワールド」": {
+      "id": 17,
+      "path": "Resources/Original/12/names/spell-017.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 34,
+      "x": 48,
+      "sha256": "7c99674dcf95d9974fe00737533ef9d8e882d5cfdb561c72eb447771f92d5b7e"
+    },
+    "大魔法「魔神復誦」": {
+      "id": 18,
+      "path": "Resources/Original/12/names/spell-018.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 18,
+      "x": 176,
+      "sha256": "053b2a9abeb27d34f5c6f42970edf848d20f10de1453f4cee0e2485d7d582e0a"
+    },
+    "妖雲「平安のダーククラウド」": {
+      "id": 19,
+      "path": "Resources/Original/12/names/spell-019.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 28,
+      "x": 96,
+      "sha256": "74394b504258cbf2b37ef546252a98a833e9d97d6cbbe6c2795d27e8faf3aac4"
+    },
+    "守符「ペンデュラムガード」": {
+      "id": 20,
+      "path": "Resources/Original/12/names/spell-020.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 26,
+      "x": 112,
+      "sha256": "a28c4ab0950087a6582293177d3929415022bf0807db6423e5493b8b480e0b09"
+    },
+    "宝塔「グレイテストトレジャー」": {
+      "id": 21,
+      "path": "Resources/Original/12/names/spell-021.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 30,
+      "x": 80,
+      "sha256": "57395b7497c38addf0dc4ae5ae7d87e6be74fc511038cae46201189fdbd3b33f"
+    },
+    "宝塔「レイディアントトレジャー」": {
+      "id": 22,
+      "path": "Resources/Original/12/names/spell-022.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 32,
+      "x": 64,
+      "sha256": "ec203ff6accc7a90662419e5641be4af719a689473d119f3e302158377dbca08"
+    },
+    "宝塔「レイディアントトレジャーガン」": {
+      "id": 23,
+      "path": "Resources/Original/12/names/spell-023.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 36,
+      "x": 32,
+      "sha256": "9b889a231771da397c255347df98c7495bd34e7e514a7f408f3bc15f8985841c"
+    },
+    "幽霊「シンカーゴースト」": {
+      "id": 24,
+      "path": "Resources/Original/12/names/spell-024.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 24,
+      "x": 128,
+      "sha256": "49c32008d388160da776557850f70e36bb14169673f77ff2bf23e2a634ba5ab3"
+    },
+    "幽霊「忍び寄る柄杓」": {
+      "id": 25,
+      "path": "Resources/Original/12/names/spell-025.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 20,
+      "x": 160,
+      "sha256": "0eb9fbcf2617871e02eaf99e743beffb093aedcf0ce6ca519d754428cde595cb"
+    },
+    "後光「からかさ驚きフラッシュ」": {
+      "id": 26,
+      "path": "Resources/Original/12/names/spell-026.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 30,
+      "x": 80,
+      "sha256": "2568b6458aaa0e93fe3d87c42dc3e2bf2371d8b3680c0b966f5f3f0283514289"
+    },
+    "忿怒「天変大目玉焼き」": {
+      "id": 27,
+      "path": "Resources/Original/12/names/spell-027.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 22,
+      "x": 144,
+      "sha256": "76a4cba72515b88fb85765e06d5791dcde7ba78356f42611f45c6e59fbbcbf40"
+    },
+    "忿怒「空前絶後大目玉焼き」": {
+      "id": 28,
+      "path": "Resources/Original/12/names/spell-028.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 26,
+      "x": 112,
+      "sha256": "3cf8b4ed460f5b17c8c759afd1aac183a71d8b3bda818b1ea94df7b105c007c3"
+    },
+    "恨弓「源三位頼政の弓」": {
+      "id": 29,
+      "path": "Resources/Original/12/names/spell-029.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 22,
+      "x": 144,
+      "sha256": "83a65d11b72dd92adf6bf64a2f3475e4d89e589d6ba92a7b79ce8f594375d92c"
+    },
+    "拳打「げんこつスマッシュ」": {
+      "id": 30,
+      "path": "Resources/Original/12/names/spell-030.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 26,
+      "x": 112,
+      "sha256": "1c74df185bb381acc0db84504a970ea9501e7314d16125989f25145e0df42d47"
+    },
+    "拳符「天網サンドバッグ」": {
+      "id": 31,
+      "path": "Resources/Original/12/names/spell-031.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 24,
+      "x": 128,
+      "sha256": "5b61661dcd9c33f4517a3931e333585b453693744f02297b7c5eeb2f20ccb6f5"
+    },
+    "捜符「ゴールドディテクター」": {
+      "id": 32,
+      "path": "Resources/Original/12/names/spell-032.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 28,
+      "x": 96,
+      "sha256": "e38208b01546eef7504e443143e9d50a693d02a6413d61fd7f5f5df82a1e44ce"
+    },
+    "捜符「レアメタルディテクター」": {
+      "id": 33,
+      "path": "Resources/Original/12/names/spell-033.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 30,
+      "x": 80,
+      "sha256": "1f209d206f2b9ec2f42f072a96ee4c0aea3dbbbf7ea7708d9ff22d68f33ad82c"
+    },
+    "棒符「ビジーロッド」": {
+      "id": 34,
+      "path": "Resources/Original/12/names/spell-034.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 20,
+      "x": 160,
+      "sha256": "967d8aec9cca565bec0fd0d3030a90d509bf2ce94552cd1e1355319ccdd5aeea"
+    },
+    "正体不明「哀愁のブルーＵＦＯ襲来」": {
+      "id": 35,
+      "path": "Resources/Original/12/names/spell-035.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 34,
+      "x": 48,
+      "sha256": "a89415ab3c378fa9a8dfa2bdf95a331f256be2ab2871ff4e14b5ecc0e9f16169"
+    },
+    "正体不明「忿怒のレッドＵＦＯ襲来」": {
+      "id": 36,
+      "path": "Resources/Original/12/names/spell-036.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 34,
+      "x": 48,
+      "sha256": "a258061862210322badc91180754d8d6997ac49641ebc4cb0b0941c905514798"
+    },
+    "正体不明「恐怖の虹色ＵＦＯ襲来」": {
+      "id": 37,
+      "path": "Resources/Original/12/names/spell-037.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 32,
+      "x": 64,
+      "sha256": "e5f922c702c2c409eaaea47500b60775051189165f6742aece78d56086041fa2"
+    },
+    "正体不明「義心のグリーンＵＦＯ襲来」": {
+      "id": 38,
+      "path": "Resources/Original/12/names/spell-038.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 36,
+      "x": 32,
+      "sha256": "084fe60d6ff9c77bbd82ba9ec14acf4beba966cac99818c418c96b0d5d2a4c6c"
+    },
+    "法力「至宝の独鈷杵」": {
+      "id": 39,
+      "path": "Resources/Original/12/names/spell-039.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 20,
+      "x": 160,
+      "sha256": "156463c37b2d8e742a8c34755b1a38563ed885346cf06d8dbba260c2f8c122f5"
+    },
+    "法灯「隙間無い法の独鈷杵」": {
+      "id": 40,
+      "path": "Resources/Original/12/names/spell-040.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 26,
+      "x": 112,
+      "sha256": "55eeb397d062a370a18e471a3606bb0c763727aeedd5a148ece9d658bcd2620a"
+    },
+    "湊符「ファントムシップハーバー」": {
+      "id": 41,
+      "path": "Resources/Original/12/names/spell-041.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 32,
+      "x": 64,
+      "sha256": "5e786adc6174b1a6f73186958f59d510eaed1df5f9cf498af5d79f65e52ce294"
+    },
+    "湊符「幽霊船の港」": {
+      "id": 42,
+      "path": "Resources/Original/12/names/spell-042.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 18,
+      "x": 176,
+      "sha256": "9c2252ec1087a47321f5d65e5a1f3f1753f740996581e52bcdb1ec1c03744f67"
+    },
+    "湊符「幽霊船永久停泊」": {
+      "id": 43,
+      "path": "Resources/Original/12/names/spell-043.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 22,
+      "x": 144,
+      "sha256": "349e501ecedae12908c6c5b3b89982f06539bf5ea9561b5516b00a642aa3429a"
+    },
+    "溺符「シンカブルヴォーテックス」": {
+      "id": 44,
+      "path": "Resources/Original/12/names/spell-044.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 32,
+      "x": 64,
+      "sha256": "04bd32f62a439d4de4f0bbad376148ce71d64f19589eeb40852c87704334e0b9"
+    },
+    "溺符「ディープヴォーテックス」": {
+      "id": 45,
+      "path": "Resources/Original/12/names/spell-045.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 30,
+      "x": 80,
+      "sha256": "8845469fdb9c04a3ab83b1e5d64e59f2f6e1dfe7b203cfbb2f362e6b65512d0d"
+    },
+    "潰滅「天上天下連続フック」": {
+      "id": 46,
+      "path": "Resources/Original/12/names/spell-046.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 26,
+      "x": 112,
+      "sha256": "e1174d0d25164dc716f566e4d9d328453d69f71c3ae22b1d8614ee5dac3a1a42"
+    },
+    "神拳「天海地獄突き」": {
+      "id": 47,
+      "path": "Resources/Original/12/names/spell-047.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 20,
+      "x": 160,
+      "sha256": "f82dd44f87c9561410c97e745a0185c3fdb5c3eb2d7d91fbdff3a568651c0015"
+    },
+    "神拳「雲上地獄突き」": {
+      "id": 48,
+      "path": "Resources/Original/12/names/spell-048.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 20,
+      "x": 160,
+      "sha256": "1e8aeeb4635b4ddde88ef88ebaab689b45dda5664f25d7fd81dda1283e93a9ca"
+    },
+    "視符「ナズーリンペンデュラム」": {
+      "id": 49,
+      "path": "Resources/Original/12/names/spell-049.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 30,
+      "x": 80,
+      "sha256": "a73ad4ed914a14891df8b73f85901a730c6a4c04c2448af589f8aed2d2bf50e4"
+    },
+    "視符「高感度ナズーリンペンデュラム」": {
+      "id": 50,
+      "path": "Resources/Original/12/names/spell-050.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 36,
+      "x": 32,
+      "sha256": "3a0f059832b51ef74c385180b9b57e3a57993d5113eb705108a1c1127f46ad93"
+    },
+    "超人「聖白蓮」": {
+      "id": 51,
+      "path": "Resources/Original/12/names/spell-051.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 14,
+      "x": 208,
+      "sha256": "439fc6a8dab361bb9060bd286515a2f617e53e8b66a735483e4d438f341d73ec"
+    },
+    "転覆「撃沈アンカー」": {
+      "id": 52,
+      "path": "Resources/Original/12/names/spell-052.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 20,
+      "x": 160,
+      "sha256": "753761bb45204646c4ded390a79186d72608bfe32d0ef50aa5dcf08e6713c189"
+    },
+    "転覆「沈没アンカー」": {
+      "id": 53,
+      "path": "Resources/Original/12/names/spell-053.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 20,
+      "x": 160,
+      "sha256": "3aabc7b0bc730ce7498b0b57aadef6404159518431963dce4f885a0e39a30eba"
+    },
+    "転覆「道連れアンカー」": {
+      "id": 54,
+      "path": "Resources/Original/12/names/spell-054.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 22,
+      "x": 144,
+      "sha256": "8338fb61ec809e937530e2bd56e0ea637f13838ef3e30a82eac3b76740a1f774"
+    },
+    "連打「キングクラーケン殴り」": {
+      "id": 55,
+      "path": "Resources/Original/12/names/spell-055.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 28,
+      "x": 96,
+      "sha256": "a7eabd9708850540cbca40b8b606c29c39f150f89b7b27a375cd5164091ba204"
+    },
+    "連打「雲界クラーケン殴り」": {
+      "id": 56,
+      "path": "Resources/Original/12/names/spell-056.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 26,
+      "x": 112,
+      "sha256": "1e231d934cc7a5cc7b7889323e5fd8f76b85ffa96dade87702d5ed69f322b4c0"
+    },
+    "鉄拳「問答無用の妖怪拳」": {
+      "id": 57,
+      "path": "Resources/Original/12/names/spell-057.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 24,
+      "x": 128,
+      "sha256": "cae96dce177f7fb252773ee73888cc057951dd51afe6cd32abdd6c6352074e54"
+    },
+    "雨傘「超撥水かさかさお化け」": {
+      "id": 58,
+      "path": "Resources/Original/12/names/spell-058.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 28,
+      "x": 96,
+      "sha256": "87c6630e47c361d62aa01ffe84b560a0efd75a96004ab45510218b8926d0f394"
+    },
+    "雨符「雨夜の怪談」": {
+      "id": 59,
+      "path": "Resources/Original/12/names/spell-059.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 18,
+      "x": 176,
+      "sha256": "117888a42af0fec2448abccb1194f9405023b4f019adf798edf339222b619775"
+    },
+    "飛鉢「フライングファンタスティカ」": {
+      "id": 60,
+      "path": "Resources/Original/12/names/spell-060.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 34,
+      "x": 48,
+      "sha256": "69cbc7c8f1acc965b2d731fa3c2b2cdc5531c83a925f7b6d81999325da7698b6"
+    },
+    "飛鉢「伝説の飛空円盤」": {
+      "id": 61,
+      "path": "Resources/Original/12/names/spell-061.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 22,
+      "x": 144,
+      "sha256": "36193be9eb7de5a27fea7ba3e041694e2b6861433ea72f452a92e716c8dcb485"
+    },
+    "驚雨「ゲリラ台風」": {
+      "id": 62,
+      "path": "Resources/Original/12/names/spell-062.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 18,
+      "x": 176,
+      "sha256": "b435a57fbd8af9bd8c762ee5525b9ab17658e87fab7e34a6b139fa344bb38928"
+    },
+    "魔法「マジックバタフライ」": {
+      "id": 63,
+      "path": "Resources/Original/12/names/spell-063.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 26,
+      "x": 112,
+      "sha256": "d90a4847eb162a784f869d5596b9e0c88180a195b0cbc481d4cda8d58efcc94a"
+    },
+    "魔法「紫雲のオーメン」": {
+      "id": 64,
+      "path": "Resources/Original/12/names/spell-064.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 22,
+      "x": 144,
+      "sha256": "24138cce12931e0452f3b129c5ec1936d0872ab66933eb2c758a72a60d6dee15"
+    },
+    "魔法「魔界蝶の妖香」": {
+      "id": 65,
+      "path": "Resources/Original/12/names/spell-065.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 20,
+      "x": 160,
+      "sha256": "c70f200ec4921857b6741829e8d14b160e3823b8be5d8e147d7152c8973ec32e"
+    },
+    "鵺符「アンディファインドダークネス」": {
+      "id": 66,
+      "path": "Resources/Original/12/names/spell-066.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 36,
+      "x": 32,
+      "sha256": "11cd10d4e3dfda8d3b8cd9eb55e42f6b53d12f9ad7ab67beb6a2b3b7c744863e"
+    },
+    "鵺符「弾幕キメラ」": {
+      "id": 67,
+      "path": "Resources/Original/12/names/spell-067.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 18,
+      "x": 176,
+      "sha256": "357c5937065602c695ef4c2bf109f13d5e49eb068790a71fe87d593900151fad"
+    },
+    "鵺符「鵺的スネークショー」": {
+      "id": 68,
+      "path": "Resources/Original/12/names/spell-068.png",
+      "width": 320,
+      "height": 17,
+      "sjis_bytes": 26,
+      "x": 112,
+      "sha256": "bd5b4f2178759c58f9d79aae0f3e91ca8afe4e1952c106f9bec03127db6a9842"
+    }
+  },
+  "scope": "SceneAnimationVmText/SpriteText/TextSurfaceRendering的右对齐、Shift-JIS固定间距、双倍绘制与四向黑描边；使用项目Noto Sans CJK JP Bold替代Win32系统Gothic字体，未声称GDI字形或滤波逐像素一致。",
+  "ecl_sha256": {
+    "mod/GAME/original/12/ecl/default.lua": "7c1db2afc126a3e90f205a722c9fa6b9f78337cb436c948b1b4d3fbdc8820532",
+    "mod/GAME/original/12/ecl/stage01.lua": "b4fe1705a676e68d411aca10131157bef713365dc18c73369d27c91f09bd1019",
+    "mod/GAME/original/12/ecl/stage02.lua": "2102935fc2f76e965a2be5d4b66c0f27be8cdf10c383f044b3f5f7675c844c13",
+    "mod/GAME/original/12/ecl/stage03.lua": "cf521640a93f0b9d79db906b972e950df1b27f4a425bcabe5c066cc3d6073ff3",
+    "mod/GAME/original/12/ecl/stage04.lua": "3848c4cc4cdfe0a51eea98e56663d35fe226880456662144f61d41e10f675b51",
+    "mod/GAME/original/12/ecl/stage05.lua": "b82636931d3ef14a2fe435d5d3de14ec5c3220f48747f24a592168427248931c",
+    "mod/GAME/original/12/ecl/stage06.lua": "1ee0b82ab7aa6de3c026db30d8b4a3b23d99842d03a457a0714b07d536a8f255",
+    "mod/GAME/original/12/ecl/stage07.lua": "2e0accb4a83e784c95b98a05e02e8b3040e6553a0205d83060df8946539ad4d6",
+    "mod/GAME/original/12/ecl/stage07boss.lua": "966c07ea311021c30bd31ac690df886a90e5fa8c91c43eaa2077a05469b9729d"
+  }
+}

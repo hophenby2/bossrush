@@ -1,0 +1,90 @@
+{
+  "exe_sha256": "d8d644d2e64957a3031b1a1399d0502e1ddaa5252d2c4e492770ad6717827628",
+  "source_commit": "4788e3cca1edc8a7158fe3f78696b558c7ea6944",
+  "point_initial": [
+    5000,
+    10000,
+    15000,
+    20000,
+    20000
+  ],
+  "point_limit": [
+    100000,
+    200000,
+    300000,
+    400000,
+    500000
+  ],
+  "ufo_scripts": [
+    "UFO_Red",
+    "UFO_Blue",
+    "UFO_Green",
+    "UFO_Rainbow"
+  ],
+  "ufo_life": [
+    1600,
+    1900,
+    2100,
+    2300,
+    2500
+  ],
+  "stage_logos": [
+    "st01logo",
+    "st02logo",
+    "st03logo",
+    "st04logo",
+    "st05logo",
+    "st06logo",
+    "st07logo"
+  ],
+  "extend_threshold": 1000000000,
+  "extra_extend_threshold": 1000000000,
+  "record_colors": {
+    "small": [
+      4286611584,
+      4294905872,
+      4294905872,
+      4286582912,
+      4286582912,
+      4279243007,
+      4279243007,
+      4279271552,
+      4279271552,
+      4279303952,
+      4279303952,
+      4279303952,
+      4286611472,
+      4286611472,
+      4286611472,
+      4286611584
+    ],
+    "medium": [
+      4286611584,
+      4294905872,
+      4286582912,
+      4279243007,
+      4279271552,
+      4279303952,
+      4286611472,
+      4286611584
+    ],
+    "large": [
+      4294905872,
+      4279243007,
+      4279303952,
+      4286611472
+    ]
+  },
+  "tables": {
+    "point_initial": "004B30E8+14",
+    "point_limit": "004B30FC+14",
+    "ufo_scripts": "004B33E0+10",
+    "ufo_life": "004B33F0+14",
+    "record_colors.small": "004B0BD0+40",
+    "record_colors.medium": "004B0C10+20",
+    "record_colors.large": "004B0C30+10",
+    "extend_threshold": "004AEEB4+4",
+    "extra_extend_threshold": "004AF0F8+4",
+    "stage_logos": "004AEBF0+(chapter*40)+30；chapter=1..7"
+  }
+}

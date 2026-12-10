@@ -1,0 +1,13 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 3584,
+  "frames": 71680,
+  "max_absolute_error": 0,
+  "scope": "原始4171C0/463D40/425570/406E10，标量/二维/径向/三维、32模式、七倍率、零/负/正时长、返回值与完整状态；含7/17无限运动及8 Hermite。不是角度/整数/分轴插值器或完整敌机。",
+  "code_sha256": {
+    "mod/GAME/original/16/interpolation.lua": "4df5b083c8c2736ca5787fde1c0f87be4e08b794cf8fdc81fd129016ebccdc58",
+    "mod/GAME/original/16/timer.lua": "d90f455f0aa652bfd3a49ca399515766a82d6fc769799fb21f59cc780c42893b",
+    "mod/GAME/original/modern_vm.lua": "de3319fa88fd94ff00dad77da2d5f3267d87c59582db3116305d72bb573ee456"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 1008,
+  "frames": 14140,
+  "max_absolute_error": 0,
+  "scope": "完整原始40DE30，冻结位置/数值、七级ARGB、原始ASCII文字属性与截断金额、四倍率倒计时和180帧以上连续生命周期；408260文字提交为显式记录边界。宿主重绘消费原作帧缓存，原生UI仍需单独验收。",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/16/bomb.lua": "a7de50f5d60bebd279875d843b6900a561c06ae6ea375d9aaee171b721480571",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/16/runtime.lua": "279fd0f81f46b8640026e36e8c5121fb37afb217e4fac2f2d7aa7298f503046b",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/16/engine.lua": "561aeff097021ee8c1bc1926024a549bea78468dad965d472166ad135a1fcd25",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/16/timer.lua": "504db32b34b67578603f0cd2797bb8bbeea08ebfec98774cee9d294d8c1c11cc",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/16/ui_ascii.lua": "962ff72000a73610c965072033f56b86add3f9aca1ae8c573519e4ee1c01042b",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th16_release_text.py": "4e9d9021a473d6dd791c36ccf66b9e7794381ad9959bd4c4929388759f61eb30"
+  }
+}

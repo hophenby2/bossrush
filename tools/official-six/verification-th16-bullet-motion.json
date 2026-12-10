@@ -1,0 +1,16 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 384,
+  "states": 9600,
+  "max_absolute_error": 0,
+  "scope": "原始413860初始化、10个独立step_ex函数、16种变换和14槽状态；三倍率、哨兵、8种转向、反弹覆盖矩形、出屏朝向和插值。仅D3DXVec2Normalize外部DLL API由便携数学夹具提供，不验证微软DLL内部舍入；非整池/ANM/碰撞/游戏验收。",
+  "code_sha256": {
+    "mod/GAME/original/16/bullet_motion.lua": "687b3da7f0ad4d217b178f4fa76aca9bf53f81905d1e88acd69a01f3d6683d2e",
+    "mod/GAME/original/16/timer.lua": "d90f455f0aa652bfd3a49ca399515766a82d6fc769799fb21f59cc780c42893b",
+    "mod/GAME/original/16/interpolation.lua": "4df5b083c8c2736ca5787fde1c0f87be4e08b794cf8fdc81fd129016ebccdc58",
+    "mod/GAME/original/16/random.lua": "df2a441c6b198f93aae0e314994cc123b6e9aa1cc329ebcd2f330748400f1fb1",
+    "mod/GAME/original/11/random.lua": "763f8d6216ef0c81ccfbdec1b94e92c736454cd8e7649eee2e9bec9ed31a9e71",
+    "mod/GAME/original/modern_vm.lua": "de3319fa88fd94ff00dad77da2d5f3267d87c59582db3116305d72bb573ee456"
+  }
+}

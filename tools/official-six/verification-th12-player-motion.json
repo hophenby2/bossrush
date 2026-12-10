@@ -1,0 +1,15 @@
+{
+  "exe_sha256": "d8d644d2e64957a3031b1a1399d0502e1ddaa5252d2c4e492770ad6717827628",
+  "cases": 120,
+  "frames": 30720,
+  "max_absolute_error": 4.5507812274081516e-07,
+  "native_functions": [
+    "0x4364f0",
+    "0x4385b0"
+  ],
+  "runtime_sha256": {
+    "mod/GAME/original/12/player_motion.lua": "2ee94a90cad6473b3a8700c8e00b709ebb98cf6e6cee8c98a73dbe038b863089",
+    "mod/GAME/original/12/player_constants.lua": "b1c0344f519ab44537c2a00c63299925ea3d9d3e46e26e98e7a531affef71878"
+  },
+  "scope": "六机体、五火力、四时间倍率、256种输入序列、快慢门槛、整数边界、子机火力切换和追随；动画工厂/查找/信号为显式边界，不证明画面或原生整游戏"
+}

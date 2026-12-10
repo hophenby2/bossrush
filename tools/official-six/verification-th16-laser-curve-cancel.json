@@ -1,0 +1,11 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 432,
+  "max_absolute_error": 0,
+  "scope": "原4397D0/43A2F0/43A620完整取消、首/中/尾段切分与三倍率时间，分割创建记录逐字节（源节点指针改为可移植标记1）；ANM工厂、物品工厂、堆分配/释放、克隆初始化及Win32单线程锁为显式边界，不含其内部和绘制。",
+  "code_sha256": {
+    "laser_curve.lua": "6de0bb986016001d7fed0bd0d6ea3c0d7940bee6277a6a2e38ca9b341511e441",
+    "timer.lua": "504db32b34b67578603f0cd2797bb8bbeea08ebfec98774cee9d294d8c1c11cc"
+  }
+}

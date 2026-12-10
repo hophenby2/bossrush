@@ -1,0 +1,11 @@
+{
+  "upstream_commit": "8468c6ff9d80b2d4b9afe419c05900f412f10c93",
+  "records": 593072,
+  "trace_sha256": "c863594ba4df40e4e75fe98a17d3e0a7908055fd531631848b0a84b5a12ce359",
+  "scope": "CPU全部65536种WORD亮度及九种边界通道字节，另203种亮度×16组完整48通道RGBA；对应原上游DOSBox-X模拟DAC换算，非物理PC-98或Metal整屏。",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th04/port64/pc98_palette.hpp": "865cf509cc2a6605e805f08a228236bb25a5d63300a86a0bd5a959e32e4bcb83",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_palette.lua": "bcf2194d85d3deb368009adea10df65a8b86494d8075ac3661b7f64608c0a66b",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_palette.py": "3f3a247313a801b9bec03485482c2d73abd39fe3047a68fbab8240c62c9ef1b1"
+  }
+}

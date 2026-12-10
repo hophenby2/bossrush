@@ -1,0 +1,15 @@
+{
+  "upstream_commit": "8468c6ff9d80b2d4b9afe419c05900f412f10c93",
+  "cases": 436,
+  "frames": 4012,
+  "trace_sha256": "76fd1972fd87cb9ef2a875dc695c9815879d46c05e22cc6d984beb350cd1d498",
+  "scope": "CPU全部上游向量，含亮度表/不对称动画表、完整25×24图块、50×24双页脏标记、1664帧触发和WORD时钟回绕连续路径；非物理EGC/原生整屏。",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th04/port64/stage4.cpp": "55eaf4b25e777045d086cf4db089a3434be0688bc8566d2f0c64352a2216f09e",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/stage4.hpp": "da99b6785687350293e2543ca463a1c9af3618d22388339505af4b40a468aff8",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/verify_carpet.py": "a91e141f44749a32d1fcaf7125b1b8ff49b3b1f267fcc6b3391c9aec923a690e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_carpet.lua": "368cea98c95d934b6e545775b0024963070ad71a2a6c2ca8d068dad8baad3021",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_carpet.lua": "6964b23bdf7716c9e537f5983505a10969e292a0998d1f7f64af3f020cfbac6f",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_carpet.py": "c11a8122800d7cc9547ffc9693ebeda54d24d30d8fed144d44bbab46edb988c2"
+  }
+}

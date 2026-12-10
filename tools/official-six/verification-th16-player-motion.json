@@ -1,0 +1,14 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 80,
+  "frames": 10240,
+  "max_absolute_error": 0,
+  "scope": "完整441CF0/442380/4440E0；四机体五季节、四倍率、128帧输入、火力/季节子机刷新、场景焦点门槛、推力/乘数与退场。ANM分配/复制/运行/ID/信号为显式内存夹具；比较布局及移动和转身脚本，未证明画面/射击/中弹生命周期。",
+  "code_sha256": {
+    "mod/GAME/original/16/player_motion.lua": "3d8bd186edceb530426b601a9da7fa0b223e02250bc5e5353ebeed792f5bcff6",
+    "mod/GAME/original/16/player_tables.lua": "f4643c6956ee89c94bb09e3549bd1e71c28b864f2e26c7c9e1935de29604a7cd",
+    "mod/GAME/original/16/players.lua": "45d0b67a67d3f55a357a1512e0848ffa591876ddfe410f76736ff87137509a8a",
+    "mod/GAME/original/16/timer.lua": "504db32b34b67578603f0cd2797bb8bbeea08ebfec98774cee9d294d8c1c11cc"
+  }
+}

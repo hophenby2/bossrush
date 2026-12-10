@@ -1,0 +1,12 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 320,
+  "vertices": 6400,
+  "max_absolute_error": 0,
+  "scope": "完整4632F0，无游戏函数桩：五模式、不同段数、分辨率、父链/独立位、双颜色、闭环和UV；不含分配器内存残值、三维世界变换、GPU采样/混合及整游戏。",
+  "code_sha256": {
+    "anm_generated.lua": "f560fb96744a061a7fd0113663cc1a9159f4bc4dafe0b34826dc509dfacfd188",
+    "anm_geometry.lua": "8fbd11190b2dde53875a57d8c651bf114dfa37afd933f143ac25508c76f4e937"
+  }
+}

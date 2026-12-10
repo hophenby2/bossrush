@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "upstream_commit": "b54e333d5f9594928fceaf7150483399f9c8a0b0",
+  "cases": 10240,
+  "compared_bytes": 6529880,
+  "distinct_damage": 132,
+  "trace_sha256": "bec0382498cbc7231ccbaa5e23738fa012cd5aa7fe72e2a1192cdc34fe30e1c5",
+  "assembled_code_sha256": "8a84204fdbc4a1e270ebbdd6c847f4075699942bab30e025080ffae77f3678ec",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/hittest.asm": "f02f32e018570374bd07c5de240fb2bb581ce62800df29c7f1100cefe29bba77",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_hittest.py": "06b7380b57b70ab1469dfbd33dc055eeb306662366a5f33b043a7b193300a09c",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_hittest.lua": "070d5e2ebe694222c1a849a14fe683636f0e40b7a40292f39c300994355f46b8",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_shots.lua": "739abc96fc4eb18858f1fe2c909d56ee704c73db76b82b59422cb04cc992deee"
+  },
+  "scope": "原hittest.asm重装为16位近调用测试框架并由Unicorn实际执行。仅将原far火花服务替换为近调用记录边界；原35槽扫描、主弹与选项弹不同的右边界、算术移位、年龄/位置修改、Bomb掩码和score_delta低WORD加法均直接执行。覆盖十等级、双页、随机全部38槽状态及边界；不代表完整MAIN或火花实体执行。"
+}

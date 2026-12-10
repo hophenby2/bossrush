@@ -1,0 +1,10 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 108,
+  "max_absolute_error": 0,
+  "scope": "原43A860/431310/43AC00至43AC70及继承的接触/圆形/矩形空方法，无外部桩；512缓存、参数不平移、714低位与强制取消；原EXE此类无绘制，不编造光束画面。",
+  "code_sha256": {
+    "laser_beam.lua": "1555c2d633df326f3879fadcac5401490ce0f90646b3cad983f993dbc42d2fc2"
+  }
+}

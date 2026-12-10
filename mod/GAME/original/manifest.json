@@ -1965,6 +1965,36 @@
       "sha256": "38f3d5ad5346528bde7d8ddee811c39ec17f926264295494b11e28963851b6d6",
       "sprites": 6,
       "scripts": 9
+    },
+    "text": {
+      "source": "th11.dat",
+      "sha256": "393f35ff83b6a6165c7f4c818bf00c469293600a48738d1b07a667c14fb39b35",
+      "sprites": 78,
+      "scripts": 86
+    },
+    "pl00": {
+      "source": "th11.dat",
+      "sha256": "e56caee9aa9e87a8ec8d2e55e2f1fd4b4e1de701943779360e5740c0cd2a350f",
+      "sprites": 88,
+      "scripts": 55
+    },
+    "pl01": {
+      "source": "th11.dat",
+      "sha256": "099a3b00c4d3b4f69ebb9b1020e580982232d0a2b35452d2364ac19b8fa821f0",
+      "sprites": 101,
+      "scripts": 75
+    },
+    "ascii": {
+      "source": "th11.dat",
+      "sha256": "f14170bc77eb81cecacc429be267d69ab8ab99cd2fbb6e10260cad1092b81106",
+      "sprites": 265,
+      "scripts": 19
+    },
+    "front": {
+      "source": "th11.dat",
+      "sha256": "3d6b30290b9459e1296ed1172a38478291c4984de80274b7df5444dc1e6e3cb5",
+      "sprites": 92,
+      "scripts": 121
     }
   },
   "12": {
@@ -2195,6 +2225,42 @@
       "sha256": "fb56e99e91a8b7659e4fef98927de48369eaaccb5b3b296c31e30b3535e7dad2",
       "sprites": 6,
       "scripts": 9
+    },
+    "ascii": {
+      "source": "th12.dat",
+      "sha256": "770cd0fff8d278a98940ffeeb155e7daacda8b94545c25c3d51e046d1ebb099c",
+      "sprites": 268,
+      "scripts": 21
+    },
+    "front": {
+      "source": "th12.dat",
+      "sha256": "605131ea645c3f55b7e12e05fcc98d4f9e89beb1d8b1976d72a5a9b487255670",
+      "sprites": 104,
+      "scripts": 138
+    },
+    "pl00": {
+      "source": "th12.dat",
+      "sha256": "a9342db91d5a02477b5d43a71c96e8648be595909f96340e946e5390654b0803",
+      "sprites": 67,
+      "scripts": 32
+    },
+    "pl01": {
+      "source": "th12.dat",
+      "sha256": "2208a997b86fc70e723197635e59b78bde2f2fe9524029acd5fd6d2ad82799d6",
+      "sprites": 66,
+      "scripts": 31
+    },
+    "pl02": {
+      "source": "th12.dat",
+      "sha256": "1b5fbea72243dc3a4bbf92e4503b89753fc081a59bc62ffe14006e34261da1c5",
+      "sprites": 67,
+      "scripts": 29
+    },
+    "text": {
+      "source": "th12.dat",
+      "sha256": "d152090dcbe1addca564981eaaf87af21f372a0366cb4d5e92bd447681e41cf3",
+      "sprites": 78,
+      "scripts": 86
     }
   },
   "16": {
@@ -2425,6 +2491,72 @@
       "sha256": "f70b4e622eaa3066f0e850b6d62bddf39bff4eb56c016c9b0dd9b7a257316738",
       "sprites": 6,
       "scripts": 9
+    },
+    "ascii": {
+      "source": "th16.dat",
+      "sha256": "fbfb37bf11d5cf084bea7eb42f6aa536712fec3b6d9fb26e9f81e649294c0f3e",
+      "sprites": 293,
+      "scripts": 20
+    },
+    "front": {
+      "source": "th16.dat",
+      "sha256": "62bee2373099a0ce5e9d76d2314d6451e56d212bcaf166bb8e95c0d341076a6b",
+      "sprites": 151,
+      "scripts": 248
+    },
+    "pl00": {
+      "source": "th16.dat",
+      "sha256": "194d1e9f4d2cfdcf44f41922f99301253b18739f7057557316f942674f6987dd",
+      "sprites": 69,
+      "scripts": 27
+    },
+    "pl01": {
+      "source": "th16.dat",
+      "sha256": "28ad5a3fbab6aef432ade4e27301ba7a0dd35bdc5916b04688af672aceff05cf",
+      "sprites": 63,
+      "scripts": 36
+    },
+    "pl02": {
+      "source": "th16.dat",
+      "sha256": "43b0cb8946e1de94007f5582f53c7165a03e13557cf5d6958619fbbcd61499fc",
+      "sprites": 49,
+      "scripts": 17
+    },
+    "pl03": {
+      "source": "th16.dat",
+      "sha256": "2033f2a5abca11a26964afa8f4be310262e7b5077b71a60eeead779f49c7e345",
+      "sprites": 52,
+      "scripts": 23
+    },
+    "pl00sub": {
+      "source": "th16.dat",
+      "sha256": "ed32725494e0692dccbc3b96edc7637a5755dcc90a56cdcc35ea361190ddb65a",
+      "sprites": 15,
+      "scripts": 5
+    },
+    "pl01sub": {
+      "source": "th16.dat",
+      "sha256": "6e957e7c7d5cd2c5327ba72875fe33f286df2256d6e331376d8cd5c3001082d0",
+      "sprites": 4,
+      "scripts": 22
+    },
+    "pl02sub": {
+      "source": "th16.dat",
+      "sha256": "e0de2c9fc8c0e7cfb99aa314f9cccd973292c28389655551444e0d43062ffb00",
+      "sprites": 8,
+      "scripts": 5
+    },
+    "pl03sub": {
+      "source": "th16.dat",
+      "sha256": "4d5cbac8c570840bb7a7ee430cf91308c0914bedc90aac013fca4d7b9ce03258",
+      "sprites": 12,
+      "scripts": 5
+    },
+    "text": {
+      "source": "th16.dat",
+      "sha256": "70ffef8a6fff72d6d77b8a3d0db5ea35ec1e4c9bf187ba9261c40990979856ce",
+      "sprites": 90,
+      "scripts": 74
     }
   }
 }

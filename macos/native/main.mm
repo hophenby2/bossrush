@@ -4,6 +4,7 @@
 #include "read_texture.h"
 #include "glfw3.h"
 #include <cstdlib>
+#include <cstring>
 #include <vector>
 #include <string>
 
@@ -20,7 +21,11 @@
 int main(int argc, char* argv[]) {
     @autoreleasepool {
         [NSApplication sharedApplication];
-        [NSApp setActivationPolicy:NSApplicationActivationPolicyRegular];
+        const char* headlessValue=std::getenv("BOSSRUSH_MAC_HEADLESS");
+        const bool headless=headlessValue && std::strcmp(headlessValue,"1")==0;
+        [NSApp setActivationPolicy:headless?NSApplicationActivationPolicyProhibited:NSApplicationActivationPolicyRegular];
+        // 必须在glfwInit之前关闭菜单/Dock；窗口创建前的可见性由GLView补丁控制。
+        if(headless) glfwInitHint(GLFW_COCOA_MENUBAR,GLFW_FALSE);
         NSMenu* bar = [[NSMenu alloc] init];
         NSMenuItem* item = [[NSMenuItem alloc] init];
         [bar addItem:item];
@@ -29,7 +34,7 @@ int main(int argc, char* argv[]) {
         NSMenuItem* quit=[menu addItemWithTitle:@"退出 Boss Rush HD" action:@selector(requestQuit:) keyEquivalent:@"q"];
         [quit setTarget:actions];
         [item setSubmenu:menu];
-        [NSApp setMainMenu:bar];
+        if(!headless) [NSApp setMainMenu:bar];
         auto* application=lstg::AppFrame::getInstance();
         auto* files = cocos2d::FileUtils::getInstance();
         const char* override = std::getenv("BOSSRUSH_MAC_DATA");

@@ -1,0 +1,85 @@
+{
+  "diagnostic": true,
+  "passed": true,
+  "records": [
+    {
+      "case_id": 101001,
+      "machine": 0,
+      "frames": 542,
+      "renders": 67,
+      "emitted": 456,
+      "sounds_played": 633,
+      "player_shots": 1810,
+      "special_started": true,
+      "special_finished": true,
+      "source_fingerprint": "e4d92fc54dd5b2427924bf34a8a8981229c4cab450c499f993fc440fc4c5f281",
+      "out": "/tmp/th12-native-defeat-bomb-101001-20261209d"
+    },
+    {
+      "case_id": 101001,
+      "machine": 1,
+      "frames": 424,
+      "renders": 53,
+      "emitted": 444,
+      "sounds_played": 491,
+      "player_shots": 512,
+      "special_started": true,
+      "special_finished": true,
+      "source_fingerprint": "e4d92fc54dd5b2427924bf34a8a8981229c4cab450c499f993fc440fc4c5f281",
+      "out": "/tmp/th12-native-machine1-bomb-20261209d"
+    },
+    {
+      "case_id": 101001,
+      "machine": 2,
+      "frames": 422,
+      "renders": 53,
+      "emitted": 352,
+      "sounds_played": 444,
+      "player_shots": 286,
+      "special_started": true,
+      "special_finished": true,
+      "source_fingerprint": "e4d92fc54dd5b2427924bf34a8a8981229c4cab450c499f993fc440fc4c5f281",
+      "out": "/tmp/th12-native-machine2-bomb-20261209d"
+    },
+    {
+      "case_id": 101001,
+      "machine": 3,
+      "frames": 506,
+      "renders": 63,
+      "emitted": 516,
+      "sounds_played": 579,
+      "player_shots": 1146,
+      "special_started": true,
+      "special_finished": true,
+      "source_fingerprint": "e4d92fc54dd5b2427924bf34a8a8981229c4cab450c499f993fc440fc4c5f281",
+      "out": "/tmp/th12-native-machine3-bomb-20261209d"
+    },
+    {
+      "case_id": 101001,
+      "machine": 4,
+      "frames": 427,
+      "renders": 53,
+      "emitted": 456,
+      "sounds_played": 496,
+      "player_shots": 742,
+      "special_started": true,
+      "special_finished": true,
+      "source_fingerprint": "e4d92fc54dd5b2427924bf34a8a8981229c4cab450c499f993fc440fc4c5f281",
+      "out": "/tmp/th12-native-machine4-bomb-20261209d"
+    },
+    {
+      "case_id": 101001,
+      "machine": 5,
+      "frames": 401,
+      "renders": 50,
+      "emitted": 424,
+      "sounds_played": 474,
+      "player_shots": 1018,
+      "special_started": true,
+      "special_finished": true,
+      "source_fingerprint": "e4d92fc54dd5b2427924bf34a8a8981229c4cab450c499f993fc440fc4c5f281",
+      "out": "/tmp/th12-native-machine5-bomb-20261209d"
+    }
+  ],
+  "scope": "六机体在同一TH12 runtime/engine内对一面首个非符射击击破，并完整跑到Bomb自然结束；真实Metal绘制和音频；当次HUD为记录边界，原名布局使用项目Noto日文字体。只证明记录的源码指纹与条目，不是78项游戏内验收。"
+}

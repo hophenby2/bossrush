@@ -1,0 +1,6473 @@
+{
+  "records": [
+    {
+      "trace": [
+        {
+          "kind": "load",
+          "input": 1
+        },
+        {
+          "kind": "advance",
+          "value": 52984042
+        },
+        {
+          "kind": "advance",
+          "value": 17281500
+        },
+        {
+          "kind": "advance",
+          "value": 17714957
+        },
+        {
+          "kind": "advance",
+          "value": 17646499
+        },
+        {
+          "kind": "advance",
+          "value": 17742583
+        },
+        {
+          "kind": "advance",
+          "value": 17696541
+        },
+        {
+          "kind": "advance",
+          "value": 16713833
+        },
+        {
+          "kind": "advance",
+          "value": 17673499
+        },
+        {
+          "kind": "advance",
+          "value": 17782041
+        },
+        {
+          "kind": "advance",
+          "value": 17649624
+        },
+        {
+          "kind": "advance",
+          "value": 17580208
+        },
+        {
+          "kind": "advance",
+          "value": 17683915
+        },
+        {
+          "kind": "advance",
+          "value": 17157500
+        },
+        {
+          "kind": "advance",
+          "value": 17706749
+        },
+        {
+          "kind": "advance",
+          "value": 17708000
+        },
+        {
+          "kind": "advance",
+          "value": 17310749
+        },
+        {
+          "kind": "advance",
+          "value": 17681084
+        },
+        {
+          "kind": "advance",
+          "value": 16235332
+        },
+        {
+          "kind": "advance",
+          "value": 17656917
+        },
+        {
+          "kind": "advance",
+          "value": 17674040
+        },
+        {
+          "kind": "advance",
+          "value": 17688416
+        },
+        {
+          "kind": "advance",
+          "value": 17673625
+        },
+        {
+          "kind": "advance",
+          "value": 17682791
+        },
+        {
+          "kind": "advance",
+          "value": 17687041
+        },
+        {
+          "kind": "advance",
+          "value": 17679417
+        },
+        {
+          "kind": "advance",
+          "value": 17687082
+        },
+        {
+          "kind": "advance",
+          "value": 17642042
+        },
+        {
+          "kind": "advance",
+          "value": 17665207
+        },
+        {
+          "kind": "advance",
+          "value": 17676792
+        },
+        {
+          "kind": "advance",
+          "value": 17707291
+        },
+        {
+          "kind": "advance",
+          "value": 17666374
+        },
+        {
+          "kind": "advance",
+          "value": 17660875
+        },
+        {
+          "kind": "advance",
+          "value": 17669790
+        },
+        {
+          "kind": "advance",
+          "value": 17663042
+        },
+        {
+          "kind": "advance",
+          "value": 17220125
+        },
+        {
+          "kind": "advance",
+          "value": 17709957
+        },
+        {
+          "kind": "advance",
+          "value": 15748499
+        },
+        {
+          "kind": "advance",
+          "value": 17677499
+        },
+        {
+          "kind": "advance",
+          "value": 15707000
+        },
+        {
+          "kind": "advance",
+          "value": 16658292
+        },
+        {
+          "kind": "advance",
+          "value": 16768707
+        },
+        {
+          "kind": "advance",
+          "value": 17662916
+        },
+        {
+          "kind": "advance",
+          "value": 17666958
+        },
+        {
+          "kind": "advance",
+          "value": 17703333
+        },
+        {
+          "kind": "advance",
+          "value": 17669499
+        },
+        {
+          "kind": "advance",
+          "value": 17676750
+        },
+        {
+          "kind": "advance",
+          "value": 17655790
+        },
+        {
+          "kind": "advance",
+          "value": 17690709
+        },
+        {
+          "kind": "advance",
+          "value": 17681915
+        },
+        {
+          "kind": "advance",
+          "value": 17661416
+        },
+        {
+          "kind": "advance",
+          "value": 17670750
+        },
+        {
+          "kind": "advance",
+          "value": 17671832
+        },
+        {
+          "kind": "advance",
+          "value": 17677250
+        },
+        {
+          "kind": "advance",
+          "value": 17663917
+        },
+        {
+          "kind": "advance",
+          "value": 17679124
+        },
+        {
+          "kind": "advance",
+          "value": 17666792
+        },
+        {
+          "kind": "advance",
+          "value": 17666250
+        },
+        {
+          "kind": "advance",
+          "value": 17712375
+        },
+        {
+          "kind": "advance",
+          "value": 17639624
+        },
+        {
+          "kind": "advance",
+          "value": 17674750
+        },
+        {
+          "kind": "advance",
+          "value": 17668957
+        },
+        {
+          "kind": "advance",
+          "value": 17672542
+        },
+        {
+          "kind": "advance",
+          "value": 17670833
+        },
+        {
+          "kind": "advance",
+          "value": 17673791
+        },
+        {
+          "kind": "advance",
+          "value": 17674000
+        },
+        {
+          "kind": "advance",
+          "value": 17684000
+        },
+        {
+          "kind": "advance",
+          "value": 17665165
+        },
+        {
+          "kind": "advance",
+          "value": 17315417
+        },
+        {
+          "kind": "advance",
+          "value": 17636166
+        },
+        {
+          "kind": "advance",
+          "value": 17699958
+        },
+        {
+          "kind": "advance",
+          "value": 15724749
+        },
+        {
+          "kind": "advance",
+          "value": 17734917
+        },
+        {
+          "kind": "advance",
+          "value": 17618707
+        },
+        {
+          "kind": "advance",
+          "value": 17704582
+        },
+        {
+          "kind": "advance",
+          "value": 17634625
+        },
+        {
+          "kind": "advance",
+          "value": 16946792
+        },
+        {
+          "kind": "advance",
+          "value": 17670374
+        },
+        {
+          "kind": "advance",
+          "value": 17665292
+        },
+        {
+          "kind": "advance",
+          "value": 17668166
+        },
+        {
+          "kind": "advance",
+          "value": 17681874
+        },
+        {
+          "kind": "advance",
+          "value": 17668209
+        },
+        {
+          "kind": "advance",
+          "value": 16895125
+        },
+        {
+          "kind": "advance",
+          "value": 17496875
+        },
+        {
+          "kind": "advance",
+          "value": 17751749
+        },
+        {
+          "kind": "advance",
+          "value": 17627125
+        },
+        {
+          "kind": "advance",
+          "value": 17670957
+        },
+        {
+          "kind": "advance",
+          "value": 17596917
+        },
+        {
+          "kind": "advance",
+          "value": 17691874
+        },
+        {
+          "kind": "advance",
+          "value": 17660540
+        },
+        {
+          "kind": "advance",
+          "value": 15762499
+        },
+        {
+          "kind": "advance",
+          "value": 17679584
+        },
+        {
+          "kind": "advance",
+          "value": 17580625
+        },
+        {
+          "kind": "advance",
+          "value": 16734207
+        },
+        {
+          "kind": "advance",
+          "value": 17670666
+        },
+        {
+          "kind": "advance",
+          "value": 17667375
+        },
+        {
+          "kind": "advance",
+          "value": 17664458
+        },
+        {
+          "kind": "advance",
+          "value": 17680916
+        },
+        {
+          "kind": "advance",
+          "value": 17200374
+        },
+        {
+          "kind": "advance",
+          "value": 17680540
+        },
+        {
+          "kind": "advance",
+          "value": 17669084
+        },
+        {
+          "kind": "advance",
+          "value": 17653416
+        },
+        {
+          "kind": "advance",
+          "value": 17693416
+        },
+        {
+          "kind": "advance",
+          "value": 16782667
+        },
+        {
+          "kind": "advance",
+          "value": 17705624
+        },
+        {
+          "kind": "advance",
+          "value": 17674333
+        },
+        {
+          "kind": "advance",
+          "value": 17658666
+        },
+        {
+          "kind": "advance",
+          "value": 17654416
+        },
+        {
+          "kind": "advance",
+          "value": 17686749
+        },
+        {
+          "kind": "command",
+          "value": 256
+        },
+        {
+          "kind": "load",
+          "input": 2
+        },
+        {
+          "kind": "command",
+          "value": 0
+        },
+        {
+          "kind": "advance",
+          "value": 1447499
+        },
+        {
+          "kind": "advance",
+          "value": 17489875
+        },
+        {
+          "kind": "advance",
+          "value": 17698458
+        },
+        {
+          "kind": "advance",
+          "value": 17636500
+        },
+        {
+          "kind": "advance",
+          "value": 17682165
+        },
+        {
+          "kind": "advance",
+          "value": 17680916
+        },
+        {
+          "kind": "advance",
+          "value": 17211417
+        },
+        {
+          "kind": "advance",
+          "value": 17676499
+        },
+        {
+          "kind": "advance",
+          "value": 16596208
+        },
+        {
+          "kind": "advance",
+          "value": 17665582
+        },
+        {
+          "kind": "advance",
+          "value": 17674834
+        },
+        {
+          "kind": "advance",
+          "value": 17667500
+        },
+        {
+          "kind": "advance",
+          "value": 17684249
+        },
+        {
+          "kind": "advance",
+          "value": 17659208
+        },
+        {
+          "kind": "advance",
+          "value": 17687957
+        },
+        {
+          "kind": "advance",
+          "value": 17658750
+        },
+        {
+          "kind": "advance",
+          "value": 17681084
+        },
+        {
+          "kind": "advance",
+          "value": 17677416
+        },
+        {
+          "kind": "advance",
+          "value": 17683374
+        },
+        {
+          "kind": "advance",
+          "value": 17674834
+        },
+        {
+          "kind": "advance",
+          "value": 16710833
+        },
+        {
+          "kind": "advance",
+          "value": 17733542
+        },
+        {
+          "kind": "advance",
+          "value": 17606040
+        },
+        {
+          "kind": "advance",
+          "value": 15963249
+        },
+        {
+          "kind": "advance",
+          "value": 17663375
+        },
+        {
+          "kind": "advance",
+          "value": 16416416
+        },
+        {
+          "kind": "advance",
+          "value": 16399249
+        },
+        {
+          "kind": "advance",
+          "value": 16333499
+        },
+        {
+          "kind": "advance",
+          "value": 17674083
+        },
+        {
+          "kind": "advance",
+          "value": 17677333
+        },
+        {
+          "kind": "advance",
+          "value": 17677666
+        },
+        {
+          "kind": "advance",
+          "value": 17654541
+        },
+        {
+          "kind": "advance",
+          "value": 16710792
+        },
+        {
+          "kind": "advance",
+          "value": 17683082
+        },
+        {
+          "kind": "advance",
+          "value": 17659000
+        },
+        {
+          "kind": "advance",
+          "value": 17680208
+        },
+        {
+          "kind": "advance",
+          "value": 17673917
+        },
+        {
+          "kind": "advance",
+          "value": 17678999
+        },
+        {
+          "kind": "advance",
+          "value": 17674750
+        },
+        {
+          "kind": "advance",
+          "value": 17677124
+        },
+        {
+          "kind": "advance",
+          "value": 17695667
+        },
+        {
+          "kind": "advance",
+          "value": 16237915
+        },
+        {
+          "kind": "advance",
+          "value": 17666250
+        },
+        {
+          "kind": "advance",
+          "value": 17671667
+        },
+        {
+          "kind": "advance",
+          "value": 16803207
+        },
+        {
+          "kind": "advance",
+          "value": 17677459
+        },
+        {
+          "kind": "advance",
+          "value": 17672582
+        },
+        {
+          "kind": "advance",
+          "value": 17694707
+        },
+        {
+          "kind": "advance",
+          "value": 17660208
+        },
+        {
+          "kind": "advance",
+          "value": 17595707
+        },
+        {
+          "kind": "advance",
+          "value": 17667333
+        },
+        {
+          "kind": "advance",
+          "value": 17675041
+        },
+        {
+          "kind": "advance",
+          "value": 17672958
+        },
+        {
+          "kind": "advance",
+          "value": 17710416
+        },
+        {
+          "kind": "advance",
+          "value": 16276667
+        },
+        {
+          "kind": "advance",
+          "value": 17674415
+        },
+        {
+          "kind": "advance",
+          "value": 17689459
+        },
+        {
+          "kind": "advance",
+          "value": 16248874
+        },
+        {
+          "kind": "advance",
+          "value": 17668333
+        },
+        {
+          "kind": "advance",
+          "value": 17677332
+        },
+        {
+          "kind": "advance",
+          "value": 17655124
+        },
+        {
+          "kind": "advance",
+          "value": 17672792
+        },
+        {
+          "kind": "advance",
+          "value": 17674458
+        },
+        {
+          "kind": "advance",
+          "value": 17678542
+        },
+        {
+          "kind": "advance",
+          "value": 17694624
+        },
+        {
+          "kind": "advance",
+          "value": 17674083
+        },
+        {
+          "kind": "advance",
+          "value": 16279958
+        },
+        {
+          "kind": "advance",
+          "value": 17682916
+        },
+        {
+          "kind": "advance",
+          "value": 17665875
+        },
+        {
+          "kind": "advance",
+          "value": 17683959
+        },
+        {
+          "kind": "advance",
+          "value": 17281374
+        },
+        {
+          "kind": "advance",
+          "value": 16995416
+        },
+        {
+          "kind": "advance",
+          "value": 15757999
+        },
+        {
+          "kind": "advance",
+          "value": 17660125
+        },
+        {
+          "kind": "advance",
+          "value": 17693959
+        },
+        {
+          "kind": "advance",
+          "value": 17653207
+        },
+        {
+          "kind": "advance",
+          "value": 17188792
+        },
+        {
+          "kind": "advance",
+          "value": 17652915
+        },
+        {
+          "kind": "advance",
+          "value": 17673500
+        },
+        {
+          "kind": "advance",
+          "value": 17020124
+        },
+        {
+          "kind": "advance",
+          "value": 16440124
+        },
+        {
+          "kind": "advance",
+          "value": 17678167
+        },
+        {
+          "kind": "advance",
+          "value": 17666124
+        },
+        {
+          "kind": "advance",
+          "value": 17672042
+        },
+        {
+          "kind": "advance",
+          "value": 17670541
+        },
+        {
+          "kind": "advance",
+          "value": 17692708
+        },
+        {
+          "kind": "advance",
+          "value": 17656540
+        },
+        {
+          "kind": "advance",
+          "value": 16128084
+        },
+        {
+          "kind": "advance",
+          "value": 16644665
+        },
+        {
+          "kind": "advance",
+          "value": 16450666
+        },
+        {
+          "kind": "advance",
+          "value": 17642499
+        },
+        {
+          "kind": "advance",
+          "value": 15888875
+        },
+        {
+          "kind": "advance",
+          "value": 17113332
+        },
+        {
+          "kind": "advance",
+          "value": 17539666
+        },
+        {
+          "kind": "advance",
+          "value": 17669542
+        },
+        {
+          "kind": "advance",
+          "value": 16488749
+        },
+        {
+          "kind": "advance",
+          "value": 16367250
+        },
+        {
+          "kind": "advance",
+          "value": 16742290
+        },
+        {
+          "kind": "advance",
+          "value": 17692791
+        },
+        {
+          "kind": "advance",
+          "value": 17636707
+        },
+        {
+          "kind": "advance",
+          "value": 17660417
+        },
+        {
+          "kind": "advance",
+          "value": 17686124
+        },
+        {
+          "kind": "advance",
+          "value": 16727708
+        },
+        {
+          "kind": "advance",
+          "value": 17586041
+        },
+        {
+          "kind": "advance",
+          "value": 17685208
+        },
+        {
+          "kind": "advance",
+          "value": 15876042
+        },
+        {
+          "kind": "advance",
+          "value": 16047916
+        },
+        {
+          "kind": "advance",
+          "value": 17656208
+        },
+        {
+          "kind": "advance",
+          "value": 17666958
+        },
+        {
+          "kind": "advance",
+          "value": 16328749
+        },
+        {
+          "kind": "advance",
+          "value": 16571875
+        },
+        {
+          "kind": "advance",
+          "value": 17659666
+        },
+        {
+          "kind": "advance",
+          "value": 16822292
+        },
+        {
+          "kind": "advance",
+          "value": 17664665
+        },
+        {
+          "kind": "advance",
+          "value": 17688958
+        },
+        {
+          "kind": "advance",
+          "value": 17641458
+        },
+        {
+          "kind": "advance",
+          "value": 17675541
+        },
+        {
+          "kind": "advance",
+          "value": 17185458
+        },
+        {
+          "kind": "advance",
+          "value": 17669207
+        },
+        {
+          "kind": "advance",
+          "value": 17679749
+        },
+        {
+          "kind": "advance",
+          "value": 15987708
+        },
+        {
+          "kind": "advance",
+          "value": 15720458
+        },
+        {
+          "kind": "advance",
+          "value": 17665416
+        },
+        {
+          "kind": "advance",
+          "value": 16394000
+        },
+        {
+          "kind": "advance",
+          "value": 16019832
+        },
+        {
+          "kind": "advance",
+          "value": 17676208
+        },
+        {
+          "kind": "advance",
+          "value": 17662792
+        },
+        {
+          "kind": "advance",
+          "value": 17676542
+        },
+        {
+          "kind": "advance",
+          "value": 17672082
+        },
+        {
+          "kind": "advance",
+          "value": 17692416
+        },
+        {
+          "kind": "advance",
+          "value": 17660583
+        },
+        {
+          "kind": "advance",
+          "value": 17676416
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17679083
+        },
+        {
+          "kind": "advance",
+          "value": 17675667
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17675707
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17684875
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 16631917
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17203500
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 16704999
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17665250
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17668082
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17659000
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17690792
+        },
+        {
+          "kind": "advance",
+          "value": 16545207
+        },
+        {
+          "kind": "advance",
+          "value": 17648708
+        },
+        {
+          "kind": "advance",
+          "value": 17703500
+        },
+        {
+          "kind": "advance",
+          "value": 17648916
+        },
+        {
+          "kind": "advance",
+          "value": 16941208
+        },
+        {
+          "kind": "advance",
+          "value": 16551958
+        },
+        {
+          "kind": "advance",
+          "value": 17541875
+        },
+        {
+          "kind": "advance",
+          "value": 16508665
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17679249
+        },
+        {
+          "kind": "advance",
+          "value": 17747292
+        },
+        {
+          "kind": "advance",
+          "value": 16694291
+        },
+        {
+          "kind": "advance",
+          "value": 17671290
+        },
+        {
+          "kind": "advance",
+          "value": 17668250
+        },
+        {
+          "kind": "advance",
+          "value": 17672959
+        },
+        {
+          "kind": "advance",
+          "value": 17677040
+        },
+        {
+          "kind": "advance",
+          "value": 17676709
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17670582
+        },
+        {
+          "kind": "advance",
+          "value": 17713292
+        },
+        {
+          "kind": "advance",
+          "value": 17733999
+        },
+        {
+          "kind": "advance",
+          "value": 17679999
+        },
+        {
+          "kind": "advance",
+          "value": 17605625
+        },
+        {
+          "kind": "advance",
+          "value": 17660166
+        },
+        {
+          "kind": "advance",
+          "value": 17670333
+        },
+        {
+          "kind": "advance",
+          "value": 17688957
+        },
+        {
+          "kind": "advance",
+          "value": 17668750
+        },
+        {
+          "kind": "advance",
+          "value": 17674874
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17732332
+        },
+        {
+          "kind": "advance",
+          "value": 17653459
+        },
+        {
+          "kind": "advance",
+          "value": 17665790
+        },
+        {
+          "kind": "advance",
+          "value": 17666583
+        },
+        {
+          "kind": "advance",
+          "value": 17664582
+        },
+        {
+          "kind": "advance",
+          "value": 17709708
+        },
+        {
+          "kind": "advance",
+          "value": 29958833
+        },
+        {
+          "kind": "advance",
+          "value": 17343500
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 16533707
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 16771167
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17281000
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17695332
+        },
+        {
+          "kind": "advance",
+          "value": 17673542
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17668582
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 16117792
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17653374
+        },
+        {
+          "kind": "advance",
+          "value": 17235582
+        },
+        {
+          "kind": "advance",
+          "value": 17664167
+        },
+        {
+          "kind": "advance",
+          "value": 17680250
+        },
+        {
+          "kind": "advance",
+          "value": 17714957
+        },
+        {
+          "kind": "advance",
+          "value": 17629500
+        },
+        {
+          "kind": "advance",
+          "value": 16033417
+        },
+        {
+          "kind": "advance",
+          "value": 16038707
+        },
+        {
+          "kind": "advance",
+          "value": 17643208
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17668333
+        },
+        {
+          "kind": "advance",
+          "value": 17659041
+        },
+        {
+          "kind": "advance",
+          "value": 16134667
+        },
+        {
+          "kind": "advance",
+          "value": 17667749
+        },
+        {
+          "kind": "advance",
+          "value": 17678666
+        },
+        {
+          "kind": "advance",
+          "value": 17663500
+        },
+        {
+          "kind": "advance",
+          "value": 17677040
+        },
+        {
+          "kind": "advance",
+          "value": 17705084
+        },
+        {
+          "kind": "advance",
+          "value": 17678957
+        },
+        {
+          "kind": "advance",
+          "value": 17697332
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17636458
+        },
+        {
+          "kind": "advance",
+          "value": 17673708
+        },
+        {
+          "kind": "advance",
+          "value": 17671749
+        },
+        {
+          "kind": "advance",
+          "value": 17675667
+        },
+        {
+          "kind": "advance",
+          "value": 17673666
+        },
+        {
+          "kind": "advance",
+          "value": 17694499
+        },
+        {
+          "kind": "advance",
+          "value": 17672542
+        },
+        {
+          "kind": "advance",
+          "value": 17686082
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17672584
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17655457
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17669832
+        },
+        {
+          "kind": "advance",
+          "value": 17670375
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17689417
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17689957
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17671292
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 15832207
+        },
+        {
+          "kind": "advance",
+          "value": 17670250
+        },
+        {
+          "kind": "advance",
+          "value": 17677792
+        },
+        {
+          "kind": "advance",
+          "value": 16789499
+        },
+        {
+          "kind": "advance",
+          "value": 17674458
+        },
+        {
+          "kind": "advance",
+          "value": 17650166
+        },
+        {
+          "kind": "advance",
+          "value": 17711666
+        },
+        {
+          "kind": "advance",
+          "value": 17646125
+        },
+        {
+          "kind": "advance",
+          "value": 17677875
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17666124
+        },
+        {
+          "kind": "advance",
+          "value": 17671000
+        },
+        {
+          "kind": "advance",
+          "value": 17670415
+        },
+        {
+          "kind": "advance",
+          "value": 17572000
+        },
+        {
+          "kind": "advance",
+          "value": 17670542
+        },
+        {
+          "kind": "advance",
+          "value": 17673791
+        },
+        {
+          "kind": "advance",
+          "value": 17681582
+        },
+        {
+          "kind": "advance",
+          "value": 17671750
+        },
+        {
+          "kind": "advance",
+          "value": 17670250
+        },
+        {
+          "kind": "advance",
+          "value": 17679166
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 15953540
+        },
+        {
+          "kind": "advance",
+          "value": 17676792
+        },
+        {
+          "kind": "advance",
+          "value": 17665333
+        },
+        {
+          "kind": "advance",
+          "value": 17670749
+        },
+        {
+          "kind": "advance",
+          "value": 17679875
+        },
+        {
+          "kind": "advance",
+          "value": 16158584
+        },
+        {
+          "kind": "advance",
+          "value": 17353582
+        },
+        {
+          "kind": "advance",
+          "value": 17671000
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17682124
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17675207
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17102750
+        },
+        {
+          "kind": "advance",
+          "value": 16662000
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17675624
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17365709
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17609957
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 15991083
+        },
+        {
+          "kind": "advance",
+          "value": 17666166
+        },
+        {
+          "kind": "advance",
+          "value": 17706542
+        },
+        {
+          "kind": "advance",
+          "value": 17667333
+        },
+        {
+          "kind": "advance",
+          "value": 17655374
+        },
+        {
+          "kind": "advance",
+          "value": 17681207
+        },
+        {
+          "kind": "advance",
+          "value": 17668666
+        },
+        {
+          "kind": "advance",
+          "value": 16360958
+        },
+        {
+          "kind": "advance",
+          "value": 17123166
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17668874
+        },
+        {
+          "kind": "advance",
+          "value": 17443125
+        },
+        {
+          "kind": "advance",
+          "value": 17700207
+        },
+        {
+          "kind": "advance",
+          "value": 16427292
+        },
+        {
+          "kind": "advance",
+          "value": 17712499
+        },
+        {
+          "kind": "advance",
+          "value": 17025167
+        },
+        {
+          "kind": "advance",
+          "value": 17295833
+        },
+        {
+          "kind": "advance",
+          "value": 17584082
+        },
+        {
+          "kind": "advance",
+          "value": 16658124
+        },
+        {
+          "kind": "advance",
+          "value": 17672959
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17664624
+        },
+        {
+          "kind": "advance",
+          "value": 16974875
+        },
+        {
+          "kind": "advance",
+          "value": 17672207
+        },
+        {
+          "kind": "advance",
+          "value": 17678082
+        },
+        {
+          "kind": "advance",
+          "value": 17689500
+        },
+        {
+          "kind": "advance",
+          "value": 17693667
+        },
+        {
+          "kind": "advance",
+          "value": 17657749
+        },
+        {
+          "kind": "advance",
+          "value": 16908208
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17570083
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17664790
+        },
+        {
+          "kind": "advance",
+          "value": 17135458
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17671500
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17684041
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17672374
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17708291
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17641708
+        },
+        {
+          "kind": "advance",
+          "value": 17699874
+        },
+        {
+          "kind": "advance",
+          "value": 17999334
+        },
+        {
+          "kind": "advance",
+          "value": 17362332
+        },
+        {
+          "kind": "advance",
+          "value": 17096374
+        },
+        {
+          "kind": "advance",
+          "value": 17671500
+        },
+        {
+          "kind": "advance",
+          "value": 17662916
+        },
+        {
+          "kind": "advance",
+          "value": 17666416
+        },
+        {
+          "kind": "advance",
+          "value": 17693666
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17673333
+        },
+        {
+          "kind": "advance",
+          "value": 17757916
+        },
+        {
+          "kind": "advance",
+          "value": 17585667
+        },
+        {
+          "kind": "advance",
+          "value": 17690249
+        },
+        {
+          "kind": "advance",
+          "value": 17693458
+        },
+        {
+          "kind": "advance",
+          "value": 17155416
+        },
+        {
+          "kind": "advance",
+          "value": 17682624
+        },
+        {
+          "kind": "advance",
+          "value": 17702208
+        },
+        {
+          "kind": "advance",
+          "value": 17730499
+        },
+        {
+          "kind": "advance",
+          "value": 17702375
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 16697375
+        },
+        {
+          "kind": "advance",
+          "value": 17788458
+        },
+        {
+          "kind": "advance",
+          "value": 16944834
+        },
+        {
+          "kind": "advance",
+          "value": 17660874
+        },
+        {
+          "kind": "advance",
+          "value": 16182708
+        },
+        {
+          "kind": "advance",
+          "value": 17685291
+        },
+        {
+          "kind": "advance",
+          "value": 17688500
+        },
+        {
+          "kind": "advance",
+          "value": 17657249
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17692500
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17676624
+        },
+        {
+          "kind": "advance",
+          "value": 17663124
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17666874
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17679207
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17703667
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17658915
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17679709
+        },
+        {
+          "kind": "advance",
+          "value": 17688875
+        },
+        {
+          "kind": "advance",
+          "value": 17660040
+        },
+        {
+          "kind": "advance",
+          "value": 17664874
+        },
+        {
+          "kind": "advance",
+          "value": 17682041
+        },
+        {
+          "kind": "advance",
+          "value": 17680082
+        },
+        {
+          "kind": "advance",
+          "value": 17317667
+        },
+        {
+          "kind": "advance",
+          "value": 17701041
+        },
+        {
+          "kind": "advance",
+          "value": 17678915
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 16923459
+        },
+        {
+          "kind": "advance",
+          "value": 17668791
+        },
+        {
+          "kind": "advance",
+          "value": 17675374
+        },
+        {
+          "kind": "advance",
+          "value": 16375167
+        },
+        {
+          "kind": "advance",
+          "value": 17648125
+        },
+        {
+          "kind": "advance",
+          "value": 17679458
+        },
+        {
+          "kind": "advance",
+          "value": 17668999
+        },
+        {
+          "kind": "advance",
+          "value": 17689084
+        },
+        {
+          "kind": "advance",
+          "value": 17665416
+        },
+        {
+          "kind": "advance",
+          "value": 17707333
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17656625
+        },
+        {
+          "kind": "advance",
+          "value": 17662082
+        },
+        {
+          "kind": "advance",
+          "value": 17673791
+        },
+        {
+          "kind": "advance",
+          "value": 15961541
+        },
+        {
+          "kind": "advance",
+          "value": 16766458
+        },
+        {
+          "kind": "advance",
+          "value": 17683540
+        },
+        {
+          "kind": "advance",
+          "value": 17663124
+        },
+        {
+          "kind": "advance",
+          "value": 17250709
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 15733500
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17657333
+        },
+        {
+          "kind": "advance",
+          "value": 17673582
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17675959
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        }
+      ],
+      "pause_after": {
+        "ticks": 108,
+        "samples": 170093
+      },
+      "game": 2,
+      "source_loads": [
+        {
+          "key": "a1/HUUMA.EFC",
+          "size": 1127
+        },
+        {
+          "key": "a1/STAGE0.M",
+          "size": 2322
+        }
+      ],
+      "requests": 275,
+      "effects_started": 62,
+      "stats": {
+        "pcm_hash": "1b92a8f2ea0ed789",
+        "playing": 1,
+        "interrupts": 889,
+        "cycles": 32134763,
+        "pending": 849,
+        "nonzero": 240556,
+        "samples": 385617,
+        "queued": 384768
+      },
+      "pcm_path": "snapshot/pc98-audio-1.pcm",
+      "loads": [
+        {
+          "path": "snapshot/pc98-audio-1-input-1.bin",
+          "effects": true,
+          "size": 1127,
+          "sha256": "8bb2e609a0b8789728c431000b2d17de9e15969177e525ed4cd104928aedc830"
+        },
+        {
+          "path": "snapshot/pc98-audio-1-input-2.bin",
+          "effects": false,
+          "size": 2322,
+          "sha256": "9e21a9a19fa3ff697945a8e10edd18a6081f1669d3efb25b3bf932c07f4d1b12"
+        }
+      ],
+      "bytes": 1542468,
+      "elapsed_ns": 8033690977,
+      "renders": 457,
+      "ticks": 350,
+      "handle": 1,
+      "pause_before": {
+        "ticks": 108,
+        "samples": 98424
+      },
+      "pcm_sha256": "8297e6bfb78a4f926a5548c611b447e5e9b37767dfef99cc69bf83076db47294"
+    },
+    {
+      "trace": [
+        {
+          "kind": "load",
+          "input": 1
+        },
+        {
+          "kind": "load",
+          "input": 2
+        },
+        {
+          "kind": "command",
+          "value": 0
+        },
+        {
+          "kind": "advance",
+          "value": 5093041
+        },
+        {
+          "kind": "advance",
+          "value": 17306833
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17686458
+        },
+        {
+          "kind": "advance",
+          "value": 16769291
+        },
+        {
+          "kind": "advance",
+          "value": 16207874
+        },
+        {
+          "kind": "advance",
+          "value": 17671917
+        },
+        {
+          "kind": "advance",
+          "value": 17676874
+        },
+        {
+          "kind": "advance",
+          "value": 17678167
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17675874
+        },
+        {
+          "kind": "advance",
+          "value": 17313290
+        },
+        {
+          "kind": "advance",
+          "value": 17684375
+        },
+        {
+          "kind": "advance",
+          "value": 16827458
+        },
+        {
+          "kind": "advance",
+          "value": 17667082
+        },
+        {
+          "kind": "advance",
+          "value": 17684417
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 15743250
+        },
+        {
+          "kind": "advance",
+          "value": 17654707
+        },
+        {
+          "kind": "advance",
+          "value": 17671458
+        },
+        {
+          "kind": "advance",
+          "value": 17678749
+        },
+        {
+          "kind": "advance",
+          "value": 17687709
+        },
+        {
+          "kind": "advance",
+          "value": 17671540
+        },
+        {
+          "kind": "advance",
+          "value": 17650791
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17700250
+        },
+        {
+          "kind": "advance",
+          "value": 17651999
+        },
+        {
+          "kind": "advance",
+          "value": 17671542
+        },
+        {
+          "kind": "advance",
+          "value": 17681708
+        },
+        {
+          "kind": "advance",
+          "value": 17674041
+        },
+        {
+          "kind": "advance",
+          "value": 17682082
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17664041
+        },
+        {
+          "kind": "advance",
+          "value": 16276041
+        },
+        {
+          "kind": "advance",
+          "value": 17666084
+        },
+        {
+          "kind": "advance",
+          "value": 16156832
+        },
+        {
+          "kind": "advance",
+          "value": 17663583
+        },
+        {
+          "kind": "advance",
+          "value": 17675917
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17686166
+        },
+        {
+          "kind": "advance",
+          "value": 17669124
+        },
+        {
+          "kind": "advance",
+          "value": 17694333
+        },
+        {
+          "kind": "advance",
+          "value": 17650499
+        },
+        {
+          "kind": "advance",
+          "value": 17723542
+        },
+        {
+          "kind": "advance",
+          "value": 17633874
+        },
+        {
+          "kind": "advance",
+          "value": 17693791
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17653958
+        },
+        {
+          "kind": "advance",
+          "value": 17692041
+        },
+        {
+          "kind": "advance",
+          "value": 17690999
+        },
+        {
+          "kind": "advance",
+          "value": 17668624
+        },
+        {
+          "kind": "advance",
+          "value": 17666667
+        },
+        {
+          "kind": "advance",
+          "value": 17673916
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17670958
+        },
+        {
+          "kind": "advance",
+          "value": 17673874
+        },
+        {
+          "kind": "advance",
+          "value": 17671875
+        },
+        {
+          "kind": "advance",
+          "value": 16543957
+        },
+        {
+          "kind": "advance",
+          "value": 17658791
+        },
+        {
+          "kind": "advance",
+          "value": 17670625
+        },
+        {
+          "kind": "advance",
+          "value": 15896249
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17645542
+        },
+        {
+          "kind": "advance",
+          "value": 16283875
+        },
+        {
+          "kind": "advance",
+          "value": 17624916
+        },
+        {
+          "kind": "advance",
+          "value": 16527374
+        },
+        {
+          "kind": "advance",
+          "value": 15937916
+        },
+        {
+          "kind": "advance",
+          "value": 17331582
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17694167
+        },
+        {
+          "kind": "advance",
+          "value": 17648374
+        },
+        {
+          "kind": "advance",
+          "value": 17667333
+        },
+        {
+          "kind": "advance",
+          "value": 17677917
+        },
+        {
+          "kind": "advance",
+          "value": 17678542
+        },
+        {
+          "kind": "advance",
+          "value": 17676999
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17667999
+        },
+        {
+          "kind": "advance",
+          "value": 17678541
+        },
+        {
+          "kind": "advance",
+          "value": 17601499
+        },
+        {
+          "kind": "advance",
+          "value": 17679417
+        },
+        {
+          "kind": "advance",
+          "value": 17505708
+        },
+        {
+          "kind": "advance",
+          "value": 17655542
+        },
+        {
+          "kind": "advance",
+          "value": 17676124
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17668916
+        },
+        {
+          "kind": "advance",
+          "value": 17702333
+        },
+        {
+          "kind": "advance",
+          "value": 15899042
+        },
+        {
+          "kind": "advance",
+          "value": 16190040
+        },
+        {
+          "kind": "advance",
+          "value": 17646084
+        },
+        {
+          "kind": "advance",
+          "value": 15966500
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 16668374
+        },
+        {
+          "kind": "advance",
+          "value": 17647332
+        },
+        {
+          "kind": "advance",
+          "value": 17684417
+        },
+        {
+          "kind": "advance",
+          "value": 17658665
+        },
+        {
+          "kind": "advance",
+          "value": 15740500
+        },
+        {
+          "kind": "advance",
+          "value": 17661041
+        },
+        {
+          "kind": "advance",
+          "value": 17356042
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17680332
+        },
+        {
+          "kind": "advance",
+          "value": 17233042
+        },
+        {
+          "kind": "advance",
+          "value": 17661625
+        },
+        {
+          "kind": "advance",
+          "value": 16743707
+        },
+        {
+          "kind": "advance",
+          "value": 17659292
+        },
+        {
+          "kind": "advance",
+          "value": 17755165
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17720584
+        },
+        {
+          "kind": "advance",
+          "value": 17569374
+        },
+        {
+          "kind": "advance",
+          "value": 17717000
+        },
+        {
+          "kind": "advance",
+          "value": 17668582
+        },
+        {
+          "kind": "advance",
+          "value": 17676833
+        },
+        {
+          "kind": "advance",
+          "value": 17674834
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17655374
+        },
+        {
+          "kind": "advance",
+          "value": 17692999
+        },
+        {
+          "kind": "advance",
+          "value": 17686041
+        },
+        {
+          "kind": "advance",
+          "value": 17689583
+        },
+        {
+          "kind": "advance",
+          "value": 17648000
+        },
+        {
+          "kind": "advance",
+          "value": 17687124
+        },
+        {
+          "kind": "advance",
+          "value": 17676291
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 16208084
+        },
+        {
+          "kind": "advance",
+          "value": 17690207
+        },
+        {
+          "kind": "advance",
+          "value": 17123083
+        },
+        {
+          "kind": "advance",
+          "value": 15949166
+        },
+        {
+          "kind": "advance",
+          "value": 17682374
+        },
+        {
+          "kind": "advance",
+          "value": 17656458
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17686083
+        },
+        {
+          "kind": "advance",
+          "value": 17658333
+        },
+        {
+          "kind": "advance",
+          "value": 17682999
+        },
+        {
+          "kind": "advance",
+          "value": 17671250
+        },
+        {
+          "kind": "advance",
+          "value": 17726957
+        },
+        {
+          "kind": "advance",
+          "value": 17650625
+        },
+        {
+          "kind": "advance",
+          "value": 17807041
+        },
+        {
+          "kind": "advance",
+          "value": 17571874
+        },
+        {
+          "kind": "advance",
+          "value": 17662417
+        },
+        {
+          "kind": "advance",
+          "value": 16064874
+        },
+        {
+          "kind": "advance",
+          "value": 15719500
+        },
+        {
+          "kind": "advance",
+          "value": 17660749
+        },
+        {
+          "kind": "advance",
+          "value": 17691666
+        },
+        {
+          "kind": "advance",
+          "value": 16679834
+        },
+        {
+          "kind": "advance",
+          "value": 17208749
+        },
+        {
+          "kind": "advance",
+          "value": 17696540
+        },
+        {
+          "kind": "advance",
+          "value": 17665124
+        },
+        {
+          "kind": "advance",
+          "value": 16246625
+        },
+        {
+          "kind": "advance",
+          "value": 17661834
+        },
+        {
+          "kind": "advance",
+          "value": 17736332
+        },
+        {
+          "kind": "advance",
+          "value": 17705291
+        },
+        {
+          "kind": "advance",
+          "value": 17624124
+        },
+        {
+          "kind": "advance",
+          "value": 17413207
+        },
+        {
+          "kind": "advance",
+          "value": 17681458
+        },
+        {
+          "kind": "advance",
+          "value": 17843750
+        },
+        {
+          "kind": "advance",
+          "value": 17529999
+        },
+        {
+          "kind": "advance",
+          "value": 17656167
+        },
+        {
+          "kind": "advance",
+          "value": 17683417
+        },
+        {
+          "kind": "advance",
+          "value": 17674332
+        },
+        {
+          "kind": "advance",
+          "value": 17684666
+        },
+        {
+          "kind": "advance",
+          "value": 17673207
+        },
+        {
+          "kind": "advance",
+          "value": 17675875
+        },
+        {
+          "kind": "advance",
+          "value": 17663582
+        },
+        {
+          "kind": "advance",
+          "value": 17679834
+        },
+        {
+          "kind": "advance",
+          "value": 17765208
+        },
+        {
+          "kind": "advance",
+          "value": 17600124
+        },
+        {
+          "kind": "advance",
+          "value": 17666708
+        },
+        {
+          "kind": "advance",
+          "value": 17683916
+        },
+        {
+          "kind": "advance",
+          "value": 17663958
+        },
+        {
+          "kind": "advance",
+          "value": 17688666
+        },
+        {
+          "kind": "advance",
+          "value": 17659542
+        },
+        {
+          "kind": "advance",
+          "value": 17849457
+        },
+        {
+          "kind": "advance",
+          "value": 17576792
+        },
+        {
+          "kind": "advance",
+          "value": 17380290
+        },
+        {
+          "kind": "advance",
+          "value": 16397584
+        },
+        {
+          "kind": "advance",
+          "value": 17614541
+        },
+        {
+          "kind": "advance",
+          "value": 17667084
+        },
+        {
+          "kind": "advance",
+          "value": 17671708
+        },
+        {
+          "kind": "advance",
+          "value": 16609166
+        },
+        {
+          "kind": "advance",
+          "value": 17672750
+        },
+        {
+          "kind": "advance",
+          "value": 17667540
+        },
+        {
+          "kind": "advance",
+          "value": 16875458
+        },
+        {
+          "kind": "advance",
+          "value": 17498250
+        },
+        {
+          "kind": "advance",
+          "value": 17668083
+        },
+        {
+          "kind": "advance",
+          "value": 17787791
+        },
+        {
+          "kind": "advance",
+          "value": 17599666
+        },
+        {
+          "kind": "advance",
+          "value": 17671416
+        },
+        {
+          "kind": "advance",
+          "value": 16670125
+        },
+        {
+          "kind": "advance",
+          "value": 17671582
+        },
+        {
+          "kind": "advance",
+          "value": 17659750
+        },
+        {
+          "kind": "advance",
+          "value": 17686999
+        },
+        {
+          "kind": "advance",
+          "value": 15963708
+        },
+        {
+          "kind": "advance",
+          "value": 16096041
+        },
+        {
+          "kind": "advance",
+          "value": 17658083
+        },
+        {
+          "kind": "advance",
+          "value": 17672708
+        },
+        {
+          "kind": "advance",
+          "value": 17676957
+        },
+        {
+          "kind": "advance",
+          "value": 17233209
+        },
+        {
+          "kind": "advance",
+          "value": 17649583
+        },
+        {
+          "kind": "advance",
+          "value": 17807416
+        },
+        {
+          "kind": "advance",
+          "value": 17589416
+        },
+        {
+          "kind": "advance",
+          "value": 17641833
+        },
+        {
+          "kind": "advance",
+          "value": 15679415
+        },
+        {
+          "kind": "advance",
+          "value": 17669375
+        },
+        {
+          "kind": "advance",
+          "value": 17690917
+        },
+        {
+          "kind": "advance",
+          "value": 17658291
+        },
+        {
+          "kind": "advance",
+          "value": 17690374
+        },
+        {
+          "kind": "advance",
+          "value": 17686665
+        },
+        {
+          "kind": "advance",
+          "value": 17677000
+        },
+        {
+          "kind": "advance",
+          "value": 17682958
+        },
+        {
+          "kind": "advance",
+          "value": 16345666
+        },
+        {
+          "kind": "advance",
+          "value": 17763250
+        },
+        {
+          "kind": "advance",
+          "value": 17654916
+        },
+        {
+          "kind": "advance",
+          "value": 16641791
+        },
+        {
+          "kind": "advance",
+          "value": 17530916
+        },
+        {
+          "kind": "advance",
+          "value": 17641666
+        },
+        {
+          "kind": "advance",
+          "value": 17660042
+        },
+        {
+          "kind": "advance",
+          "value": 17674165
+        },
+        {
+          "kind": "advance",
+          "value": 17676792
+        },
+        {
+          "kind": "advance",
+          "value": 17665832
+        },
+        {
+          "kind": "advance",
+          "value": 17765709
+        },
+        {
+          "kind": "advance",
+          "value": 17664791
+        },
+        {
+          "kind": "advance",
+          "value": 17651249
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17666250
+        },
+        {
+          "kind": "advance",
+          "value": 17662750
+        },
+        {
+          "kind": "advance",
+          "value": 17692124
+        },
+        {
+          "kind": "advance",
+          "value": 17669667
+        },
+        {
+          "kind": "advance",
+          "value": 17669375
+        },
+        {
+          "kind": "advance",
+          "value": 17667749
+        },
+        {
+          "kind": "advance",
+          "value": 17700167
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17735540
+        },
+        {
+          "kind": "advance",
+          "value": 17623084
+        },
+        {
+          "kind": "advance",
+          "value": 17665790
+        },
+        {
+          "kind": "advance",
+          "value": 17423292
+        },
+        {
+          "kind": "advance",
+          "value": 15973791
+        },
+        {
+          "kind": "advance",
+          "value": 17686499
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17661374
+        },
+        {
+          "kind": "advance",
+          "value": 17680957
+        },
+        {
+          "kind": "advance",
+          "value": 17669999
+        },
+        {
+          "kind": "advance",
+          "value": 17762083
+        },
+        {
+          "kind": "advance",
+          "value": 17618000
+        },
+        {
+          "kind": "advance",
+          "value": 17692875
+        },
+        {
+          "kind": "advance",
+          "value": 15832916
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17683042
+        },
+        {
+          "kind": "advance",
+          "value": 16451915
+        },
+        {
+          "kind": "advance",
+          "value": 17533459
+        },
+        {
+          "kind": "advance",
+          "value": 16067374
+        },
+        {
+          "kind": "advance",
+          "value": 17667666
+        },
+        {
+          "kind": "advance",
+          "value": 17682584
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 15873207
+        },
+        {
+          "kind": "advance",
+          "value": 16524333
+        },
+        {
+          "kind": "advance",
+          "value": 17671625
+        },
+        {
+          "kind": "advance",
+          "value": 16985333
+        },
+        {
+          "kind": "advance",
+          "value": 17674208
+        },
+        {
+          "kind": "advance",
+          "value": 16739791
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17321750
+        },
+        {
+          "kind": "advance",
+          "value": 17675749
+        },
+        {
+          "kind": "advance",
+          "value": 17666833
+        },
+        {
+          "kind": "advance",
+          "value": 16052083
+        },
+        {
+          "kind": "advance",
+          "value": 17657250
+        },
+        {
+          "kind": "advance",
+          "value": 16650124
+        },
+        {
+          "kind": "advance",
+          "value": 16677916
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17694832
+        },
+        {
+          "kind": "advance",
+          "value": 17652834
+        },
+        {
+          "kind": "advance",
+          "value": 17680207
+        },
+        {
+          "kind": "advance",
+          "value": 17682750
+        },
+        {
+          "kind": "advance",
+          "value": 15823791
+        },
+        {
+          "kind": "advance",
+          "value": 15692500
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 16873874
+        },
+        {
+          "kind": "advance",
+          "value": 17682541
+        },
+        {
+          "kind": "advance",
+          "value": 17687624
+        },
+        {
+          "kind": "advance",
+          "value": 17351333
+        },
+        {
+          "kind": "advance",
+          "value": 16976790
+        },
+        {
+          "kind": "advance",
+          "value": 17675750
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17682041
+        },
+        {
+          "kind": "advance",
+          "value": 17659999
+        },
+        {
+          "kind": "advance",
+          "value": 17682374
+        },
+        {
+          "kind": "advance",
+          "value": 17682041
+        },
+        {
+          "kind": "advance",
+          "value": 17661749
+        },
+        {
+          "kind": "advance",
+          "value": 17687540
+        },
+        {
+          "kind": "advance",
+          "value": 17670875
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17676624
+        },
+        {
+          "kind": "advance",
+          "value": 17698291
+        },
+        {
+          "kind": "advance",
+          "value": 17669124
+        },
+        {
+          "kind": "advance",
+          "value": 17651082
+        },
+        {
+          "kind": "advance",
+          "value": 17677042
+        },
+        {
+          "kind": "advance",
+          "value": 17684999
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17670208
+        },
+        {
+          "kind": "advance",
+          "value": 17766250
+        },
+        {
+          "kind": "advance",
+          "value": 16590541
+        },
+        {
+          "kind": "advance",
+          "value": 17612957
+        },
+        {
+          "kind": "advance",
+          "value": 17443542
+        },
+        {
+          "kind": "advance",
+          "value": 17723791
+        },
+        {
+          "kind": "advance",
+          "value": 16050833
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17639291
+        },
+        {
+          "kind": "advance",
+          "value": 15956250
+        },
+        {
+          "kind": "advance",
+          "value": 17622124
+        },
+        {
+          "kind": "advance",
+          "value": 15934666
+        },
+        {
+          "kind": "advance",
+          "value": 17678542
+        },
+        {
+          "kind": "advance",
+          "value": 16347749
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 16569292
+        },
+        {
+          "kind": "advance",
+          "value": 17656958
+        },
+        {
+          "kind": "advance",
+          "value": 17671791
+        },
+        {
+          "kind": "advance",
+          "value": 17671708
+        },
+        {
+          "kind": "advance",
+          "value": 17667625
+        },
+        {
+          "kind": "advance",
+          "value": 16318832
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17676624
+        },
+        {
+          "kind": "advance",
+          "value": 17672666
+        },
+        {
+          "kind": "advance",
+          "value": 17735542
+        },
+        {
+          "kind": "advance",
+          "value": 17639332
+        },
+        {
+          "kind": "advance",
+          "value": 16727874
+        },
+        {
+          "kind": "advance",
+          "value": 17544124
+        },
+        {
+          "kind": "advance",
+          "value": 17658292
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17682624
+        },
+        {
+          "kind": "advance",
+          "value": 17683374
+        },
+        {
+          "kind": "advance",
+          "value": 17681083
+        },
+        {
+          "kind": "advance",
+          "value": 17667042
+        },
+        {
+          "kind": "advance",
+          "value": 17667790
+        },
+        {
+          "kind": "advance",
+          "value": 17670792
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17676750
+        },
+        {
+          "kind": "advance",
+          "value": 17662749
+        },
+        {
+          "kind": "advance",
+          "value": 17681083
+        },
+        {
+          "kind": "advance",
+          "value": 17674209
+        },
+        {
+          "kind": "advance",
+          "value": 17678000
+        },
+        {
+          "kind": "advance",
+          "value": 17668707
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17676291
+        },
+        {
+          "kind": "advance",
+          "value": 17673916
+        },
+        {
+          "kind": "advance",
+          "value": 17674874
+        },
+        {
+          "kind": "advance",
+          "value": 17670124
+        },
+        {
+          "kind": "advance",
+          "value": 17675542
+        },
+        {
+          "kind": "advance",
+          "value": 17708458
+        },
+        {
+          "kind": "advance",
+          "value": 17659999
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17663166
+        },
+        {
+          "kind": "advance",
+          "value": 17675417
+        },
+        {
+          "kind": "advance",
+          "value": 17707250
+        },
+        {
+          "kind": "advance",
+          "value": 17675166
+        },
+        {
+          "kind": "advance",
+          "value": 17650584
+        },
+        {
+          "kind": "advance",
+          "value": 16790207
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17674957
+        },
+        {
+          "kind": "advance",
+          "value": 17748749
+        },
+        {
+          "kind": "advance",
+          "value": 15739959
+        },
+        {
+          "kind": "advance",
+          "value": 17685166
+        },
+        {
+          "kind": "advance",
+          "value": 17662167
+        },
+        {
+          "kind": "advance",
+          "value": 15724624
+        },
+        {
+          "kind": "advance",
+          "value": 16712374
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17684124
+        },
+        {
+          "kind": "advance",
+          "value": 17679458
+        },
+        {
+          "kind": "advance",
+          "value": 17664833
+        },
+        {
+          "kind": "advance",
+          "value": 17678999
+        },
+        {
+          "kind": "advance",
+          "value": 15847791
+        },
+        {
+          "kind": "advance",
+          "value": 17671749
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17695374
+        },
+        {
+          "kind": "advance",
+          "value": 17650959
+        },
+        {
+          "kind": "advance",
+          "value": 16937625
+        },
+        {
+          "kind": "advance",
+          "value": 17675540
+        },
+        {
+          "kind": "advance",
+          "value": 16930666
+        },
+        {
+          "kind": "advance",
+          "value": 16490125
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 16378458
+        },
+        {
+          "kind": "advance",
+          "value": 17677084
+        },
+        {
+          "kind": "advance",
+          "value": 17690207
+        },
+        {
+          "kind": "advance",
+          "value": 17658917
+        },
+        {
+          "kind": "advance",
+          "value": 17675915
+        },
+        {
+          "kind": "advance",
+          "value": 17692625
+        },
+        {
+          "kind": "advance",
+          "value": 17647709
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17709000
+        },
+        {
+          "kind": "advance",
+          "value": 17654750
+        },
+        {
+          "kind": "advance",
+          "value": 17540332
+        },
+        {
+          "kind": "advance",
+          "value": 17665042
+        },
+        {
+          "kind": "advance",
+          "value": 17585583
+        },
+        {
+          "kind": "advance",
+          "value": 17636207
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 16351333
+        },
+        {
+          "kind": "advance",
+          "value": 17659291
+        },
+        {
+          "kind": "advance",
+          "value": 16492208
+        },
+        {
+          "kind": "advance",
+          "value": 17667999
+        },
+        {
+          "kind": "advance",
+          "value": 17539124
+        },
+        {
+          "kind": "advance",
+          "value": 17651333
+        },
+        {
+          "kind": "advance",
+          "value": 17675417
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 15886416
+        },
+        {
+          "kind": "advance",
+          "value": 17665875
+        },
+        {
+          "kind": "advance",
+          "value": 17677583
+        },
+        {
+          "kind": "advance",
+          "value": 16519333
+        },
+        {
+          "kind": "advance",
+          "value": 15850625
+        },
+        {
+          "kind": "advance",
+          "value": 17671749
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 16561416
+        },
+        {
+          "kind": "advance",
+          "value": 17667041
+        },
+        {
+          "kind": "advance",
+          "value": 17679041
+        },
+        {
+          "kind": "advance",
+          "value": 15799083
+        },
+        {
+          "kind": "advance",
+          "value": 17671959
+        },
+        {
+          "kind": "advance",
+          "value": 17694540
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17681750
+        },
+        {
+          "kind": "advance",
+          "value": 17652292
+        },
+        {
+          "kind": "advance",
+          "value": 15748749
+        },
+        {
+          "kind": "advance",
+          "value": 17687291
+        },
+        {
+          "kind": "advance",
+          "value": 17644499
+        },
+        {
+          "kind": "advance",
+          "value": 16647166
+        },
+        {
+          "kind": "advance",
+          "value": 16453874
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17051459
+        },
+        {
+          "kind": "advance",
+          "value": 17678541
+        },
+        {
+          "kind": "advance",
+          "value": 17678333
+        },
+        {
+          "kind": "advance",
+          "value": 17669832
+        },
+        {
+          "kind": "advance",
+          "value": 16371583
+        },
+        {
+          "kind": "advance",
+          "value": 17591459
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17301874
+        },
+        {
+          "kind": "advance",
+          "value": 17681375
+        },
+        {
+          "kind": "advance",
+          "value": 16000416
+        },
+        {
+          "kind": "advance",
+          "value": 15990583
+        },
+        {
+          "kind": "advance",
+          "value": 17198707
+        },
+        {
+          "kind": "advance",
+          "value": 17664249
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17671999
+        },
+        {
+          "kind": "advance",
+          "value": 17349333
+        },
+        {
+          "kind": "advance",
+          "value": 17677292
+        },
+        {
+          "kind": "advance",
+          "value": 17693582
+        },
+        {
+          "kind": "advance",
+          "value": 17638375
+        },
+        {
+          "kind": "advance",
+          "value": 17727124
+        },
+        {
+          "kind": "advance",
+          "value": 17626708
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 16284833
+        },
+        {
+          "kind": "advance",
+          "value": 15716750
+        },
+        {
+          "kind": "advance",
+          "value": 17665958
+        },
+        {
+          "kind": "advance",
+          "value": 17668291
+        },
+        {
+          "kind": "advance",
+          "value": 17693124
+        },
+        {
+          "kind": "advance",
+          "value": 17665625
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17668167
+        },
+        {
+          "kind": "advance",
+          "value": 17578666
+        },
+        {
+          "kind": "advance",
+          "value": 17677708
+        },
+        {
+          "kind": "advance",
+          "value": 17692790
+        },
+        {
+          "kind": "advance",
+          "value": 17169374
+        },
+        {
+          "kind": "advance",
+          "value": 17656499
+        },
+        {
+          "kind": "advance",
+          "value": 17669084
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 16091125
+        },
+        {
+          "kind": "advance",
+          "value": 17689500
+        },
+        {
+          "kind": "advance",
+          "value": 16092916
+        },
+        {
+          "kind": "advance",
+          "value": 16090875
+        },
+        {
+          "kind": "advance",
+          "value": 15919416
+        },
+        {
+          "kind": "advance",
+          "value": 17655208
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17508584
+        },
+        {
+          "kind": "advance",
+          "value": 17674457
+        },
+        {
+          "kind": "advance",
+          "value": 17685333
+        },
+        {
+          "kind": "advance",
+          "value": 17677041
+        },
+        {
+          "kind": "advance",
+          "value": 16312208
+        },
+        {
+          "kind": "advance",
+          "value": 16709750
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17492167
+        },
+        {
+          "kind": "advance",
+          "value": 17659917
+        },
+        {
+          "kind": "advance",
+          "value": 15980540
+        },
+        {
+          "kind": "advance",
+          "value": 17671834
+        },
+        {
+          "kind": "advance",
+          "value": 17680291
+        },
+        {
+          "kind": "advance",
+          "value": 16661041
+        },
+        {
+          "kind": "advance",
+          "value": 17687750
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17498499
+        },
+        {
+          "kind": "advance",
+          "value": 16086874
+        },
+        {
+          "kind": "advance",
+          "value": 17667792
+        },
+        {
+          "kind": "advance",
+          "value": 15718000
+        },
+        {
+          "kind": "advance",
+          "value": 17630290
+        },
+        {
+          "kind": "advance",
+          "value": 17674625
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17665666
+        },
+        {
+          "kind": "advance",
+          "value": 17693582
+        },
+        {
+          "kind": "advance",
+          "value": 17659834
+        },
+        {
+          "kind": "advance",
+          "value": 17673790
+        },
+        {
+          "kind": "advance",
+          "value": 17705583
+        },
+        {
+          "kind": "advance",
+          "value": 17656040
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 16931749
+        },
+        {
+          "kind": "advance",
+          "value": 17673042
+        },
+        {
+          "kind": "advance",
+          "value": 16812541
+        },
+        {
+          "kind": "advance",
+          "value": 17055000
+        },
+        {
+          "kind": "advance",
+          "value": 17680833
+        },
+        {
+          "kind": "advance",
+          "value": 16512916
+        },
+        {
+          "kind": "advance",
+          "value": 16658332
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17670208
+        },
+        {
+          "kind": "advance",
+          "value": 16447000
+        },
+        {
+          "kind": "advance",
+          "value": 17697708
+        },
+        {
+          "kind": "advance",
+          "value": 17277833
+        },
+        {
+          "kind": "advance",
+          "value": 15968208
+        },
+        {
+          "kind": "advance",
+          "value": 17193583
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17684250
+        },
+        {
+          "kind": "advance",
+          "value": 17646041
+        },
+        {
+          "kind": "advance",
+          "value": 17692791
+        },
+        {
+          "kind": "advance",
+          "value": 17687042
+        },
+        {
+          "kind": "advance",
+          "value": 16673582
+        },
+        {
+          "kind": "advance",
+          "value": 17672500
+        },
+        {
+          "kind": "advance",
+          "value": 17675042
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17686457
+        },
+        {
+          "kind": "advance",
+          "value": 17679292
+        },
+        {
+          "kind": "advance",
+          "value": 15955375
+        },
+        {
+          "kind": "advance",
+          "value": 17682582
+        }
+      ],
+      "pause_after": {
+        "ticks": 109,
+        "samples": 168399
+      },
+      "game": 4,
+      "source_loads": [
+        {
+          "key": "a1/MIKO.EFC",
+          "size": 1045
+        },
+        {
+          "key": "a1/ST00.M26",
+          "size": 3976
+        }
+      ],
+      "requests": 415,
+      "effects_started": 59,
+      "stats": {
+        "pcm_hash": "f7b17796bacadcb1",
+        "playing": 1,
+        "interrupts": 865,
+        "cycles": 32032624,
+        "pending": 0,
+        "nonzero": 382305,
+        "samples": 384391,
+        "queued": 384391
+      },
+      "pcm_path": "snapshot/pc98-audio-2.pcm",
+      "loads": [
+        {
+          "path": "snapshot/pc98-audio-2-input-1.bin",
+          "effects": true,
+          "size": 1045,
+          "sha256": "63c27c6cd39567910e8b1ff16fee60be889b67aa04dfde3695e6212d531497c7"
+        },
+        {
+          "path": "snapshot/pc98-audio-2-input-2.bin",
+          "effects": false,
+          "size": 3976,
+          "sha256": "6a5d5f5cd75c7ea47f87add1eb87c34ddc23bb96e10191e93eb396752875d7cf"
+        }
+      ],
+      "bytes": 1537564,
+      "elapsed_ns": 8008156063,
+      "renders": 462,
+      "ticks": 354,
+      "handle": 2,
+      "pause_before": {
+        "ticks": 109,
+        "samples": 96368
+      },
+      "pcm_sha256": "5064596ae468034d9223f7344a8696bac342532222a0e7f80e3a42042b2bdbf2"
+    },
+    {
+      "trace": [
+        {
+          "kind": "load",
+          "input": 1
+        },
+        {
+          "kind": "load",
+          "input": 2
+        },
+        {
+          "kind": "command",
+          "value": 0
+        },
+        {
+          "kind": "advance",
+          "value": 3968792
+        },
+        {
+          "kind": "advance",
+          "value": 17304165
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17695500
+        },
+        {
+          "kind": "advance",
+          "value": 17698458
+        },
+        {
+          "kind": "advance",
+          "value": 16734666
+        },
+        {
+          "kind": "advance",
+          "value": 16343291
+        },
+        {
+          "kind": "advance",
+          "value": 17671958
+        },
+        {
+          "kind": "advance",
+          "value": 17667917
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17687332
+        },
+        {
+          "kind": "advance",
+          "value": 17663250
+        },
+        {
+          "kind": "advance",
+          "value": 16707709
+        },
+        {
+          "kind": "advance",
+          "value": 17667416
+        },
+        {
+          "kind": "advance",
+          "value": 16341249
+        },
+        {
+          "kind": "advance",
+          "value": 16737958
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17677666
+        },
+        {
+          "kind": "advance",
+          "value": 15957249
+        },
+        {
+          "kind": "advance",
+          "value": 15729459
+        },
+        {
+          "kind": "advance",
+          "value": 15999458
+        },
+        {
+          "kind": "advance",
+          "value": 17451208
+        },
+        {
+          "kind": "advance",
+          "value": 17199041
+        },
+        {
+          "kind": "advance",
+          "value": 17660375
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17669166
+        },
+        {
+          "kind": "advance",
+          "value": 17668082
+        },
+        {
+          "kind": "advance",
+          "value": 17693500
+        },
+        {
+          "kind": "advance",
+          "value": 17681042
+        },
+        {
+          "kind": "advance",
+          "value": 17691665
+        },
+        {
+          "kind": "advance",
+          "value": 17668417
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17672832
+        },
+        {
+          "kind": "advance",
+          "value": 17680750
+        },
+        {
+          "kind": "advance",
+          "value": 17658417
+        },
+        {
+          "kind": "advance",
+          "value": 17695249
+        },
+        {
+          "kind": "advance",
+          "value": 17671083
+        },
+        {
+          "kind": "advance",
+          "value": 17684666
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17668999
+        },
+        {
+          "kind": "advance",
+          "value": 17681250
+        },
+        {
+          "kind": "advance",
+          "value": 17676166
+        },
+        {
+          "kind": "advance",
+          "value": 17659415
+        },
+        {
+          "kind": "advance",
+          "value": 17668042
+        },
+        {
+          "kind": "advance",
+          "value": 17039333
+        },
+        {
+          "kind": "advance",
+          "value": 17677333
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17689708
+        },
+        {
+          "kind": "advance",
+          "value": 17673917
+        },
+        {
+          "kind": "advance",
+          "value": 17694832
+        },
+        {
+          "kind": "advance",
+          "value": 17739875
+        },
+        {
+          "kind": "advance",
+          "value": 17013124
+        },
+        {
+          "kind": "advance",
+          "value": 17708000
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 16326208
+        },
+        {
+          "kind": "advance",
+          "value": 16852041
+        },
+        {
+          "kind": "advance",
+          "value": 17638749
+        },
+        {
+          "kind": "advance",
+          "value": 17675708
+        },
+        {
+          "kind": "advance",
+          "value": 17680583
+        },
+        {
+          "kind": "advance",
+          "value": 17670666
+        },
+        {
+          "kind": "advance",
+          "value": 17667208
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17678791
+        },
+        {
+          "kind": "advance",
+          "value": 17691333
+        },
+        {
+          "kind": "advance",
+          "value": 16732582
+        },
+        {
+          "kind": "advance",
+          "value": 17754542
+        },
+        {
+          "kind": "advance",
+          "value": 17623916
+        },
+        {
+          "kind": "advance",
+          "value": 17660083
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17573290
+        },
+        {
+          "kind": "advance",
+          "value": 17663124
+        },
+        {
+          "kind": "advance",
+          "value": 17670209
+        },
+        {
+          "kind": "advance",
+          "value": 17683790
+        },
+        {
+          "kind": "advance",
+          "value": 17661500
+        },
+        {
+          "kind": "advance",
+          "value": 16187416
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 16892082
+        },
+        {
+          "kind": "advance",
+          "value": 17673834
+        },
+        {
+          "kind": "advance",
+          "value": 17670415
+        },
+        {
+          "kind": "advance",
+          "value": 17692416
+        },
+        {
+          "kind": "advance",
+          "value": 16593458
+        },
+        {
+          "kind": "advance",
+          "value": 17668750
+        },
+        {
+          "kind": "advance",
+          "value": 17667208
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17696249
+        },
+        {
+          "kind": "advance",
+          "value": 17672125
+        },
+        {
+          "kind": "advance",
+          "value": 17688541
+        },
+        {
+          "kind": "advance",
+          "value": 16152249
+        },
+        {
+          "kind": "advance",
+          "value": 17675250
+        },
+        {
+          "kind": "advance",
+          "value": 17696208
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 15723290
+        },
+        {
+          "kind": "advance",
+          "value": 17667625
+        },
+        {
+          "kind": "advance",
+          "value": 17703333
+        },
+        {
+          "kind": "advance",
+          "value": 17668750
+        },
+        {
+          "kind": "advance",
+          "value": 17672208
+        },
+        {
+          "kind": "advance",
+          "value": 17665749
+        },
+        {
+          "kind": "advance",
+          "value": 17070208
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17686875
+        },
+        {
+          "kind": "advance",
+          "value": 17671958
+        },
+        {
+          "kind": "advance",
+          "value": 17664125
+        },
+        {
+          "kind": "advance",
+          "value": 17685040
+        },
+        {
+          "kind": "advance",
+          "value": 17650667
+        },
+        {
+          "kind": "advance",
+          "value": 17666125
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17726500
+        },
+        {
+          "kind": "advance",
+          "value": 16403167
+        },
+        {
+          "kind": "advance",
+          "value": 17681540
+        },
+        {
+          "kind": "advance",
+          "value": 17615916
+        },
+        {
+          "kind": "advance",
+          "value": 16356625
+        },
+        {
+          "kind": "advance",
+          "value": 17663666
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17672665
+        },
+        {
+          "kind": "advance",
+          "value": 17686625
+        },
+        {
+          "kind": "advance",
+          "value": 16904167
+        },
+        {
+          "kind": "advance",
+          "value": 15840624
+        },
+        {
+          "kind": "advance",
+          "value": 17159166
+        },
+        {
+          "kind": "advance",
+          "value": 17660625
+        },
+        {
+          "kind": "advance",
+          "value": 17678957
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17672750
+        },
+        {
+          "kind": "advance",
+          "value": 17687416
+        },
+        {
+          "kind": "advance",
+          "value": 17688082
+        },
+        {
+          "kind": "advance",
+          "value": 17658417
+        },
+        {
+          "kind": "advance",
+          "value": 17683290
+        },
+        {
+          "kind": "advance",
+          "value": 17722459
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17633666
+        },
+        {
+          "kind": "advance",
+          "value": 17705458
+        },
+        {
+          "kind": "advance",
+          "value": 17649750
+        },
+        {
+          "kind": "advance",
+          "value": 17657540
+        },
+        {
+          "kind": "advance",
+          "value": 17690167
+        },
+        {
+          "kind": "advance",
+          "value": 17685499
+        },
+        {
+          "kind": "advance",
+          "value": 17694707
+        },
+        {
+          "kind": "advance",
+          "value": 17662833
+        },
+        {
+          "kind": "advance",
+          "value": 17288083
+        },
+        {
+          "kind": "advance",
+          "value": 16002291
+        },
+        {
+          "kind": "advance",
+          "value": 17636625
+        },
+        {
+          "kind": "advance",
+          "value": 17685332
+        },
+        {
+          "kind": "advance",
+          "value": 16698208
+        },
+        {
+          "kind": "advance",
+          "value": 17069249
+        },
+        {
+          "kind": "advance",
+          "value": 16949667
+        },
+        {
+          "kind": "advance",
+          "value": 17689708
+        },
+        {
+          "kind": "advance",
+          "value": 17664374
+        },
+        {
+          "kind": "advance",
+          "value": 17768917
+        },
+        {
+          "kind": "advance",
+          "value": 17302124
+        },
+        {
+          "kind": "advance",
+          "value": 17620125
+        },
+        {
+          "kind": "advance",
+          "value": 17657999
+        },
+        {
+          "kind": "advance",
+          "value": 17676624
+        },
+        {
+          "kind": "advance",
+          "value": 17680500
+        },
+        {
+          "kind": "advance",
+          "value": 17694874
+        },
+        {
+          "kind": "advance",
+          "value": 17654375
+        },
+        {
+          "kind": "advance",
+          "value": 17680542
+        },
+        {
+          "kind": "advance",
+          "value": 17680499
+        },
+        {
+          "kind": "advance",
+          "value": 17696750
+        },
+        {
+          "kind": "advance",
+          "value": 17673457
+        },
+        {
+          "kind": "advance",
+          "value": 17683082
+        },
+        {
+          "kind": "advance",
+          "value": 17764708
+        },
+        {
+          "kind": "advance",
+          "value": 17583625
+        },
+        {
+          "kind": "advance",
+          "value": 16831124
+        },
+        {
+          "kind": "advance",
+          "value": 17668916
+        },
+        {
+          "kind": "advance",
+          "value": 17672458
+        },
+        {
+          "kind": "advance",
+          "value": 17662791
+        },
+        {
+          "kind": "advance",
+          "value": 15758375
+        },
+        {
+          "kind": "advance",
+          "value": 17695249
+        },
+        {
+          "kind": "advance",
+          "value": 17669958
+        },
+        {
+          "kind": "advance",
+          "value": 16643708
+        },
+        {
+          "kind": "advance",
+          "value": 17660874
+        },
+        {
+          "kind": "advance",
+          "value": 17727874
+        },
+        {
+          "kind": "advance",
+          "value": 17657542
+        },
+        {
+          "kind": "advance",
+          "value": 17704083
+        },
+        {
+          "kind": "advance",
+          "value": 17657916
+        },
+        {
+          "kind": "advance",
+          "value": 17675625
+        },
+        {
+          "kind": "advance",
+          "value": 17661958
+        },
+        {
+          "kind": "advance",
+          "value": 16448416
+        },
+        {
+          "kind": "advance",
+          "value": 17681083
+        },
+        {
+          "kind": "advance",
+          "value": 17662999
+        },
+        {
+          "kind": "advance",
+          "value": 17714625
+        },
+        {
+          "kind": "advance",
+          "value": 16003666
+        },
+        {
+          "kind": "advance",
+          "value": 17666500
+        },
+        {
+          "kind": "advance",
+          "value": 16808791
+        },
+        {
+          "kind": "advance",
+          "value": 17676374
+        },
+        {
+          "kind": "advance",
+          "value": 17666583
+        },
+        {
+          "kind": "advance",
+          "value": 16542041
+        },
+        {
+          "kind": "advance",
+          "value": 17672999
+        },
+        {
+          "kind": "advance",
+          "value": 17678250
+        },
+        {
+          "kind": "advance",
+          "value": 17667542
+        },
+        {
+          "kind": "advance",
+          "value": 17686333
+        },
+        {
+          "kind": "advance",
+          "value": 17668083
+        },
+        {
+          "kind": "advance",
+          "value": 17684374
+        },
+        {
+          "kind": "advance",
+          "value": 17675083
+        },
+        {
+          "kind": "advance",
+          "value": 17702125
+        },
+        {
+          "kind": "advance",
+          "value": 17657250
+        },
+        {
+          "kind": "advance",
+          "value": 17680541
+        },
+        {
+          "kind": "advance",
+          "value": 17681416
+        },
+        {
+          "kind": "advance",
+          "value": 17652292
+        },
+        {
+          "kind": "advance",
+          "value": 17177958
+        },
+        {
+          "kind": "advance",
+          "value": 16136333
+        },
+        {
+          "kind": "advance",
+          "value": 16545541
+        },
+        {
+          "kind": "advance",
+          "value": 17671583
+        },
+        {
+          "kind": "advance",
+          "value": 17672250
+        },
+        {
+          "kind": "advance",
+          "value": 17667666
+        },
+        {
+          "kind": "advance",
+          "value": 16711208
+        },
+        {
+          "kind": "advance",
+          "value": 17673041
+        },
+        {
+          "kind": "advance",
+          "value": 17681166
+        },
+        {
+          "kind": "advance",
+          "value": 16344207
+        },
+        {
+          "kind": "advance",
+          "value": 17182874
+        },
+        {
+          "kind": "advance",
+          "value": 17673084
+        },
+        {
+          "kind": "advance",
+          "value": 17673666
+        },
+        {
+          "kind": "advance",
+          "value": 17674209
+        },
+        {
+          "kind": "advance",
+          "value": 17759582
+        },
+        {
+          "kind": "advance",
+          "value": 15635124
+        },
+        {
+          "kind": "advance",
+          "value": 17689083
+        },
+        {
+          "kind": "advance",
+          "value": 17717083
+        },
+        {
+          "kind": "advance",
+          "value": 17614124
+        },
+        {
+          "kind": "advance",
+          "value": 17677499
+        },
+        {
+          "kind": "advance",
+          "value": 16460082
+        },
+        {
+          "kind": "advance",
+          "value": 17661250
+        },
+        {
+          "kind": "advance",
+          "value": 17679749
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17699500
+        },
+        {
+          "kind": "advance",
+          "value": 16876707
+        },
+        {
+          "kind": "advance",
+          "value": 17670709
+        },
+        {
+          "kind": "advance",
+          "value": 17671375
+        },
+        {
+          "kind": "advance",
+          "value": 17672624
+        },
+        {
+          "kind": "advance",
+          "value": 17674250
+        },
+        {
+          "kind": "advance",
+          "value": 17676624
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17677333
+        },
+        {
+          "kind": "advance",
+          "value": 17674291
+        },
+        {
+          "kind": "advance",
+          "value": 17682665
+        },
+        {
+          "kind": "advance",
+          "value": 16084041
+        },
+        {
+          "kind": "advance",
+          "value": 17680833
+        },
+        {
+          "kind": "advance",
+          "value": 17664500
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17661208
+        },
+        {
+          "kind": "advance",
+          "value": 16166749
+        },
+        {
+          "kind": "advance",
+          "value": 17663291
+        },
+        {
+          "kind": "advance",
+          "value": 15904416
+        },
+        {
+          "kind": "advance",
+          "value": 16052999
+        },
+        {
+          "kind": "advance",
+          "value": 17652625
+        },
+        {
+          "kind": "advance",
+          "value": 17675874
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17689875
+        },
+        {
+          "kind": "advance",
+          "value": 16809291
+        },
+        {
+          "kind": "advance",
+          "value": 17642999
+        },
+        {
+          "kind": "advance",
+          "value": 16455790
+        },
+        {
+          "kind": "advance",
+          "value": 15959167
+        },
+        {
+          "kind": "advance",
+          "value": 17658291
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 16766250
+        },
+        {
+          "kind": "advance",
+          "value": 16294999
+        },
+        {
+          "kind": "advance",
+          "value": 15813082
+        },
+        {
+          "kind": "advance",
+          "value": 17680707
+        },
+        {
+          "kind": "advance",
+          "value": 17653041
+        },
+        {
+          "kind": "advance",
+          "value": 17682292
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17684875
+        },
+        {
+          "kind": "advance",
+          "value": 17666125
+        },
+        {
+          "kind": "advance",
+          "value": 16739832
+        },
+        {
+          "kind": "advance",
+          "value": 17695874
+        },
+        {
+          "kind": "advance",
+          "value": 17281042
+        },
+        {
+          "kind": "advance",
+          "value": 17665375
+        },
+        {
+          "kind": "advance",
+          "value": 16758582
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17677250
+        },
+        {
+          "kind": "advance",
+          "value": 17680916
+        },
+        {
+          "kind": "advance",
+          "value": 16888124
+        },
+        {
+          "kind": "advance",
+          "value": 16569000
+        },
+        {
+          "kind": "advance",
+          "value": 17643583
+        },
+        {
+          "kind": "advance",
+          "value": 17679374
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17680542
+        },
+        {
+          "kind": "advance",
+          "value": 17666666
+        },
+        {
+          "kind": "advance",
+          "value": 17695749
+        },
+        {
+          "kind": "advance",
+          "value": 17669750
+        },
+        {
+          "kind": "advance",
+          "value": 17657541
+        },
+        {
+          "kind": "advance",
+          "value": 17706292
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17649041
+        },
+        {
+          "kind": "advance",
+          "value": 17666124
+        },
+        {
+          "kind": "advance",
+          "value": 17631084
+        },
+        {
+          "kind": "advance",
+          "value": 17674000
+        },
+        {
+          "kind": "advance",
+          "value": 17687208
+        },
+        {
+          "kind": "advance",
+          "value": 17697124
+        },
+        {
+          "kind": "advance",
+          "value": 17551042
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 16509000
+        },
+        {
+          "kind": "advance",
+          "value": 17630749
+        },
+        {
+          "kind": "advance",
+          "value": 16372582
+        },
+        {
+          "kind": "advance",
+          "value": 15993000
+        },
+        {
+          "kind": "advance",
+          "value": 16418333
+        },
+        {
+          "kind": "advance",
+          "value": 17709958
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17577833
+        },
+        {
+          "kind": "advance",
+          "value": 17695167
+        },
+        {
+          "kind": "advance",
+          "value": 16290291
+        },
+        {
+          "kind": "advance",
+          "value": 17666124
+        },
+        {
+          "kind": "advance",
+          "value": 17905083
+        },
+        {
+          "kind": "advance",
+          "value": 17371875
+        },
+        {
+          "kind": "advance",
+          "value": 16457207
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 15925291
+        },
+        {
+          "kind": "advance",
+          "value": 15507457
+        },
+        {
+          "kind": "advance",
+          "value": 16476999
+        },
+        {
+          "kind": "advance",
+          "value": 16914750
+        },
+        {
+          "kind": "advance",
+          "value": 17586332
+        },
+        {
+          "kind": "advance",
+          "value": 17632834
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17601707
+        },
+        {
+          "kind": "advance",
+          "value": 17664458
+        },
+        {
+          "kind": "advance",
+          "value": 17666374
+        },
+        {
+          "kind": "advance",
+          "value": 17758749
+        },
+        {
+          "kind": "advance",
+          "value": 17698042
+        },
+        {
+          "kind": "advance",
+          "value": 17594167
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17678000
+        },
+        {
+          "kind": "advance",
+          "value": 17701999
+        },
+        {
+          "kind": "advance",
+          "value": 17653500
+        },
+        {
+          "kind": "advance",
+          "value": 17676000
+        },
+        {
+          "kind": "advance",
+          "value": 17693750
+        },
+        {
+          "kind": "advance",
+          "value": 17663457
+        },
+        {
+          "kind": "advance",
+          "value": 17715041
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 16626290
+        },
+        {
+          "kind": "advance",
+          "value": 17648417
+        },
+        {
+          "kind": "advance",
+          "value": 17674041
+        },
+        {
+          "kind": "advance",
+          "value": 17692707
+        },
+        {
+          "kind": "advance",
+          "value": 17656042
+        },
+        {
+          "kind": "advance",
+          "value": 17671749
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17679958
+        },
+        {
+          "kind": "advance",
+          "value": 17668541
+        },
+        {
+          "kind": "advance",
+          "value": 17682290
+        },
+        {
+          "kind": "advance",
+          "value": 17672709
+        },
+        {
+          "kind": "advance",
+          "value": 17760790
+        },
+        {
+          "kind": "advance",
+          "value": 17700917
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17275417
+        },
+        {
+          "kind": "advance",
+          "value": 16910874
+        },
+        {
+          "kind": "advance",
+          "value": 17665625
+        },
+        {
+          "kind": "advance",
+          "value": 17670415
+        },
+        {
+          "kind": "advance",
+          "value": 17678042
+        },
+        {
+          "kind": "advance",
+          "value": 16485332
+        },
+        {
+          "kind": "advance",
+          "value": 17661374
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17507583
+        },
+        {
+          "kind": "advance",
+          "value": 17670999
+        },
+        {
+          "kind": "advance",
+          "value": 16403916
+        },
+        {
+          "kind": "advance",
+          "value": 17667416
+        },
+        {
+          "kind": "advance",
+          "value": 17708625
+        },
+        {
+          "kind": "advance",
+          "value": 17730833
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17645624
+        },
+        {
+          "kind": "advance",
+          "value": 17634833
+        },
+        {
+          "kind": "advance",
+          "value": 17666958
+        },
+        {
+          "kind": "advance",
+          "value": 17675332
+        },
+        {
+          "kind": "advance",
+          "value": 17672667
+        },
+        {
+          "kind": "advance",
+          "value": 17691957
+        },
+        {
+          "kind": "advance",
+          "value": 17711959
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17717165
+        },
+        {
+          "kind": "advance",
+          "value": 17651999
+        },
+        {
+          "kind": "advance",
+          "value": 17636834
+        },
+        {
+          "kind": "advance",
+          "value": 17676457
+        },
+        {
+          "kind": "advance",
+          "value": 17683499
+        },
+        {
+          "kind": "advance",
+          "value": 17674291
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17665166
+        },
+        {
+          "kind": "advance",
+          "value": 17030999
+        },
+        {
+          "kind": "advance",
+          "value": 17673166
+        },
+        {
+          "kind": "advance",
+          "value": 17701916
+        },
+        {
+          "kind": "advance",
+          "value": 17648540
+        },
+        {
+          "kind": "advance",
+          "value": 17671084
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17673000
+        },
+        {
+          "kind": "advance",
+          "value": 17678000
+        },
+        {
+          "kind": "advance",
+          "value": 17681374
+        },
+        {
+          "kind": "advance",
+          "value": 17671583
+        },
+        {
+          "kind": "advance",
+          "value": 17671874
+        },
+        {
+          "kind": "advance",
+          "value": 17677166
+        },
+        {
+          "kind": "advance",
+          "value": 17675125
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17673500
+        },
+        {
+          "kind": "advance",
+          "value": 17676540
+        },
+        {
+          "kind": "advance",
+          "value": 17670084
+        },
+        {
+          "kind": "advance",
+          "value": 17680583
+        },
+        {
+          "kind": "advance",
+          "value": 17669791
+        },
+        {
+          "kind": "advance",
+          "value": 17697250
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17662083
+        },
+        {
+          "kind": "advance",
+          "value": 17681207
+        },
+        {
+          "kind": "advance",
+          "value": 17677958
+        },
+        {
+          "kind": "advance",
+          "value": 17672750
+        },
+        {
+          "kind": "advance",
+          "value": 17673832
+        },
+        {
+          "kind": "advance",
+          "value": 17671083
+        },
+        {
+          "kind": "advance",
+          "value": 17544750
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 16966999
+        },
+        {
+          "kind": "advance",
+          "value": 17667334
+        },
+        {
+          "kind": "advance",
+          "value": 17683750
+        },
+        {
+          "kind": "advance",
+          "value": 17257874
+        },
+        {
+          "kind": "advance",
+          "value": 16283333
+        },
+        {
+          "kind": "advance",
+          "value": 17683832
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17662958
+        },
+        {
+          "kind": "advance",
+          "value": 17658291
+        },
+        {
+          "kind": "advance",
+          "value": 17694416
+        },
+        {
+          "kind": "advance",
+          "value": 17656041
+        },
+        {
+          "kind": "advance",
+          "value": 17680166
+        },
+        {
+          "kind": "advance",
+          "value": 17684292
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17676166
+        },
+        {
+          "kind": "advance",
+          "value": 17655916
+        },
+        {
+          "kind": "advance",
+          "value": 17316124
+        },
+        {
+          "kind": "advance",
+          "value": 17670167
+        },
+        {
+          "kind": "advance",
+          "value": 17677749
+        },
+        {
+          "kind": "advance",
+          "value": 17671832
+        },
+        {
+          "kind": "advance",
+          "value": 17671584
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17678041
+        },
+        {
+          "kind": "advance",
+          "value": 17700917
+        },
+        {
+          "kind": "advance",
+          "value": 17671958
+        },
+        {
+          "kind": "advance",
+          "value": 16221249
+        },
+        {
+          "kind": "advance",
+          "value": 16266958
+        },
+        {
+          "kind": "advance",
+          "value": 17669958
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17774708
+        },
+        {
+          "kind": "advance",
+          "value": 17672958
+        },
+        {
+          "kind": "advance",
+          "value": 17606250
+        },
+        {
+          "kind": "advance",
+          "value": 17681500
+        },
+        {
+          "kind": "advance",
+          "value": 16135374
+        },
+        {
+          "kind": "advance",
+          "value": 16243416
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 16062208
+        },
+        {
+          "kind": "advance",
+          "value": 16174457
+        },
+        {
+          "kind": "advance",
+          "value": 17648207
+        },
+        {
+          "kind": "advance",
+          "value": 17168791
+        },
+        {
+          "kind": "advance",
+          "value": 17679875
+        },
+        {
+          "kind": "advance",
+          "value": 17684249
+        },
+        {
+          "kind": "advance",
+          "value": 17676208
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17694958
+        },
+        {
+          "kind": "advance",
+          "value": 17669499
+        },
+        {
+          "kind": "advance",
+          "value": 17757208
+        },
+        {
+          "kind": "advance",
+          "value": 17598708
+        },
+        {
+          "kind": "advance",
+          "value": 17682041
+        },
+        {
+          "kind": "advance",
+          "value": 16080624
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17657042
+        },
+        {
+          "kind": "advance",
+          "value": 17673790
+        },
+        {
+          "kind": "advance",
+          "value": 17683375
+        },
+        {
+          "kind": "advance",
+          "value": 17699750
+        },
+        {
+          "kind": "advance",
+          "value": 17720958
+        },
+        {
+          "kind": "advance",
+          "value": 17338041
+        },
+        {
+          "kind": "advance",
+          "value": 17713916
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17643792
+        },
+        {
+          "kind": "advance",
+          "value": 17702624
+        },
+        {
+          "kind": "advance",
+          "value": 15905625
+        },
+        {
+          "kind": "advance",
+          "value": 17638749
+        },
+        {
+          "kind": "advance",
+          "value": 17660791
+        },
+        {
+          "kind": "advance",
+          "value": 17682750
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17669791
+        },
+        {
+          "kind": "advance",
+          "value": 17712125
+        },
+        {
+          "kind": "advance",
+          "value": 17639457
+        },
+        {
+          "kind": "advance",
+          "value": 16383000
+        },
+        {
+          "kind": "advance",
+          "value": 15902167
+        },
+        {
+          "kind": "advance",
+          "value": 17703999
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 16904875
+        },
+        {
+          "kind": "advance",
+          "value": 17667333
+        },
+        {
+          "kind": "advance",
+          "value": 17670583
+        },
+        {
+          "kind": "advance",
+          "value": 16889874
+        },
+        {
+          "kind": "advance",
+          "value": 17735457
+        },
+        {
+          "kind": "advance",
+          "value": 17675417
+        },
+        {
+          "kind": "advance",
+          "value": 17721916
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17677583
+        },
+        {
+          "kind": "advance",
+          "value": 16335583
+        },
+        {
+          "kind": "advance",
+          "value": 16282583
+        },
+        {
+          "kind": "advance",
+          "value": 17616458
+        },
+        {
+          "kind": "advance",
+          "value": 17020958
+        },
+        {
+          "kind": "advance",
+          "value": 16251082
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17664874
+        },
+        {
+          "kind": "advance",
+          "value": 17681750
+        },
+        {
+          "kind": "advance",
+          "value": 17683625
+        },
+        {
+          "kind": "advance",
+          "value": 17660833
+        },
+        {
+          "kind": "advance",
+          "value": 16653582
+        },
+        {
+          "kind": "advance",
+          "value": 17668792
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17377333
+        },
+        {
+          "kind": "advance",
+          "value": 16264457
+        },
+        {
+          "kind": "advance",
+          "value": 17697500
+        },
+        {
+          "kind": "advance",
+          "value": 17647291
+        },
+        {
+          "kind": "advance",
+          "value": 15745332
+        },
+        {
+          "kind": "advance",
+          "value": 17756999
+        },
+        {
+          "kind": "advance",
+          "value": 17686917
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17636499
+        },
+        {
+          "kind": "advance",
+          "value": 17668707
+        },
+        {
+          "kind": "advance",
+          "value": 16513542
+        },
+        {
+          "kind": "advance",
+          "value": 17660750
+        },
+        {
+          "kind": "advance",
+          "value": 17684333
+        },
+        {
+          "kind": "advance",
+          "value": 16221916
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17690833
+        },
+        {
+          "kind": "advance",
+          "value": 17684875
+        },
+        {
+          "kind": "advance",
+          "value": 17657083
+        },
+        {
+          "kind": "advance",
+          "value": 17680332
+        },
+        {
+          "kind": "advance",
+          "value": 17682207
+        },
+        {
+          "kind": "advance",
+          "value": 17682083
+        },
+        {
+          "kind": "advance",
+          "value": 17659833
+        },
+        {
+          "kind": "command",
+          "value": 3073
+        },
+        {
+          "kind": "advance",
+          "value": 17712958
+        },
+        {
+          "kind": "advance",
+          "value": 17681667
+        },
+        {
+          "kind": "advance",
+          "value": 17657916
+        }
+      ],
+      "pause_after": {
+        "ticks": 109,
+        "samples": 168228
+      },
+      "game": 5,
+      "source_loads": [
+        {
+          "key": "a2/MIKO.EFC",
+          "size": 1046
+        },
+        {
+          "key": "a2/ST00.M",
+          "size": 5672
+        }
+      ],
+      "requests": 414,
+      "effects_started": 59,
+      "stats": {
+        "pcm_hash": "4a93a5bb71d48507",
+        "playing": 1,
+        "interrupts": 928,
+        "cycles": 32043066,
+        "pending": 847,
+        "nonzero": 382315,
+        "samples": 384516,
+        "queued": 383669
+      },
+      "pcm_path": "snapshot/pc98-audio-3.pcm",
+      "loads": [
+        {
+          "path": "snapshot/pc98-audio-3-input-1.bin",
+          "effects": true,
+          "size": 1046,
+          "sha256": "a84a089bfc47ec2fe8702b181e6bffcf70cca7db5a41a7d5039e05c2e75b2e6a"
+        },
+        {
+          "path": "snapshot/pc98-audio-3-input-2.bin",
+          "effects": false,
+          "size": 5672,
+          "sha256": "76d007479480737ad6deee51cac786c10eacd776c280c446c13ab215878e76f0"
+        }
+      ],
+      "bytes": 1538064,
+      "elapsed_ns": 8010766561,
+      "renders": 461,
+      "ticks": 353,
+      "handle": 3,
+      "pause_before": {
+        "ticks": 109,
+        "samples": 96345
+      },
+      "pcm_sha256": "006d148da918a2dad27869c3e7a793b7fd00e48e86935702f08b10c2d337b46d"
+    }
+  ],
+  "passed": true,
+  "run_id": "386325d38096479b9022695ad3c29db9",
+  "board": "PC-9801-26K / 4MHz / 48kHz stereo",
+  "window": {
+    "visible": false,
+    "focused": false,
+    "activation_policy": 2
+  },
+  "finished": true,
+  "scope": "TH02/04/05正式Engine的原归档音乐/音效，通过PMD和YMFM提交实际音频设备；保存完整队列前PCM、全部装载字节和时长/命令轨迹。暂停原逻辑期间声音时钟继续。此项不替代完整关卡或其它音源配置。",
+  "source_fingerprint": "387a860ca82f526111ee7e9e9e95ebde9cb62452dd48df423602c2f26033bbf2",
+  "run": "/private/tmp/pc98-native-audio-20261211nz",
+  "binary_sha256": "97905ed3d2cbf67125b25f16b895efa16c78d61c3552dfb4c1c0c57ce1df7fb5"
+}

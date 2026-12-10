@@ -1,0 +1,9 @@
+{
+  "commands": 3168,
+  "bytes": 49674240,
+  "sha256": "dea6f66ef8c70bbfd5fa83fd6d1694d0091553b70f4ad6aed5136cac8e1cdffb",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "source_sha256": "a65bc9a88eb9b73eb0052f741e4ff3538d6ee54ebbae36d2fa58c781c13f7e87",
+  "runtime_sha256": "70384456ae1a14059a942a78cdf1ab530871b922d7cddc2ef694f9234357e235",
+  "scope": "固定仓库C++发射指令；16槽、18变换、完整/后续参数、复制游标、五难度及rank，700/701激光记录；不包含弹池与激光出生。字符串用可移植引用独立检查，不作为原始指针字节对照。"
+}

@@ -1,0 +1,917 @@
+{
+  "passed": true,
+  "diagnostic": true,
+  "run": "/private/tmp/th16-stage-logic-full-20261210b",
+  "scope": "冻结本作全部Lua与共用ECL，真实main的道中、中Boss及主Boss完整超时路线直到518(1)，逐项记录换段和符卡开始；固定零伤害/接触/靶点，MSG跳过，物品/HUD/声音/抖动/自机选项重建与季节条为显式外部边界；不含拾取、自机、实际绘制、击破路线或原生游戏验收。",
+  "chapters": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "results": [
+    {
+      "chapter": 1,
+      "frames": 12536,
+      "emitted_bullets": 15139,
+      "item_factory_calls": 169,
+      "safe_seed": 34720,
+      "safe_calls": 30749,
+      "unsafe_seed": 12673,
+      "unsafe_calls": 106396,
+      "shake_requests": 1,
+      "spawned_enemy_ids": 307,
+      "passed": true,
+      "wall_seconds": 22.422658167313784,
+      "phases": [
+        {
+          "frame": 3105,
+          "enemy_id": 122,
+          "program": "MBossEscape",
+          "reason": "timeout"
+        },
+        {
+          "frame": 7915,
+          "enemy_id": 306,
+          "program": "BossCard1",
+          "reason": "timeout"
+        },
+        {
+          "frame": 9415,
+          "enemy_id": 306,
+          "program": "Boss2",
+          "reason": "timeout"
+        },
+        {
+          "frame": 10915,
+          "enemy_id": 306,
+          "program": "BossCard2",
+          "reason": "timeout"
+        },
+        {
+          "frame": 12415,
+          "enemy_id": 306,
+          "program": "BossDead",
+          "reason": "timeout"
+        }
+      ],
+      "spells": [
+        {
+          "frame": 7915,
+          "id": 3,
+          "time": 1500,
+          "boss": 0,
+          "name": "蝶符「アゲハの鱗粉」"
+        },
+        {
+          "frame": 10915,
+          "id": 7,
+          "time": 1500,
+          "boss": 0,
+          "name": "蝶符「真夏の羽ばたき」"
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "frames": 16259,
+      "emitted_bullets": 27374,
+      "item_factory_calls": 270,
+      "safe_seed": 31435,
+      "safe_calls": 19110,
+      "unsafe_seed": 2240,
+      "unsafe_calls": 861422,
+      "shake_requests": 1,
+      "spawned_enemy_ids": 209,
+      "passed": true,
+      "wall_seconds": 46.13592404127121,
+      "phases": [
+        {
+          "frame": 7336,
+          "enemy_id": 206,
+          "program": "MBossEscape",
+          "reason": "timeout"
+        },
+        {
+          "frame": 9078,
+          "enemy_id": 208,
+          "program": "BossCard1",
+          "reason": "timeout"
+        },
+        {
+          "frame": 10878,
+          "enemy_id": 208,
+          "program": "Boss2",
+          "reason": "timeout"
+        },
+        {
+          "frame": 12378,
+          "enemy_id": 208,
+          "program": "BossCard2",
+          "reason": "timeout"
+        },
+        {
+          "frame": 14178,
+          "enemy_id": 208,
+          "program": "Boss3",
+          "reason": "timeout"
+        },
+        {
+          "frame": 16138,
+          "enemy_id": 208,
+          "program": "BossDead",
+          "reason": "timeout"
+        }
+      ],
+      "spells": [
+        {
+          "frame": 9078,
+          "id": 11,
+          "time": 1800,
+          "boss": 0,
+          "name": "雨符「呪われた柴榑雨」"
+        },
+        {
+          "frame": 12378,
+          "id": 15,
+          "time": 1800,
+          "boss": 0,
+          "name": "刃符「山姥の鬼包丁研ぎ」"
+        },
+        {
+          "frame": 14338,
+          "id": 19,
+          "time": 1800,
+          "boss": 0,
+          "name": "尽符「ブラッディマウンテンマーダー」"
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "frames": 20165,
+      "emitted_bullets": 48324,
+      "item_factory_calls": 295,
+      "safe_seed": 61996,
+      "safe_calls": 20849,
+      "unsafe_seed": 16697,
+      "unsafe_calls": 1047404,
+      "shake_requests": 1,
+      "spawned_enemy_ids": 337,
+      "passed": true,
+      "wall_seconds": 96.60482466686517,
+      "phases": [
+        {
+          "frame": 5992,
+          "enemy_id": 206,
+          "program": "MBossEscape",
+          "reason": "timeout"
+        },
+        {
+          "frame": 9724,
+          "enemy_id": 332,
+          "program": "BossCard1",
+          "reason": "timeout"
+        },
+        {
+          "frame": 11644,
+          "enemy_id": 332,
+          "program": "Boss2",
+          "reason": "timeout"
+        },
+        {
+          "frame": 13624,
+          "enemy_id": 332,
+          "program": "BossCard2",
+          "reason": "timeout"
+        },
+        {
+          "frame": 15604,
+          "enemy_id": 332,
+          "program": "Boss3",
+          "reason": "timeout"
+        },
+        {
+          "frame": 17644,
+          "enemy_id": 332,
+          "program": "BossCard3",
+          "reason": "timeout"
+        },
+        {
+          "frame": 20044,
+          "enemy_id": 332,
+          "program": "BossDead",
+          "reason": "timeout"
+        }
+      ],
+      "spells": [
+        {
+          "frame": 9724,
+          "id": 25,
+          "time": 1920,
+          "boss": 0,
+          "name": "狗符「山狗の散歩」"
+        },
+        {
+          "frame": 13624,
+          "id": 29,
+          "time": 1980,
+          "boss": 0,
+          "name": "独楽「カールアップアンドダイ」"
+        },
+        {
+          "frame": 17644,
+          "id": 33,
+          "time": 2400,
+          "boss": 0,
+          "name": "狛符「独り阿吽の呼吸」"
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "frames": 22526,
+      "emitted_bullets": 49400,
+      "item_factory_calls": 239,
+      "safe_seed": 8943,
+      "safe_calls": 55982,
+      "unsafe_seed": 25630,
+      "unsafe_calls": 274074,
+      "shake_requests": 1,
+      "spawned_enemy_ids": 298,
+      "passed": true,
+      "wall_seconds": 66.83649849984795,
+      "phases": [
+        {
+          "frame": 6424,
+          "enemy_id": 169,
+          "program": "MBossEscape",
+          "reason": "timeout"
+        },
+        {
+          "frame": 11785,
+          "enemy_id": 296,
+          "program": "BossCard1",
+          "reason": "timeout"
+        },
+        {
+          "frame": 13585,
+          "enemy_id": 296,
+          "program": "Boss2",
+          "reason": "timeout"
+        },
+        {
+          "frame": 15865,
+          "enemy_id": 296,
+          "program": "BossCard2",
+          "reason": "timeout"
+        },
+        {
+          "frame": 18145,
+          "enemy_id": 296,
+          "program": "Boss3",
+          "reason": "timeout"
+        },
+        {
+          "frame": 19945,
+          "enemy_id": 296,
+          "program": "BossCard3",
+          "reason": "timeout"
+        },
+        {
+          "frame": 22405,
+          "enemy_id": 296,
+          "program": "BossDead",
+          "reason": "timeout"
+        }
+      ],
+      "spells": [
+        {
+          "frame": 11785,
+          "id": 37,
+          "time": 1800,
+          "boss": 0,
+          "name": "魔符「即席菩提」"
+        },
+        {
+          "frame": 15865,
+          "id": 41,
+          "time": 2280,
+          "boss": 0,
+          "name": "魔符「ペットの巨大弾生命体」"
+        },
+        {
+          "frame": 19945,
+          "id": 45,
+          "time": 2460,
+          "boss": 0,
+          "name": "地蔵「業火救済」"
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "frames": 27453,
+      "emitted_bullets": 34862,
+      "item_factory_calls": 489,
+      "safe_seed": 22526,
+      "safe_calls": 64031,
+      "unsafe_seed": 32603,
+      "unsafe_calls": 757202,
+      "shake_requests": 2,
+      "spawned_enemy_ids": 243,
+      "passed": true,
+      "wall_seconds": 119.07330537540838,
+      "phases": [
+        {
+          "frame": 6089,
+          "enemy_id": 169,
+          "program": "MBossEscape",
+          "reason": "timeout"
+        },
+        {
+          "frame": 11611,
+          "enemy_id": 239,
+          "program": "BossCard1B",
+          "reason": "timeout"
+        },
+        {
+          "frame": 13411,
+          "enemy_id": 239,
+          "program": "Boss2B",
+          "reason": "timeout"
+        },
+        {
+          "frame": 15931,
+          "enemy_id": 239,
+          "program": "BossCard2B",
+          "reason": "timeout"
+        },
+        {
+          "frame": 17732,
+          "enemy_id": 238,
+          "program": "BossCard1Hide",
+          "reason": "timeout"
+        },
+        {
+          "frame": 18331,
+          "enemy_id": 239,
+          "program": "Boss3B",
+          "reason": "timeout"
+        },
+        {
+          "frame": 21151,
+          "enemy_id": 239,
+          "program": "BossCard3B",
+          "reason": "timeout"
+        },
+        {
+          "frame": 24151,
+          "enemy_id": 239,
+          "program": "Boss4B",
+          "reason": "timeout"
+        },
+        {
+          "frame": 27331,
+          "enemy_id": 239,
+          "program": "BossDeadB",
+          "reason": "timeout"
+        },
+        {
+          "frame": 27332,
+          "enemy_id": 238,
+          "program": "BossDead",
+          "reason": "timeout"
+        }
+      ],
+      "spells": [
+        {
+          "frame": 11611,
+          "id": 53,
+          "time": 1800,
+          "boss": 1,
+          "name": "茗荷「フォゲットユアネーム」"
+        },
+        {
+          "frame": 15931,
+          "id": 61,
+          "time": 2400,
+          "boss": 1,
+          "name": "冥加「ビハインドユー」"
+        },
+        {
+          "frame": 21151,
+          "id": 65,
+          "time": 3000,
+          "boss": 2,
+          "name": "狗符「山狗の散歩」"
+        },
+        {
+          "frame": 24332,
+          "id": 69,
+          "time": 3000,
+          "boss": 2,
+          "name": "狂舞「狂乱天狗怖し」"
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "frames": 39428,
+      "emitted_bullets": 94904,
+      "item_factory_calls": 497,
+      "safe_seed": 31855,
+      "safe_calls": 67632,
+      "unsafe_seed": 35057,
+      "unsafe_calls": 588982,
+      "shake_requests": 1,
+      "spawned_enemy_ids": 98,
+      "passed": true,
+      "wall_seconds": 153.41278450004756,
+      "phases": [
+        {
+          "frame": 6734,
+          "enemy_id": 89,
+          "program": "BossCard1",
+          "reason": "timeout"
+        },
+        {
+          "frame": 9434,
+          "enemy_id": 89,
+          "program": "Boss2",
+          "reason": "timeout"
+        },
+        {
+          "frame": 11834,
+          "enemy_id": 89,
+          "program": "BossCard2",
+          "reason": "timeout"
+        },
+        {
+          "frame": 14834,
+          "enemy_id": 89,
+          "program": "Boss3",
+          "reason": "timeout"
+        },
+        {
+          "frame": 17234,
+          "enemy_id": 89,
+          "program": "BossCard3",
+          "reason": "timeout"
+        },
+        {
+          "frame": 20234,
+          "enemy_id": 89,
+          "program": "Boss4",
+          "reason": "timeout"
+        },
+        {
+          "frame": 22634,
+          "enemy_id": 89,
+          "program": "BossCard4",
+          "reason": "timeout"
+        },
+        {
+          "frame": 25634,
+          "enemy_id": 89,
+          "program": "Boss5",
+          "reason": "timeout"
+        },
+        {
+          "frame": 28034,
+          "enemy_id": 89,
+          "program": "BossCard5",
+          "reason": "timeout"
+        },
+        {
+          "frame": 31638,
+          "enemy_id": 89,
+          "program": "Boss6",
+          "reason": "timeout"
+        },
+        {
+          "frame": 39158,
+          "enemy_id": 89,
+          "program": "BossDead",
+          "reason": "timeout"
+        }
+      ],
+      "spells": [
+        {
+          "frame": 6734,
+          "id": 73,
+          "time": 2700,
+          "boss": 0,
+          "name": "後符「絶対秘神の後光」"
+        },
+        {
+          "frame": 11834,
+          "id": 77,
+          "time": 3000,
+          "boss": 0,
+          "name": "裏夏「異常猛暑の焦土」"
+        },
+        {
+          "frame": 17234,
+          "id": 81,
+          "time": 3000,
+          "boss": 0,
+          "name": "裏秋「異常枯死の餓鬼」"
+        },
+        {
+          "frame": 22634,
+          "id": 85,
+          "time": 3000,
+          "boss": 0,
+          "name": "裏冬「異常降雪の雪だるま」"
+        },
+        {
+          "frame": 28038,
+          "id": 89,
+          "time": 3600,
+          "boss": 0,
+          "name": "裏春「異常落花の魔術使い」"
+        },
+        {
+          "frame": 31958,
+          "id": 93,
+          "time": 7200,
+          "boss": 0,
+          "name": "「裏・ブリージーチェリーブロッサム」"
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "frames": 102638,
+      "emitted_bullets": 204892,
+      "item_factory_calls": 4195,
+      "safe_seed": 35616,
+      "safe_calls": 106266,
+      "unsafe_seed": 14046,
+      "unsafe_calls": 1294050,
+      "shake_requests": 1,
+      "spawned_enemy_ids": 1487,
+      "passed": true,
+      "wall_seconds": 388.621150707826,
+      "phases": [
+        {
+          "frame": 6686,
+          "enemy_id": 182,
+          "program": "MBoss2",
+          "reason": "timeout"
+        },
+        {
+          "frame": 9846,
+          "enemy_id": 182,
+          "program": "MBoss3",
+          "reason": "timeout"
+        },
+        {
+          "frame": 13606,
+          "enemy_id": 182,
+          "program": "MBossEscape",
+          "reason": "timeout"
+        },
+        {
+          "frame": 13606,
+          "enemy_id": 184,
+          "program": "MBossBEscape",
+          "reason": "timeout"
+        },
+        {
+          "frame": 22836,
+          "enemy_id": 739,
+          "program": "BossCard1",
+          "reason": "timeout"
+        },
+        {
+          "frame": 27040,
+          "enemy_id": 739,
+          "program": "Boss2",
+          "reason": "timeout"
+        },
+        {
+          "frame": 30640,
+          "enemy_id": 739,
+          "program": "BossCard2",
+          "reason": "timeout"
+        },
+        {
+          "frame": 34840,
+          "enemy_id": 739,
+          "program": "Boss3",
+          "reason": "timeout"
+        },
+        {
+          "frame": 38440,
+          "enemy_id": 739,
+          "program": "BossCard3",
+          "reason": "timeout"
+        },
+        {
+          "frame": 42640,
+          "enemy_id": 739,
+          "program": "Boss4",
+          "reason": "timeout"
+        },
+        {
+          "frame": 46240,
+          "enemy_id": 739,
+          "program": "BossCard4",
+          "reason": "timeout"
+        },
+        {
+          "frame": 51040,
+          "enemy_id": 739,
+          "program": "Boss5",
+          "reason": "timeout"
+        },
+        {
+          "frame": 55240,
+          "enemy_id": 739,
+          "program": "BossCard5",
+          "reason": "timeout"
+        },
+        {
+          "frame": 60040,
+          "enemy_id": 739,
+          "program": "Boss6",
+          "reason": "timeout"
+        },
+        {
+          "frame": 64240,
+          "enemy_id": 739,
+          "program": "BossCard6",
+          "reason": "timeout"
+        },
+        {
+          "frame": 69040,
+          "enemy_id": 739,
+          "program": "Boss7",
+          "reason": "timeout"
+        },
+        {
+          "frame": 73240,
+          "enemy_id": 739,
+          "program": "BossCard7",
+          "reason": "timeout"
+        },
+        {
+          "frame": 78040,
+          "enemy_id": 739,
+          "program": "Boss8",
+          "reason": "timeout"
+        },
+        {
+          "frame": 82240,
+          "enemy_id": 739,
+          "program": "BossCard8",
+          "reason": "timeout"
+        },
+        {
+          "frame": 87640,
+          "enemy_id": 739,
+          "program": "Boss9",
+          "reason": "timeout"
+        },
+        {
+          "frame": 93220,
+          "enemy_id": 739,
+          "program": "Boss10",
+          "reason": "timeout"
+        },
+        {
+          "frame": 102400,
+          "enemy_id": 739,
+          "program": "BossDead",
+          "reason": "timeout"
+        }
+      ],
+      "spells": [
+        {
+          "frame": 3686,
+          "id": 106,
+          "time": 3000,
+          "boss": 1,
+          "name": "鼓舞「パワフルチアーズ」"
+        },
+        {
+          "frame": 6846,
+          "id": 107,
+          "time": 3000,
+          "boss": 1,
+          "name": "狂舞「クレイジーバックダンス」"
+        },
+        {
+          "frame": 10006,
+          "id": 108,
+          "time": 3600,
+          "boss": 1,
+          "name": "弾舞「二つ目の台風」"
+        },
+        {
+          "frame": 22840,
+          "id": 109,
+          "time": 4200,
+          "boss": 0,
+          "name": "秘儀「リバースインヴォーカー」"
+        },
+        {
+          "frame": 30640,
+          "id": 110,
+          "time": 4200,
+          "boss": 0,
+          "name": "秘儀「裏切りの後方射撃」"
+        },
+        {
+          "frame": 38440,
+          "id": 111,
+          "time": 4200,
+          "boss": 0,
+          "name": "秘儀「弾幕の玉繭」"
+        },
+        {
+          "frame": 46240,
+          "id": 112,
+          "time": 4800,
+          "boss": 0,
+          "name": "秘儀「穢那の火」"
+        },
+        {
+          "frame": 55240,
+          "id": 113,
+          "time": 4800,
+          "boss": 0,
+          "name": "秘儀「後戸の狂言」"
+        },
+        {
+          "frame": 64240,
+          "id": 114,
+          "time": 4800,
+          "boss": 0,
+          "name": "秘儀「マターラドゥッカ」"
+        },
+        {
+          "frame": 73240,
+          "id": 115,
+          "time": 4800,
+          "boss": 0,
+          "name": "秘儀「七星の剣」"
+        },
+        {
+          "frame": 82240,
+          "id": 116,
+          "time": 5400,
+          "boss": 0,
+          "name": "秘儀「無縁の芸能者」"
+        },
+        {
+          "frame": 87820,
+          "id": 117,
+          "time": 5400,
+          "boss": 0,
+          "name": "「背面の暗黒猿楽」"
+        },
+        {
+          "frame": 93400,
+          "id": 118,
+          "time": 9000,
+          "boss": 0,
+          "name": "「アナーキーバレットヘル」"
+        }
+      ]
+    }
+  ],
+  "code_sha256": {
+    "mod/GAME/original/16/actor.lua": "e07283373f2d57d0b3478a1bb5d954e515af2a417b66dcfa03c9498c1ff59108",
+    "mod/GAME/original/16/actor_motion.lua": "3cd27c031f4b13cfb346b952b3c035e334b2e3f11e1b53d31dc6d171d4577e5b",
+    "mod/GAME/original/16/anm_generated.lua": "f560fb96744a061a7fd0113663cc1a9159f4bc4dafe0b34826dc509dfacfd188",
+    "mod/GAME/original/16/anm_geometry.lua": "8fbd11190b2dde53875a57d8c651bf114dfa37afd933f143ac25508c76f4e937",
+    "mod/GAME/original/16/anm_manager.lua": "42c6183c0dcdebae881a17196ce3e08f0e085bc391ca8f6e92d5479791cd4b76",
+    "mod/GAME/original/16/anm_sprite.lua": "a9ebcf24364b3bd43424dd14e6f79d68bb6f80b7ad196d5413a30da167e6e6c0",
+    "mod/GAME/original/16/anm_variables.lua": "a504bbff5b83c5c5e5dd1543004391ae378580c87df40fe7e464444d8ccd984a",
+    "mod/GAME/original/16/anm_vm.lua": "7405dd1bf3cfa5b2d541d1c5eddc4a5a06ee134a38226e85fc10b2e0a5a41e0f",
+    "mod/GAME/original/16/ascii.lua": "749b7eec81c30f591e40f4fd40af9f14042281ae0269ffccbacc4e470c4d54fb",
+    "mod/GAME/original/16/bullet.lua": "19644ef2a0441bf11af2493b9c724c003a3efa663172e27d7186c691f0daf042",
+    "mod/GAME/original/16/bullet_motion.lua": "687b3da7f0ad4d217b178f4fa76aca9bf53f81905d1e88acd69a01f3d6683d2e",
+    "mod/GAME/original/16/bullet_types.lua": "83962509618c36e01acc59c2c49ef9b609064b48e0785b57c845a933beb24907",
+    "mod/GAME/original/16/bullets.lua": "d836ab6536054a08346f61114e4218d6d28fdc1e920254ac5913c6c439cb95b7",
+    "mod/GAME/original/16/cancel_items.lua": "a786f49d5dc8e9fb69e64d5c1ad67e2d9708a54fa0a7c0a7c622ffbfd9bc0a18",
+    "mod/GAME/original/16/clearing.lua": "cabba72d465635b8e59a4eabb2dd8ad3295b95839127ab0ded454d5b0f32ce59",
+    "mod/GAME/original/16/drops.lua": "cc6df050c638c97f73fcc7b5b3ae6313e0a3480deb0fa4ceba5da21aac337157",
+    "mod/GAME/original/16/e01.lua": "6cf2518ca13a6189cf591b9f7c7741f7dfd079084464d4978730b9d717f0a880",
+    "mod/GAME/original/16/e02.lua": "09dc548e22cb89f1a43bdd4e416192d54f94a5838fb0ec716a8d0c3c690e27aa",
+    "mod/GAME/original/16/e03.lua": "17a77b613dc73d4a11b9e16f23b7034359c2e6917ddaf508ed4980ac6dbfb13d",
+    "mod/GAME/original/16/e04.lua": "b2cd92b725d0bb0a2eaef7819aced27ea9b7b07cbae2db238f79800917861d3a",
+    "mod/GAME/original/16/e05.lua": "2e6a19509e70f7c267ba730f20729c3ad74cb0c18de3730b583a07206b8ccb72",
+    "mod/GAME/original/16/e06.lua": "78afd6b353f80238bb1cc06e0c041ca0f70fc88ae9a8d7e8a96c9e420c3f402d",
+    "mod/GAME/original/16/e07.lua": "6da0f7e0f4199970066fe6175f90bbf1b041b6e45a9ad6451fbf609d3ed1bff0",
+    "mod/GAME/original/16/e08.lua": "9b182f789e63a07811c5dc5b7826f18de7d6cf85ed9bdca4c308dc434745f551",
+    "mod/GAME/original/16/ecl/default.lua": "cc180320071e87e15219b6a7a99cff62cad8f35f586f49bdecbccdd626b63b29",
+    "mod/GAME/original/16/ecl/st01.lua": "895f5b336b134ef8b980d1183a191e891ed2973edaf19a3a26060e0236524074",
+    "mod/GAME/original/16/ecl/st01bs.lua": "6fefa65515ce507d52cb9d207cdaedc27f7596717ac942b948f8eea29a52d234",
+    "mod/GAME/original/16/ecl/st01mbs.lua": "a7df9999d8adfd77e51134ddcfde723abda90fbcba08a764ebd175a2d01722bd",
+    "mod/GAME/original/16/ecl/st02.lua": "d747518f3ed1359e665b9072218f91f8050f9620c228ae74b39b78e34f98db27",
+    "mod/GAME/original/16/ecl/st02bs.lua": "aa4bc819671d2edd1def873b0d576f631a728a648a77f462c2e4f406814312b5",
+    "mod/GAME/original/16/ecl/st02mbs.lua": "3540eb7b1a2d0387d5b7d4742579637af35472bf5e38b8580f086f807b041582",
+    "mod/GAME/original/16/ecl/st03.lua": "cccc02763ee45b5c93489b3deae3624403020569a1414a33da4a17c249f1eba3",
+    "mod/GAME/original/16/ecl/st03bs.lua": "1b7103b8a86a2571e2c1d3c06c54441d7bb3acd23a5dd2f276bfd6be85d8a73c",
+    "mod/GAME/original/16/ecl/st03mbs.lua": "4dc838954caaa4f90ff8d61364ee2ec6b2e3357f5717e35da149f53d0c4d333d",
+    "mod/GAME/original/16/ecl/st04.lua": "180ef60c750b3bccb7d8fc392e2b37c3932bf6fb15b3c6fc95f602ff772f997d",
+    "mod/GAME/original/16/ecl/st04bs.lua": "5edecb6225e468b77a39cb9f5c48e7f91b835722efd50752509b558b83d1b185",
+    "mod/GAME/original/16/ecl/st04mbs.lua": "f38deff1ed98909f1714b14d12c984f6403c2bdae50ac57cd6777f3ac10f2613",
+    "mod/GAME/original/16/ecl/st05.lua": "0440ff7f6a8dd89522b72c905f9c5414c20c1930897b1ed4824f5220b1caf0dd",
+    "mod/GAME/original/16/ecl/st05bs.lua": "d7ef810cd9f868ed354f33ea99a0a9ac76ebe00547c2ed48d47427cf5de21371",
+    "mod/GAME/original/16/ecl/st05mbs.lua": "ddfb4c9759135a75b26283b04dd0edc52bedbfafc56c59858ebef72fd730a053",
+    "mod/GAME/original/16/ecl/st06.lua": "06bce6b5e71c76c5dcea9e19b602103c1ab8f5b4832b41045a26728dd7636cb5",
+    "mod/GAME/original/16/ecl/st06bs.lua": "c1a2eed0a57be82faaae7b6ca001f220585518ea26514194d800e70fedb8ee73",
+    "mod/GAME/original/16/ecl/st07.lua": "1c041af2eb17867a836110a02f62a570ff815bfb03f391a78dc3661cbb13d8a1",
+    "mod/GAME/original/16/ecl/st07bs.lua": "3c7ffa3b49356bd1e8917edb1a994028929bcb34e576a39462e28287ed3b8074",
+    "mod/GAME/original/16/ecl/st07mbs.lua": "c5b66210b5f3490e183749e37970763ae59f65cca832605248b9eeced971929c",
+    "mod/GAME/original/16/ecl/st07mbs2.lua": "fd30b6a9bc0ea6bbb73ee7ab536548dad303caaee99ce6b401c86d95c9e610a5",
+    "mod/GAME/original/16/effect.lua": "139f3760d1d7f7d63862c4e9f7af4618156a127421da33df322a2a64271d95c9",
+    "mod/GAME/original/16/effects.lua": "16d0c94e8faf34f96baae4b8b954bf3cc658ac83c50b8b034e29385e54c5fa05",
+    "mod/GAME/original/16/emitters.lua": "70384456ae1a14059a942a78cdf1ab530871b922d7cddc2ef694f9234357e235",
+    "mod/GAME/original/16/enemy.lua": "929fd1f947f2080375ea5c0aea19c92e6c587e16fdcbccaee0a119d00bf01d12",
+    "mod/GAME/original/16/enemy_commands.lua": "7c6de5fb25a8a92d83583fd1e4493edf0f32fca5ddf8c21305049f8dc966c163",
+    "mod/GAME/original/16/enemy_life.lua": "2a232c451f4c49c7117863b1f06b05db4549a9ee43e72b1ed75970e0ea81b85d",
+    "mod/GAME/original/16/enemy_logic.lua": "135c6b21503e4599e5ed5ec6358268af63aab374c747357b2fe1f49b19dc9545",
+    "mod/GAME/original/16/enemy_manager.lua": "6f1fdfb0a0451b252138b949f30c09b34d543148d6f331fc5bab6172a50b1168",
+    "mod/GAME/original/16/enemy_variables.lua": "f6f9e0266fe2ed82fa7148ac5614210b894010a500a770f2728de7928935c68b",
+    "mod/GAME/original/16/fog.lua": "26fa38203599ad7d12e376834f0c5c1096f9a064ad98c45f1cf36e8f23507222",
+    "mod/GAME/original/16/front.lua": "be690d1c1c36f1dfba8908c0bb983a0795464b155c7399a37f84f5ac905e5a22",
+    "mod/GAME/original/16/help.lua": "0ec4c226cb63f9847a27cd7463793349781535f12b034edeb7722f2d07d0a1a9",
+    "mod/GAME/original/16/interpolation.lua": "4df5b083c8c2736ca5787fde1c0f87be4e08b794cf8fdc81fd129016ebccdc58",
+    "mod/GAME/original/16/interpolation_typed.lua": "4c22a2cb15d0a3fd0b835516ea99500ba4c4f164925c0da1ed3e69172ac9daba",
+    "mod/GAME/original/16/laser_beam.lua": "1555c2d633df326f3879fadcac5401490ce0f90646b3cad983f993dbc42d2fc2",
+    "mod/GAME/original/16/laser_curve.lua": "6de0bb986016001d7fed0bd0d6ea3c0d7940bee6277a6a2e38ca9b341511e441",
+    "mod/GAME/original/16/laser_curve_geometry.lua": "0c7b1975066cc8d5f6377598b12df70cc19122f1fe3daac15fb794a4646ee99d",
+    "mod/GAME/original/16/laser_curve_node.lua": "497b5d22d8d07838601726a487adc2226637c0d8b2bda3c1920f58959cb11328",
+    "mod/GAME/original/16/laser_infinite.lua": "e2fcd6be5b2c060a3f0566a5e962b702bdf18dc56fd6389fbc8b01ef67454ecd",
+    "mod/GAME/original/16/laser_line.lua": "b244afe2a6aac28d2f8f03c90c7561d79b310a21bd1088063155103b5c4b9b41",
+    "mod/GAME/original/16/laser_manager.lua": "46e2d212bfe3ec3a1ad5e923a79731055a1136cd558f8c3fb3c5736507982005",
+    "mod/GAME/original/16/laser_packets.lua": "20ed150011c65ba2f77edf2c2fbbdd9c5a58a4d578e5a6972408255af7204d89",
+    "mod/GAME/original/16/laser_visuals.lua": "d8b6f7000fa4ed3be42253e94d845f2d79930f9f83dc4773c2775fc7149a2282",
+    "mod/GAME/original/16/mesh.lua": "f06df9a02b36ce43c916c482ca6b64f595038edf96d1a6072461a5fb121e62ca",
+    "mod/GAME/original/16/movement_commands.lua": "d473b11e2f9ca86a96bba4e022dcd10b1e2a926bf810e5aac51737be0f64db81",
+    "mod/GAME/original/16/object_commands.lua": "82229c0475ba258f82e30b576216baae6953f20b7e3d4a651bd85dacc5c5883d",
+    "mod/GAME/original/16/pl00.lua": "e71253459f4fa86948724520f3e6752cbf41c6b3861cf04b82cb332c906c2f7e",
+    "mod/GAME/original/16/pl00sub.lua": "691928558a5a30e84bb0bd241ada8e6e6c87626c83eddb4901808b229994178f",
+    "mod/GAME/original/16/pl01.lua": "d005c34bfc6e4722af783af1fbf02118b6f127b8f8b7247b88f5138c57da90dc",
+    "mod/GAME/original/16/pl01sub.lua": "b6f68cdb8c9db4327bb5c8801883768cad390ffd07a53b1c12a066ceba530f0e",
+    "mod/GAME/original/16/pl02.lua": "49415fbbcfd731446a334b68fddc842be0731afbae6380f988341e3d1e4e458b",
+    "mod/GAME/original/16/pl02sub.lua": "d795142663499fb8bd9649ba4534ff47047bd7b465bba720173ce0fb9268f7f5",
+    "mod/GAME/original/16/pl03.lua": "e4487e95b016d98e30ea1496e1d427e6c8be2989005f84574c3dbfcfe7b9652c",
+    "mod/GAME/original/16/pl03sub.lua": "18b78e24cf82280c576ce3678f075dc5222ead6334e2924add707e781646e882",
+    "mod/GAME/original/16/pl04sub.lua": "d99b035eaa9bff91c3d017171c5d37970438704206b5154a9521e5638823219b",
+    "mod/GAME/original/16/players.lua": "45d0b67a67d3f55a357a1512e0848ffa591876ddfe410f76736ff87137509a8a",
+    "mod/GAME/original/16/position.lua": "06198cf041c8d5e88dcb654e51a24a2b55a249f12330551a4d8f66c9f6c0d81b",
+    "mod/GAME/original/16/random.lua": "df2a441c6b198f93aae0e314994cc123b6e9aa1cc329ebcd2f330748400f1fb1",
+    "mod/GAME/original/16/sig.lua": "1022a1a68a231b51b7a75b14ee2230571686839185bf4232c2fc158b9cf634c4",
+    "mod/GAME/original/16/spell.lua": "3c9169d9b457f4ca23af400fb1eb089c31ce87779c73c5c8c8aecbc59d647707",
+    "mod/GAME/original/16/st01enm.lua": "9c29e4dabbe365fe1ee0caf5738353010463fd9723238d2163f6152c10c92c1a",
+    "mod/GAME/original/16/st01logo.lua": "8020cc714e0856697a7a5f73d83933c487a7892c4a8ab9a5c209e40fb8de2589",
+    "mod/GAME/original/16/st01wl.lua": "5755097394e9dadec3bfea7b61b0720409663e4f4c9ead0b52049d0b82142fb3",
+    "mod/GAME/original/16/st02enm.lua": "dac3f4d00c2b59f408423638915aee87a7a5108c48905bef03bbb339b1530456",
+    "mod/GAME/original/16/st02logo.lua": "e34886d7a234583ad1ba63bfdce52230b45f329da629b7d0b1c444c5534099fb",
+    "mod/GAME/original/16/st02wl.lua": "16e6741189b94b60ac49a45190a83a59a2dd815f6a4375b4693c06be171d80e9",
+    "mod/GAME/original/16/st03enm.lua": "a5c0ac94aa0702ec622b23f415e6b848c235bc9d57917bc86b31391fa84dfb3a",
+    "mod/GAME/original/16/st03logo.lua": "33fdb903cdba16402bc40ecf9e1af244f73cfde376598e8d512ec8de0932d738",
+    "mod/GAME/original/16/st03wl.lua": "e094295f91df7845d1243323f89247af8b5646bf45c4b950922d49a7f338c181",
+    "mod/GAME/original/16/st04enm.lua": "c58184f647cddb6e5657200e41751b30965212b0a6b2650c32574c1b8b59ca58",
+    "mod/GAME/original/16/st04logo.lua": "6ba4d6765e615a19b9b110539e29ccb676c83ec18f4574c687d698e354508045",
+    "mod/GAME/original/16/st04wl.lua": "a00eebf56fbceb1299be9e88ce7e9d4c52d1b5f61487ff9c7309f2e128417369",
+    "mod/GAME/original/16/st05enm.lua": "3adc780eb0d24b2c3779eafcc74819fbcbd558af1854e5a84e31df8d59948b58",
+    "mod/GAME/original/16/st05enm2.lua": "ee68365e834252fe986e6c0737b4c5513329748939cf9328e0d39fd854f8b234",
+    "mod/GAME/original/16/st05logo.lua": "24940a281d47453831b8687da8bba471599d9f80800f16f77a15bd61b4e0f969",
+    "mod/GAME/original/16/st05wl.lua": "c42335866102ee4116a9e1013a4a986359e0b3da44c5610e03b0d58d4d9522ed",
+    "mod/GAME/original/16/st06enm.lua": "352a12d47c9e3483194f2894648134f22d1d48c8e5827c324aaf95c89805bebc",
+    "mod/GAME/original/16/st06logo.lua": "c805f44f460002a20f8e926913f680887e0e83ff034753840e8c78e9a395eac2",
+    "mod/GAME/original/16/st06wl.lua": "08f2d9ae31a13e5d404a9d0594a432c2d54cba4ad372d479d2944de85231badb",
+    "mod/GAME/original/16/st07enm.lua": "7fab8458a30820b6ce67d7a2a5c7e71a0b7519fe67f80fe0582ee094bb547254",
+    "mod/GAME/original/16/st07enm2.lua": "bd2e3a3f1361bfa11eabe0b1f3b343c13428c5dab5fe4253339917b9a8678be0",
+    "mod/GAME/original/16/st07enm3.lua": "651f59ed35e80144eb818b78f21c47b8352565c7e4cb925145a69207070621c6",
+    "mod/GAME/original/16/st07logo.lua": "dc4c539d6b2612081360a7f472b57f34bb5c42f92255a5ff0ff724b0d466359c",
+    "mod/GAME/original/16/st07wl.lua": "86d28a4797ac20ea9f7c22e0be7d7008a2f95b4238b657bb7cf4388dba460126",
+    "mod/GAME/original/16/stage.lua": "5617d0708a0fce2290fbee31f2a08259a032a356471e58ddb059d14a398f44f5",
+    "mod/GAME/original/16/stage_script.lua": "cca21c32f30fdac8c4b5f676e880f0d4b5e6ea065cc84bc4ed389cf2803efb8e",
+    "mod/GAME/original/16/std/st01.lua": "619e8c84e4fe9b9fdb53628de9fbac7d38c19bbe33f463f0fb091c8f638591aa",
+    "mod/GAME/original/16/std/st02.lua": "109ed8f6682eed1885411d1b5185f130fd15b25159e24ee5eeaa9566107518de",
+    "mod/GAME/original/16/std/st03.lua": "b6316189bef6ab974f74a44f488a050b5942efeb235f0a3f70a92b3bce36b2f7",
+    "mod/GAME/original/16/std/st04.lua": "71832a889fbe75f31150f919f89570c164b427aee66c4e6b6690bc486c933db8",
+    "mod/GAME/original/16/std/st05.lua": "cc6e43c6ab260c866b542deed35659c00281f918c49956bfd691b27ec552f700",
+    "mod/GAME/original/16/std/st06.lua": "8fe0f949b3807352394dfa1008082c3926b421a6193ab523fc0a70a5dc7b81a5",
+    "mod/GAME/original/16/std/st07.lua": "d6a901d4fcb834f5fce15dda2bba48f47708a9bffbfdf68ac615f01dfbf5e5e5",
+    "mod/GAME/original/16/system_tables.lua": "460f90392e63ce8cfecd288715cde719fe946e67f6d53c35b11bf4c0fae21289",
+    "mod/GAME/original/16/text.lua": "7d54c3fa8d977b7e6bba6fca3ab38ab4f8a4c7a7405fe2cbe690e89202d931cd",
+    "mod/GAME/original/16/timer.lua": "504db32b34b67578603f0cd2797bb8bbeea08ebfec98774cee9d294d8c1c11cc",
+    "mod/GAME/original/modern_vm.lua": "d3f0cf3e98b9330b1251c981c753fddb6f38bdec4272c935f581589fba46fa68",
+    "mod/GAME/original/11/random.lua": "763f8d6216ef0c81ccfbdec1b94e92c736454cd8e7649eee2e9bec9ed31a9e71",
+    "tools/official-six/check_th16_road_runtime.lua": "fba4c7f20342348e16ee9102ed99be91b1fb9f45e5e7ac647738c605cf0c9cb0"
+  },
+  "frozen_source_verified": true
+}

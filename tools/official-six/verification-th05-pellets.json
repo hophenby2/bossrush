@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "cases": 3712,
+  "kernel_calls": 7424,
+  "vram_mask_writes": 516505,
+  "compared_bytes": 3474670,
+  "trace_sha256": "96497fdfc95460e463f7981a8051c925aeb457234ed78a0888c7f000d2af0ed7",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_pellets.py": "4a4c05cd2543ad9789991b5fab7181c0e3440db7f6fb30fa5f1a431d133eb50f",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_pellets.lua": "b6be31cd8058e25ba0117b0ddcadfb5061e541542fe2ad524ecf615364d88ac9",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/export_th05_pellets.py": "1d78f5c259c92ae624c56e74bb062ad8014cec67d26b31dcc69bef17598ced67",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_pellets.lua": "725b9d4c9d7390bb36c2378ce76569a154a61190bfa33240ad9126e9f3710f00",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_pellet_masks.lua": "c8b92f5e26f605bfea2777944598fcc66efbb049416fb0ffc28db79735101862",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/bullet/pellet_render.asm": "2261058a5371b00c0b106a0ad8bfd4a9570092dd6967527ec06228ecd3518e67"
+  },
+  "scope": "原MAIN上下半完整ASM，覆盖8种像素移位×400行、两次跨页卷回、0至180槽与左右掩码空字节分支，比较原坐标被覆盖为显存/掩码地址的全部缓存及有序byte/word显存写入。保留底部首行重复的五次写入；此为GRCG掩码输入对照，尚非原生最终彩色像素验收。"
+}

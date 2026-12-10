@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "main_sha256": "9e9a323781e793738c8e3a5b575d99c0cb6a71bac8c3d581178976b4977f0a92",
+  "cases": 12288,
+  "bytes": 15372288,
+  "trace_sha256": "644bc599d255ae723878ddc3f27dc5fadf7bfcc0c0a59e30620a7feb3560263a",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_tiles.py": "a0f3ffcbde0c72ecc86aefa2234f207220b15ac8327df1638ea4bb277122a9c2",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_tiles.lua": "8483d7a1db4e3a233c087e7842966db2ac1517096a89b6f053ae4d61b27bd99f",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_tiles.lua": "c692512d0eefb21c8c90708da6ec050bd4bf3b37750693f77caf699976509481",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th02_original_machine.py": "d55bf4e71c156e3edef66e7dbcc2a8910c09288c86e3fd70e59f033e10195d9e"
+  },
+  "scope": "原MAIN.EXE的45FC失效函数直接执行，三个图块模式、多尺寸/双页滚动及负top，比较新行/模式/600字节图块环/未用字节/600脏标记/24列标记/全量标记全部1251字节，保留unsigned负top分支导致的真实相邻全局别名。其余滚动/合成函数尚未由此检查证明，不代表像素或原生MAIN。"
+}

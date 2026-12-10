@@ -1,0 +1,10 @@
+{
+  "exe_sha256": "d8d644d2e64957a3031b1a1399d0502e1ddaa5252d2c4e492770ad6717827628",
+  "cases": 2250,
+  "native_functions": [
+    "0x41ce60",
+    "0x41cf40"
+  ],
+  "runtime_sha256": "91c13f6a23eef65427f598f0037e0aadee1f1de34cb3277af2d2bd13912e0b79",
+  "scope": "生命/Bomb各八槽与第九Bomb对paired[0]的原始通知、碎片事件、其余槽隐藏；Native回调为空，Lua通知为记录边界，不含ANM执行、HUD绘制或整游戏验收。"
+}

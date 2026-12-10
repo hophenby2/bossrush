@@ -26,13 +26,14 @@ def game_root(root,game):
 
 def export_std(path,game):
     data=path.read_bytes();count,_,instances_offset,script_offset=struct.unpack_from('<HHII',data)
-    modern=game in (95,10);header=0x90 if modern else 0x490
+    modern=game in (95,10,11,12,16);header=0x90 if modern else 0x490
     objects=[]
     for offset in struct.unpack_from('<'+'I'*count,data,header):
-        ident,layer,flags,*bounds=struct.unpack_from('<HBB6f',data,offset)
+        ident,layer,flags,*bounds=struct.unpack_from('<HbB6f'if game==16 else'<HBB6f',data,offset)
         cursor=offset+28;quads=[]
         while True:
             kind,size,script,_=struct.unpack_from('<hHHH',data,cursor)
+            if game==16 and script>=32768:script-=65536
             if kind<0:break
             assert (kind,size) in ((0,28),(1,36)),(path,cursor,kind,size)
             if kind==0:quads.append([script,*struct.unpack_from('<5f',data,cursor+8)])
@@ -58,6 +59,9 @@ def export_std(path,game):
         if modern:
             formats={0:'',1:'ii',2:'fff',3:'iifff',4:'fff',5:'iifff',6:'fff',7:'f',8:'iff',9:'iiiff',
                      10:'iifffffffff',11:'iifffffffff',12:'i',13:'i',14:'ii'}
+            if game in (11,12,16):formats.update({16:'i',17:'i'})
+            if game in (12,16):formats[18]='iifff'
+            if game==16:formats.update({14:'iii',19:'i',20:'f'})
         elif game==6:
             formats={0:'fff',1:'iff',2:'fff',3:'i',4:'i',5:'i'}
         else:
@@ -80,8 +84,8 @@ def export_std(path,game):
         result['music']=[data[16+5*128+i*128:16+6*128+i*128].split(b'\0')[0].decode('ascii').strip().removeprefix('bgm/').removesuffix('.mid') for i in range(4)]
     return result
 
-def export_music(root,game,needed,cache,thdat,compression_level=.75,output_root=ROOT):
-    directory=game_root(root,game);tracks=[]
+def export_music(root,game,needed,cache,thdat,compression_level=.75,output_root=ROOT,source_directory=None,format_path=None):
+    directory=source_directory if source_directory is not None else game_root(root,game);tracks=[]
     if game==6:
         pos_cache=cache/'th06';pos_cache.mkdir(parents=True,exist_ok=True)
         subprocess.run([str(thdat),'-C',str(pos_cache),'-x','6',str(directory/'紅魔郷MD.DAT'),
@@ -94,7 +98,7 @@ def export_music(root,game,needed,cache,thdat,compression_level=.75,output_root=
             start,end=struct.unpack('<II',(pos_cache/(name+'.pos')).read_bytes())
             tracks.append((name,channels,rate,bits,samples,start,end))
     else:
-        fmt=(directory/'data/thbgm.fmt').read_bytes()
+        fmt=(format_path if format_path is not None else directory/'data/thbgm.fmt').read_bytes()
         with (directory/'thbgm.dat').open('rb') as bank:
             for offset in range(0,len(fmt)-51,52):
                 name=fmt[offset:offset+16].split(b'\0')[0].decode('ascii').removesuffix('.wav')

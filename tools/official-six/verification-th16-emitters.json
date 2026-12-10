@@ -1,0 +1,14 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 4680,
+  "patterns": 13,
+  "max_absolute_error": 0,
+  "scope": "原始412CB0的13种发射几何、完整列/行、两种随机接口、位移/速度/角度及RNG状态；单个可用弹槽，到ANM初始化边界停止；不含弹池满、绘制、变换和生命周期。",
+  "code_sha256": {
+    "mod/GAME/original/16/emitters.lua": "70384456ae1a14059a942a78cdf1ab530871b922d7cddc2ef694f9234357e235",
+    "mod/GAME/original/16/random.lua": "df2a441c6b198f93aae0e314994cc123b6e9aa1cc329ebcd2f330748400f1fb1",
+    "mod/GAME/original/11/random.lua": "763f8d6216ef0c81ccfbdec1b94e92c736454cd8e7649eee2e9bec9ed31a9e71",
+    "mod/GAME/original/modern_vm.lua": "de3319fa88fd94ff00dad77da2d5f3267d87c59582db3116305d72bb573ee456"
+  }
+}

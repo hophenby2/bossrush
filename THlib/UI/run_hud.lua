@@ -138,6 +138,11 @@ function H.resources(x1,x2,top,alpha)
             rows[#rows+1]={'残机碎片',('%g / 100'):format(native.lifeChip)}
             rows[#rows+1]={'Bomb 碎片',native.bombChip..' / 100'}
             rows[#rows+1]={'染色连锁',native.dyeChain}
+        elseif native.level==42 then
+            local m=TH44.session.active;local c=m and m.controller;local items=m and m.items
+            rows[4]={'火力',c and string.format('%.2f / %d',c.player.power/c.player.power_unit,c.player.data.power_levels)or native.power}
+            rows[#rows+1]={'残机碎片',(items and items.fragments or 0)..' / 5'}
+            rows[#rows+1]={'擦弹',items and items.graze or 0}
         else
             rows[#rows+1]={'Dream',('%d%%'):format(math.max(0,lstg.var.like_dreamer_special_gauge or 0)/500)}
         end

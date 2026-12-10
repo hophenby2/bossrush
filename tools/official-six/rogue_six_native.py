@@ -1,0 +1,12 @@
+#!/usr/bin/env python3
+"""冻结应用，在正式随机入口跨六作实际射击、绘制、结束、换卡和退出。"""
+import argparse,hashlib,json,os,shutil,subprocess,time,uuid
+from pathlib import Path
+from native import ROOT,fingerprints,render_errors
+from runtime_th12_batch import clone
+from summarize_th12_practice import bundled
+def main():
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--app',type=Path,default=ROOT/'macos/dist/Boss Rush HD.app');a=p.parse_args();out=a.out.resolve();assert not out.exists();signature,hashes=fingerprints(a.app);out.mkdir(parents=True);app=out/'Boss Rush HD.app';shutil.copytree(a.app,app,copy_function=clone,symlinks=True);data=out/'data';data.mkdir();binary=app/'Contents/MacOS/BossRushHD';q=dict(run_id=uuid.uuid4().hex,source_fingerprint=signature);config=out/'request.json';config.write_text(json.dumps(q,indent=2)+'\n');frozen=dict(code=hashes,binary=hashlib.sha256(binary.read_bytes()).hexdigest());(out/'fingerprints.json').write_text(json.dumps(frozen,indent=2)+'\n');env=dict(os.environ,BOSSRUSH_MAC_DATA=str(data),BOSSRUSH_MAC_HEADLESS='1',BOSSRUSH_MAC_DIAGNOSTIC_SIZE='640x360',BOSSRUSH_MAC_TEST='official-six-rogue',BOSSRUSH_MAC_CASE_CONFIG=str(config));start=time.monotonic()
+ with(out/'stdout.log').open('w')as log:r=subprocess.run([str(binary)],cwd=data,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=5400)
+ path=data/'bossrush/User/official-six-rogue.json';report=json.loads(path.read_text())if path.exists()else{};(out/'result.json').write_text(json.dumps(dict(exit_code=r.returncode,wall_seconds=time.monotonic()-start,report=report),ensure_ascii=False,indent=2)+'\n');assert r.returncode==0 and not render_errors(out/'stdout.log');assert report.get('passed')and report.get('finished'),report.get('error');assert report['run_id']==q['run_id']and report['source_fingerprint']==signature;bundled(app,frozen);assert report['window']['visible']is False and report['window']['focused']is False and report['window']['activation_policy']==2;assert len(report['records'])==21 and report['total']==464;assert all(row['passed']and row['ticks']>0 and row['draws']>0 for row in report['records']);receipt=dict(report,run=str(out),binary_sha256=frozen['binary']);(ROOT/'tools/official-six/verification-six-rogue.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n');print('正式随机六作通过',len(report['records']),'流程',report['total'],'项原始池清单')
+if __name__=='__main__':main()

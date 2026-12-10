@@ -1,0 +1,7 @@
+{
+  "exe_sha256": "d8d644d2e64957a3031b1a1399d0502e1ddaa5252d2c4e492770ad6717827628",
+  "cases": 108,
+  "max_absolute_error": 0,
+  "runtime_sha256": "39091cf6cd2d2c6193c06f653dc81f1cd1d097e24ed4b6e39e54f5e39cafed1f",
+  "scope": "完整412140含18类型遍历、19计数清空、空掉落随机数消耗和随机偏移；物品工厂为捕获服务边界，不含原生游戏验收"
+}

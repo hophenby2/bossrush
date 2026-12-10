@@ -1,0 +1,12 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 324,
+  "items": 3564,
+  "max_absolute_error": 1.1920928955078125e-07,
+  "scope": "完整41A720/41D700：主掉落、十六类型遍历、17计数清空、空掉落RNG、普通分布与季节速度/角度求值顺序；430960物品分配为显式外部边界，不含物品运动和整游戏。",
+  "code_sha256": {
+    "drops.lua": "cc6df050c638c97f73fcc7b5b3ae6313e0a3480deb0fa4ceba5da21aac337157",
+    "random.lua": "df2a441c6b198f93aae0e314994cc123b6e9aa1cc329ebcd2f330748400f1fb1"
+  }
+}

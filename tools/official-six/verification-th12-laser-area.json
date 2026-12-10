@@ -1,0 +1,7 @@
+{
+  "exe_sha256": "d8d644d2e64957a3031b1a1399d0502e1ddaa5252d2c4e492770ad6717827628",
+  "cases": 1008,
+  "max_absolute_error": 1.1457812497894793e-05,
+  "runtime_sha256": "b73aef23929827a680c166f669d167a8ffe3b722b1b5fcdcc4a71632bae597ce",
+  "scope": "三family圆形/矩形消除及Transition、保护门、分割、保留节点及道具/特效/派生包；分配器/ANM绑定和发布/道具工厂为捕获边界。不含动画、整场景或游戏内验收。"
+}

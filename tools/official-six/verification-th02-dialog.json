@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "upstream_commit": "b54e333d5f9594928fceaf7150483399f9c8a0b0",
+  "cases": 72,
+  "records": 216,
+  "requests": 1917685,
+  "trace_sha256": "eca8a39fa335ec1b060c8f68345785220d046f9caad339f85dc2ded78865e57a",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/dialog/dialog.cpp": "554aafd1015a818f4a8a3209632df85ac14a7c6e9ee2a482a25a6d526d238507",
+    "/Users/happyelements/origin/workspace/tools/ReC98-native-six/th02/sprites/face.hpp": "917837639fc520b1a4767969b6bf9ddd973fc9d6ca847babeac5ec792fd90776",
+    "/Users/happyelements/origin/workspace/tools/ReC98-native-six/th02/main/scroll.hpp": "28a5da88adad8a2ceeaec61c66617581edfddecef4eaf0da66c0818b03cae47d",
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/shiftjis/main.hpp": "92fbd63f8b0bb6343ce21174c1f4a3c34dd1d2b77611aa33cd3465dc7805d418",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_dialog.py": "7bd01153c3eb5ffd475cf568757c77bfe9cc0d40fcde8c9577221e705ab0d591",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_dialog.lua": "473c1ff8fc0db70d9abcd870cdb52c32dde408b7851a4400c84dd681b3c1f2a0",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_dialog.lua": "e005f29d5abc8074e003dfe1d0f950d4308256c70959059a6953aa15e08828e6",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/2/dialog_sequences.lua": "54e9598b9ac9ff00b5566e51cab4b5519b52504d3b38aec53a2d09e9773865e2",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/export_th02_dialog.py": "8c09ccad467e740085a7b64ca753c4b7b2dfab5e729479156940f0fd1f176470"
+  },
+  "scope": "完整原dialog.cpp与face/scroll宏，六关实际TXT×四种续关数×三种按键输入。滑入/滑出、全部头像/文本逐字节、名字前6字节、正常/续关选段与原隐藏尾声、5120字节文本状态及全部有序请求；仅可写文件名改局部数组、零枚举显式转换以兼容现代C++，控制不变。像素/音频/命中/等待/按键等待/渐变/分数结算为服务边界，不代表原生完整MAIN。"
+}

@@ -1,0 +1,20 @@
+{
+  "upstream_commit": "8468c6ff9d80b2d4b9afe419c05900f412f10c93",
+  "cases": 2400,
+  "spark_slots": 96,
+  "gather_slots": 16,
+  "pixels": 576,
+  "scope": "CPU完整池字节、随机状态、释放顺序、绘制点与原始图元；非原生游戏实测。",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th04/port64/effect_contracts.cpp": "efe6ec385fdafe36a1a598b2f3a936b10211d88e901a3ced6fb96a23d3601e38",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/effects.cpp": "9797c6ff0b99db9a7eeba8140022dc95af30b158cd78bf23143addfc1503d0eb",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/motion.cpp": "117157376f09dfec0bb44fdf7b59e98a08d064a5a0666b3f3cf2b403304009ac",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/random_ring.cpp": "6da6fe325c4c88d8fb26e51b95976395f95844183655361c5234eb07a26816a5",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/random_lcg.cpp": "6d30928c5bde4d3d869878cd26883b4a68f964afbeb57086216f5a81a02739a4",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_effects.lua": "2632bd6b97a99a029bf395d80adac7e1f3220504fe2268ef9a8467d1a3210da4",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_vm.lua": "a3630cc4bb26da92feba089b5f3a58a4cc54504c2761c3345cc5e803c6d4dd6a",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/4/motion_tables.lua": "408074e5855a30d192ee4021414d723e2a1e6d1e78b9b0711c04c4cd3ef36e4e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_effects.lua": "1d9436177bd99654c3a9905c929999a625b023276d3585a37f2f3623d8580abf",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_effects.py": "b490fc2b2b7233a48c77d66592d38aba4dce3abc9131efbb61bb0176e60373a0"
+  }
+}

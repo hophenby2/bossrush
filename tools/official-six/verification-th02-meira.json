@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "upstream_commit": "b54e333d5f9594928fceaf7150483399f9c8a0b0",
+  "records": 280040,
+  "series": 40,
+  "trace_sha256": "5c09006623e874e60d2b5a874bd55786583a7f6f1b3b81f3e640211065f66b6f",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/boss/meira.cpp": "2c7ac1d0f59c7ccced0a9bd415ae9e3299537d5835d5c85009c7803659f35dc1",
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/boss/rika.cpp": "201e1369194724486c7a8f19c95c40547ba9767e805567c2addeba0957f7353a",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_meira.py": "7f2e60ff3ea46a7619cdab31b63f6bc3fdb3fa449b053b66eaadec7fb6f7aed9",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_meira.lua": "c358261b32800b50b116ca33d9f86779ad3be3ff618abac0d1f639acf085597f",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_meira.lua": "08b28189f2324f67d7ec4ee08334855343e64906575b01a8160e82cbd2dc27bb",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_rika.lua": "b49b4dd12608cd195122233afaed076687b94cbd4675a984c897eadccbbbe556",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_boss_common.lua": "52d2c1b93bf0984e42a8962b11751724f8caf3dcd5906dc7a7f173ce3bbb230b"
+  },
+  "scope": "完整原meira.cpp与rika.cpp共享背景实现；五难度×效果开关×四伤害输入，40槽花弹/双页残像、闪电与50槽背景粒子、道中击破/撤离、九攻击连续选取、三HP阶段、击破与出入场。逐帧所有池字节、共享RNG/调色板/玩家受弹及有序请求；命中、对话/渐变/结算、音频和像素明确隔离，不是完整MAIN或原生游戏。"
+}

@@ -201,7 +201,7 @@ function stage_menu:init()
                         end,'',key=id}
                     end
                     machines[#machines+1]={'返回',backPlayer,'Back',key='back'}
-                    menu_sequence_player=New(main_menu,'选择原作机体',machines,backPlayer)
+                    menu_sequence_player=New(main_menu,'选择机体',machines,backPlayer)
                     menu.FadeOut(menu_sequence_select);menu.FadeIn(menu_sequence_player)
                 end,'Original Order',key=key}
             end

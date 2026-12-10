@@ -10,6 +10,10 @@ def replace(path,before,after):
  if before not in s:raise RuntimeError('补丁上下文不匹配：'+path)
  p.write_text(s.replace(before,after))
 replace('CMakeLists.txt','include(CocosBuildSet)','enable_language(OBJC OBJCXX)\ninclude(CocosBuildSet)')
+# 诊断采样读取引擎分配代号；timer会被出生动画/脚本重置，不能充当对象身份。
+# 复用现有只读FFI接口，不增加游戏对象属性或修改游戏状态。
+replace('android/object_access.inc', 'case 18: return object->colli;',
+        'case 18: return object->colli;\n    case 19: return object->uid;')
 replace('CMakeSources.cmake','${RUNTIME_SRC_ROOT}/proj.ios_mac/mac/main.mm','"'+str(root/'native/main.mm')+'"')
 replace('frameworks/LSTG/AppFrame.cpp','if (pos == root.size() - postfix.size())','if (false && pos == root.size() - postfix.size())')
 replace('CMakeLists.txt','LINK_FLAGS "-pagezero_size 10000 -image_base 100000000"','LINK_FLAGS ""')
@@ -125,6 +129,18 @@ if mark not in s:
  s+='\n'+mark+'\ntarget_sources(${APP_NAME} PRIVATE "'+str(root/'native/read_texture.mm')+'")\n'
  s+='target_include_directories(${APP_NAME} PRIVATE "'+str(root/'native')+'")\n';p.write_text(s)
 replace('frameworks/cocos2d-x/cocos/platform/mac/CCGLViewImpl-mac.mm','#import <Cocoa/Cocoa.h>','#import <Cocoa/Cocoa.h>\n#define GLFW_EXPOSE_NATIVE_COCOA\n#include "glfw3native.h"')
+replace('frameworks/cocos2d-x/cocos/platform/mac/CCGLViewImpl-mac.mm','#include "glfw3native.h"','#include "glfw3native.h"\n#include <cstdlib>\n#include <cstring>')
+replace('frameworks/cocos2d-x/cocos/platform/mac/CCGLViewImpl-mac.mm',
+        '    _mainWindow = glfwCreateWindow(neededWidth, neededHeight, _viewName.c_str(), _monitor, nullptr);',
+        '''    // 原生采样保留图形上下文和资源加载，但不显示窗口、不抢焦点。
+    const char* headlessValue=std::getenv("BOSSRUSH_MAC_HEADLESS");
+    const bool headless=headlessValue && std::strcmp(headlessValue,"1")==0;
+    if(headless) {
+        glfwWindowHint(GLFW_VISIBLE,GLFW_FALSE);
+        glfwWindowHint(GLFW_FOCUSED,GLFW_FALSE);
+        glfwWindowHint(GLFW_FOCUS_ON_SHOW,GLFW_FALSE);
+    }
+    _mainWindow = glfwCreateWindow(neededWidth, neededHeight, _viewName.c_str(), _monitor, nullptr);''')
 replace('frameworks/cocos2d-x/cocos/platform/mac/CCGLViewImpl-mac.mm','''        int frameWidth  = width / _frameZoomFactor;
         int frameHeight = height / _frameZoomFactor;
         setFrameSize(frameWidth, frameHeight);''','''        // 通知参数是窗口点坐标；游戏使用Retina像素。这里只更新映射，不能再次调整窗口。

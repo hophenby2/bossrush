@@ -1,0 +1,1497 @@
+{
+  "run": "/private/tmp/th16-session-native-20261210af",
+  "scope": "真实TH16关卡ECL/STD、四机体之一、射击/伤害/碰撞/擦弹/物品/资源/Bomb/季节/声音、原始HUD/数字/名字纹理、绘制顺序/屏幕采样；固定输入与诊断无敌，对话跳过，符卡名使用项目字体，不是完整六作验收。",
+  "source_fingerprint": "69d9270204eeeac9353ac7e8908e72d2a00ea0f8b80360aeeb33cb6f1988a4e5",
+  "frozen_app_verified": true,
+  "request": {
+    "run_id": "3ca0fdb306fc488899e7f889c5e811a1",
+    "source_fingerprint": "69d9270204eeeac9353ac7e8908e72d2a00ea0f8b80360aeeb33cb6f1988a4e5",
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "frames": 3600,
+    "full": true,
+    "no_shot": false,
+    "season": 0,
+    "character": 0,
+    "steps_per_draw": 4,
+    "max_frames": 120000
+  },
+  "screenshots": [
+    {
+      "chapter": 1,
+      "path": "snapshot/th16-session-1-road.png",
+      "key": "road",
+      "frame": 600,
+      "sha256": "a585ff27a46c5d47a55fa95c802e204299708cc76cfd04aec4bd01598787c497"
+    },
+    {
+      "chapter": 1,
+      "path": "snapshot/th16-session-1-spell-3.png",
+      "key": "spell-3",
+      "frame": 6916,
+      "sha256": "49f33d949ab3d9d2a9f393b0e2a93eaa13eddb858278fe9b0b4c213767cebc58"
+    },
+    {
+      "chapter": 1,
+      "path": "snapshot/th16-session-1-spell-7.png",
+      "key": "spell-7",
+      "frame": 8256,
+      "sha256": "5c9cc101e1c967fac98eae14dcd59a518860774783eb7a0577a3eca84ac62f2e"
+    },
+    {
+      "chapter": 2,
+      "path": "snapshot/th16-session-2-road.png",
+      "key": "road",
+      "frame": 603,
+      "sha256": "c25114ed4bd27fc208ecc99427cb0af3305a3f83754b4c6daa68fa4b515b78c1"
+    },
+    {
+      "chapter": 2,
+      "path": "snapshot/th16-session-2-spell-11.png",
+      "key": "spell-11",
+      "frame": 7447,
+      "sha256": "e357212493c0fccff319a9afe02c0195d207d5f1e32b3f212725267382179bd4"
+    },
+    {
+      "chapter": 2,
+      "path": "snapshot/th16-session-2-spell-15.png",
+      "key": "spell-15",
+      "frame": 9191,
+      "sha256": "5f102dc0b69dffc378b40920970303385ad7946a3e5ae4b858562b6b388a8b0d"
+    },
+    {
+      "chapter": 2,
+      "path": "snapshot/th16-session-2-spell-19.png",
+      "key": "spell-19",
+      "frame": 10619,
+      "sha256": "e974ccc2f8d73345b29e778fd65db71c928460ddf9c5e4097af92073c4a0ea99"
+    },
+    {
+      "chapter": 3,
+      "path": "snapshot/th16-session-3-road.png",
+      "key": "road",
+      "frame": 601,
+      "sha256": "f1839797dbfa272e1c390b328c4328e6b71be6a2469b920bbb25cb5a73efcfaf"
+    },
+    {
+      "chapter": 3,
+      "path": "snapshot/th16-session-3-spell-21.png",
+      "key": "spell-21",
+      "frame": 5265,
+      "sha256": "5e7d145acdad1a50720e11ab565a7b02f8d218f3ec2af6008c9aa7ac6a913d41"
+    },
+    {
+      "chapter": 3,
+      "path": "snapshot/th16-session-3-spell-25.png",
+      "key": "spell-25",
+      "frame": 8697,
+      "sha256": "50bb2b2dc6d54caa55665daa4df1470d3a79ef5bd2d99a6e867db96c46926c71"
+    },
+    {
+      "chapter": 3,
+      "path": "snapshot/th16-session-3-spell-29.png",
+      "key": "spell-29",
+      "frame": 10421,
+      "sha256": "72bcd02c7d46e655fc5cec855a62f0769eaf2353bd28d3c451ff7e1d032c5afe"
+    },
+    {
+      "chapter": 3,
+      "path": "snapshot/th16-session-3-spell-33.png",
+      "key": "spell-33",
+      "frame": 12073,
+      "sha256": "39320249345bb49bbfcf22d701459698aed09e5113e1deff9fe48db71b4e93e0"
+    },
+    {
+      "chapter": 4,
+      "path": "snapshot/th16-session-4-road.png",
+      "key": "road",
+      "frame": 603,
+      "sha256": "3d22fc7c4fd267232b315075787d8db89436e4ab3c84c89f8e17be502e63a352"
+    },
+    {
+      "chapter": 4,
+      "path": "snapshot/th16-session-4-spell-37.png",
+      "key": "spell-37",
+      "frame": 10927,
+      "sha256": "db5396dbc23eb70f648d29820f745306a980ac05201ed0df02ca099a3426f93e"
+    },
+    {
+      "chapter": 4,
+      "path": "snapshot/th16-session-4-spell-41.png",
+      "key": "spell-41",
+      "frame": 12875,
+      "sha256": "dead9abbdb59c2cbb548c31d83c07eaffddb39853c7ac9723b0c0ffbcd1fd3cf"
+    },
+    {
+      "chapter": 4,
+      "path": "snapshot/th16-session-4-spell-45.png",
+      "key": "spell-45",
+      "frame": 14855,
+      "sha256": "5c60c7b52c2fbe3c6ec50de0297bb120f3f8b47fbd9800f8469bfbcd1b5d24ff"
+    },
+    {
+      "chapter": 5,
+      "path": "snapshot/th16-session-5-road.png",
+      "key": "road",
+      "frame": 602,
+      "sha256": "15a6961b0b40c9af083514863ea979e65b427d8794c60dde46a3aece39d7d991"
+    },
+    {
+      "chapter": 5,
+      "path": "snapshot/th16-session-5-spell-53.png",
+      "key": "spell-53",
+      "frame": 11302,
+      "sha256": "d276fe88274ee85d5f135fc9d8d9dce41bb14587825d3f53fa8263f9028cb4e3"
+    },
+    {
+      "chapter": 5,
+      "path": "snapshot/th16-session-5-spell-61.png",
+      "key": "spell-61",
+      "frame": 14666,
+      "sha256": "69f9e715f873e0dc4fa62f2f3df4c13ec8fc3afac9f8f3691ca1ef9bb74e38f5"
+    },
+    {
+      "chapter": 5,
+      "path": "snapshot/th16-session-5-spell-65.png",
+      "key": "spell-65",
+      "frame": 16622,
+      "sha256": "06da9cd6ded6d788c7a68a651a2e5dfbabaa15dbc0ebb99da0536cecad05bc1d"
+    },
+    {
+      "chapter": 5,
+      "path": "snapshot/th16-session-5-spell-69.png",
+      "key": "spell-69",
+      "frame": 18614,
+      "sha256": "25033ced2ba7bd3bf2ec6fa31a85da0bf824fe0970d1fd2fb101bdfa11e26b19"
+    },
+    {
+      "chapter": 6,
+      "path": "snapshot/th16-session-6-road.png",
+      "key": "road",
+      "frame": 602,
+      "sha256": "179dd23cc10c6d95f32695cd844d2da94475ffaa9db42b9caf79b31a0b612f91"
+    },
+    {
+      "chapter": 6,
+      "path": "snapshot/th16-session-6-spell-73.png",
+      "key": "spell-73",
+      "frame": 5714,
+      "sha256": "686d9e13dc35b26a88fd20da2aad9fd7efb51e39581852fbdbea58e93735629c"
+    },
+    {
+      "chapter": 6,
+      "path": "snapshot/th16-session-6-spell-77.png",
+      "key": "spell-77",
+      "frame": 7906,
+      "sha256": "f972a63b46b2d09d637b00f4771ad9d7137b63301728dc8478802c5277b7c660"
+    },
+    {
+      "chapter": 6,
+      "path": "snapshot/th16-session-6-spell-81.png",
+      "key": "spell-81",
+      "frame": 10006,
+      "sha256": "0ffce02425a93e106f6320de2da7fafc70ffd3c9ac4be57c595f3df5caff8b33"
+    },
+    {
+      "chapter": 6,
+      "path": "snapshot/th16-session-6-spell-85.png",
+      "key": "spell-85",
+      "frame": 12130,
+      "sha256": "1c75d50900b8fd2496d3d6b956cfec8aa490bbf369bbfa36d52ee3ca2b912f4d"
+    },
+    {
+      "chapter": 6,
+      "path": "snapshot/th16-session-6-spell-89.png",
+      "key": "spell-89",
+      "frame": 14466,
+      "sha256": "ce328692c3062f9b04a10e861259e006451d9768dd3909a440ad64097238881e"
+    },
+    {
+      "chapter": 6,
+      "path": "snapshot/th16-session-6-spell-93.png",
+      "key": "spell-93",
+      "frame": 16346,
+      "sha256": "b4f3f7c617f46b7f6e4cf54e67619cf635f9bd85e90cdc5f5bdcabb624d4ce6e"
+    },
+    {
+      "chapter": 7,
+      "path": "snapshot/th16-session-7-road.png",
+      "key": "road",
+      "frame": 600,
+      "sha256": "fcd0b3afe21fded3268d6b800370b617e35ab72221e3957df47f16fbaa6ed41d"
+    },
+    {
+      "chapter": 7,
+      "path": "snapshot/th16-session-7-spell-106.png",
+      "key": "spell-106",
+      "frame": 3688,
+      "sha256": "4c92f1cecb871deddc72b7531791074438758d23103fd39d021edcb00ca5bcf9"
+    },
+    {
+      "chapter": 7,
+      "path": "snapshot/th16-session-7-spell-107.png",
+      "key": "spell-107",
+      "frame": 6848,
+      "sha256": "e1ae54b4c91e5138ec2ac712239b26065cfb068095afddc4f8cc863b63332e73"
+    },
+    {
+      "chapter": 7,
+      "path": "snapshot/th16-session-7-spell-108.png",
+      "key": "spell-108",
+      "frame": 10008,
+      "sha256": "c47ff764bd7535420b77a24699505eb12c38a5a74002cf8421cb3661a1490887"
+    },
+    {
+      "chapter": 7,
+      "path": "snapshot/th16-session-7-spell-109.png",
+      "key": "spell-109",
+      "frame": 19376,
+      "sha256": "2f7efa8ce02e8ff011f2ddf5ed9afcfa38625e2a6a29785cdfbc9dbff1e17996"
+    },
+    {
+      "chapter": 7,
+      "path": "snapshot/th16-session-7-spell-110.png",
+      "key": "spell-110",
+      "frame": 21436,
+      "sha256": "3d217254aa549429eef1be6572a881cce1e7b06e3cadcb159959e5caf1d93965"
+    },
+    {
+      "chapter": 7,
+      "path": "snapshot/th16-session-7-spell-111.png",
+      "key": "spell-111",
+      "frame": 24948,
+      "sha256": "bb48c58760827573444bd1d81458dd7df2b972f331cb717f63ac0349d304041f"
+    },
+    {
+      "chapter": 7,
+      "path": "snapshot/th16-session-7-spell-112.png",
+      "key": "spell-112",
+      "frame": 27232,
+      "sha256": "8cf7926c5abfc264e283657dde7f704e8de222a269cbdf97203425dacb4c5452"
+    },
+    {
+      "chapter": 7,
+      "path": "snapshot/th16-session-7-spell-113.png",
+      "key": "spell-113",
+      "frame": 29140,
+      "sha256": "f93bb38e192217aebe68acad2cd894a4fa446242f943528a11c296f483a7d19b"
+    },
+    {
+      "chapter": 7,
+      "path": "snapshot/th16-session-7-spell-114.png",
+      "key": "spell-114",
+      "frame": 30888,
+      "sha256": "421bd32659b6e32d7a7b5061978ae6ee8184a62ffba64b564dcf260998d51880"
+    },
+    {
+      "chapter": 7,
+      "path": "snapshot/th16-session-7-spell-115.png",
+      "key": "spell-115",
+      "frame": 32872,
+      "sha256": "a798b57ba990952b4e0a5bc7b485b3ee2280db4d4ecddadbef3eb09e52b4f574"
+    },
+    {
+      "chapter": 7,
+      "path": "snapshot/th16-session-7-spell-116.png",
+      "key": "spell-116",
+      "frame": 34960,
+      "sha256": "5a56881705554d0441de67350deb8b5e4a7b7a8898fb7c868a3418fe7bfaf712"
+    },
+    {
+      "chapter": 7,
+      "path": "snapshot/th16-session-7-spell-117.png",
+      "key": "spell-117",
+      "frame": 38220,
+      "sha256": "fa1478634e006c26a99050c59524d42198a33e26c6b36bee8f714651baa7c976"
+    },
+    {
+      "chapter": 7,
+      "path": "snapshot/th16-session-7-spell-118.png",
+      "key": "spell-118",
+      "frame": 43800,
+      "sha256": "c44edda2351475dfcab40ae735a98ae19ce42b42c47295fd63b1ac40fd7ec570"
+    }
+  ],
+  "exit_code": 0,
+  "wall_seconds": 1739.5025218338706,
+  "report": {
+    "scope": "真实TH16关卡ECL/STD、四机体之一、射击/伤害/碰撞/擦弹/物品/资源/Bomb/季节/声音、原始HUD/数字/名字纹理、绘制顺序/屏幕采样；固定输入与诊断无敌，对话跳过，符卡名使用项目字体，不是完整六作验收。",
+    "window": {
+      "visible": false,
+      "activation_policy": 2,
+      "focused": false
+    },
+    "diagnostic": true,
+    "run_id": "3ca0fdb306fc488899e7f889c5e811a1",
+    "source_fingerprint": "69d9270204eeeac9353ac7e8908e72d2a00ea0f8b80360aeeb33cb6f1988a4e5",
+    "records": [
+      {
+        "items": 3882,
+        "chapter": 1,
+        "emitted": 8456,
+        "sounds": 9024,
+        "submissions": 1250483,
+        "remaining_animations": 0,
+        "remaining_items": 0,
+        "renders": 2287,
+        "transitions": [
+          {
+            "frame": 2409,
+            "name": "MBossDead",
+            "reason": "defeat",
+            "enemy": 122
+          },
+          {
+            "frame": 6912,
+            "name": "BossCard1",
+            "reason": "defeat",
+            "enemy": 356
+          },
+          {
+            "frame": 7612,
+            "name": "Boss2",
+            "reason": "defeat",
+            "enemy": 356
+          },
+          {
+            "frame": 8255,
+            "name": "BossCard2",
+            "reason": "defeat",
+            "enemy": 356
+          },
+          {
+            "frame": 9027,
+            "name": "BossDead",
+            "reason": "defeat",
+            "enemy": 356
+          }
+        ],
+        "events": {
+          "record_attempt": 2,
+          "popup_update": 9149,
+          "notice": 3,
+          "chapter": 6,
+          "record_capture": 2,
+          "dialogue": 2,
+          "transition": 5,
+          "spawn": 357,
+          "resource": 6,
+          "season_gauge": 2215,
+          "timer_signal": 4,
+          "life_marker": 3,
+          "gui_update": 9149,
+          "delete": 357,
+          "score_update": 9149,
+          "popup": 1831
+        },
+        "frames": 9149,
+        "graze": 1411,
+        "modes": {
+          "0": 239655,
+          "17": 225,
+          "2": 117097,
+          "27": 2287,
+          "20": 34403,
+          "1": 633262,
+          "4": 60,
+          "12": 32432,
+          "8": 54042,
+          "9": 2444,
+          "18": 9308,
+          "14": 701,
+          "16": 2287
+        },
+        "screenshots": [
+          {
+            "path": "snapshot/th16-session-1-road.png",
+            "key": "road",
+            "frame": 600
+          },
+          {
+            "path": "snapshot/th16-session-1-spell-3.png",
+            "key": "spell-3",
+            "frame": 6916
+          },
+          {
+            "path": "snapshot/th16-session-1-spell-7.png",
+            "key": "spell-7",
+            "frame": 8256
+          }
+        ],
+        "completed": true,
+        "score": 501139,
+        "spells": [
+          {
+            "id": 3,
+            "name": "蝶符「アゲハの鱗粉」",
+            "frame": 6912
+          },
+          {
+            "id": 7,
+            "name": "蝶符「真夏の羽ばたき」",
+            "frame": 8255
+          }
+        ]
+      },
+      {
+        "items": 3602,
+        "chapter": 2,
+        "emitted": 13887,
+        "sounds": 13889,
+        "submissions": 1869848,
+        "remaining_animations": 0,
+        "remaining_items": 0,
+        "renders": 2920,
+        "transitions": [
+          {
+            "frame": 6472,
+            "name": "MBossDead",
+            "reason": "defeat",
+            "enemy": 206
+          },
+          {
+            "frame": 7444,
+            "name": "BossCard1",
+            "reason": "defeat",
+            "enemy": 208
+          },
+          {
+            "frame": 8392,
+            "name": "Boss2",
+            "reason": "defeat",
+            "enemy": 208
+          },
+          {
+            "frame": 9187,
+            "name": "BossCard2",
+            "reason": "defeat",
+            "enemy": 208
+          },
+          {
+            "frame": 10458,
+            "name": "Boss3",
+            "reason": "defeat",
+            "enemy": 208
+          },
+          {
+            "frame": 11560,
+            "name": "BossDead",
+            "reason": "defeat",
+            "enemy": 208
+          }
+        ],
+        "events": {
+          "record_attempt": 3,
+          "popup_update": 11682,
+          "notice": 4,
+          "chapter": 4,
+          "record_capture": 3,
+          "dialogue": 2,
+          "transition": 6,
+          "spawn": 209,
+          "resource": 9,
+          "season_gauge": 2344,
+          "timer_signal": 6,
+          "life_marker": 4,
+          "gui_update": 11682,
+          "delete": 209,
+          "score_update": 11682,
+          "popup": 2048
+        },
+        "frames": 11682,
+        "graze": 1722,
+        "modes": {
+          "0": 218422,
+          "17": 424,
+          "2": 31528,
+          "27": 2920,
+          "20": 43800,
+          "1": 1032417,
+          "4": 59,
+          "12": 22176,
+          "8": 330516,
+          "9": 4588,
+          "18": 6056,
+          "14": 1281,
+          "16": 2920
+        },
+        "screenshots": [
+          {
+            "path": "snapshot/th16-session-2-road.png",
+            "key": "road",
+            "frame": 603
+          },
+          {
+            "path": "snapshot/th16-session-2-spell-11.png",
+            "key": "spell-11",
+            "frame": 7447
+          },
+          {
+            "path": "snapshot/th16-session-2-spell-15.png",
+            "key": "spell-15",
+            "frame": 9191
+          },
+          {
+            "path": "snapshot/th16-session-2-spell-19.png",
+            "key": "spell-19",
+            "frame": 10619
+          }
+        ],
+        "completed": true,
+        "score": 915284,
+        "spells": [
+          {
+            "id": 11,
+            "name": "雨符「呪われた柴榑雨」",
+            "frame": 7444
+          },
+          {
+            "id": 15,
+            "name": "刃符「山姥の鬼包丁研ぎ」",
+            "frame": 9187
+          },
+          {
+            "id": 19,
+            "name": "尽符「ブラッディマウンテンマーダー」",
+            "frame": 10618
+          }
+        ]
+      },
+      {
+        "items": 6239,
+        "chapter": 3,
+        "emitted": 23542,
+        "sounds": 17699,
+        "submissions": 3160333,
+        "remaining_animations": 0,
+        "remaining_items": 0,
+        "renders": 3485,
+        "transitions": [
+          {
+            "frame": 5264,
+            "name": "MBossCard1",
+            "reason": "defeat",
+            "enemy": 206
+          },
+          {
+            "frame": 6126,
+            "name": "MBossDead",
+            "reason": "defeat",
+            "enemy": 206
+          },
+          {
+            "frame": 8695,
+            "name": "BossCard1",
+            "reason": "defeat",
+            "enemy": 332
+          },
+          {
+            "frame": 9370,
+            "name": "Boss2",
+            "reason": "defeat",
+            "enemy": 332
+          },
+          {
+            "frame": 10419,
+            "name": "BossCard2",
+            "reason": "defeat",
+            "enemy": 332
+          },
+          {
+            "frame": 11221,
+            "name": "Boss3",
+            "reason": "defeat",
+            "enemy": 332
+          },
+          {
+            "frame": 12069,
+            "name": "BossCard3",
+            "reason": "defeat",
+            "enemy": 332
+          },
+          {
+            "frame": 13816,
+            "name": "BossDead",
+            "reason": "defeat",
+            "enemy": 332
+          }
+        ],
+        "events": {
+          "dialogue": 2,
+          "popup_update": 13938,
+          "chapter": 6,
+          "notice": 6,
+          "record_capture": 4,
+          "record_attempt": 4,
+          "transition": 8,
+          "spawn": 335,
+          "resource": 10,
+          "season_gauge": 3832,
+          "timer_signal": 8,
+          "life_marker": 4,
+          "gui_update": 13938,
+          "delete": 335,
+          "score_update": 13938,
+          "popup": 3506
+        },
+        "frames": 13938,
+        "graze": 2860,
+        "modes": {
+          "0": 471762,
+          "17": 350,
+          "2": 50305,
+          "20": 52275,
+          "27": 3485,
+          "1": 1720889,
+          "12": 30368,
+          "8": 575553,
+          "9": 6180,
+          "18": 9128,
+          "14": 1775,
+          "16": 3485
+        },
+        "screenshots": [
+          {
+            "path": "snapshot/th16-session-3-road.png",
+            "key": "road",
+            "frame": 601
+          },
+          {
+            "path": "snapshot/th16-session-3-spell-21.png",
+            "key": "spell-21",
+            "frame": 5265
+          },
+          {
+            "path": "snapshot/th16-session-3-spell-25.png",
+            "key": "spell-25",
+            "frame": 8697
+          },
+          {
+            "path": "snapshot/th16-session-3-spell-29.png",
+            "key": "spell-29",
+            "frame": 10421
+          },
+          {
+            "path": "snapshot/th16-session-3-spell-33.png",
+            "key": "spell-33",
+            "frame": 12073
+          }
+        ],
+        "completed": true,
+        "score": 1886293,
+        "spells": [
+          {
+            "id": 21,
+            "name": "春符「サプライズスプリング」",
+            "frame": 5264
+          },
+          {
+            "id": 25,
+            "name": "狗符「山狗の散歩」",
+            "frame": 8695
+          },
+          {
+            "id": 29,
+            "name": "独楽「カールアップアンドダイ」",
+            "frame": 10419
+          },
+          {
+            "id": 33,
+            "name": "狛符「独り阿吽の呼吸」",
+            "frame": 12069
+          }
+        ]
+      },
+      {
+        "items": 5544,
+        "chapter": 4,
+        "emitted": 26802,
+        "sounds": 19242,
+        "submissions": 3247911,
+        "remaining_animations": 0,
+        "remaining_items": 0,
+        "renders": 4011,
+        "transitions": [
+          {
+            "frame": 5804,
+            "name": "MBossDead",
+            "reason": "defeat",
+            "enemy": 169
+          },
+          {
+            "frame": 10925,
+            "name": "BossCard1",
+            "reason": "defeat",
+            "enemy": 303
+          },
+          {
+            "frame": 11784,
+            "name": "Boss2",
+            "reason": "defeat",
+            "enemy": 303
+          },
+          {
+            "frame": 12874,
+            "name": "BossCard2",
+            "reason": "defeat",
+            "enemy": 303
+          },
+          {
+            "frame": 13826,
+            "name": "Boss3",
+            "reason": "defeat",
+            "enemy": 303
+          },
+          {
+            "frame": 14854,
+            "name": "BossCard3",
+            "reason": "defeat",
+            "enemy": 303
+          },
+          {
+            "frame": 15923,
+            "name": "BossDead",
+            "reason": "defeat",
+            "enemy": 303
+          }
+        ],
+        "events": {
+          "record_attempt": 3,
+          "popup_update": 16045,
+          "notice": 6,
+          "chapter": 5,
+          "record_capture": 3,
+          "dialogue": 2,
+          "transition": 7,
+          "spawn": 305,
+          "resource": 12,
+          "season_gauge": 2877,
+          "timer_signal": 6,
+          "life_marker": 4,
+          "gui_update": 16045,
+          "delete": 305,
+          "score_update": 16045,
+          "popup": 3831
+        },
+        "frames": 16045,
+        "graze": 3151,
+        "modes": {
+          "0": 805903,
+          "1": 1854952,
+          "2": 354,
+          "27": 4011,
+          "20": 60165,
+          "4": 162742,
+          "12": 29120,
+          "17": 328,
+          "8": 47392,
+          "9": 5196,
+          "18": 7336,
+          "14": 1652,
+          "16": 4011
+        },
+        "screenshots": [
+          {
+            "path": "snapshot/th16-session-4-road.png",
+            "key": "road",
+            "frame": 603
+          },
+          {
+            "path": "snapshot/th16-session-4-spell-37.png",
+            "key": "spell-37",
+            "frame": 10927
+          },
+          {
+            "path": "snapshot/th16-session-4-spell-41.png",
+            "key": "spell-41",
+            "frame": 12875
+          },
+          {
+            "path": "snapshot/th16-session-4-spell-45.png",
+            "key": "spell-45",
+            "frame": 14855
+          }
+        ],
+        "completed": true,
+        "score": 2131257,
+        "spells": [
+          {
+            "id": 37,
+            "name": "魔符「即席菩提」",
+            "frame": 10925
+          },
+          {
+            "id": 41,
+            "name": "魔符「ペットの巨大弾生命体」",
+            "frame": 12874
+          },
+          {
+            "id": 45,
+            "name": "地蔵「業火救済」",
+            "frame": 14854
+          }
+        ]
+      },
+      {
+        "items": 7429,
+        "chapter": 5,
+        "emitted": 30058,
+        "sounds": 27290,
+        "submissions": 4283238,
+        "remaining_animations": 0,
+        "remaining_items": 0,
+        "renders": 5434,
+        "transitions": [
+          {
+            "frame": 5651,
+            "name": "MBossDead",
+            "reason": "defeat",
+            "enemy": 235
+          },
+          {
+            "frame": 11299,
+            "name": "BossCard1B",
+            "reason": "defeat",
+            "enemy": 348
+          },
+          {
+            "frame": 12143,
+            "name": "Boss2B",
+            "reason": "defeat",
+            "enemy": 348
+          },
+          {
+            "frame": 14663,
+            "name": "BossCard2B",
+            "reason": "timeout",
+            "enemy": 348
+          },
+          {
+            "frame": 15680,
+            "name": "Boss3B",
+            "reason": "defeat",
+            "enemy": 348
+          },
+          {
+            "frame": 16619,
+            "name": "BossCard3",
+            "reason": "defeat",
+            "enemy": 347
+          },
+          {
+            "frame": 18433,
+            "name": "Boss4",
+            "reason": "defeat",
+            "enemy": 347
+          },
+          {
+            "frame": 21613,
+            "name": "BossDead",
+            "reason": "timeout",
+            "enemy": 347
+          },
+          {
+            "frame": 21613,
+            "name": "BossDeadB",
+            "reason": "timeout",
+            "enemy": 348
+          }
+        ],
+        "events": {
+          "dialogue": 2,
+          "popup_update": 21736,
+          "chapter": 6,
+          "record_attempt": 4,
+          "record_capture": 3,
+          "notice": 8,
+          "transition": 9,
+          "spawn": 352,
+          "resource": 9,
+          "season_gauge": 3326,
+          "timer_signal": 8,
+          "life_marker": 9,
+          "gui_update": 21736,
+          "delete": 352,
+          "score_update": 21736,
+          "popup": 5373
+        },
+        "frames": 21736,
+        "graze": 4623,
+        "modes": {
+          "0": 513162,
+          "17": 513,
+          "2": 83882,
+          "20": 81510,
+          "27": 5434,
+          "1": 2305017,
+          "12": 3936,
+          "8": 694257,
+          "9": 11916,
+          "18": 6172,
+          "14": 5678,
+          "16": 5434
+        },
+        "screenshots": [
+          {
+            "path": "snapshot/th16-session-5-road.png",
+            "key": "road",
+            "frame": 602
+          },
+          {
+            "path": "snapshot/th16-session-5-spell-53.png",
+            "key": "spell-53",
+            "frame": 11302
+          },
+          {
+            "path": "snapshot/th16-session-5-spell-61.png",
+            "key": "spell-61",
+            "frame": 14666
+          },
+          {
+            "path": "snapshot/th16-session-5-spell-65.png",
+            "key": "spell-65",
+            "frame": 16622
+          },
+          {
+            "path": "snapshot/th16-session-5-spell-69.png",
+            "key": "spell-69",
+            "frame": 18614
+          }
+        ],
+        "completed": true,
+        "score": 2369699,
+        "spells": [
+          {
+            "id": 53,
+            "name": "茗荷「フォゲットユアネーム」",
+            "frame": 11299
+          },
+          {
+            "id": 61,
+            "name": "冥加「ビハインドユー」",
+            "frame": 14663
+          },
+          {
+            "id": 65,
+            "name": "舞符「ビハインドフェスティバル」",
+            "frame": 16619
+          },
+          {
+            "id": 69,
+            "name": "狂舞「狂乱天狗怖し」",
+            "frame": 18613
+          }
+        ]
+      },
+      {
+        "items": 6513,
+        "chapter": 6,
+        "emitted": 54104,
+        "sounds": 34032,
+        "submissions": 4721920,
+        "remaining_animations": 0,
+        "remaining_items": 0,
+        "renders": 5953,
+        "transitions": [
+          {
+            "frame": 5710,
+            "name": "BossCard1",
+            "reason": "defeat",
+            "enemy": 109
+          },
+          {
+            "frame": 6805,
+            "name": "Boss2",
+            "reason": "defeat",
+            "enemy": 109
+          },
+          {
+            "frame": 7902,
+            "name": "BossCard2",
+            "reason": "defeat",
+            "enemy": 109
+          },
+          {
+            "frame": 8797,
+            "name": "Boss3",
+            "reason": "defeat",
+            "enemy": 109
+          },
+          {
+            "frame": 10002,
+            "name": "BossCard3",
+            "reason": "defeat",
+            "enemy": 109
+          },
+          {
+            "frame": 10937,
+            "name": "Boss4",
+            "reason": "defeat",
+            "enemy": 109
+          },
+          {
+            "frame": 12127,
+            "name": "BossCard4",
+            "reason": "defeat",
+            "enemy": 109
+          },
+          {
+            "frame": 13250,
+            "name": "Boss5",
+            "reason": "defeat",
+            "enemy": 109
+          },
+          {
+            "frame": 14460,
+            "name": "BossCard5",
+            "reason": "defeat",
+            "enemy": 109
+          },
+          {
+            "frame": 16023,
+            "name": "Boss6",
+            "reason": "defeat",
+            "enemy": 109
+          },
+          {
+            "frame": 23543,
+            "name": "BossDead",
+            "reason": "timeout",
+            "enemy": 109
+          }
+        ],
+        "events": {
+          "record_attempt": 6,
+          "popup_update": 23814,
+          "notice": 10,
+          "dialogue": 2,
+          "record_capture": 5,
+          "transition": 11,
+          "chapter": 5,
+          "spawn": 118,
+          "resource": 17,
+          "season_gauge": 10452,
+          "timer_signal": 12,
+          "life_marker": 8,
+          "gui_update": 23814,
+          "delete": 118,
+          "score_update": 23814,
+          "popup": 4559
+        },
+        "frames": 23814,
+        "graze": 3367,
+        "modes": {
+          "0": 532241,
+          "1": 2624419,
+          "2": 295034,
+          "27": 5953,
+          "20": 89295,
+          "4": 513656,
+          "12": 72672,
+          "17": 362,
+          "8": 132861,
+          "9": 19606,
+          "18": 2680,
+          "14": 4544,
+          "16": 5953
+        },
+        "screenshots": [
+          {
+            "path": "snapshot/th16-session-6-road.png",
+            "key": "road",
+            "frame": 602
+          },
+          {
+            "path": "snapshot/th16-session-6-spell-73.png",
+            "key": "spell-73",
+            "frame": 5714
+          },
+          {
+            "path": "snapshot/th16-session-6-spell-77.png",
+            "key": "spell-77",
+            "frame": 7906
+          },
+          {
+            "path": "snapshot/th16-session-6-spell-81.png",
+            "key": "spell-81",
+            "frame": 10006
+          },
+          {
+            "path": "snapshot/th16-session-6-spell-85.png",
+            "key": "spell-85",
+            "frame": 12130
+          },
+          {
+            "path": "snapshot/th16-session-6-spell-89.png",
+            "key": "spell-89",
+            "frame": 14466
+          },
+          {
+            "path": "snapshot/th16-session-6-spell-93.png",
+            "key": "spell-93",
+            "frame": 16346
+          }
+        ],
+        "completed": true,
+        "score": 5379254,
+        "spells": [
+          {
+            "id": 73,
+            "name": "後符「絶対秘神の後光」",
+            "frame": 5710
+          },
+          {
+            "id": 77,
+            "name": "裏夏「異常猛暑の焦土」",
+            "frame": 7902
+          },
+          {
+            "id": 81,
+            "name": "裏秋「異常枯死の餓鬼」",
+            "frame": 10002
+          },
+          {
+            "id": 85,
+            "name": "裏冬「異常降雪の雪だるま」",
+            "frame": 12127
+          },
+          {
+            "id": 89,
+            "name": "裏春「異常落花の魔術使い」",
+            "frame": 14464
+          },
+          {
+            "id": 93,
+            "name": "「裏・ブリージーチェリーブロッサム」",
+            "frame": 16343
+          }
+        ]
+      },
+      {
+        "items": 22628,
+        "chapter": 7,
+        "emitted": 50663,
+        "sounds": 54503,
+        "submissions": 8299804,
+        "remaining_animations": 0,
+        "remaining_items": 0,
+        "renders": 12158,
+        "transitions": [
+          {
+            "frame": 6685,
+            "name": "MBoss2",
+            "reason": "timeout",
+            "enemy": 182
+          },
+          {
+            "frame": 9845,
+            "name": "MBoss3",
+            "reason": "timeout",
+            "enemy": 182
+          },
+          {
+            "frame": 12986,
+            "name": "MBossDead",
+            "reason": "defeat",
+            "enemy": 182
+          },
+          {
+            "frame": 19370,
+            "name": "BossCard1",
+            "reason": "defeat",
+            "enemy": 739
+          },
+          {
+            "frame": 20460,
+            "name": "Boss2",
+            "reason": "defeat",
+            "enemy": 739
+          },
+          {
+            "frame": 21432,
+            "name": "BossCard2",
+            "reason": "defeat",
+            "enemy": 739
+          },
+          {
+            "frame": 24002,
+            "name": "Boss3",
+            "reason": "defeat",
+            "enemy": 739
+          },
+          {
+            "frame": 24946,
+            "name": "BossCard3",
+            "reason": "defeat",
+            "enemy": 739
+          },
+          {
+            "frame": 26248,
+            "name": "Boss4",
+            "reason": "defeat",
+            "enemy": 739
+          },
+          {
+            "frame": 27228,
+            "name": "BossCard4",
+            "reason": "defeat",
+            "enemy": 739
+          },
+          {
+            "frame": 28264,
+            "name": "Boss5",
+            "reason": "defeat",
+            "enemy": 739
+          },
+          {
+            "frame": 29137,
+            "name": "BossCard5",
+            "reason": "defeat",
+            "enemy": 739
+          },
+          {
+            "frame": 29880,
+            "name": "Boss6",
+            "reason": "defeat",
+            "enemy": 739
+          },
+          {
+            "frame": 30885,
+            "name": "BossCard6",
+            "reason": "defeat",
+            "enemy": 739
+          },
+          {
+            "frame": 31999,
+            "name": "Boss7",
+            "reason": "defeat",
+            "enemy": 739
+          },
+          {
+            "frame": 32868,
+            "name": "BossCard7",
+            "reason": "defeat",
+            "enemy": 739
+          },
+          {
+            "frame": 33979,
+            "name": "Boss8",
+            "reason": "defeat",
+            "enemy": 739
+          },
+          {
+            "frame": 34956,
+            "name": "BossCard8",
+            "reason": "defeat",
+            "enemy": 739
+          },
+          {
+            "frame": 38037,
+            "name": "Boss9",
+            "reason": "defeat",
+            "enemy": 739
+          },
+          {
+            "frame": 43617,
+            "name": "Boss10",
+            "reason": "timeout",
+            "enemy": 739
+          },
+          {
+            "frame": 48393,
+            "name": "BossDead",
+            "reason": "defeat",
+            "enemy": 739
+          }
+        ],
+        "events": {
+          "chapter": 5,
+          "popup_update": 48632,
+          "transition": 21,
+          "notice": 18,
+          "record_capture": 11,
+          "dialogue": 3,
+          "record_attempt": 13,
+          "spawn": 1172,
+          "resource": 27,
+          "season_gauge": 10108,
+          "timer_signal": 26,
+          "life_marker": 11,
+          "gui_update": 48632,
+          "delete": 1172,
+          "score_update": 48632,
+          "popup": 13106
+        },
+        "frames": 48632,
+        "graze": 9873,
+        "modes": {
+          "0": 1171999,
+          "1": 4169736,
+          "2": 68818,
+          "12": 194688,
+          "20": 182355,
+          "17": 675,
+          "27": 12157,
+          "4": 1376532,
+          "8": 258527,
+          "9": 38826,
+          "18": 29964,
+          "14": 10225,
+          "16": 12157
+        },
+        "screenshots": [
+          {
+            "path": "snapshot/th16-session-7-road.png",
+            "key": "road",
+            "frame": 600
+          },
+          {
+            "path": "snapshot/th16-session-7-spell-106.png",
+            "key": "spell-106",
+            "frame": 3688
+          },
+          {
+            "path": "snapshot/th16-session-7-spell-107.png",
+            "key": "spell-107",
+            "frame": 6848
+          },
+          {
+            "path": "snapshot/th16-session-7-spell-108.png",
+            "key": "spell-108",
+            "frame": 10008
+          },
+          {
+            "path": "snapshot/th16-session-7-spell-109.png",
+            "key": "spell-109",
+            "frame": 19376
+          },
+          {
+            "path": "snapshot/th16-session-7-spell-110.png",
+            "key": "spell-110",
+            "frame": 21436
+          },
+          {
+            "path": "snapshot/th16-session-7-spell-111.png",
+            "key": "spell-111",
+            "frame": 24948
+          },
+          {
+            "path": "snapshot/th16-session-7-spell-112.png",
+            "key": "spell-112",
+            "frame": 27232
+          },
+          {
+            "path": "snapshot/th16-session-7-spell-113.png",
+            "key": "spell-113",
+            "frame": 29140
+          },
+          {
+            "path": "snapshot/th16-session-7-spell-114.png",
+            "key": "spell-114",
+            "frame": 30888
+          },
+          {
+            "path": "snapshot/th16-session-7-spell-115.png",
+            "key": "spell-115",
+            "frame": 32872
+          },
+          {
+            "path": "snapshot/th16-session-7-spell-116.png",
+            "key": "spell-116",
+            "frame": 34960
+          },
+          {
+            "path": "snapshot/th16-session-7-spell-117.png",
+            "key": "spell-117",
+            "frame": 38220
+          },
+          {
+            "path": "snapshot/th16-session-7-spell-118.png",
+            "key": "spell-118",
+            "frame": 43800
+          }
+        ],
+        "completed": true,
+        "score": 6938112,
+        "spells": [
+          {
+            "id": 106,
+            "name": "鼓舞「パワフルチアーズ」",
+            "frame": 3685
+          },
+          {
+            "id": 107,
+            "name": "狂舞「クレイジーバックダンス」",
+            "frame": 6845
+          },
+          {
+            "id": 108,
+            "name": "弾舞「二つ目の台風」",
+            "frame": 10005
+          },
+          {
+            "id": 109,
+            "name": "秘儀「リバースインヴォーカー」",
+            "frame": 19374
+          },
+          {
+            "id": 110,
+            "name": "秘儀「裏切りの後方射撃」",
+            "frame": 21432
+          },
+          {
+            "id": 111,
+            "name": "秘儀「弾幕の玉繭」",
+            "frame": 24946
+          },
+          {
+            "id": 112,
+            "name": "秘儀「穢那の火」",
+            "frame": 27228
+          },
+          {
+            "id": 113,
+            "name": "秘儀「後戸の狂言」",
+            "frame": 29137
+          },
+          {
+            "id": 114,
+            "name": "秘儀「マターラドゥッカ」",
+            "frame": 30885
+          },
+          {
+            "id": 115,
+            "name": "秘儀「七星の剣」",
+            "frame": 32868
+          },
+          {
+            "id": 116,
+            "name": "秘儀「無縁の芸能者」",
+            "frame": 34956
+          },
+          {
+            "id": 117,
+            "name": "「背面の暗黒猿楽」",
+            "frame": 38217
+          },
+          {
+            "id": 118,
+            "name": "「アナーキーバレットヘル」",
+            "frame": 43797
+          }
+        ]
+      }
+    ],
+    "renders": 36248,
+    "passed": true,
+    "frames": 144996,
+    "finished": true
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "original_main": "/Users/happyelements/origin/workspace/native-six-inputs-pristine12-20261209/th02/MAIN.EXE",
+  "main_sha256": "9e9a323781e793738c8e3a5b575d99c0cb6a71bac8c3d581178976b4977f0a92",
+  "frames": 6144,
+  "series": 6,
+  "trace_sha256": "7c15aad7b1d863ad766f5bca6ccec184ff37e109c1df850db94e1dcf301447d8",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_pillars.py": "688e4b1b4c11ffa8826def81cfe2cefa18fddd08e8aba025d300aa9cdfd19902",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_pillars.lua": "3740eb27ee7decb470d0a634f5b74b908046b3ddec4125b7b4aecd2225a407c3",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th02_original_machine.py": "d55bf4e71c156e3edef66e7dbcc2a8910c09288c86e3fd70e59f033e10195d9e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_pillars.lua": "481066e64ca9757b323f86e3fba1c2f2bb98e69a6dbf0ecd8a907f8bad3d1836"
+  },
+  "scope": "直接执行原MAIN的129DD初始化、129FC函数指针安装、12A19生成、12A7D失效和12B9E更新/内部12AE2绘制/碰撞。仅图块失效、原精灵像素和声音为服务边界；12×12字节、cur坐标和蓄力默认值全部149字节与有序请求逐帧对照，包含零/负时长、四种蓄力值、32位时钟边界和玩家受弹；不是完整关卡或原生游戏。"
+}

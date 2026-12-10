@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "series": 32,
+  "frames": 8192,
+  "compared_bytes": 5921165,
+  "trace_sha256": "22491086d260d1afe4e72f7656ca4f3bbed762ad65e63e78911e78251496506c",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_bomb_draw.py": "f2ddaf1886686adc7648f0d5a1faa37adf4fc256b478dfd548306fb996b64dc7",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_bomb_draw.lua": "fffbc2a5d01ebc34cbe9bd260dd5455ed4a29ccc970bb17c58c4208d3d18b9ab",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_bomb_draw.lua": "f6d323c5c089c17fd5f03bc509b609dee28a9e07e7671ace377ea212ac3a5a8d",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_math.lua": "3c7d9b73861ef577f3edf8c9e11487712a4991118ccd84f9e18ad042643a246f",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/player/bomb_body/reimu_draw.inl": "909cf5511a2c085b951c4d1d640dfd1ef62c6a480f0087a8e3fe1e78a67da717",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/player/bomb_body/reimu_stars.inl": "19698baec8b1afe8f707428353948000632f7363b606ff2949b2bf00484b4504",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/player/bomb_body/marisa_draw.inl": "2de9b3a27562623ad5077fdc9049e54e8d0cd647c81ee6feec6e1129e606e677",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/player/bomb_body/marisa_lasers.inl": "a037adc4dd9abc3b46bd42420ecf4f92e54371dadcd8c1b6a3961f571461672f",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/player/bomb_body/mima_draw.inl": "7a9e9b33948251dbb905d755cdad763f4681705517291a6f9db7beb17fbcdc95",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/player/bomb_body/mima_circles.inl": "f55f21ed890bcec2415c4ea40f7aa33c043741978b12e82e7f047706570911ef",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/player/yuuka_bomb_draw.cpp": "18b49b3ddcaf5d7043d5a19b5ab58634be1f47b3cdc003d902d1e96a057559d8",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/player/yuuka_heart.cpp": "9a874d3ef7d1df47473b642b6441d1da1aaf98321a601dca3ea54c6439e39436",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/player/bombanim.hpp": "1a5393e5507c69a67c6fee3e26fd8c2e8968b851a114bcc09a155f4f60eeaa5c"
+  },
+  "scope": "原MAIN四机体Bomb完整绘制入口，实际执行星尾/激光/圆/心形与主随机环/极坐标；比较480字节共享union及其后64字节只读别名、调色板/圈色/阻止射击/随机游标与有序图形请求，覆盖灵梦错位初始化/最后节点越界读。背景硬件填充、图元最终像素及完整Bomb实战另验。"
+}

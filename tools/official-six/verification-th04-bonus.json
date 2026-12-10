@@ -1,0 +1,15 @@
+{
+  "upstream_commit": "8468c6ff9d80b2d4b9afe419c05900f412f10c93",
+  "cases": 2000,
+  "scope": "CPU结算全资源/倍率与顺序SJIS/外字/音效/HUD请求，含四普通难度及Extra、超时和全通。非原生显示。",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th04/port64/stage_bonus.cpp": "24a86f1186bd919f9d18c5abbacbc3697d09218d5bdf4b5f1458db5f84153a8b",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/bonus_contracts.cpp": "4543524d0be78ee1960de134e9e221e04ccde5e533c982d1442bd99bb4a5b23a",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/bonus_text.hpp": "5a116390801178f19cbd5aaa06193ada6f95fb66dce48e2bab1c9aa1213a7437",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_bonus.lua": "27368dacdf5f544c5a04ff25c54c2a5c0c3d7bb83cbf79c7ff85213ce0954956",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/4/bonus_text.lua": "6e0d30a5c62644925caf8c0a92a3e75be7c86952250a258f0b6b2e3bedcad6e0",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/export_th04_ui.py": "77470370d1c89e87e7d4aed6df5bb5fa68e2dc4bc6e783bb7bdfac9626629d47",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_bonus.lua": "eb0709f3ed6ecabcd88f09314334ef4c8f17338c61478e9950f84e6266ac26b5",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_bonus.py": "70d248a836f5c58ff28829f5dcceae063872ef37699b783a2013c80cd1c2f280"
+  }
+}

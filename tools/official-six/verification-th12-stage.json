@@ -1,0 +1,9 @@
+{
+  "exe_sha256": "d8d644d2e64957a3031b1a1399d0502e1ddaa5252d2c4e492770ad6717827628",
+  "cases": 28,
+  "frames": 336000,
+  "samples": 84000,
+  "max_absolute_error": 0.000492499999836582,
+  "runtime_sha256": "dd0a1ec187412a749d8bd98fef6812867754ffd99922c4acefe5ac87723a4c4e",
+  "scope": "七面原始STD、四种时间倍率、每条运行12000帧；原EXE 4049A0的镜头/位置/方向/up/雾/振荡器/叠层和mesh配置。ANM绑定和mesh构造/析构/分配是捕获边界，不含绘制或游戏验收。"
+}

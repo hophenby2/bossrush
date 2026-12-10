@@ -1,0 +1,12 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "queue_cases": 192,
+  "queue_requests": 18432,
+  "play_cases": 1404,
+  "max_absolute_error": 0,
+  "scope": "完整45E150/45E1F0/45E2A0与45E8D0，12槽/60次声像、满队列、停止后再入队、-1哨兵、78音效/六音量/三声像的实际参数；DirectSound COM为明确记录边界，未模拟线程/BGM命令时序或实际声音。",
+  "code_sha256": {
+    "mod/GAME/original/16/audio.lua": "174e1c7bac3497f66d8e6de9b661ff820657e49a23362ed9d63606a1143c379f",
+    "mod/GAME/original/16/audio_data.lua": "810aa7b6d31259cc326bca2737cf0bdfee0d0225633ce0e6c7edc70217396b9d"
+  }
+}

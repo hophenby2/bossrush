@@ -1,0 +1,24 @@
+{
+  "upstream_commit": "8468c6ff9d80b2d4b9afe419c05900f412f10c93",
+  "cases": 900,
+  "scope": "CPU全部上游前景/爆炸状态与有序绘制请求；未包含原生贴图合成。",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th04/port64/orange_contracts.cpp": "128c76a6c5f6996415bce6ff51829352455bb3f47ff0934a4bdb062e32c603a5",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/orange.cpp": "45c24f51021fe796f85073ba7a66985a677f70feef7c0373aff027f5f5a9cb6e",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/orange_render.cpp": "71abdfd064459c7d392d9ded01b8d60d5dc268331984a0c9ba733bdb18092f70",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/stage_transition.cpp": "91679362a233d48f0c7573631a97bcf06d515894d60a66ddcaeed348bdedea20",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/enemy_bullets.cpp": "6f4fda69a92dd80e573decdc9832d8c9e8cd43d3bf67d534f8f621be21897830",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/bullet_geometry.cpp": "1f7cdb549ea350e3641f726fabe56640bab35f240ec0c13cb81a00f61a7c7592",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/effects.cpp": "9797c6ff0b99db9a7eeba8140022dc95af30b158cd78bf23143addfc1503d0eb",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/motion.cpp": "117157376f09dfec0bb44fdf7b59e98a08d064a5a0666b3f3cf2b403304009ac",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/random_ring.cpp": "6da6fe325c4c88d8fb26e51b95976395f95844183655361c5234eb07a26816a5",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/random_lcg.cpp": "6d30928c5bde4d3d869878cd26883b4a68f964afbeb57086216f5a81a02739a4",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/circles.cpp": "49a5d46310781785d456c36cb1f01ec6b2d08716df4a1b78e2fbe20a144cda7b",
+    "/Users/happyelements/origin/touhou-sources/th04/port64/verify_orange_render.py": "054ed23cad8af16dbe0720d50e884e1bb5414e3c3d41ef702d3bf893fc4d61ea",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_orange.lua": "c53106ccc3543132435c5f0513ec6913e96724b07ccc148beedab30229e824ee",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_boss_common.lua": "9f805163784670cba595455236cd33a6ea59175013382f41edb8dfb8024ed4fe",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_orange_render.lua": "b41d5681dda6672de421c30a9cb69d376fb7caabc863b481933b5d3c3522289a",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_boss_wire.lua": "02e72368f791c84b798a6cf940c79ce5eb86e5c0d4cbbfd048e25a4afefbdd6d",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_orange_render.py": "11a157fc43e291084dd24480011c24b67d2cc2c2e0f1424cf0d51d74360fb9ac"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "exporter_sha256": "5da2a5de8afe84cbeea3bf715df25c5536211d4d93fc31dbee2de3af1609df65",
+  "decoder_sha256": "6f1d702017cb341a37d17a14bbf6635a8020ca4d448ae64d0212ecc51b2827a7",
+  "scope": "PC-98原Pi预览，完整原始尺寸、索引和嵌入RGB调色板；没有重绘、缩放或把原图替换为其它作品。",
+  "records": [
+    {
+      "game": 2,
+      "input": "a1/EYE.PI",
+      "source": {
+        "size": 2080,
+        "sha256": "1d129c328ba61cfae6a7fe0de6a14e64d15cd1c8ba784d8b81fa914ea43668fa"
+      },
+      "path": "Resources/Original/2/preview.png",
+      "size": [
+        256,
+        80
+      ],
+      "rgba_sha256": "e5fc41299f211d98f499e041b142ebbe81013df6e035c9b8602d6aa1508b378b",
+      "sha256": "54d6a9bddf7ffc44afeebb8febfb7ff65baae3365516b86d4c028caea85400d8"
+    },
+    {
+      "game": 4,
+      "input": "a2/MS.PI",
+      "source": {
+        "size": 5682,
+        "sha256": "143e2dd7f97ab4f7d789edd8f6d78a30a2030caf55d04dda34ac3f8f4e1b5033"
+      },
+      "path": "Resources/Original/4/preview.png",
+      "size": [
+        640,
+        400
+      ],
+      "rgba_sha256": "4f648cf5e60a85c4b27f55f737e4d0cc4a707729350265571e81db8ee53f505f",
+      "sha256": "29aa3d6798c6cca01227b44d1c7133ae81a05b891537078c3ac865d00446a1a4"
+    },
+    {
+      "game": 5,
+      "input": "a1/MS.PI",
+      "source": {
+        "size": 15420,
+        "sha256": "cfbba1cbf05d9a986a71f805b37bb3c02696857d9feaae94f0008595be7b4f8a"
+      },
+      "path": "Resources/Original/5/preview.png",
+      "size": [
+        640,
+        400
+      ],
+      "rgba_sha256": "c338b01acc18e324bfeaa86b32e71bb31dbe04d4f5c08d8057b8ea6d26ae3e28",
+      "sha256": "c1f087bf44f1a2785921b9d6b56991f69ccddccbe3b3e127fd1d405e8be0bdbd"
+    }
+  ]
+}

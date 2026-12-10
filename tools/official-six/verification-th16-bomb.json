@@ -1,0 +1,8 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 1280,
+  "max_absolute_error": 0,
+  "scope": "完整40DB20/40DD00/40DDA0/40E040公共激活、门、计时与释放冷却；原始虚begin/on_tick、声音、HUD及子机重建为显式记录边界，覆盖调用前后季节消耗次序，不含任何机体Bomb/释放实际效果、伤害、绘制或整游戏。",
+  "code_sha256": "d330b7e1bea6684451b4c5e5ae462166b4bf0e1a1dbf126ff775c56f6aef8d36"
+}

@@ -1,0 +1,203 @@
+{
+  "passed": true,
+  "rank": 4,
+  "character": 0,
+  "result": "extra",
+  "game_frames": 32567,
+  "refreshes": 32993,
+  "renders": 979,
+  "dialog_refreshes": 297,
+  "dialog_requests": 753,
+  "audio_requests": 44803,
+  "phases": [
+    {
+      "frame": 1,
+      "state": "6:mugetsu:false:0",
+      "indexed_fnv": 663883256
+    },
+    {
+      "frame": 11197,
+      "state": "6:mugetsu:true:0",
+      "indexed_fnv": 2635393574
+    },
+    {
+      "frame": 11325,
+      "state": "6:mugetsu:true:1",
+      "indexed_fnv": 3850403480
+    },
+    {
+      "frame": 11389,
+      "state": "6:mugetsu:true:2",
+      "indexed_fnv": 807362533
+    },
+    {
+      "frame": 14869,
+      "state": "6:mugetsu:true:3",
+      "indexed_fnv": 2036449775
+    },
+    {
+      "frame": 14933,
+      "state": "6:mugetsu:true:4",
+      "indexed_fnv": 3309257209
+    },
+    {
+      "frame": 15125,
+      "state": "6:mugetsu:true:5",
+      "indexed_fnv": 4217313721
+    },
+    {
+      "frame": 15253,
+      "state": "6:mugetsu:true:6",
+      "indexed_fnv": 2882766078
+    },
+    {
+      "frame": 17029,
+      "state": "6:mugetsu:true:7",
+      "indexed_fnv": 978918680
+    },
+    {
+      "frame": 17061,
+      "state": "6:mugetsu:true:254",
+      "indexed_fnv": 3649982766
+    },
+    {
+      "frame": 17125,
+      "state": "6:mugetsu:true:255",
+      "indexed_fnv": 2082733358
+    },
+    {
+      "frame": 17126,
+      "state": "6:gengetsu:true:0",
+      "indexed_fnv": 3452959449
+    },
+    {
+      "frame": 17255,
+      "state": "6:gengetsu:true:1",
+      "indexed_fnv": 2028124717
+    },
+    {
+      "frame": 17319,
+      "state": "6:gengetsu:true:2",
+      "indexed_fnv": 2191508646
+    },
+    {
+      "frame": 20489,
+      "state": "6:gengetsu:true:3",
+      "indexed_fnv": 3567319870
+    },
+    {
+      "frame": 22293,
+      "state": "6:gengetsu:true:4",
+      "indexed_fnv": 1093817778
+    },
+    {
+      "frame": 25755,
+      "state": "6:gengetsu:true:5",
+      "indexed_fnv": 1308183071
+    },
+    {
+      "frame": 28791,
+      "state": "6:gengetsu:true:6",
+      "indexed_fnv": 2972642067
+    },
+    {
+      "frame": 28919,
+      "state": "6:gengetsu:true:7",
+      "indexed_fnv": 1575737434
+    },
+    {
+      "frame": 30310,
+      "state": "6:gengetsu:true:8",
+      "indexed_fnv": 3904765770
+    },
+    {
+      "frame": 32055,
+      "state": "6:gengetsu:true:9",
+      "indexed_fnv": 3383235126
+    },
+    {
+      "frame": 32087,
+      "state": "6:gengetsu:true:254",
+      "indexed_fnv": 3949185889
+    },
+    {
+      "frame": 32151,
+      "state": "6:gengetsu:true:255",
+      "indexed_fnv": 3134344089
+    }
+  ],
+  "read_extents": {
+    "ST06B.BB": {
+      "decoded": 2048,
+      "consumed": 2048
+    },
+    "ST06.BB": {
+      "decoded": 2048,
+      "consumed": 2048
+    },
+    "BB0.BB": {
+      "decoded": 2048,
+      "consumed": 2048
+    }
+  },
+  "trace": "/tmp/th04-session-smoke-0-4-20261210du/trace.txt",
+  "trace_sha256": "6bcc787d7a6f05b0a5529c4309a3722c400d376883069e9e73bf981def58ada3",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/assets.lua": "6b09efc53b6c12d1d5895f4083132c575240f19181b66b86b3d7c689a4b6ee4c",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/pixels.lua": "443a7b0667cba550c4d6078475ff63d3976a25e550fe3af112ce12e205132032",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_background.lua": "29bde1e970d3d84ef8f1e613cfdfe874a2adf7a38fe500f465ffddaa7209293e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_bomb.lua": "e698f277a5b33d4c64de0af60914c424847be113041de3a2ab635525a25ae512",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_bonus.lua": "27368dacdf5f544c5a04ff25c54c2a5c0c3d7bb83cbf79c7ff85213ce0954956",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_boss_common.lua": "c07a3467f23c105bc3c9f53f13646908fa4288a00455750d53dd9186a0806402",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_bullets.lua": "179a941a11ffc1750ed4938f434396ff67558e18bd74746a883125edc07608a6",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_carpet.lua": "368cea98c95d934b6e545775b0024963070ad71a2a6c2ca8d068dad8baad3021",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_cdg.lua": "c09810b5b11caee7049ed820ead22fa4404643205856bf0ba8bb26b5e79a1cfc",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_circles.lua": "062d594607c4ae221c91eec68736e0e0c2d2fdb955b27cf4e84405fdc0da7ef8",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_dialog.lua": "e086bea406d60a48b537aa4dff35c88bb95a6f0c04880f32d61230f186a8e608",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_effects.lua": "2632bd6b97a99a029bf395d80adac7e1f3220504fe2268ef9a8467d1a3210da4",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_elly.lua": "6e152e683929a72f8fdbe12becbb52f8790d32134eb9ec124c768fd8a0d435bd",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_enemies.lua": "53433ab06b49862a7a7c1af7d5bd057eee1d1616468c7ec8009428bb318833b9",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_gengetsu.lua": "a5299dbb7cd2746667ebfa2bcd9baa353385486e9e9192f544202c26701164fc",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_grcg.lua": "196d8030e05f131e6e8111e9243f1d0b9816e51dbf20acf13190d8dbe2334012",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_items.lua": "53167ebf7219852da4a45b344f1414c97335d920852d0e9c80cb199309e2a96d",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_kurumi.lua": "8612a09880ed02f99c8e53064b8f726b81025a83d0e5375f9be99ef46ea5b585",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_lasers.lua": "255d60c1e87e5687667bcd2313df18300bff48cfc6254b56364d7321bf98f10b",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_marisa.lua": "4ef1cf9027abe257413e734e23ab9daa3d261c1e76813df7cff74cd6877aaf0c",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_marisa_patterns.lua": "80acd1c36f7c86c89d9293406fcdb388ce266299c573bca294c07284b2ba2df2",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_midboss1.lua": "5ab6996baa8b00536de080acbe74b5c956a8cea89344555e4e14af540f54986b",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_midboss2.lua": "fbc58f9abbc7baf7ac9d948b08627725a6077cff7503951054462423f86e60f2",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_midboss3.lua": "e0d360f3cdfa5b1e16c62a1376e7758cb3ee0a0a3c60b26b6731aa52f2d9929b",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_midboss4.lua": "e845fb2e0c42ffdfb7aeb3bfa2ee23bc21e659125003f8b618acbf3cb764c039",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_midboss_common.lua": "49d6126f37c9be7d8b7da354325a9c860cff0ac890da19afb6058072c56f949e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_midbossx.lua": "735d1486540b1abeec6ef365db386dfa770409ac8d445fba9fc5c79260ae32b7",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_mugetsu.lua": "70ae937cb9e5afb5ba9c549c1bfd46bce69faeefcbb046e54f8bb231fbb0b5fb",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_orange.lua": "c53106ccc3543132435c5f0513ec6913e96724b07ccc148beedab30229e824ee",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_palette.lua": "bcf2194d85d3deb368009adea10df65a8b86494d8075ac3661b7f64608c0a66b",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_player.lua": "f3d5118889af0c793229ee8c17e33795cc9e5a35a8aacecf1afe01a432c2686c",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_player_render.lua": "5f05566522cce1610a8cb2113a93d3e605d7e568e817c82500329e1a08ac7f3c",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_point_numbers.lua": "bea62c6a39debe2e6b69229b674caf55d464872e49ba90b0e02060dd005b4c8f",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_raster.lua": "f01e7d716b1e973dfd26cfbd2ac8af94b542f24d39f624ba4ef7c5a2a0c1b019",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_reimu.lua": "16418e42b45ea010fa43d9d4a8c79c64bbbe33c929ecc5a1ef5bd0563d06f2bc",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_score.lua": "70e88ca5db64f9c7a7098c396b70e73a14985674b5b93669ab33f5ac0f36bd37",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_session.lua": "8d52b3ac715ddaca1f9c77549d8a0e7bd6479754b3e2cdfaff89023416cdeb0d",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_shake.lua": "21a2a03b73e36e8602415c3db31760d6a2c2614bc9725f145c5ba536145bf9b0",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_shots.lua": "6d2a180ccd85331668779b21f869457be0ffd73a4ad68faac8cd0be974e04fcd",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_sprites.lua": "417d85156ee85172d10ea3802a0e88c8373bcc8c8ab8aa3f9df38a3ddbdeb23b",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_stage5_stars.lua": "7c4d64e43ee98ccd2f118221d2d90b8b22d61356c945c0d5c5e76be5c0b5cc5e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_transition.lua": "6ce633080960fcfe3719982f473ef6a878e16430380959f246f25e98a9177559",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_vm.lua": "a3630cc4bb26da92feba089b5f3a58a4cc54504c2761c3345cc5e803c6d4dd6a",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_wave.lua": "8df07e4f374051246677ab791454afa04ad3a8a43767b087389dc180949201e9",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_world.lua": "100188a735120ea397c867c5e51a635650c19bc13b136985a36cdecd204980aa",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_yuuka5.lua": "8ee2d86f4490a71c323a5630d2f2b7a8607d1f63c370729d9bd0bfd074c66320",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_yuuka6.lua": "23c6d695ff0e0e18f6ca8cb32ffeb28b08cf6a36a31d89679be18eb49325cfdf",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_yuuka6_attacks.lua": "3df34f12b3a7af38192e5e9ebfeb39b5379de387ba7f554756506a2d4d84a373",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_yuuka6_background.lua": "86940c12003439a651d791d2980e16ac210ea09bb15d58cb37f01106bf56a559",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_yuuka6_core.lua": "36b628ea2fa03dd75a74f5fd1bbdb7ecd91e74c6196de1284faee0a57ecd183c",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_yuuka6_entities.lua": "371a610273d4f45822df0fcf40caaedb1acd63c54a79b2834a688d50e8c02978",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th04_yuuka6_foreground.lua": "62393cd9d6450ec364f70e1b45ffd0a78acdfb76b1b68c2c41a86f82b9519487",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_session.lua": "0db355b3951a695b6017db9072dc1b4507f01aa74d72805a88833993d60a19e1",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th04_session.py": "c0701ee8f7526e3db3bab114162ae2b46cda8cdb51efd58f2540946d20d9d7f1",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/pc98-raw-4-manifest.json": "89365fa9242d08efaa73f97ad220ef3d0c59008d7094bf87625113da62e7ce8c"
+  },
+  "scope": "Lua完整场景及离线原始素材烟测，显式关闭自机受弹消费；包含真实对话指令/动态图像槽、四面地毯/五面星、按64帧及阶段边界采样的索引绘制、两次Bomb每帧和重复绘制保留页不变、结束释放。无实际音频后端、无Metal、无HUD/标题/对话文字像素，非上游整屏逐像素对照或正式练习验收。"
+}

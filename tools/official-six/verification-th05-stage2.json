@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "series": 8,
+  "frames": 65536,
+  "compared_bytes": 241438995,
+  "trace_sha256": "4118e3a57e635210ce8903d0d8881c87ed14d60b0e12f95b6669900726124daa",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_stage2.py": "2f1db12ee47bc90db1b2f44e1d4369fb26f6db8f444b7fc4135a3dbcfe1b39ee",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_stage2.lua": "936277d809d0465a733df184bd5407a8f6fa8e1f77eff89e8569214769524558",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_stage2.lua": "1b76a8170a687263b7c9a4dd7c45ffd8222ebe60d6a263fa49a27f75b835381d",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_draw.lua": "6a6c38245cf91c3a5930671217a8e48091746b74a274a59e4c0a4b682384b4c8",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_cheetos.lua": "3a76afe8f44b915ec63e7920ebd198d22b16990c7e651d2e90a3b9c6c983b358",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_math.lua": "3c7d9b73861ef577f3edf8c9e11487712a4991118ccd84f9e18ad042643a246f",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/stage/stage2_update.cpp": "d0776b6e9265163f6839b50d1bb73b95ebfdc183cdecaf2283abf8994e16652a",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/stage/particle_init.cpp": "e53abaf8b59a3f5375169304262c523b33939687914cd9d12b774801dc14ca8e",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/stage/stage2_transition_rules.hpp": "c04e0f3bde9620ef79a797c3745a9ce995b4fb3338f0f60197b8125e8a620cbe",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/stage/background2.hpp": "326fc7802977ff3fd041d68a9efb73957ec38283c06559731c18f80ff709c6f3"
+  },
+  "scope": "原MAIN二面背景完整绘制入口及真实粒子初始化、IRand/随机环/极坐标；比较64×26字节custom池、25×32图块环、色0/调色板时钟、全部转向周期、Boss暂停窗口和滚动请求。master单色精灵/EGC/最终像素与整局另验。"
+}

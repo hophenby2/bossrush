@@ -1,0 +1,2191 @@
+{
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "textures": 368,
+  "embedded": 363,
+  "defined_pixels": 67308226,
+  "max_channel_error": 7,
+  "reference": "thanm -uu -x<game>：每条独立纹理且忽略拼合偏移；RGBA4444/32/A8逐字节相同。TH12格式7按原EXE D3DFMT_A8恢复提取器灰度通道为alpha；RGB565全部原始5/6/5分量一致，thtk补零低位与UNORM位扩展的RGBA8差最多7；A8R3G3B2扩展每通道差不超过1。",
+  "scope": "仅验证有效矩形的像素及条目尺寸；不含D3DX低分辨率滤波、边缘未初始化内存及GPU采样。",
+  "records": [
+    {
+      "archive": "ascii",
+      "index": 0,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "ascii",
+      "index": 1,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "bullet",
+      "index": 0,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "bullet",
+      "index": 1,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "bullet",
+      "index": 2,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "bullet",
+      "index": 3,
+      "pixels": 16384,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "bullet",
+      "index": 4,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "bullet",
+      "index": 5,
+      "pixels": 32768,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "bullet",
+      "index": 6,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "bullet",
+      "index": 7,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "bullet",
+      "index": 8,
+      "pixels": 32768,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "e01",
+      "index": 0,
+      "pixels": 983040,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e01",
+      "index": 1,
+      "pixels": 245760,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e01",
+      "index": 2,
+      "pixels": 983040,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e01",
+      "index": 3,
+      "pixels": 245760,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e01",
+      "index": 4,
+      "pixels": 983040,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e01",
+      "index": 5,
+      "pixels": 245760,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e02",
+      "index": 0,
+      "pixels": 983040,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e02",
+      "index": 1,
+      "pixels": 245760,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e02",
+      "index": 2,
+      "pixels": 983040,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e02",
+      "index": 3,
+      "pixels": 245760,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e02",
+      "index": 4,
+      "pixels": 983040,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e02",
+      "index": 5,
+      "pixels": 245760,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e03",
+      "index": 0,
+      "pixels": 983040,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e03",
+      "index": 1,
+      "pixels": 245760,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e03",
+      "index": 2,
+      "pixels": 983040,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e03",
+      "index": 3,
+      "pixels": 245760,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e03",
+      "index": 4,
+      "pixels": 983040,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e03",
+      "index": 5,
+      "pixels": 245760,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e04",
+      "index": 0,
+      "pixels": 983040,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e04",
+      "index": 1,
+      "pixels": 245760,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e04",
+      "index": 2,
+      "pixels": 983040,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e04",
+      "index": 3,
+      "pixels": 245760,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e04",
+      "index": 4,
+      "pixels": 983040,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e04",
+      "index": 5,
+      "pixels": 245760,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e05",
+      "index": 0,
+      "pixels": 983040,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e05",
+      "index": 1,
+      "pixels": 245760,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e05",
+      "index": 2,
+      "pixels": 983040,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e05",
+      "index": 3,
+      "pixels": 245760,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e05",
+      "index": 4,
+      "pixels": 983040,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e05",
+      "index": 5,
+      "pixels": 245760,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e06",
+      "index": 0,
+      "pixels": 983040,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e06",
+      "index": 1,
+      "pixels": 245760,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e06",
+      "index": 2,
+      "pixels": 983040,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e06",
+      "index": 3,
+      "pixels": 245760,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e06",
+      "index": 4,
+      "pixels": 983040,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e06",
+      "index": 5,
+      "pixels": 245760,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e07",
+      "index": 0,
+      "pixels": 983040,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e07",
+      "index": 1,
+      "pixels": 245760,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e07",
+      "index": 2,
+      "pixels": 983040,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e07",
+      "index": 3,
+      "pixels": 245760,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e07",
+      "index": 4,
+      "pixels": 983040,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e07",
+      "index": 5,
+      "pixels": 245760,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e08",
+      "index": 0,
+      "pixels": 983040,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e08",
+      "index": 1,
+      "pixels": 245760,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e08",
+      "index": 2,
+      "pixels": 983040,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e08",
+      "index": 3,
+      "pixels": 245760,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e08",
+      "index": 4,
+      "pixels": 983040,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "e08",
+      "index": 5,
+      "pixels": 245760,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "effect",
+      "index": 0,
+      "pixels": 4096,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "effect",
+      "index": 1,
+      "pixels": 16384,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "effect",
+      "index": 2,
+      "pixels": 4096,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "effect",
+      "index": 3,
+      "pixels": 8192,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "effect",
+      "index": 4,
+      "pixels": 16384,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "effect",
+      "index": 5,
+      "pixels": 4096,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "effect",
+      "index": 6,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "effect",
+      "index": 7,
+      "pixels": 8192,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "effect",
+      "index": 8,
+      "pixels": 4096,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "effect",
+      "index": 9,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "effect",
+      "index": 10,
+      "pixels": 32768,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "effect",
+      "index": 11,
+      "pixels": 1024,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "effect",
+      "index": 12,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "enemy",
+      "index": 0,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "enemy",
+      "index": 1,
+      "pixels": 32768,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "enemy",
+      "index": 2,
+      "pixels": 24576,
+      "max_channel_error": 1
+    },
+    {
+      "archive": "enemy",
+      "index": 3,
+      "pixels": 131072,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "front",
+      "index": 0,
+      "pixels": 1048576,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "front",
+      "index": 1,
+      "pixels": 48000,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "front",
+      "index": 2,
+      "pixels": 131072,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "front",
+      "index": 3,
+      "pixels": 524288,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "front",
+      "index": 4,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "front",
+      "index": 5,
+      "pixels": 43008,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "front",
+      "index": 6,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "front",
+      "index": 7,
+      "pixels": 32768,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "front",
+      "index": 8,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "front",
+      "index": 9,
+      "pixels": 1024,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "help",
+      "index": 0,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl00",
+      "index": 0,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl00",
+      "index": 1,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl00",
+      "index": 2,
+      "pixels": 16384,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl00",
+      "index": 3,
+      "pixels": 38950,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl00",
+      "index": 4,
+      "pixels": 38950,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl00",
+      "index": 5,
+      "pixels": 38950,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl00",
+      "index": 6,
+      "pixels": 38950,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl00",
+      "index": 7,
+      "pixels": 38950,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl00",
+      "index": 8,
+      "pixels": 38950,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl00",
+      "index": 9,
+      "pixels": 38950,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl00",
+      "index": 10,
+      "pixels": 38950,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl00",
+      "index": 11,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl00",
+      "index": 12,
+      "pixels": 379500,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl00sub",
+      "index": 0,
+      "pixels": 12288,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl00sub",
+      "index": 1,
+      "pixels": 1024,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl01",
+      "index": 0,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl01",
+      "index": 1,
+      "pixels": 32768,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl01",
+      "index": 2,
+      "pixels": 24576,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl01",
+      "index": 3,
+      "pixels": 16384,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl01",
+      "index": 4,
+      "pixels": 59536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl01",
+      "index": 5,
+      "pixels": 59536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl01",
+      "index": 6,
+      "pixels": 59536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl01",
+      "index": 7,
+      "pixels": 59536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl01",
+      "index": 8,
+      "pixels": 59536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl01",
+      "index": 9,
+      "pixels": 59536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl01",
+      "index": 10,
+      "pixels": 59536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl01",
+      "index": 11,
+      "pixels": 59536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl01",
+      "index": 12,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl01",
+      "index": 13,
+      "pixels": 312800,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl01sub",
+      "index": 0,
+      "pixels": 20480,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl01sub",
+      "index": 1,
+      "pixels": 256,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl02",
+      "index": 0,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl02",
+      "index": 1,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl02",
+      "index": 2,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl02",
+      "index": 3,
+      "pixels": 39964,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl02",
+      "index": 4,
+      "pixels": 39964,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl02",
+      "index": 5,
+      "pixels": 39964,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl02",
+      "index": 6,
+      "pixels": 39964,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl02",
+      "index": 7,
+      "pixels": 39964,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl02",
+      "index": 8,
+      "pixels": 39964,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl02",
+      "index": 9,
+      "pixels": 39964,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl02",
+      "index": 10,
+      "pixels": 39964,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl02",
+      "index": 11,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl02",
+      "index": 12,
+      "pixels": 279000,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl02sub",
+      "index": 0,
+      "pixels": 1024,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl02sub",
+      "index": 1,
+      "pixels": 1024,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl03",
+      "index": 0,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl03",
+      "index": 1,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl03",
+      "index": 2,
+      "pixels": 45732,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl03",
+      "index": 3,
+      "pixels": 45732,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl03",
+      "index": 4,
+      "pixels": 45732,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl03",
+      "index": 5,
+      "pixels": 45732,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl03",
+      "index": 6,
+      "pixels": 45732,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl03",
+      "index": 7,
+      "pixels": 45732,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl03",
+      "index": 8,
+      "pixels": 45732,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl03",
+      "index": 9,
+      "pixels": 45732,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl03",
+      "index": 10,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl03",
+      "index": 11,
+      "pixels": 352160,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl03sub",
+      "index": 0,
+      "pixels": 16384,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl03sub",
+      "index": 1,
+      "pixels": 2048,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl04sub",
+      "index": 0,
+      "pixels": 2048,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "pl04sub",
+      "index": 1,
+      "pixels": 1024,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "sig",
+      "index": 0,
+      "pixels": 983040,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "sig",
+      "index": 1,
+      "pixels": 245760,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st01enm",
+      "index": 0,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st01enm",
+      "index": 1,
+      "pixels": 42240,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st01enm",
+      "index": 2,
+      "pixels": 42240,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st01enm",
+      "index": 3,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st01enm",
+      "index": 4,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st01enm",
+      "index": 5,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st01enm",
+      "index": 6,
+      "pixels": 42240,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st01enm",
+      "index": 7,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st01enm",
+      "index": 8,
+      "pixels": 42240,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st01enm",
+      "index": 9,
+      "pixels": 476000,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st01enm",
+      "index": 10,
+      "pixels": 476000,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st01enm",
+      "index": 11,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st01enm",
+      "index": 12,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st01enm",
+      "index": 13,
+      "pixels": 32768,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st01enm",
+      "index": 14,
+      "pixels": 16384,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st01enm",
+      "index": 15,
+      "pixels": 179648,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st01logo",
+      "index": 0,
+      "pixels": 131072,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st01logo",
+      "index": 1,
+      "pixels": 49152,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st01wl",
+      "index": 0,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st01wl",
+      "index": 1,
+      "pixels": 428032,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st01wl",
+      "index": 2,
+      "pixels": 107008,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st02enm",
+      "index": 0,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st02enm",
+      "index": 1,
+      "pixels": 30276,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st02enm",
+      "index": 2,
+      "pixels": 30276,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st02enm",
+      "index": 3,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st02enm",
+      "index": 4,
+      "pixels": 30276,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st02enm",
+      "index": 5,
+      "pixels": 30276,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st02enm",
+      "index": 6,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st02enm",
+      "index": 7,
+      "pixels": 30276,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st02enm",
+      "index": 8,
+      "pixels": 30276,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st02enm",
+      "index": 9,
+      "pixels": 357000,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st02enm",
+      "index": 10,
+      "pixels": 357000,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st02enm",
+      "index": 11,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st02enm",
+      "index": 12,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st02enm",
+      "index": 13,
+      "pixels": 32768,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st02enm",
+      "index": 14,
+      "pixels": 16384,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st02enm",
+      "index": 15,
+      "pixels": 129320,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st02logo",
+      "index": 0,
+      "pixels": 131072,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st02logo",
+      "index": 1,
+      "pixels": 49152,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st02wl",
+      "index": 0,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st02wl",
+      "index": 1,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st02wl",
+      "index": 2,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st02wl",
+      "index": 3,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st03enm",
+      "index": 0,
+      "pixels": 181248,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st03enm",
+      "index": 1,
+      "pixels": 34452,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st03enm",
+      "index": 2,
+      "pixels": 34452,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st03enm",
+      "index": 3,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st03enm",
+      "index": 4,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st03enm",
+      "index": 5,
+      "pixels": 34452,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st03enm",
+      "index": 6,
+      "pixels": 34452,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st03enm",
+      "index": 7,
+      "pixels": 34452,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st03enm",
+      "index": 8,
+      "pixels": 34452,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st03enm",
+      "index": 9,
+      "pixels": 244800,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st03enm",
+      "index": 10,
+      "pixels": 244800,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st03enm",
+      "index": 11,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st03enm",
+      "index": 12,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st03enm",
+      "index": 13,
+      "pixels": 32768,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st03enm",
+      "index": 14,
+      "pixels": 16384,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st03enm",
+      "index": 15,
+      "pixels": 96768,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st03logo",
+      "index": 0,
+      "pixels": 131072,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st03logo",
+      "index": 1,
+      "pixels": 49152,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st03wl",
+      "index": 0,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st03wl",
+      "index": 1,
+      "pixels": 524288,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st03wl",
+      "index": 2,
+      "pixels": 524288,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st03wl",
+      "index": 3,
+      "pixels": 524288,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st04enm",
+      "index": 0,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st04enm",
+      "index": 1,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st04enm",
+      "index": 2,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st04enm",
+      "index": 3,
+      "pixels": 33440,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st04enm",
+      "index": 4,
+      "pixels": 33440,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st04enm",
+      "index": 5,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st04enm",
+      "index": 6,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st04enm",
+      "index": 7,
+      "pixels": 33440,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st04enm",
+      "index": 8,
+      "pixels": 33440,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st04enm",
+      "index": 9,
+      "pixels": 33440,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st04enm",
+      "index": 10,
+      "pixels": 33440,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st04enm",
+      "index": 11,
+      "pixels": 264000,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st04enm",
+      "index": 12,
+      "pixels": 264000,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st04enm",
+      "index": 13,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st04enm",
+      "index": 14,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st04enm",
+      "index": 15,
+      "pixels": 32768,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st04enm",
+      "index": 16,
+      "pixels": 16384,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st04enm",
+      "index": 17,
+      "pixels": 97152,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st04enm",
+      "index": 18,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st04logo",
+      "index": 0,
+      "pixels": 131072,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st04logo",
+      "index": 1,
+      "pixels": 49152,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st04wl",
+      "index": 0,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st04wl",
+      "index": 1,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05enm",
+      "index": 0,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05enm",
+      "index": 1,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05enm",
+      "index": 2,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05enm",
+      "index": 3,
+      "pixels": 39520,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05enm",
+      "index": 4,
+      "pixels": 39520,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05enm",
+      "index": 5,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05enm",
+      "index": 6,
+      "pixels": 39520,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05enm",
+      "index": 7,
+      "pixels": 39520,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05enm",
+      "index": 8,
+      "pixels": 39520,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05enm",
+      "index": 9,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05enm",
+      "index": 10,
+      "pixels": 39520,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05enm",
+      "index": 11,
+      "pixels": 510400,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05enm",
+      "index": 12,
+      "pixels": 510400,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05enm",
+      "index": 13,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05enm",
+      "index": 14,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05enm",
+      "index": 15,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05enm",
+      "index": 16,
+      "pixels": 16384,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05enm",
+      "index": 17,
+      "pixels": 171008,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05enm",
+      "index": 18,
+      "pixels": 124684,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05enm",
+      "index": 19,
+      "pixels": 178718,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05enm2",
+      "index": 0,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05enm2",
+      "index": 1,
+      "pixels": 28598,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05enm2",
+      "index": 2,
+      "pixels": 28598,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05enm2",
+      "index": 3,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05enm2",
+      "index": 4,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05enm2",
+      "index": 5,
+      "pixels": 28598,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05enm2",
+      "index": 6,
+      "pixels": 28598,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05enm2",
+      "index": 7,
+      "pixels": 28598,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05enm2",
+      "index": 8,
+      "pixels": 28598,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05enm2",
+      "index": 9,
+      "pixels": 336000,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05enm2",
+      "index": 10,
+      "pixels": 336000,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05logo",
+      "index": 0,
+      "pixels": 155648,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05logo",
+      "index": 1,
+      "pixels": 49152,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05wl",
+      "index": 0,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05wl",
+      "index": 1,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05wl",
+      "index": 2,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05wl",
+      "index": 3,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05wl",
+      "index": 4,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st05wl",
+      "index": 5,
+      "pixels": 11799,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st06enm",
+      "index": 0,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st06enm",
+      "index": 1,
+      "pixels": 49152,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st06enm",
+      "index": 2,
+      "pixels": 36110,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st06enm",
+      "index": 3,
+      "pixels": 36110,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st06enm",
+      "index": 4,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st06enm",
+      "index": 5,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st06enm",
+      "index": 6,
+      "pixels": 36110,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st06enm",
+      "index": 7,
+      "pixels": 36110,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st06enm",
+      "index": 8,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st06enm",
+      "index": 9,
+      "pixels": 36110,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st06enm",
+      "index": 10,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st06enm",
+      "index": 11,
+      "pixels": 855000,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st06enm",
+      "index": 12,
+      "pixels": 262144,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "st06enm",
+      "index": 13,
+      "pixels": 262144,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "st06enm",
+      "index": 14,
+      "pixels": 32768,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st06enm",
+      "index": 15,
+      "pixels": 16384,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st06enm",
+      "index": 16,
+      "pixels": 334800,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st06enm",
+      "index": 17,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st06logo",
+      "index": 0,
+      "pixels": 155648,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st06logo",
+      "index": 1,
+      "pixels": 49152,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st06wl",
+      "index": 0,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st06wl",
+      "index": 1,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st06wl",
+      "index": 2,
+      "pixels": 428032,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st06wl",
+      "index": 3,
+      "pixels": 107008,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st06wl",
+      "index": 4,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st06wl",
+      "index": 5,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st06wl",
+      "index": 6,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st06wl",
+      "index": 7,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st06wl",
+      "index": 8,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st06wl",
+      "index": 9,
+      "pixels": 524288,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st06wl",
+      "index": 10,
+      "pixels": 524288,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st06wl",
+      "index": 11,
+      "pixels": 524288,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st06wl",
+      "index": 12,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st06wl",
+      "index": 13,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st06wl",
+      "index": 14,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm",
+      "index": 0,
+      "pixels": 524288,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm",
+      "index": 1,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm",
+      "index": 2,
+      "pixels": 48090,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm",
+      "index": 3,
+      "pixels": 48090,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm",
+      "index": 4,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm",
+      "index": 5,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm",
+      "index": 6,
+      "pixels": 48090,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm",
+      "index": 7,
+      "pixels": 48090,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm",
+      "index": 8,
+      "pixels": 48090,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm",
+      "index": 9,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm",
+      "index": 10,
+      "pixels": 900000,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm",
+      "index": 11,
+      "pixels": 900000,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm",
+      "index": 12,
+      "pixels": 262144,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "st07enm",
+      "index": 13,
+      "pixels": 131072,
+      "max_channel_error": 7
+    },
+    {
+      "archive": "st07enm",
+      "index": 14,
+      "pixels": 32768,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm",
+      "index": 15,
+      "pixels": 16384,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm",
+      "index": 16,
+      "pixels": 276480,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm2",
+      "index": 0,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm2",
+      "index": 1,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm2",
+      "index": 2,
+      "pixels": 39520,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm2",
+      "index": 3,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm2",
+      "index": 4,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm2",
+      "index": 5,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm2",
+      "index": 6,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm2",
+      "index": 7,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm2",
+      "index": 8,
+      "pixels": 39520,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm2",
+      "index": 9,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm2",
+      "index": 10,
+      "pixels": 510400,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm2",
+      "index": 11,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm2",
+      "index": 12,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm2",
+      "index": 13,
+      "pixels": 178718,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm3",
+      "index": 0,
+      "pixels": 262144,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm3",
+      "index": 1,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm3",
+      "index": 2,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm3",
+      "index": 3,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm3",
+      "index": 4,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm3",
+      "index": 5,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm3",
+      "index": 6,
+      "pixels": 28598,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm3",
+      "index": 7,
+      "pixels": 28598,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm3",
+      "index": 8,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm3",
+      "index": 9,
+      "pixels": 16,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07enm3",
+      "index": 10,
+      "pixels": 336000,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07logo",
+      "index": 0,
+      "pixels": 155648,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07logo",
+      "index": 1,
+      "pixels": 49152,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07wl",
+      "index": 0,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07wl",
+      "index": 1,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07wl",
+      "index": 2,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07wl",
+      "index": 3,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07wl",
+      "index": 4,
+      "pixels": 65536,
+      "max_channel_error": 0
+    },
+    {
+      "archive": "st07wl",
+      "index": 5,
+      "pixels": 11799,
+      "max_channel_error": 0
+    }
+  ],
+  "decoder_sha256": "5711c76d571a5dbcf921a71a09aba5e9b617a734a0446f8ea8f1275532d31732",
+  "manifest_sha256": "267073816b8bf9eb3bcd2664f6bb80cafa1a9bbae6ed95f940b7484dc6fc2e3f"
+}

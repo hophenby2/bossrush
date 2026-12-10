@@ -1,0 +1,14 @@
+{
+  "exe_sha256": "c11776019f083978e66027e7394dafb1fb9543afca986f28049a49417e341929",
+  "source_commit": "3d914c4e3b02c09df29d32d0fa5d76d561f12b5e",
+  "cases": 320,
+  "frames": 76800,
+  "max_absolute_error": 0,
+  "scope": "完整417930：奖励递减/负值截断、标题上下避让/恢复、场景可见标记、主Boss链查询/跟随、早Bomb与四倍率时钟；46F0B0标题动画中断、46EFA0环VM查询为显式外部边界，不含开始/结束记账、绘制、回放或整游戏。",
+  "code_sha256": {
+    "spell.lua": "d4433e11fa8a83030241a315714e46464a9ea1be613c597340f6e9657654f645",
+    "timer.lua": "504db32b34b67578603f0cd2797bb8bbeea08ebfec98774cee9d294d8c1c11cc",
+    "anm_vm.lua": "7405dd1bf3cfa5b2d541d1c5eddc4a5a06ee134a38226e85fc10b2e0a5a41e0f",
+    "anm_manager.lua": "c442bc14dab97b1dac1b05185a797632e7badefd5bce7a0fe7ecea28daf78f52"
+  }
+}

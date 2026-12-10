@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "upstream_commit": "b54e333d5f9594928fceaf7150483399f9c8a0b0",
+  "frames": 122880,
+  "series": 60,
+  "trace_sha256": "76684a55340a7f82e982d57b0730f73fdf179bb9a1cf6e6b8d0677811255aa86",
+  "sha256": {
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/player/shot.cpp": "4752f818c92dda42800b8044e82f2d061366169ea2c9ecda7d6b49bf6a36d5a6",
+    "/Users/happyelements/origin/touhou-sources/th02/src/main/player/shot.hpp": "fa7ea26a7864d7c16657149fdd2fa12fc65b141c462aa92ed44261d4715ce602",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_shots.py": "a2b3a9d398e9d577789efbed8f28f01d8dfaabe2c88364ecad3540511280f51e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_shots.lua": "4d83f4f8b599dba1e26b13929b897f1791b55652455413df487cb00561399745",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_shots.lua": "739abc96fc4eb18858f1fe2c909d56ee704c73db76b82b59422cb04cc992deee",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_math.lua": "520ab9f0ede55d98f8332aa32b8dead422d9642044748293e618518e06c403ed"
+  },
+  "scope": "编译上游完整shot.cpp；三型×十等级×两种效果设置，全部38槽16字节与38个动画计数逐帧对照，包含原B型等级8落入9型分支、C型发射周期、池满、命中后的动画状态输入及有序显示请求。此检查不包含原ASM命中函数、控制/死亡/Bomb或完整MAIN。"
+}

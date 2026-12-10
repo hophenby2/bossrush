@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "main_sha256": "c41f6e6b9a97b2433acc576ceaee800707c8d4ea7e498150a259663c8fa7d4f0",
+  "upstream_commit": "9cf452a093da15cb34f3f08092d1b464cf40d282",
+  "ray_cases": 4096,
+  "render_cases": 2048,
+  "polygon_requests": 2399,
+  "compared_bytes": 2628726,
+  "trace_sha256": "88706232ee17721a67524ecd6f2249b4bba434fb66149f3baf3335afee3ccd2e",
+  "sha256": {
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_laser_render.py": "32d9f238e59db746572058fdb7b15ba060985ee39dd96c3a77e6d49c3cca6fd4",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th05_laser_render.lua": "5d2a5666f9e21d04aa32ff34ef2d5efbb039ac52fc771410628290cc0b45b160",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th05_original_machine.py": "a748d0610090444f3ef45b759af0be0ad38a5ca719ed994a5f8824006e118975",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/th02_original_machine.py": "d55bf4e71c156e3edef66e7dbcc2a8910c09288c86e3fd70e59f033e10195d9e",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_lasers.lua": "7f3ccc4192ca919cf558b22ee5fde26ccdaff2709f6c86285dd40177fbd47a69",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_polygon.lua": "6faa5a55632ae52a0b3467774fb2c8bcba173e18be9d71551adfaeb2a5e440ee",
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th05_math.lua": "3c7d9b73861ef577f3edf8c9e11487712a4991118ccd84f9e18ad042643a246f",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/bullet/laser_render.cpp": "a865ea88fab4c3328514da0c6357779bc2772e6efb53635897403cce73ea3c42",
+    "/Users/happyelements/origin/touhou-sources/th05/src/main/bullet/laser_render_hit.asm": "c8ed2e270dc33a0e544d2c31968c498f50c5a96285e21cd2011366d0f329cb5a",
+    "/Users/happyelements/origin/workspace/tools/ReC98-native-six/libs/master.lib/grc_clip_polygon_n.asm": "824a0a5681ec98053a1e49509891c2915c33a23f105b793565e80c03de467e57"
+  },
+  "scope": "原MAIN实际私有激光四角构造、master.lib原上下反向/左右正向裁切与完整32槽绘制函数。比较内外射线、离屏回收flag、宽度恢复、BYTE半径、退散双线、共享绘制点/线终点以及颜色/填圆/线/裁切后多边形有序请求。含完整WORD坐标、原带符号IDIV和两种裁切矩形；最终GRCG像素写入为明确服务边界，不是TH05完整原生关卡验收。"
+}

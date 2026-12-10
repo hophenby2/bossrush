@@ -9,6 +9,7 @@
 #include "Classes/XLuaModuleRegistry.h"
 #include "renderer/backend/Device.h"
 #include "renderer/backend/DeviceInfo.h"
+#include "renderer/CCCustomCommand.h"
 #ifdef CC_USE_GFX
 #include "glad/gl.h"
 #include "renderer/backend/gfx/TextureGFX.h"
@@ -248,6 +249,7 @@ using namespace lstg;
 #include "quad_batch.inc"
 #include "model_mesh.inc"
 #include "source_curve.inc"
+#include "pc98_pmd.inc"
 // 只复用已退役的Lua表，原生对象仍按New的顺序和默认值重新借出。
 LUA_REGISTER_FUNC_DEF(lstg, AndroidNewSourceObjectFromTable) { return LPOOL.NewFromTable(L); }
 #include "fog_state.inc"
@@ -544,6 +546,51 @@ LUA_REGISTER_FUNC_DEF(lstg, SetTextureSamplerState) {
     return 0;
 }
 
+// 从一开始按正确尺寸创建独立纹理；Metal不能把已分配的占位图当成可变尺寸存储。
+LUA_REGISTER_FUNC_DEF(lstg, AndroidCreateTexturePixels) {
+    const std::string name = luaL_checkstring(L, 1);
+    const int width = luaL_checkinteger(L, 2), height = luaL_checkinteger(L, 3);
+    size_t size = 0;
+    const auto* pixels = luaL_checklstring(L, 4, &size);
+    if (name.empty() || width <= 0 || height <= 0 || width > 4096 || height > 4096 ||
+        size != size_t(width) * size_t(height) * 4)
+        return luaL_error(L, "独立RGBA纹理尺寸或字节数无效");
+    auto* texture = new cocos2d::Texture2D();
+    if (!texture->initWithData(pixels, size, cocos2d::backend::PixelFormat::RGBA8888,
+            width, height, false)) {
+        texture->release();
+        return luaL_error(L, "独立RGBA纹理初始化失败");
+    }
+    auto* resource = lstg::ResTexture::createWithTexture(name, texture);
+    texture->release();
+    if (!resource) return luaL_error(L, "独立RGBA纹理资源创建失败");
+    resource->pushLua(L);
+    return 1;
+}
+
+// PC-98的索引画面由原作光栅器完成；这里只提交其完整RGBA字节，不重新绘制或改色。
+LUA_REGISTER_FUNC_DEF(lstg, AndroidUpdateTexturePixels) {
+    auto* texture = lua::toTexture2D(L, 1);
+    if (!texture) return luaL_error(L, "像素上传的独立纹理不存在");
+    const int width = luaL_checkinteger(L, 2), height = luaL_checkinteger(L, 3);
+    size_t size = 0;
+    const auto* pixels = luaL_checklstring(L, 4, &size);
+    if (width <= 0 || height <= 0 || width > 4096 || height > 4096 ||
+        size != size_t(width) * size_t(height) * 4)
+        return luaL_error(L, "RGBA像素尺寸或字节数无效");
+    XRenderer::getInstance()->flushTriangles();
+    using cocos2d::backend::PixelFormat;
+    auto* backend = texture->getBackendTexture();
+    if (backend->getWidth() != width || backend->getHeight() != height ||
+        backend->getTextureFormat() != PixelFormat::RGBA8888)
+        return luaL_error(L, "RGBA更新必须使用按目标尺寸创建的独立纹理");
+    if (!texture->updateWithData(pixels, size, PixelFormat::RGBA8888,
+            PixelFormat::RGBA8888, width, height, false))
+        return luaL_error(L, "原作RGBA画面上传失败");
+    lua_pushboolean(L, true);
+    return 1;
+}
+
 LUA_REGISTER_FUNC_DEF(lstg, ClearZBuffer) {
     lstg::XRenderer::getInstance()->flushTriangles();
     auto* renderer = cocos2d::Director::getInstance()->getRenderer();
@@ -559,13 +606,85 @@ LUA_REGISTER_FUNC_DEF(lstg, AndroidFlushRenderState) {
     return 0;
 }
 
+// 与patch_engine.py中的三个后端映射一起更新，不能只暴露未实现的枚举值。
+LUA_REGISTER_FUNC_DEF(lstg, AndroidBlendMinMaxOperations) {
+    lua_pushinteger(L, 3);
+    lua_pushinteger(L, 4);
+    return 2;
+}
+
+LUA_REGISTER_FUNC_DEF(lstg, AndroidSetBlendAlpha) {
+    auto* mode = lstg::RenderMode::getByName(luaL_checkstring(L, 1));
+    if (!mode) return luaL_error(L, "混合模式不存在");
+    const auto operation = luaL_checkinteger(L, 2);
+    const auto source = luaL_checkinteger(L, 3);
+    const auto destination = luaL_checkinteger(L, 4);
+    using namespace cocos2d::backend;
+    if (operation < 0 || operation > 4 || source < 0 || destination < 0 ||
+        source > static_cast<int>(BlendFactor::BLEND_CLOLOR) ||
+        destination > static_cast<int>(BlendFactor::BLEND_CLOLOR))
+        return luaL_error(L, "无效的Alpha混合状态");
+    auto* renderer = lstg::XRenderer::getInstance();
+    renderer->flushTriangles();
+    mode->androidSetAlphaBlend(static_cast<BlendOperation>(operation),
+        static_cast<BlendFactor>(source), static_cast<BlendFactor>(destination));
+    renderer->setProgramStateDirty();
+    lua_pushboolean(L, true);
+    return 1;
+}
+
 LUA_REGISTER_FUNC_DEF(lstg, SetZBufferEnable) {
     const bool enabled = lua_isboolean(L, 1) ? lua_toboolean(L, 1) : luaL_checkinteger(L, 1) != 0;
     const bool write = lua_isnoneornil(L, 2) ? enabled : enabled && lua_toboolean(L, 2);
-    lstg::XRenderer::getInstance()->flushTriangles();
-    auto* renderer = cocos2d::Director::getInstance()->getRenderer();
-    renderer->setDepthTest(enabled);
-    renderer->setDepthWrite(write);
-    renderer->setDepthCompareFunction(cocos2d::backend::CompareFunction::LESS_EQUAL);
+    auto* renderer = lstg::XRenderer::getInstance();
+    renderer->flushTriangles();
+    // Cocos延迟执行绘制；深度状态必须和投影/视口一样排队，不能提前被后续二维绘制关闭。
+    renderer->pushCallbackCommand([enabled, write]() {
+        auto* device = cocos2d::Director::getInstance()->getRenderer();
+        device->setDepthTest(enabled);
+        device->setDepthWrite(write);
+        device->setDepthCompareFunction(cocos2d::backend::CompareFunction::LESS_EQUAL);
+    });
+    return 0;
+}
+
+// 折线特效保留原始LINE_STRIP拓扑和逐点RGBA，不改写成一组实体子弹或三角带。
+LUA_REGISTER_FUNC_DEF(lstg, AndroidRenderLineStrip) {
+    auto* texture = lua::toTexture2D(L, 1);
+    if (!texture) return luaL_error(L, "折线的白纹理不存在");
+    auto* mode = RenderMode::getByName(luaL_checkstring(L, 2));
+    if (!mode) return luaL_error(L, "折线混合模式不存在");
+    luaL_checktype(L, 3, LUA_TTABLE);
+    const size_t count = lua_objlen(L, 3);
+    if (count < 2) return 0;
+    if (count > 4096) return luaL_error(L, "折线顶点数超过4096");
+    std::vector<cocos2d::V3F_C4B_T2F> vertices(count);
+    for (size_t i = 0; i < count; ++i) {
+        lua_rawgeti(L, 3, i + 1);
+        const int point = lua_gettop(L);
+        auto number = [&](int field) {
+            lua_rawgeti(L, point, field);
+            const float result = float(luaL_checknumber(L, -1));
+            lua_pop(L, 1);
+            return result;
+        };
+        vertices[i].vertices.set(number(1), number(2), number(3));
+        vertices[i].texCoords.u = vertices[i].texCoords.v = .5f;
+        lua_rawgeti(L, point, 4);
+        lua::_luaval_to_color4b(L, -1, &vertices[i].colors);
+        lua_pop(L, 2);
+    }
+    auto storage = LMP.applyArray<cocos2d::CustomCommand, 1>();
+    auto* command = &(*storage)[0];
+    command->init(0.f);
+    command->setDrawType(cocos2d::CustomCommand::DrawType::ARRAY);
+    command->setPrimitiveType(cocos2d::backend::PrimitiveType::LINE_STRIP);
+    command->setVertexDrawInfo(0, count);
+    command->createVertexBuffer(sizeof(vertices[0]), count, cocos2d::backend::BufferUsage::DYNAMIC);
+    command->updateVertexBuffer(vertices.data(), vertices.size() * sizeof(vertices[0]));
+    auto* renderer = XRenderer::getInstance();
+    renderer->updateRenderMode(mode);
+    renderer->setCommand(command, texture);
+    renderer->addCommand(command);
     return 0;
 }
