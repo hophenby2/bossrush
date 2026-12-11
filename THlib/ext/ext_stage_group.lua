@@ -234,7 +234,7 @@ end
 
 function stg.Start(group,loadout,practice)
     local projectChoice=type(lstg.var.practice_player)=='string' and lstg.var.practice_player:match('^project:')
-    local projectSequence=group.sequence_key and group.sequence_level>=42 and group.sequence_level<=47 and projectChoice
+    local projectSequence=group.sequence_key and group.sequence_level>=42 and group.sequence_level<=48 and projectChoice
     local projectPractice=(practice or projectSequence)and projectChoice
     if not practice and not projectSequence then lstg.var.practice_player=nil end
     lstg.var.__original_practice_version=nil

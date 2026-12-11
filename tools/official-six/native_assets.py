@@ -1,5 +1,5 @@
 """无头运行前核对实际包内的原作纹理像素；冻结记录同时覆盖图片。"""
-import hashlib,json,struct
+import hashlib,json,struct,wave
 from PIL import Image
 GAMES=(11,12,16)
 def pixel_digest(path):
@@ -40,4 +40,29 @@ def asset_hashes(root,app):
             source=(root/relative).read_text(encoding='utf-8-sig');packed=app/'Contents/Resources/game'/relative
             assert packed.is_file()and packed.read_text(encoding='utf-8-sig')==source,('TH16着色器未更新',relative)
             hashes[relative]=hashlib.sha256(source.encode()).hexdigest()
+    ssg=root/'tools/ssg-tests/assets_manifest.json'
+    if ssg.is_file():
+        for archive in json.loads(ssg.read_text()):
+            for row in archive['entries']:
+                if archive['archive']=='MUSIC.DAT':continue
+                relative='Resources/SSG/'+row['path'];source=root/relative;packed=app/'Contents/Resources/game'/relative
+                if archive['archive']=='GRAPH.DAT':
+                    for image_path in(source,packed):
+                        with Image.open(image_path)as image:
+                            assert list(image.size)==row['size']and hashlib.sha256(image.convert('RGBA').tobytes()).hexdigest()==row['rgba_sha256'],('秋霜玉贴图像素不同',relative)
+                    hashes[relative]=pixel_digest(packed)
+                elif archive['archive']=='SOUND.DAT':
+                    assert hashlib.sha256(source.read_bytes()).hexdigest()==row['sha256'],('秋霜玉原始音效不同',relative)
+                    # 正式资源管线会规范WAV头；采样参数和每个PCM字节必须完全相同。
+                    with wave.open(str(source),'rb')as a,wave.open(str(packed),'rb')as b:
+                        assert a.getparams()==b.getparams(),('秋霜玉音效格式不同',relative)
+                        samples=a.readframes(a.getnframes());assert samples==b.readframes(b.getnframes()),('秋霜玉音效采样不同',relative)
+                    hashes[relative]=hashlib.sha256(packed.read_bytes()).hexdigest()
+                else:
+                    assert hashlib.sha256(source.read_bytes()).hexdigest()==row['sha256']and packed.read_bytes()==source.read_bytes(),('秋霜玉原始资源不同',relative)
+                    hashes[relative]=row['sha256']
+        for row in json.loads((root/'tools/ssg-tests/music_manifest.json').read_text()).values():
+            relative=row['path'];source=root/relative;packed=app/'Contents/Resources/game'/relative
+            assert hashlib.sha256(source.read_bytes()).hexdigest()==row['sha256']and packed.read_bytes()==source.read_bytes(),('秋霜玉BGM不同',relative)
+            hashes[relative]=row['sha256']
     return hashes

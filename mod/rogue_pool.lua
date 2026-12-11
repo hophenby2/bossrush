@@ -29,7 +29,7 @@ for code,source in pairs(catalog) do
         end
     end
 end
-local fields={stages={'TH31','TH32','TH34','TH35','TH37','TH38','TH39','TH40','TH41','TH42','TH43','TH44','TH45','TH46','TH47','TH48','TH49'},difficulties={'lunatic','extra'},encounters={'boss','road'},cards={'nonspell','spell','survival'},rules={'enhanced','disable_tech','disable_tags','auto_bomb'}}
+local fields={stages={'TH31','TH32','TH34','TH35','TH37','TH38','TH39','TH40','TH41','TH42','TH43','TH44','TH45','TH46','TH47','TH48','TH49','TH50'},difficulties={'lunatic','extra'},encounters={'boss','road'},cards={'nonspell','spell','survival'},rules={'enhanced','disable_tech','disable_tags','auto_bomb'}}
 function P.defaults(variant)
     local single=not variant or variant=='single' or variant=='staged' or variant=='affixed'
     local stages={TH31=true,TH32=single,TH34=true,TH35=true}

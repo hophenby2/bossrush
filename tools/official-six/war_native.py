@@ -17,7 +17,7 @@ from summarize_th12_practice import bundled, images
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--game', type=int, choices=(0, 2, 4, 5, 11, 12, 16), required=True)
+    parser.add_argument('--game', type=int, choices=(0, 2, 4, 5, 11, 12, 16, 100), required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--app', type=Path, default=ROOT / 'macos/dist/Boss Rush HD.app')
     parser.add_argument('--suite', action='store_true', help='专项：33词条逐项及5组联合效果；不改变正式38战路线')
@@ -34,6 +34,8 @@ def main():
     data.mkdir()
     binary = app / 'Contents/MacOS/BossRushHD'
     frozen = dict(code=hashes, binary=hashlib.sha256(binary.read_bytes()).hexdigest())
+    if args.game==100:
+        frozen['ssg_core']=hashlib.sha256((app/'Contents/Frameworks/libbossrush_ssg.dylib').read_bytes()).hexdigest()
     request = dict(run_id=uuid.uuid4().hex, source_fingerprint=signature, game=args.game, seed=args.seed)
     if args.suite:
         request['suite'] = 'all-affixes'
@@ -91,8 +93,10 @@ def main():
         assert all(report['native_stats'][key] > 0 for key in ('scaled', 'chaos', 'giants', 'tints'))
         assert len({tag for row in report['records'] for tag in row['tags']}) == 33
     bundled(app, frozen)
+    if args.game==100:
+        assert hashlib.sha256((app/'Contents/Frameworks/libbossrush_ssg.dylib').read_bytes()).hexdigest()==frozen['ssg_core']
     receipt = dict(scope='macOS原生Metal实际无头；正式战记affixed入口、固定项目灵梦、所选作品的完整38战首轮（game=0为六作混合）。固定输入和诊断无敌；科技禁用，词条按请求使用正式随机或专项固定值。只证明记录的路线与版本，不代表全部词条组合。',
-                   request=request, result=result, binary_sha256=frozen['binary'], screenshots=images(out), run=str(out))
+                   request=request, result=result, binary_sha256=frozen['binary'],ssg_core_sha256=frozen.get('ssg_core'), screenshots=images(out), run=str(out))
     (out / 'verification.json').write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + '\n')
     print(f'TH{args.game:02}正式战记38战、结果及退出清场通过', flush=True)
 

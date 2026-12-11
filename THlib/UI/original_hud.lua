@@ -10,6 +10,7 @@ function H.enabled(scene)
         and screen.width>screen.height and not (AndroidPortrait and AndroidPortrait.enabled())
 end
 function H.layout(scene)
+    if TH50 and TH50.hud.active()then TH50.hud.layout();H.shifted=true;return end
     if TH49 and TH49.hud.active()then TH49.hud.layout();H.shifted=true;return end
     if TH47 and TH47.hud.active()then TH47.hud.layout();H.shifted=true;return end
     if TH48 and TH48.hud.active()then TH48.hud.layout();H.shifted=true;return end
@@ -182,6 +183,7 @@ local function current()
 end
 function H.frame()
     H.layout()
+    if TH50 and TH50.hud.active()then return true end
     if TH49 and TH49.hud.active()then return true end
     if TH47 and TH47.hud.active()then return true end
     if TH48 and TH48.hud.active()then return true end
@@ -272,6 +274,7 @@ local function modernPanel(o,s)
     faithPanel(o,s)
 end
 function H.draw()
+    if TH50 and TH50.hud.active()then return true end
     if TH49 and TH49.hud.active()then return true end
     if TH47 and TH47.hud.active()then return true end
     if TH48 and TH48.hud.active()then return true end

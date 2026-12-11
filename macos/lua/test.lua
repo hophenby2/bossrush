@@ -2,6 +2,9 @@
 local T={}
 function T.install()
     local mode=os.getenv('BOSSRUSH_MAC_TEST')
+    if mode=='ssg'then return dofile('macos/ssg_test.lua').install()end
+    if mode=='ssg-sequence'then return dofile('macos/ssg_sequence_test.lua').install()end
+    if mode=='ssg-mechanics'then return dofile('macos/ssg_mechanics_test.lua').install()end
     if mode=='quad-batches'then return dofile('macos/quad_batches_test.lua').install()end
     if mode=='depth-state'then return dofile('macos/depth_state_test.lua').install()end
     if mode=='blend-state'then return dofile('macos/blend_state_test.lua').install()end

@@ -16,6 +16,8 @@ def bundled(app,hashes):
         if path.suffix.lower()=='.png':
             from native_assets import pixel_digest
             assert pixel_digest(path)==want,name
+        elif path.suffix.lower()in('.bin','.wav','.ogg'):
+            assert digest(path)==want,name
         else:assert hashlib.sha256(path.read_text(encoding='utf-8-sig').encode()).hexdigest()==want,name
     assert digest(app/'Contents/MacOS/BossRushHD')==hashes['binary']
 def images(root):

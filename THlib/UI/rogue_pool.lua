@@ -10,7 +10,7 @@ local works={
     {'TH37','幕华祭春雪篇'},{'TH39','幕华祭永夜篇'},
     {'TH42','Like Dreamer'},
     {'TH44','地灵殿'},{'TH45','星莲船'},{'TH46','天空璋'},
-    {'TH47','封魔录'},{'TH48','幻想乡'},{'TH49','怪绮谈'}}
+    {'TH47','封魔录'},{'TH48','幻想乡'},{'TH49','怪绮谈'},{'TH50','秋霜玉'}}
 for i,work in ipairs(works) do
     options[#options+1]={group='stages',key=work[1],text=work[2],x=505+((i-1)%4)*106,
         y=376-math.floor((i-1)/4)*22,width=100,height=10}

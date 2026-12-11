@@ -79,7 +79,7 @@ function R.savedFilters(variant)
     local function upgraded(saved)
         local options=R.copyFilters(saved,variant)
         if not saved or not saved.stages then return R.defaultFilters(variant)end
-        for _,code in ipairs({'TH44','TH45','TH46','TH47','TH48','TH49'})do
+        for _,code in ipairs({'TH44','TH45','TH46','TH47','TH48','TH49','TH50'})do
             if saved.stages[code]==nil then options.stages[code]=true end
         end
         return options

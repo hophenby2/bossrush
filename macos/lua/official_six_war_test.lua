@@ -2,7 +2,7 @@
 local T={}
 function T.install()
  local f=assert(io.open(assert(os.getenv('BOSSRUSH_MAC_CASE_CONFIG')),'rb'));local q=DeSerialize(f:read('*a'));f:close()
- local levels={[11]=42,[12]=43,[16]=44,[2]=45,[4]=46,[5]=47};local level=q.game==0 and 0 or assert(levels[q.game]);local games={};for game,index in pairs(levels)do games[index]=game end;local cases={}
+ local levels={[11]=42,[12]=43,[16]=44,[2]=45,[4]=46,[5]=47};if q.game==100 then levels[100]=48 end;local level=q.game==0 and 0 or assert(levels[q.game]);local games={};for game,index in pairs(levels)do games[index]=game end;local cases={}
  local report={run_id=q.run_id,source_fingerprint=q.source_fingerprint,game=q.game,records={},passed=false,finished=false}
  local begun,complete,frames,current,returning=false,false,0,nil,false;local roots={};local work
  local enemy16=dofile('mod/GAME/original/16/enemy_manager.lua')
@@ -27,6 +27,9 @@ function T.install()
     if a and a.id==phase.enemy and(not target or a.own_boss_id==0)then target=a end
    end end
    if target then x,px=target.final_pos.pos.x,runtime.player.pos.x;dy=400-runtime.player.pos.y end
+  elseif level==48 then
+   local a=work.session.practice.target(r.lib,0,current.ssg_slot)or work.session.practice.target(r.lib)
+   if a then x,px=a.x/64-320,player.x;dy=430-(240-player.y)end
   else
    local s,w=r.session,r.session.world
    if level==45 then KeyState.shoot=frames%16>=8;if s.in_dialog or s.in_bonus or s.in_key_delay then return end;x,px=w.common.shot_target_left,player.x+224;dy=352-w.player.y
@@ -40,12 +43,12 @@ function T.install()
    end
   end
   local ax,ay=RogueAffixes.touchDelta(1,1,player)
-  if x and px then local d=(x-px)*(ax<0 and -1 or 1);local eps=level>=46 and 16 or 2;KeyState.left,KeyState.right=d< -eps,d>eps end
-  if dy then local d=dy*(ay<0 and -1 or 1);local eps=level>=46 and 32 or 2;KeyState.up,KeyState.down=d< -eps,d>eps end
+  if x and px then local d=(x-px)*(ax<0 and -1 or 1);local eps=level>=46 and level~=48 and 16 or 2;KeyState.left,KeyState.right=d< -eps,d>eps end
+  if dy then local d=dy*(ay<0 and -1 or 1);local eps=level>=46 and level~=48 and 32 or 2;KeyState.up,KeyState.down=d< -eps,d>eps end
  end
  local function launch()
   work=GameContent.ports[level];local selected={}
-  for game,index in pairs(levels)do if q.game==0 or game==q.game then selected[#selected+1]=assert(GameContent.ports[index]);cases[index]=dofile('mod/GAME/original/'..game..'/practice.lua').by_id end end
+  for game,index in pairs(levels)do if q.game==0 or game==q.game then selected[#selected+1]=assert(GameContent.ports[index]);cases[index]=dofile('mod/GAME/original/'..(game==100 and'ssg'or game)..'/practice.lua').by_id end end
   local filters=RogueTen.defaultFilters('affixed')
   for code in pairs(filters.stages)do filters.stages[code]=false end;for game,index in pairs(levels)do if q.game==0 or game==q.game then filters.stages['TH'..(index+2)]=true end end
   filters.cards.survival=true;filters.rules.disable_tech=true
@@ -61,6 +64,7 @@ function T.install()
   end
   if q.tags then RogueAffixes.draw=function()local out={};for i,id in ipairs(q.tags)do assert(RogueAffixes.terms[id]);out[i]=id end;return out end end
   for _,selectedWork in ipairs(selected)do for _,card in pairs(selectedWork.cards)do local previous=card.del
+   if q.game==100 then local init=card.init;card.init=function(o)init(o);assert(work.session.active.project,'战记没有使用项目自机');o.ssg_root.options.manual=true end end
    card.del=function(o)
     local _,r=active()
     if current and r and IsValid(r)and not r.stopped then
@@ -77,11 +81,12 @@ function T.install()
  local function damage_probe(m,r)
   if not current or current.damage_probe or not RogueAffixes.enabled()then return end
   for _,group in ipairs({GROUP.ENEMY,GROUP.NONTJT})do for _,o in ObjList(group)do
-   local native=o.original11_actor or(o.session==m and(o.actor or o.point))
+   local native=o.original11_actor or(o.session==m and(o.actor or o.point or o.source_index~=nil))
    if native and o.IsBoss and o._hp_growth_source then
     local target,key,rows
     if o.original11_actor then target,key=o.original11_actor,'pending_damage'
     elseif o.actor then rows=o.actor.project_pending;o.actor.project_pending=rows or{};target,key=o.actor.project_pending,o.point
+    elseif o.source_index~=nil then target,key=o,'pending'
     else target,key=o.point,'pending'end
     local old=target[key];local amount=GameDrops.damage(10,player)
     local want=amount*RogueAffixes.damageRate(o)*(o._hp_growth_source_rate or 1)/GameHPScale.targetFactor(o)
@@ -123,7 +128,7 @@ function T.install()
     local entry=run.encounter
     if entry and run.current>run.completed and(not current or current.index~=run.current)then
      assert(not current,'上一个战记条目未结束');current={index=run.current,key=entry.key,cardId=entry.cardId,level=entry.level,begin_frame=frames,tags={}}
-     local case=assert(cases[entry.level][entry.cardId]);current.script_phase,current.survival,current.game=case.script_phase,case.survival,games[entry.level]
+     local case=assert(cases[entry.level][entry.cardId]);current.script_phase,current.survival,current.game=case.script_phase,case.survival,games[entry.level];current.ssg_slot=case.slot and case.slot>=0 and case.slot or nil
     end
     if current then
      if run.affixes then for i,id in ipairs(run.affixes.rows)do current.tags[i]=id end;current.affixes_active=current.affixes_active or run.affixes.active end
@@ -163,6 +168,7 @@ function T.install()
  RenderFunc=function()
   if complete then return end
   local ok,err=xpcall(function()render();local _,r=active()
+   if q.game==100 and r and IsValid(r)and not r.stopped and r.renders>0 then r.options.manual=false end
    if current and r and IsValid(r)and not r.stopped and r.ticks>=180 and not current.captured then
     plus.CreateDirectory('snapshot');Snapshot('snapshot/war-six-'..q.game..'-'..current.index..'.png');current.captured=true
    end

@@ -227,7 +227,7 @@ end
 function S.machines(entry)
     if entry.native then
         local native=NativePlayers.machines(entry.level)
-        if entry.level>=42 and entry.level<=47 then
+        if entry.level>=42 and entry.level<=48 then
             local rows={};for _,machine in ipairs(native)do rows[#rows+1]=machine end
             for _,machine in ipairs(dofile('mod/practice_players.lua').candidates(entry.level))do
                 if machine.kind=='project'then rows[#rows+1]={id=machine.key,name=machine.name,kind='project'}end
@@ -245,7 +245,7 @@ function S.start(key,machine,loadout,practiceChapter)
     lstg.var.sequence_key=key
     lstg.var.sequence_practice_chapter=practiceChapter
     local projectPractice=false
-    local fullProject=entry.level>=42 and entry.level<=47 and type(machine)=='string'and machine:match('^project:')
+    local fullProject=entry.level>=42 and entry.level<=48 and type(machine)=='string'and machine:match('^project:')
     if practiceChapter or fullProject then
         local selection=dofile('mod/practice_players.lua').configure(entry.level,machine or S.machines(entry)[1].id,loadout,key)
         projectPractice=selection.kind=='project'

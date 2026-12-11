@@ -1,0 +1,88 @@
+/*                                                                           */
+/*   HomingL.h   長いレーザーの処理                                          */
+/*                                                                           */
+/*                                                                           */
+
+
+#ifndef PBGWIN_HOMINGL_H
+#define PBGWIN_HOMINGL_H		"HOMINGL : Ver 0.01 : Updata 2000/09/04"
+//#pragma message(PBGWIN_HOMINGL_H)
+
+#include "ssg/ExDef.h"
+#include "hatoyama/logic/coords.h"
+
+// We obviously can't use `constexpr` in FFI headers.
+#pragma warning(push)
+#pragma warning(disable: 26814)
+#pragma warning(disable: 26497)
+
+
+
+///// [ 定数 ] /////
+#define HLASER_MAX			162
+#define HLASER_LEN			7		// 描画枚数..
+#define HLASER_SECTION		4		// 読み込み幅
+#define HLASER_SEGMENTS	(HLASER_LEN * HLASER_SECTION)
+
+static const WORLD_COORD HOMINGL_WIDTH = PixelToWorld(8);
+
+
+#define HL_NONE		0			// ただ進むだけ
+#define HL_TYPE1	1			// その１
+
+#define HLS_NORM	0x00		// ホーミングレーザー通常
+#define HLS_CLEAR	0x01		// ホーミングレーザー消去中
+#define HLS_DEAD	0xff		// ホーミングレーザー削除要請
+
+
+
+///// [マクロ] /////
+inline int HLASER_GETNEXT(int current)
+{
+	// 後で mod -> and に変更すること //
+	return ((current + (HLASER_SEGMENTS - 1)) % HLASER_SEGMENTS);
+}
+
+inline int HLASER_GETPREV(int current, int n)
+{
+	// 後で mod -> and に変更すること //
+	return ((current + n) % HLASER_SEGMENTS);
+}
+
+
+
+///// [構造体] /////
+
+// ホーミングレーザー //
+typedef struct tagHLaserData {
+	int		Current;	// 現在の先頭
+	int		v;			// 速度
+	int		a;			// 加速度
+
+	uint32_t	Count;	// フレームカウンタ
+
+	uint8_t	Type;	// 種類(加速＆ホーミングタイプ)
+	uint8_t	State;	// 状態
+	uint8_t	c;	// 色
+	uint8_t	Left;	// 残りホーミング回数
+
+	struct tagHLaserData	*Next;				// 次のレーザーへのポインタ
+	DegPoint	p[HLASER_LEN*HLASER_SECTION];	// 頂点キュー(ExDef.h)
+} HLaserData;
+
+// ホーミングレーザーセット情報 //
+typedef struct tagHLaserInfo {
+	int		x,y;		// 中心座標
+
+	uint8_t	d;	// 角度
+	uint8_t	dw;	// 角度の開き
+	uint8_t	n;	// 本数
+
+	uint8_t	c;	// 色
+	uint8_t	type;	// 種類
+} HLaserInfo;
+
+
+#pragma warning(pop)
+
+#endif

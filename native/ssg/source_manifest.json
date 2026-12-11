@@ -1,0 +1,853 @@
+{
+  "repository": "https://github.com/nmlgc/ssg",
+  "commit": "dc63b340a7c184b456850972b89324d9a8f13c4f",
+  "local_changes": [
+    " M GIAN07/FONTUTY.CPP",
+    " M README.md",
+    " M Tupfile.unix.lua",
+    " M hatoyama/app/c/file.cpp",
+    " M hatoyama/engine/bgm_track.cpp",
+    " M hatoyama/engine/midi.cpp",
+    " M hatoyama/engine/text_backend.h",
+    " M hatoyama/libs/BLAKE3.lua",
+    "?? Tupfile.macosx.lua",
+    "?? artifacts/",
+    "?? build_macos.sh",
+    "?? hatoyama/Tupfile.macosx.lua",
+    "?? tools/"
+  ],
+  "files": [
+    {
+      "path": "ECLC/Eclcdef.h",
+      "sha256": "3ec5f66a45a7554c0d41b21a111a8df87c34548ff278cf1e1cb6a4d61c576a35"
+    },
+    {
+      "path": "GIAN07/BossHPG.cpp",
+      "sha256": "30c1f16a28ef083cb32e946d54f265a2c7d51e81685f5a1c8af092b8b9816390"
+    },
+    {
+      "path": "GIAN07/BossHPG.h",
+      "sha256": "6f8b75cad33af294c5da6d12b2f6554e6c0af2853e9e67ec15b4b0d547a6f40d"
+    },
+    {
+      "path": "GIAN07/CONFIG.CPP",
+      "sha256": "082c2eea18f7e555a182be704a8cfd77e2c7ec52f7867f181c5033d890c4f385"
+    },
+    {
+      "path": "GIAN07/CONFIG.H",
+      "sha256": "73266d1c060eb8cee002ece7a9ed53de4a25f5920c6f4ad55e5a08b5152e3a0b"
+    },
+    {
+      "path": "GIAN07/DEMOPLAY.CPP",
+      "sha256": "da783aeb7be8134c37b2296552d57bb6d67c00a090f208260441295b4ac77696"
+    },
+    {
+      "path": "GIAN07/DEMOPLAY.H",
+      "sha256": "bac91870ba22a03655daf4926c8da98e93acaae93b2bf48b7c2c63e49c57d3cb"
+    },
+    {
+      "path": "GIAN07/ECLFront.cpp",
+      "sha256": "3713b03333191770b6752f4c664d346e6e4ae2fc94f9576cad96fbddb1b03105"
+    },
+    {
+      "path": "GIAN07/ECLFront.h",
+      "sha256": "c8b118da194880944fa2563e52bccb3bab9f4728429e19413648be36663b7df4"
+    },
+    {
+      "path": "GIAN07/EFFECT.CPP",
+      "sha256": "6e799793387ca3767c5f24ef2f700deff78a5028978f3a54859fd9f9ef821d2d"
+    },
+    {
+      "path": "GIAN07/EFFECT.H",
+      "sha256": "8e116bc2326ab3120020b02b044079a08720afd4550360c28dc99875d2edd8d1"
+    },
+    {
+      "path": "GIAN07/ENDING.CPP",
+      "sha256": "cc675e70191281daf92eab8f3a039a9d4e84654226d2ebebf3f8f42da3238680"
+    },
+    {
+      "path": "GIAN07/ENDING.H",
+      "sha256": "84931aa665325132dc2f9f3249016ba809e8631a6a43f2c75eb531bc299aa913"
+    },
+    {
+      "path": "GIAN07/ENTRY.CPP",
+      "sha256": "7c08133f78d33f8c4a64c6404535f3b6a0e0b4952bbd32860fb86acf656e57f0"
+    },
+    {
+      "path": "GIAN07/ENTRY.H",
+      "sha256": "ec62a4df96639b934e2614489e22a27c238e687509f84e061ac1fe246fab0f00"
+    },
+    {
+      "path": "GIAN07/FONTUTY.CPP",
+      "sha256": "e413b646f9866de2f30f223e7d5dce407de5bfeb5aaad6806b822ab0267e1e82"
+    },
+    {
+      "path": "GIAN07/FONTUTY.H",
+      "sha256": "6cadd3f0bc62cb0de333ace3f66244cb6417a92db4abc59cae6f36e635e05ed5"
+    },
+    {
+      "path": "GIAN07/GAMEMAIN.CPP",
+      "sha256": "0cbddeb43f7de41b1d4ee72991cbd2ad031c9e9aaafa4c1ab2238f49488927d3"
+    },
+    {
+      "path": "GIAN07/GAMEMAIN.H",
+      "sha256": "7af27f7cbc146b064ca86cd45a9c0f85dbf53e2b17e59df005dc80b897eacebc"
+    },
+    {
+      "path": "GIAN07/GEOMETRY.CPP",
+      "sha256": "622437e987884c9d7cb932b9905ae9413203a3532866cc186ac4a991aae9dc5a"
+    },
+    {
+      "path": "GIAN07/GEOMETRY.H",
+      "sha256": "8394b487f8b5190c1d0e41c83b0fee303e6fcd1c902ac88674ac58f1be889d89"
+    },
+    {
+      "path": "GIAN07/GameDraw.cpp",
+      "sha256": "9f989d925bdcc3df7debd360cff4c2872ec0f956ea311b59ceee179a177bae74"
+    },
+    {
+      "path": "GIAN07/GameDraw.h",
+      "sha256": "fa3e4d31af73b6074bbdb3d203a15a8c57bfbbdacc6236278e818357c4eca6a4"
+    },
+    {
+      "path": "GIAN07/HUD.CPP",
+      "sha256": "3fbad18c42f873d46596daf79e0238d3c1e12827ab7c9513361b7f4214f3afdd"
+    },
+    {
+      "path": "GIAN07/HUD.H",
+      "sha256": "979699fa6bd432713be3dab7c9d44aa0e63a4b4c0f40c9fe8501b6e9d20ea85f"
+    },
+    {
+      "path": "GIAN07/LENS.CPP",
+      "sha256": "8f1a7ff8aea62df0742b87b06d7ade3882eb4a0be27c5360a8bd59211870e98f"
+    },
+    {
+      "path": "GIAN07/LENS.H",
+      "sha256": "aed50fe9f8bad45947584d2cc862792682625efb798adf09869fc447363f1303"
+    },
+    {
+      "path": "GIAN07/LOADER.CPP",
+      "sha256": "3fddfcefbed85c906767fc3fb387775861005e25f5f1498d8735b19d9b2627c2"
+    },
+    {
+      "path": "GIAN07/LOADER.H",
+      "sha256": "cd02de94733850b455e77267acceaace3731ed63ea23e8e6652af6de622ddfa6"
+    },
+    {
+      "path": "GIAN07/LZ_UTY.CPP",
+      "sha256": "14ee16305419b33313633826cb8a08123fb98d67c4c872beb4c2896e940b8796"
+    },
+    {
+      "path": "GIAN07/LZ_UTY.H",
+      "sha256": "3ee06571c20e818484df6a5284f8930d90552def4abc32e43d62a78279e95b33"
+    },
+    {
+      "path": "GIAN07/LogicInstance.cpp",
+      "sha256": "641218f6954718e912f58a1a8cf9ad2be87c8d93ae70893e414ac86551c0c0d6"
+    },
+    {
+      "path": "GIAN07/LogicInstance.h",
+      "sha256": "0982318026ad7995d2de088c786cbf14caf5b62d921fb42f6baaadbe402e272e"
+    },
+    {
+      "path": "GIAN07/MUSIC.CPP",
+      "sha256": "3b6883781db22de97de93d2acb39014d95332c244a1786bf08ba9d996decae5a"
+    },
+    {
+      "path": "GIAN07/MUSIC.H",
+      "sha256": "813bf3d1c4130d99b550a29b69e0d82ab1f19ad494e307faf1edd92d4a6469c3"
+    },
+    {
+      "path": "GIAN07/SCORE.CPP",
+      "sha256": "068ce02ea81beb82a1289ffcd9b12999069fec518f33c469def39c1eb1f09db6"
+    },
+    {
+      "path": "GIAN07/SCORE.H",
+      "sha256": "ae3aa13a710a25b02b3c2ee40ff17106f7c27f765273344a01e38a253619f7ea"
+    },
+    {
+      "path": "GIAN07/SCROLL.CPP",
+      "sha256": "d4ab3e7399b151361d1fcd3f892c527ee5c53d29070d40d839bc5f55c2dc5cbc"
+    },
+    {
+      "path": "GIAN07/SCROLL.H",
+      "sha256": "1fb149be8b9121de5424eaa3b8d16257226087cd8d83098bdf674d7631b8a486"
+    },
+    {
+      "path": "GIAN07/WindowCtrl.cpp",
+      "sha256": "2e1fe96299b3b9220504d9f84665ffe17c36d001264e376b931ee5a7b726a316"
+    },
+    {
+      "path": "GIAN07/WindowCtrl.h",
+      "sha256": "4a95d742197b47253596d63a875fd5315dbf0afa3bb4c28bbbfcb41f943d7306"
+    },
+    {
+      "path": "GIAN07/WindowSys.cpp",
+      "sha256": "87c1ff5517549a511f477ee72d26e5555caee2321bc6b52b239664143da25ddf"
+    },
+    {
+      "path": "GIAN07/WindowSys.h",
+      "sha256": "967654ac67a68d15c2928457a4d184eb3c9648619c690ff87b25f9bf899bc111"
+    },
+    {
+      "path": "GIAN07/constants.h",
+      "sha256": "6d261d2b750b4384d0001f050579e95e1d66ac965d0bd7de8c558ef65a505e3b"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "344a88d062ab5717dc4527b1a1b4303b9b693d42c74bdab4d2bbfb7a0d154955"
+    },
+    {
+      "path": "README.md",
+      "sha256": "60e79c593c11c0a3073de5df13fd513ce44c04a943d0b40a537e4f1f92b5f73a"
+    },
+    {
+      "path": "hatoyama/api/api.cpp",
+      "sha256": "5d2881906d7bb53c2f62a0a081bc2095ab135a4d9197c9dc7b71858e22251181"
+    },
+    {
+      "path": "hatoyama/api/api.h",
+      "sha256": "b4e5581406ea23786b733920e2b3b13c44e6c76d5ae13ceb7ebd3aa2e01f6125"
+    },
+    {
+      "path": "hatoyama/api/export.h",
+      "sha256": "46bd01cc874bb163b9e3465a0f89a59458e4a1f9a9517754c0b48a8076833023"
+    },
+    {
+      "path": "hatoyama/api/version.cpp",
+      "sha256": "1525502bd6b9b36369ec454e6822138089e152bab860ce2fb88f38da8beba60e"
+    },
+    {
+      "path": "hatoyama/api/version.hpp",
+      "sha256": "17ee835e630d00a7ec23d841ec11d9f7c4302e5bbeb351e1722d616fc0238525"
+    },
+    {
+      "path": "hatoyama/app/c/file.cpp",
+      "sha256": "a8b5f42dfc510cb16fa9a1365106364aed3f80dbe0559c16965f0d224443810e"
+    },
+    {
+      "path": "hatoyama/app/c/thread.h",
+      "sha256": "775dc43032078432a72cf97152d568ff949c4873c658ce9e7ea35d2d5362f45e"
+    },
+    {
+      "path": "hatoyama/app/c/time.cpp",
+      "sha256": "ad6eb5e18b052e084cf6884239ef49d08ecdaccc5118ce32b65343112e6dc52c"
+    },
+    {
+      "path": "hatoyama/app/file.h",
+      "sha256": "40d78ae704569ae96fbbddb8664925b96ab525fba27cef0ceeb19a45bad040ea"
+    },
+    {
+      "path": "hatoyama/app/path.h",
+      "sha256": "c657f739dd96faf8701262b68f59c098c656d808a4173b2fd6ad7147db27d9e7"
+    },
+    {
+      "path": "hatoyama/app/replay_cli.hpp",
+      "sha256": "f74ffe1c9138e58bc31972394f9445a633087c036ec02d06ac438307c2ccb388"
+    },
+    {
+      "path": "hatoyama/app/sdl/file_sdl.cpp",
+      "sha256": "f391fdb0c47bd03f3981ff67f5200f99ad21edc3d5688b38b16e2bf99cf48375"
+    },
+    {
+      "path": "hatoyama/app/sdl/path_sdl.cpp",
+      "sha256": "34293650b8ef65de40cc977b4525e5cbe8320e70c14d8a2e0e2de66a5eb0e246"
+    },
+    {
+      "path": "hatoyama/app/sdl/thread_sdl.cpp",
+      "sha256": "7d69285a0bebed813a283b448a92894e34f68979308f36c4d53e1a10ee28894c"
+    },
+    {
+      "path": "hatoyama/app/sdl/thread_sdl.h",
+      "sha256": "ebfe088e4c94cbe504d4923eec5a0a5a2059702de7ab9377ba46d32bb60b8785"
+    },
+    {
+      "path": "hatoyama/app/thread.h",
+      "sha256": "673517a0609b23f8bbeed42a3b52f87a74f100f85b0861f6648aac67a91b8b74"
+    },
+    {
+      "path": "hatoyama/app/time.h",
+      "sha256": "2fbe2d3b8428e80b5a192ce98366d95c5c385a273ac589187c18458d5ad48dd2"
+    },
+    {
+      "path": "hatoyama/app/windows/file.cpp",
+      "sha256": "e5661de618b7b47677e32d36bb239e52354d95fb9cddf4d6bca471629d96598c"
+    },
+    {
+      "path": "hatoyama/app/windows/time.cpp",
+      "sha256": "38fe2e62e2c1906b529595b3a9b77b81890188bc9dfb13f87d04435ce8661ae9"
+    },
+    {
+      "path": "hatoyama/app/windows/utf.h",
+      "sha256": "7de751242ebb21703bdb597aa41235e4c6d44741d9c70b876aafbb6d309fac93"
+    },
+    {
+      "path": "hatoyama/engine/bgm.cpp",
+      "sha256": "9643f45da1dcbb56ee4e79b33c911760b0b5af95eb8997b744e1a00de50d6ef9"
+    },
+    {
+      "path": "hatoyama/engine/bgm.h",
+      "sha256": "53f9ebf68e8a2117d8af797ce6b1e06fbc98784a647a0f01d1606b44df35ffe7"
+    },
+    {
+      "path": "hatoyama/engine/bgm_codec_flac.cpp",
+      "sha256": "865391fb5251bfd70900fad9bf2bde9f5be02c81eeefdea7e94d8c66dba24309"
+    },
+    {
+      "path": "hatoyama/engine/bgm_codec_vorbis.cpp",
+      "sha256": "8d942090068902e927870ca92357f509a8e8bf58a3e497470df86c56b84ad7c6"
+    },
+    {
+      "path": "hatoyama/engine/bgm_track.cpp",
+      "sha256": "bf981fef3b4e3838fac341ae37fcb7e53c5617d555a82c3ba20ac2fa0d2cc376"
+    },
+    {
+      "path": "hatoyama/engine/bgm_track.h",
+      "sha256": "fa17dd439e3d45f28b524bc608d7d0d6a038b61d6ca05187f6339388fe8dc507"
+    },
+    {
+      "path": "hatoyama/engine/debug.cpp",
+      "sha256": "959816a964688802fd2954f322f98bf7a552662b00a0f43a08ca3fc30346bde8"
+    },
+    {
+      "path": "hatoyama/engine/debug.h",
+      "sha256": "9eadc810dbf52d105efd872dc4d0fc6db7989a0d5fdcfb0dc253ada2c9a514d9"
+    },
+    {
+      "path": "hatoyama/engine/format_bmp.cpp",
+      "sha256": "df7295e61c053289f923c469f8de8e28c8fc2b455d9b141f7131d5f0401147fc"
+    },
+    {
+      "path": "hatoyama/engine/format_bmp.h",
+      "sha256": "3eafc5c02e3cf8eb1b4c3ecf3907883fb5a92d602dec8524f1536b4614e6772b"
+    },
+    {
+      "path": "hatoyama/engine/frame.h",
+      "sha256": "ee502777f1ea18e4aed946d5b4f9d3e86e6dc140f5506e8fe0505c9ee58a6936"
+    },
+    {
+      "path": "hatoyama/engine/graphics.cpp",
+      "sha256": "3b748c3b92e208d91249c1c6af94a55545e5698f6550cccbbfc8d71283ee48b4"
+    },
+    {
+      "path": "hatoyama/engine/graphics.h",
+      "sha256": "e9bb015d5ef1ba1604aee134c16f6843bd622db1f9a059e65bb562142049dc9d"
+    },
+    {
+      "path": "hatoyama/engine/graphics_backend.h",
+      "sha256": "ecf339e4598370836f7cb864941f97a6012a5fd0af37eefdbfedda62cbd78ea9"
+    },
+    {
+      "path": "hatoyama/engine/hash.cpp",
+      "sha256": "dbd276af8e21e89bc760d11ca54a16cfb85b79965655732f4add54d8ff48c4eb"
+    },
+    {
+      "path": "hatoyama/engine/hash.h",
+      "sha256": "32a52dffe228724f4ed5cc316d8d937a70a4b83cb583905e4419c6fda15be559"
+    },
+    {
+      "path": "hatoyama/engine/input.h",
+      "sha256": "6ccb1715508b4108f436baa4f348844758a5faa085f8793171881e58c19a1e46"
+    },
+    {
+      "path": "hatoyama/engine/midi.cpp",
+      "sha256": "648158514e8969201463fc8e083b0273f8f4cdc1166772c7f9cd487185ffb1ac"
+    },
+    {
+      "path": "hatoyama/engine/midi.h",
+      "sha256": "58bf26fa3c4259717e8735f9b6c77e1ea45982b33efeba6dad988ca6be6cd7fe"
+    },
+    {
+      "path": "hatoyama/engine/midi_backend.h",
+      "sha256": "7f53d315f2ff11be13a1a352238136ba643744f4deffbf4a1c83b6fd60b9fefe"
+    },
+    {
+      "path": "hatoyama/engine/miniaudio/flags.h",
+      "sha256": "887bfce09c93f34ebb530b6c6199fa153cacf74becc00da560fc615752506ad9"
+    },
+    {
+      "path": "hatoyama/engine/miniaudio/snd_miniaudio.cpp",
+      "sha256": "972d4e7059d7309b47c2fbea2b1d466846c06e0a6bc7ffb8d6d67fc91a79c81a"
+    },
+    {
+      "path": "hatoyama/engine/pangocairo/text_pangocairo.cpp",
+      "sha256": "b36b516928f9a5f19735ad0e5aabf1b12bddb14218a8d4cd11011e57b75b3800"
+    },
+    {
+      "path": "hatoyama/engine/pangocairo/text_pangocairo.h",
+      "sha256": "fb0943bedfd59b5b404db5e608d697962fe1ce88c92060af870be96f68ec3f36"
+    },
+    {
+      "path": "hatoyama/engine/pcm.h",
+      "sha256": "6a4e0ee429af6cef2f01a6e714f20dfa4718475094cfd33556270a9c0a29702c"
+    },
+    {
+      "path": "hatoyama/engine/pixelformat.h",
+      "sha256": "f6d7d02ef244434dec1ca6a8ed528d7b26b593a9e553563bb7006b8c1c70b9a3"
+    },
+    {
+      "path": "hatoyama/engine/sdl/graphics_sdl.cpp",
+      "sha256": "59af053c68e7a7a6585fa47c37d4710386ebbe435250cf448b530f9e645c00b9"
+    },
+    {
+      "path": "hatoyama/engine/sdl/graphics_sdl.h",
+      "sha256": "b260c1d8000ca2487c30f6404872a1ad2e5fdf0ae241052dab8526423edde989"
+    },
+    {
+      "path": "hatoyama/engine/sdl/input_sdl.cpp",
+      "sha256": "27e89a7d6f27ff8481f97d821e2f14703780ddb235cdf2f2c1850350bb227561"
+    },
+    {
+      "path": "hatoyama/engine/sdl/log_sdl.cpp",
+      "sha256": "d0144b26182d9d9b3b28e7c33b49b42f69b30f880e4e5cd2451a006667dcd3b4"
+    },
+    {
+      "path": "hatoyama/engine/sdl/log_sdl.h",
+      "sha256": "b93bcbcbac8381526a6857301285e98e7d35cac26378f55e320e277a44e678e0"
+    },
+    {
+      "path": "hatoyama/engine/sdl/window_sdl.cpp",
+      "sha256": "20151648d6d316cdfbbeb94830d4f660df6e51d1ce4fe8330715a0b80ceb00b4"
+    },
+    {
+      "path": "hatoyama/engine/sdl/window_sdl.h",
+      "sha256": "561ec1c22d2d2ae6166f3e16175e45ba0ec0bf61372e06f4154cdeb8b5bbdab3"
+    },
+    {
+      "path": "hatoyama/engine/snd.cpp",
+      "sha256": "d809056cd73bd3bdb7b770b3e15eeec9a53484a5694c718a8642376bc28efc31"
+    },
+    {
+      "path": "hatoyama/engine/snd.h",
+      "sha256": "83676009127d801891c8bf31157566ee17ef4b6db15666031cc8e1de685d80cc"
+    },
+    {
+      "path": "hatoyama/engine/snd_backend.h",
+      "sha256": "232021284706999994d3cb6cf1f816e1e91fe6e81d5fabdef739d52c47821397"
+    },
+    {
+      "path": "hatoyama/engine/surface.h",
+      "sha256": "4850c8089c8b66ee6f29e1f940864237062f34217f241f6e60bf5cdab4cae3b0"
+    },
+    {
+      "path": "hatoyama/engine/text.h",
+      "sha256": "b094dcf1cdd380ec1491eae688d2ab9375c8dba77e04531454c7d2e358b7484b"
+    },
+    {
+      "path": "hatoyama/engine/text_backend.h",
+      "sha256": "a71f6fa3be3720f5254961414499e6b59ab2c75edd92aa515b22ede43450c8ad"
+    },
+    {
+      "path": "hatoyama/engine/text_packed.cpp",
+      "sha256": "23fff8c38fae76fcf839b56c14a6bd68841d325426f9bd05c41d15a4185cbfc2"
+    },
+    {
+      "path": "hatoyama/engine/text_packed.h",
+      "sha256": "9b0fdd614b4f16e4688cacab88eb13f68db0bc1f4c235d689d42ecb13422c81d"
+    },
+    {
+      "path": "hatoyama/engine/volume.h",
+      "sha256": "32e958009ef6b0ee13954d851d0f51b9dbeb8a2956e27c7480edad86a1fdf0a7"
+    },
+    {
+      "path": "hatoyama/engine/window_backend.h",
+      "sha256": "ee476bfe1a3746031bacc967289b7afe5cce2ae2103293ff3bb518dce150e308"
+    },
+    {
+      "path": "hatoyama/engine/windows/midi_backend_winmm.cpp",
+      "sha256": "9ffd95a21d4c2bf60fb19880e7efbc38882dd34663da5bf93eabeec8cf3881de"
+    },
+    {
+      "path": "hatoyama/engine/windows/surface_gdi.cpp",
+      "sha256": "bf5fb69ee52ce0c6cfdf90ae66b094ad95eff736c6cf4966972a8818f9806cd4"
+    },
+    {
+      "path": "hatoyama/engine/windows/surface_gdi.h",
+      "sha256": "fd8b3fe2c70c29d60993dcd00e3b76c494c67beac616e44bc57a7abfc8804812"
+    },
+    {
+      "path": "hatoyama/engine/windows/text_gdi.cpp",
+      "sha256": "371495ad7631d60429a4e194e71fd551faff5aaed9f06ea8c8572753b6465aff"
+    },
+    {
+      "path": "hatoyama/engine/windows/text_gdi.h",
+      "sha256": "5305869c128b572dc8ce62bfba55b119bb94d26e92513b332cb1600a0726fdcf"
+    },
+    {
+      "path": "hatoyama/engine/windows_vintage/D2_Polygon.CPP",
+      "sha256": "017b87bfd5ae7848b21043ce713922f6e9aa3d04fff2646a8f4a6c4da4e4d941"
+    },
+    {
+      "path": "hatoyama/engine/windows_vintage/DD_CLIP2D.CPP",
+      "sha256": "6dd9fe4da5703d20b0d3caba74a1b93fe04ac5a1f1a1188ba0f420839d933fcc"
+    },
+    {
+      "path": "hatoyama/engine/windows_vintage/DD_CLIP2D.H",
+      "sha256": "272e4da43da73f17c040097da22ab8894703bcaffccfd5d04b70a56432756deb"
+    },
+    {
+      "path": "hatoyama/engine/windows_vintage/DD_GRP2D.CPP",
+      "sha256": "ad46647a1cf013ad9937802497fb49cfc3f33c13f6cf2d85c524e5140a37acac"
+    },
+    {
+      "path": "hatoyama/engine/windows_vintage/DD_GRP2D.H",
+      "sha256": "ce389ecec73c47286b81e8c07b40636e7308f95b565e810d0ad8b9a6b7b80700"
+    },
+    {
+      "path": "hatoyama/engine/windows_vintage/DD_GRP3D.CPP",
+      "sha256": "d678b0c6677b681e740df635e1fc429ba07f3c2bef05239df2b24c71d2a6a3c6"
+    },
+    {
+      "path": "hatoyama/engine/windows_vintage/DD_GRP3D.H",
+      "sha256": "137b276cbe849ed0219f369083c55751f28d522c464db6026b2b57898585407a"
+    },
+    {
+      "path": "hatoyama/engine/windows_vintage/DD_UTY.CPP",
+      "sha256": "cdc2aa15d7caca0d88dad6bcab312df520f625260cd521a691410dcd90d7ac2d"
+    },
+    {
+      "path": "hatoyama/engine/windows_vintage/DD_UTY.H",
+      "sha256": "a551bb40e838377bca9078cf09e4c44aef5fbd08af1edd3beb80918919b3856f"
+    },
+    {
+      "path": "hatoyama/engine/windows_vintage/DS_UTY.CPP",
+      "sha256": "dcfda9788aa19c11fc6eb5c1ee136605f959a3566d559b72cf06b19f596f8b9f"
+    },
+    {
+      "path": "hatoyama/logic/buffer.h",
+      "sha256": "8f066424f84eede89a25c64440162a570e74b37ee7f8a07fe35b6dd8f8316022"
+    },
+    {
+      "path": "hatoyama/logic/c/buffer_c.cpp",
+      "sha256": "0bdc6dcab3949027ed9a739c2aef967d4bb009c306df1a61ffe310b7a9a3c2a2"
+    },
+    {
+      "path": "hatoyama/logic/cast.h",
+      "sha256": "0c9133be9eb058c4bac51c275f391cd2832264d01174e96aed1eecf8f380fb4c"
+    },
+    {
+      "path": "hatoyama/logic/coords.h",
+      "sha256": "fb0d27d73f30037f835e120439380fa1f89baa23fa32ea17b8c87219e4e52d6d"
+    },
+    {
+      "path": "hatoyama/logic/defer.h",
+      "sha256": "fbec9d38ccfd17f42aabb5214db2bcd6aa8fcd2689cafdc3b6bb5b9027541717"
+    },
+    {
+      "path": "hatoyama/logic/endian.h",
+      "sha256": "10e35b4bee21408f9576fc97d4f92b99181e900f2b5496f9125d8240707cb2c9"
+    },
+    {
+      "path": "hatoyama/logic/enum_array.h",
+      "sha256": "fc3eae01dd3603ffef3e21a2e0a24173c59d0238a5b98ddd68ea408667424333"
+    },
+    {
+      "path": "hatoyama/logic/enum_flags.h",
+      "sha256": "f48de068741e57c5fec72f96d4a130e02d3ebf9fa66bcac0ccda6a9cfb44e163"
+    },
+    {
+      "path": "hatoyama/logic/ffi.h",
+      "sha256": "9862fbf52ff3f98dd410f6b8f9781b3ea952f538fc8d642178c2752fadb9e74f"
+    },
+    {
+      "path": "hatoyama/logic/input.cpp",
+      "sha256": "dc0c1ff49f227d3e15da26f2f0d5a28b0c2327834fcf1cdfb9226199c76b8c40"
+    },
+    {
+      "path": "hatoyama/logic/input.h",
+      "sha256": "8fc4b7fb61582dd93d31d2b0bece766999546990ce8fee7d8fd64b0c4147a35c"
+    },
+    {
+      "path": "hatoyama/logic/narrow.h",
+      "sha256": "963d54733625877f701f008ccbc3002e50e1a7ece5beea8ba8541f66993f5a9c"
+    },
+    {
+      "path": "hatoyama/logic/string_format.h",
+      "sha256": "d4bdedc3dedafc95b237ea7df86e362e3db5ce06bf91505210e99f7c98e06674"
+    },
+    {
+      "path": "hatoyama/logic/ut_math.cpp",
+      "sha256": "424b8ed8f0ad162b93dbfe53f808b2739ac5dff1b410460f0e68533e48a53d8a"
+    },
+    {
+      "path": "hatoyama/logic/ut_math.h",
+      "sha256": "16c01b2b3c14f9bd081cd3195fc1855853d3a7ec839d9798720256aab43f9140"
+    },
+    {
+      "path": "hatoyama/logic/windows/buffer_win32.cpp",
+      "sha256": "b97e25a04f927a6b9a685b239e335805a1c612d5fe9a45fba86879383b1d2076"
+    },
+    {
+      "path": "ssg/API.cpp",
+      "sha256": "ca28dea856962d5468abcb43c8b8247425b6395bd9897cb31c11c3b586129a4c"
+    },
+    {
+      "path": "ssg/API.h",
+      "sha256": "a849962dc0aac217e5fc1a1fd58d63b8aeffae95e10525bc857cd31aff2cf621"
+    },
+    {
+      "path": "ssg/BombEfc.h",
+      "sha256": "6913cb7aef866633127938fc2860acfd3bfff0ebf91ed595a51feefea8e0cbf1"
+    },
+    {
+      "path": "ssg/Boss.h",
+      "sha256": "104349906414cb34b3ba382dcffa137595e7fcf9afac6f152753834a1f7d0ae5"
+    },
+    {
+      "path": "ssg/ECL.h",
+      "sha256": "105e046f7ad5a128db482a89903a50fe3422d6b27bba389d11f45badd22b0fb5"
+    },
+    {
+      "path": "ssg/ECLLen.h",
+      "sha256": "24890157d20001174f5806f6222c6af92d4969083c7e7e911394cae6343c2eaa"
+    },
+    {
+      "path": "ssg/Effect3D.h",
+      "sha256": "e623105d9fe05a5452b444afab05cfcb0b2f04d22fe809b62e661e07c2d3ed13"
+    },
+    {
+      "path": "ssg/Enemy.h",
+      "sha256": "103b99ffe2877b14ebf829f047ac9eb974e4ce6f8ed4f49741a8dd0c03cc96e4"
+    },
+    {
+      "path": "ssg/EnemyExCtrl.h",
+      "sha256": "48265cd684fdab49a92487d27c6e22f529d2b9f71f404361646e8403035afe99"
+    },
+    {
+      "path": "ssg/ExDef.h",
+      "sha256": "902d4decef03400e2786305db6543c595245abd067e4f304c2512bd0c804898d"
+    },
+    {
+      "path": "ssg/Fragment.h",
+      "sha256": "f30033d4c06eb43d702ec8d4c0c90678df33cfad1b1c0cad3c02e81042170c48"
+    },
+    {
+      "path": "ssg/Gian.h",
+      "sha256": "d511147211e56504d470515f78c2239fd8202ffa831612dec11f9661e3afeff3"
+    },
+    {
+      "path": "ssg/HLaser.h",
+      "sha256": "1474424cd44027ff2b8a9259dee289fe330ea6fe43783fac8c3ba573749f4966"
+    },
+    {
+      "path": "ssg/Hook.h",
+      "sha256": "2f339382b408027e2de37c3223244cd77a9aec91068974402bdb583972cce22d"
+    },
+    {
+      "path": "ssg/Input.h",
+      "sha256": "3a1f25f124387fceb81705f54f4ced3f07cc58360d38c5e3370343b3e41d7a04"
+    },
+    {
+      "path": "ssg/Item.h",
+      "sha256": "9b10df67c7bbdb2331cbebc600e7336c9b7fcd1c6eeaa7423a3b1b4339167d74"
+    },
+    {
+      "path": "ssg/LLaser.h",
+      "sha256": "b1e15fc31ef28280f974c82e23308ad6cd2a016d2cd8135410f35c17c92fcf95"
+    },
+    {
+      "path": "ssg/Laser.h",
+      "sha256": "f88f246a1a928d4c2f864554bef9e713ca24f1e07896d1dae22f9a46799f1b67"
+    },
+    {
+      "path": "ssg/Maid.h",
+      "sha256": "f4d56306e7f59de289dffb63b62c1cd951e4215ec68be1eb206a61ef071fce3e"
+    },
+    {
+      "path": "ssg/MaidTama.h",
+      "sha256": "cc8d7bb047f1a61cfb0d28eb443accb9025454af02630f5bb58924832f5152b4"
+    },
+    {
+      "path": "ssg/Replay.cpp",
+      "sha256": "f52b45d380689086abd0574ec1b87ece175e45c870a9c44844eee012c45bca3d"
+    },
+    {
+      "path": "ssg/Replay.h",
+      "sha256": "e3231192e53840100095ed06bb2b6c9c457c89be8986a3b0d78d052bc0f58109"
+    },
+    {
+      "path": "ssg/Round.h",
+      "sha256": "3a7efddc28b0e9f9dc83c7cce46be18fe98a52f2cc7fc0efd095f402f4fc84d9"
+    },
+    {
+      "path": "ssg/SCL.h",
+      "sha256": "8e55d6cd2c448000bff47db1d282d78507a12e84af787e544c535aca0bd8b490"
+    },
+    {
+      "path": "ssg/SEffect.h",
+      "sha256": "190c57a4b778b9f0696f974f8a0a8f8e6cf0754f15afd9b9d609419f294688bd"
+    },
+    {
+      "path": "ssg/Sound.h",
+      "sha256": "2fbfaa97129a4988ccc57bc5ab547eba1816a024a14ac95c310153b51aabc09f"
+    },
+    {
+      "path": "ssg/Tama.h",
+      "sha256": "c7df70d0f87915811a742b411fc4ba450e890e25a6f4f375adae04432e0b9d25"
+    },
+    {
+      "path": "ssg/internal/BombEfc.cpp",
+      "sha256": "9f7bfbd5340f231f1b36d168487f2c97ecaca6049f14db4d3ec745cb4dbeac39"
+    },
+    {
+      "path": "ssg/internal/BombEfc.hpp",
+      "sha256": "7bc4c07000e91ef3ddc7c6b304364d3bf46c81ce05e9f8741fce13dcd9ad5ebf"
+    },
+    {
+      "path": "ssg/internal/Boss.cpp",
+      "sha256": "0e0c5b7fb1495d85d8dcfc86daa536d1e4c37b11fe953417490935d27c5c9d52"
+    },
+    {
+      "path": "ssg/internal/Boss.hpp",
+      "sha256": "c82fd4a875eb7093e464c655decd63b00137e2f12911411525c5bdee57bd2572"
+    },
+    {
+      "path": "ssg/internal/DLLMain.cpp",
+      "sha256": "55a640b5b73ab7ef7c8f94bd27d1083a7abac1033dbd91242ded84446d671464"
+    },
+    {
+      "path": "ssg/internal/Effect3D.cpp",
+      "sha256": "70236a162978ce2d72be562771d90adfb7b77dbf714f5fe13cea00e7f1c0cbf7"
+    },
+    {
+      "path": "ssg/internal/Effect3D.hpp",
+      "sha256": "1029e1f2f644d7497ea2faac7f47e1c6e1c185d0e22405917a0e8e7392810502"
+    },
+    {
+      "path": "ssg/internal/Enemy.cpp",
+      "sha256": "37d594933709b6c6e149cba7d08ac8054cef6e4b5f74a881d8ef1b68bf7e5e12"
+    },
+    {
+      "path": "ssg/internal/Enemy.hpp",
+      "sha256": "2628433274f5d5e80f9186f9156189942e04ee8c1d445e353ef6c48154bbbfc7"
+    },
+    {
+      "path": "ssg/internal/EnemyExCtrl.cpp",
+      "sha256": "e8184c4260f076820ed144b2307d76564b6b6af3b78080345dcbbcf1b8a1366d"
+    },
+    {
+      "path": "ssg/internal/EnemyExCtrl.hpp",
+      "sha256": "cfc4b51eaf4b7c3c78e6e57487b9892e408669b924d0f2bd7bfd8addd4c831c0"
+    },
+    {
+      "path": "ssg/internal/Entity.hpp",
+      "sha256": "55d137f8fcb69357952519cbfe9d9eb2c27b50d6edd6be78f39fa12ee2d8c1dc"
+    },
+    {
+      "path": "ssg/internal/Fragment.cpp",
+      "sha256": "ef8287cd44d25ea95a0277949a6334eabacfd8e42ba902ae040eef5b3d628e46"
+    },
+    {
+      "path": "ssg/internal/Fragment.hpp",
+      "sha256": "08a06db53707f34a04c3b6c253ac7747521e04043250e3be8acbec05781a7532"
+    },
+    {
+      "path": "ssg/internal/HLaser.cpp",
+      "sha256": "c5a6927081926d65645760b0e4fc4666bb559fcb72ce2cf1df0b85b742f01c4c"
+    },
+    {
+      "path": "ssg/internal/HLaser.hpp",
+      "sha256": "fe3a6bf8c0ef5e8b50219b9ecec0f14e34f8695999f2c4901f902f2d5384f831"
+    },
+    {
+      "path": "ssg/internal/Item.cpp",
+      "sha256": "487043ca71390a956ee0d983b07e6cf56c3691e33ae7472723bce854c275046f"
+    },
+    {
+      "path": "ssg/internal/Item.hpp",
+      "sha256": "8f5a46d8c59e6e5a0c1390ae67cade1ec1e625483a5991eca9f217bcbe17490d"
+    },
+    {
+      "path": "ssg/internal/LLaser.cpp",
+      "sha256": "7dfc6de181b89712e5fc678a2df6526ee7d1d66f91c61b73a95475de2be45a1b"
+    },
+    {
+      "path": "ssg/internal/LLaser.hpp",
+      "sha256": "8fe078863e61e4cd97a94bf3486127f6f3265d56ed248c8bae240881a769b68f"
+    },
+    {
+      "path": "ssg/internal/LZ.cpp",
+      "sha256": "8d04a24fac83b76be22b3a2fab98391e53d121b3513a14077f9db00d4d58f153"
+    },
+    {
+      "path": "ssg/internal/LZ.hpp",
+      "sha256": "d0c5f398d2b4df0239fba99fd55499dd8a4e423becb112deebdddcae6a317e5c"
+    },
+    {
+      "path": "ssg/internal/Laser.cpp",
+      "sha256": "4cc13872d45e61cc141165bf2a6f522e4cbd54b3a7bb3ff028f98df4ef90b679"
+    },
+    {
+      "path": "ssg/internal/Laser.hpp",
+      "sha256": "233921dbecfc7e5d988c4742ebfec7b754b455aaeab10cfab82f4ab110ccf80b"
+    },
+    {
+      "path": "ssg/internal/Maid.cpp",
+      "sha256": "4f1723d11536d6155c7a64eb92da9343ad4bbcbabe46f96653539dfba28dd6b5"
+    },
+    {
+      "path": "ssg/internal/Maid.hpp",
+      "sha256": "11ca4f5957e6f716ac5d00c64b93dd0a64b363b5c8ea70896f36f476b31ebdc4"
+    },
+    {
+      "path": "ssg/internal/MaidTama.cpp",
+      "sha256": "35a1f26fb0099265aa9d29cfd404959437cbc4b7322249f3084a9785b699742c"
+    },
+    {
+      "path": "ssg/internal/MaidTama.hpp",
+      "sha256": "aba1dec1267a4085ff12ddd55079c3119a9016b55b71fbc23ea0f5c540023d0e"
+    },
+    {
+      "path": "ssg/internal/PRankCtrl.cpp",
+      "sha256": "63c07437defb9820e8979fb0c0f501deb28348f9b263ad52c885ee2c184ab81e"
+    },
+    {
+      "path": "ssg/internal/PRankCtrl.h",
+      "sha256": "444310345167738cfcc197f261ab963ea612119c9b42e9932d16511f1a4107e7"
+    },
+    {
+      "path": "ssg/internal/RNG.hpp",
+      "sha256": "37194eef08e4b52b6ce5a67b70800544a8638677b776f52c780f5269624eb8be"
+    },
+    {
+      "path": "ssg/internal/SEffect.cpp",
+      "sha256": "3b56d7780e466a4b16aa666a84712e98db77af7e05bc42bf96a3800268f0f031"
+    },
+    {
+      "path": "ssg/internal/SEffect.hpp",
+      "sha256": "d955a4738d7ad56208bfc5bef10bec90189ad084cb56a450e4e938d4d9b66786"
+    },
+    {
+      "path": "ssg/internal/SSG.cpp",
+      "sha256": "9ac7d845cce6e5aa8f51ad121691f5d04d1cd116ef2e910b2157d03bcb00442b"
+    },
+    {
+      "path": "ssg/internal/SSG.hpp",
+      "sha256": "e46b1ba8a3a3066455128a0c9ce7fc71e27839a1f116ac2cc591afa4f4ec03ce"
+    },
+    {
+      "path": "ssg/internal/Stage.cpp",
+      "sha256": "65dc6bacb6f068fde5abc5c74a764efe4419437135517b1f19f15fa574a7b981"
+    },
+    {
+      "path": "ssg/internal/Stage.hpp",
+      "sha256": "6a5a745861374a3f673d9a7c77cf9b7c5c8de0489bf5997753022836886ea6cf"
+    },
+    {
+      "path": "ssg/internal/Tama.cpp",
+      "sha256": "e3aee241567070e061539e0adbe0780ac09da1df1c02adbc9b6721f4b9d7c7c7"
+    },
+    {
+      "path": "ssg/internal/Tama.hpp",
+      "sha256": "c9831fc7119ca95891cce72535ff1959e07073761d9cf3e7eb24036e70bedd9e"
+    },
+    {
+      "path": "strings/title.h",
+      "sha256": "af01866eba9ae4622bf1058f4447d8c3302873c214a19298fd76803684195b69"
+    },
+    {
+      "path": "tools/extract_enemy_dat.py",
+      "sha256": "245725d18c84831c1e794aed8dbd7144bd05dfd0d6868e286344e110d944f20a"
+    }
+  ]
+}

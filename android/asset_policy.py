@@ -47,6 +47,8 @@ def include_asset(path):
     if path.startswith(('THlib/save/web/','THlib/net/')):return False
     if path in {'THlib/save/service.lua','THlib/save/transport.lua'}:return False
     if relative.suffix.lower() not in RUNTIME_SUFFIXES and not (
+        path.startswith('Resources/SSG/data/') and relative.suffix=='.bin'
+        or
         path.startswith('Resources/ports/dreamer/res/likedreamer/text/') and relative.suffix=='.csv'
         or path in {'Resources/ports/theis/EISlib/lib/music.info','Resources/ports/theis/EISlib/lib/soundeffect.info'}
     ):return False

@@ -1,0 +1,23 @@
+-- 原MUSIC.DAT；循环点来自固定上游LOADER.CPP，单位为秒。
+return {
+ [0]={path="Resources/SSG/music/00.ogg",start=13.4391099375,finish=76.5559299375},
+ [1]={path="Resources/SSG/music/01.ogg",start=62.730854925,finish=152.761238925},
+ [2]={path="Resources/SSG/music/02.ogg",start=25.45236845,finish=75.00065645},
+ [3]={path="Resources/SSG/music/03.ogg",start=4.13793,finish=76.965498},
+ [4]={path="Resources/SSG/music/04.ogg",start=0.9308164,finish=61.3080964},
+ [5]={path="Resources/SSG/music/05.ogg",start=60.5804628667,finish=149.001326867},
+ [6]={path="Resources/SSG/music/06.ogg",start=6.352938,finish=76.941138},
+ [7]={path="Resources/SSG/music/07.ogg",start=26.51506355,finish=132.82363955},
+ [8]={path="Resources/SSG/music/08.ogg",start=0.78515659375,finish=77.0135925937},
+ [9]={path="Resources/SSG/music/09.ogg",start=92.8829640542,finish=191.373875927},
+ [10]={path="Resources/SSG/music/10.ogg",start=7.7167951375,finish=101.893803138},
+ [11]={path="Resources/SSG/music/11.ogg",start=0.947782725,finish=111.074122725},
+ [12]={path="Resources/SSG/music/12.ogg",start=0.8227721625,finish=53.5701975479},
+ [13]={path="Resources/SSG/music/13.ogg",start=63.0008333333,finish=154.200833333},
+ [14]={path="Resources/SSG/music/14.ogg",start=76.6173720104,finish=153.848745327},
+ [15]={path="Resources/SSG/music/15.ogg",start=5.83419205417,finish=122.500672054},
+ [16]={path="Resources/SSG/music/16.ogg",start=0.81165459375,finish=65.6764545937},
+ [17]={path="Resources/SSG/music/17.ogg",start=2.30769,finish=117.520282685},
+ [18]={path="Resources/SSG/music/18.ogg",start=96.2737368687,finish=112.683976869},
+ [19]={path="Resources/SSG/music/19.ogg",start=1.25130208333,finish=56.2513020833},
+}

@@ -53,6 +53,9 @@ addNative('th04_lunatic','幻想乡 · Lunatic',46,'lunatic','th04')
 addNative('th04_extra','幻想乡 · Extra',46,'extra','th04')
 addNative('th05_lunatic','怪绮谈 · Lunatic',47,'lunatic','th05')
 addNative('th05_extra','怪绮谈 · Extra',47,'extra','th05')
+for _,d in ipairs({'easy','normal','hard','lunatic','extra'})do
+    addNative('ssg_'..d,'秋霜玉 · '..({easy='Easy',normal='Normal',hard='Hard',lunatic='Lunatic',extra='Extra'})[d],48,d,'ssg')
+end
 C.byKey={}
 for _,entry in ipairs(C.entries) do C.byKey[entry.key]=entry end
 function C.get(key) return C.byKey[key] end
@@ -96,6 +99,7 @@ function C.chapterAllowed(entry,chapter,player)
 end
 local function selected(entry,row,player)
     if entry.native=='thbdb' then return row.difficulty==(entry.difficulty=='extra' and 5 or 4) end
+    if entry.native=='ssg' then return row.difficulty==({easy=0,normal=1,hard=2,lunatic=3,extra=4})[entry.difficulty] end
     local card=row.unit.sc_group[1].card
     local id=card.source_card_id or card.card_id
     if entry.level==30 and row.chapter=='4' and row.role=='boss' then
@@ -128,7 +132,7 @@ function C.chapters(key,player,practiceChapter)
         end
         if not row.practiceOnly and allowed and selected(entry,row,player) then
             if not last or last.name~=row.chapter then
-                last={name=row.chapter,level=entry.level,units={}};chapters[#chapters+1]=last
+                last={name=row.chapter,level=entry.level,difficulty=entry.difficulty,units={}};chapters[#chapters+1]=last
             end
             last.units[#last.units+1]=row
         end

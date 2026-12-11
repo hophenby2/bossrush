@@ -16,6 +16,7 @@ end
 local function word(x)return(x+32768)%65536-32768 end
 local function trunc(x)return x<0 and math.ceil(x)or math.floor(x)end
 local function float(x)fp[0]=x;return tonumber(fp[0])end
+local function native_number(game,x)if game==100 then return trunc(x)elseif game<6 then return word(trunc(x))else return float(x)end end
 function N.radius11(b)
  local size=b.collision_size or b.definition and b.definition.collision_size or 0
  return b.collision_round and size or size*.5
@@ -24,7 +25,7 @@ function N.before(game)
  local rows=N.pending[game];if not rows then return end
  for b,q in pairs(rows)do
   b.x,b.y=b.x-q.dx,b.y-q.dy
-  if game<6 then b.x,b.y=word(b.x),word(b.y)else b.x,b.y=float(b.x),float(b.y)end
+  b.x,b.y=native_number(game,b.x),native_number(game,b.y)
  end
  N.pending[game]=nil
 end
@@ -46,23 +47,23 @@ function N.position(game,b)
  local rows=N.pending[game];local q=rows and rows[b]
  if q then
   b.x,b.y=b.x-q.dx,b.y-q.dy
-  if game<6 then b.x,b.y=word(b.x),word(b.y)else b.x,b.y=float(b.x),float(b.y)end
+  b.x,b.y=native_number(game,b.x),native_number(game,b.y)
   rows[b]=nil
  end
  return b.x,b.y
 end
 function N.move(game,b,oldx,oldy,radius,laser,motionOnly)
  local a=affixes();if not a then return end
- local fixed=game<6;local unit=fixed and 16 or 1
- local ox,oy=game==2 and 224 or fixed and 192 or 0,game==2 and 200 or fixed and 184 or 224
+ local fixed=game<6 or game==100;local unit=game==100 and 64 or fixed and 16 or 1
+ local ox,oy=game==100 and 320 or game==2 and 224 or fixed and 192 or 0,game==100 and 240 or game==2 and 200 or fixed and 184 or 224
  local rate=a.motionRate({a=radius or 0,b=radius or 0},oldx/unit-ox,oy-oldy/unit,laser)
- local dx,dy=b.x-oldx,b.y-oldy;if fixed then dx,dy=word(dx),word(dy)end
+ local dx,dy=b.x-oldx,b.y-oldy;if game<6 then dx,dy=word(dx),word(dy)end
  local rawx,rawy=b.x,b.y
  local s=N.states[b];if not s then N.serial=N.serial+1;s={id=N.serial,fx=0,fy=0};N.states[b]=s end
  if rate~=1 then
   local nx,ny=oldx+dx*rate,oldy+dy*rate
   if fixed then
-   nx,ny=nx+s.fx,ny+s.fy;local x,y=trunc(nx),trunc(ny);s.fx,s.fy=nx-x,ny-y;nx,ny=word(x),word(y)
+   nx,ny=nx+s.fx,ny+s.fy;local x,y=trunc(nx),trunc(ny);s.fx,s.fy=nx-x,ny-y;nx,ny=native_number(game,x),native_number(game,y)
   else nx,ny=float(nx),float(ny)end
   b.x,b.y=nx,ny
  end
@@ -76,7 +77,7 @@ function N.move(game,b,oldx,oldy,radius,laser,motionOnly)
   local base_x,base_y=b.x,b.y
   local rows=N.pending[game]or{};N.pending[game]=rows
   local nx,ny=b.x+r*math.cos(angle)*unit,b.y-r*math.sin(angle)*unit
-  if fixed then nx,ny=word(trunc(nx)),word(trunc(ny))else nx,ny=float(nx),float(ny)end
+  nx,ny=native_number(game,nx),native_number(game,ny)
   b.x,b.y=nx,ny;rows[b]={dx=nx-base_x,dy=ny-base_y};stats.chaos=stats.chaos+1
  end
  if rate~=1 and #stats.samples<8 then stats.samples[#stats.samples+1]={old={oldx,oldy},native={rawx,rawy},final={b.x,b.y},rate=rate,unit=unit}end

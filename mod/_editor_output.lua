@@ -1220,7 +1220,7 @@ table.insert(LoadRes, function()
 end)
 for level,path in pairs({[42]='Resources/Original/11/stage01_0.png',[43]='Resources/Original/12/stage01_0.png',
     [44]='Resources/Original/16/st01wl_0.png',[45]='Resources/Original/2/preview.png',
-    [46]='Resources/Original/4/preview.png',[47]='Resources/Original/5/preview.png'})do
+    [46]='Resources/Original/4/preview.png',[47]='Resources/Original/5/preview.png',[48]='Resources/SSG/graph/07.png'})do
     table.insert(LoadRes,function()LoadTexture('stage_pic'..level,path)end)
 end
 

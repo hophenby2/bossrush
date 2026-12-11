@@ -1,4 +1,6 @@
 -- 探索树和图鉴显示移用参考项目；科技数据、交互和布局独立。
+-- 标题可反复进入，复用已注册的界面类，避免耗尽原生引擎的类编号。
+if WarChronicleTree then WarChronicleTree.resetTouches();return WarChronicleTree end
 local Tech=WarChronicleTech or dofile('mod/war_chronicle_tech.lua')
 local Canvas=dofile('mod/rogue_titles.lua').canvas
 local Ref=dofile('THlib/UI/tech_tree_reference.lua')
@@ -210,6 +212,7 @@ function U.resetTouches()
     for _,capture in pairs(U.touchCaptures)do if IsValid(capture.owner)then U.clearTouches(capture.owner)end end
     if U.touchOwner and IsValid(U.touchOwner)then U.clearTouches(U.touchOwner)end
     U.touchEvents,U.touchCaptures={},{}
+    U.touchOwner,U.touchStage=nil,nil
 end
 function U.buttons(o)
     local v=U.layout(o);local p=v.panel;local n=Tech.byId[o.selected]
