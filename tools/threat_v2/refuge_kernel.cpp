@@ -16,6 +16,7 @@
 #include <queue>
 #include <stdexcept>
 #include <string>
+#include <tuple>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
@@ -25,7 +26,7 @@ constexpr double pi=3.14159265358979323846;
 struct Row {double v[20];};
 struct Point {double x,y;};
 struct Moving {Row row;double vx=0,vy=0,vr=0,uncertaintyX=0,uncertaintyY=0;};
-constexpr double directionErrorDegrees=.25;
+constexpr double directionErrorDegrees=1.;
 Point directionPerceptionSpread(Point velocity){
  // 目测方向的固定小角度误差：横向误差随外推距离增长，扫掠区为梯形。
  // 这不是加速度；预测中心仍沿当前速度做a=0外推。
@@ -565,50 +566,70 @@ template<class Free> double usableRoomArea(int w,int h,int center,Free free){
 }
 
 // 每个格子记录未来哪些帧会被当前已见弹体占据。候选是时间窗口内的
-// 二维连通自由区；路径搜索的坐标只是方向键执行状态，不是候选落点表。
+// 二维自由区。区域图的节点带有效时间窗；坐标只用于生成通道内的输入。
 struct SafetyRegions {
  static constexpr double step=1;
  struct Bits {uint64_t lo=0,hi=0;};
  struct Region {int size=0,left=0,right=0,bottom=0,top=0;};
  struct Map {int begin=0,end=0;std::vector<int> labels;std::vector<Region> regions;};
- double x0,y0;int w,h;std::vector<Bits> occupied;
+ double x0,y0;int w,h,sourceCell=-1;std::vector<Bits> occupied;
  mutable std::map<int,std::vector<int>> roomSums;
  mutable std::unordered_map<uint64_t,double> roomAreas;
+ mutable std::unordered_map<int,double> permanentRooms;
+ mutable std::array<std::vector<uint64_t>,121> timeRows;
  static uint64_t range(int a,int b){return a>=b?0:(~uint64_t(0)<<a)&(b>=64?~uint64_t(0):(uint64_t(1)<<b)-1);}
  bool blocked(int i,int begin,int end)const{
   return (occupied[i].lo&range(std::min(64,begin),std::min(64,end)))||
          (occupied[i].hi&range(std::max(0,begin-64),std::max(0,end-64)));
  }
  SafetyRegions(const Capture&c,Point origin){
+  const double rasterMargin=c.margin+.5;
   x0=origin.x+std::ceil(-184-origin.x);y0=origin.y+std::ceil(-208-origin.y);
-  w=int(std::floor(184-x0))+1;h=int(std::floor(playerMotion.top-y0))+1;occupied.resize(w*h);
+  w=int(std::floor(184-x0))+1;h=int(std::floor(playerMotion.top-y0))+1;occupied.resize(w*h);sourceCell=index(origin);
   for(int t=c.immune;t<std::min(121,c.count());++t){const auto&f=c.frame(t);
    for(const auto&s:f.shapes){
+    // 拟合环壳只维护通道身份；它不能把真实弹体之间的开口填成致死障碍。
+    if(s.id<0&&s.type==14)continue;
     if(s.type==2&&(s.row.v[6]<0||s.row.v[7]<0))continue;
     double ex=f.preferenceFromPrediction&&s.type<=2&&s.row.v[12]==0?std::abs(s.row.v[18]):0;
     double ey=f.preferenceFromPrediction&&s.type<=2&&s.row.v[12]==0?std::abs(s.row.v[19]):0;
-    int xl=std::max(0,int(std::ceil(s.x0-c.margin-ex-x0))),xr=std::min(w-1,int(std::floor(s.x1+c.margin+ex-x0)));
-    int yl=std::max(0,int(std::ceil(s.y0-c.margin-ey-y0))),yr=std::min(h-1,int(std::floor(s.y1+c.margin+ey-y0)));
+    int xl=std::max(0,int(std::ceil(s.x0-rasterMargin-ex-x0))),xr=std::min(w-1,int(std::floor(s.x1+rasterMargin+ex-x0)));
+    int yl=std::max(0,int(std::ceil(s.y0-rasterMargin-ey-y0))),yr=std::min(h-1,int(std::floor(s.y1+rasterMargin+ey-y0)));
     for(int y=yl;y<=yr;++y)for(int x=xl;x<=xr;++x){Point q{x0+x,y0+y};bool hit=false;
      // 模糊方向只影响预测区域，不改变真实碰撞。a始终为0。
-     // 原版普通弹为轴对齐框：沿观测方向误差段做精确线段/框相交。
-     if((ex||ey)&&s.type==2&&s.row.v[17]==4){double lo=-1,hi=1;
+     // 矩形在自身坐标中解析求梯形扫掠，不沿误差段采样几十次。
+     // 半像素单元和站位余量都保守投影到形状轴；真实判定仍保持原公式。
+     if(s.type==2){double lo=-1,hi=1;
       auto slab=[&](double p,double d,double half){if(std::abs(d)<1e-12){if(std::abs(p)>half)lo=1,hi=0;return;}
        double a=(-half-p)/d,b=(half-p)/d;if(a>b)std::swap(a,b);lo=std::max(lo,a);hi=std::min(hi,b);};
-      slab(q.x-s.row.v[4],s.row.v[18],s.row.v[6]+c.margin);
-      slab(q.y-s.row.v[5],s.row.v[19],s.row.v[7]+c.margin);hit=lo<=hi;
+      double dx=q.x-s.row.v[4],dy=q.y-s.row.v[5],ux=f.preferenceFromPrediction&&s.row.v[12]==0?s.row.v[18]:0,uy=f.preferenceFromPrediction&&s.row.v[12]==0?s.row.v[19]:0;
+      if(s.row.v[17]!=4){double pad=rasterMargin*(std::abs(s.co)+std::abs(s.si))+1e-5;
+       slab(dx*s.co+dy*s.si,ux*s.co+uy*s.si,s.row.v[6]+pad);
+       slab(-dx*s.si+dy*s.co,-ux*s.si+uy*s.co,s.row.v[7]+pad);}
+      if(s.row.v[17]==3||s.row.v[17]==4){slab(dx,ux,s.row.v[6]+rasterMargin);slab(dy,uy,s.row.v[7]+rasterMargin);}
+      hit=lo<=hi;
      }else{int n=int(std::ceil(std::max(ex,ey)*2));
       for(int k=-n;k<=n&&!hit;++k){double a=n?double(k)/n:0;
-       hit=f.guardedShapeHit(s,{q.x-a*(s.type<=2?s.row.v[18]:0),q.y-a*(s.type<=2?s.row.v[19]:0)},c.margin);}
+       hit=f.guardedShapeHit(s,{q.x-a*(s.type<=2?s.row.v[18]:0),q.y-a*(s.type<=2?s.row.v[19]:0)},rasterMargin);}
      }
      if(hit){auto&b=occupied[y*w+x];if(t<64)b.lo|=uint64_t(1)<<t;else b.hi|=uint64_t(1)<<(t-64);}
     }
    }
   }
  }
+ const std::vector<uint64_t>&rowOccupancy(int t)const{
+  auto&rows=timeRows.at(t);if(!rows.empty())return rows;int words=(w+63)/64;rows.assign(h*words,0);
+  // 同一份不可变预测按时间转置一次；局部面积随后只取位图片段。
+  for(int y=0;y<h;++y)for(int x=0;x<w;++x)if(blocked(y*w+x,t,t+1))rows[y*words+x/64]|=uint64_t(1)<<(x%64);
+  return rows;
+ }
  int index(Point p)const{int x=int(std::round(p.x-x0)),y=int(std::round(p.y-y0));return x<0||x>=w||y<0||y>=h?-1:y*w+x;}
  double roomWindow(Point p,int begin,bool exact,int span)const{
   int i=index(p),end=std::min(121,begin+span);if(i<0||blocked(i,begin,end))return 0;
+  if(exact){auto known=permanentRooms.find(i);
+   if(known==permanentRooms.end())known=permanentRooms.emplace(i,usableRoomArea(w,h,i,[&](int j){return !(occupied[j].lo||occupied[j].hi);})).first;
+   if(known->second==400)return 400;
+  }
   if(exact){uint64_t key=(uint64_t(span)<<56)|(uint64_t(begin)<<32)|uint32_t(i);auto found=roomAreas.find(key);if(found!=roomAreas.end())return found->second;
    return roomAreas[key]=usableRoomArea(w,h,i,[&](int j){return !blocked(j,begin,end);});}
   int cacheKey=begin*128+span;auto found=roomSums.find(cacheKey);
@@ -660,6 +681,138 @@ struct SafetyRegions {
    if(x+1<w&&y+1<h)d[i]=std::min(d[i],d[i+w+1]+std::sqrt(2.));if(x&&y+1<h)d[i]=std::min(d[i],d[i+w-1]+std::sqrt(2.));}
   return d;
  }
+};
+
+// 整条通道先取得有效时间窗。认证对象是空间矩形与时间区间的笛卡尔积，
+// 不对已认证的路线再逐帧调用弹体判定。矩形覆盖该输入块的执行位置。
+struct RegionCorridors {
+ struct Rect {int left,right,bottom,top;};
+ struct Part {Rect rect;SafetyRegions::Bits occupied;int first,last;};
+ const SafetyRegions&atlas;std::vector<Part> parts;std::vector<Point> positions;int duration=0;bool legal=true;
+ static bool blocked(SafetyRegions::Bits bits,int begin,int end){
+  if(begin<0||end>121)return true;
+  return (bits.lo&SafetyRegions::range(std::min(64,begin),std::min(64,end)))||
+         (bits.hi&SafetyRegions::range(std::max(0,begin-64),std::max(0,end-64)));
+ }
+ static SafetyRegions::Bits occupancy(const SafetyRegions&a,Rect r){
+  SafetyRegions::Bits result;
+  for(int y=r.bottom;y<=r.top;++y)for(int x=r.left;x<=r.right;++x){const auto&v=a.occupied[y*a.w+x];result.lo|=v.lo;result.hi|=v.hi;}
+  return result;
+ }
+ static Rect bounds(const SafetyRegions&a,Point p,Point q){
+  int i=a.index(p),j=a.index(q);
+  return {std::min(i%a.w,j%a.w),std::max(i%a.w,j%a.w),std::min(i/a.w,j/a.w),std::max(i/a.w,j/a.w)};
+ }
+ RegionCorridors(const SafetyRegions&a,Point p,const std::vector<Point>&path):atlas(a),positions(path),duration(path.size()){
+  int first=0,previous=-1;Point start=path.empty()?p:path.front(),before=p;
+  auto flush=[&](int end){auto rect=bounds(a,start,before);parts.push_back({rect,occupancy(a,rect),first+1,end+1});first=end;start=end<int(path.size())?path[end]:before;};
+  for(int t=0;t<int(path.size());++t){Point q=path[t];int key=playerMotion.keys(before,q);
+   if(key<0||a.index(q)<0||!inside(q)){legal=false;return;}
+   // 一段直通道最长约12像素；对角长路拆成相接通道，避免用大包围框堵掉弯道。
+   if(t>first&&(key!=previous||length(start,q)>12)){flush(t);}
+   previous=key;before=q;
+  }
+  if(first<int(path.size()))flush(path.size());
+ }
+ bool certify(int first,int last,int departure)const{
+  auto rect=bounds(atlas,positions[first],positions[last-1]);
+  if(!blocked(occupancy(atlas,rect),departure+first+1,departure+last+1))return true;
+  if(last-first<=1)return false;
+  // 只有整段时间窗被障碍截断时才按时间事件细分通道；自由通道直接复用认证。
+  // 查询仍是区域占用位图，不重新构造子弹或调用真实判定。
+  int middle=(first+last)/2;return certify(first,middle,departure)&&certify(middle,last,departure);
+ }
+ bool valid(int departure=0)const{
+  if(!legal)return false;
+  for(const auto&p:parts)if(blocked(p.occupied,departure+p.first,departure+p.last)&&!certify(p.first-1,p.last-1,departure))return false;
+  return true;
+ }
+ int firstInvalidPart(int first,int last)const{
+  if(first>=last||certify(first,last,0))return -1;
+  if(last-first==1)return first+1;
+  int middle=(first+last)/2,early=firstInvalidPart(first,middle);return early<0?firstInvalidPart(middle,last):early;
+ }
+ int firstInvalid(int first,int last)const{
+  // 每段直通道分别定位失效时刻，不能用折返路线的两个端点包住中途区域。
+  for(const auto&p:parts){int begin=std::max(first,p.first-1),end=std::min(last,p.last-1);
+   int invalid=firstInvalidPart(begin,end);if(invalid>=0)return invalid;}
+  return -1;
+ }
+ std::vector<std::pair<int,int>> windows(int first,int last)const{
+  std::vector<std::pair<int,int>> out;if(!legal)return out;int begin=-1;
+  for(int d=first;d<=last+1;++d){bool free=d<=last&&valid(d);
+   if(free&&begin<0)begin=d;
+   if(!free&&begin>=0){out.push_back({begin,d});begin=-1;}
+  }return out;
+ }
+};
+// 空间分块是有面积的区域，节点为“整片矩形＋一段连续安全时间”。
+// 只在被弹体扫过的分块内细分；空旷处保留大块，不枚举候选落点。
+struct SafeIntervalRegions {
+ struct Region {RegionCorridors::Rect rect;SafetyRegions::Bits occupied;std::vector<std::pair<int,int>> windows;std::vector<int> adjacent;mutable std::vector<int> connections;mutable bool connectionsReady=false;};
+ const SafetyRegions&atlas;std::vector<Region> regions;std::vector<int> owner;int entryCell,entryTime;
+ explicit SafeIntervalRegions(const SafetyRegions&a,int entry=-1,int time=0):atlas(a),owner(a.w*a.h,-1),entryCell(entry<0?a.sourceCell:entry),entryTime(time){
+  for(int y=0;y<a.h;y+=8)for(int x=0;x<a.w;x+=8)split({x,std::min(x+7,a.w-1),y,std::min(y+7,a.h-1)});
+  for(int y=0;y<a.h;++y)for(int x=0;x<a.w;++x){int id=owner[y*a.w+x];
+   for(auto d:std::array<std::pair<int,int>,4>{{{1,0},{0,1},{1,1},{-1,1}}}){int xx=x+d.first,yy=y+d.second;
+    if(xx<0||xx>=a.w||yy>=a.h)continue;int j=owner[yy*a.w+xx];
+    if(id!=j){regions[id].adjacent.push_back(j);regions[j].adjacent.push_back(id);}}
+  }
+  for(auto&r:regions){std::sort(r.adjacent.begin(),r.adjacent.end());r.adjacent.erase(std::unique(r.adjacent.begin(),r.adjacent.end()),r.adjacent.end());}
+
+ }
+ void split(RegionCorridors::Rect r){
+  auto bits=RegionCorridors::occupancy(atlas,r);bool varying=bits.lo||bits.hi,hasWindow=!varying,shortWindow=false;int run=0;
+  if(varying)for(int t=0;t<=121;++t){if(t<=120&&!RegionCorridors::blocked(bits,t,t+1)){++run;continue;}
+   if(run){hasWindow=true;shortWindow=shortWindow||run<15;}run=0;}
+  bool entry=entryCell>=0&&entryCell%atlas.w>=r.left&&entryCell%atlas.w<=r.right&&entryCell/atlas.w>=r.bottom&&entryCell/atlas.w<=r.top;
+  bool partialEntry=entry&&!atlas.blocked(entryCell,entryTime,entryTime+1)&&RegionCorridors::blocked(bits,entryTime,entryTime+1);
+  bool nearEntry=entryCell>=0&&entryCell%atlas.w>=r.left-roomCenter&&entryCell%atlas.w<=r.right+roomCenter&&entryCell/atlas.w>=r.bottom-roomCenter&&entryCell/atlas.w<=r.top+roomCenter;
+  bool mixed=false;if(nearEntry&&RegionCorridors::blocked(bits,entryTime,entryTime+1))
+   for(int y=r.bottom;y<=r.top&&!mixed;++y)for(int x=r.left;x<=r.right;++x)if(!atlas.blocked(y*atlas.w+x,entryTime,entryTime+1)){mixed=true;break;}
+  // 只有短命窗口或当前操作邻域内的障碍边界需要继续细分。
+  // 当前入口若只是分块一角受阻，则局部细分，不能把真实安全入口一起删掉。
+  if(((!hasWindow||shortWindow||mixed)&&(r.right-r.left>=2||r.top-r.bottom>=2))||(partialEntry&&(r.right>r.left||r.top>r.bottom))){
+   if(r.right-r.left>=r.top-r.bottom){int m=(r.left+r.right)/2;split({r.left,m,r.bottom,r.top});split({m+1,r.right,r.bottom,r.top});}
+   else{int m=(r.bottom+r.top)/2;split({r.left,r.right,r.bottom,m});split({r.left,r.right,m+1,r.top});}return;
+  }
+  Region item{r,bits,{},{},{}};int start=-1;
+  for(int t=0;t<=121;++t){bool free=t<121&&!RegionCorridors::blocked(bits,t,t+1);
+   if(free&&start<0)start=t;if(!free&&start>=0){item.windows.push_back({start,t});start=-1;}}
+  int id=regions.size();regions.push_back(std::move(item));
+  for(int y=r.bottom;y<=r.top;++y)for(int x=r.left;x<=r.right;++x)owner[y*atlas.w+x]=id;
+ }
+ const std::vector<int>&connectionsFor(int id)const{
+  const auto&item=regions[id];if(item.connectionsReady)return item.connections;
+  // 图只连接本次搜索实际访问的区域，避免先替整块弹场枚举所有连接。
+  auto neighbors=item.adjacent;
+  for(int j:item.adjacent)for(int k:regions[j].adjacent){neighbors.push_back(k);for(int n:regions[k].adjacent)neighbors.push_back(n);}
+  std::sort(neighbors.begin(),neighbors.end());neighbors.erase(std::unique(neighbors.begin(),neighbors.end()),neighbors.end());
+  for(int n:neighbors){if(n==id)continue;const auto&a=item.rect;const auto&b=regions[n].rect;
+   double dx=std::max({0,a.left-b.right,b.left-a.right}),dy=std::max({0,a.bottom-b.top,b.bottom-a.top});
+   if(std::hypot(dx,dy)<=playerMotion.fast*playerMotion.rate+1)item.connections.push_back(n);}
+  item.connectionsReady=true;return item.connections;
+ }
+ int reachableHorizon(int source,int time,int maximum)const{
+  if(source<0)return time;
+  std::vector<std::vector<int>> earliest(regions.size());
+  using Item=std::tuple<int,int,int>;std::priority_queue<Item,std::vector<Item>,std::greater<Item>> pending;
+  for(size_t i=0;i<regions.size();++i)earliest[i].assign(regions[i].windows.size(),122);
+  for(int w=0;w<int(regions[source].windows.size());++w){auto span=regions[source].windows[w];if(span.first<=time&&time<span.second){earliest[source][w]=time;pending.push({time,source,w});}}
+  int end=time;
+  while(!pending.empty()){auto [t,id,wi]=pending.top();pending.pop();if(t!=earliest[id][wi])continue;auto from=regions[id].windows[wi];end=std::max(end,from.second-1);if(end>=maximum)return maximum;
+   for(int next:connectionsFor(id))for(int w=0;w<int(regions[next].windows.size());++w){auto to=regions[next].windows[w];int arrive=std::max(t+1,to.first);
+    // 这里只给可达时间的上界；乐观相邻转移仍无解时，不能强称后面120帧已安全。
+    if(arrive>from.second||arrive>=to.second||arrive>=earliest[next][w])continue;earliest[next][w]=arrive;pending.push({arrive,next,w});}
+  }return std::min(maximum,end);
+ }
+ Point projection(int id,Point p)const{
+  const auto&r=regions[id].rect;
+  // 投影到整片区域内侧，避免把数学边界当成能精确停到的目标点。
+  auto project=[](double v,double lo,double hi){if(v>=lo&&v<=hi)return v;double inset=std::min(1.,(hi-lo)*.5);return std::clamp(v,lo+inset,hi-inset);};
+  return {project(p.x,atlas.x0+r.left,atlas.x0+r.right),project(p.y,atlas.y0+r.bottom,atlas.y0+r.top)};
+ }
+ int at(Point p)const{int i=atlas.index(p);return i<0?-1:owner[i];}
 };
 
 struct HoldingStrip {
@@ -864,10 +1017,21 @@ struct ControlRooms {
  const SafetyRegions&atlas;std::unordered_map<uint64_t,Mask> masks;std::unordered_map<Mask,double,Hash> areas;
  explicit ControlRooms(const SafetyRegions&a):atlas(a){}
  const Mask&mask(int t,Point q){int at=atlas.index(q);uint64_t key=(uint64_t(t)<<32)|uint32_t(at);auto found=masks.find(key);if(found!=masks.end())return found->second;
-  q={atlas.x0+at%atlas.w,atlas.y0+at/atlas.w};
-  Mask result{};for(int y=0;y<side;++y)for(int x=0;x<side;++x){// 方向键在板边钳位；先前的板外位置不能随路径平移成新的障碍。
-   Point p{std::clamp(q.x+x-20,-184.,184.),std::clamp(q.y+y-20,-208.,playerMotion.top)};int i=atlas.index(p);
-   if(i>=0&&atlas.blocked(i,t,t+1)){int j=y*side+x;result[j/64]|=uint64_t(1)<<(j%64);}}
+  const auto&rows=atlas.rowOccupancy(t);int words=(atlas.w+63)/64,cx=at%atlas.w,cy=at/atlas.w,first=cx-roomCenter;
+  int boardLeft=int(std::round(-184-atlas.x0)),boardRight=int(std::round(184-atlas.x0));
+  int boardBottom=int(std::round(-208-atlas.y0)),boardTop=int(std::round(playerMotion.top-atlas.y0));
+  constexpr uint64_t rowMask=(uint64_t(1)<<side)-1;Mask result{};
+  for(int y=0;y<side;++y){int sy=cy+y-roomCenter;if(sy<0)sy=boardBottom;else if(sy>=atlas.h)sy=boardTop;
+   if(sy<0||sy>=atlas.h)continue;uint64_t row=0;int start=std::max(0,first),stop=std::min(atlas.w,first+side),count=stop-start;
+   if(count>0){int word=sy*words+start/64,shift=start%64;row=rows[word]>>shift;
+    if(shift+count>64)row|=rows[word+1]<<(64-shift);
+    row&=(uint64_t(1)<<count)-1;row<<=start-first;}
+   auto edge=[&](int x){return x>=0&&x<atlas.w&&(rows[sy*words+x/64]&(uint64_t(1)<<(x%64)));};
+   // 保留原版板边钳位后的重复边格；当前面积仍由bound剔除板外位置。
+   if(first<0&&edge(boardLeft))row|=(uint64_t(1)<<std::min(side,-first))-1;
+   if(first+side>atlas.w&&edge(boardRight))row|=rowMask&(~uint64_t(0)<<std::max(0,atlas.w-first));
+   int bit=y*side,word=bit/64,shift=bit%64;result[word]|=row<<shift;if(shift+side>64)result[word+1]|=row>>(64-shift);
+  }
   return masks.emplace(key,result).first->second;
  }
  // 只在当前区域位置施加实际边界，面积不计板外的重复钳位坐标。
@@ -950,10 +1114,11 @@ struct Driver {
   double header[]={double(tick),p.x,p.y,double(observed.size())};
   gzwrite(observedView,header,sizeof(header));gzwrite(observedView,observed.data(),unsigned(observed.size()*sizeof(Row)));
  }
- void dumpRegions(const Capture&c,Point p){
+ void dumpRegions(const Capture&c,Point p,const SafetyRegions*existing=nullptr){
   const char*name=std::getenv("BOSSRUSH_REFUGE_REGIONS");if(!name)return;
   if(!regionView){regionView=gzopen(name,"wb3");if(!regionView)throw std::runtime_error("不能写分级安全区");gzbuffer(regionView,1<<20);}
-  SafetyRegions atlas(c,p);double header[]={double(tick),atlas.x0,atlas.y0,double(atlas.w),double(atlas.h)};
+  std::unique_ptr<SafetyRegions> owned;if(!existing)owned=std::make_unique<SafetyRegions>(c,p);
+  const auto&atlas=existing?*existing:*owned;double header[]={double(tick),atlas.x0,atlas.y0,double(atlas.w),double(atlas.h)};
   gzwrite(regionView,header,sizeof(header));
   for(int horizon:{15,60,120}){std::vector<uint32_t> runs;
    for(int i=0;i<atlas.w*atlas.h;){if(atlas.blocked(i,0,horizon)){++i;continue;}
@@ -964,72 +1129,9 @@ struct Driver {
  std::vector<std::array<double,10>> areaProofs;
  struct MaskProof{std::array<double,5> header;std::vector<uint32_t> runs;};std::vector<MaskProof> maskProofs;
  std::vector<Point> insideContinuation(const Capture&c,Point p,int reaction,bool global=false,bool horizontal=false)const{
+  // 后备也走同一张区域图，不再保留逐帧方向键树或另一套比较优先级。
   if(!global&&!cell.contains(p))return {};
-  struct Node {Point p;double distance,clearance,gap,timeCost;int parent;int direction=4,changes=0,holding=0;};
-  std::vector<std::vector<Node>> layers(1);layers[0].push_back({p,0,0,8,0,-1});
-  if(!commands.empty()){
-   const auto&last=commands.back();double dx=last.q.x-last.p.x,dy=last.q.y-last.p.y;
-   auto sign=[](double d){return d>1e-6?1:d< -1e-6?-1:0;};
-   layers[0][0].direction=(sign(dy)+1)*3+sign(dx)+1;
-  }
-  int end=c.count()-1;
-  auto order=[&](const Node&a,const Node&b){
-   // 持续横拉并不比数次短微移便宜。先比较实际路程，再比较改向与落脚。
-   if(std::abs(a.distance-b.distance)>1e-9)return a.distance<b.distance;
-   if(a.changes!=b.changes)return a.changes<b.changes;
-   bool ah=a.holding>=12,bh=b.holding>=12;if(ah!=bh)return ah;
-   bool ar=a.distance<=24,br=b.distance<=24;if(ar!=br)return ar;
-   if(std::abs(a.gap-b.gap)>1e-9)return a.gap>b.gap;
-   if(std::abs(a.distance-b.distance)>1e-9)return a.distance<b.distance;
-   double ag=c.frame(end).clearance(a.p,24),bg=c.frame(end).clearance(b.p,24);
-   if(std::abs(ag-bg)>1e-9)return ag>bg;
-   if(std::abs(a.timeCost-b.timeCost)>1e-9)return a.timeCost<b.timeCost;
-   return a.clearance<b.clearance;
-  };
-  for(int t=1;t<=end;++t){
-   std::vector<Node> next;std::unordered_map<int64_t,size_t> where;
-   for(int i=0;i<int(layers.back().size());++i){const auto&before=layers.back()[i];
-    for(int dy=-1;dy<=1;++dy)for(int dx=-1;dx<=1;++dx){
-     if(horizontal&&dy)continue;
-     if(t<=reaction&&(dx||dy))continue;
-     Point q=playerMotion.step(before.p,dx,dy);
-     // 网格化只压缩等价搜索状态，正式判定始终使用此条路径的浮点位置。
-     if(!(global?inside(q):cell.contains(q))||c.frame(t).guardedHit(q,margin)>=0)continue;
-     double cost=before.distance+length(before.p,q);
-     int direction=(dy+1)*3+dx+1,changes=before.changes+((dx||dy)&&direction!=before.direction);
-     int holding=(dx||dy)?0:std::min(12,before.holding+1);
-     double gap=(dx||dy)?c.frame(t).clearance(q,8):std::min(before.gap,c.frame(t).clearance(q,8));
-     double timeCost=before.timeCost+length(before.p,q)*(end+1-t);
-     double flow=before.clearance+localEntryFlow(q);
-     int64_t key=((int64_t(std::llround((q.x+184)*2))<<16)+int64_t(std::llround((q.y+208)*2)))*117+direction*13+holding;
-     auto found=where.find(key);if(found!=where.end()){
-      const auto&old=next[found->second];
-      if(old.changes<changes||(old.changes==changes&&
-        (old.distance<cost-1e-9||(std::abs(old.distance-cost)<=1e-9&&
-         (old.gap>gap+1e-9||(std::abs(old.gap-gap)<=1e-9&&
-          (old.timeCost<timeCost-1e-9||(std::abs(old.timeCost-timeCost)<=1e-9&&old.clearance<=flow))))))))continue;
-     }
-     Node n{q,cost,flow,gap,timeCost,i,direction,changes,holding};
-     if(found==where.end()){where[key]=next.size();next.push_back(n);}else next[found->second]=n;
-    }
-   }
-   if(next.empty())return {};
-   // 先减少新的运动/改向段，再比较位移；保持同一方向的持续跟随不重复计次。
-   // 整个既有预测窗口都要通过，不能仅把下一次近身来弹推到36帧之外。
-   std::stable_sort(next.begin(),next.end(),[](const Node&a,const Node&b){
-    if(std::abs(a.distance-b.distance)>1e-9)return a.distance<b.distance;
-    if(a.changes!=b.changes)return a.changes<b.changes;
-    if(std::abs(a.gap-b.gap)>1e-9)return a.gap>b.gap;
-    if(std::abs(a.timeCost-b.timeCost)>1e-9)return a.timeCost<b.timeCost;
-    return a.clearance<b.clearance;
-   });
-   if(next.size()>512)next.resize(512);
-   layers.push_back(std::move(next));
-  }
-  int i=0;for(int j=1;j<int(layers.back().size());++j)if(order(layers.back()[j],layers.back()[i]))i=j;
-  std::vector<Point> path(end);
-  for(int t=end;t>=1;--t){const auto&n=layers[t][i];path[t-1]=n.p;i=n.parent;}
-  return path;
+  auto plan=chooseRegion(c,p,reaction,nullptr,nullptr,horizontal);if(!plan.path.empty())plan.path.resize(plan.end-1,plan.path.back());return plan.path;
  }
  // 预测窗口内可持续停留的实际自由分量；保留弯曲、倾斜和带凹槽的形状。
  // 不用最大内接矩形的面积代替整片区域，也不把矩形外的同一通道丢掉。
@@ -1119,6 +1221,8 @@ struct Driver {
   }
  }goalRegion;
  struct RegionPlan {std::vector<Point> path;int begin=0,end=0,id=-1;double area=0,cost=1e99;RegionTarget region;double previousCost=1e99;};
+ mutable int minimumPlanHorizon=120,regionSearches=0;
+ double goalPlanCost=1e99;
  std::vector<std::array<double,11>> regionRefinements;
  double regionExposure(const SafetyRegions&atlas,const std::vector<Point>&path,Point before)const{
   // 沿计划中真正的移动/等待对齐15帧局部自由域；不假定途经坐标继续原地停留。
@@ -1158,27 +1262,29 @@ struct Driver {
   int H=std::min(120,c.count()-1);if(path.empty()||H<1)return {};
   path.resize(H,path.back());return path;
  }
- double timingWork(const Capture&c,Point p,const std::vector<Point>&path,int reaction)const{
-  // 比较同一条区域路径提前/延后执行的安全窗口；只使用当前已见弹的匀速预测。
-  // 已在执行的方向键不重新要求一次起步；反应期间的实际输入也不能改写。
+ double timingWork(const SafetyRegions&atlas,Point p,const std::vector<Point>&path,int reaction)const{
   int first=0;while(first<int(path.size())&&length(path[first],p)<.01)++first;
   if(first==int(path.size()))return 0;
   int previous=commands.empty()?4:commands.back().input;
   if(first==0&&(previous&240)==(playerMotion.keys(p,path.front())&240)&&(previous&240))return 0;
-  int early=0,late=0,H=int(path.size());
-  for(int sign:{-1,1})for(int delta=1;delta<=12;++delta){int shift=sign*delta;
-   if(first+shift<0)break;std::vector<Point> shifted;shifted.reserve(H);bool fixed=true;
-   for(int t=0;t<H;++t){int at=t-shift;Point q=at<0?p:path[std::min(at,H-1)];shifted.push_back(q);
-    if(t<reaction&&length(q,path[t])>.01)fixed=false;}
-   if(!fixed||!c.inputPath(p,shifted,0))break;
-   if(sign<0)early=delta;else late=delta;
-  }
+  int last=path.size();while(last>first+1&&length(path[last-1],path[last-2])<.01)--last;
+  std::vector<Point> movement(path.begin()+first,path.begin()+last);RegionCorridors passage(atlas,p,movement);
+  int source=atlas.index(p),target=atlas.index(path.back()),early=0,late=0,H=path.size();
+  auto admissible=[&](int departure){return departure>=reaction&&departure+int(movement.size())<=H&&
+    !atlas.blocked(source,1,departure+1)&&passage.valid(departure)&&
+    !atlas.blocked(target,departure+int(movement.size())+1,H+1);};
+  // 起步与到达后的等待使用同一份区域时间窗；不重放整条按键路线验弹体。
+  for(int delta=1;delta<=12&&admissible(first-delta);++delta)early=delta;
+  for(int delta=1;delta<=12&&admissible(first+delta);++delta)late=delta;
   return sq(3./(early+late+4));
  }
  RegionPlan measureRegionPlan(const Capture&c,const SafetyRegions&atlas,Point p,std::vector<Point> path,
-                              const SafetyRegions::Map*sharedMap=nullptr,double limit=1e99,int reaction=0)const{
-  RegionPlan result;path=horizonPath(c,std::move(path));if(path.empty()||!c.inputPath(p,path,0))return result;
-  int H=int(path.size()),begin=std::max(1,H-14);std::unique_ptr<SafetyRegions::Map> owned;
+                              const SafetyRegions::Map*sharedMap=nullptr,double limit=1e99,int reaction=0,double certifiedTiming=-1,int planningHorizon=-1)const{
+  RegionPlan result;if(path.empty())return result;
+  if(planningHorizon>=1)path.resize(planningHorizon,path.back());else path=horizonPath(c,std::move(path));if(path.empty())return result;
+  std::unique_ptr<RegionCorridors> certificate;
+  if(certifiedTiming<0){certificate=std::make_unique<RegionCorridors>(atlas,p,path);if(!certificate->valid())return result;}
+  int H=int(path.size()),begin=H;std::unique_ptr<SafetyRegions::Map> owned;
   if(!sharedMap)owned=std::make_unique<SafetyRegions::Map>(atlas.map(begin,H+1));
   const auto&m=sharedMap?*sharedMap:*owned;int i=atlas.index(path.back()),id=i<0?-1:m.labels[i];
   RegionCost cost;double regionArea=id<0?0:m.regions[id].size;
@@ -1195,102 +1301,120 @@ struct Driver {
    trafficWork+=.1*std::log1p(projectedFlow(c,speeds,frame,{atlas.x0+atlas.index(q)%atlas.w,atlas.y0+atlas.index(q)/atlas.w}))*(d/20+1./60);
   }
   cost.exposure=regionExposure(atlas,path,p);
-  cost.timingWork=timingWork(c,p,path,reaction);
+  cost.timingWork=timingWork(atlas,p,path,reaction);
 
   cost.outputWork=outputWork;cost.trafficWork=trafficWork;double total=cost.total();if(total>=limit)return result;
   while(path.size()>1&&length(path.back(),path[path.size()-2])<.01)path.pop_back();
   result={std::move(path),0,H+1,id,regionArea,total,{atlas.x0,atlas.y0,atlas.w,atlas.h,id,m.labels}};
   result.begin=int(result.path.size());return result;
  }
- RegionPlan chooseRegion(const Capture&c,Point p,int reaction,const std::vector<Point>*incumbent=nullptr,const SafetyRegions*shared=nullptr)const{
+ RegionPlan chooseRegion(const Capture&c,Point p,int reaction,const std::vector<Point>*incumbent=nullptr,const SafetyRegions*shared=nullptr,bool horizontal=false)const{
+  ++regionSearches;
   std::unique_ptr<SafetyRegions> owned;if(!shared)owned=std::make_unique<SafetyRegions>(c,p);
-  const SafetyRegions&atlas=shared?*shared:*owned;int H=std::min(120,c.count()-1);
-  if(H<1)return {};
-  int holdFrom=std::max(1,H-14);auto terminal=atlas.map(holdFrom,H+1);
-  RegionPlan best=incumbent?measureRegionPlan(c,atlas,p,*incumbent,&terminal,1e99,reaction):RegionPlan{};
-  double previousCost=best.cost;
-  // 所有区域方案在同一个120帧窗口内比较；短落区不能省略后续等待/离开。
-  // 粗网格仅估计未来代价；实际前缀按15帧路径对齐的连通面积累计，另验原版方向键与正式几何。
-  constexpr int stride=4;int gw=(atlas.w+stride-1)/stride,gh=(atlas.h+stride-1)/stride,G=gw*gh;
-  auto coarse=[&](Point q){int i=atlas.index(q);return i<0?-1:(i/atlas.w/stride)*gw+(i%atlas.w/stride);};
-  auto sample=[&](int gx,int gy,int dx,int dy){int x=std::min(atlas.w-1,gx*stride+dx),y=std::min(atlas.h-1,gy*stride+dy);return Point{atlas.x0+x,atlas.y0+y};};
-  std::vector<float> future((H+1)*G,1e12f),space((H+1)*G),stationary((H+1)*G);
-  for(int gy=0;gy<gh;++gy)for(int gx=0;gx<gw;++gx){double value=1e12;
-   for(int dy=0;dy<stride;++dy)for(int dx=0;dx<stride;++dx){Point q=sample(gx,gy,dx,dy);int i=atlas.index(q),id=terminal.labels[i];if(id<0)continue;
-    value=std::min(value,0.);}
-   future[H*G+gy*gw+gx]=float(value);
+  const auto&atlas=shared?*shared:*owned;int H=std::min(120,c.count()-1);if(H<1)return {};
+  Point futureStart=incumbent&&!incumbent->empty()&&reaction>0?(*incumbent)[std::min(reaction-1,int(incumbent->size())-1)]:p;
+  SafeIntervalRegions graph(atlas,atlas.index(futureStart),reaction);
+  if(reaction==0){int source=graph.at(p);bool available=false;
+   if(source>=0){for(auto window:graph.regions[source].windows)available=available||window.first==0;
+    // 新观测可能使当前单元的保守覆盖失效。当前执行状态只允许立刻离开，
+    // 不能因此把它当作可等待区域；首个执行位置仍须取得通道认证。
+    if(!available)graph.regions[source].windows.insert(graph.regions[source].windows.begin(),{0,1});}
   }
-  for(int t=1;t<=H;++t)for(int gy=0;gy<gh;++gy)for(int gx=0;gx<gw;++gx){double area=0,heldArea=0;
-   for(auto corner:std::array<std::pair<int,int>,5>{{{0,0},{3,0},{0,3},{3,3},{1,1}}})
-    {Point q=sample(gx,gy,corner.first,corner.second);area=std::max(area,atlas.roomNow(q,t,false));heldArea=std::max(heldArea,atlas.room15(q,t,false));}
-   space[t*G+gy*gw+gx]=float(spaceWeight*areaPenalty(area)/60);stationary[t*G+gy*gw+gx]=float(spaceWeight*areaPenalty(heldArea)/60);
-  }
-  std::vector<float> outputFuture=future,outputGrid(G,0);
-  if(!fireRays.empty()&&!fireTargets.empty())for(int gy=0;gy<gh;++gy)for(int gx=0;gx<gw;++gx){double loss=6;
-   for(auto corner:std::array<std::pair<int,int>,5>{{{0,0},{3,0},{0,3},{3,3},{1,1}}}){
-    double f=fireCoverage(sample(gx,gy,corner.first,corner.second));loss=std::min(loss,f<0?0:6*(1-std::clamp(f,0.,1.)));}
-   outputGrid[gy*gw+gx]=float(loss/60);
-  }
-  for(int t=H-1;t>=0;--t)for(int gy=0;gy<gh;++gy)for(int gx=0;gx<gw;++gx){float value=1e12f,outputValue=1e12f;
-   for(int dy=-1;dy<=1;++dy)for(int dx=-1;dx<=1;++dx){if(t+1>=holdFrom&&(dx||dy))continue;
-    int xx=gx+dx,yy=gy+dy;if(xx<0||xx>=gw||yy<0||yy>=gh)continue;int j=yy*gw+xx;
-    value=std::min(value,float(future[(t+1)*G+j]+(dx||dy?space[(t+1)*G+j]:stationary[(t+1)*G+j])+std::hypot(dx,dy)*stride/20));
-    outputValue=std::min(outputValue,float(outputFuture[(t+1)*G+j]+outputGrid[j]+(dx||dy?space[(t+1)*G+j]:stationary[(t+1)*G+j])+std::hypot(dx,dy)*stride/20));}
-   future[t*G+gy*gw+gx]=value;outputFuture[t*G+gy*gw+gx]=outputValue;
-  }
-  struct Node{Point p;double work=0,output=0;int direction=0,parent=-1;double rank=0;const ControlRooms::Mask*here=nullptr;};
-  ControlRooms rooms(atlas);
-  for(int searchMode=0;searchMode<3;++searchMode){
-  if(searchMode==2&&(fireRays.empty()||fireTargets.empty()))continue;
-  int beamLimit=searchMode==0?12:192;
-  std::vector<std::vector<Node>> layers(1);layers[0].push_back({p});
-  layers[0][0].direction=commands.empty()||!(commands.back().input&240)?4:commands.back().input;
-  std::unordered_map<int,double> outputField;std::unordered_map<uint64_t,double> trafficField;auto speeds=forecastSpeeds(c);
-  auto flowLoss=[&](int t,Point q,int i){uint64_t key=(uint64_t(t)<<32)|uint32_t(i);auto at=trafficField.find(key);if(at==trafficField.end())at=trafficField.emplace(key,.1*std::log1p(projectedFlow(c,speeds,t,{atlas.x0+i%atlas.w,atlas.y0+i/atlas.w}))).first;return at->second;};
-  auto outputLoss=[&](Point q,int i){if(fireRays.empty()||fireTargets.empty())return 0.;auto at=outputField.find(i);
-   if(at==outputField.end()){double f=fireCoverage(q);at=outputField.emplace(i,f<0?0:6*(1-std::clamp(f,0.,1.))).first;}
-   return at->second/60;
-  };
-  for(int t=1;t<=H;++t){std::vector<Node> next;std::unordered_map<int64_t,size_t> where;
-   for(int at=0;at<int(layers.back().size());++at){const auto&old=layers.back()[at];
-    std::array<Point,18> generated;int generatedCount=0;
-    for(bool focus:{true,false})for(int dy=-1;dy<=1;++dy)for(int dx=-1;dx<=1;++dx){
-     if(!focus&&!dx&&!dy)continue;Point q=playerMotion.step(old.p,dx,dy,focus);bool duplicate=false;
-     for(int j=0;j<generatedCount;++j)if(sq(q.x-generated[j].x)+sq(q.y-generated[j].y)<1e-10){duplicate=true;break;}
-     if(duplicate)continue;generated[generatedCount]=q;
-     int dir=(focus?4:0)|(dx<0?64:dx>0?128:0)|(dy<0?32:dy>0?16:0);++generatedCount;
-     bool moving=length(old.p,q)>.01;if(!moving)dir=4;
-     if(t>=holdFrom&&moving)continue;
-     if(t<=reaction){Point fixed=incumbent&&!incumbent->empty()?(*incumbent)[std::min(t-1,int(incumbent->size())-1)]:p;
-      if(length(q,fixed)>1e-5)continue;}
-     int i=atlas.index(q);if(i<0)continue;
-     if(t>=holdFrom&&terminal.labels[i]<0)continue;
-     if(t>=c.immune&&c.frame(t).guardedHit(q,margin,INT32_MAX,nullptr,true,&old.p)>=0)continue;
-     Node n{q,old.work,old.output,dir,at};double distance=length(old.p,q);
-     n.work+=distance/20+.25*__builtin_popcount(unsigned(dir&240))/60+.5*(__builtin_popcount(unsigned(dir&~old.direction&240))+int(bool((dir^old.direction)&4)));
-     if(n.work>=best.cost)continue; // 其余所有项非负，只剪去已不可能改进的路径。
-     n.here=&rooms.mask(t,q);ControlRooms::Mask combined=*n.here;
-     int parent=at;for(int k=t-1;k>=std::max(1,t-14);--k){ControlRooms::combine(combined,*layers[k][parent].here);parent=layers[k][parent].parent;}
-     rooms.bound(combined,q);n.work+=spaceWeight*areaPenalty(rooms.area(combined))/60+flowLoss(t,q,i)*(distance/20+1./60);
-     if(n.work>=best.cost)continue;
-     n.output+=outputLoss(q,i);int cell=coarse(q);n.rank=n.work+n.output+(cell<0?1e12:(searchMode==2?outputFuture:future)[t*G+cell]);
-     int64_t key=(((int64_t(std::llround((q.x+184)*2))<<20)+int64_t(std::llround((q.y+208)*2)))<<8)+dir;
-     auto found=where.find(key);if(found!=where.end()&&next[found->second].rank<=n.rank+1e-9)continue;
-     if(found==where.end()){where[key]=next.size();next.push_back(n);}else next[found->second]=n;
+  int reachable=graph.reachableHorizon(graph.at(futureStart),reaction,H);H=std::min(H,reachable);minimumPlanHorizon=std::min(minimumPlanHorizon,H);if(H<=reaction)return {};
+  auto terminal=atlas.map(H,H+1);
+  RegionPlan best=measureRegionPlan(c,atlas,p,incumbent?*incumbent:std::vector<Point>{p},&terminal,1e99,reaction,-1,H);
+  double previousCost=best.cost;if(best.cost<1e-9){best.previousCost=previousCost;return best;}
+  auto speeds=forecastSpeeds(c);ControlRooms rooms(atlas);using RoomHistory=std::vector<const ControlRooms::Mask*>;
+  struct Node {int region,window,time,parent;Point p;double work,timing;int direction,mode;std::vector<Point> edge;RoomHistory history;};
+  std::vector<Node> nodes;std::vector<std::vector<double>> costs(graph.regions.size());
+  for(size_t i=0;i<costs.size();++i)costs[i].assign(graph.regions[i].windows.size()*2,1e99);
+  using Item=std::pair<double,int>;std::priority_queue<Item,std::vector<Item>,std::greater<Item>> pending;
+  std::unordered_map<uint64_t,double> flowField;std::map<std::pair<double,double>,double> outputField;
+  std::unordered_map<int,std::vector<double>> waitingSums;
+  auto output=[&](Point q){auto i=std::make_pair(q.x,q.y);auto at=outputField.find(i);if(at!=outputField.end())return at->second;
+   double f=fireRays.empty()||fireTargets.empty()?-1:fireCoverage(q);
+   return outputField[i]=f<0?0:6*(1-std::clamp(f,0.,1.))/60;};
+  auto flow=[&](int t,Point q){int i=atlas.index(q);uint64_t key=(uint64_t(t)<<32)|uint32_t(i);auto at=flowField.find(key);
+   if(at==flowField.end())at=flowField.emplace(key,.1*std::log1p(projectedFlow(c,speeds,t,{atlas.x0+i%atlas.w,atlas.y0+i/atlas.w}))).first;return at->second;};
+  auto exposure=[&](int t,Point q,RoomHistory&history){auto here=&rooms.mask(t,q);ControlRooms::Mask combined=*here;
+   for(auto old:history)ControlRooms::combine(combined,*old);rooms.bound(combined,q);
+   history.push_back(here);if(history.size()>14)history.erase(history.begin());return spaceWeight*areaPenalty(rooms.area(combined))/60;};
+  auto localWork=[&](Point from,const std::vector<Point>&path,int time,int&previous,RoomHistory&history){
+   RegionCost cost;for(int k=0;k<int(path.size());++k){Point q=path[k];double d=length(from,q);int key=d>.01?playerMotion.keys(from,q):4;
+    cost.distance+=d;cost.directionKeyFrames+=__builtin_popcount(unsigned(key&240));
+    cost.operations+=__builtin_popcount(unsigned(key&~previous&240))+int(bool((key^previous)&4));previous=key;
+    int t=time+k+1;cost.exposure+=exposure(t,q,history)/spaceWeight;cost.outputWork+=output(q);
+    cost.trafficWork+=flow(t,q)*(d/20+1./60);from=q;
+   }return cost.total();};
+  auto holdingWork=[&](Point q,int begin,int end,int&previous,RoomHistory&history){if(begin==end)return 0.;
+   int initialEnd=std::min(end,begin+14);std::vector<Point> prefix(initialEnd-begin,q);
+   double work=localWork(q,prefix,begin,previous,history);if(initialEnd==end)return work;
+   int i=atlas.index(q);auto at=waitingSums.find(i);
+   if(at==waitingSums.end()){std::vector<double> sums(H+1);double loss=output(q);RoomHistory staticHistory;
+    for(int t=1;t<=H;++t){double areaCost=exposure(t,q,staticHistory);
+     sums[t]=atlas.blocked(i,std::max(1,t-14),t+1)?0:sums[t-1]+areaCost+loss+flow(t,q)/60;}
+    at=waitingSums.emplace(i,std::move(sums)).first;}
+   work+=at->second[end]-at->second[initialEnd];history.clear();
+   for(int t=std::max(1,end-13);t<=end;++t)history.push_back(&rooms.mask(t,q));return work;};
+  std::vector<Point> fixed;Point start=p;
+  for(int t=0;t<reaction;++t){start=incumbent&&!incumbent->empty()?(*incumbent)[std::min(t,int(incumbent->size())-1)]:p;fixed.push_back(start);}
+  if(!fixed.empty()&&!RegionCorridors(atlas,p,fixed).valid())return best;
+  int source=graph.at(start);if(source<0)return best;int sw=-1;
+  for(int j=0;j<int(graph.regions[source].windows.size());++j){auto w=graph.regions[source].windows[j];if(w.first<=reaction&&reaction<w.second){sw=j;break;}}
+  if(sw<0)return best;int direction=commands.empty()?4:commands.back().input;RoomHistory initialHistory;double initial=localWork(p,fixed,0,direction,initialHistory);
+  nodes.push_back({source,sw,reaction,-1,start,initial,0,direction,0,std::move(fixed),std::move(initialHistory)});costs[source][sw*2]=initial;pending.push({initial,0});
+  auto materialize=[&](int id){std::vector<int> chain;for(int j=id;j>=0;j=nodes[j].parent)chain.push_back(j);
+   std::vector<Point> path;for(auto j=chain.rbegin();j!=chain.rend();++j)path.insert(path.end(),nodes[*j].edge.begin(),nodes[*j].edge.end());return path;};
+  while(!pending.empty()){
+   auto [priority,id]=pending.top();pending.pop();const Node old=nodes[id];
+   if(priority>costs[old.region][old.window*2+old.mode]+1e-8||old.work>=best.cost)continue;
+   const auto&sourceWindow=graph.regions[old.region].windows[old.window];
+   int at=atlas.index(old.p);
+   if(old.time<=H&&!atlas.blocked(at,old.time+1,H+1)){
+    int key=old.direction;auto history=old.history;double base=old.work-3*old.timing+holdingWork(old.p,old.time,H,key,history);
+    if(base<best.cost){auto path=materialize(id);path.resize(H,old.p);double total=base+3*timingWork(atlas,p,path,reaction);
+     // 区域图已经累计同一份路径面积与输入费用，完整方案复用累计值和通道证书。
+     // 不再重算面积或逐帧验弹体。
+     if(total<best.cost){int terminalId=terminal.labels[at];double area=terminalId<0?0:terminal.regions[terminalId].size;
+      while(path.size()>1&&length(path.back(),path[path.size()-2])<.01)path.pop_back();
+      best={std::move(path),0,H+1,terminalId,area,total,{atlas.x0,atlas.y0,atlas.w,atlas.h,terminalId,terminal.labels}};best.begin=best.path.size();}
+    }
+
+   }
+   for(int next:graph.connectionsFor(old.region)){const auto&target=graph.regions[next];if(target.windows.empty())continue;
+    if(horizontal){const auto&r=target.rect;if(p.y<atlas.y0+r.bottom||p.y>atlas.y0+r.top)continue;}
+    for(bool fast:{false,true}){Point projected=graph.projection(next,old.p);std::vector<Point> movement;Point cursor=old.p;
+     // 确定区域连接后才转换方向键；整段保持一种速度，进入区域就结束连接。
+     // 不在每个分块边界松开/按回低速，也不搜索未来方向键序列。
+     for(int k=old.time;k<H&&graph.at(cursor)!=next;++k){Point q=cursor;double nearest=length(cursor,projected);
+      for(int dy=-1;dy<=1;++dy)for(int dx=-1;dx<=1;++dx){if(horizontal&&dy)continue;if(!dx&&!dy)continue;
+       Point test=playerMotion.step(cursor,dx,dy,!fast);double d=length(test,projected);
+       if(d<nearest-1e-7){q=test;nearest=d;}}
+      if(length(q,cursor)<1e-7)break;movement.push_back(q);cursor=q;
+     }
+     if(movement.empty()||graph.at(movement.back())!=next)continue;int duration=movement.size();
+     RegionCorridors corridor(atlas,old.p,movement);
+     for(int wi=0;wi<int(target.windows.size());++wi){auto w=target.windows[wi];int earliest=std::max(old.time,w.first-duration),latest=std::min({sourceWindow.second-1,w.second-duration-1,H-duration});
+      if(earliest>latest)continue;
+      for(auto window:corridor.windows(earliest,latest)){
+       // 仅比较通道开放区间的首、中、末时机；不枚举每一帧的方向键分支。
+       std::array<int,3> departures{{window.second-1,std::max(window.first,window.second-13),window.first}};
+       for(int depart:departures){int arrive=depart+duration;double timing=old.timing;
+        double distance=0;Point before=old.p;for(auto q:movement){distance+=length(before,q);before=q;}
+        if(old.work+distance/20>=std::min(best.cost,costs[next][wi*2+int(fast)])-1e-8)continue;
+        int key=old.direction;auto history=old.history;double work=old.work+holdingWork(old.p,old.time,depart,key,history);
+        work+=localWork(old.p,movement,depart,key,history);
+        if(old.time==reaction&&length(start,p)<.01&&!(old.direction&240)){
+         int early=std::min(12,depart-window.first),late=std::min(12,window.second-depart-1);
+         timing=sq(3./(early+late+4));work+=3*timing;}
+        if(work>=std::min(best.cost,costs[next][wi*2+int(fast)])-1e-8)continue;
+        std::vector<Point> edge(depart-old.time,old.p);edge.insert(edge.end(),movement.begin(),movement.end());
+        costs[next][wi*2+int(fast)]=work;nodes.push_back({next,wi,arrive,id,movement.back(),work,timing,key,int(fast),std::move(edge),std::move(history)});pending.push({work,int(nodes.size())-1});
+       }
+      }
+     }
     }
    }
-   if(next.empty())break;
-   std::stable_sort(next.begin(),next.end(),[](const Node&a,const Node&b){return a.rank<b.rank;});
-   if(next.size()>size_t(beamLimit))next.resize(beamLimit);layers.push_back(std::move(next));
-  }
-  if(layers.size()!=size_t(H+1))continue;
-  for(int at=0;at<int(layers.back().size());++at){const auto&n=layers.back()[at];int i=atlas.index(n.p),id=i<0?-1:terminal.labels[i];if(id<0)continue;
-   double lower=n.work;
-   if(lower>=best.cost)continue;
-   std::vector<Point> path(H);int parent=at;for(int t=H;t>0;--t){path[t-1]=layers[t][parent].p;parent=layers[t][parent].parent;}
-   auto candidate=measureRegionPlan(c,atlas,p,std::move(path),&terminal,best.cost,reaction);
-   if(!candidate.path.empty()&&candidate.cost<best.cost)best=std::move(candidate);
-  }
   }
   best.previousCost=previousCost;return best;
  }
@@ -1781,6 +1905,9 @@ struct Driver {
      }else setupAbandoned=true;
     }
    }else if(!wantSetup&&length(p,setupGoal)<=.01)setupComplete=true;
+   // 同一份新观测只建一次安全区。旧路线只更新其区域/通道时间窗。
+   std::unique_ptr<SafetyRegions> decisionAtlas;
+   auto regions=[&]() -> const SafetyRegions& {if(!decisionAtlas)decisionAtlas=std::make_unique<SafetyRegions>(forecast,p);return *decisionAtlas;};
    bool resumingGoal=false;
    if(!setupMoving&&continuingGoal&&goalKind==1&&goalEvent>=0&&!events[goalEvent].executed&&tick<=events[goalEvent].depart){
     // a=0的预测随当前速度更新。尚未起步时，旧的接触时刻若已经顺延，
@@ -1796,25 +1923,13 @@ struct Driver {
      continuingGoal=false;goalNeedsRefresh=false;
      if(forecast.life(p,0,H)==H){cell=stationaryRegion(forecast,p,0,H);cellEpoch=tick;}
     }else{
-     bool safe=true;Point before=p;int invalidAt=-1,invalidHit=-1;
-     // 已选动作与到达后的12帧停留足够安全，就继续执行；不能因落点在
-     // 两秒末尾才有来弹，提前中断眼前仍安全的移动。
-     // 等待起步时，新出生弹可令原落点变成短命点；这时须提前重选并重算
-     // 出发时刻。已经在移动则只核对近程15帧，不为远期变化临时急停。
      bool waitingToStart=goalEvent>=0&&tick<events[goalEvent].depart;
      int validationEnd=std::min(H,int(goalTail.size())+(waitingToStart||goalNeedsRefresh?60:15));
-     for(int k=1;k<=validationEnd&&safe;++k){Point q=goalTail[std::min(k-1,int(goalTail.size())-1)];
-      int hit=k>=forecast.immune?forecast.frame(k).guardedHit(q,margin,INT32_MAX,nullptr,true,&before):-1;
-      if(!inside(q)||!playerMotion.legal(before,q)||(goalKind==6&&!cell.contains(q))||
-        hit>=0){safe=false;invalidAt=k;invalidHit=hit;}
-      before=q;
-     }
-     int wait=0,visible=tick;
+     std::vector<Point> remaining=goalTail;remaining.resize(validationEnd,goalTail.back());
+     RegionCorridors certificate(regions(),p,remaining);bool safe=certificate.valid();int invalidAt=-1;
+     if(!safe)invalidAt=certificate.firstInvalid(0,remaining.size());
+     int wait=safe?0:regionReaction(forecast,remaining),visible=tick+wait-12;
      if(!safe&&waitingToStart)goalNeedsRefresh=true;
-     if(!safe&&invalidHit>=0){const auto&s=forecast.frame(invalidAt).shapes[invalidHit];
-      visible=visibleSince(s);
-      wait=std::clamp(visible+12-tick,0,12);
-     }
      // 对新出现的威胁，反应期间沿原定路线走，不能瞬间停车来偷掉反应时间。
      if(!safe&&wait>0&&invalidAt>wait){
       int n=std::min({3,wait,int(goalTail.size())});
@@ -1822,15 +1937,23 @@ struct Driver {
       queueKind=goalKind;queueEvent=goalEvent;queuedFollow=false;resumingGoal=true;
       if(goalKind==6||goalKind==7)recordAreaProof(wait,goalKind==6,invalidAt-1);
      }
-     if(safe&&goalKind==1&&!goalTail.empty()){
-      SafetyRegions atlas(forecast,p);int reaction=regionReaction(forecast,goalTail);
-      auto refined=chooseRegion(forecast,p,reaction,&goalTail,&atlas);
+     if(safe&&(goalKind==1||goalKind==2)&&!goalTail.empty()){
+      const auto&atlas=regions();int reaction=regionReaction(forecast,goalTail);
+      // 更新通道证书不等于重做优化。总代价未变坏且等待也不更便宜时，
+      // 继续已选区域路线；新威胁使费用增加或当前宽区可等时才重新搜索。
+      auto current=measureRegionPlan(forecast,atlas,p,goalTail,nullptr,1e99,reaction);
+      auto holding=measureRegionPlan(forecast,atlas,p,{p},nullptr,1e99,reaction);
+      bool changedCost=current.cost>=1e98||current.cost>goalPlanCost+1e-6||holding.cost<current.cost-1e-7;
+      auto refined=changedCost?chooseRegion(forecast,p,reaction,&goalTail,&atlas):RegionPlan{};
+      goalPlanCost=current.cost;
+
       if(!refined.path.empty()&&refined.cost<refined.previousCost-1e-7){
+       goalPlanCost=refined.cost;
        bool changed=refined.path.size()!=goalTail.size();
        for(size_t k=0;!changed&&k<goalTail.size();++k)changed=length(refined.path[k],goalTail[k])>1e-5;
        if(changed){Point oldGoal=goalTail.back(),newGoal=refined.path.back();
         regionRefinements.push_back({double(tick),double(reaction),refined.previousCost,refined.cost,
-          regionExposure(atlas,goalTail),regionExposure(atlas,refined.path),oldGoal.x,oldGoal.y,newGoal.x,newGoal.y,refined.area});
+          regionExposure(atlas,horizonPath(forecast,goalTail)),regionExposure(atlas,horizonPath(forecast,refined.path)),oldGoal.x,oldGoal.y,newGoal.x,newGoal.y,refined.area});
         goalTail=std::move(refined.path);goalRegion=std::move(refined.region);
         if(goalEvent>=0){auto&e=events[goalEvent];e.q=goalTail.back();e.arrive=tick+int(goalTail.size());e.life=refined.end-int(goalTail.size());e.recordedPath.clear();
          if(e.executed){for(int at=e.depart+1;at<=tick;++at)e.recordedPath.push_back({trajectory[at][1],trajectory[at][2]});
@@ -1854,6 +1977,7 @@ struct Driver {
      }else if(safe){int n=std::min(3,int(goalTail.size()));queue.assign(goalTail.begin(),goalTail.begin()+n);
       goalTail.erase(goalTail.begin(),goalTail.begin()+n);queueKind=goalKind;queueEvent=goalEvent;
       queuedFollow=false;resumingGoal=true;
+      if(goalKind==2)followingFrames+=n;
       if(goalKind==6||goalKind==7)recordAreaProof(0,goalKind==6,validationEnd);
      }else if(!resumingGoal){
       if(wait>0){++late;lateDiagnostics.push_back({tick,3,invalidAt,wait,-1,-1,visible});}
@@ -1883,7 +2007,12 @@ struct Driver {
      if(q.y<low||q.y>high||f.guardedHit(q,margin)>=0){ok=false;break;}
      path.push_back(q);lo=low;hi=high;
     }
-    if(ok){int n=laneActive?12:24;queue.assign(path.begin(),path.begin()+n);followingFrames+=n-wait;laneFollowing=true;}
+    if(ok){int reaction=regionReaction(forecast,path);auto selected=chooseRegion(forecast,p,reaction,&path,&regions());
+     if(!selected.path.empty()){path=selected.path;path.resize(selected.end-1,path.back());int n=std::min(3,int(path.size()));
+      queue.assign(path.begin(),path.begin()+n);followingFrames+=n;laneFollowing=true;
+      goalTail.assign(path.begin()+n,path.end());continuingGoal=!goalTail.empty();goalKind=2;goalEvent=-1;goalNeedsRefresh=false;goalPlanCost=selected.cost;
+     }
+    }
    }
    laneActive=laneFollowing;
    if(laneCandidate&&!laneFollowing){
@@ -1897,11 +2026,11 @@ struct Driver {
      if(contact>react)identityDiagnostics.push_back({tick,4,s.id,0,contact,react,visibleSince(s)});
     }
     for(auto&rows:forecast.barriers)rows.erase(std::remove_if(rows.begin(),rows.end(),[](const Row&r){return r.v[1]<0;}),rows.end());
-    forecast.cache.clear();
+    forecast.cache.clear();decisionAtlas.reset();
    }
    RegionPlan idlePlan;bool idleRegionMove=false;
    if(!laneFollowing){
-    std::vector<Point> holding{p};SafetyRegions atlas(forecast,p);
+    std::vector<Point> holding{p};const auto&atlas=regions();
     auto incumbent=measureRegionPlan(forecast,atlas,p,holding);
     // 只有数学下界已证明任何非零输入都更贵，才省去区域搜索。
     // 等待同样计入区域面积、输出和停留代价，没有“不碰撞即直接等”的旁路。
@@ -1912,7 +2041,7 @@ struct Driver {
      moveLower=std::min(moveLower,d/20+.25*__builtin_popcount(unsigned(dir&240))/60+.5*(__builtin_popcount(unsigned(dir&~oldDirection&240))+int(bool((dir^oldDirection)&4))));}
     if(incumbent.cost>moveLower+1e-7){
      if(initialForecast==61){forecast.starts.pop_back();appendForecast(61,H+1);forecast.starts.push_back(forecast.rows.size());initialForecast=H+1;}
-     SafetyRegions full(forecast,p);int reaction=regionReaction(forecast,holding);
+     const auto&full=regions();int reaction=regionReaction(forecast,holding);
      idlePlan=chooseRegion(forecast,p,reaction,&holding,&full);
      idleRegionMove=idlePlan.cost<idlePlan.previousCost-1e-7&&std::any_of(idlePlan.path.begin(),idlePlan.path.end(),[&](Point q){return length(q,p)>.01;});
     }
@@ -1965,11 +2094,16 @@ struct Driver {
        double along=vx*tx+vy*ty;vx-=along*tx;vy-=along*ty;
        double speed=std::hypot(vx,vy);Point end{p.x+vx*(H-1),p.y+vy*(H-1)};
        if(speed>1e-6&&speed<=playerMotion.slow*playerMotion.rate&&inside(end)){
-        Point q=p;std::vector<Point> path;
-        for(int k=1;k<H;++k){q=playerMotion.toward(q,{p.x+boundaryRemainder.x+vx*k,p.y+boundaryRemainder.y+vy*k});path.push_back(q);}
-        if(forecast.inputPath(p,path,0,false)){
-         queue.assign(path.begin(),path.begin()+12);following=true;followingFrames+=12;
-         boundaryRemainder={p.x+boundaryRemainder.x+vx*12-path[11].x,p.y+boundaryRemainder.y+vy*12-path[11].y};
+        Point q=p;std::vector<Point> path;int reaction=regionReaction(forecast,{p});
+        for(int k=1;k<H;++k){if(k>reaction)q=playerMotion.toward(q,{p.x+boundaryRemainder.x+vx*k,p.y+boundaryRemainder.y+vy*k});path.push_back(q);}
+        auto proposed=measureRegionPlan(forecast,regions(),p,path,nullptr,1e99,reaction);
+        // 跟随只提供另一条区域路线，不能跳过综合代价覆盖更便宜的宽区方案。
+        bool useSelected=!idlePlan.path.empty()&&idlePlan.cost<proposed.cost;
+        const auto&selected=useSelected?idlePlan:proposed;
+        if(!selected.path.empty()){path=selected.path;path.resize(selected.end-1,path.back());int n=std::min(3,int(path.size()));
+         queue.assign(path.begin(),path.begin()+n);following=true;followingFrames+=n;
+         goalTail.assign(path.begin()+n,path.end());continuingGoal=!goalTail.empty();goalKind=2;goalEvent=-1;goalNeedsRefresh=false;goalPlanCost=selected.cost;
+         boundaryRemainder=useSelected?Point{0,0}:Point{p.x+boundaryRemainder.x+vx*n-path[n-1].x,p.y+boundaryRemainder.y+vy*n-path[n-1].y};
         }
        }
       }
@@ -2050,8 +2184,9 @@ struct Driver {
     }
     Point best=p;int bestMove=0,bestStay=-1,bestDeparture=reaction;
     std::vector<Point> bestPath;
-    auto selectedRegion=idleRegionMove?std::move(idlePlan):chooseRegion(forecast,p,reaction);
+    auto selectedRegion=idleRegionMove?std::move(idlePlan):chooseRegion(forecast,p,reaction,nullptr,&regions());
     if(!selectedRegion.path.empty()){
+     goalPlanCost=selectedRegion.cost;
      goalRegion=std::move(selectedRegion.region);
      int waiting=0;while(waiting<int(selectedRegion.path.size())&&length(selectedRegion.path[waiting],p)<.01)++waiting;
      if(waiting<int(selectedRegion.path.size())){
@@ -2061,12 +2196,12 @@ struct Driver {
      }
     }
     bool sameArea=cell.contains(p);
-    if(sameArea&&bestStay<15)planContinuation(false);
+    if(sameArea&&bestStay<0)planContinuation(false);
     bool earlierContinuation=!queue.empty();
     // 固定站位找不到长寿命，不代表必须离开当前高度：先检验随时间移动的横向通道。
     // 只执行3帧后重新观察，不能把未来两秒的整条路线盲目提交。
     bool horizontalFallback=false;
-    if(!earlierContinuation&&bestStay<15)planContinuation(true);
+    if(!earlierContinuation&&bestStay<0)planContinuation(true);
     if(earlierContinuation||horizontalFallback||!queue.empty()){}
     else if(bestStay<0){queue.assign(1,p);markLate(2);}
     else if(!idleRegionMove&&bestStay<60&&life>reaction+bestMove+3){
@@ -2127,7 +2262,7 @@ struct Driver {
    }
   }
   }
-   if(std::getenv("BOSSRUSH_REFUGE_REGIONS"))dumpRegions(forecast,p);
+   if(std::getenv("BOSSRUSH_REFUGE_REGIONS"))dumpRegions(forecast,p,&regions());
    }
   if(justClosed&&snapshots.size()<8)snapshots.push_back({tick,p,observed});
   Point next=queue.front();queue.erase(queue.begin());distance+=length(p,next);position=next;
@@ -2216,7 +2351,7 @@ void refuge_finish(const char* prefix){
  for(int y=0;y<Driver::FLOW_H;++y)for(int x=0;x<Driver::FLOW_W;++x)flow<<-184+8*x<<'\t'<<-208+8*y<<'\t'<<d.entryFlow[y*Driver::FLOW_W+x]<<'\n';
  gzFile snapshots=gzopen((std::string(prefix)+".snapshots.f64.gz").c_str(),"wb3");
  for(const auto&s:d.snapshots){double header[]={double(s.tick),s.p.x,s.p.y,double(s.rows.size())};gzwrite(snapshots,header,sizeof(header));gzwrite(snapshots,s.rows.data(),unsigned(s.rows.size()*sizeof(Row)));}gzclose(snapshots);
- std::ofstream meta(std::string(prefix)+".refuge.json");meta<<"{\"workload_schema\":1,\"frames\":"<<d.tick<<",\"events\":"<<d.events.size()<<",\"collision_frames\":"<<d.collisions<<",\"illegal_motion_frames\":"<<d.illegalMotionFrames<<",\"imminent_replans\":"<<d.imminentReplans<<",\"margin_violation_frames\":"<<d.marginCollisions<<",\"late_notices\":"<<d.late<<",\"decisions\":"<<d.decisions<<",\"following_frames\":"<<d.followingFrames<<",\"distance\":"<<d.distance<<",\"position_margin\":"<<d.margin<<",\"direction_error_degrees\":"<<refuge::directionErrorDegrees<<",\"region_space_weight\":"<<refuge::Driver::spaceWeight<<",\"region_area_power\":"<<refuge::Driver::areaPower<<",\"region_area_penalty\":\""<<refuge::Driver::areaPenaltyFormula<<"\",\"region_area_measure\":\""<<refuge::Driver::areaMeasure<<"\",\"first_reflection_prediction\":"<<d.firstReflectionPrediction<<",\"setup_goal\":["<<d.setupGoal.x<<','<<d.setupGoal.y<<"],\"setup_frames\":"<<d.setupFrames<<",\"setup_complete\":"<<d.setupComplete<<",\"setup_abandoned\":"<<d.setupAbandoned<<",\"horizontal_fallback_frames\":"<<d.horizontalFallbackFrames<<",\"horizontal_fallback_moving_frames\":"<<d.horizontalFallbackMovingFrames<<",\"target_policy\":\""<<(d.preferReserve?"reserve":"nearest")<<"\"}";
+ std::ofstream meta(std::string(prefix)+".refuge.json");meta<<"{\"workload_schema\":1,\"frames\":"<<d.tick<<",\"events\":"<<d.events.size()<<",\"collision_frames\":"<<d.collisions<<",\"illegal_motion_frames\":"<<d.illegalMotionFrames<<",\"imminent_replans\":"<<d.imminentReplans<<",\"margin_violation_frames\":"<<d.marginCollisions<<",\"late_notices\":"<<d.late<<",\"decisions\":"<<d.decisions<<",\"following_frames\":"<<d.followingFrames<<",\"distance\":"<<d.distance<<",\"position_margin\":"<<d.margin<<",\"direction_error_degrees\":"<<refuge::directionErrorDegrees<<",\"route_planner\":\"safe_interval_regions_v1\",\"minimum_certified_horizon\":"<<d.minimumPlanHorizon<<",\"region_searches\":"<<d.regionSearches<<",\"region_raster_cell_margin\":0.5,\"region_space_weight\":"<<refuge::Driver::spaceWeight<<",\"region_area_power\":"<<refuge::Driver::areaPower<<",\"region_area_penalty\":\""<<refuge::Driver::areaPenaltyFormula<<"\",\"region_area_measure\":\""<<refuge::Driver::areaMeasure<<"\",\"first_reflection_prediction\":"<<d.firstReflectionPrediction<<",\"setup_goal\":["<<d.setupGoal.x<<','<<d.setupGoal.y<<"],\"setup_frames\":"<<d.setupFrames<<",\"setup_complete\":"<<d.setupComplete<<",\"setup_abandoned\":"<<d.setupAbandoned<<",\"horizontal_fallback_frames\":"<<d.horizontalFallbackFrames<<",\"horizontal_fallback_moving_frames\":"<<d.horizontalFallbackMovingFrames<<",\"target_policy\":\""<<(d.preferReserve?"reserve":"nearest")<<"\"}";
 }
 int refuge_hit(const float* row,double x,double y){refuge::Row r;std::copy(row,row+20,r.v);return refuge::Shape(r).hit(x,y);}
 int refuge_hit64(const double* row,double x,double y){return refuge::Shape(*reinterpret_cast<const refuge::Row*>(row)).hit(x,y);}

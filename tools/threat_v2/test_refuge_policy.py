@@ -341,6 +341,26 @@ class PolicyTests(unittest.TestCase):
         self.assertGreaterEqual(int(result['events_rows'][0]['depart']),62)
         self.assertTrue(np.all(route[:62]==[0,-176]))
 
+    def test_newly_visible_boundary_uses_reaction_and_weighted_escape(self):
+        # 有限弹墙向板底逼近：跟随不能绕过反应等待，也不能强制骑到墙与板底的细缝。
+        def field(t):
+            return [[0,1,0,2,0,-168-.25*t,30,2,0,1,0,1,0,0,0,-.25,1,4,0,0]]
+        result,route=self.simulate(field,frames=140)
+        np.testing.assert_array_equal(route[:12],np.tile([0,-176],(12,1)))
+        self.assertEqual(result['late_notices'],0)
+        self.assertEqual(result['margin_violation_frames'],0)
+        self.assertGreater(abs(route[-1,0]),32)
+
+    def test_invalidated_source_cell_can_depart_into_a_certified_region(self):
+        # 已见静止弹开始有判定，当前位置仍无实际容错接触，但单元覆盖余量已失效。
+        # 不能因入口没有等待窗口而原地卡死；新执行位置必须进入认证自由区。
+        def field(t):
+            return [[0,1,0,2,4.46,-173.86,3,3,0,1,0,int(t>=31),0,-1,0,0,1,0,4.46,-173.86]]
+        result,route=self.simulate(field,frames=70)
+        self.assertEqual(result['late_notices'],0)
+        self.assertEqual(result['margin_violation_frames'],0)
+        self.assertLess(route[-1,0],-1)
+
     def test_boundary_tangential_speed_is_not_pressure(self):
         results = []
         for speed in [.5, 1, 10]:
@@ -351,7 +371,8 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(results, [0,0,0])
 
     def test_safe_parallel_column_does_not_cause_recentering(self):
-        result,route=self.simulate(lambda t:[self.box(1,5,-2*t,0,-2)],frames=180)
+        # 单侧仍有宽区，且弹列在±1°完整外推带之外，不应为了居中而移动。
+        result,route=self.simulate(lambda t:[self.box(1,12,-2*t,0,-2)],frames=180)
         self.assertEqual(result['events'],0)
         self.assertEqual(result['distance'],0)
         self.assertTrue(np.all(route==[0,-176]))
@@ -429,17 +450,19 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(int(rows[0]['stream_selection']),1)
         self.assertEqual(int(rows[0]['intruder_contacts']),0)
 
-    def test_uncertainty_alone_does_not_turn_parallel_bullets_into_a_solid_wall(self):
-        # x=5 的弹列从自机旁平行通过，半径2，±1操作容错始终安全。
-        # 一度方向误差带可能覆盖自机；它只能降低候选空间置信度，不能
-        # 因此凭空产生一次必须换位，更不能把自机逼向发弹源。
+    def test_uncertainty_avoids_close_column_without_fabricating_a_contact(self):
+        # x=5的近弹列会被扩大的方向误差带覆盖，允许小幅退让。
+        # 这不能变成向发弹源的大绕路，也不能伪造实测接触来计必要操作。
         def field(t):
             return [[0,i+1,0,0,5,20-2*(t-i*8),2,2,0,1,0,1,0,0,0,-2,1,0,5,20]
                     for i in range(40) if i*8<=t<i*8+130]
         result,route=self.simulate(field,frames=360)
-        np.testing.assert_array_equal(route,np.tile([0,-176],(360,1)))
+        np.testing.assert_array_equal(route[:,1],np.full(360,-176))
+        self.assertLess(route[:,0].min(),0)
+        self.assertGreaterEqual(route[:,0].min(),-6)
+        self.assertLessEqual(route[:,0].max(),0)
         self.assertEqual(result['late_notices'],0)
-        self.assertFalse(any(int(e['executed']) for e in result['events_rows']))
+        self.assertFalse(any(int(e['actual_closure'])>=0 for e in result['events_rows']))
 
     def test_crossing_intruder_is_not_hidden_behind_parallel_column(self):
         def field(t):

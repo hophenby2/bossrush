@@ -31,7 +31,7 @@ int main(){
   assert(usableRoomArea(roomSide,roomSide,roomCenter*roomSide+roomCenter,[&](int i){return bool(free[i/roomSide]&(uint64_t(1)<<(i%roomSide)));})==60);
  }
  {auto spread=directionPerceptionSpread({0,-2});
-  assert(std::abs(spread.x-2*std::tan(.25*pi/180))<1e-12&&spread.y==0);
+  assert(std::abs(spread.x-2*std::tan(pi/180))<1e-12&&spread.y==0);
   Moving m{circle(1,0,100,1),0,-2,0,spread.x,spread.y};m.row.v[3]=2;m.row.v[17]=4;
   auto near=extrapolateObserved(m,15),far=extrapolateObserved(m,120);
   assert(near.v[4]==0&&near.v[5]==70&&far.v[4]==0&&far.v[5]==-140);
@@ -40,10 +40,11 @@ int main(){
   for(int t=0;t<=120;++t){c.starts.push_back(c.rows.size());c.rows.push_back(extrapolateObserved(m,t));}
   c.starts.push_back(c.rows.size());SafetyRegions atlas(c,{0,-176});
   assert(!atlas.blocked(atlas.index({3,100}),0,1));
-  assert(!atlas.blocked(atlas.index({3,70}),15,16));
-  assert(atlas.blocked(atlas.index({3,-140}),120,121));
-  assert(!atlas.blocked(atlas.index({4,-140}),120,121));
-  Frame actual;actual.add(far,33);assert(actual.guardedHit({3,-140},1)<0);
+  assert(atlas.blocked(atlas.index({3,70}),15,16));
+  assert(!atlas.blocked(atlas.index({4,70}),15,16));
+  assert(atlas.blocked(atlas.index({6,-140}),120,121));
+  assert(!atlas.blocked(atlas.index({7,-140}),120,121));
+  Frame actual;actual.add(far,33);assert(actual.guardedHit({6,-140},1)<0);
   auto stopped=directionPerceptionSpread({0,0});assert(stopped.x==0&&stopped.y==0);
  } // 模糊方向只改变预测安全区，真实判定与a=0中心速度不变。
  {auto spread=directionPerceptionSpread({1,-1});
@@ -51,9 +52,9 @@ int main(){
   Capture c(33);c.preferenceFromPrediction=true;
   for(int t=0;t<=120;++t){c.starts.push_back(c.rows.size());c.rows.push_back(extrapolateObserved(m,t));}
   c.starts.push_back(c.rows.size());SafetyRegions atlas(c,{0,0});
-  assert(!atlas.blocked(atlas.index({16,-14}),15,16));
+  assert(!atlas.blocked(atlas.index({17,-13}),15,16));
   assert(atlas.blocked(atlas.index({121,-119}),120,121));
-  assert(!atlas.blocked(atlas.index({121,-121}),120,121));
+  assert(!atlas.blocked(atlas.index({122,-122}),120,121));
  } // 斜向预测保留角误差的相关方向，不能将梯形再包成横竖扩大的矩形。
  assert(Driver::areaPenalty(4)>50*Driver::areaPenalty(100));
  assert(Driver::areaPenalty(25)>Driver::areaPenalty(100));
@@ -77,6 +78,7 @@ int main(){
   assert(d.fireCoverage(p)==0&&d.fireCoverage({50,-176})==0);
   auto hold=d.measureRegionPlan(c,atlas,p,{p});auto plan=d.chooseRegion(c,p,0,nullptr,&atlas);
   assert(!plan.path.empty()&&std::abs(plan.path.back().x)<=13&&plan.cost<hold.cost);
+  assert(std::abs(plan.cost-d.measureRegionPlan(c,atlas,p,plan.path).cost)<1e-6);
  } // 输出为0的平台区仍保留走回可输出区域的完整路径；不只比较眼前几步。
  {Capture c(33);c.margin=1;playerMotion=PlayerMotion(33);Point p{0,0};
   for(int t=0;t<=120;++t){c.starts.push_back(c.rows.size());c.rows.push_back(circle(1,-8+t,0,2));}

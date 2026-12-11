@@ -92,6 +92,12 @@ def main():
             while True:
                 try:stream,_=server.accept();break
                 except socket.timeout:
+                    native_log=a.out/'native/wine-run.log'
+                    if native_log.exists():
+                        with native_log.open('rb') as failed:
+                            failed.seek(0,2);failed.seek(max(0,failed.tell()-65536));tail=failed.read()
+                        if b'wine: Unhandled page fault' in tail:
+                            raise RuntimeError('原版Wine进程在进入选段前崩溃，见native/wine-run.log；不等待600秒超时，也不记作求解器通过')
                     assert process.poll() is None,'原版进入选段前退出，见launcher.log'
                     assert time.monotonic()<deadline,'等待原版选段超时'
             stream.settimeout(90);stream.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1)
