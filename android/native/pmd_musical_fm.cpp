@@ -1,5 +1,6 @@
 #include "pmd_musical_fm.hpp"
 #include <algorithm>
+#include <string>
 #include <stdexcept>
 
 namespace th04::portable::pmd {

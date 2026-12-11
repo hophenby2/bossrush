@@ -7,7 +7,8 @@ local Matrix=dofile('mod/GAME/original/16/matrix.lua')
 local Jagged=dofile('mod/GAME/original/16/anm_jagged.lua')
 local f=dofile('mod/GAME/original/modern_vm.lua').f32
 local S={}
-local function copy(a)return{unpack(a)}end
+-- 此处仅复制三维位置或四色分量；固定字段让LuaJIT能内联并消除临时表。
+local function copy(a)return{a[1],a[2],a[3],a[4]}end
 local function color_mul(color,tint)
     local out={};for n=1,4 do out[n]=math.min(255,bit.rshift(color[n]*tint[n],7))end;return out
 end

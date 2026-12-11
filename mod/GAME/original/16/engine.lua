@@ -20,6 +20,10 @@ local layers={[5]=0,[7]=1,[9]=2,[10]=3,[11]=4,[13]=5,[16]=6,[18]=7,[20]=8,[21]=9
     [58]=24,[59]=25,[61]=26,[62]=27,[64]=28,[77]=29,[79]=30,[82]=31,
     [55]=36,[60]=37,[63]=38,[65]=39,[78]=40,[80]=41,[83]=42}
 local function layout(display)
+    if AndroidPortrait and AndroidPortrait.enabled() then
+        AndroidPortrait.originalLeft=display and 32 or 128
+        AndroidPortrait.layoutOriginal(AndroidPortrait.originalLeft,480);return
+    end
     local ox,oy=(screen.width-640)/2,(screen.height-480)/2;local w=lstg.world
     local left=display and 32 or 128;w.scrl,w.scrr,w.scrb,w.scrt=ox+left,ox+left+384,oy+16,oy+464
 end

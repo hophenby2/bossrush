@@ -65,5 +65,5 @@
     "KERNEL32.dll!IsProcessorFeaturePresent": 1
   },
   "scope": "真实d3dx9_43.dll的LookAtLH/PerspectiveFovLH/三轴旋转/平移/矩阵乘法/Vec3Project；SEH、Windows6.1/SSE2能力、缺失调试注册表及CRT分配/字节复制为明确环境边界，不替换数学，不含GPU或完整游戏。",
-  "code_sha256": "e0e7bee414a9c81172c030267ec30667c978d4c25167277754f1bec0054825e7"
+  "code_sha256": "b2b92077a0b3ab8a3bded5ea2cfce905e5d3bfe60aa11c6a9b9c54059a184e1b"
 }

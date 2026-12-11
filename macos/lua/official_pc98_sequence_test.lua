@@ -85,7 +85,10 @@ function T.install()
     FrameFunc=function()for _=1,request.steps_per_draw do if one()then return true end end;return false end
     RenderFunc=function()if finished then return end;local ok,error=xpcall(function()
         render();local root=current and current.root
-        if request.capture and root and IsValid(root)and not root.stopped and not current.captured and root.ticks>=600 then plus.CreateDirectory('snapshot');Snapshot('snapshot/pc98-sequence-'..current.name..'.png');current.captured=true end
+        -- 普通章节复用同一MAIN；累计ticks不能代表本章已显示，避免在换关黑场截图。
+        if request.capture and root and IsValid(root)and not root.stopped and not current.captured
+            and frames-current.started>=600 and not(ui.ResourceLoading and ui.ResourceLoading.state)and mask_fader.time<=0
+            then plus.CreateDirectory('snapshot');Snapshot('snapshot/pc98-sequence-'..current.name..'.png');current.captured=true end
     end,debug.traceback);if not ok then report.errors[#report.errors+1]=error;report.finished,report.passed,finished=true,false,true;save()end end
 end
 return T

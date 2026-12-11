@@ -433,6 +433,9 @@ function T.install()
                         exit_reason=intentional_hit and'hit'or nil,phase_completed=not intentional_hit,
                         hit=hit,bomb=bomb and{key_frame=bomb.key_frame,seen=bomb.seen,source_active=bomb.source_active,
                             stock_before=bomb.stock_before,stock_after=bomb.stock_after,invalidated=bomb.invalidated,cleared=bomb.cleared}}
+                    -- 队列只保留待跑条目；历史条目的objects/components会继续引用完整原作世界。
+                    -- 报告已保存所需标量，释放它们，避免长批次在安卓累积数GB内存。
+                    queue[cursor]=false
                     report.current=nil;save();current=nil;nextCase()
                 end
             elseif scene and scene.stage_name=='menu' and scene.timer>=90 then nextCase() end

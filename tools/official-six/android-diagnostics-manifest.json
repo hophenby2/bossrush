@@ -1,0 +1,18 @@
+{
+  "official_six_test.lua": {
+    "source_sha256": "843a07dee73a3a4fb1717db01bfcbb0ce738d7fefa286b62e687dc99e65d56f0",
+    "android_sha256": "1052a4e6f08f82508f690fb7a4f325c6de6f81f5e6b76dfbb6c821ee57c8e0ca"
+  },
+  "official_six_sequence_test.lua": {
+    "source_sha256": "8ab7920faba3a8cc2c33ec1b2083bc30b16bbc6e1499b873efd13bbc11b370b0",
+    "android_sha256": "2293e30cb12c0cdd2919f75322882187616efa05f087a06589717f66e5135b59"
+  },
+  "official_pc98_sequence_test.lua": {
+    "source_sha256": "b51c00d72e74d78d6ec55dd62b5b1516f0abfbbd1749712c730d9e12dd71d60c",
+    "android_sha256": "aa157d080e48a60e026200b7cbae33d689d70691efa75926cfb63d9a62d06dce"
+  },
+  "official_six_war_test.lua": {
+    "source_sha256": "efb8eb9c68a80940ae6506bf5e51f8fec86ca056754fe686fd1549e3911359c3",
+    "android_sha256": "411dc70afc425db4950b6b644d72da4ae3a3cabd2544b9cac193ef0b8badaeaf"
+  }
+}

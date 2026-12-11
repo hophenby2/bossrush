@@ -189,6 +189,7 @@ local function start()
     end
     lstg.SystemLog('BOSSRUSH_GAMEINIT: 完成')
     if desktop then load('game/macos/test.lua').install() end
+    if not desktop and diagnosticsMode and diagnosticsMode:match('^official%-six')then load('game/android/official_six.lua').install()end
     if diagnosticsMode and (diagnosticsMode:match('^profile') or diagnosticsMode:match('^benchmark')) then
         load('game/android/performance_case.lua').install(diagnosticsMode)
     end
@@ -216,10 +217,13 @@ local function start()
         local capture=GameNet and GameNet.Capture
         local old=capture and capture.suppress
         if capture then capture.suppress=true end
+        -- 触屏控件处于屏幕最上层，不继承原作三维或离屏效果留下的深度状态。
+        SetZBufferEnable(false)
         AndroidInput.render()
         if capture then capture.suppress=old end
         return endScene()
     end
+    lstg.EndScene=EndScene
     function AndroidBack() AndroidInput.pulse(27) end
     AndroidFocus=load('game/android/focus.lua')(pauseCache,function()
         uiFpsStart,uiFpsFrames=lstg.AndroidClock(),0

@@ -4,7 +4,8 @@ function T.install()
  local f=assert(io.open(assert(os.getenv('BOSSRUSH_MAC_CASE_CONFIG')),'rb'));local q=DeSerialize(f:read('*a'));f:close()
  local levels={[11]=42,[12]=43,[16]=44,[2]=45,[4]=46,[5]=47};if q.game==100 then levels[100]=48 end;local level=q.game==0 and 0 or assert(levels[q.game]);local games={};for game,index in pairs(levels)do games[index]=game end;local cases={}
  local report={run_id=q.run_id,source_fingerprint=q.source_fingerprint,game=q.game,records={},passed=false,finished=false}
- local begun,complete,frames,current,returning=false,false,0,nil,false;local roots={};local work
+ -- 有效对象由引擎对象表强引用；这里只追踪身份，不为已回收的世界延长Lua生命周期。
+ local begun,complete,frames,current,returning=false,false,0,nil,false;local roots=setmetatable({},{__mode='k'});local work
  local enemy16=dofile('mod/GAME/original/16/enemy_manager.lua')
  local function save()local out=assert(io.open('User/official-six-war.json','wb'));out:write(Serialize(report));out:close()end
  local function active()

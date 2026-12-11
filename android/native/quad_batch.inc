@@ -55,7 +55,10 @@ LUA_REGISTER_FUNC_DEF(lstg, AndroidRenderQuadBatch) {
         // 省略整体染色时保留各片颜色；粒子可在同批中使用各自的颜色曲线。
         const bool individualColor=lua_isnoneornil(L,10);
         cocos2d::Color4B tint;if (!individualColor) lua::_luaval_to_color4b(L,10,&tint);
-        deviceRenderer->setDepthTest(false);deviceRenderer->setDepthWrite(false);
+        // 与普通SetZBufferEnable一样排队，不能在入队时改写前面尚未执行的绘制状态。
+        renderer->pushCallbackCommand([deviceRenderer]() {
+            deviceRenderer->setDepthTest(false);deviceRenderer->setDepthWrite(false);
+        });
         for (size_t first=0;first<count;) {
             const auto& material=batch->quads[first];
             if (!material.visible) {++first;continue;}
@@ -85,8 +88,11 @@ LUA_REGISTER_FUNC_DEF(lstg, AndroidRenderQuadBatch) {
         const auto number=[&](int k) {return source.value[k-1];};
         const int depth=number(3)!=0;
         if (depth!=previousDepth) {
-            deviceRenderer->setDepthTest(depth);deviceRenderer->setDepthWrite(depth);
-            deviceRenderer->setDepthCompareFunction(cocos2d::backend::CompareFunction::LESS_EQUAL);previousDepth=depth;
+            renderer->pushCallbackCommand([deviceRenderer, depth]() {
+                deviceRenderer->setDepthTest(depth);deviceRenderer->setDepthWrite(depth);
+                deviceRenderer->setDepthCompareFunction(cocos2d::backend::CompareFunction::LESS_EQUAL);
+            });
+            previousDepth=depth;
         }
         const bool strip=number(10)!=0;double x=0,y=0,z=0;
         if (!strip) {

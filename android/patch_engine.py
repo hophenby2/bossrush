@@ -23,6 +23,12 @@ def replace(path, before, after):
         raise RuntimeError(f'补丁上下文不匹配：{path}: {before[:80]}')
     target.write_text(text.replace(before, after), encoding='utf-8')
 
+# 退出后Java的GL线程仍可能收到一帧回调；Director重建时没有窗口/Renderer，不能继续绘制。
+replace('frameworks/cocos2d-x/cocos/platform/android/jni/Java_org_cocos_lib_CocosRenderer.cpp',
+    '    cocos2d::Director::getInstance()->mainLoop();',
+    '    auto* director = cocos2d::Director::getInstance();\n'
+    '    if (director->getOpenGLView() && director->getRenderer()) director->mainLoop();')
+
 # 兼容层约定3/4为MIN/MAX，保留原BlendOperation的0..2及ABI。
 # 不只导出Lua数值：各图形后端必须提交真正的硬件混合运算。
 replace('frameworks/LSTG/Util/UtilShader.cpp',
@@ -544,6 +550,66 @@ replace('frameworks/LSTG/Renderer.cpp', '''	const auto mt = currentProjection;
         pRenderer->setViewPort(viewport.x, viewport.y, viewport.w, viewport.h);''')
 replace('frameworks/LSTG/Renderer.cpp', '#include "compat.h"',
         '#include "compat.h"\n#include "2d/CCSpriteBatchNode.h"\n#include "renderer/CCTextureAtlas.h"\n#include "renderer/backend/Program.h"')
+# GFX用近端不透明矩形模拟局部颜色清屏。清屏不能把深度0写入窗口并遮住后续二维绘制。
+# RT组会恢复进入前的深度状态，必须在实际执行时保存/恢复，而非在Lua入队时读取旧状态。
+replace('frameworks/LSTG/Renderer.cpp', '\tframeBufferStart();', '''\tframeBufferStart();
+    // LuaSTG从二维绘制开始；三维调用随后显式启用深度。避免继承Cocos默认ALL状态。
+    // 放在frameBufferStart后，使离屏窗口的整个命令组也有相同起始状态。
+    pushCallbackCommand([this]() {
+        pRenderer->setDepthTest(false);
+        pRenderer->setDepthWrite(false);
+        pRenderer->setStencilTest(false);
+    });''')
+replace('frameworks/LSTG/Renderer.cpp', '#include "Renderer.h"',
+        '#include "Renderer.h"\n#include <array>\n#include <memory>')
+# 已有仅深度保护的缓存也按同一构建入口升级，仍保留原源码上下文校验。
+if 'std::make_shared<std::array<bool, 2>>()' in (engine / 'frameworks/LSTG/Renderer.cpp').read_text(encoding='utf-8-sig'):
+    replace('frameworks/LSTG/Renderer.cpp', 'std::make_shared<std::array<bool, 2>>()',
+            'std::make_shared<std::array<bool, 3>>()')
+    replace('frameworks/LSTG/Renderer.cpp',
+            '(*clearDepthState)[1] = pRenderer->getDepthWrite();',
+            '(*clearDepthState)[1] = pRenderer->getDepthWrite();\n            (*clearDepthState)[2] = pRenderer->getStencilTest();')
+    replace('frameworks/LSTG/Renderer.cpp',
+            '            pRenderer->setDepthWrite(false);\n        });\n\t\tconst auto projBak',
+            '            pRenderer->setDepthWrite(false);\n            pRenderer->setStencilTest(false);\n        });\n\t\tconst auto projBak')
+    replace('frameworks/LSTG/Renderer.cpp', 'pRenderer->setDepthWrite((*clearDepthState)[1]);',
+            'pRenderer->setDepthWrite((*clearDepthState)[1]);\n            pRenderer->setStencilTest((*clearDepthState)[2]);')
+replace('frameworks/LSTG/Renderer.cpp', '''#else
+\t\tconst auto projBak = currentProjection;
+\t\tsetProjection(clearRectProj);''', '''#else
+        const auto clearDepthState = std::make_shared<std::array<bool, 3>>();
+        pushCallbackCommand([this, clearDepthState]() {
+            (*clearDepthState)[0] = pRenderer->getDepthTest();
+            (*clearDepthState)[1] = pRenderer->getDepthWrite();
+            (*clearDepthState)[2] = pRenderer->getStencilTest();
+            pRenderer->setDepthTest(false);
+            pRenderer->setDepthWrite(false);
+            pRenderer->setStencilTest(false);
+        });
+\t\tconst auto projBak = currentProjection;
+\t\tsetProjection(clearRectProj);''')
+replace('frameworks/LSTG/Renderer.cpp', '''\t\tsetProjection(projBak);
+#endif
+\t}
+}
+
+bool XRenderer::setViewport''', '''\t\tsetProjection(projBak);
+        pushCallbackCommand([this, clearDepthState]() {
+            pRenderer->setDepthTest((*clearDepthState)[0]);
+            pRenderer->setDepthWrite((*clearDepthState)[1]);
+            pRenderer->setStencilTest((*clearDepthState)[2]);
+        });
+#endif
+\t}
+}
+
+bool XRenderer::setViewport''')
+# 深度测试与模板测试是独立开关，GFX不能用DEPTH_TEST判断是否启用模板。
+replace('frameworks/cocos2d-x/cocos/renderer/backend/gfx/DepthStencilStateGFX.cpp',
+        '''    // stencil test
+    if (bitmask::any(dsFlags, DepthStencilFlags::DEPTH_TEST))''',
+        '''    // stencil test
+    if (bitmask::any(dsFlags, DepthStencilFlags::STENCIL_TEST))''')
 replace('frameworks/LSTG/Renderer.cpp', '''	flushTriangles();
 	updateRenderMode(p->getRenderMode());
 

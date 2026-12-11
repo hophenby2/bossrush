@@ -3,6 +3,10 @@ local P = {}
 local fu = cc.FileUtils:getInstance()
 local originalOpen, originalRemove, originalRename = io.open, os.remove, os.rename
 local writable = fu:getWritablePath() .. 'bossrush/'
+-- 只有携带六作诊断入口的包才读取私有标记，正式存档路径不受测试影响。
+if fu:isFileExist('game/android/official_six.lua')and fu:isFileExist(fu:getWritablePath()..'official-six-validation')then
+    writable=fu:getWritablePath()..'bossrush-six-validation/'
+end
 fu:createDirectory(writable)
 local files = assert(loadstring(fu:getStringFromFile('game/asset_index.lua')))()
 local variants={}

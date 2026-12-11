@@ -2,7 +2,8 @@
 local f=dofile('mod/GAME/original/modern_vm.lua').f32
 local M={}
 function M.identity()return{1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1}end
-function M.copy(a)return{unpack(a)}end
+-- 矩阵固定16项，避免变长返回切断调用方的JIT轨迹。
+function M.copy(a)return{a[1],a[2],a[3],a[4],a[5],a[6],a[7],a[8],a[9],a[10],a[11],a[12],a[13],a[14],a[15],a[16]}end
 function M.multiply(a,b)
     local out={}
     for r=0,3 do for c=1,4 do

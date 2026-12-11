@@ -18,6 +18,9 @@ function H.active()
         and not session.root.stopped and session.root.native_stage_owner==scene
 end
 function H.layout()
+    if AndroidPortrait and AndroidPortrait.enabled() then
+        AndroidPortrait.originalLeft=32;AndroidPortrait.layoutOriginal(32,480);return
+    end
     local w=lstg.world;local ox,oy=(screen.width-640)/2,(screen.height-480)/2
     w.scrl,w.scrr,w.scrb,w.scrt=ox+32,ox+416,oy+16,oy+464
 end

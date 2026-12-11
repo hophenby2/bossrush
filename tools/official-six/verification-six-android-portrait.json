@@ -1,0 +1,1588 @@
+{
+  "passed": true,
+  "scope": "六作各用原作默认自机与项目灵梦，在竖屏指定单关完成超时退出、清场及完整安卓系统截图；12个定向回归，不是竖屏全量矩阵或正常帧率性能验收。",
+  "apk_sha256": "0b4cafd57083dc84f0bf3a47858196492e64dba24c72ddd6f2867e076ef4e3ba",
+  "source_fingerprint": "3431b4b8ae10e48fca7d644209262cd76f7ecaf6958464c2c1a4fd26cc5603e4",
+  "flows": 12,
+  "runs": [
+    {
+      "game": 2,
+      "project": false,
+      "path": "/tmp/six-android-portrait24-th2",
+      "result_sha256": "67b4747a7e7c633a8edced3cafaec5c47aee6b6860b7919cb1b12748fb0e47dc",
+      "captures": [
+        {
+          "name": "official-six-2-470002-timeout.png",
+          "sha256": "1256b0c78d403eba965cc9d1ff11ccf16fab5abb1d34098d5313c2103836a85d",
+          "view": {
+            "width": 540,
+            "end_scene_canonical": true,
+            "input_loading": false,
+            "input_menu": false,
+            "held_frames": 32,
+            "world": [
+              27,
+              351,
+              324.75,
+              635.25
+            ],
+            "input_rendered": true,
+            "height": 960,
+            "portrait": true,
+            "capture_method": "adb-screencap",
+            "buttons": [
+              [
+                69,
+                390.75
+              ],
+              [
+                137,
+                390.75
+              ]
+            ]
+          }
+        }
+      ],
+      "receipt": {
+        "request": {
+          "kind": "practice",
+          "run_id": "278416327e634729b0b79f4b37a68d66",
+          "source_fingerprint": "3431b4b8ae10e48fca7d644209262cd76f7ecaf6958464c2c1a4fd26cc5603e4",
+          "seed": 20261211,
+          "steps_per_draw": 16,
+          "capture": true,
+          "fast": true,
+          "portrait": true,
+          "diagnostic": true,
+          "works": [
+            {
+              "game": 2,
+              "code": "TH47",
+              "level": 45
+            }
+          ],
+          "modes": [
+            "timeout"
+          ],
+          "strict_manifest": true,
+          "max_case_frames": 120000,
+          "case_id": 470002
+        },
+        "report": {
+          "finished": true,
+          "window": {
+            "ffi_arch": "arm64",
+            "platform": "Android",
+            "portrait": true,
+            "height": 960,
+            "width": 540,
+            "renderer": "OpenGL ES 3.0 (4.1 Metal - 89.4) / Android Emulator OpenGL ES Translator (Apple M4 Max) / GL error=0",
+            "jit_enabled": true,
+            "ffi_os": "Linux"
+          },
+          "run_id": "278416327e634729b0b79f4b37a68d66",
+          "passed": true,
+          "expected": [
+            {
+              "kind": "nonspell",
+              "mode": "timeout",
+              "key": "2/470002/timeout",
+              "id": 470002,
+              "game": 2
+            }
+          ],
+          "schema": 1,
+          "source_fingerprint": "3431b4b8ae10e48fca7d644209262cd76f7ecaf6958464c2c1a4fd26cc5603e4",
+          "records": [
+            {
+              "renders": 193,
+              "no_timeout": false,
+              "id": 470002,
+              "key": "2/470002/timeout",
+              "captured_source": {
+                "project": false,
+                "player_x": 0,
+                "player_y": -160,
+                "player_hidden": false,
+                "player_dialog": false,
+                "hud_active": true,
+                "mid_row": 116,
+                "world": [
+                  27,
+                  351,
+                  324.75,
+                  635.25
+                ],
+                "tile_rows": 121,
+                "ticks": 180,
+                "source_frames": 3889,
+                "draws": 13
+              },
+              "phase_completed": true,
+              "ended": 1,
+              "kind": "nonspell",
+              "source_draws": 182,
+              "mode": "timeout",
+              "game": 2,
+              "initialized": 1,
+              "frames": 2692,
+              "passed": true,
+              "remaining": 0
+            }
+          ],
+          "errors": {},
+          "diagnostic": true,
+          "planned": 1,
+          "inventory": [
+            {
+              "nonspell": 80,
+              "total": 86,
+              "road": 6,
+              "spell": 0,
+              "game": 2
+            }
+          ],
+          "missing": {}
+        },
+        "error": null,
+        "wall_seconds": 58.75646070810035,
+        "apk_sha256": "0b4cafd57083dc84f0bf3a47858196492e64dba24c72ddd6f2867e076ef4e3ba"
+      }
+    },
+    {
+      "game": 4,
+      "project": false,
+      "path": "/tmp/six-android-portrait24-th4",
+      "result_sha256": "7fd279141d3dd5f4992111c84fa8af4d81e5539bdc1473b79aba889985f9db51",
+      "captures": [
+        {
+          "name": "official-six-4-480002-timeout.png",
+          "sha256": "1903959f76d200f0b8cef747b857fb4f40042ca2eb7c43d4ddadb6da3e5ebf17",
+          "view": {
+            "buttons": [
+              [
+                69,
+                390.75
+              ],
+              [
+                137,
+                390.75
+              ]
+            ],
+            "input_loading": false,
+            "input_menu": false,
+            "held_frames": 80,
+            "width": 540,
+            "end_scene_canonical": true,
+            "input_rendered": true,
+            "height": 960,
+            "portrait": true,
+            "world": [
+              27,
+              351,
+              324.75,
+              635.25
+            ],
+            "capture_method": "adb-screencap"
+          }
+        }
+      ],
+      "receipt": {
+        "request": {
+          "kind": "practice",
+          "run_id": "ad3ba6b45d7e4c8fa9d23e59c069d8fd",
+          "source_fingerprint": "3431b4b8ae10e48fca7d644209262cd76f7ecaf6958464c2c1a4fd26cc5603e4",
+          "seed": 20261211,
+          "steps_per_draw": 16,
+          "capture": true,
+          "fast": true,
+          "portrait": true,
+          "diagnostic": true,
+          "works": [
+            {
+              "game": 4,
+              "code": "TH48",
+              "level": 46
+            }
+          ],
+          "modes": [
+            "timeout"
+          ],
+          "strict_manifest": true,
+          "max_case_frames": 120000,
+          "case_id": 480002
+        },
+        "report": {
+          "records": [
+            {
+              "renders": 173,
+              "ended": 1,
+              "key": "4/480002/timeout",
+              "passed": true,
+              "remaining": 0,
+              "id": 480002,
+              "phase_completed": true,
+              "frames": 1611,
+              "mode": "timeout",
+              "game": 4,
+              "kind": "nonspell",
+              "source_draws": 162,
+              "initialized": 1
+            }
+          ],
+          "errors": {},
+          "diagnostic": true,
+          "inventory": [
+            {
+              "spell": 0,
+              "road": 7,
+              "nonspell": 56,
+              "total": 63,
+              "game": 4
+            }
+          ],
+          "planned": 1,
+          "passed": true,
+          "run_id": "ad3ba6b45d7e4c8fa9d23e59c069d8fd",
+          "finished": true,
+          "missing": {},
+          "source_fingerprint": "3431b4b8ae10e48fca7d644209262cd76f7ecaf6958464c2c1a4fd26cc5603e4",
+          "window": {
+            "platform": "Android",
+            "renderer": "OpenGL ES 3.0 (4.1 Metal - 89.4) / Android Emulator OpenGL ES Translator (Apple M4 Max) / GL error=0",
+            "portrait": true,
+            "ffi_os": "Linux",
+            "ffi_arch": "arm64",
+            "jit_enabled": true,
+            "width": 540,
+            "height": 960
+          },
+          "schema": 1,
+          "expected": [
+            {
+              "game": 4,
+              "key": "4/480002/timeout",
+              "kind": "nonspell",
+              "id": 480002,
+              "mode": "timeout"
+            }
+          ]
+        },
+        "error": null,
+        "wall_seconds": 53.37258341675624,
+        "apk_sha256": "0b4cafd57083dc84f0bf3a47858196492e64dba24c72ddd6f2867e076ef4e3ba"
+      }
+    },
+    {
+      "game": 5,
+      "project": false,
+      "path": "/tmp/six-android-portrait24-th5",
+      "result_sha256": "04ba92098f1432afb96a7def2814aceb53ddf107b15aa733b394a35acbac1c50",
+      "captures": [
+        {
+          "name": "official-six-5-490002-timeout.png",
+          "sha256": "c951db05dd526c85227adcf07e7757e57632d5b242ed498c99cb9db1df67f0f4",
+          "view": {
+            "buttons": [
+              [
+                69,
+                390.75
+              ],
+              [
+                137,
+                390.75
+              ]
+            ],
+            "input_loading": false,
+            "input_menu": false,
+            "held_frames": 70,
+            "end_scene_canonical": true,
+            "input_rendered": true,
+            "height": 960,
+            "portrait": true,
+            "world": [
+              27,
+              351,
+              324.75,
+              635.25
+            ],
+            "width": 540,
+            "capture_method": "adb-screencap"
+          }
+        }
+      ],
+      "receipt": {
+        "request": {
+          "kind": "practice",
+          "run_id": "b636be2b7dfe427eb359ae9fdf088595",
+          "source_fingerprint": "3431b4b8ae10e48fca7d644209262cd76f7ecaf6958464c2c1a4fd26cc5603e4",
+          "seed": 20261211,
+          "steps_per_draw": 16,
+          "capture": true,
+          "fast": true,
+          "portrait": true,
+          "diagnostic": true,
+          "works": [
+            {
+              "game": 5,
+              "code": "TH49",
+              "level": 47
+            }
+          ],
+          "modes": [
+            "timeout"
+          ],
+          "strict_manifest": true,
+          "max_case_frames": 120000,
+          "case_id": 490002
+        },
+        "report": {
+          "records": [
+            {
+              "initialized": 1,
+              "phase_completed": true,
+              "passed": true,
+              "remaining": 0,
+              "ended": 1,
+              "source_draws": 188,
+              "kind": "nonspell",
+              "renders": 199,
+              "mode": "timeout",
+              "frames": 2180,
+              "key": "5/490002/timeout",
+              "id": 490002,
+              "game": 5
+            }
+          ],
+          "missing": {},
+          "diagnostic": true,
+          "window": {
+            "portrait": true,
+            "renderer": "OpenGL ES 3.0 (4.1 Metal - 89.4) / Android Emulator OpenGL ES Translator (Apple M4 Max) / GL error=0",
+            "height": 960,
+            "ffi_os": "Linux",
+            "ffi_arch": "arm64",
+            "jit_enabled": true,
+            "width": 540,
+            "platform": "Android"
+          },
+          "planned": 1,
+          "finished": true,
+          "passed": true,
+          "run_id": "b636be2b7dfe427eb359ae9fdf088595",
+          "inventory": [
+            {
+              "road": 7,
+              "game": 5,
+              "nonspell": 58,
+              "spell": 0,
+              "total": 65
+            }
+          ],
+          "source_fingerprint": "3431b4b8ae10e48fca7d644209262cd76f7ecaf6958464c2c1a4fd26cc5603e4",
+          "errors": {},
+          "schema": 1,
+          "expected": [
+            {
+              "mode": "timeout",
+              "game": 5,
+              "key": "5/490002/timeout",
+              "id": 490002,
+              "kind": "nonspell"
+            }
+          ]
+        },
+        "error": null,
+        "wall_seconds": 55.718849250115454,
+        "apk_sha256": "0b4cafd57083dc84f0bf3a47858196492e64dba24c72ddd6f2867e076ef4e3ba"
+      }
+    },
+    {
+      "game": 11,
+      "project": false,
+      "path": "/tmp/six-android-portrait24-th11",
+      "result_sha256": "b1cbe273b498ae18e1c296d7462f6fff8008b4ea0e497770c6013acd70563fa4",
+      "captures": [
+        {
+          "name": "official-six-11-91001-timeout.png",
+          "sha256": "84b1f84ceab7465ecf6396d1f3955ed80ef6b94d4464618bdb7ffed85c5fe572",
+          "view": {
+            "world": [
+              0,
+              540,
+              165,
+              795
+            ],
+            "height": 960,
+            "buttons": [
+              [
+                42,
+                231
+              ],
+              [
+                110,
+                231
+              ]
+            ],
+            "end_scene_canonical": true,
+            "portrait": true,
+            "input_loading": false,
+            "input_menu": false,
+            "held_frames": 38,
+            "width": 540,
+            "input_rendered": true,
+            "capture_method": "adb-screencap"
+          }
+        }
+      ],
+      "receipt": {
+        "request": {
+          "kind": "practice",
+          "run_id": "681b130bc73d4852aef8193266d2d370",
+          "source_fingerprint": "3431b4b8ae10e48fca7d644209262cd76f7ecaf6958464c2c1a4fd26cc5603e4",
+          "seed": 20261211,
+          "steps_per_draw": 16,
+          "capture": true,
+          "fast": true,
+          "portrait": true,
+          "diagnostic": true,
+          "works": [
+            {
+              "game": 11,
+              "code": "TH44",
+              "level": 42
+            }
+          ],
+          "modes": [
+            "timeout"
+          ],
+          "strict_manifest": true,
+          "max_case_frames": 120000,
+          "case_id": 91001
+        },
+        "report": {
+          "source_fingerprint": "3431b4b8ae10e48fca7d644209262cd76f7ecaf6958464c2c1a4fd26cc5603e4",
+          "records": [
+            {
+              "game": 11,
+              "renders": 181,
+              "remaining": 0,
+              "phase_completed": true,
+              "initialized": 1,
+              "mode": "timeout",
+              "ended": 1,
+              "kind": "nonspell",
+              "frames": 2405,
+              "key": "11/91001/timeout",
+              "id": 91001,
+              "passed": true
+            }
+          ],
+          "errors": {},
+          "diagnostic": true,
+          "finished": true,
+          "passed": true,
+          "missing": {},
+          "run_id": "681b130bc73d4852aef8193266d2d370",
+          "window": {
+            "renderer": "OpenGL ES 3.0 (4.1 Metal - 89.4) / Android Emulator OpenGL ES Translator (Apple M4 Max) / GL error=0",
+            "portrait": true,
+            "ffi_os": "Linux",
+            "ffi_arch": "arm64",
+            "platform": "Android",
+            "width": 540,
+            "height": 960,
+            "jit_enabled": true
+          },
+          "inventory": [
+            {
+              "game": 11,
+              "road": 7,
+              "total": 94,
+              "spell": 54,
+              "nonspell": 33
+            }
+          ],
+          "planned": 1,
+          "expected": [
+            {
+              "game": 11,
+              "kind": "nonspell",
+              "id": 91001,
+              "key": "11/91001/timeout",
+              "mode": "timeout"
+            }
+          ],
+          "schema": 1
+        },
+        "error": null,
+        "wall_seconds": 56.53287045843899,
+        "apk_sha256": "0b4cafd57083dc84f0bf3a47858196492e64dba24c72ddd6f2867e076ef4e3ba"
+      }
+    },
+    {
+      "game": 12,
+      "project": false,
+      "path": "/tmp/six-android-portrait24-th12",
+      "result_sha256": "df15e10e055d6deedc0639e152c801cc0846fd9792422c087244543707a25e44",
+      "captures": [
+        {
+          "name": "official-six-12-101001-timeout.png",
+          "sha256": "1be704b2acab10d8dde4e7013694497cf82f3b0a8bd929e427b3b6fe1094ac48",
+          "view": {
+            "height": 960,
+            "end_scene_canonical": true,
+            "buttons": [
+              [
+                69,
+                357
+              ],
+              [
+                137,
+                357
+              ]
+            ],
+            "input_rendered": true,
+            "portrait": true,
+            "input_loading": false,
+            "input_menu": false,
+            "held_frames": 57,
+            "width": 540,
+            "world": [
+              27,
+              351,
+              291,
+              669
+            ],
+            "capture_method": "adb-screencap"
+          }
+        }
+      ],
+      "receipt": {
+        "request": {
+          "kind": "practice",
+          "run_id": "07b4124c2d3947d6a550e61b92ba27ca",
+          "source_fingerprint": "3431b4b8ae10e48fca7d644209262cd76f7ecaf6958464c2c1a4fd26cc5603e4",
+          "seed": 20261211,
+          "steps_per_draw": 16,
+          "capture": true,
+          "fast": true,
+          "portrait": true,
+          "diagnostic": true,
+          "works": [
+            {
+              "game": 12,
+              "code": "TH45",
+              "level": 43
+            }
+          ],
+          "modes": [
+            "timeout"
+          ],
+          "strict_manifest": true,
+          "max_case_frames": 120000,
+          "case_id": 101001
+        },
+        "report": {
+          "run_id": "07b4124c2d3947d6a550e61b92ba27ca",
+          "inventory": [
+            {
+              "game": 12,
+              "nonspell": 32,
+              "spell": 39,
+              "road": 7,
+              "total": 78
+            }
+          ],
+          "finished": true,
+          "schema": 1,
+          "expected": [
+            {
+              "game": 12,
+              "mode": "timeout",
+              "key": "12/101001/timeout",
+              "kind": "nonspell",
+              "id": 101001
+            }
+          ],
+          "records": [
+            {
+              "game": 12,
+              "kind": "nonspell",
+              "id": 101001,
+              "renders": 200,
+              "frames": 2406,
+              "remaining": 0,
+              "captured_source": {
+                "hud_active": true,
+                "clock": 25,
+                "bullets": 76,
+                "draws": 37,
+                "layers": {
+                  "7": 1,
+                  "11": 8,
+                  "23": 7,
+                  "21": 4,
+                  "17": 2,
+                  "4": 5,
+                  "8": 1,
+                  "6": 10
+                },
+                "ticks": 642,
+                "stage_visible": true,
+                "scene_level": 43,
+                "world": [
+                  27,
+                  351,
+                  291,
+                  669
+                ]
+              },
+              "phase_completed": true,
+              "mode": "timeout",
+              "key": "12/101001/timeout",
+              "ended": 1,
+              "initialized": 1,
+              "passed": true
+            }
+          ],
+          "errors": {},
+          "diagnostic": true,
+          "passed": true,
+          "source_fingerprint": "3431b4b8ae10e48fca7d644209262cd76f7ecaf6958464c2c1a4fd26cc5603e4",
+          "window": {
+            "renderer": "OpenGL ES 3.0 (4.1 Metal - 89.4) / Android Emulator OpenGL ES Translator (Apple M4 Max) / GL error=0",
+            "portrait": true,
+            "ffi_os": "Linux",
+            "ffi_arch": "arm64",
+            "jit_enabled": true,
+            "width": 540,
+            "height": 960,
+            "platform": "Android"
+          },
+          "planned": 1,
+          "missing": {}
+        },
+        "error": null,
+        "wall_seconds": 57.33248924976215,
+        "apk_sha256": "0b4cafd57083dc84f0bf3a47858196492e64dba24c72ddd6f2867e076ef4e3ba"
+      }
+    },
+    {
+      "game": 16,
+      "project": false,
+      "path": "/tmp/six-android-portrait24-th16",
+      "result_sha256": "bb486feff9ebbae0b289707fa56374372e14bcd09fb70cb222a69489623b6c1e",
+      "captures": [
+        {
+          "name": "official-six-16-111001-timeout.png",
+          "sha256": "a267837cfb5374751ffec1422afbf6470ac613d109652eb7a7b05e30b9ee715d",
+          "view": {
+            "height": 960,
+            "input_loading": false,
+            "input_menu": false,
+            "held_frames": 53,
+            "end_scene_canonical": true,
+            "world": [
+              27,
+              351,
+              291,
+              669
+            ],
+            "width": 540,
+            "portrait": true,
+            "input_rendered": true,
+            "capture_method": "adb-screencap",
+            "buttons": [
+              [
+                69,
+                357
+              ],
+              [
+                137,
+                357
+              ]
+            ]
+          }
+        }
+      ],
+      "receipt": {
+        "request": {
+          "kind": "practice",
+          "run_id": "b9a86e0c4fc0457a98cd70ece1d4cdd8",
+          "source_fingerprint": "3431b4b8ae10e48fca7d644209262cd76f7ecaf6958464c2c1a4fd26cc5603e4",
+          "seed": 20261211,
+          "steps_per_draw": 16,
+          "capture": true,
+          "fast": true,
+          "portrait": true,
+          "diagnostic": true,
+          "works": [
+            {
+              "game": 16,
+              "code": "TH46",
+              "level": 44
+            }
+          ],
+          "modes": [
+            "timeout"
+          ],
+          "strict_manifest": true,
+          "max_case_frames": 120000,
+          "case_id": 111001
+        },
+        "report": {
+          "schema": 1,
+          "source_fingerprint": "3431b4b8ae10e48fca7d644209262cd76f7ecaf6958464c2c1a4fd26cc5603e4",
+          "records": [
+            {
+              "phase_completed": true,
+              "remaining": 0,
+              "ended": 1,
+              "id": 111001,
+              "kind": "spell",
+              "renders": 158,
+              "key": "16/111001/timeout",
+              "game": 16,
+              "frames": 1811,
+              "initialized": 1,
+              "passed": true,
+              "mode": "timeout"
+            }
+          ],
+          "errors": {},
+          "missing": {},
+          "finished": true,
+          "passed": true,
+          "window": {
+            "renderer": "OpenGL ES 3.0 (4.1 Metal - 89.4) / Android Emulator OpenGL ES Translator (Apple M4 Max) / GL error=0",
+            "platform": "Android",
+            "ffi_os": "Linux",
+            "ffi_arch": "arm64",
+            "jit_enabled": true,
+            "portrait": true,
+            "height": 960,
+            "width": 540
+          },
+          "planned": 1,
+          "inventory": [
+            {
+              "nonspell": 31,
+              "total": 78,
+              "game": 16,
+              "spell": 40,
+              "road": 7
+            }
+          ],
+          "run_id": "b9a86e0c4fc0457a98cd70ece1d4cdd8",
+          "expected": [
+            {
+              "kind": "spell",
+              "id": 111001,
+              "key": "16/111001/timeout",
+              "mode": "timeout",
+              "game": 16
+            }
+          ],
+          "diagnostic": true
+        },
+        "error": null,
+        "wall_seconds": 62.88512154202908,
+        "apk_sha256": "0b4cafd57083dc84f0bf3a47858196492e64dba24c72ddd6f2867e076ef4e3ba"
+      }
+    },
+    {
+      "game": 2,
+      "project": true,
+      "path": "/tmp/six-android-portrait24-project-th2",
+      "result_sha256": "3e8659d3b7168d1f09c57a764370fbd17a454c53038c8f3d8b5e3f04301cc589",
+      "captures": [
+        {
+          "name": "official-six-2-470002-timeout.png",
+          "sha256": "8d77514ee2f5abb504c0409bd46a266b46891ddba6376c04c77b27f48f0bf13c",
+          "view": {
+            "width": 540,
+            "input_loading": false,
+            "input_menu": false,
+            "held_frames": 38,
+            "height": 960,
+            "end_scene_canonical": true,
+            "input_rendered": true,
+            "portrait": true,
+            "world": [
+              27,
+              351,
+              324.75,
+              635.25
+            ],
+            "capture_method": "adb-screencap",
+            "buttons": [
+              [
+                69,
+                390.75
+              ],
+              [
+                137,
+                390.75
+              ]
+            ]
+          }
+        }
+      ],
+      "receipt": {
+        "request": {
+          "kind": "practice",
+          "run_id": "f91d7d09c41f415a968c655a110f1c1f",
+          "source_fingerprint": "3431b4b8ae10e48fca7d644209262cd76f7ecaf6958464c2c1a4fd26cc5603e4",
+          "seed": 20261211,
+          "steps_per_draw": 16,
+          "capture": true,
+          "fast": true,
+          "portrait": true,
+          "diagnostic": true,
+          "works": [
+            {
+              "game": 2,
+              "code": "TH47",
+              "level": 45
+            }
+          ],
+          "modes": [
+            "timeout"
+          ],
+          "strict_manifest": true,
+          "max_case_frames": 120000,
+          "case_id": 470002,
+          "machine": "project:reimu_player"
+        },
+        "report": {
+          "expected": [
+            {
+              "game": 2,
+              "key": "2/470002/timeout",
+              "kind": "nonspell",
+              "id": 470002,
+              "mode": "timeout"
+            }
+          ],
+          "records": [
+            {
+              "captured_source": {
+                "mid_row": 116,
+                "tile_rows": 121,
+                "ticks": 180,
+                "draws": 26,
+                "world": [
+                  27,
+                  351,
+                  324.75,
+                  635.25
+                ],
+                "source_frames": 3889,
+                "player_x": 0,
+                "player_y": -176,
+                "player_hidden": false,
+                "project": true,
+                "source_dialog": false,
+                "player_dialog": false,
+                "hud_active": true
+              },
+              "initialized": 1,
+              "phase_completed": true,
+              "id": 470002,
+              "key": "2/470002/timeout",
+              "source_draws": 376,
+              "kind": "nonspell",
+              "game": 2,
+              "renders": 199,
+              "no_timeout": false,
+              "ended": 1,
+              "passed": true,
+              "remaining": 0,
+              "mode": "timeout",
+              "frames": 2696
+            }
+          ],
+          "diagnostic": true,
+          "missing": {},
+          "planned": 1,
+          "errors": {},
+          "run_id": "f91d7d09c41f415a968c655a110f1c1f",
+          "passed": true,
+          "window": {
+            "width": 540,
+            "portrait": true,
+            "height": 960,
+            "renderer": "OpenGL ES 3.0 (4.1 Metal - 89.4) / Android Emulator OpenGL ES Translator (Apple M4 Max) / GL error=0",
+            "platform": "Android",
+            "ffi_os": "Linux",
+            "ffi_arch": "arm64",
+            "jit_enabled": true
+          },
+          "inventory": [
+            {
+              "game": 2,
+              "nonspell": 80,
+              "spell": 0,
+              "road": 6,
+              "total": 86
+            }
+          ],
+          "source_fingerprint": "3431b4b8ae10e48fca7d644209262cd76f7ecaf6958464c2c1a4fd26cc5603e4",
+          "finished": true,
+          "schema": 1
+        },
+        "error": null,
+        "wall_seconds": 59.13952845754102,
+        "apk_sha256": "0b4cafd57083dc84f0bf3a47858196492e64dba24c72ddd6f2867e076ef4e3ba"
+      }
+    },
+    {
+      "game": 4,
+      "project": true,
+      "path": "/tmp/six-android-portrait24-project-th4",
+      "result_sha256": "1d62903857117dfeb392b713ee2077df9d7cc77d95d81f8dc4bc3ea89143427c",
+      "captures": [
+        {
+          "name": "official-six-4-480002-timeout.png",
+          "sha256": "3059bb5430dbfb0e8d70515036249420b32e41d3e132a6da091175fd82a92bf5",
+          "view": {
+            "held_frames": 25,
+            "end_scene_canonical": true,
+            "width": 540,
+            "input_rendered": true,
+            "world": [
+              27,
+              351,
+              324.75,
+              635.25
+            ],
+            "portrait": true,
+            "buttons": [
+              [
+                69,
+                390.75
+              ],
+              [
+                137,
+                390.75
+              ]
+            ],
+            "height": 960,
+            "capture_method": "adb-screencap",
+            "input_loading": false,
+            "input_menu": false
+          }
+        }
+      ],
+      "receipt": {
+        "request": {
+          "kind": "practice",
+          "run_id": "dba11d85c3e04d77b54fbd0912aa4967",
+          "source_fingerprint": "3431b4b8ae10e48fca7d644209262cd76f7ecaf6958464c2c1a4fd26cc5603e4",
+          "seed": 20261211,
+          "steps_per_draw": 16,
+          "capture": true,
+          "fast": true,
+          "portrait": true,
+          "diagnostic": true,
+          "works": [
+            {
+              "game": 4,
+              "code": "TH48",
+              "level": 46
+            }
+          ],
+          "modes": [
+            "timeout"
+          ],
+          "strict_manifest": true,
+          "max_case_frames": 120000,
+          "case_id": 480002,
+          "machine": "project:reimu_player"
+        },
+        "report": {
+          "source_fingerprint": "3431b4b8ae10e48fca7d644209262cd76f7ecaf6958464c2c1a4fd26cc5603e4",
+          "expected": [
+            {
+              "key": "4/480002/timeout",
+              "mode": "timeout",
+              "kind": "nonspell",
+              "id": 480002,
+              "game": 4
+            }
+          ],
+          "records": [
+            {
+              "initialized": 1,
+              "source_draws": 206,
+              "mode": "timeout",
+              "ended": 1,
+              "passed": true,
+              "kind": "nonspell",
+              "key": "4/480002/timeout",
+              "phase_completed": true,
+              "renders": 116,
+              "frames": 1553,
+              "remaining": 0,
+              "id": 480002,
+              "game": 4
+            }
+          ],
+          "errors": {},
+          "missing": {},
+          "finished": true,
+          "passed": true,
+          "schema": 1,
+          "window": {
+            "platform": "Android",
+            "portrait": true,
+            "height": 960,
+            "width": 540,
+            "renderer": "OpenGL ES 3.0 (4.1 Metal - 89.4) / Android Emulator OpenGL ES Translator (Apple M4 Max) / GL error=0",
+            "jit_enabled": true,
+            "ffi_os": "Linux",
+            "ffi_arch": "arm64"
+          },
+          "planned": 1,
+          "diagnostic": true,
+          "inventory": [
+            {
+              "road": 7,
+              "total": 63,
+              "spell": 0,
+              "game": 4,
+              "nonspell": 56
+            }
+          ],
+          "run_id": "dba11d85c3e04d77b54fbd0912aa4967"
+        },
+        "error": null,
+        "wall_seconds": 50.83626100001857,
+        "apk_sha256": "0b4cafd57083dc84f0bf3a47858196492e64dba24c72ddd6f2867e076ef4e3ba"
+      }
+    },
+    {
+      "game": 5,
+      "project": true,
+      "path": "/tmp/six-android-portrait24-project-th5",
+      "result_sha256": "7e8ecc328756859a14d51206a46b7a67d4d591951f52ba038f607b75aabf895c",
+      "captures": [
+        {
+          "name": "official-six-5-490002-timeout.png",
+          "sha256": "79279647bad5684eced04fd4bd41e50b5838a59f605c50eff969762cbbece16d",
+          "view": {
+            "held_frames": 57,
+            "end_scene_canonical": true,
+            "portrait": true,
+            "input_rendered": true,
+            "width": 540,
+            "height": 960,
+            "world": [
+              27,
+              351,
+              324.75,
+              635.25
+            ],
+            "capture_method": "adb-screencap",
+            "buttons": [
+              [
+                69,
+                390.75
+              ],
+              [
+                137,
+                390.75
+              ]
+            ],
+            "input_loading": false,
+            "input_menu": false
+          }
+        }
+      ],
+      "receipt": {
+        "request": {
+          "kind": "practice",
+          "run_id": "d20d25775312473da273d1f6240bec80",
+          "source_fingerprint": "3431b4b8ae10e48fca7d644209262cd76f7ecaf6958464c2c1a4fd26cc5603e4",
+          "seed": 20261211,
+          "steps_per_draw": 16,
+          "capture": true,
+          "fast": true,
+          "portrait": true,
+          "diagnostic": true,
+          "works": [
+            {
+              "game": 5,
+              "code": "TH49",
+              "level": 47
+            }
+          ],
+          "modes": [
+            "timeout"
+          ],
+          "strict_manifest": true,
+          "max_case_frames": 120000,
+          "case_id": 490002,
+          "machine": "project:reimu_player"
+        },
+        "report": {
+          "window": {
+            "jit_enabled": true,
+            "width": 540,
+            "platform": "Android",
+            "height": 960,
+            "renderer": "OpenGL ES 3.0 (4.1 Metal - 89.4) / Android Emulator OpenGL ES Translator (Apple M4 Max) / GL error=0",
+            "portrait": true,
+            "ffi_os": "Linux",
+            "ffi_arch": "arm64"
+          },
+          "finished": true,
+          "planned": 1,
+          "run_id": "d20d25775312473da273d1f6240bec80",
+          "passed": true,
+          "source_fingerprint": "3431b4b8ae10e48fca7d644209262cd76f7ecaf6958464c2c1a4fd26cc5603e4",
+          "inventory": [
+            {
+              "game": 5,
+              "spell": 0,
+              "total": 65,
+              "road": 7,
+              "nonspell": 58
+            }
+          ],
+          "diagnostic": true,
+          "schema": 1,
+          "expected": [
+            {
+              "game": 5,
+              "kind": "nonspell",
+              "mode": "timeout",
+              "id": 490002,
+              "key": "5/490002/timeout"
+            }
+          ],
+          "records": [
+            {
+              "game": 5,
+              "kind": "nonspell",
+              "phase_completed": true,
+              "ended": 1,
+              "source_draws": 350,
+              "renders": 186,
+              "remaining": 0,
+              "passed": true,
+              "key": "5/490002/timeout",
+              "frames": 2185,
+              "id": 490002,
+              "mode": "timeout",
+              "initialized": 1
+            }
+          ],
+          "errors": {},
+          "missing": {}
+        },
+        "error": null,
+        "wall_seconds": 54.65193441603333,
+        "apk_sha256": "0b4cafd57083dc84f0bf3a47858196492e64dba24c72ddd6f2867e076ef4e3ba"
+      }
+    },
+    {
+      "game": 11,
+      "project": true,
+      "path": "/tmp/six-android-portrait24-project-th11",
+      "result_sha256": "8e6fbcad77364ef5daa8965ade1a86143ef0f78f2d592b4b27bd94962a917a8d",
+      "captures": [
+        {
+          "name": "official-six-11-91001-timeout.png",
+          "sha256": "6f1dc1a6f064ccc37f977b6ba91117a96a8cc770847688cfbf7ef3b0daed7bfa",
+          "view": {
+            "buttons": [
+              [
+                42,
+                231
+              ],
+              [
+                110,
+                231
+              ]
+            ],
+            "input_rendered": true,
+            "height": 960,
+            "capture_method": "adb-screencap",
+            "world": [
+              0,
+              540,
+              165,
+              795
+            ],
+            "held_frames": 53,
+            "end_scene_canonical": true,
+            "portrait": true,
+            "input_menu": false,
+            "input_loading": false,
+            "width": 540
+          }
+        }
+      ],
+      "receipt": {
+        "request": {
+          "kind": "practice",
+          "run_id": "e2e7aae9df3c49dc8428373cd87795e9",
+          "source_fingerprint": "3431b4b8ae10e48fca7d644209262cd76f7ecaf6958464c2c1a4fd26cc5603e4",
+          "seed": 20261211,
+          "steps_per_draw": 16,
+          "capture": true,
+          "fast": true,
+          "portrait": true,
+          "diagnostic": true,
+          "works": [
+            {
+              "game": 11,
+              "code": "TH44",
+              "level": 42
+            }
+          ],
+          "modes": [
+            "timeout"
+          ],
+          "strict_manifest": true,
+          "max_case_frames": 120000,
+          "case_id": 91001,
+          "machine": "project:reimu_player"
+        },
+        "report": {
+          "run_id": "e2e7aae9df3c49dc8428373cd87795e9",
+          "passed": true,
+          "inventory": [
+            {
+              "spell": 54,
+              "nonspell": 33,
+              "road": 7,
+              "game": 11,
+              "total": 94
+            }
+          ],
+          "source_fingerprint": "3431b4b8ae10e48fca7d644209262cd76f7ecaf6958464c2c1a4fd26cc5603e4",
+          "expected": [
+            {
+              "kind": "nonspell",
+              "key": "11/91001/timeout",
+              "id": 91001,
+              "game": 11,
+              "mode": "timeout"
+            }
+          ],
+          "records": [
+            {
+              "kind": "nonspell",
+              "key": "11/91001/timeout",
+              "initialized": 1,
+              "mode": "timeout",
+              "renders": 196,
+              "passed": true,
+              "phase_completed": true,
+              "id": 91001,
+              "remaining": 0,
+              "ended": 1,
+              "game": 11,
+              "frames": 2411
+            }
+          ],
+          "diagnostic": true,
+          "missing": {},
+          "schema": 1,
+          "errors": {},
+          "window": {
+            "ffi_os": "Linux",
+            "ffi_arch": "arm64",
+            "jit_enabled": true,
+            "height": 960,
+            "portrait": true,
+            "renderer": "OpenGL ES 3.0 (4.1 Metal - 89.4) / Android Emulator OpenGL ES Translator (Apple M4 Max) / GL error=0",
+            "platform": "Android",
+            "width": 540
+          },
+          "finished": true,
+          "planned": 1
+        },
+        "error": null,
+        "wall_seconds": 56.877592667005956,
+        "apk_sha256": "0b4cafd57083dc84f0bf3a47858196492e64dba24c72ddd6f2867e076ef4e3ba"
+      }
+    },
+    {
+      "game": 12,
+      "project": true,
+      "path": "/tmp/six-android-portrait24-project-th12",
+      "result_sha256": "7942addda0ca4ea2902378ebe947b4e5fba955e8082ab1f92b5586edaaa592de",
+      "captures": [
+        {
+          "name": "official-six-12-101001-timeout.png",
+          "sha256": "46e7b53d60e112c9da198c8a227d42f1fa2968d9d1d8b540e6a12698de3d34c3",
+          "view": {
+            "end_scene_canonical": true,
+            "input_rendered": true,
+            "buttons": [
+              [
+                69,
+                357
+              ],
+              [
+                137,
+                357
+              ]
+            ],
+            "portrait": true,
+            "world": [
+              27,
+              351,
+              291,
+              669
+            ],
+            "input_loading": false,
+            "input_menu": false,
+            "held_frames": 64,
+            "height": 960,
+            "width": 540,
+            "capture_method": "adb-screencap"
+          }
+        }
+      ],
+      "receipt": {
+        "request": {
+          "kind": "practice",
+          "run_id": "4f535087f06c48a78dfbfd66ca555517",
+          "source_fingerprint": "3431b4b8ae10e48fca7d644209262cd76f7ecaf6958464c2c1a4fd26cc5603e4",
+          "seed": 20261211,
+          "steps_per_draw": 16,
+          "capture": true,
+          "fast": true,
+          "portrait": true,
+          "diagnostic": true,
+          "works": [
+            {
+              "game": 12,
+              "code": "TH45",
+              "level": 43
+            }
+          ],
+          "modes": [
+            "timeout"
+          ],
+          "strict_manifest": true,
+          "max_case_frames": 120000,
+          "case_id": 101001,
+          "machine": "project:reimu_player"
+        },
+        "report": {
+          "run_id": "4f535087f06c48a78dfbfd66ca555517",
+          "passed": true,
+          "finished": true,
+          "source_fingerprint": "3431b4b8ae10e48fca7d644209262cd76f7ecaf6958464c2c1a4fd26cc5603e4",
+          "expected": [
+            {
+              "kind": "nonspell",
+              "key": "12/101001/timeout",
+              "mode": "timeout",
+              "game": 12,
+              "id": 101001
+            }
+          ],
+          "records": [
+            {
+              "key": "12/101001/timeout",
+              "mode": "timeout",
+              "frames": 2400,
+              "kind": "nonspell",
+              "phase_completed": true,
+              "passed": true,
+              "renders": 207,
+              "game": 12,
+              "remaining": 0,
+              "initialized": 1,
+              "captured_source": {
+                "layers": {
+                  "8": 1,
+                  "4": 5,
+                  "21": 4,
+                  "6": 10,
+                  "23": 7,
+                  "11": 4,
+                  "7": 1,
+                  "17": 2
+                },
+                "draws": 38,
+                "scene_level": 43,
+                "stage_visible": true,
+                "bullets": 70,
+                "world": [
+                  27,
+                  351,
+                  291,
+                  669
+                ],
+                "ticks": 658,
+                "clock": 25,
+                "hud_active": true
+              },
+              "ended": 1,
+              "id": 101001
+            }
+          ],
+          "diagnostic": true,
+          "missing": {},
+          "errors": {},
+          "window": {
+            "renderer": "OpenGL ES 3.0 (4.1 Metal - 89.4) / Android Emulator OpenGL ES Translator (Apple M4 Max) / GL error=0",
+            "portrait": true,
+            "ffi_os": "Linux",
+            "ffi_arch": "arm64",
+            "jit_enabled": true,
+            "height": 960,
+            "platform": "Android",
+            "width": 540
+          },
+          "inventory": [
+            {
+              "spell": 39,
+              "road": 7,
+              "total": 78,
+              "nonspell": 32,
+              "game": 12
+            }
+          ],
+          "schema": 1,
+          "planned": 1
+        },
+        "error": null,
+        "wall_seconds": 56.728140083141625,
+        "apk_sha256": "0b4cafd57083dc84f0bf3a47858196492e64dba24c72ddd6f2867e076ef4e3ba"
+      }
+    },
+    {
+      "game": 16,
+      "project": true,
+      "path": "/tmp/six-android-portrait24-project-th16",
+      "result_sha256": "75edb6f4883d6bf2629a39a6542f79876418ef9eb91e79eb09a2475e31082df4",
+      "captures": [
+        {
+          "name": "official-six-16-111001-timeout.png",
+          "sha256": "1200ad035a0b00d7eda7e50956bfb6150f54a541697ff15de95bb8797e719b83",
+          "view": {
+            "end_scene_canonical": true,
+            "input_rendered": true,
+            "portrait": true,
+            "buttons": [
+              [
+                69,
+                357
+              ],
+              [
+                137,
+                357
+              ]
+            ],
+            "width": 540,
+            "height": 960,
+            "world": [
+              27,
+              351,
+              291,
+              669
+            ],
+            "capture_method": "adb-screencap",
+            "input_loading": false,
+            "input_menu": false,
+            "held_frames": 45
+          }
+        }
+      ],
+      "receipt": {
+        "request": {
+          "kind": "practice",
+          "run_id": "c3f354b7c78f4ef49fde2ed92f17d8d0",
+          "source_fingerprint": "3431b4b8ae10e48fca7d644209262cd76f7ecaf6958464c2c1a4fd26cc5603e4",
+          "seed": 20261211,
+          "steps_per_draw": 16,
+          "capture": true,
+          "fast": true,
+          "portrait": true,
+          "diagnostic": true,
+          "works": [
+            {
+              "game": 16,
+              "code": "TH46",
+              "level": 44
+            }
+          ],
+          "modes": [
+            "timeout"
+          ],
+          "strict_manifest": true,
+          "max_case_frames": 120000,
+          "case_id": 111001,
+          "machine": "project:reimu_player"
+        },
+        "report": {
+          "inventory": [
+            {
+              "game": 16,
+              "total": 78,
+              "road": 7,
+              "spell": 40,
+              "nonspell": 31
+            }
+          ],
+          "run_id": "c3f354b7c78f4ef49fde2ed92f17d8d0",
+          "passed": true,
+          "source_fingerprint": "3431b4b8ae10e48fca7d644209262cd76f7ecaf6958464c2c1a4fd26cc5603e4",
+          "window": {
+            "platform": "Android",
+            "portrait": true,
+            "height": 960,
+            "renderer": "OpenGL ES 3.0 (4.1 Metal - 89.4) / Android Emulator OpenGL ES Translator (Apple M4 Max) / GL error=0",
+            "width": 540,
+            "ffi_os": "Linux",
+            "ffi_arch": "arm64",
+            "jit_enabled": true
+          },
+          "planned": 1,
+          "schema": 1,
+          "expected": [
+            {
+              "game": 16,
+              "kind": "spell",
+              "key": "16/111001/timeout",
+              "id": 111001,
+              "mode": "timeout"
+            }
+          ],
+          "records": [
+            {
+              "game": 16,
+              "renders": 150,
+              "frames": 1810,
+              "initialized": 1,
+              "ended": 1,
+              "mode": "timeout",
+              "kind": "spell",
+              "passed": true,
+              "phase_completed": true,
+              "key": "16/111001/timeout",
+              "id": 111001,
+              "remaining": 0
+            }
+          ],
+          "errors": {},
+          "missing": {},
+          "finished": true,
+          "diagnostic": true
+        },
+        "error": null,
+        "wall_seconds": 61.277719957754016,
+        "apk_sha256": "0b4cafd57083dc84f0bf3a47858196492e64dba24c72ddd6f2867e076ef4e3ba"
+      }
+    }
+  ]
+}

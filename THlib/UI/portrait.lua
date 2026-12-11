@@ -24,12 +24,32 @@ function P.configure(s)
     if ok and result then P.requested=enabled
     else lstg.SystemLog('BOSSRUSH_ORIENTATION: '..tostring(message or result)) end
 end
+-- 新六作中，整张原生界面与场地使用同一缩放，保留右侧原作HUD及其资源计数。
+-- PC-98像素上传已自行缩放；TH12/16的屏幕层则在applyMenuView中映射原始640画布。
+function P.originalCanvas()
+    if not P.enabled() then return end
+    for _,row in ipairs({{TH47,400,2},{TH48,400,4},{TH49,400,5},{TH45,480,12},{TH46,480,16}}) do
+        local game,height,id=row[1],row[2],row[3]
+        if game and game.hud and game.hud.active() then
+            return height,id==16 and P.originalLeft or 32
+        end
+    end
+end
+function P.layoutOriginal(left,height)
+    local scale=math.min(1,screen.width/640,screen.height/height)
+    local ox,top=(screen.width-640*scale)/2,(screen.height+height*scale)/2
+    local w=lstg.world
+    w.scrl,w.scrr=ox+left*scale,ox+(left+384)*scale
+    w.scrb,w.scrt=top-(height-16)*scale,top-16*scale
+end
 function P.layoutWorld()
     local w=lstg.world
     if not w then return end
     if not P.worldViews[w] then
         P.worldViews[w]={w.scrl,w.scrr,w.scrb,w.scrt}
     end
+    local height,left=P.originalCanvas()
+    if height then P.layoutOriginal(left or 32,height);return end
     local panel=SequenceResources and SequenceResources.state() and ui and ui.OriginalHUD and ui.OriginalHUD.portraitHeight() or 0
     if NativePlayers and NativePlayers.enabled() and ui and ui.NativeHUD then panel=ui.NativeHUD.compact.height() end
     local width=panel>0 and math.min(WIDTH,(screen.height-panel-40)*(w.r-w.l)/(w.t-w.b)) or WIDTH
@@ -133,6 +153,17 @@ function P.applyMenuView()
     local v=P.menuView
     if not v then
         if not P.covering and P.enabled() and ext and not ext.StageIsMenu() then
+            local height=P.originalCanvas()
+            if height then
+                if height==480 then
+                    local scale=math.min(1,screen.width/640,screen.height/height)
+                    local cx,cy=screen.width/2,screen.height/2
+                    SetViewport(screen.dx,setting.resx+screen.dx,screen.dy,setting.resy+screen.dy)
+                    SetOrtho(cx-cx/scale,cx+(screen.width-cx)/scale,cy-cy/scale,cy+(screen.height-cy)/scale)
+                    SetImageScale(1)
+                end
+                return
+            end
             local w=lstg.world
             SetViewport(w.scrl*screen.scale+screen.dx,w.scrr*screen.scale+screen.dx,
                 w.scrb*screen.scale+screen.dy,w.scrt*screen.scale+screen.dy)
@@ -150,6 +181,13 @@ function P.coverOutside()
     -- 下标指示器等旧组件会主动扩大自己的视口；收尾覆盖保证暂停及特效也不越过场地。
     P.covering=true;SetViewMode('ui')
     local w=lstg.world
+    local height=P.originalCanvas()
+    if height then
+        local scale=math.min(1,screen.width/640,screen.height/height)
+        local bottom,top=(screen.height-height*scale)/2,(screen.height+height*scale)/2
+        rect(0,WIDTH,0,bottom,255,0,0,0);rect(0,WIDTH,top,screen.height,255,0,0,0)
+        P.covering=nil;SetViewMode('ui');return
+    end
     local edge=1/screen.scale -- 原生低分辨率画面放大时，留一个原生像素避免边缘插值漏色。
     rect(0,WIDTH,0,w.scrb+edge,255,0,0,0)
     rect(0,WIDTH,w.scrt-edge,screen.height,255,0,0,0)
@@ -493,6 +531,7 @@ function P.loading(o,render)
     return shared(o,render)
 end
 function P.hud(alpha)
+    if P.originalCanvas() then return end
     SetViewMode('ui')
     local w=lstg.world
     local lifeX,lifeY=P.elementPosition('life')

@@ -1,0 +1,159 @@
+{
+  "passed": true,
+  "scope": "共用深度/模板与渲染命令修复后，正式构建macOS Metal的TH11 92001和TH12 104000超时流程及战场截图定向回归；不代表本轮重做全部Mac六作验收。",
+  "patch_sha256": "d4484a8083731476ea989888d23e6fa7439e4051abc62ecd199abb812c344585",
+  "quad_batch_sha256": "fd15d1068feb939b749a09fd30cb564e2c36b3eb0ef935a146736652c86e7975",
+  "runs": [
+    {
+      "game": 11,
+      "case_id": 92001,
+      "mode": "timeout",
+      "path": "/tmp/six-android-mac-clear24-th11",
+      "result_sha256": "23ebb697f87da7c3760207459425437a150918e0f1eefbf7082e7e3415e72a65",
+      "screenshot_sha256": "5c369a8f4527e484591c90d747d86d1942efb92b95489ace860da77297e780e9",
+      "receipt": {
+        "exit_code": 0,
+        "wall_seconds": 25.525302917230874,
+        "error": null,
+        "report": {
+          "passed": true,
+          "run_id": "6f6289691eb84ba6b9248347759481f9",
+          "inventory": [
+            {
+              "total": 94,
+              "game": 11,
+              "spell": 54,
+              "road": 7,
+              "nonspell": 33
+            }
+          ],
+          "schema": 1,
+          "source_fingerprint": "7262e71ac57e9ce5d4af7e613d3971d4c9c2ebd78b8d608b4cab97f48cc14501",
+          "diagnostic": true,
+          "records": [
+            {
+              "key": "11/92001/timeout",
+              "kind": "nonspell",
+              "phase_completed": true,
+              "game": 11,
+              "remaining": 0,
+              "initialized": 1,
+              "ended": 1,
+              "mode": "timeout",
+              "frames": 2412,
+              "id": 92001,
+              "passed": true,
+              "renders": 143
+            }
+          ],
+          "expected": [
+            {
+              "key": "11/92001/timeout",
+              "game": 11,
+              "id": 92001,
+              "mode": "timeout",
+              "kind": "nonspell"
+            }
+          ],
+          "missing": {},
+          "finished": true,
+          "planned": 1,
+          "window": {
+            "activation_policy": 2,
+            "focused": false,
+            "visible": false
+          },
+          "errors": {}
+        }
+      },
+      "binary": "9b5ffa66e8cef5b1bb60f6ca4e393a9ab44f0343352d24b69907485347d70bb9",
+      "fingerprints_sha256": "33a50144834a25cbf7e0b0fc4832f07775170bd6ff5ec291a3048ed49b6bd722"
+    },
+    {
+      "game": 12,
+      "case_id": 104000,
+      "mode": "timeout",
+      "path": "/tmp/six-android-mac-clear24-th12",
+      "result_sha256": "4df5fd3f3757c2db75212e2d1132b58686eba4de467a2849e48a8a118b1f5608",
+      "screenshot_sha256": "65e07251575ca26b61743d56c12d935a699ede0bbe764545c03f537647ba36d7",
+      "receipt": {
+        "exit_code": 0,
+        "wall_seconds": 48.55875312536955,
+        "error": null,
+        "report": {
+          "expected": [
+            {
+              "kind": "road",
+              "game": 12,
+              "mode": "timeout",
+              "id": 104000,
+              "key": "12/104000/timeout"
+            }
+          ],
+          "finished": true,
+          "inventory": [
+            {
+              "road": 7,
+              "spell": 39,
+              "game": 12,
+              "nonspell": 32,
+              "total": 78
+            }
+          ],
+          "planned": 1,
+          "passed": true,
+          "window": {
+            "visible": false,
+            "focused": false,
+            "activation_policy": 2
+          },
+          "run_id": "d970518062e849b985439555510a188c",
+          "missing": {},
+          "schema": 1,
+          "source_fingerprint": "7262e71ac57e9ce5d4af7e613d3971d4c9c2ebd78b8d608b4cab97f48cc14501",
+          "diagnostic": true,
+          "records": [
+            {
+              "ended": 1,
+              "kind": "road",
+              "mode": "timeout",
+              "key": "12/104000/timeout",
+              "id": 104000,
+              "frames": 8843,
+              "renders": 546,
+              "phase_completed": true,
+              "passed": true,
+              "captured_source": {
+                "hud_active": true,
+                "draws": 38,
+                "world": [
+                  192,
+                  576,
+                  46,
+                  494
+                ],
+                "scene_level": 43,
+                "stage_visible": true,
+                "clock": -1,
+                "bullets": 16,
+                "ticks": 597,
+                "layers": {
+                  "23": 7,
+                  "11": 8,
+                  "20": 4,
+                  "21": 4
+                }
+              },
+              "initialized": 1,
+              "remaining": 0,
+              "game": 12
+            }
+          ],
+          "errors": {}
+        }
+      },
+      "binary": "9b5ffa66e8cef5b1bb60f6ca4e393a9ab44f0343352d24b69907485347d70bb9",
+      "fingerprints_sha256": "33a50144834a25cbf7e0b0fc4832f07775170bd6ff5ec291a3048ed49b6bd722"
+    }
+  ]
+}

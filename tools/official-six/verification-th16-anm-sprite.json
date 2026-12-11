@@ -5,7 +5,7 @@
   "max_absolute_error": 0,
   "scope": "原始465C40/4660B0及465280二维顶点生成；四模式、四色模式、父色/全局色、UV缩放、相机偏移、像素中心与视口裁剪。仅GPU状态提交464F10和批次写入465B50为边界夹具；不验证实际采样/混合/像素或整游戏。",
   "code_sha256": {
-    "mod/GAME/original/16/anm_sprite.lua": "93e3fe93a22685702950d01fe85c4b0d8cb2390005dc27cae55645532b26b137",
+    "mod/GAME/original/16/anm_sprite.lua": "64cdf96ca0d80b57586cb98f568e6c057bd9c65d758fe53d8b9841e9914bad2d",
     "mod/GAME/original/16/anm_geometry.lua": "8fbd11190b2dde53875a57d8c651bf114dfa37afd933f143ac25508c76f4e937",
     "mod/GAME/original/modern_vm.lua": "d3f0cf3e98b9330b1251c981c753fddb6f38bdec4272c935f581589fba46fa68"
   }
