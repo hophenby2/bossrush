@@ -55,7 +55,7 @@
   let ss=b.ss[0];for(const v of b.ss){if(v[1]>t)break;ss=v;}const [mode,t0,tm,t1,x0,y0,xm,ym,x1,y1]=ss,span=t1-t0;if(!span)return [x0,y0,0,0];const u=(t-t0)/span;let x=x0+(x1-x0)*u,y=y0+(y1-y0)*u,vx=(x1-x0)/span,vy=(y1-y0)/span;if(mode){const m=(tm-t0)/span,cx=(xm-x0-(x1-x0)*m)/(m*(m-1)),cy=(ym-y0-(y1-y0)*m)/(m*(m-1));x+=cx*u*(u-1);y+=cy*u*(u-1);vx+=cx*(2*u-1)/span;vy+=cy*(2*u-1)/span;}return [x,y,vx,vy];
  }
  function draw(){const card=cards[cardKey],route=card.route,p=route[frame],next=route[Math.min(frame+1,route.length-1)],theme={bg:color('--background'),fg:color('--foreground'),muted:color('--muted-foreground'),grid:color('--border'),path:color('--viz-series-1'),event:color('--destructive')};
-  $('version').textContent='内核 '+(card.kernel_sha256?.slice(0,12)||'旧记录')+(card.recording_sha256?' · 记录 '+card.recording_sha256.slice(0,12):'')+' · '+(card.source_label||'实际记录')+' · 预测a=0';$('safety').value=safety;
+  $('version').textContent='内核 '+(card.kernel_sha256?.slice(0,12)||'旧记录')+(card.recording_sha256?' · 记录 '+card.recording_sha256.slice(0,12):'')+' · '+(card.source_label||'实际记录')+' · 预测a=0'+(card.direction_error_degrees?' · 梯形方向误差±'+card.direction_error_degrees+'°':'');$('safety').value=safety;
   $('card').value=cardKey;$('view').value=view;$('trail').checked=showTrail;$('speed').value=String(speed);$('frame').max=route.length-1;$('frame').value=frame;$('play').textContent=playing?'暂停':'播放';
   $('time').textContent='T'+frame+' · '+(frame/60).toFixed(2)+' / '+((route.length-1)/60).toFixed(2)+'秒';
   $('position').textContent='自机 ('+p[0].toFixed(2)+', '+p[1].toFixed(2)+')　下一帧 Δ('+ (next[0]-p[0]).toFixed(2)+', '+(next[1]-p[1]).toFixed(2)+')';
@@ -107,7 +107,7 @@
   for(const event of card.events){if(event.t>frame||(!showTrail&&event.t<frame-180))continue;const point=xy(...route[event.t]);ctx.strokeStyle=theme.event;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(point[0]-3,point[1]);ctx.lineTo(point[0]+3,point[1]);ctx.moveTo(point[0],point[1]-3);ctx.lineTo(point[0],point[1]+3);ctx.stroke();}
   const pp=xy(...p);ctx.strokeStyle=theme.bg;ctx.lineWidth=4;ctx.beginPath();ctx.arc(...pp,6,0,2*Math.PI);ctx.stroke();ctx.strokeStyle=theme.path;ctx.lineWidth=2;ctx.beginPath();ctx.arc(...pp,6,0,2*Math.PI);ctx.stroke();ctx.fillStyle=theme.fg;ctx.beginPath();ctx.arc(...pp,2,0,2*Math.PI);ctx.fill();ctx.restore();
   const previous=card.events.filter(e=>e.t<=frame).at(-1);$('detail').textContent=(previous?'最近必要操作：T'+previous.t+'（'+(previous.t/60).toFixed(2)+'秒）':'尚未发生必要操作')+'　· 当前视野内子弹 '+bulletCount+' 颗 · '+(card.source_label||'原版计数器')+' '+(card.first+frame)+(card.initial_position?' · 初始位置 ('+card.initial_position.join(', ')+')':'');
-  $('detail').textContent+=snapshot?' · 安全区预测快照T'+snapshot[0]+'（黄15 / 绿60 / 蓝120帧，当前速度方向，a=0）':' · 此旧记录未保存分级安全区';
+  $('detail').textContent+=snapshot?' · 安全区预测快照T'+snapshot[0]+'（黄15 / 绿60 / 蓝120帧，当前速度方向，a=0'+(card.direction_error_degrees?'，梯形误差至少±'+card.direction_error_degrees+'°':'')+'）':' · 此旧记录未保存分级安全区';
  }
  function stop(){playing=false;last=0;remainder=0;}
  function seek(n){stop();frame=Math.max(0,Math.min(cards[cardKey].route.length-1,Math.round(n)));draw();save();}

@@ -186,7 +186,7 @@ def build(source, out, summary):
     portable = {k: summary[k] for k in ['schema', 'kernel_sha256', 'source_fingerprint', 'seed_base', 'start_area', 'start_areas', 'prediction', 'score_formula', 'human_difficulty_calibration_passed', 'validation', 'scores', 'native']}
     (out / 'results.json').write_text(json.dumps(portable, ensure_ascii=False, indent=2) + '\n')
     shutil.copy2(ROOT / 'tools/threat_v2/WEIGHTED_REGIONS.zh-CN.md', out / 'METHOD.zh-CN.md')
-    (out / 'README.zh-CN.txt').write_text('最后一轮走法交互图\n\n解压整个包后，用浏览器打开index.html。data目录保存全部走位、弹场、贴图与分级安全区；不需要原作、游戏安装目录或本地临时数据。\n也可把整个目录交给任意静态HTTP服务，入口仍是index.html。\n\n七张移植宿主完整时限，另含神德、无双、荷取三条原版闭环。只包含内核' + summary['kernel_sha256'] + '的最后一轮记录，不包含历史版本。\n\n安全区为原求解器导出的15/60/120帧预测，压缩不改变区间；评分仍有未校准项，详见results.json。\n')
+    (out / 'README.zh-CN.txt').write_text('最后一轮走法交互图\n\n保持完整目录结构，用浏览器打开index.html。data目录保存全部走位、弹场、贴图与分级安全区；不需要原作、游戏安装目录或本地临时数据。\n也可把整个目录交给任意静态HTTP服务，入口仍是index.html。\n\n七张移植宿主完整时限，另含神德、无双、荷取三条原版闭环。只包含内核' + summary['kernel_sha256'] + '的最后一轮记录，不包含历史版本。\n\n安全区为原求解器导出的15/60/120帧预测，压缩不改变区间；评分仍有未校准项，详见results.json。\n')
     (out / '.nojekyll').touch()
     files = [dict(file=p.relative_to(out).as_posix(), bytes=p.stat().st_size, sha256=digest(p))
              for p in sorted(out.rglob('*')) if p.is_file()]
@@ -225,7 +225,7 @@ def verify(out):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--source', type=Path)
-    p.add_argument('--summary', type=Path, default=Path(__file__).with_name('weighted_regions_20261210.json'))
+    p.add_argument('--summary', type=Path, default=Path(__file__).with_name('direct_room_regions_20261211.json'))
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--zip', type=Path)
     p.add_argument('--verify-only', action='store_true')

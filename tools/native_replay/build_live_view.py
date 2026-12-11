@@ -28,6 +28,7 @@ def main():
     p.add_argument('--frame',type=int,help='初始显示帧，不影响运行记录')
     a=p.parse_args();folder=a.run
     result=json.loads((folder/'live-result.json').read_text());spec=result['case']
+    policy=json.loads((folder/'solver.refuge.json').read_text())
     assert result['kind']=='original_th10_live_solver_inputs'
     assert result['native_input_mismatches']==0 and result['maximum_input_feedback_error']<1e-4
     first=spec['first'];last=first+result['frames']-1;stage=spec['stage']
@@ -74,6 +75,10 @@ def main():
               lasers=lasers,first=first,default_frame=peak['start_frame'] if a.frame is None else max(0,min(a.frame,len(route)-1)),
               kernel_sha256=result['kernel_sha256'],initial_position=initial,source_label='原版闭环 · 原版计数器',display_error=fit_error+compact_error+.02)
     card['safety_regions']=load_regions(folder/'safety-regions.bin.gz')
+    card['direction_error_degrees']=policy.get('direction_error_degrees',0)
+    card['region_space_weight']=policy.get('region_space_weight',3)
+    card['region_area_power']=policy.get('region_area_power',2)
+    card['region_area_measure']=policy.get('region_area_measure','local_connected_flood_v1')
     with scene_path.open('rb') as f:card['recording_sha256']=hashlib.file_digest(f,'sha256').hexdigest()
     payload=base64.b64encode(gzip.compress(json.dumps({'cards':{str(key):card}},separators=(',',':'),ensure_ascii=False).encode(),mtime=0)).decode()
     source=Path(__file__).with_name('actual_route_view.template.html').read_text()

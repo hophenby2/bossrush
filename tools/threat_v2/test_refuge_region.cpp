@@ -6,6 +6,55 @@ Row circle(int id,double x,double y,double r){
  Row row{};row.v[1]=id;row.v[3]=0;row.v[4]=x;row.v[5]=y;row.v[6]=row.v[7]=r;row.v[11]=1;return row;
 }
 int main(){
+ {auto makeRoom=[](int rearWidth,bool rotate){RoomRows free{};
+   for(int y=0;y<roomSide;++y)for(int x=0;x<roomSide;++x){
+    int dx=(rotate?y:x)-roomCenter,dy=(rotate?x:y)-roomCenter;
+    if(std::abs(dx)<=1||(dy>=6&&std::abs(dx)<=rearWidth))free[y]|=uint64_t(1)<<x;
+   }return free;
+  };
+  // 3像素窄口后即使连接大空地，口内也只能支配眼前的窄域。
+  assert(directRoomArea(makeRoom(4,false))==60);
+  assert(directRoomArea(makeRoom(20,false))==60);
+  assert(directRoomArea(makeRoom(20,true))==60);
+  RoomRows oneSide{};for(int y=0;y<roomSide;++y)oneSide[y]=(uint64_t(1)<<21)-1;
+  assert(directRoomArea(oneSide)==400); // 单侧弹墙旁依旧可原地等，不要求退离墙。
+  auto full=oneSide;for(auto&row:full)row=(uint64_t(1)<<roomSide)-1;
+  assert(directRoomArea(full)==400);
+  // 路径对齐掩码与候选区域采用同一种面积，不能在其中一条计算路径漏掉窄口限制。
+  Capture c(33);for(int t=0;t<=120;++t)c.starts.push_back(0);c.starts.push_back(0);
+  SafetyRegions atlas(c,{0,0});ControlRooms rooms(atlas);ControlRooms::Mask blocked{};
+  auto free=makeRoom(20,false);
+  for(int y=0;y<roomSide;++y)for(int x=0;x<roomSide;++x)if(!(free[y]&(uint64_t(1)<<x))){
+   int at=y*roomSide+x;blocked[at/64]|=uint64_t(1)<<(at%64);
+  }
+  assert(rooms.area(blocked)==60);
+  assert(usableRoomArea(roomSide,roomSide,roomCenter*roomSide+roomCenter,[&](int i){return bool(free[i/roomSide]&(uint64_t(1)<<(i%roomSide)));})==60);
+ }
+ {auto spread=directionPerceptionSpread({0,-2});
+  assert(std::abs(spread.x-2*std::tan(.25*pi/180))<1e-12&&spread.y==0);
+  Moving m{circle(1,0,100,1),0,-2,0,spread.x,spread.y};m.row.v[3]=2;m.row.v[17]=4;
+  auto near=extrapolateObserved(m,15),far=extrapolateObserved(m,120);
+  assert(near.v[4]==0&&near.v[5]==70&&far.v[4]==0&&far.v[5]==-140);
+  assert(far.v[18]==8*near.v[18]); // 角误差向远端展开，不能变成固定宽度平行四边形。
+  Capture c(33);c.margin=1;c.preferenceFromPrediction=true;
+  for(int t=0;t<=120;++t){c.starts.push_back(c.rows.size());c.rows.push_back(extrapolateObserved(m,t));}
+  c.starts.push_back(c.rows.size());SafetyRegions atlas(c,{0,-176});
+  assert(!atlas.blocked(atlas.index({3,100}),0,1));
+  assert(!atlas.blocked(atlas.index({3,70}),15,16));
+  assert(atlas.blocked(atlas.index({3,-140}),120,121));
+  assert(!atlas.blocked(atlas.index({4,-140}),120,121));
+  Frame actual;actual.add(far,33);assert(actual.guardedHit({3,-140},1)<0);
+  auto stopped=directionPerceptionSpread({0,0});assert(stopped.x==0&&stopped.y==0);
+ } // 模糊方向只改变预测安全区，真实判定与a=0中心速度不变。
+ {auto spread=directionPerceptionSpread({1,-1});
+  Moving m{circle(1,0,0,.5),1,-1,0,spread.x,spread.y};m.row.v[3]=2;m.row.v[17]=4;
+  Capture c(33);c.preferenceFromPrediction=true;
+  for(int t=0;t<=120;++t){c.starts.push_back(c.rows.size());c.rows.push_back(extrapolateObserved(m,t));}
+  c.starts.push_back(c.rows.size());SafetyRegions atlas(c,{0,0});
+  assert(!atlas.blocked(atlas.index({16,-14}),15,16));
+  assert(atlas.blocked(atlas.index({121,-119}),120,121));
+  assert(!atlas.blocked(atlas.index({121,-121}),120,121));
+ } // 斜向预测保留角误差的相关方向，不能将梯形再包成横竖扩大的矩形。
  assert(Driver::areaPenalty(4)>50*Driver::areaPenalty(100));
  assert(Driver::areaPenalty(25)>Driver::areaPenalty(100));
  assert(Driver::areaPenalty(100)>Driver::areaPenalty(225));

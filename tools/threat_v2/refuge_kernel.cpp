@@ -25,6 +25,13 @@ constexpr double pi=3.14159265358979323846;
 struct Row {double v[20];};
 struct Point {double x,y;};
 struct Moving {Row row;double vx=0,vy=0,vr=0,uncertaintyX=0,uncertaintyY=0;};
+constexpr double directionErrorDegrees=.25;
+Point directionPerceptionSpread(Point velocity){
+ // 目测方向的固定小角度误差：横向误差随外推距离增长，扫掠区为梯形。
+ // 这不是加速度；预测中心仍沿当前速度做a=0外推。
+ double slope=std::tan(directionErrorDegrees*pi/180);
+ return {-velocity.y*slope,velocity.x*slope};
+}
 Point observedLateralSpread(Point velocity,const std::deque<std::pair<int,Point>>&samples){
  double speed=std::hypot(velocity.x,velocity.y),largest=0;
  Point normal=speed>0?Point{-velocity.y/speed,velocity.x/speed}:Point{0,0};
@@ -520,22 +527,41 @@ struct Capture {
 };
 bool inside(Point p){return p.x>=-184&&p.x<=184&&p.y>=-208&&p.y<=playerMotion.top;}
 double length(Point p,Point q){return std::hypot(p.x-q.x,p.y-q.y);}
-// 择位的二维后备空间：同一预测窗口内始终可停留的局部点集占比。
-// 24=低速2×反应12，仅为比较站位周围空间的观察尺度，不用于定义区域身份或计分。
-// 修正域必须包含实际位置，但不要求位置居中。允许区域向空的一侧展开，
-// 不把一侧近弹误读成整片区域狭小。全程使用二维连通面积。
-template<class Free> double connectedRoom(int w,int h,int center,Free free){
- if(center<0||!free(center))return 0;double best=0;
+// 当前站位可直接展开的二维区域。一个格子只有在它与自机之间的整片
+// 横纵偏移组合都自由时才计入；穿过窄口、绕过障碍才到的空地不能借给口内。
+// 不是到某个落点的距离，也不以通道截面代替面积。全局连通区仍用于区域身份。
+// 20×20观察窗可向任意一侧展开，不要求自机居中；单侧弹墙不会凭空制造费用。
+constexpr int roomSide=41,roomCenter=20;
+using RoomRows=std::array<uint64_t,roomSide>;
+double directRoomArea(const RoomRows&free){
+ constexpr uint64_t rowMask=(uint64_t(1)<<roomSide)-1,centerBit=uint64_t(1)<<roomCenter;
+ if(!(free[roomCenter]&centerBit))return 0;
+ RoomRows usable{};
+ for(int sign:{-1,1}){uint64_t common=rowMask;
+  for(int y=roomCenter;y>=0&&y<roomSide;y+=sign){
+   common&=free[y];if(!(common&centerBit))break;
+   uint64_t leftBlocked=(~common)&(centerBit-1);
+   uint64_t rightBlocked=(~common)&rowMask&~((centerBit<<1)-1);
+   int left=leftBlocked?64-__builtin_clzll(leftBlocked):0;
+   int right=rightBlocked?__builtin_ctzll(rightBlocked):roomSide;
+   usable[y]=((uint64_t(1)<<right)-1)&(~uint64_t(0)<<left);
+  }
+ }
+ int best=0;
  for(int oy:{10,0,19})for(int ox:{10,0,19}){
-  int left=std::clamp(center%w-ox,0,w-20),bottom=std::clamp(center/w-oy,0,h-20);
-  int start=(center/w-bottom)*20+center%w-left;std::array<unsigned char,400> seen{};seen[start]=1;std::vector<int> todo{start};
-  auto available=[&](int x,int y){return free((bottom+y)*w+left+x);};
-  for(size_t at=0;at<todo.size();++at){int x=todo[at]%20,y=todo[at]/20;
-   for(int dy=-1;dy<=1;++dy)for(int dx=-1;dx<=1;++dx){int xx=x+dx,yy=y+dy,i=yy*20+xx;
-    if(xx<0||xx>=20||yy<0||yy>=20||seen[i]||!available(xx,yy))continue;
-    if(dx&&dy&&(!available(xx,y)||!available(x,yy)))continue;seen[i]=1;todo.push_back(i);}
-  }best=std::max(best,double(todo.size()));if(best==400)return best;
- }return best;
+  uint64_t window=((uint64_t(1)<<20)-1)<<(roomCenter-ox);int area=0;
+  for(int y=roomCenter-oy;y<roomCenter-oy+20;++y)area+=__builtin_popcountll(usable[y]&window);
+  best=std::max(best,area);if(best==400)return best;
+ }
+ return best;
+}
+template<class Free> double usableRoomArea(int w,int h,int center,Free free){
+ if(center<0||!free(center))return 0;RoomRows rows{};
+ for(int y=0;y<roomSide;++y)for(int x=0;x<roomSide;++x){
+  int xx=center%w+x-roomCenter,yy=center/w+y-roomCenter;
+  if(xx>=0&&xx<w&&yy>=0&&yy<h&&free(yy*w+xx))rows[y]|=uint64_t(1)<<x;
+ }
+ return directRoomArea(rows);
 }
 
 // 每个格子记录未来哪些帧会被当前已见弹体占据。候选是时间窗口内的
@@ -584,8 +610,7 @@ struct SafetyRegions {
  double roomWindow(Point p,int begin,bool exact,int span)const{
   int i=index(p),end=std::min(121,begin+span);if(i<0||blocked(i,begin,end))return 0;
   if(exact){uint64_t key=(uint64_t(span)<<56)|(uint64_t(begin)<<32)|uint32_t(i);auto found=roomAreas.find(key);if(found!=roomAreas.end())return found->second;
-   if(roomWindow(p,begin,false,span)==400)return roomAreas[key]=400;
-   return roomAreas[key]=connectedRoom(w,h,i,[&](int j){return !blocked(j,begin,end);});}
+   return roomAreas[key]=usableRoomArea(w,h,i,[&](int j){return !blocked(j,begin,end);});}
   int cacheKey=begin*128+span;auto found=roomSums.find(cacheKey);
   if(found==roomSums.end()){std::vector<int> sums((w+1)*(h+1));
    for(int y=0;y<h;++y)for(int x=0;x<w;++x)sums[(y+1)*(w+1)+x+1]=int(!blocked(y*w+x,begin,end))+sums[y*(w+1)+x+1]+sums[(y+1)*(w+1)+x]-sums[y*(w+1)+x];
@@ -613,10 +638,10 @@ struct SafetyRegions {
    }m.regions.push_back(r);
   }return m;
  }
- // 20×20邻域内属于同一候选区域的连通修正面积。窗口允许向空的一侧展开；
- // 实际路径每一帧的等待、移动都累计对应连通区域的面积代价。
+ // 20×20邻域内属于同一候选区域、从当前位置直接可用的面积。
+ // 实际路径每一帧的等待、移动都累计同一种面积代价。
  double correctionArea(const Map&m,int id,Point p,int arrive=-1)const{
-  return connectedRoom(w,h,index(p),[&](int i){return m.labels[i]==id&&(arrive<0||!blocked(i,arrive,m.end));});
+  return usableRoomArea(w,h,index(p),[&](int i){return m.labels[i]==id&&(arrive<0||!blocked(i,arrive,m.end));});
  }
  std::vector<double> distanceTo(const Map&m,int id,bool includeArea=false,double*maximumArea=nullptr)const{
   // 到整片区域的距离场；不存在指定中心点或离散落点枚举。
@@ -859,23 +884,13 @@ struct ControlRooms {
  }
  static void combine(Mask&to,const Mask&from){for(int i=0;i<bits;++i)to[i]|=from[i];}
  double area(const Mask&blocked){auto old=areas.find(blocked);if(old!=areas.end())return old->second;
-  struct Window {int left,bottom,start;Mask cells;};
-  static const auto windows=[](){std::array<Window,9> result{};int n=0;for(int oy:{10,0,19})for(int ox:{10,0,19}){
-   auto&w=result[n++];w.left=20-ox;w.bottom=20-oy;w.start=oy*20+ox;
-   for(int y=0;y<20;++y)for(int x=0;x<20;++x){int i=(w.bottom+y)*side+w.left+x;w.cells[i/64]|=uint64_t(1)<<(i%64);}}
-   return result;}();
-  constexpr int center=20*side+20;if(blocked[center/64]&(uint64_t(1)<<(center%64)))return areas[blocked]=0;
-  std::array<std::pair<int,int>,9> order;for(int n=0;n<9;++n){int count=400;for(int k=0;k<bits;++k)count-=__builtin_popcountll(blocked[k]&windows[n].cells[k]);
-   if(count==400)return areas[blocked]=400;order[n]={count,n};}
-  std::sort(order.rbegin(),order.rend());int best=0;
-  for(auto item:order){if(item.first<=best)break;const auto&w=windows[item.second];std::array<unsigned char,400> free{},seen{};
-   for(int y=0;y<20;++y)for(int x=0;x<20;++x){int i=(w.bottom+y)*side+w.left+x;free[y*20+x]=!(blocked[i/64]&(uint64_t(1)<<(i%64)));}
-   std::array<int,400> queue{};int count=1;queue[0]=w.start;seen[w.start]=1;
-   for(int at=0;at<count;++at){int x=queue[at]%20,y=queue[at]/20;
-    for(int dy=-1;dy<=1;++dy)for(int dx=-1;dx<=1;++dx){int xx=x+dx,yy=y+dy,i=yy*20+xx;if(xx<0||xx>=20||yy<0||yy>=20||seen[i]||!free[i])continue;
-     if(dx&&dy&&(!free[y*20+xx]||!free[yy*20+x]))continue;seen[i]=1;queue[count++]=i;}}
-   best=std::max(best,count);
-  }return areas[blocked]=best;
+  static_assert(side==roomSide,"same local region geometry");RoomRows rows{};
+  for(int y=0;y<side;++y){int at=y*side,shift=at%64;
+   uint64_t row=blocked[at/64]>>shift;
+   if(shift+side>64)row|=blocked[at/64+1]<<(64-shift);
+   rows[y]=~row&((uint64_t(1)<<side)-1);
+  }
+  return areas[blocked]=directRoomArea(rows);
  }
 };
 
@@ -1084,18 +1099,21 @@ struct Driver {
   // 面积本身的非线性代价：极小区域重罚，20×20后饱和；不用面积变化率。
   return sq(std::max(0.,400/std::max(1.,area)-1));
  }
+ static constexpr double spaceWeight=3;
+ static constexpr int areaPower=2;
+ static constexpr const char*areaMeasure="direct_2d_room_no_neck_borrowing_v1";
  struct RegionCost {
   double distance=0,directionKeyFrames=0,operations=0,outputWork=0,trafficWork=0,exposure=0,timingWork=0;
   double total()const{
    // 同一120帧路径上的面积、距离、输入、输出与来弹通量只各计一次。
-   return distance/20+.25*directionKeyFrames/60+.5*operations+outputWork+trafficWork+3*exposure+3*timingWork;
+   return distance/20+.25*directionKeyFrames/60+.5*operations+outputWork+trafficWork+spaceWeight*exposure+3*timingWork;
   }
  };
  struct RegionTarget{double x0=0,y0=0;int w=0,h=0,id=-1;std::vector<int> labels;
   bool contains(Point p)const{int x=int(std::round(p.x-x0)),y=int(std::round(p.y-y0));return id>=0&&x>=0&&x<w&&y>=0&&y<h&&labels[y*w+x]==id;}
   double correction(Point p)const{
    if(!contains(p))return 0;int x=int(std::round(p.x-x0)),y=int(std::round(p.y-y0));
-   return connectedRoom(w,h,y*w+x,[&](int i){return labels[i]==id;});
+   return usableRoomArea(w,h,y*w+x,[&](int i){return labels[i]==id;});
   }
  }goalRegion;
  struct RegionPlan {std::vector<Point> path;int begin=0,end=0,id=-1;double area=0,cost=1e99;RegionTarget region;double previousCost=1e99;};
@@ -1203,7 +1221,7 @@ struct Driver {
   for(int t=1;t<=H;++t)for(int gy=0;gy<gh;++gy)for(int gx=0;gx<gw;++gx){double area=0,heldArea=0;
    for(auto corner:std::array<std::pair<int,int>,5>{{{0,0},{3,0},{0,3},{3,3},{1,1}}})
     {Point q=sample(gx,gy,corner.first,corner.second);area=std::max(area,atlas.roomNow(q,t,false));heldArea=std::max(heldArea,atlas.room15(q,t,false));}
-   space[t*G+gy*gw+gx]=float(3*areaPenalty(area)/60);stationary[t*G+gy*gw+gx]=float(3*areaPenalty(heldArea)/60);
+   space[t*G+gy*gw+gx]=float(spaceWeight*areaPenalty(area)/60);stationary[t*G+gy*gw+gx]=float(spaceWeight*areaPenalty(heldArea)/60);
   }
   std::vector<float> outputFuture=future,outputGrid(G,0);
   if(!fireRays.empty()&&!fireTargets.empty())for(int gy=0;gy<gh;++gy)for(int gx=0;gx<gw;++gx){double loss=6;
@@ -1251,7 +1269,7 @@ struct Driver {
      if(n.work>=best.cost)continue; // 其余所有项非负，只剪去已不可能改进的路径。
      n.here=&rooms.mask(t,q);ControlRooms::Mask combined=*n.here;
      int parent=at;for(int k=t-1;k>=std::max(1,t-14);--k){ControlRooms::combine(combined,*layers[k][parent].here);parent=layers[k][parent].parent;}
-     rooms.bound(combined,q);n.work+=3*areaPenalty(rooms.area(combined))/60+flowLoss(t,q,i)*(distance/20+1./60);
+     rooms.bound(combined,q);n.work+=spaceWeight*areaPenalty(rooms.area(combined))/60+flowLoss(t,q,i)*(distance/20+1./60);
      if(n.work>=best.cost)continue;
      n.output+=outputLoss(q,i);int cell=coarse(q);n.rank=n.work+n.output+(cell<0?1e12:(searchMode==2?outputFuture:future)[t*G+cell]);
      int64_t key=(((int64_t(std::llround((q.x+184)*2))<<20)+int64_t(std::llround((q.y+208)*2)))<<8)+dir;
@@ -1419,6 +1437,8 @@ struct Driver {
   for(const auto &r:observed){
    int64_t key=int64_t(r.v[1])*65536+int64_t(r.v[2]);auto old=history.find(key);
    auto m=observedMotion(r,old==history.end()?nullptr:&old->second.row,old==history.end()?0:tick-old->second.tick);
+   if(r.v[3]<=2&&r.v[12]==0){auto spread=directionPerceptionSpread({m.vx,m.vy});
+    m.uncertaintyX=spread.x;m.uncertaintyY=spread.y;}
    if(synchronousObservations&&r.v[3]<=2&&r.v[12]==0&&r.v[11]==1){auto&samples=velocityObservations[key];
     auto phase=phaseStart.find(key);
     if((phase!=phaseStart.end()&&phase->second==tick)||std::hypot(m.vx,m.vy)<1e-6)samples.clear();
@@ -1426,7 +1446,8 @@ struct Driver {
     Point spread=observedLateralSpread({m.vx,m.vy},samples);
     // 只把已见去向的法向变化用于择位置信度；沿弹道的加减速不扩成一条长尾。
     // 预测中心始终是当前速度、a=0，真实判定和必要移动仍由中心预测检查。
-    if(std::hypot(spread.x,spread.y)*120>margin){m.uncertaintyX=spread.x;m.uncertaintyY=spread.y;}
+    if(std::hypot(spread.x,spread.y)>std::hypot(m.uncertaintyX,m.uncertaintyY)){
+     m.uncertaintyX=spread.x;m.uncertaintyY=spread.y;}
     samples.push_back({tick,{m.vx,m.vy}});
    }
    motion[key]=m;
@@ -2193,7 +2214,7 @@ void refuge_finish(const char* prefix){
  for(int y=0;y<Driver::FLOW_H;++y)for(int x=0;x<Driver::FLOW_W;++x)flow<<-184+8*x<<'\t'<<-208+8*y<<'\t'<<d.entryFlow[y*Driver::FLOW_W+x]<<'\n';
  gzFile snapshots=gzopen((std::string(prefix)+".snapshots.f64.gz").c_str(),"wb3");
  for(const auto&s:d.snapshots){double header[]={double(s.tick),s.p.x,s.p.y,double(s.rows.size())};gzwrite(snapshots,header,sizeof(header));gzwrite(snapshots,s.rows.data(),unsigned(s.rows.size()*sizeof(Row)));}gzclose(snapshots);
- std::ofstream meta(std::string(prefix)+".refuge.json");meta<<"{\"workload_schema\":1,\"frames\":"<<d.tick<<",\"events\":"<<d.events.size()<<",\"collision_frames\":"<<d.collisions<<",\"illegal_motion_frames\":"<<d.illegalMotionFrames<<",\"imminent_replans\":"<<d.imminentReplans<<",\"margin_violation_frames\":"<<d.marginCollisions<<",\"late_notices\":"<<d.late<<",\"decisions\":"<<d.decisions<<",\"following_frames\":"<<d.followingFrames<<",\"distance\":"<<d.distance<<",\"position_margin\":"<<d.margin<<",\"first_reflection_prediction\":"<<d.firstReflectionPrediction<<",\"setup_goal\":["<<d.setupGoal.x<<','<<d.setupGoal.y<<"],\"setup_frames\":"<<d.setupFrames<<",\"setup_complete\":"<<d.setupComplete<<",\"setup_abandoned\":"<<d.setupAbandoned<<",\"horizontal_fallback_frames\":"<<d.horizontalFallbackFrames<<",\"horizontal_fallback_moving_frames\":"<<d.horizontalFallbackMovingFrames<<",\"target_policy\":\""<<(d.preferReserve?"reserve":"nearest")<<"\"}";
+ std::ofstream meta(std::string(prefix)+".refuge.json");meta<<"{\"workload_schema\":1,\"frames\":"<<d.tick<<",\"events\":"<<d.events.size()<<",\"collision_frames\":"<<d.collisions<<",\"illegal_motion_frames\":"<<d.illegalMotionFrames<<",\"imminent_replans\":"<<d.imminentReplans<<",\"margin_violation_frames\":"<<d.marginCollisions<<",\"late_notices\":"<<d.late<<",\"decisions\":"<<d.decisions<<",\"following_frames\":"<<d.followingFrames<<",\"distance\":"<<d.distance<<",\"position_margin\":"<<d.margin<<",\"direction_error_degrees\":"<<refuge::directionErrorDegrees<<",\"region_space_weight\":"<<refuge::Driver::spaceWeight<<",\"region_area_power\":"<<refuge::Driver::areaPower<<",\"region_area_measure\":\""<<refuge::Driver::areaMeasure<<"\",\"first_reflection_prediction\":"<<d.firstReflectionPrediction<<",\"setup_goal\":["<<d.setupGoal.x<<','<<d.setupGoal.y<<"],\"setup_frames\":"<<d.setupFrames<<",\"setup_complete\":"<<d.setupComplete<<",\"setup_abandoned\":"<<d.setupAbandoned<<",\"horizontal_fallback_frames\":"<<d.horizontalFallbackFrames<<",\"horizontal_fallback_moving_frames\":"<<d.horizontalFallbackMovingFrames<<",\"target_policy\":\""<<(d.preferReserve?"reserve":"nearest")<<"\"}";
 }
 int refuge_hit(const float* row,double x,double y){refuge::Row r;std::copy(row,row+20,r.v);return refuge::Shape(r).hit(x,y);}
 int refuge_hit64(const double* row,double x,double y){return refuge::Shape(*reinterpret_cast<const refuge::Row*>(row)).hit(x,y);}

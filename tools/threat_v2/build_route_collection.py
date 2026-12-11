@@ -88,6 +88,10 @@ def main():
           default_frame=peak['start_frame'] if a.frame is None else max(0,min(a.frame,len(route)-1)),source_label='移植宿主闭环 · 宿主帧',
           kernel_sha256=summary['base_kernel_sha256'],display_error=error+extra+1/32)
         card['safety_regions']=load_regions(a.run_dir/f'{key}.regions.bin.gz')
+        card['direction_error_degrees']=row.get('direction_error_degrees',0)
+        card['region_space_weight']=row.get('region_space_weight',3)
+        card['region_area_power']=row.get('region_area_power',2)
+        card['region_area_measure']=row.get('region_area_measure','local_connected_flood_v1')
         with Path(row['scene_path']).open('rb') as f:card['recording_sha256']=hashlib.file_digest(f,'sha256').hexdigest()
         start_area=plan.get('start_areas',{}).get(str(key),plan.get('start_area'))
         card['setup_goal']=start_area
@@ -97,6 +101,7 @@ def main():
         target=a.out_dir/f'{slug}-mac.html';target.write_text(html)
         data_path=a.out_dir/f'{slug}-mac.json.gz';data_path.write_bytes(gzip.compress(json.dumps(card,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode(),mtime=0))
         entry={k:row[k] for k in ['key','name','level','host_frames','seconds','native_hit_frames','geometry_hit_frames','late_notices','margin_violation_frames','command_feedback_error_max','lifecycle_end','score_eligible','score','confirmed_switches','operation_peaks']}
+        entry.update({k:row[k] for k in ['raw_solver_notices','forecast_search_failure_notices','forecast_search_failure_ticks','reaction_notice_audit'] if k in row})
         entry.update(slug=slug,variant='mac',backend='移植宿主闭环',file=target.name,bytes=target.stat().st_size,
           sha256=hashlib.sha256(target.read_bytes()).hexdigest(),display_error=card['display_error'],
           source_fingerprint=summary['base_fingerprint'],seed_base=plan['seed_base'],

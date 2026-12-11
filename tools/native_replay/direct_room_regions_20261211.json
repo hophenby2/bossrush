@@ -1,0 +1,1560 @@
+{
+  "schema": 1,
+  "kernel_sha256": "3c1472f8dc9cb9d3071b46f99a962025662e2231a897c54e6b3c126f9c4c3522",
+  "source_fingerprint": "a8a9752e592bed062fff5af749174e94ba3bf9895189d49edfd2a36e487f5e3f:3c1472f8dc9cb9d3071b46f99a962025662e2231a897c54e6b3c126f9c4c3522",
+  "seed_base": 20260916,
+  "start_area": [
+    0.0,
+    -208.0
+  ],
+  "start_areas": {
+    "3300015": [
+      184.0,
+      -208.0
+    ]
+  },
+  "local_entry": "/Users/happyelements/.codex/visualizations/2026/11/11/01a1c99c-6d33-73b0-a9fd-c28afe092d5a/refuge-seven-card-gallery-20261210/html/versions/3c1472f8dc9cb9d3/index.html",
+  "gallery_manifest": "/Users/happyelements/.codex/visualizations/2026/11/11/01a1c99c-6d33-73b0-a9fd-c28afe092d5a/refuge-seven-card-gallery-20261210/html/versions/3c1472f8dc9cb9d3/manifest.json",
+  "gallery_manifest_sha256": "510c133ed59942e234eefaaedf6c4b329f799c3456536aa01dd28a35ab04de7c",
+  "raw_archive": "/Users/happyelements/.codex/visualizations/2026/11/11/01a1c99c-6d33-73b0-a9fd-c28afe092d5a/refuge-direct-room-regions-3c1472f8dc9cb9d3-20261211/raw",
+  "raw_manifest_sha256": "3e2c01e11c436e814fe636aff649197af5ba22c2c1482f6ab385b04c57b6d427",
+  "all_routes_valid": true,
+  "standalone_pages": 10,
+  "recording": "same-run observation, route, command feedback and safety regions",
+  "prediction": {
+    "acceleration_assumed": 0,
+    "future_trajectory_input": false,
+    "direction_error_degrees": 0.25,
+    "region_space_weight": 3,
+    "region_area_power": 2,
+    "region_area_measure": "direct_2d_room_no_neck_borrowing_v1",
+    "shape": "trapezoid"
+  },
+  "score_formula": "max_start 100/2 * sum(event_weight for first executed departures in [start,start+120)); also report the independent 60-frame peak; no full-card averaging",
+  "human_difficulty_calibration_passed": false,
+  "validation": {
+    "tests": 48,
+    "codes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "passed": true,
+    "kernel_sha256": "3c1472f8dc9cb9d3071b46f99a962025662e2231a897c54e6b3c126f9c4c3522",
+    "additional_checks": {
+      "kernel_sha256": "3c1472f8dc9cb9d3071b46f99a962025662e2231a897c54e6b3c126f9c4c3522",
+      "cpp_region_checks_passed": true,
+      "cpp_binary_sha256": "e069896f58e9cd09f72b1aea07dae593379c3ec49e97d5d76747039e8a4f6de6",
+      "actual_operation_window_tests": 2,
+      "actual_operation_window_tests_passed": true,
+      "reaction_notice_tests": 3,
+      "reaction_notice_tests_passed": true
+    },
+    "reaction_notice_classifier_sha256": "54f0c125ad13b4b7973b4f52f6173c5f9887de6a6a54837e936f4a83fa4e30eb"
+  },
+  "html_validation": {
+    "kind": "offline_node_vm_and_data_checks",
+    "standalone_files": 10,
+    "local_links": true,
+    "external_resources": false,
+    "real_browser_ui_tested": false
+  },
+  "scores": [
+    {
+      "key": 3300001,
+      "name": "「风神之神德」",
+      "host_frames": 9003,
+      "seconds": 150.05,
+      "score": 85.60362093475554,
+      "confirmed_switches": 77,
+      "operation_peaks": {
+        "60": {
+          "window_frames": 60,
+          "window_seconds": 1.0,
+          "start_frame": 4381,
+          "end_frame_exclusive": 4441,
+          "start_seconds": 73.01666666666667,
+          "end_seconds_exclusive": 74.01666666666667,
+          "score": 168.00486201313828,
+          "weight_sum": 1.680048620131383,
+          "necessary_operations": 2,
+          "necessary_operations_per_second": 2.0,
+          "mean_event_weight": 0.8400243100656914,
+          "encounter_indices": [
+            34,
+            35
+          ],
+          "maximum_count": 3,
+          "maximum_count_per_second": 3.0,
+          "maximum_count_start_frame": 2436,
+          "maximum_count_end_frame_exclusive": 2496
+        },
+        "120": {
+          "window_frames": 120,
+          "window_seconds": 2.0,
+          "start_frame": 4389,
+          "end_frame_exclusive": 4509,
+          "start_seconds": 73.15,
+          "end_seconds_exclusive": 75.15,
+          "score": 85.60362093475554,
+          "weight_sum": 1.7120724186951108,
+          "necessary_operations": 3,
+          "necessary_operations_per_second": 1.5,
+          "mean_event_weight": 0.5706908062317037,
+          "encounter_indices": [
+            34,
+            35,
+            36
+          ],
+          "maximum_count": 5,
+          "maximum_count_per_second": 2.5,
+          "maximum_count_start_frame": 5760,
+          "maximum_count_end_frame_exclusive": 5880
+        }
+      },
+      "native_hit_frames": 0,
+      "geometry_hit_frames": 0,
+      "late_notices": 0,
+      "margin_violation_frames": 0,
+      "command_feedback_error_max": 0.0,
+      "score_eligible": true,
+      "setup_goal": [
+        0,
+        -208
+      ],
+      "setup_complete": 1,
+      "setup_abandoned": 0,
+      "direction_error_degrees": 0.25,
+      "region_space_weight": 3,
+      "region_area_power": 2,
+      "region_area_measure": "direct_2d_room_no_neck_borrowing_v1",
+      "raw_solver_notices": 0,
+      "forecast_search_failure_notices": 0,
+      "forecast_search_failure_ticks": [],
+      "reaction_notice_audit": {
+        "urgent": [],
+        "forecast_only": []
+      },
+      "operation_windows_verified_from_actual_scene": true,
+      "operation_window_audit_sha256": "a1e3046b5d1694831273f9b4d0aa9830d8cac1ab3367269adfc61c4cddf857b4"
+    },
+    {
+      "key": 3000005,
+      "name": "「红色幻想乡」（Lunatic）",
+      "host_frames": 8403,
+      "seconds": 140.05,
+      "score": 42.93394315954088,
+      "confirmed_switches": 46,
+      "operation_peaks": {
+        "60": {
+          "window_frames": 60,
+          "window_seconds": 1.0,
+          "start_frame": 544,
+          "end_frame_exclusive": 604,
+          "start_seconds": 9.066666666666666,
+          "end_seconds_exclusive": 10.066666666666666,
+          "score": 84.92575027722273,
+          "weight_sum": 0.8492575027722273,
+          "necessary_operations": 1,
+          "necessary_operations_per_second": 1.0,
+          "mean_event_weight": 0.8492575027722273,
+          "encounter_indices": [
+            3
+          ],
+          "maximum_count": 2,
+          "maximum_count_per_second": 2.0,
+          "maximum_count_start_frame": 265,
+          "maximum_count_end_frame_exclusive": 325
+        },
+        "120": {
+          "window_frames": 120,
+          "window_seconds": 2.0,
+          "start_frame": 579,
+          "end_frame_exclusive": 699,
+          "start_seconds": 9.65,
+          "end_seconds_exclusive": 11.65,
+          "score": 42.93394315954088,
+          "weight_sum": 0.8586788631908177,
+          "necessary_operations": 2,
+          "necessary_operations_per_second": 1.0,
+          "mean_event_weight": 0.4293394315954088,
+          "encounter_indices": [
+            3,
+            4
+          ],
+          "maximum_count": 3,
+          "maximum_count_per_second": 1.5,
+          "maximum_count_start_frame": 2625,
+          "maximum_count_end_frame_exclusive": 2745
+        }
+      },
+      "native_hit_frames": 0,
+      "geometry_hit_frames": 0,
+      "late_notices": 0,
+      "margin_violation_frames": 0,
+      "command_feedback_error_max": 0.0,
+      "score_eligible": true,
+      "setup_goal": [
+        0,
+        -208
+      ],
+      "setup_complete": 1,
+      "setup_abandoned": 0,
+      "direction_error_degrees": 0.25,
+      "region_space_weight": 3,
+      "region_area_power": 2,
+      "region_area_measure": "direct_2d_room_no_neck_borrowing_v1",
+      "raw_solver_notices": 0,
+      "forecast_search_failure_notices": 0,
+      "forecast_search_failure_ticks": [],
+      "reaction_notice_audit": {
+        "urgent": [],
+        "forecast_only": []
+      },
+      "operation_windows_verified_from_actual_scene": true,
+      "operation_window_audit_sha256": "58c4c947ae2fbbf1a8ead3c2245781dde590f67f4e76b8d7cfa1adde30a2397c"
+    },
+    {
+      "key": 2900043,
+      "name": "灭罪「正直者之死」",
+      "host_frames": 4203,
+      "seconds": 70.05,
+      "score": 25.463955540675325,
+      "confirmed_switches": 53,
+      "operation_peaks": {
+        "60": {
+          "window_frames": 60,
+          "window_seconds": 1.0,
+          "start_frame": 1833,
+          "end_frame_exclusive": 1893,
+          "start_seconds": 30.55,
+          "end_seconds_exclusive": 31.55,
+          "score": 48.41817680898172,
+          "weight_sum": 0.48418176808981717,
+          "necessary_operations": 2,
+          "necessary_operations_per_second": 2.0,
+          "mean_event_weight": 0.24209088404490858,
+          "encounter_indices": [
+            21,
+            22
+          ],
+          "maximum_count": 3,
+          "maximum_count_per_second": 3.0,
+          "maximum_count_start_frame": 1182,
+          "maximum_count_end_frame_exclusive": 1242
+        },
+        "120": {
+          "window_frames": 120,
+          "window_seconds": 2.0,
+          "start_frame": 1891,
+          "end_frame_exclusive": 2011,
+          "start_seconds": 31.516666666666666,
+          "end_seconds_exclusive": 33.516666666666666,
+          "score": 25.463955540675325,
+          "weight_sum": 0.5092791108135065,
+          "necessary_operations": 3,
+          "necessary_operations_per_second": 1.5,
+          "mean_event_weight": 0.16975970360450218,
+          "encounter_indices": [
+            21,
+            22,
+            23
+          ],
+          "maximum_count": 3,
+          "maximum_count_per_second": 1.5,
+          "maximum_count_start_frame": 758,
+          "maximum_count_end_frame_exclusive": 878
+        }
+      },
+      "native_hit_frames": 0,
+      "geometry_hit_frames": 0,
+      "late_notices": 0,
+      "margin_violation_frames": 0,
+      "command_feedback_error_max": 0.0,
+      "score_eligible": true,
+      "setup_goal": [
+        0,
+        -208
+      ],
+      "setup_complete": 1,
+      "setup_abandoned": 0,
+      "direction_error_degrees": 0.25,
+      "region_space_weight": 3,
+      "region_area_power": 2,
+      "region_area_measure": "direct_2d_room_no_neck_borrowing_v1",
+      "raw_solver_notices": 4,
+      "forecast_search_failure_notices": 4,
+      "forecast_search_failure_ticks": [
+        627,
+        628,
+        629,
+        630
+      ],
+      "reaction_notice_audit": {
+        "urgent": [],
+        "forecast_only": [
+          {
+            "frame": "627",
+            "reason": "2",
+            "life": "15",
+            "reaction": "0",
+            "object_id": "7092",
+            "part": "0",
+            "visible": "580"
+          },
+          {
+            "frame": "628",
+            "reason": "2",
+            "life": "14",
+            "reaction": "0",
+            "object_id": "7092",
+            "part": "0",
+            "visible": "580"
+          },
+          {
+            "frame": "629",
+            "reason": "2",
+            "life": "13",
+            "reaction": "0",
+            "object_id": "7092",
+            "part": "0",
+            "visible": "580"
+          },
+          {
+            "frame": "630",
+            "reason": "2",
+            "life": "12",
+            "reaction": "0",
+            "object_id": "7092",
+            "part": "0",
+            "visible": "580"
+          }
+        ]
+      },
+      "operation_windows_verified_from_actual_scene": true,
+      "operation_window_audit_sha256": "a4f4563423f9f55074ee2f80e2cc4b5306bc52e925e0c10c06e8e43e227be8f9"
+    },
+    {
+      "key": 3300015,
+      "name": "「无双风神」",
+      "host_frames": 1083,
+      "seconds": 18.05,
+      "score": 23.59146681272721,
+      "confirmed_switches": 6,
+      "operation_peaks": {
+        "60": {
+          "window_frames": 60,
+          "window_seconds": 1.0,
+          "start_frame": 849,
+          "end_frame_exclusive": 909,
+          "start_seconds": 14.15,
+          "end_seconds_exclusive": 15.15,
+          "score": 33.67173841334827,
+          "weight_sum": 0.33671738413348273,
+          "necessary_operations": 1,
+          "necessary_operations_per_second": 1.0,
+          "mean_event_weight": 0.33671738413348273,
+          "encounter_indices": [
+            4
+          ],
+          "maximum_count": 2,
+          "maximum_count_per_second": 2.0,
+          "maximum_count_start_frame": 497,
+          "maximum_count_end_frame_exclusive": 557
+        },
+        "120": {
+          "window_frames": 120,
+          "window_seconds": 2.0,
+          "start_frame": 883,
+          "end_frame_exclusive": 1003,
+          "start_seconds": 14.716666666666667,
+          "end_seconds_exclusive": 16.716666666666665,
+          "score": 23.59146681272721,
+          "weight_sum": 0.47182933625454415,
+          "necessary_operations": 2,
+          "necessary_operations_per_second": 1.0,
+          "mean_event_weight": 0.23591466812727208,
+          "encounter_indices": [
+            4,
+            5
+          ],
+          "maximum_count": 2,
+          "maximum_count_per_second": 1.0,
+          "maximum_count_start_frame": 437,
+          "maximum_count_end_frame_exclusive": 557
+        }
+      },
+      "native_hit_frames": 0,
+      "geometry_hit_frames": 0,
+      "late_notices": 0,
+      "margin_violation_frames": 0,
+      "command_feedback_error_max": 0.0,
+      "score_eligible": true,
+      "setup_goal": [
+        184,
+        -208
+      ],
+      "setup_complete": 1,
+      "setup_abandoned": 0,
+      "direction_error_degrees": 0.25,
+      "region_space_weight": 3,
+      "region_area_power": 2,
+      "region_area_measure": "direct_2d_room_no_neck_borrowing_v1",
+      "raw_solver_notices": 0,
+      "forecast_search_failure_notices": 0,
+      "forecast_search_failure_ticks": [],
+      "reaction_notice_audit": {
+        "urgent": [],
+        "forecast_only": []
+      },
+      "operation_windows_verified_from_actual_scene": true,
+      "operation_window_audit_sha256": "3c7e8049924312e61b315f19f372c297f606bd3fd55e0eccffa13251632a6f26"
+    },
+    {
+      "key": 2900048,
+      "name": "永夜抄EX关底8非",
+      "host_frames": 3603,
+      "seconds": 60.05,
+      "score": 16.91642379387458,
+      "confirmed_switches": 23,
+      "operation_peaks": {
+        "60": {
+          "window_frames": 60,
+          "window_seconds": 1.0,
+          "start_frame": 658,
+          "end_frame_exclusive": 718,
+          "start_seconds": 10.966666666666667,
+          "end_seconds_exclusive": 11.966666666666667,
+          "score": 24.863780806440218,
+          "weight_sum": 0.2486378080644022,
+          "necessary_operations": 1,
+          "necessary_operations_per_second": 1.0,
+          "mean_event_weight": 0.2486378080644022,
+          "encounter_indices": [
+            4
+          ],
+          "maximum_count": 2,
+          "maximum_count_per_second": 2.0,
+          "maximum_count_start_frame": 595,
+          "maximum_count_end_frame_exclusive": 655
+        },
+        "120": {
+          "window_frames": 120,
+          "window_seconds": 2.0,
+          "start_frame": 598,
+          "end_frame_exclusive": 718,
+          "start_seconds": 9.966666666666667,
+          "end_seconds_exclusive": 11.966666666666667,
+          "score": 16.91642379387458,
+          "weight_sum": 0.3383284758774916,
+          "necessary_operations": 3,
+          "necessary_operations_per_second": 1.5,
+          "mean_event_weight": 0.11277615862583053,
+          "encounter_indices": [
+            2,
+            3,
+            4
+          ],
+          "maximum_count": 3,
+          "maximum_count_per_second": 1.5,
+          "maximum_count_start_frame": 598,
+          "maximum_count_end_frame_exclusive": 718
+        }
+      },
+      "native_hit_frames": 0,
+      "geometry_hit_frames": 0,
+      "late_notices": 0,
+      "margin_violation_frames": 0,
+      "command_feedback_error_max": 0.0,
+      "score_eligible": true,
+      "setup_goal": [
+        0,
+        -208
+      ],
+      "setup_complete": 1,
+      "setup_abandoned": 0,
+      "direction_error_degrees": 0.25,
+      "region_space_weight": 3,
+      "region_area_power": 2,
+      "region_area_measure": "direct_2d_room_no_neck_borrowing_v1",
+      "raw_solver_notices": 0,
+      "forecast_search_failure_notices": 0,
+      "forecast_search_failure_ticks": [],
+      "reaction_notice_audit": {
+        "urgent": [],
+        "forecast_only": []
+      },
+      "operation_windows_verified_from_actual_scene": true,
+      "operation_window_audit_sha256": "5a9d9234a36c02e901b46dccfac61f281985a99d8d454bfe9bfb9d0e904941ad"
+    },
+    {
+      "key": 3300003,
+      "name": "风神录3关底1非",
+      "host_frames": 3603,
+      "seconds": 60.05,
+      "score": 6.832070067892023,
+      "confirmed_switches": 34,
+      "operation_peaks": {
+        "60": {
+          "window_frames": 60,
+          "window_seconds": 1.0,
+          "start_frame": 1758,
+          "end_frame_exclusive": 1818,
+          "start_seconds": 29.3,
+          "end_seconds_exclusive": 30.3,
+          "score": 9.476986912494366,
+          "weight_sum": 0.09476986912494366,
+          "necessary_operations": 2,
+          "necessary_operations_per_second": 2.0,
+          "mean_event_weight": 0.04738493456247183,
+          "encounter_indices": [
+            15,
+            16
+          ],
+          "maximum_count": 2,
+          "maximum_count_per_second": 2.0,
+          "maximum_count_start_frame": 1758,
+          "maximum_count_end_frame_exclusive": 1818
+        },
+        "120": {
+          "window_frames": 120,
+          "window_seconds": 2.0,
+          "start_frame": 1698,
+          "end_frame_exclusive": 1818,
+          "start_seconds": 28.3,
+          "end_seconds_exclusive": 30.3,
+          "score": 6.832070067892023,
+          "weight_sum": 0.13664140135784048,
+          "necessary_operations": 3,
+          "necessary_operations_per_second": 1.5,
+          "mean_event_weight": 0.045547133785946825,
+          "encounter_indices": [
+            14,
+            15,
+            16
+          ],
+          "maximum_count": 3,
+          "maximum_count_per_second": 1.5,
+          "maximum_count_start_frame": 1698,
+          "maximum_count_end_frame_exclusive": 1818
+        }
+      },
+      "native_hit_frames": 0,
+      "geometry_hit_frames": 0,
+      "late_notices": 0,
+      "margin_violation_frames": 0,
+      "command_feedback_error_max": 0.0,
+      "score_eligible": true,
+      "setup_goal": [
+        0,
+        -208
+      ],
+      "setup_complete": 1,
+      "setup_abandoned": 0,
+      "direction_error_degrees": 0.25,
+      "region_space_weight": 3,
+      "region_area_power": 2,
+      "region_area_measure": "direct_2d_room_no_neck_borrowing_v1",
+      "raw_solver_notices": 0,
+      "forecast_search_failure_notices": 0,
+      "forecast_search_failure_ticks": [],
+      "reaction_notice_audit": {
+        "urgent": [],
+        "forecast_only": []
+      },
+      "operation_windows_verified_from_actual_scene": true,
+      "operation_window_audit_sha256": "6e9b87fde43b93543e3132a18f8a5f50a6519e1a17c8ff8fa3051841ff0a6d67"
+    },
+    {
+      "key": 3300013,
+      "name": "风神「二百十日」",
+      "host_frames": 3603,
+      "seconds": 60.05,
+      "score": 4.410822869154781,
+      "confirmed_switches": 9,
+      "operation_peaks": {
+        "60": {
+          "window_frames": 60,
+          "window_seconds": 1.0,
+          "start_frame": 2849,
+          "end_frame_exclusive": 2909,
+          "start_seconds": 47.483333333333334,
+          "end_seconds_exclusive": 48.483333333333334,
+          "score": 8.821645738309561,
+          "weight_sum": 0.08821645738309561,
+          "necessary_operations": 1,
+          "necessary_operations_per_second": 1.0,
+          "mean_event_weight": 0.08821645738309561,
+          "encounter_indices": [
+            7
+          ],
+          "maximum_count": 1,
+          "maximum_count_per_second": 1.0,
+          "maximum_count_start_frame": 665,
+          "maximum_count_end_frame_exclusive": 725
+        },
+        "120": {
+          "window_frames": 120,
+          "window_seconds": 2.0,
+          "start_frame": 2789,
+          "end_frame_exclusive": 2909,
+          "start_seconds": 46.483333333333334,
+          "end_seconds_exclusive": 48.483333333333334,
+          "score": 4.410822869154781,
+          "weight_sum": 0.08821645738309561,
+          "necessary_operations": 1,
+          "necessary_operations_per_second": 0.5,
+          "mean_event_weight": 0.08821645738309561,
+          "encounter_indices": [
+            7
+          ],
+          "maximum_count": 2,
+          "maximum_count_per_second": 1.0,
+          "maximum_count_start_frame": 668,
+          "maximum_count_end_frame_exclusive": 788
+        }
+      },
+      "native_hit_frames": 0,
+      "geometry_hit_frames": 0,
+      "late_notices": 0,
+      "margin_violation_frames": 0,
+      "command_feedback_error_max": 0.0,
+      "score_eligible": true,
+      "setup_goal": [
+        0,
+        -208
+      ],
+      "setup_complete": 1,
+      "setup_abandoned": 0,
+      "direction_error_degrees": 0.25,
+      "region_space_weight": 3,
+      "region_area_power": 2,
+      "region_area_measure": "direct_2d_room_no_neck_borrowing_v1",
+      "raw_solver_notices": 0,
+      "forecast_search_failure_notices": 0,
+      "forecast_search_failure_ticks": [],
+      "reaction_notice_audit": {
+        "urgent": [],
+        "forecast_only": []
+      },
+      "operation_windows_verified_from_actual_scene": true,
+      "operation_window_audit_sha256": "70b5c9081c0270a88fd093b98c401233c9fa2864ef982789d84e5417aef88109"
+    }
+  ],
+  "native": {
+    "shintoku": {
+      "frames": 2428,
+      "initial_position": null,
+      "native_dead_frames": 0,
+      "native_input_mismatches": 0,
+      "maximum_input_feedback_error": 2.929642751054232e-14,
+      "attack_finished": true,
+      "complete_requested_window": false,
+      "termination": {
+        "termination": "observed_target_defeated",
+        "stage": 6,
+        "last_control_counter": 16670,
+        "next_spell": 96,
+        "observed_target_life": 0
+      },
+      "movement": {
+        "frames": 2428,
+        "x_range": [
+          -26.31,
+          63.87
+        ],
+        "y_range": [
+          -208.0,
+          -177.54000000000002
+        ],
+        "stationary_fraction": 0.8603213844252163,
+        "distance": 705.3243916937824,
+        "longest_continuous_travel": 87.96424673767642,
+        "runs": [
+          {
+            "start": 323,
+            "end": 324,
+            "old": [
+              -2.18,
+              -208.0
+            ],
+            "target": [
+              -0.18,
+              -208.0
+            ],
+            "distance": 2.0
+          },
+          {
+            "start": 325,
+            "end": 328,
+            "old": [
+              -0.18,
+              -208.0
+            ],
+            "target": [
+              -0.18,
+              -194.5
+            ],
+            "distance": 13.5
+          },
+          {
+            "start": 331,
+            "end": 337,
+            "old": [
+              -0.18,
+              -194.5
+            ],
+            "target": [
+              -6.18,
+              -200.5
+            ],
+            "distance": 12.0
+          },
+          {
+            "start": 387,
+            "end": 393,
+            "old": [
+              -6.18,
+              -200.5
+            ],
+            "target": [
+              -18.18,
+              -200.5
+            ],
+            "distance": 12.0
+          },
+          {
+            "start": 420,
+            "end": 427,
+            "old": [
+              -18.18,
+              -200.5
+            ],
+            "target": [
+              -18.18,
+              -186.5
+            ],
+            "distance": 14.0
+          },
+          {
+            "start": 437,
+            "end": 444,
+            "old": [
+              -18.18,
+              -186.5
+            ],
+            "target": [
+              -4.18,
+              -186.5
+            ],
+            "distance": 14.0
+          },
+          {
+            "start": 498,
+            "end": 502,
+            "old": [
+              -4.18,
+              -186.5
+            ],
+            "target": [
+              3.82,
+              -186.5
+            ],
+            "distance": 8.0
+          },
+          {
+            "start": 640,
+            "end": 641,
+            "old": [
+              3.82,
+              -186.5
+            ],
+            "target": [
+              3.82,
+              -184.5
+            ],
+            "distance": 2.0
+          },
+          {
+            "start": 683,
+            "end": 694,
+            "old": [
+              3.82,
+              -184.5
+            ],
+            "target": [
+              -18.18,
+              -184.5
+            ],
+            "distance": 22.0
+          },
+          {
+            "start": 700,
+            "end": 709,
+            "old": [
+              -18.18,
+              -184.5
+            ],
+            "target": [
+              -0.18,
+              -184.5
+            ],
+            "distance": 18.0
+          },
+          {
+            "start": 817,
+            "end": 818,
+            "old": [
+              -0.18,
+              -184.5
+            ],
+            "target": [
+              -0.18,
+              -186.5
+            ],
+            "distance": 2.0
+          },
+          {
+            "start": 826,
+            "end": 827,
+            "old": [
+              -0.18,
+              -186.5
+            ],
+            "target": [
+              -0.18,
+              -182.0
+            ],
+            "distance": 4.5
+          },
+          {
+            "start": 836,
+            "end": 837,
+            "old": [
+              -0.18,
+              -182.0
+            ],
+            "target": [
+              -2.18,
+              -182.0
+            ],
+            "distance": 2.0
+          },
+          {
+            "start": 894,
+            "end": 897,
+            "old": [
+              -2.18,
+              -182.0
+            ],
+            "target": [
+              -2.18,
+              -188.0
+            ],
+            "distance": 6.0
+          },
+          {
+            "start": 996,
+            "end": 1006,
+            "old": [
+              -2.18,
+              -188.0
+            ],
+            "target": [
+              -17.82,
+              -180.36
+            ],
+            "distance": 19.976164491784246
+          },
+          {
+            "start": 1021,
+            "end": 1025,
+            "old": [
+              -17.82,
+              -180.36
+            ],
+            "target": [
+              -9.82,
+              -180.36
+            ],
+            "distance": 8.0
+          },
+          {
+            "start": 1076,
+            "end": 1078,
+            "old": [
+              -9.82,
+              -180.36
+            ],
+            "target": [
+              -5.82,
+              -180.36
+            ],
+            "distance": 4.0
+          },
+          {
+            "start": 1172,
+            "end": 1177,
+            "old": [
+              -5.82,
+              -180.36
+            ],
+            "target": [
+              3.0,
+              -177.54000000000002
+            ],
+            "distance": 9.988082245892123
+          },
+          {
+            "start": 1183,
+            "end": 1186,
+            "old": [
+              3.0,
+              -177.54000000000002
+            ],
+            "target": [
+              3.0,
+              -183.54000000000002
+            ],
+            "distance": 6.0
+          },
+          {
+            "start": 1262,
+            "end": 1274,
+            "old": [
+              3.0,
+              -183.54000000000002
+            ],
+            "target": [
+              21.69,
+              -196.23000000000002
+            ],
+            "distance": 23.94637010651458
+          },
+          {
+            "start": 1323,
+            "end": 1337,
+            "old": [
+              21.69,
+              -196.23000000000002
+            ],
+            "target": [
+              -6.31,
+              -196.23000000000002
+            ],
+            "distance": 28.0
+          },
+          {
+            "start": 1374,
+            "end": 1384,
+            "old": [
+              -6.31,
+              -196.23000000000002
+            ],
+            "target": [
+              -26.31,
+              -196.23000000000002
+            ],
+            "distance": 20.0
+          },
+          {
+            "start": 1398,
+            "end": 1407,
+            "old": [
+              -26.31,
+              -196.23000000000002
+            ],
+            "target": [
+              -8.31,
+              -196.23000000000002
+            ],
+            "distance": 18.0
+          },
+          {
+            "start": 1447,
+            "end": 1450,
+            "old": [
+              -8.31,
+              -196.23000000000002
+            ],
+            "target": [
+              -14.31,
+              -196.23000000000002
+            ],
+            "distance": 6.0
+          },
+          {
+            "start": 1507,
+            "end": 1525,
+            "old": [
+              -14.31,
+              -196.23000000000002
+            ],
+            "target": [
+              21.69,
+              -196.23000000000002
+            ],
+            "distance": 36.0
+          },
+          {
+            "start": 1529,
+            "end": 1535,
+            "old": [
+              21.69,
+              -196.23000000000002
+            ],
+            "target": [
+              9.69,
+              -196.23000000000002
+            ],
+            "distance": 12.000000000000002
+          },
+          {
+            "start": 1580,
+            "end": 1581,
+            "old": [
+              9.69,
+              -196.23000000000002
+            ],
+            "target": [
+              7.69,
+              -196.23000000000002
+            ],
+            "distance": 1.9999999999999991
+          },
+          {
+            "start": 1656,
+            "end": 1661,
+            "old": [
+              7.69,
+              -196.23000000000002
+            ],
+            "target": [
+              17.69,
+              -196.23000000000002
+            ],
+            "distance": 10.0
+          },
+          {
+            "start": 1683,
+            "end": 1693,
+            "old": [
+              17.69,
+              -196.23000000000002
+            ],
+            "target": [
+              37.69,
+              -196.23000000000002
+            ],
+            "distance": 19.999999999999996
+          },
+          {
+            "start": 1713,
+            "end": 1741,
+            "old": [
+              37.69,
+              -196.23000000000002
+            ],
+            "target": [
+              -18.31,
+              -196.23000000000002
+            ],
+            "distance": 56.0
+          },
+          {
+            "start": 1807,
+            "end": 1821,
+            "old": [
+              -18.31,
+              -196.23000000000002
+            ],
+            "target": [
+              9.69,
+              -196.23000000000002
+            ],
+            "distance": 28.0
+          },
+          {
+            "start": 1823,
+            "end": 1824,
+            "old": [
+              9.69,
+              -196.23000000000002
+            ],
+            "target": [
+              9.69,
+              -198.23000000000002
+            ],
+            "distance": 2.0
+          },
+          {
+            "start": 1900,
+            "end": 1912,
+            "old": [
+              9.69,
+              -198.23000000000002
+            ],
+            "target": [
+              33.69,
+              -198.23000000000002
+            ],
+            "distance": 23.999999999999996
+          },
+          {
+            "start": 1982,
+            "end": 1989,
+            "old": [
+              33.69,
+              -198.23000000000002
+            ],
+            "target": [
+              63.87,
+              -195.05
+            ],
+            "distance": 31.497199128346445
+          },
+          {
+            "start": 1997,
+            "end": 2041,
+            "old": [
+              63.87,
+              -195.05
+            ],
+            "target": [
+              -20.59,
+              -186.58999999999997
+            ],
+            "distance": 87.96424673767642
+          },
+          {
+            "start": 2043,
+            "end": 2044,
+            "old": [
+              -20.59,
+              -186.58999999999997
+            ],
+            "target": [
+              -18.59,
+              -186.58999999999997
+            ],
+            "distance": 2.0
+          },
+          {
+            "start": 2118,
+            "end": 2123,
+            "old": [
+              -18.59,
+              -186.58999999999997
+            ],
+            "target": [
+              -8.59,
+              -186.58999999999997
+            ],
+            "distance": 10.0
+          },
+          {
+            "start": 2142,
+            "end": 2150,
+            "old": [
+              -8.59,
+              -186.58999999999997
+            ],
+            "target": [
+              -22.23,
+              -192.23000000000002
+            ],
+            "distance": 15.976164491784287
+          },
+          {
+            "start": 2280,
+            "end": 2283,
+            "old": [
+              -22.23,
+              -192.23000000000002
+            ],
+            "target": [
+              -25.64,
+              -188.82
+            ],
+            "distance": 5.994041122946082
+          },
+          {
+            "start": 2287,
+            "end": 2305,
+            "old": [
+              -25.64,
+              -188.82
+            ],
+            "target": [
+              10.36,
+              -188.82
+            ],
+            "distance": 36.0
+          },
+          {
+            "start": 2359,
+            "end": 2373,
+            "old": [
+              10.36,
+              -188.82
+            ],
+            "target": [
+              36.59,
+              -184.58999999999997
+            ],
+            "distance": 27.982123368838206
+          },
+          {
+            "start": 2379,
+            "end": 2381,
+            "old": [
+              36.59,
+              -184.58999999999997
+            ],
+            "target": [
+              32.59,
+              -184.58999999999997
+            ],
+            "distance": 4.0
+          },
+          {
+            "start": 2382,
+            "end": 2384,
+            "old": [
+              32.59,
+              -184.58999999999997
+            ],
+            "target": [
+              28.59,
+              -184.58999999999997
+            ],
+            "distance": 4.0000000000000036
+          },
+          {
+            "start": 2420,
+            "end": 2427,
+            "old": [
+              28.59,
+              -184.58999999999997
+            ],
+            "target": [
+              14.59,
+              -184.58999999999997
+            ],
+            "distance": 14.0
+          }
+        ]
+      },
+      "kernel_sha256": "3c1472f8dc9cb9d3071b46f99a962025662e2231a897c54e6b3c126f9c4c3522",
+      "replay_sha256": "5dcfc579f5706267edeba1a49f4997a9fe27d71d31882401b5e392a7b897ee64"
+    },
+    "musou": {
+      "frames": 931,
+      "initial_position": [
+        184.0,
+        -208.0
+      ],
+      "native_dead_frames": 0,
+      "native_input_mismatches": 0,
+      "maximum_input_feedback_error": 0.0,
+      "attack_finished": true,
+      "complete_requested_window": false,
+      "termination": {
+        "termination": "observed_attack_ended",
+        "stage": 4,
+        "last_control_counter": 13291,
+        "next_spell": 52,
+        "observed_target_life": 2300
+      },
+      "movement": {
+        "frames": 931,
+        "x_range": [
+          138.0,
+          184.0
+        ],
+        "y_range": [
+          -208.0,
+          -208.0
+        ],
+        "stationary_fraction": 0.9096774193548387,
+        "distance": 170.5,
+        "longest_continuous_travel": 46.0,
+        "runs": [
+          {
+            "start": 126,
+            "end": 149,
+            "old": [
+              184.0,
+              -208.0
+            ],
+            "target": [
+              138.0,
+              -208.0
+            ],
+            "distance": 46.0
+          },
+          {
+            "start": 260,
+            "end": 269,
+            "old": [
+              138.0,
+              -208.0
+            ],
+            "target": [
+              156.0,
+              -208.0
+            ],
+            "distance": 18.0
+          },
+          {
+            "start": 337,
+            "end": 339,
+            "old": [
+              156.0,
+              -208.0
+            ],
+            "target": [
+              152.0,
+              -208.0
+            ],
+            "distance": 4.0
+          },
+          {
+            "start": 398,
+            "end": 401,
+            "old": [
+              152.0,
+              -208.0
+            ],
+            "target": [
+              146.0,
+              -208.0
+            ],
+            "distance": 6.0
+          },
+          {
+            "start": 412,
+            "end": 413,
+            "old": [
+              146.0,
+              -208.0
+            ],
+            "target": [
+              148.0,
+              -208.0
+            ],
+            "distance": 2.0
+          },
+          {
+            "start": 485,
+            "end": 490,
+            "old": [
+              148.0,
+              -208.0
+            ],
+            "target": [
+              158.0,
+              -208.0
+            ],
+            "distance": 10.0
+          },
+          {
+            "start": 580,
+            "end": 582,
+            "old": [
+              158.0,
+              -208.0
+            ],
+            "target": [
+              154.0,
+              -208.0
+            ],
+            "distance": 4.0
+          },
+          {
+            "start": 595,
+            "end": 601,
+            "old": [
+              154.0,
+              -208.0
+            ],
+            "target": [
+              166.0,
+              -208.0
+            ],
+            "distance": 12.0
+          },
+          {
+            "start": 627,
+            "end": 629,
+            "old": [
+              166.0,
+              -208.0
+            ],
+            "target": [
+              159.5,
+              -208.0
+            ],
+            "distance": 6.5
+          },
+          {
+            "start": 678,
+            "end": 685,
+            "old": [
+              159.5,
+              -208.0
+            ],
+            "target": [
+              173.5,
+              -208.0
+            ],
+            "distance": 14.0
+          },
+          {
+            "start": 793,
+            "end": 802,
+            "old": [
+              173.5,
+              -208.0
+            ],
+            "target": [
+              155.5,
+              -208.0
+            ],
+            "distance": 18.0
+          },
+          {
+            "start": 848,
+            "end": 852,
+            "old": [
+              155.5,
+              -208.0
+            ],
+            "target": [
+              163.5,
+              -208.0
+            ],
+            "distance": 8.0
+          },
+          {
+            "start": 875,
+            "end": 879,
+            "old": [
+              163.5,
+              -208.0
+            ],
+            "target": [
+              155.5,
+              -208.0
+            ],
+            "distance": 8.0
+          },
+          {
+            "start": 905,
+            "end": 912,
+            "old": [
+              155.5,
+              -208.0
+            ],
+            "target": [
+              141.5,
+              -208.0
+            ],
+            "distance": 14.0
+          }
+        ]
+      },
+      "kernel_sha256": "3c1472f8dc9cb9d3071b46f99a962025662e2231a897c54e6b3c126f9c4c3522",
+      "replay_sha256": "5dcfc579f5706267edeba1a49f4997a9fe27d71d31882401b5e392a7b897ee64"
+    },
+    "nitori": {
+      "frames": 368,
+      "initial_position": null,
+      "native_dead_frames": 0,
+      "native_input_mismatches": 0,
+      "maximum_input_feedback_error": 7.105427357601002e-15,
+      "attack_finished": true,
+      "complete_requested_window": false,
+      "termination": {
+        "termination": "observed_attack_ended",
+        "stage": 3,
+        "last_control_counter": 8650,
+        "next_spell": 33,
+        "observed_target_life": 2300
+      },
+      "movement": {
+        "frames": 368,
+        "x_range": [
+          4.87,
+          34.87
+        ],
+        "y_range": [
+          -208.0,
+          -208.0
+        ],
+        "stationary_fraction": 0.9591280653950953,
+        "distance": 29.999999999999996,
+        "longest_continuous_travel": 11.999999999999996,
+        "runs": [
+          {
+            "start": 72,
+            "end": 73,
+            "old": [
+              4.87,
+              -208.0
+            ],
+            "target": [
+              6.87,
+              -208.0
+            ],
+            "distance": 2.0
+          },
+          {
+            "start": 126,
+            "end": 131,
+            "old": [
+              6.87,
+              -208.0
+            ],
+            "target": [
+              16.87,
+              -208.0
+            ],
+            "distance": 10.0
+          },
+          {
+            "start": 143,
+            "end": 146,
+            "old": [
+              16.87,
+              -208.0
+            ],
+            "target": [
+              22.87,
+              -208.0
+            ],
+            "distance": 6.0
+          },
+          {
+            "start": 266,
+            "end": 272,
+            "old": [
+              22.87,
+              -208.0
+            ],
+            "target": [
+              34.87,
+              -208.0
+            ],
+            "distance": 11.999999999999996
+          }
+        ]
+      },
+      "kernel_sha256": "3c1472f8dc9cb9d3071b46f99a962025662e2231a897c54e6b3c126f9c4c3522",
+      "replay_sha256": "5dcfc579f5706267edeba1a49f4997a9fe27d71d31882401b5e392a7b897ee64"
+    }
+  }
+}

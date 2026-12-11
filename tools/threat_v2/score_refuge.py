@@ -11,12 +11,33 @@ from pathlib import Path
 import numpy as np
 
 HERE=Path(__file__).resolve().parent
+
+def classify_reaction_notices(notices):
+    """保留完整原始日志，区分远期搜索未完成和实际反应/紧急规划不足。"""
+    urgent, forecast_only = [], []
+    for notice in notices:
+        reason, life, reaction, frame, visible = (int(notice[k]) for k in
+            ['reason', 'life', 'reaction', 'frame', 'visible'])
+        assert reason in [1, 2, 3], '未知预警记录原因，不能默认为无害'
+        # reason 2只表示找不到完整120帧方案。已完成预警、仍有完整12帧
+        # 余量时，不能据此声称来不及反应；真实碰撞、容错和执行仍独立验收。
+        # 短余量、反应未完成及输入被新威胁打断的标记仍保留为失败。
+        if reason == 2 and reaction == 0 and visible >= 0 and frame-visible >= PARAMETERS['reaction_frames'] and life >= PARAMETERS['reaction_frames']:
+            forecast_only.append(notice)
+        else:
+            urgent.append(notice)
+    return urgent, forecast_only
+
 PARAMETERS={'horizon_frames':120,'reaction_frames':12,'holding_decision_frames':3,
+            'reaction_notice_reporting':{'raw':'raw_solver_notices; original late.tsv retained',
+                'forecast_only':'reason=2, served visible warning, reaction=0, contact at least 12 frames away',
+                'failures':'all other notices; collisions, margin, input feedback checked independently'},
             'position_margin':1.,'margin_offsets':'center + eight square offsets',
             'safety_horizon_bands':[15,60,120],
             'landing_width_window_frames':15,
             'prediction_model':'constant_velocity_a0_horizon_bands','acceleration_known':False,'acceleration_assumed':0.,'future_trajectory_input':False,
-            'forecast_confidence':'15/60/120-frame time bands; replan every three frames and recheck the next queued input every frame using the observed velocity; no invented speed or heading padding',
+            'direction_error_degrees':.25,
+            'forecast_confidence':'15/60/120-frame time bands; fixed +/-0.25 degree direction estimation error expands laterally with prediction distance into a trapezoid; a=0; replan every three frames',
             'movement_profiles':{'29':{'slow':2.,'fast':4.,'top':208.},
                                  '30':{'slow':2.,'fast':4.,'top':208.},
                                  '32':{'slow':1.6,'fast':4.,'top':208.},
@@ -33,11 +54,13 @@ PARAMETERS.update({'ring_initial_min_points':32,'ring_tracking_min_points':8,'ri
 PARAMETERS.update({'continuation_horizon_frames':120,'continuation_beam_size':512,
                    'region_beam_sizes':[12,192,192],
                    'region_output_loss_rate':6,
+                   'region_space_weight':3,'region_area_power':2,
+                   'region_area_measure':'direct_2d_room_no_neck_borrowing_v1',
                    'region_grid_step':1.,'region_area_scale':400.,
-                   'region_area_cost':'max(400/max(A,1)-1,0)^2; same path-aligned connected-area measure for moving and holding; one-sided space remains usable; current board limits applied after path alignment',
+                   'region_area_cost':'max(400/max(A,1)-1,0)^2; same path-aligned direct 2D usable-area measure; no area through a neck for moving and holding; one-sided space remains usable; current board limits applied after path alignment',
                    'region_predicted_timing_cost':'3 * (3 / (early + late + 4))^2; each shift direction is checked up to 12 frames; no charge for a stationary plan or an already-held initial direction',
-                   'planning_preference':'compare complete 120-frame region paths, including movement and waiting; integrate 15-frame path-aligned connected free area; no future actual trajectory or acceleration',
-                   'persistent_destination_preference':'one weighted sum of path-aligned connected area, distance, actual direction keys, output coverage and projected traversal flow; no duplicated terminal-area charge',
+                   'planning_preference':'compare complete 120-frame region paths, including movement and waiting; integrate 15-frame path-aligned directly usable free area excluding space through a neck; no future actual trajectory or acceleration',
+                   'persistent_destination_preference':'one weighted sum of path-aligned directly usable area, distance, actual direction keys, output coverage and projected traversal flow; no duplicated terminal-area charge',
                    'landing_gap_window':'first 15 frames after arrival, cut by the next actually executed relocation; later closure is a separate future action',
                    'goal_execution':'recompare the remaining region path every three frames and recheck the next queued input every frame; retain reaction constraints and stop when waiting has lower cost',
                    'static_departure':'search executable input paths into connected regions after the observed reaction delay; complete movement and waiting share a 120-frame cost horizon; no future births or scripted accelerations are read',
@@ -181,6 +204,7 @@ def read_card(base,spec,include_events=False):
     late_ticks={int(e['frame']) for e in late_notices}
     assert all(int(e['physical_contact'])>int(e['physical_reaction']) or int(e['frame']) in late_ticks
                for e in identity_notices),f'{key}: 区域身份更新掩盖了真实攻击的反应不足'
+    urgent_notices, forecast_notices = classify_reaction_notices(late_notices)
     assert capture['complete'] and capture['geometry_complete'] and capture['lifecycle_complete'],key
     assert capture['spec']==expected_capture_spec(spec),f'{key}: 采样条目与运行清单不一致'
     assert capture['feedback'] and not capture['observation_only'],key
@@ -230,7 +254,7 @@ def read_card(base,spec,include_events=False):
     assert capture.get('native_collision_ticks',[])==[int(line.split()[0]) for line in lines[1:] if line.strip()],f'{key}: 接触时刻不一致'
     assert result['position_margin']==PARAMETERS['position_margin'],f'{key}: 混用不同站位容错'
     death_frames=int(np.count_nonzero(states[:,9]));state_hit_frames=int(np.count_nonzero(states[:,10]))
-    valid=result['collision_frames']==native==result['late_notices']==result['margin_violation_frames']==death_frames==state_hit_frames==result.get('illegal_motion_frames',0)==0
+    valid=result['collision_frames']==native==len(urgent_notices)==result['margin_violation_frames']==death_frames==state_hit_frames==result.get('illegal_motion_frames',0)==0
     assert len(commands)==len(route)==result['frames'],f'{key}: 指令或位置记录缺帧'
     assert np.array_equal(commands[:,0],route[:,0]),f'{key}: 指令时序不连续'
     assert np.allclose(commands[:,3:5],route[:,1:3],rtol=0,atol=1e-4),f'{key}: 指令起点不匹配实测位置'
@@ -300,6 +324,10 @@ def read_card(base,spec,include_events=False):
          'timing_right_censored_events':sum(e['delay_right_censored'] for e in contacted),
          'point_closures':sum(int(e['point_closure'])>=0 for e in confirmed),
          'margin_violation_frames':result['margin_violation_frames'],'position_margin':result['position_margin'],
+         'direction_error_degrees':result.get('direction_error_degrees',0),
+         'region_space_weight':result.get('region_space_weight',3),
+         'region_area_power':result.get('region_area_power',2),
+         'region_area_measure':result.get('region_area_measure','local_connected_flood_v1'),
          'unconfirmed_moves':len(events)-len(contacted),'switch_hz':len(confirmed)/seconds,
          'following_frames':result['following_frames'],'distance':result['distance'],
          'setup_goal':result.get('setup_goal'),'setup_frames':result.get('setup_frames'),
@@ -307,7 +335,11 @@ def read_card(base,spec,include_events=False):
          'confirmed_distance':sum(e['encounter_actual_distance'] for e in confirmed),
          'route_work_sum':sum(e['encounter_route_work'] for e in confirmed),
          'geometry_hit_frames':result['collision_frames'],'native_hit_frames':native,
-         'late_notices':result['late_notices'],'score':primary['score'] if score_eligible and primary is not None else None,
+         'late_notices':len(urgent_notices),'raw_solver_notices':result['late_notices'],
+         'forecast_search_failure_notices':len(forecast_notices),
+         'forecast_search_failure_ticks':[int(e['frame']) for e in forecast_notices],
+         'reaction_notice_audit':{'urgent':urgent_notices,'forecast_only':forecast_notices},
+         'score':primary['score'] if score_eligible and primary is not None else None,
          'identity_boundary_notices':len(identity_notices),'identity_notices_without_physical_urgency':harmless_identity_notices,
          'player_death_frames':death_frames,'player_hit_state_frames':state_hit_frames,
          'observed_action_load':primary['score'] if score_eligible and primary is not None else None,
