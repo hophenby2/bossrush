@@ -91,6 +91,8 @@ def main():
         card['direction_error_degrees']=row.get('direction_error_degrees',0)
         card['region_space_weight']=row.get('region_space_weight',3)
         card['region_area_power']=row.get('region_area_power',2)
+        card['region_area_penalty']=row.get('region_area_penalty','max(400/max(A,1)-1,0)^2')
+        card['output_observation']=row.get('output_observation')
         card['region_area_measure']=row.get('region_area_measure','local_connected_flood_v1')
         with Path(row['scene_path']).open('rb') as f:card['recording_sha256']=hashlib.file_digest(f,'sha256').hexdigest()
         start_area=plan.get('start_areas',{}).get(str(key),plan.get('start_area'))

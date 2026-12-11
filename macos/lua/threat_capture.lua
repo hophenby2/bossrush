@@ -127,13 +127,13 @@ function T.install()
         end
         return entry.id
     end
-    local function emit(o,part,shape,x,y,a,b,rot,active,role,tick,u0,u1,u2,u3,px,py)
+    local function emit(o,part,shape,x,y,a,b,rot,active,role,tick,u0,u1,u2,u3,px,py,outputWeight)
         local f=stage.current_stage.timer-start
         if count==capacity then flush() end
         local k=count*width
         local id=identity(o,f)
         -- 预测只使用已观测位置与当前速度；不读取加速度、等待结束时刻或未来变换程序。
-        local values={f,id,part,shape,x,y,a,b,rot,GetAttr(o,'group'),o._index or o.index or o.t10_color or 0,
+        local values={f,id,part,shape,x,y,a,b,rot,GetAttr(o,'group'),outputWeight or o._index or o.index or o.t10_color or 0,
             active and 1 or 0,role,tick or -1,u0 or 0,u1 or 0,u2 or 0,u3 or 0,px or x,py or y}
         for i=1,width do
             local v=assert(tonumber(values[i]),'碰撞几何字段不是数值')
@@ -317,6 +317,20 @@ function T.install()
             end
         end end
         local p=IsValid(player) and player
+        if refuge and not stateOnly then
+            -- 超时观测不实际开火，避免改变符卡生命周期。role=6明确表示已知主炮能力，
+            -- 不是已经发出的弹；定义直接来自当前机体实际shoot共用的发射函数。
+            local profile=p and p.class.directFireProfile
+            assert(profile,'安全区观测缺少当前机体的直射主炮定义')
+            profile(p,function(x,y,speed,angle,damage,hx,hy,interval,slot)
+                emit(p,256+slot,2,x,y,hx,hy,0,true,6,0,
+                    speed*cos(angle),speed*sin(angle),0,0,slot,interval,damage)
+            end)
+            local target=current.boss
+            if target and IsValid(target) then G.outputTarget(target,emit) end
+            current.output_observation={kind='known_direct_fire_profile',role=6,
+                source='reimu_player.directFireProfile',homing_included=false}
+        end
         local line=ffi.new('float[12]',{f,current.records-(current.last_sample_records or 0),current.active,serial,
             p and p.x or 0,p and p.y or 0,p and (p.A or p.a) or 0,p and (p.B or p.b) or 0,
             p and (p.protect or 0) or 0,p and (p.death or 0) or 0,p and p.hit and 1 or 0,runTick-current.start_host_tick})

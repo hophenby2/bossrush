@@ -1097,10 +1097,12 @@ struct Driver {
  }
  static double areaPenalty(double area){
   // 面积本身的非线性代价：极小区域重罚，20×20后饱和；不用面积变化率。
-  return sq(std::max(0.,400/std::max(1.,area)-1));
+  double a=std::max(1.,area),small=std::max(0.,200/a-1);
+  return sq(std::max(0.,400/a-1))+10*sq(sq(small));
  }
  static constexpr double spaceWeight=3;
  static constexpr int areaPower=2;
+ static constexpr const char*areaPenaltyFormula="max(400/max(A,1)-1,0)^2 + 10*max(200/max(A,1)-1,0)^4";
  static constexpr const char*areaMeasure="direct_2d_room_no_neck_borrowing_v1";
  struct RegionCost {
   double distance=0,directionKeyFrames=0,operations=0,outputWork=0,trafficWork=0,exposure=0,timingWork=0;
@@ -1464,9 +1466,9 @@ struct Driver {
      else poses.push_back({s.second,1});}
     fireTargets.push_back(std::move(target));}
   }
-  for(const auto&r:observed)if(r.v[12]==4&&r.v[3]==2){int focus=int(r.v[17]);
+  for(const auto&r:observed)if((r.v[12]==4||r.v[12]==6)&&r.v[3]==2){int focus=int(r.v[17]);
    if(focus!=fireFocus){fireRays.clear();fireFocus=focus;}break;}
-  for(const auto&r:observed)if(r.v[12]==4&&r.v[3]==2&&r.v[11]==1&&r.v[13]<=2&&std::hypot(r.v[14],r.v[15])>0){
+  for(const auto&r:observed)if((r.v[12]==4||r.v[12]==6)&&r.v[3]==2&&r.v[11]==1&&r.v[13]<=2&&std::hypot(r.v[14],r.v[15])>0){
    int interval=std::max(1,int(r.v[19]));
    fireRays[int64_t(r.v[18])]={{r.v[4]-r.v[14]*r.v[13]-p.x,r.v[5]-r.v[15]*r.v[13]-p.y},
     {r.v[14],r.v[15]},r.v[6],r.v[7],std::max(0.,r.v[10])/interval,tick,interval};
@@ -2214,7 +2216,7 @@ void refuge_finish(const char* prefix){
  for(int y=0;y<Driver::FLOW_H;++y)for(int x=0;x<Driver::FLOW_W;++x)flow<<-184+8*x<<'\t'<<-208+8*y<<'\t'<<d.entryFlow[y*Driver::FLOW_W+x]<<'\n';
  gzFile snapshots=gzopen((std::string(prefix)+".snapshots.f64.gz").c_str(),"wb3");
  for(const auto&s:d.snapshots){double header[]={double(s.tick),s.p.x,s.p.y,double(s.rows.size())};gzwrite(snapshots,header,sizeof(header));gzwrite(snapshots,s.rows.data(),unsigned(s.rows.size()*sizeof(Row)));}gzclose(snapshots);
- std::ofstream meta(std::string(prefix)+".refuge.json");meta<<"{\"workload_schema\":1,\"frames\":"<<d.tick<<",\"events\":"<<d.events.size()<<",\"collision_frames\":"<<d.collisions<<",\"illegal_motion_frames\":"<<d.illegalMotionFrames<<",\"imminent_replans\":"<<d.imminentReplans<<",\"margin_violation_frames\":"<<d.marginCollisions<<",\"late_notices\":"<<d.late<<",\"decisions\":"<<d.decisions<<",\"following_frames\":"<<d.followingFrames<<",\"distance\":"<<d.distance<<",\"position_margin\":"<<d.margin<<",\"direction_error_degrees\":"<<refuge::directionErrorDegrees<<",\"region_space_weight\":"<<refuge::Driver::spaceWeight<<",\"region_area_power\":"<<refuge::Driver::areaPower<<",\"region_area_measure\":\""<<refuge::Driver::areaMeasure<<"\",\"first_reflection_prediction\":"<<d.firstReflectionPrediction<<",\"setup_goal\":["<<d.setupGoal.x<<','<<d.setupGoal.y<<"],\"setup_frames\":"<<d.setupFrames<<",\"setup_complete\":"<<d.setupComplete<<",\"setup_abandoned\":"<<d.setupAbandoned<<",\"horizontal_fallback_frames\":"<<d.horizontalFallbackFrames<<",\"horizontal_fallback_moving_frames\":"<<d.horizontalFallbackMovingFrames<<",\"target_policy\":\""<<(d.preferReserve?"reserve":"nearest")<<"\"}";
+ std::ofstream meta(std::string(prefix)+".refuge.json");meta<<"{\"workload_schema\":1,\"frames\":"<<d.tick<<",\"events\":"<<d.events.size()<<",\"collision_frames\":"<<d.collisions<<",\"illegal_motion_frames\":"<<d.illegalMotionFrames<<",\"imminent_replans\":"<<d.imminentReplans<<",\"margin_violation_frames\":"<<d.marginCollisions<<",\"late_notices\":"<<d.late<<",\"decisions\":"<<d.decisions<<",\"following_frames\":"<<d.followingFrames<<",\"distance\":"<<d.distance<<",\"position_margin\":"<<d.margin<<",\"direction_error_degrees\":"<<refuge::directionErrorDegrees<<",\"region_space_weight\":"<<refuge::Driver::spaceWeight<<",\"region_area_power\":"<<refuge::Driver::areaPower<<",\"region_area_penalty\":\""<<refuge::Driver::areaPenaltyFormula<<"\",\"region_area_measure\":\""<<refuge::Driver::areaMeasure<<"\",\"first_reflection_prediction\":"<<d.firstReflectionPrediction<<",\"setup_goal\":["<<d.setupGoal.x<<','<<d.setupGoal.y<<"],\"setup_frames\":"<<d.setupFrames<<",\"setup_complete\":"<<d.setupComplete<<",\"setup_abandoned\":"<<d.setupAbandoned<<",\"horizontal_fallback_frames\":"<<d.horizontalFallbackFrames<<",\"horizontal_fallback_moving_frames\":"<<d.horizontalFallbackMovingFrames<<",\"target_policy\":\""<<(d.preferReserve?"reserve":"nearest")<<"\"}";
 }
 int refuge_hit(const float* row,double x,double y){refuge::Row r;std::copy(row,row+20,r.v);return refuge::Shape(r).hit(x,y);}
 int refuge_hit64(const double* row,double x,double y){return refuge::Shape(*reinterpret_cast<const refuge::Row*>(row)).hit(x,y);}

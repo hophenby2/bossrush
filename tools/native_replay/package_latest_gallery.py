@@ -149,6 +149,7 @@ def build(source, out, summary):
             card['safety_regions'] = pack_regions(card['safety_regions'])
         assert logical_digest(cards) == content_sha
         packed = gzip.compress(json.dumps(data, ensure_ascii=False, separators=(',', ':'), allow_nan=False).encode(), compresslevel=6, mtime=0)
+        payload_sha = hashlib.sha256(packed).hexdigest()
         text = base64.b64encode(packed).decode()
         slug = Path(filename).stem
         folder = out / 'data' / slug
@@ -156,7 +157,8 @@ def build(source, out, summary):
         scripts = ["<script>window.__REFUGE_PACKED_PARTS__=[];</script>"]
         assets = []
         for number, offset in enumerate(range(0, len(text), CHUNK)):
-            asset = folder / f'{number:03}.js'
+            # 路线内容变化时使用新文件名，避免静态服务或浏览器复用上一轮缓存。
+            asset = folder / f'{payload_sha[:16]}-{number:03}.js'
             asset.write_text("window.__REFUGE_PACKED_PARTS__.push('" + text[offset:offset + CHUNK] + "');\n")
             relative = asset.relative_to(out).as_posix()
             scripts.append('<script src="' + relative + '"></script>')
@@ -176,7 +178,7 @@ def build(source, out, summary):
         target.write_text(html)
         rows.append(dict(file=filename, title=original['title'], bytes=target.stat().st_size,
                          sha256=digest(target), source_html_sha256=original['sha256'],
-                         logical_data_sha256=content_sha, payload_sha256=hashlib.sha256(packed).hexdigest(),
+                         logical_data_sha256=content_sha, payload_sha256=payload_sha,
                          assets=assets))
         print(filename, '压缩展示数据', round(len(packed) / 1024**2, 2), 'MiB', flush=True)
     index = (source / 'index.html').read_text()

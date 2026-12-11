@@ -28,10 +28,10 @@ local New = New
 local Style=dofile('THlib/player/reimu/th10_style.lua')
 local mainShot,supportShot=Style.mainShot,Style.supportShot
 -- 按射击间隔换算单颗伤害，将主炮、普通子机和追加弹的火力提高至原来的1.2倍。
-local mainDamage=2*mainShot.interval/4*1.2
 local supportDamage=.3*supportShot.interval/2*1.2
 local extraDamage=.65*supportShot.interval/8*1.2
 reimu_player.updateSupport=Style.updateSupport
+reimu_player.directFireProfile=Style.mainEmission
 
 function reimu_player:init()
     player_class.init(self)
@@ -49,8 +49,9 @@ end
 function reimu_player:shoot()
     if self.timer % mainShot.interval == mainShot.frame then
         PlaySound('plst00', 0.3, self.x / 1024)
-        New(self.class.bullets.square, self.x + 10, self.y, mainShot.speed, 90, mainDamage)
-        New(self.class.bullets.square, self.x - 10, self.y, mainShot.speed, 90, mainDamage)
+        Style.mainEmission(self,function(x,y,speed,angle,damage)
+            New(self.class.bullets.square,x,y,speed,angle,damage)
+        end)
     end
     if self.timer % supportShot.interval == supportShot.frame then
         for i = 1, 4 do

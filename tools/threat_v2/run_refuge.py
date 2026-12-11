@@ -237,7 +237,8 @@ def main():
                      'scheduled_batch_ids':[b['id'] for b in previous['batches']]}])
     completed_batches=[b for b in batches if args.batch_size and final_batch_complete(folder,b,fingerprint,args.seed_base,args.position_margin,start_areas.get(str(b['keys'][0]),start_area),args.target_policy)]
     completed_ids={b['id'] for b in completed_batches};scheduled=[b for b in batches if b['id'] not in completed_ids]
-    durations={r['key']:r['duration'] for r in rows}
+    # 实际目录导出使用declared_duration；历史清单仍用duration，不补造缺失时限。
+    durations={r['key']:r['duration'] if 'duration' in r else r['declared_duration'] for r in rows}
     scheduled.sort(key=lambda b:-sum(durations[k] for k in b['keys']))
     attempts.append({'runner_sha256':plan['runner_sha256'],'scheduled_batch_ids':[b['id'] for b in scheduled],
                      'capture_runner_sha256':plan['capture_runner_sha256'],

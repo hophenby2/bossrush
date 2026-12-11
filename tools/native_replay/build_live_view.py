@@ -78,6 +78,8 @@ def main():
     card['direction_error_degrees']=policy.get('direction_error_degrees',0)
     card['region_space_weight']=policy.get('region_space_weight',3)
     card['region_area_power']=policy.get('region_area_power',2)
+    card['region_area_penalty']=policy.get('region_area_penalty','max(400/max(A,1)-1,0)^2')
+    card['output_observation']={'kind':'actual_projectiles','role':4}
     card['region_area_measure']=policy.get('region_area_measure','local_connected_flood_v1')
     with scene_path.open('rb') as f:card['recording_sha256']=hashlib.file_digest(f,'sha256').hexdigest()
     payload=base64.b64encode(gzip.compress(json.dumps({'cards':{str(key):card}},separators=(',',':'),ensure_ascii=False).encode(),mtime=0)).decode()

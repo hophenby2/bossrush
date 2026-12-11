@@ -73,6 +73,20 @@ class PolicyTests(unittest.TestCase):
     def box(id, x, y, vx, vy):
         return [0,id,0,2,x,y,2,10000,0,1,0,1,0,0,vx,vy,1,0,x,y]
 
+    def test_known_direct_fire_profile_restores_output_without_real_shots(self):
+        # 超时采样只有已知主炮定义，没有实际发射自机弹；两侧都应回到能输出的宽区。
+        for side in (-1,1):
+            with patch.dict(os.environ,{'BOSSRUSH_REFUGE_AREA_X':str(side*140),
+                                       'BOSSRUSH_REFUGE_AREA_Y':'-176'}):
+                def field(t):
+                    x,y=self.live_position
+                    return [[t,10,256,2,x,y,1,2,0,4,1,1,6,0,0,12,0,0,1,4],
+                            [t,11,32,2,0,80,12,12,0,2,0,1,5,0,0,0,0,0,0,0]]
+                result,route=self.simulate(field,frames=180)
+            # 开局整位后，输出代价不能永久为0而把自机留在预设边角。
+            self.assertLess(abs(route[-1,0]),20)
+            self.assertEqual(result['margin_violation_frames'],0)
+
     def test_waiting_plan_is_cancelled_when_observed_bullet_stops_short(self):
         # 最初匀速预测会触及自机，反应等待结束前实际已停在远处。
         # 应根据新速度0撤掉待执行动作，不能照旧警报时刻移动。

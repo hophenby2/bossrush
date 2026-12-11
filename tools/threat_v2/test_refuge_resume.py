@@ -4,6 +4,10 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+import hashlib
+import os
+from unittest.mock import patch
+import run_refuge
 from run_refuge import final_batch_complete,adopt_complete_run,require_validation
 
 
@@ -75,6 +79,31 @@ class ResumeTests(unittest.TestCase):
         for key in self.batch['keys']:
             self.assertEqual((self.folder/f'{key}.capture.json').read_bytes(),
                              (destination/f'33/bossrush/User/{key}.capture.json').read_bytes())
+
+    def test_adopting_all_fresh_catalogue_cards_does_not_schedule_another_game(self):
+        expected,destination=self.prepare_adoption()
+        kernel=b'current kernel';fingerprint='source:'+hashlib.sha256(kernel).hexdigest()
+        fresh=[dict(spec,declared_duration=120) for spec in expected.values()]
+        plan=json.loads((self.root/'plan.json').read_text());plan.update(cards=fresh,fingerprint=fingerprint)
+        (self.root/'plan.json').write_text(json.dumps(plan))
+        for spec in fresh:
+            p=self.folder/f"{spec['key']}.capture.json";meta=json.loads(p.read_text())
+            meta.update(spec=spec,fingerprint=fingerprint);p.write_text(json.dumps(meta))
+        def build(folder,source):
+            (folder/'refuge_kernel.cpp').write_bytes(kernel)
+            return folder/'librefuge.dylib'
+        argv=['run_refuge','--run-dir',str(destination),'--keys','3300001,3300002',
+              '--adopt-native-run',str(self.root),'--seed-base','17','--start-area=0,-176',
+              '--batch-size','1','--diagnostic','--target-policy','nearest']
+        with patch.dict(os.environ),patch('sys.argv',argv),patch.object(run_refuge,'build',side_effect=build),\
+             patch.object(run_refuge,'verify_app'),patch.object(run_refuge,'source_fingerprint',return_value='source'),\
+             patch.object(run_refuge,'selected',return_value=[dict(s,duration=120) for s in fresh]),\
+             patch.object(run_refuge,'discover',return_value=fresh),patch.object(run_refuge,'capture') as capture:
+            run_refuge.main()
+        capture.assert_not_called()
+        merged=json.loads((destination/'plan.json').read_text())
+        self.assertEqual(merged['cards'],fresh)
+        self.assertEqual(merged['execution_attempts'][-1]['scheduled_batch_ids'],[])
 
     def test_adoption_rejects_old_version_and_modified_destination(self):
         expected,destination=self.prepare_adoption()

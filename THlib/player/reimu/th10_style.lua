@@ -2,6 +2,14 @@
 local M={}
 local shot=dofile('mod/GAME/original/players/10.lua').pl00a
 M.mainShot,M.supportShot=shot.levels[5].shots[1],shot.levels[5].shots[3]
+M.mainDamage=2*M.mainShot.interval/4*1.2
+-- 实际射击与不发弹的观测共用直射主炮定义；不把诱导札虚构成直线射击。
+function M.mainEmission(p,emit)
+    for slot=1,2 do
+        emit(p.x+(slot==1 and 10 or -10),p.y,M.mainShot.speed,90,M.mainDamage,
+            M.mainShot.hx/2,M.mainShot.hy/2,M.mainShot.interval,slot)
+    end
+end
 local function animation(id,pooled)
     local A=OriginalANM
     local data=A.load(10,'pl00')

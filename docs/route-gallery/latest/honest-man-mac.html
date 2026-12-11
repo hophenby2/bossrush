@@ -1610,7 +1610,7 @@ html:where([data-visualize-live]) > body {
 html{color-scheme:light dark}body{margin:0;padding:1.25rem;font:16px/1.5 system-ui,sans-serif;background:var(--background);color:var(--foreground)}
 main{max-width:960px;margin:auto;display:grid;gap:1.25rem}header{display:grid;gap:.45rem}h1{font-size:1.6rem;font-weight:500;margin:0}h2{font-size:1.2rem;font-weight:500}p{margin:0}
 nav{display:flex;gap:1.25rem;flex-wrap:wrap}.meta{color:var(--muted-foreground);font-size:.875rem}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse}th,td{padding:.75rem .5rem;text-align:left;border-bottom:1px solid var(--border)}th{font-weight:500}code{font-size:.875rem;overflow-wrap:anywhere}a{color:var(--blue)}details>summary{cursor:pointer}footer{font-size:.875rem;color:var(--muted-foreground)}
-</style></head><body><main><nav><a href="index.html">全部卡片</a><a href="manifest.json">运行清单</a></nav><div id="mac-route-honest-man-3c1472f8">
+</style></head><body><main><nav><a href="index.html">全部卡片</a><a href="manifest.json">运行清单</a></nav><div id="mac-route-honest-man-af55f1fe">
   <h3>灭罪「正直者之死」 · 实际走位</h3>
   <p class="meta" data-ui="version"></p>
   <div class="viz-controls">
@@ -1633,12 +1633,12 @@ nav{display:flex;gap:1.25rem;flex-wrap:wrap}.meta{color:var(--muted-foreground);
   <div class="text-small tabular-nums" data-ui="detail"></div>
 </div>
 <style>
-#mac-route-honest-man-3c1472f8{display:grid;gap:calc(var(--font-size-base)*.6)}
-#mac-route-honest-man-3c1472f8 canvas{display:block;width:100%;touch-action:manipulation}
-#mac-route-honest-man-3c1472f8 i[data-mark]{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-inline-end:4px}
-#mac-route-honest-man-3c1472f8 [data-mark="recent"]{background:var(--viz-series-1)}
-#mac-route-honest-man-3c1472f8 [data-mark="all"]{background:var(--muted-foreground)}
-#mac-route-honest-man-3c1472f8 [data-mark="event"]{background:var(--destructive)}
+#mac-route-honest-man-af55f1fe{display:grid;gap:calc(var(--font-size-base)*.6)}
+#mac-route-honest-man-af55f1fe canvas{display:block;width:100%;touch-action:manipulation}
+#mac-route-honest-man-af55f1fe i[data-mark]{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-inline-end:4px}
+#mac-route-honest-man-af55f1fe [data-mark="recent"]{background:var(--viz-series-1)}
+#mac-route-honest-man-af55f1fe [data-mark="all"]{background:var(--muted-foreground)}
+#mac-route-honest-man-af55f1fe [data-mark="event"]{background:var(--destructive)}
 </style>
 <script>
 (()=>{const id=document.querySelector('main>div[id]').id,key='refuge-position:'+location.pathname;let state=null;
@@ -1647,12 +1647,12 @@ const p=new URLSearchParams(location.hash.slice(1));if(p.has('t'))state={...stat
 window.openai={widgetState:state,setWidgetState:async({privateContent,modelContent})=>{const s=privateContent||modelContent;if(!s)return;try{localStorage.setItem(key,JSON.stringify(s));}catch{}const p=new URLSearchParams({t:s.frame,view:s.view,trail:s.trail?'1':'0',safe:s.safety||'all'});history.replaceState(null,'','#'+p.toString());}};
 })();
 </script><script>window.__REFUGE_PACKED_PARTS__=[];</script>
-<script src="data/honest-man-mac/000.js"></script>
-<script src="data/honest-man-mac/001.js"></script>
-<script src="data/honest-man-mac/002.js"></script>
+<script src="data/honest-man-mac/53f9c1844bbd78bb-000.js"></script>
+<script src="data/honest-man-mac/53f9c1844bbd78bb-001.js"></script>
+<script src="data/honest-man-mac/53f9c1844bbd78bb-002.js"></script>
 <script>
 (async()=>{
- const root=document.getElementById('mac-route-honest-man-3c1472f8'),$=name=>root.querySelector('[data-ui="'+name+'"]');
+ const root=document.getElementById('mac-route-honest-man-af55f1fe'),$=name=>root.querySelector('[data-ui="'+name+'"]');
  const bytes=Uint8Array.from(atob(window.__REFUGE_PACKED_PARTS__.join('')),c=>c.charCodeAt(0));
  const raw=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
  const data=JSON.parse(raw),cards=data.cards,canvas=$('field'),ctx=canvas.getContext('2d'),probe=document.createElement('span');probe.hidden=true;root.append(probe);
@@ -1685,9 +1685,9 @@ window.openai={widgetState:state,setWidgetState:async({privateContent,modelConte
  const sprites={};for(const card of Object.values(cards)){decodeBodies(card);for(const [name,src] of Object.entries(card.sprites)){const img=new Image();img.src=src[2];await img.decode();sprites[card.key+':'+name]={image:img,w:src[0],h:src[1],rotate:!!src[3]};}}
  let cardKey=Object.keys(cards)[0],frame=cards[cardKey].default_frame??cards[cardKey].peak.start_frame,view='full',showTrail=true,speed=1,playing=false,last=0,remainder=0,revision=-1,safety='all';
  const remembered={};
- function restore(state){if(state?.kind!=='mac-route-honest-man-3c1472f8'||Number(state.revision||0)<=revision)return;revision=Number(state.revision||0);if(cards[state.card])cardKey=String(state.card);frame=Math.max(0,Math.min(cards[cardKey].route.length-1,Number(state.frame)||0));view=['full','bottom','local'].includes(state.view)?state.view:'full';showTrail=state.trail!==false;speed=[.25,1,4].includes(state.speed)?state.speed:1;safety=['all','15','60','120','off'].includes(state.safety)?state.safety:'all';}
+ function restore(state){if(state?.kind!=='mac-route-honest-man-af55f1fe'||Number(state.revision||0)<=revision)return;revision=Number(state.revision||0);if(cards[state.card])cardKey=String(state.card);frame=Math.max(0,Math.min(cards[cardKey].route.length-1,Number(state.frame)||0));view=['full','bottom','local'].includes(state.view)?state.view:'full';showTrail=state.trail!==false;speed=[.25,1,4].includes(state.speed)?state.speed:1;safety=['all','15','60','120','off'].includes(state.safety)?state.safety:'all';}
  const saved=window.openai?.widgetState;restore(saved?.privateContent||saved?.modelContent||saved);
- function save(){revision++;const s={kind:'mac-route-honest-man-3c1472f8',card:cardKey,frame,view,trail:showTrail,speed,safety,revision,player:cards[cardKey].route[frame],source:(cards[cardKey].source_label||'实际走位记录')+'；当前速度预测a=0；图中为实测轨迹'};window.openai?.setWidgetState?.({modelContent:s,privateContent:s})?.catch(()=>{});}
+ function save(){revision++;const s={kind:'mac-route-honest-man-af55f1fe',card:cardKey,frame,view,trail:showTrail,speed,safety,revision,player:cards[cardKey].route[frame],source:(cards[cardKey].source_label||'实际走位记录')+'；当前速度预测a=0；图中为实测轨迹'};window.openai?.setWidgetState?.({modelContent:s,privateContent:s})?.catch(()=>{});}
  function color(variable){probe.style.color='var('+variable+')';return getComputedStyle(probe).color;}
  function at(t,b){if(b.program){const q=b.program,n=Math.max(0,t-q.begin),u=Math.min(n,q.span),s=q.v*(t-q.birth)+q.b*u+.5*q.a*u*u+q.c*Math.max(0,n-q.span),v=q.v+(n>0?(n<q.span?q.b+q.a*u:q.c):0),dx=Math.cos(q.angle),dy=Math.sin(q.angle);return [q.x+dx*s,q.y+dy*s,dx*v,dy*v];}
   let ss=b.ss[0];for(const v of b.ss){if(v[1]>t)break;ss=v;}const [mode,t0,tm,t1,x0,y0,xm,ym,x1,y1]=ss,span=t1-t0;if(!span)return [x0,y0,0,0];const u=(t-t0)/span;let x=x0+(x1-x0)*u,y=y0+(y1-y0)*u,vx=(x1-x0)/span,vy=(y1-y0)/span;if(mode){const m=(tm-t0)/span,cx=(xm-x0-(x1-x0)*m)/(m*(m-1)),cy=(ym-y0-(y1-y0)*m)/(m*(m-1));x+=cx*u*(u-1);y+=cy*u*(u-1);vx+=cx*(2*u-1)/span;vy+=cy*(2*u-1)/span;}return [x,y,vx,vy];
@@ -1759,6 +1759,6 @@ window.openai={widgetState:state,setWidgetState:async({privateContent,modelConte
  $('play').onclick=()=>{if(playing){stop();save();}else{playing=true;last=0;remainder=0;requestAnimationFrame(animate);}draw();};
  new ResizeObserver(draw).observe(root);new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['class','style','data-theme']});
  window.addEventListener('openai:set_globals',e=>{const state=e.detail?.globals?.widgetState;restore(state?.privateContent||state?.modelContent||state);draw();});draw();
-})().catch(error=>{const root=document.getElementById('mac-route-honest-man-3c1472f8'),target=root.querySelector('[data-ui="position"]');target.textContent='记录读取失败：'+error.message;target.setAttribute('role','alert');});
+})().catch(error=>{const root=document.getElementById('mac-route-honest-man-af55f1fe'),target=root.querySelector('[data-ui="position"]');target.textContent='记录读取失败：'+error.message;target.setAttribute('role','alert');});
 </script>
 <footer>滑动时间轴逐帧查看；浏览器地址保留当前帧，可复制分享。数据与原贴图在同目录data文件夹；请保留整个文件夹离线查看。</footer></main></body></html>

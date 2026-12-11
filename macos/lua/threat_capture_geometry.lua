@@ -4,6 +4,24 @@ local abs,sqrt,cos,sin=math.abs,math.sqrt,cos,sin
 local function on(v) return v and 1 or 0 end
 local function attr(o,k) return GetAttr(o,k) end
 local function enabled(o) return attr(o,'colli') and o.status~='del' and o.status~='kill' end
+-- 受弹框与体术框分别采集；这里不修改对象、不创建自机弹或改变Boss血量。
+function G.outputTarget(o,emit)
+    if o.status=='del' or o.status=='kill' or o.IsBoss and not o.is_combat then return end
+    local native=o.native_actor_collision
+    local damage=native and native.damage
+    local box=o._original_damage_box
+    local a,b,shape,rot
+    if damage then
+        a,b,shape=damage[1],damage[2],damage[3]=='box' and 2 or 1
+        rot=native.keepRotation and attr(o,'rot') or 0
+    elseif box then a,b,shape,rot=box[1]/2,box[2]/2,2,0
+    else
+        a,b,rot=attr(o,'a'),attr(o,'b'),attr(o,'rot')
+        local rect=attr(o,'rect');shape=(rect==true or rect==1) and 2 or 1
+    end
+    local active=enabled(o) and not (native and native.noDamage) and type(o.hp)=='number' and o.hp>0
+    emit(o,32,shape,o.x,o.y,a,b,rot,active,5)
+end
 -- TH10的NONTJT载体在interaction.frame内另做体术；不能据宿主分组排除这次检查。
 -- 必须在frame入口、contact_timer递减前取样，保持Lua双精度AABB比较。
 function G.th10Contact(o,emit)

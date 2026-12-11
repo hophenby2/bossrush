@@ -5,6 +5,18 @@ local tests=[=[
 local M=dofile('THlib/player/reimu/th10_style.lua')
 local A=OriginalANM
 local data=dofile('mod/GAME/original/players/10.lua').pl00a
+local profile={};local probe={x=17,y=-200}
+M.mainEmission(probe,function(x,y,speed,angle,damage,hx,hy,interval,slot)
+    profile[#profile+1]={x,y,speed,angle,damage,hx,hy,interval,slot}
+end)
+assert(#profile==2 and profile[1][1]==27 and profile[2][1]==7)
+for _,r in ipairs(profile)do
+    local source=data.levels[5].shots[1]
+    assert(r[2]==-200 and r[3]==source.speed and r[4]==90 and r[5]==2*source.interval/4*1.2
+        and r[6]==source.hx/2 and r[7]==source.hy/2 and r[8]==source.interval)
+end
+local fields=0;for _ in pairs(probe)do fields=fields+1 end
+assert(probe.x==17 and probe.y==-200 and fields==2,'只读主炮定义修改了机体')
 local host={x=0,y=-176,sp={{},{},{},{}},__slow_flag=false}
 local source={x=host.x,y=host.y,original_game=10,original_archive='pl00',original_data=data,
     original_machine={character=0,shot=0},__slow_flag=false}

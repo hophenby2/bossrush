@@ -29,6 +29,9 @@ def main():
     assert 3000005 in {r['key'] for r in view['rows']}, '移植宿主须包含红色幻想乡'
     kernel = view['base_kernel_sha256']
     angles={r.get('direction_error_degrees',0) for r in view['rows']}
+    formulas={r.get('region_area_penalty','max(400/max(A,1)-1,0)^2') for r in view['rows']}
+    assert len(formulas)==1,'不能混用不同面积代价公式'
+    formula=formulas.pop()
     weights={r.get('region_space_weight',3) for r in view['rows']}
     powers={r.get('region_area_power',2) for r in view['rows']}
     measures={r.get('region_area_measure','local_connected_flood_v1') for r in view['rows']}
@@ -40,6 +43,7 @@ def main():
     assert not any(check[k] for k in ['collision_frames', 'margin_violation_frames', 'late_notices', 'illegal_motion_frames'])
     assert check.get('direction_error_degrees',0)==angle and check.get('region_space_weight',3)==space_weight
     assert check.get('region_area_power',2)==area_power
+    assert check.get('region_area_penalty','max(400/max(A,1)-1,0)^2')==formula
     assert check.get('region_area_measure','local_connected_flood_v1')==area_measure
     identity=hashlib.sha256((a.mac_view/'view-summary.json').read_bytes()+(a.native_run/'live-result.json').read_bytes())
     for folder in a.native_extra:
@@ -72,6 +76,7 @@ def main():
         assert not any(checked[k] for k in ['collision_frames','margin_violation_frames','late_notices','illegal_motion_frames'])
         assert checked.get('direction_error_degrees',0)==angle and checked.get('region_space_weight',3)==space_weight
         assert checked.get('region_area_power',2)==area_power
+        assert checked.get('region_area_penalty','max(400/max(A,1)-1,0)^2')==formula
         assert checked.get('region_area_measure','local_connected_flood_v1')==area_measure
         name=key+'-native';title={'musou':'无双风神','nitori':'荷取一非'}[key]+' · 原版闭环'
         subprocess.run([sys.executable,str(Path(__file__).with_name('build_live_view.py')),str(folder),'--out',str(fragments/(name+'.html'))],check=True)
@@ -82,7 +87,7 @@ def main():
         rows.append(dict(file=f.name, title=title, bytes=f.stat().st_size,
                          sha256=hashlib.sha256(f.read_bytes()).hexdigest()))
     manifest = dict(kernel_sha256=kernel, delivery_sha256=delivery_hash,delivery='local_standalone_html',
-                    selection='weighted_2d_safety_regions', area_penalty=f'max(400 / max(A, 1) - 1, 0)^{area_power}',
+                    selection='weighted_2d_safety_regions', area_penalty=formula,
                     area_units='游戏坐标平方；400对应20×20', prediction='已见弹体当前速度与方向；a=0',
                     direction_error_degrees=angle,region_space_weight=space_weight,
                     region_area_power=area_power,region_area_measure=area_measure,
