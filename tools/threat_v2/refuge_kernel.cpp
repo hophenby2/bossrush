@@ -1058,7 +1058,13 @@ struct ControlRooms {
  }
 };
 
+#ifdef REFUGE_SCORED
+#include "refuge_local.hpp"
+#endif
 struct Driver {
+#ifdef REFUGE_SCORED
+ LocalPlanner localPlanner;
+#endif
  int level=0,tick=0,collisions=0,marginCollisions=0,late=0,decisions=0,followingFrames=0; double distance=0;
  double protection=0;
  double margin=1;
@@ -1537,6 +1543,7 @@ struct Driver {
   previousPose=p;
   if(phases.empty())for(const auto&r:observed)actual.add(r,level);
   else for(const auto&phase:phases)if(phase.vulnerable)for(size_t i=phase.begin;i<phase.end;++i)actual.add(observed[i],level);
+#ifndef REFUGE_SCORED
   for(const auto&r:observed){int64_t key=int64_t(r.v[1])*65536+int64_t(r.v[2]);
    if(std::abs(r.v[4])<=224&&std::abs(r.v[5])<=256||r.v[3]==3||r.v[3]==11||r.v[3]==12)phaseStart.emplace(key,tick);
    auto old=history.find(key);
@@ -1558,6 +1565,7 @@ struct Driver {
   }
   reflectionNotices.erase(std::remove_if(reflectionNotices.begin(),reflectionNotices.end(),
     [&](const ReflectionNotice&n){return n.tick<tick;}),reflectionNotices.end());
+#endif
   // 用实测点集识别完整扩张弹环；只用于安全区的环内外身份，不补进真实碰撞。
   std::unordered_map<int64_t,Moving> motion;
   for(const auto &r:observed){
@@ -1565,6 +1573,7 @@ struct Driver {
    auto m=observedMotion(r,old==history.end()?nullptr:&old->second.row,old==history.end()?0:tick-old->second.tick);
    if(r.v[3]<=2&&r.v[12]==0){auto spread=directionPerceptionSpread({m.vx,m.vy});
     m.uncertaintyX=spread.x;m.uncertaintyY=spread.y;}
+#ifndef REFUGE_SCORED
    if(synchronousObservations&&r.v[3]<=2&&r.v[12]==0&&r.v[11]==1){auto&samples=velocityObservations[key];
     auto phase=phaseStart.find(key);
     if((phase!=phaseStart.end()&&phase->second==tick)||std::hypot(m.vx,m.vy)<1e-6)samples.clear();
@@ -1576,8 +1585,10 @@ struct Driver {
      m.uncertaintyX=spread.x;m.uncertaintyY=spread.y;}
     samples.push_back({tick,{m.vx,m.vy}});
    }
+#endif
    motion[key]=m;
   }
+#ifndef REFUGE_SCORED
   fireTargets.clear();
   for(const auto&entry:motion){const auto&m=entry.second;const auto&r=m.row;
    if(r.v[12]!=5)continue;
@@ -1760,6 +1771,7 @@ struct Driver {
     }
    }
   }
+#endif
   bool shifted=false;for(const auto&phase:phases)if(phase.p.x!=p.x||phase.p.y!=p.y){shifted=true;break;}
   // 同一实体若在一个宿主帧内检查多次，也须保持各次位移上下文独立。
   for(const auto&r:observed)if(r.v[3]==15){shifted=true;break;}
@@ -1780,6 +1792,7 @@ struct Driver {
    if(test.guardedHit(phase.p,margin)>=0){marginHit=true;break;}}
   if(marginHit)++marginCollisions;
   trajectory.push_back({double(tick),x,y});
+#ifndef REFUGE_SCORED
   if(!queue.empty()&&protection<=1){
    // 三帧择位间隔内也使用当帧已观测速度重验下一步；仍然取a=0。
    // 速度已经改变时不能继续盲走旧队列，直到实际侵入容错范围才发现。
@@ -1794,9 +1807,15 @@ struct Driver {
     continuingGoal=true;queue.clear();++imminentReplans;
    }
   }
+#endif
   // 历史键包含原生UID映射后的父ID和分部；跨屏不补横穿全屏的连线。
   for(const auto &r:observed){int64_t key=int64_t(r.v[1])*65536+int64_t(r.v[2]);history[key]={r,double(tick)};}
   if(tick%300==0){for(auto i=history.begin();i!=history.end();){if(i->second.tick<tick-300){velocityObservations.erase(i->first);targetObservations.erase(i->first);i=history.erase(i);}else ++i;}}
+#ifdef REFUGE_SCORED
+  ++decisions;
+  queueKind=0;queueEvent=-1;
+  queue.push_back(localPlanner.step(p,motion,level,margin,phaseLasers));
+#else
   if(queue.empty()){
    ++decisions;
    queueKind=0;queueEvent=-1;
@@ -2265,6 +2284,7 @@ struct Driver {
    if(std::getenv("BOSSRUSH_REFUGE_REGIONS"))dumpRegions(forecast,p,&regions());
    }
   if(justClosed&&snapshots.size()<8)snapshots.push_back({tick,p,observed});
+#endif
   Point next=queue.front();queue.erase(queue.begin());distance+=length(p,next);position=next;
   int input=playerMotion.keys(p,next);if(input<0)++illegalMotionFrames;
   if(queueKind!=2)boundaryRemainder={0,0};
@@ -2351,7 +2371,29 @@ void refuge_finish(const char* prefix){
  for(int y=0;y<Driver::FLOW_H;++y)for(int x=0;x<Driver::FLOW_W;++x)flow<<-184+8*x<<'\t'<<-208+8*y<<'\t'<<d.entryFlow[y*Driver::FLOW_W+x]<<'\n';
  gzFile snapshots=gzopen((std::string(prefix)+".snapshots.f64.gz").c_str(),"wb3");
  for(const auto&s:d.snapshots){double header[]={double(s.tick),s.p.x,s.p.y,double(s.rows.size())};gzwrite(snapshots,header,sizeof(header));gzwrite(snapshots,s.rows.data(),unsigned(s.rows.size()*sizeof(Row)));}gzclose(snapshots);
+#ifdef REFUGE_SCORED
+ std::ofstream meta(std::string(prefix)+".refuge.json");
+#ifdef REFUGE_ROOM
+ meta<<R"({"route_planner":"scored_safety_room_v5","workload_schema":0,"frames":)"<<d.tick
+     <<R"(,"direction_error_degrees":)"<<directionErrorDegrees<<R"(,"position_margin":)"<<d.margin
+     <<R"(,"clearance_curve_pixels":)"<<LocalPlanner::clearance<<R"(,"clearance_curve_scale":)"<<LocalPlanner::edgeScale
+     <<R"(,"safety_width":)"<<LocalPlanner::side<<R"(,"safety_height":)"<<LocalPlanner::height
+     <<R"(,"timing_frames":)"<<LocalPlanner::timing<<R"(,"timing_cap":)"<<LocalPlanner::timingCap
+     <<R"(,"tiny_gap_below":)"<<LocalPlanner::tiny / double(LocalPlanner::pixel)<<R"(,"closing_frames":)"<<LocalPlanner::timing
+     <<R"(,"input_candidates":)"<<LocalPlanner::keep<<R"(,"input_lookahead":)"<<LocalPlanner::look
+     <<R"(,"preferred_y":)"<<LocalPlanner::preferredY<<R"(,"position_scale":)"<<LocalPlanner::positionScale
+     <<R"(,"motion_costs":[)"<<LocalPlanner::slowAxis<<','<<LocalPlanner::slowDiagonal<<','
+     <<LocalPlanner::fastAxis<<','<<LocalPlanner::fastDiagonal<<']'
+#else
+ meta<<R"({"route_planner":"scored_safety_v1","workload_schema":0,"frames":)"<<d.tick
+#endif
+     <<R"(,"collision_frames":)"<<d.collisions<<R"(,"margin_violation_frames":)"<<d.marginCollisions
+     <<R"(,"illegal_motion_frames":)"<<d.illegalMotionFrames<<R"(,"incomplete_plans":)"<<d.localPlanner.noClearPlan
+     <<R"(,"updates":)"<<d.localPlanner.updates<<R"(,"horizon":)"<<LocalPlanner::horizon
+     <<R"(,"refresh":)"<<LocalPlanner::refresh<<R"(,"reaction_frames":)"<<LocalPlanner::delay<<"}";
+#else
  std::ofstream meta(std::string(prefix)+".refuge.json");meta<<"{\"workload_schema\":1,\"frames\":"<<d.tick<<",\"events\":"<<d.events.size()<<",\"collision_frames\":"<<d.collisions<<",\"illegal_motion_frames\":"<<d.illegalMotionFrames<<",\"imminent_replans\":"<<d.imminentReplans<<",\"margin_violation_frames\":"<<d.marginCollisions<<",\"late_notices\":"<<d.late<<",\"decisions\":"<<d.decisions<<",\"following_frames\":"<<d.followingFrames<<",\"distance\":"<<d.distance<<",\"position_margin\":"<<d.margin<<",\"direction_error_degrees\":"<<refuge::directionErrorDegrees<<",\"route_planner\":\"safe_interval_regions_v1\",\"minimum_certified_horizon\":"<<d.minimumPlanHorizon<<",\"region_searches\":"<<d.regionSearches<<",\"region_raster_cell_margin\":0.5,\"region_space_weight\":"<<refuge::Driver::spaceWeight<<",\"region_area_power\":"<<refuge::Driver::areaPower<<",\"region_area_penalty\":\""<<refuge::Driver::areaPenaltyFormula<<"\",\"region_area_measure\":\""<<refuge::Driver::areaMeasure<<"\",\"first_reflection_prediction\":"<<d.firstReflectionPrediction<<",\"setup_goal\":["<<d.setupGoal.x<<','<<d.setupGoal.y<<"],\"setup_frames\":"<<d.setupFrames<<",\"setup_complete\":"<<d.setupComplete<<",\"setup_abandoned\":"<<d.setupAbandoned<<",\"horizontal_fallback_frames\":"<<d.horizontalFallbackFrames<<",\"horizontal_fallback_moving_frames\":"<<d.horizontalFallbackMovingFrames<<",\"target_policy\":\""<<(d.preferReserve?"reserve":"nearest")<<"\"}";
+#endif
 }
 int refuge_hit(const float* row,double x,double y){refuge::Row r;std::copy(row,row+20,r.v);return refuge::Shape(r).hit(x,y);}
 int refuge_hit64(const double* row,double x,double y){return refuge::Shape(*reinterpret_cast<const refuge::Row*>(row)).hit(x,y);}

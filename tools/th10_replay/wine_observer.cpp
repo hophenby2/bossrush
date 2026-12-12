@@ -65,6 +65,7 @@ static BOOL WINAPI keyboard(PBYTE data){
   // 原版会在输入区末尾之前返回菜单；以真实回放结束为准，不能等声明帧数。
   if(lastStage==6&&screen==12){
    if(trace){fflush(trace);fclose(trace);trace=nullptr;}
+   if(sceneFile&&(fflush(sceneFile)||fflush(sceneFrames)||fflush(enemyFrames)||fflush(laserFrames)))ExitProcess(90);
    FILE*done=fopen("native-complete.json","wb");
    if(done){fprintf(done,"{\"stage\":6,\"last_observed_counter\":%d,\"declared_frames\":%d,\"termination\":\"returned_to_replay_menu\"}\n",lastCounter,finalDeclaredFrames);fclose(done);}
    event("replay_complete",lastCounter,finalDeclaredFrames);ExitProcess(0);
@@ -92,7 +93,16 @@ static BOOL WINAPI show(HWND w,int mode){if(mode!=SW_HIDE)SendMessageA(w,WM_ACTI
 static BOOL WINAPI foreground(HWND w){SendMessageA(w,WM_ACTIVATEAPP,TRUE,0);SendMessageA(w,WM_ACTIVATE,WA_ACTIVE,0);return TRUE;}
 static int WINAPI cursor(BOOL){return 0;}
 static int WINAPI message(HWND,LPCSTR text,LPCSTR title,UINT flags){if(logfile){fprintf(logfile,"fatal_message\t%s\t%s\t%u\n",title?title:"",text?text:"",flags);fflush(logfile);}ExitProcess(81);return 0;}
-static INT_PTR WINAPI dialog(HINSTANCE,LPCSTR,HWND,DLGPROC,LPARAM){event("window_mode_dialog");return IDNO;}
+static INT_PTR WINAPI dialog(HINSTANCE,LPCSTR,HWND,DLGPROC,LPARAM){event("window_mode_dialog");
+#ifdef TH10_HEADLESS_WINDOWS
+ return IDYES;
+#else
+ return IDNO;
+#endif
+}
+#ifdef TH10_HEADLESS_WINDOWS
+#include "headless_windows.hpp"
+#else
 typedef IDirect3D9*(WINAPI*Create9)(UINT);
 typedef HRESULT(WINAPI*CreateDevice)(IDirect3D9*,UINT,D3DDEVTYPE,HWND,DWORD,D3DPRESENT_PARAMETERS*,IDirect3DDevice9**);
 static Create9 realCreate9=nullptr;static CreateDevice realDevice=nullptr;
@@ -133,6 +143,7 @@ static HRESULT WINAPI inputState(IDirectInputDevice8A*,DWORD size,LPVOID out){BY
 static HRESULT WINAPI acquire(IDirectInputDevice8A*){return DI_OK;}
 static HRESULT WINAPI inputDevice(IDirectInput8A*o,REFGUID guid,LPDIRECTINPUTDEVICE8A*out,LPUNKNOWN unknown){auto hr=realInputDevice(o,guid,out,unknown);event("input_device",hr,guid.Data1);if(SUCCEEDED(hr)&&guid.Data1==0x6f1d2b61){void**old=*(void***)*out;auto**v=(void**)VirtualAlloc(nullptr,32*sizeof(void*),MEM_COMMIT|MEM_RESERVE,PAGE_READWRITE);memcpy(v,old,32*sizeof(void*));v[7]=(void*)acquire;v[9]=(void*)inputState;v[25]=(void*)acquire;*(void***)*out=v;}return hr;}
 static HRESULT WINAPI inputCreate(HINSTANCE instance,DWORD version,REFIID iid,LPVOID*out,LPUNKNOWN unknown){auto hr=realInput(instance,version,iid,out,unknown);event("input_interface",hr);if(SUCCEEDED(hr)){void**old=*(void***)*out;auto**v=(void**)VirtualAlloc(nullptr,11*sizeof(void*),MEM_COMMIT|MEM_RESERVE,PAGE_READWRITE);memcpy(v,old,11*sizeof(void*));realInputDevice=(InputDevice)v[3];v[3]=(void*)inputDevice;*(void***)*out=v;}return hr;}
+#endif
 static void hook(const char*name,void*replacement,void**original=nullptr){
  auto*base=(unsigned char*)GetModuleHandleA(nullptr);auto*dos=(IMAGE_DOS_HEADER*)base;auto*nt=(IMAGE_NT_HEADERS32*)(base+dos->e_lfanew);
  auto*desc=(IMAGE_IMPORT_DESCRIPTOR*)(base+nt->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_IMPORT].VirtualAddress);
