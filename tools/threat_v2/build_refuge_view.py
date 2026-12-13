@@ -97,9 +97,17 @@ def masks(path):
     return dict(codec='xor-rle',headers=headers,bytes=base64.b64encode(out).decode())
 
 
+def laser_display(key):
+    # th35.lua 的 BossCard3 发射宽 32 的移动激光。记录只含居中的 80% 判定段。
+    # 保留判定坐标和宽度，绘制时围绕判定段中点还原整条贴图。
+    return dict(width=32, lengthScale=1 / .8) if key==3300015 else None
+
+
 def assets(key):
     game=8 if key==2900043 else 10
-    specs={2900043:[(7,2,6,14,16),(3,112,2,16,16),('laser',10,6,16,14)],3300015:[(11,106,0,16,14)],
+    # 无双风神的弹和激光共用 3 号弹型，原色号分别为 10 和 2，ANM 脚本基址为 96。
+    specs={2900043:[(7,2,6,14,16),(3,112,2,16,16),('laser',10,6,16,14)],
+           3300015:[(11,106,0,16,14),('laser',98,0,16,14)],
            3300001:[(c+1,144+c,0,14,16) for c in [2,4,6,9,10,8]]}[key]
     result={}
     for color,script,add,w,h in specs:
@@ -109,9 +117,6 @@ def assets(key):
         file=ROOT/f'Resources/Original/{game}/{archive}_{tex}.png'
         image=Image.open(file).crop((x,y,x+sw,y+sh));buf=io.BytesIO();image.save(buf,format='PNG')
         result[str(color)]=[w,h,'data:image/png;base64,'+base64.b64encode(buf.getvalue()).decode()]
-    if key==3300015:
-        image=Image.open(ROOT/'THlib/laser/laser1.png').crop((64,32,192,48)).transpose(Image.Transpose.ROTATE_90)
-        buf=io.BytesIO();image.save(buf,format='PNG');result['laser']=[16,128,'data:image/png;base64,'+base64.b64encode(buf.getvalue()).decode()]
     return result
 
 
@@ -239,7 +244,7 @@ def main():
         grids=masks(Path(row['grid_path']))
         bodies,lasers,extra=compact_tracks(tracks)
         data=dict(key=key,title=title,bodyCodec=2,bodies=bodies,lasers=lasers,grids=grids,route=np.round(route,5).tolist(),commands=np.round(commands,5).tolist(),
-                  sprites=assets(key),error=error+extra+1/32,score=row['score'],events=row['confirmed_switches'],
+                  sprites=assets(key),laserDisplay=laser_display(key),error=error+extra+1/32,score=row['score'],events=row['confirmed_switches'],
                   defaultFrame={2900043:900,3300015:500,3300001:2500}[key],seed=json.loads((Path(summary['base_run'])/'plan.json').read_text())['seed_base'])
         payload=pack(data);print(key,'tracks',len(tracks),'samples',count,'error',error,'stats',stats,'payload',len(payload),flush=True)
         (args.run_dir/f'{key}.display.json.gz').write_bytes(gzip.compress(json.dumps(data,separators=(',',':'),ensure_ascii=False).encode(),compresslevel=9,mtime=0))

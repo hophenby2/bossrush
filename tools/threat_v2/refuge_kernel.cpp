@@ -21,6 +21,9 @@
 #include <unordered_set>
 #include <vector>
 #include <zlib.h>
+#if defined(REFUGE_ROOM) && defined(__AVX2__) && (defined(__GNUC__) || defined(__clang__)) && !defined(REFUGE_SCALAR)
+#include <immintrin.h>
+#endif
 namespace refuge {
 constexpr double pi=3.14159265358979323846;
 struct Row {double v[20];};
@@ -2374,14 +2377,32 @@ void refuge_finish(const char* prefix){
 #ifdef REFUGE_SCORED
  std::ofstream meta(std::string(prefix)+".refuge.json");
 #ifdef REFUGE_ROOM
- meta<<R"({"route_planner":"scored_safety_room_v5","workload_schema":0,"frames":)"<<d.tick
+ meta<<R"({"route_planner":"scored_safety_room_v12","workload_schema":0,"frames":)"<<d.tick
      <<R"(,"direction_error_degrees":)"<<directionErrorDegrees<<R"(,"position_margin":)"<<d.margin
      <<R"(,"clearance_curve_pixels":)"<<LocalPlanner::clearance<<R"(,"clearance_curve_scale":)"<<LocalPlanner::edgeScale
      <<R"(,"safety_width":)"<<LocalPlanner::side<<R"(,"safety_height":)"<<LocalPlanner::height
      <<R"(,"timing_frames":)"<<LocalPlanner::timing<<R"(,"timing_cap":)"<<LocalPlanner::timingCap
+     <<R"(,"max_timing_frames":)"<<LocalPlanner::maxTiming
+     <<R"(,"pass_timing":)"<<LocalPlanner::passTiming<<R"(,"max_pass_timing":)"<<LocalPlanner::maxPassTiming
+     <<R"(,"pass_cap":)"<<LocalPlanner::passCap<<R"(,"pass_begin":)"<<LocalPlanner::passBegin<<R"(,"pass_full":)"<<LocalPlanner::passFull
+     <<R"(,"direction_window":)"<<LocalPlanner::directionWindow<<R"(,"fast_hold":)"<<LocalPlanner::fastHold
+     <<R"(,"cluster_cost":)"<<LocalPlanner::clusterCost<<R"(,"short_cost":)"<<LocalPlanner::shortCost
+     <<R"(,"precision_radius":)"<<LocalPlanner::precisionRadius<<R"(,"release_look":)"<<LocalPlanner::releaseLook
+     <<R"(,"path_scale":)"<<LocalPlanner::pathScale<<R"(,"release_scale":)"<<LocalPlanner::releaseScale
+     <<R"(,"diagonal_effort":)"<<LocalPlanner::diagonalEffort
+     <<R"(,"hold_extra_margin":)"<<LocalSafety::holdMargin<<R"(,"hold_radius":)"<<LocalPlanner::holdRadius
+     <<R"(,"hold_cap":)"<<LocalPlanner::holdCap<<R"(,"spread_limit":)"<<LocalSafety::spreadLimit
+     <<R"(,"spread_per_refresh":)"<<LocalSafety::spreadPerRefresh
+     <<R"(,"distant_cost":)"<<LocalSafety::distantCost<<R"(,"change_scale":)"<<LocalPlanner::changeScale
      <<R"(,"tiny_gap_below":)"<<LocalPlanner::tiny / double(LocalPlanner::pixel)<<R"(,"closing_frames":)"<<LocalPlanner::timing
      <<R"(,"input_candidates":)"<<LocalPlanner::keep<<R"(,"input_lookahead":)"<<LocalPlanner::look
-     <<R"(,"preferred_y":)"<<LocalPlanner::preferredY<<R"(,"position_scale":)"<<LocalPlanner::positionScale
+     <<R"(,"reserved_candidates":)"<<LocalPlanner::reservedCount<<R"(,"group_pixels":)"<<LocalPlanner::groupSize
+     <<R"(,"aimed_updates":)"<<d.localPlanner.aimedUpdates<<R"(,"aim_gain":)"<<LocalPlanner::aimGain
+     <<R"(,"survey_period":)"<<LocalPlanner::surveyPeriod<<R"(,"survey_count":)"<<LocalPlanner::surveyCount
+     <<R"(,"recent_decay":)"<<LocalPlanner::recentDecay<<R"(,"recent_limit":)"<<LocalPlanner::recentLimit
+     <<R"(,"recent_scale":)"<<LocalPlanner::recentScale
+     <<R"(,"aim_cap":)"<<LocalPlanner::aimCap<<R"(,"border_width":)"<<LocalPlanner::borderWidth
+     <<R"(,"border_cap":)"<<LocalPlanner::borderCap
      <<R"(,"motion_costs":[)"<<LocalPlanner::slowAxis<<','<<LocalPlanner::slowDiagonal<<','
      <<LocalPlanner::fastAxis<<','<<LocalPlanner::fastDiagonal<<']'
 #else

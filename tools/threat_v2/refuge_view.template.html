@@ -99,7 +99,11 @@
   for(const b of data.lasers){const ss=b[7],start=ss[0][0],end=ss.at(-1)[ss.at(-1).length===24?2:1];if(frame<start||frame>end)continue;const v=laserAt(frame,ss),[x,y,angle,a,middle,tail,width]=v,len=a+middle+tail,r=angle*Math.PI/180,dx=Math.cos(r),dy=Math.sin(r),nx=-dy,ny=dx;
    const points=[[x,y],[x+dx*a+nx*width/2,y+dy*a+ny*width/2],[x+dx*(a+middle)+nx*width/2,y+dy*(a+middle)+ny*width/2],[x+dx*len,y+dy*len],[x+dx*(a+middle)-nx*width/2,y+dy*(a+middle)-ny*width/2],[x+dx*a-nx*width/2,y+dy*a-ny*width/2]];
    ctx.globalAlpha=b[4]?0.65:.18;
-   if(sprites.laser&&len>0&&width>0){ctx.save();const q=pos(x+dx*len/2,y+dy*len/2);ctx.translate(...q);ctx.rotate(-r+Math.PI/2);ctx.drawImage(sprites.laser.image,-width*scale/2,-len*scale/2,width*scale,len*scale);ctx.restore();}
+   if(sprites.laser&&len>0&&width>0){
+    const w=(data.laserDisplay?.width??width)*scale,h=len*(data.laserDisplay?.lengthScale??1)*scale;
+    ctx.save();const q=pos(x+dx*len/2,y+dy*len/2);ctx.translate(...q);ctx.rotate(-r+Math.PI/2);
+    ctx.drawImage(sprites.laser.image,-w/2,-h/2,w,h);ctx.restore();
+   }
    else polygon(points,c.cached,null);
    ctx.globalAlpha=1;if(!b[4])line([x,y],[x+dx*len,y+dy*len],c.cached,1,[4,4]);
   }

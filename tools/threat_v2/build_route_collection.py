@@ -15,7 +15,7 @@ from region_view import load_regions
 import numpy as np
 from PIL import Image
 
-from build_refuge_view import scene,compact_tracks
+from build_refuge_view import scene,compact_tracks,laser_display
 from score_refuge import encounter_departure
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -40,10 +40,10 @@ def sprite(game,kind,color,laser=False):
 
 
 def assets(key,tracks):
-    # 这些映射只决定显示，不进入规划：取自对应枪的type/color操作数。
+    # 键是回放色号（原色号 + 1），值是作品和原弹型。无双风神两种发射均为 etSprite(1, 3, 10)。
     by_color={2900043:{7:(8,2),3:(8,17)},2900048:{5:(8,11)},
       3300001:{c:(10,6) for c in [3,5,7,10,11,9]},3300003:{7:(10,8),4:(10,12)},
-      3300013:{11:(10,3),7:(10,3)},3300015:{11:(10,11)}}
+      3300013:{11:(10,3),7:(10,3)},3300015:{11:(10,3)}}
     needed={str(t[3]) for t in tracks if t[5]==0};result={}
     if key==3000005:
         for col in needed:
@@ -56,8 +56,8 @@ def assets(key,tracks):
     for col in {t[3] for t in tracks if t[2]==3}:
         if key==2900043:result[f'laser:{col}']=sprite(8,0,col-1,laser=True)
         elif key==3300015:
-            image=Image.open(ROOT/'THlib/laser/laser1.png').crop((64,(col-1)*16,192,col*16)).transpose(Image.Transpose.ROTATE_90)
-            out=io.BytesIO();image.save(out,format='PNG');result[f'laser:{col}']=[16,128,'data:image/png;base64,'+base64.b64encode(out.getvalue()).decode(),False]
+            # t10_laser_on 的 kind=3，贴图由激光自身的角度定向。
+            result[f'laser:{col}']=[*sprite(10,3,col-1)[:3],False]
         else:raise AssertionError((key,'尚未接入的原激光贴图',col))
     return result
 
@@ -84,7 +84,7 @@ def main():
         route=np.loadtxt(folder/f'{key}.route.tsv',skiprows=1,ndmin=2)
         peaks=row['operation_peaks'];peak=peaks['120'];events=[{'t':encounter_departure(e)} for e in row['encounters']]
         card=dict(key=key,name=row['name'],route=np.round(route[:,1:3],5).tolist(),events=events,
-          peak=peak,bodies=bodies,lasers=[],lasers_mac=lasers,sprites=assets(key,tracks),first=0,
+          peak=peak,bodies=bodies,lasers=[],lasers_mac=lasers,sprites=assets(key,tracks),laserDisplay=laser_display(key),first=0,
           default_frame=peak['start_frame'] if a.frame is None else max(0,min(a.frame,len(route)-1)),source_label='移植宿主闭环 · 宿主帧',
           kernel_sha256=summary['base_kernel_sha256'],display_error=error+extra+1/32)
         card['safety_regions']=load_regions(a.run_dir/f'{key}.regions.bin.gz')

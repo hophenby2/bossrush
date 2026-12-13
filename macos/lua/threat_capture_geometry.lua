@@ -20,7 +20,10 @@ function G.outputTarget(o,emit)
         local rect=attr(o,'rect');shape=(rect==true or rect==1) and 2 or 1
     end
     local active=enabled(o) and not (native and native.noDamage) and type(o.hp)=='number' and o.hp>0
-    emit(o,32,shape,o.x,o.y,a,b,rot,active,5)
+    -- role=5 的 u3 单独标记击破需求。与 Boss 系统的耐久判定一致，
+    -- 开场保护、暂时关闭受弹判定都不改变卡片类型。
+    local defeat=type(o.t1)=='number' and type(o.t3)=='number' and o.t1<o.t3
+    emit(o,32,shape,o.x,o.y,a,b,rot,active,5,nil,0,0,0,on(defeat))
 end
 -- TH10的NONTJT载体在interaction.frame内另做体术；不能据宿主分组排除这次检查。
 -- 必须在frame入口、contact_timer递减前取样，保持Lua双精度AABB比较。

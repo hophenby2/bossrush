@@ -108,14 +108,15 @@ template <int axis> void checkGaps(int sign) {
 
 void checkReplayStyle() {
     using namespace refuge;
-    assert(P::positionCost(0) == 0 && P::positionCost(P::positionScale) == 2);
-    for (int x = 1; x <= 184; ++x) {
-        assert(P::positionCost(x) == P::positionCost(-x));
-        assert(P::positionCost(x) >= P::positionCost(x - 1));
-    }
+    P inactive;
+    for (int x = 0; x <= 184 - P::borderWidth; ++x)
+        assert(!inactive.lateralCost(x) && !inactive.lateralCost(-x));
+    assert(inactive.lateralCost(184) == P::borderCap && inactive.lateralCost(-184) == P::borderCap);
+    assert(P::verticalCost(-208) == P::borderCap && P::verticalCost(playerMotion.top) == P::borderCap);
+    assert(!P::verticalCost(-200) && !P::verticalCost(0));
     const P::Input slow{1, 0, true}, fast{1, 0, false}, stop{};
-    assert(P::toll(stop) == 0 && P::toll(slow) == 0 && P::toll({1, 1, true}) == 0);
-    assert(P::toll(fast) == 7 && P::toll({1, 1, false}) == 7);
+    assert(P::toll(stop) == 0 && P::toll(slow) > 0 && P::toll(slow) == P::toll({1, 1, true}));
+    assert(P::toll(fast) > P::toll(slow) && P::toll(fast) == P::toll({1, 1, false}));
     const P::Input reverse{-1, 0, true}, up{0, 1, true};
     assert(P::turn(slow, slow, 1) == 0);
     assert(P::turn(slow, up, 4) < P::turn(slow, reverse, 4));
@@ -129,7 +130,7 @@ void checkReplayStyle() {
     assert(Safety::range(62, 66) == (Safety::Bits(31) << 62));
     assert(Safety::range(126, 130) == (Safety::Bits(31) << 126));
     assert(Safety::range(P::side - 1, P::side + 7) == (Safety::Bits(1) << (P::side - 1)));
-    Point hold{0, P::preferredY};
+    Point hold{0, -182};
     Safety calm(hold, motion, 33, 1, P::delay, lasers);
     P rest;
     rest.choose(calm, hold);
@@ -144,23 +145,223 @@ void checkReplayStyle() {
     assert(b < a && a < P::wall);
 
     for (int sign : {-1, 1}) {
-        Point start{sign * 130., P::preferredY};
+        Point start{sign * 130., -182};
         Safety field(start, motion, 33, 1, P::delay, lasers);
         P open;
         open.choose(field, start);
-        Point p = start;
         for (auto key : open.pending)
-            p = P::advance(p, key);
-        assert(std::abs(p.x) < std::abs(start.x));
+            assert(!key.x && !key.y);
 
-        // 只留朝外的一步。回中偏好不能覆盖不可站像素。
+        // 击破目标在侧面时应向外对位。耐久、临时关闭受弹或目标消失时均不追。
+        auto &r = motion[1].row.v;
+        r[4] = sign * 130.;
+        r[5] = 100;
+        r[6] = 24;
+        r[11] = 1;
+        r[12] = 5;
+        assert(!P::observedAim(motion, hold).active);
+        r[17] = 1;
+        P attack;
+        attack.aim = P::observedAim(motion, hold);
+        assert(attack.aim.active && !attack.aim.cost(sign * 110.) && attack.aim.cost(0) > 0);
+        assert(attack.lateralCost(sign * 184.) == attack.aim.cost(sign * 184.) + P::borderCap);
+        // 走完整的全屏和近处两级评分，检查延迟后实际执行的输入。
+        Point aligned = hold;
+        for (int t = 0; t < P::delay + P::refresh; ++t) {
+            aligned = attack.step(aligned, motion, 33, 1, lasers);
+            if (t < P::delay)
+                assert(aligned.x == hold.x && aligned.y == hold.y);
+        }
+        assert(sign * aligned.x > 0 && attack.aimedUpdates == 2);
+        r[11] = 0;
+        assert(!P::observedAim(motion, hold).active);
+        motion.clear();
+        assert(!P::observedAim(motion, hold).active);
+        for (int t = 0; t < P::refresh; ++t)
+            aligned = attack.step(aligned, motion, 33, 1, lasers);
+        assert(!attack.aim.active && attack.aimedUpdates == 2);
+
+        // 空场板边不按贴弹收费，但外侧仍是墙。紧邻板边的真弹不能被抹掉。
+        Point edge{sign * 184., -160};
+        auto atEdge = std::make_unique<Safety>(edge, motion, 33, 1, P::delay, lasers);
+        const int x = Safety::center;
+        assert(!(atEdge->standable(0)[32] & (Safety::Bits(1) << (x + sign))));
+        assert(P::ClearanceRows(atEdge->free[0]).cost(x, 32) == P::edgeCost(9));
+        atEdge->free[0][32] &= ~(Safety::Bits(1) << (x - sign));
+        assert(P::ClearanceRows(atEdge->free[0]).cost(x, 32) == P::edgeCost(0));
+        auto &bullet = motion[2].row.v;
+        bullet[3] = 2;
+        bullet[4] = edge.x + sign * 6;
+        bullet[5] = edge.y;
+        bullet[6] = bullet[7] = 2;
+        bullet[11] = 1;
+        auto outside = std::make_unique<Safety>(edge, motion, 33, 1, P::delay, lasers);
+        assert(outside->standable(0)[32] & (Safety::Bits(1) << x));
+        assert(P::ClearanceRows(outside->free[0]).cost(x, 32) == P::edgeCost(2));
+        motion.clear();
+
+        // 只留朝外的一步。输出偏好不能覆盖不可站像素。
         field.free[0].fill(0);
         field.free[0][32] = Safety::Bits(1) << (Safety::center + sign * 2);
         P narrow;
+        narrow.aim = {true, 0, 24};
         narrow.choose(field, start);
         auto key = narrow.pending.front();
         assert(key.x == sign && !key.y && key.focus);
     }
+}
+
+// 同一方向误差在本轮末帧仍为硬约束。下一帧才允许把过远的投影改为软费用。
+template <class Grid>
+void checkDistant() {
+    using namespace refuge;
+    struct Hint { double age, start, active, x, y, length, angle, rotationLeft, width; };
+    std::unordered_map<int, Hint> lasers;
+    std::unordered_map<int64_t, Moving> motion;
+    Moving &m = motion[0];
+    auto &r = m.row.v;
+    r[3] = 2;
+    r[6] = r[7] = 2;
+    r[11] = 1;
+    m.vy = -8;
+    m.uncertaintyX = directionPerceptionSpread({0, m.vy}).x;
+    // 方向误差每次更新增加超过一格，但总误差尚不足三格，仍须保住本轮最后一步。
+    Moving test = m;
+    test.uncertaintyX = .08;
+    assert(test.uncertaintyX * (P::delay + P::refresh + 1) < Grid::spreadLimit);
+    assert(!Grid::uncertain(test, P::refresh - 1, P::delay));
+    assert(Grid::uncertain(test, P::refresh, P::delay));
+    test.uncertaintyX = .06;
+    assert(!Grid::uncertain(test, P::refresh, P::delay));
+    assert(Grid::uncertain(test, P::horizon - 1, P::delay));
+    const auto center = typename Grid::Bits(1) << Grid::center;
+    const int y = Grid::height / 2;
+    r[5] = -m.vy * (P::delay + P::refresh);
+    Grid near({0, 0}, motion, 33, 1, P::delay, lasers);
+    assert(!(near.free[P::refresh - 1][y] & center));
+    r[5] -= m.vy;
+    Grid far({0, 0}, motion, 33, 1, P::delay, lasers);
+    assert(far.free[P::refresh][y] & center);
+    assert(!(far.reliable[P::refresh][y] & center));
+    // 另一颗确定的弹仍封住这个像素，不能被软费用覆盖。
+    motion[1] = m;
+    motion[1].vy = motion[1].uncertaintyX = motion[1].row.v[5] = 0;
+    Grid blocked({0, 0}, motion, 33, 1, P::delay, lasers);
+    assert(!(blocked.free[P::refresh][y] & center));
+}
+
+// 两列等速弹之间可以沿缝低速微调，但不应横穿弹列去找另一条缝。
+void checkHold() {
+    using namespace refuge;
+    struct Hint { double age, start, active, x, y, length, angle, rotationLeft, width; };
+    std::unordered_map<int, Hint> lasers;
+    std::unordered_map<int64_t, Moving> motion;
+    Point start{0, -182};
+    for (int i = 0; i < 8; ++i)
+        for (int sign : {-1, 1}) {
+            Moving &m = motion[10 * sign + i];
+            auto &r = m.row.v;
+            r[3] = 2;
+            r[4] = sign * 8;
+            r[5] = start.y + 4.5 * (P::delay + 1 + 4 * i);
+            r[6] = r[7] = 2;
+            r[11] = 1;
+            m.vy = -4.5;
+            m.uncertaintyX = directionPerceptionSpread({0, m.vy}).x;
+        }
+    Safety area(start, motion, 33, 1, P::delay, lasers);
+    const auto center = Safety::Bits(1) << Safety::center;
+    const int y = P::height / 2;
+    assert(P::holdMask(area, 0)[y] & center);
+    P planner;
+    planner.step(start, motion, 33, 1, lasers);
+    int steps = 0;
+    for (auto key : planner.pending) {
+        assert(!key.x && key.focus);
+        steps += std::abs(key.y);
+    }
+    assert(steps <= 2);
+    area.room[P::holdRadius][y] &= ~center;
+    assert(!(P::holdMask(area, 0)[y] & center));
+    assert(area.free[0][y] & center);
+}
+
+// 只有宽区或只有窄区时，跳过衰减乘法仍须正确处理边界和中间的墙。
+void checkUniformWidths() {
+    P::Plane q{}, expected{}, actual{};
+    P::Edges x{}, y{};
+    for (int value : {1, P::pixel}) {
+        for (int row = 0; row < P::height; ++row)
+            for (int col = 0; col < P::side; ++col)
+                q[P::index(col, row)] = col == 63 || row == 25 ? 0 : value;
+        assert(!P::exits<1>(q, x));
+        assert(!P::exits<P::stride>(q, y));
+        P::spread<1, false>(q, x, expected);
+        P::spread<1, false, false>(q, x, actual);
+        assert(expected == actual);
+        P::spread<P::stride, true>(q, y, expected);
+        P::spread<P::stride, true, false>(q, y, actual);
+        assert(expected == actual);
+    }
+}
+
+// 远期允许的时机误差更大。精细格和全屏格都限于同一次观测，首尾不越界。
+template <class Grid>
+void checkTiming() {
+    using namespace refuge;
+    struct Hint { double age, start, active, x, y, length, angle, rotationLeft, width; };
+    std::unordered_map<int, Hint> lasers;
+    std::unordered_map<int64_t, Moving> motion;
+    Grid area({0, 0}, motion, 33, 1, P::delay, lasers);
+    const auto center = typename Grid::Bits(1) << Grid::center;
+    const int y = Grid::height / 2;
+    assert(P::timingRadius(0) == 3 && P::timingRadius(P::horizon - 1) == 7);
+    for (int t = 0; t < P::horizon; ++t) {
+        if (t)
+            assert(P::timingRadius(t) >= P::timingRadius(t - 1));
+        for (int sign : {-1, 1})
+            for (int d : {P::timingRadius(t), P::timingRadius(t) + 1}) {
+                int j = t + sign * d;
+                if (j < 0 || j >= P::horizon)
+                    continue;
+                auto before = area.free[j][y];
+                area.free[j][y] &= ~center;
+                auto steady = P::steadyMask(area, t);
+                assert(bool(steady[y] & center) == (d > P::timingRadius(t)));
+                assert(area.free[t][y] & center);
+                area.free[j][y] = before;
+            }
+    }
+}
+
+void checkExits() {
+    // 同一小片里聚集了超过全局截断数的廉价落点，仍须保留左右两个方向。
+    for (int t : {0, 1}) {
+        P::Options options{};
+        int n = 0;
+        auto add = [&](double x, double y, int cost) {
+            auto &o = options[n++];
+            o.p = {x, y};
+            o.estimate = cost;
+        };
+        for (int k = 0; k < P::keep * 4; ++k)
+            add(k % 16, k / 16, k);
+        add(-32, 0, 301);
+        add(-32, 0, 300);
+        add(32, 0, 400);
+        P::reserveExits(options, n, {0, 0}, t);
+        assert(options[0].reserved && !options[n - 3].reserved);
+        assert(options[n - 2].reserved && options[n - 1].reserved);
+        assert(options[n - 2].estimate == 300 && options[n - 1].estimate == 400);
+    }
+    P::Options options{};
+    for (int k = 0; k < P::keep; ++k) {
+        options[k].p = {double((k - P::keep / 2) * P::groupSize), 0};
+        options[k].estimate = P::keep - k;
+    }
+    P::reserveExits(options, P::keep, {0, 0}, 0);
+    for (int k = 0; k < P::keep; ++k)
+        assert(options[k].reserved == (k >= P::keep - P::reservedCount));
 }
 
 void checkField() {
@@ -200,6 +401,108 @@ void checkField() {
         for (int value : frame)
             hash = hash * 31u + value;
     std::printf("%08x ", hash);
+}
+
+void checkReserve() {
+    using namespace refuge;
+    using F = FieldSafety;
+    struct Hint { double age, start, active, x, y, length, angle, rotationLeft, width; };
+    std::unordered_map<int, Hint> lasers;
+    std::unordered_map<int64_t, Moving> motion;
+    // 跨过第 64 位时，短缝也不能被相邻的横向通道算进去。
+    auto wide = F::range(60, 67);
+    assert(P::longRuns(wide | F::range(70, 76)) == wide);
+    assert(P::longRuns(F::range(0, 8) | F::range(86, 95)) == (F::range(0, 8) | F::range(86, 95)));
+    F all({0, 0}, motion, 33, 1, P::delay, lasers);
+    P::Tail tail({0, 0}, motion, 33, 1, P::delay, lasers);
+    P p;
+    p.startY = -176;
+    const int mid = P::fieldIndex(0, -176);
+    p.scoreReserve(all, tail);
+    assert(p.constrained == 0 && p.reserve[mid] == 0);
+    assert(p.crossing == 0 && p.softCap == P::timingCap);
+    assert(p.rowCost(-176) < p.rowCost(-156));
+    for (int x = 0; x <= 184; x += 4)
+        assert(p.reserve[P::fieldIndex(-x, -176)] == p.reserve[P::fieldIndex(x, -176)]);
+
+    // 远期封闭只抬高软代价，不能将当前可站位置直接判死。
+    auto empty = all.standable(0);
+    for (auto &rows : tail.reliable)
+        rows.fill(0);
+    p.scoreReserve(all, tail);
+    assert(p.reserve[mid] > 0 && all.standable(0) == empty);
+    tail.reliable = tail.free;
+    auto clear = all.free[0];
+    all.free[3 * P::surveyPeriod - 1].fill(0);
+    p.scoreReserve(all, tail);
+    assert(p.constrained == 1 && p.rowCost(-176) == p.rowCost(-156));
+    assert(p.crossing == 1 && p.softCap == P::passCap);
+    all.free[3 * P::surveyPeriod - 1] = clear;
+    p.scoreReserve(all, tail);
+    assert(p.constrained < 1 && p.constrained > 0);
+    for (int i = 0; i < 8; ++i) {
+        all.free[0].fill(0);
+        p.scoreReserve(all, tail);
+    }
+    all.free[0] = clear;
+    p.scoreReserve(all, tail);
+    assert(p.reserve[mid] > 0 && all.standable(0) == empty);
+    for (int i = 0; i < 12; ++i)
+        p.scoreReserve(all, tail);
+    assert(p.reserve[mid] == 0);
+
+    // 同一物体的稀疏投影必须与逐帧计算的对应帧一致，包括方向误差。
+    auto &m = motion[1];
+    m.row.v[3] = 2;
+    m.row.v[6] = m.row.v[7] = 3;
+    m.row.v[11] = 1;
+    m.vx = .75;
+    m.uncertaintyY = .04;
+    P::Tail sparse({0, 0}, motion, 33, 1, P::delay, lasers);
+    using Full = SafetyGrid<F::side, F::height, F::pitch, F::Bits, 1, P::surveyCount * P::surveyPeriod>;
+    auto dense = std::make_unique<Full>(Point{0, 0}, motion, 33, 1, P::delay, lasers);
+    for (int j = 0; j < P::Tail::horizon; ++j) {
+        int t = (P::reused + j + 1) * P::surveyPeriod - 1;
+        assert(sparse.free[j] == dense->free[t] && sparse.reliable[j] == dense->reliable[t]);
+    }
+}
+
+void checkPassing() {
+    using namespace refuge;
+    // 穿排时无需在同一像素等整排弹全部过去，但即将撞上的方向不能因此放行。
+    struct Hint { double age, start, active, x, y, length, angle, rotationLeft, width; };
+    std::unordered_map<int, Hint> lasers;
+    std::unordered_map<int64_t, Moving> motion;
+    LocalSafety area({0, -176}, motion, 33, 1, P::delay, lasers);
+    int t = 8, y = P::height / 2;
+    auto center = LocalSafety::Bits(1) << LocalSafety::center;
+    area.free[t + 3][y] &= ~center;
+    area.room[t + 3][y] &= ~center;
+    assert(!(P::steadyMask(area, t, 0)[y] & center));
+    assert(P::steadyMask(area, t, 1)[y] & center);
+    assert(!(P::holdMask(area, t)[y] & center));
+    assert(!(area.standable(t + 3)[y] & center));
+    area.free[t + 1][y] &= ~center;
+    assert(!(P::steadyMask(area, t, 1)[y] & center));
+    assert(P::timingRadius(0, 1) == 1 && P::timingRadius(P::horizon - 1, 1) == 2);
+    for (int sign : {-1, 1}) {
+        P::Way w;
+        P::Input slow{sign, 0, true}, fast{sign, 0, false}, flip{-sign, 0, false};
+        for (int i = 0; i < 6; ++i)
+            w.update(slow);
+        assert(w.bend(slow) == 0 && w.bend(fast) == 0);
+        assert(w.bend(flip) > w.bend({0, 1}) && w.bend({0, 1}) > w.bend({sign, 1}));
+        assert(w.inputCost(flip, 1) > w.inputCost(fast, 1));
+        assert(w.inputCost(slow, 0) == P::toll(slow));
+        for (int i = 0; i < P::directionWindow - 1; ++i)
+            w.update({});
+        assert(w.bend(flip) > 0);
+        w.update({});
+        assert(w.bend(flip) == 0);
+        for (int i = 0; i < 2 * P::directionWindow; ++i)
+            w.update({sign, 1});
+        assert(!w.bend({sign, 1}) && w.bend({-sign, -1}) > 0);
+    }
 }
 
 void checkClosing() {
@@ -252,13 +555,96 @@ void checkClosing() {
     assert(way.change({0, -1}) > way.change({0, 1}));
     for (int j = 0; j < 5; ++j)
         way.update({});
+    assert(way.change({0, -1}) > 0);
+    for (int j = 0; j < P::directionWindow; ++j)
+        way.update({});
     assert(!way.change({0, -1}));
+}
+
+void checkInputHistory() {
+    // 从上次已排好的输入重建状态时，持续按住不能凭空多一次起步。
+    const P::Input right{1, 0}, left{-1, 0};
+    P::Way moving, resting;
+    for (int i = 0; i < P::directionWindow; ++i) {
+        moving.update(right);
+        resting.update({});
+    }
+    assert(!moving.turns && !resting.turns);
+    auto tap = resting;
+    tap.update(right);
+    for (double through : {0., .5, 1.}) {
+        assert(tap.inputCost(right, through) == moving.inputCost(right, through));
+        assert(tap.inputCost({}, through) > moving.inputCost({}, through));
+    }
+    // 一次短按再停六帧已经超出旧的四帧窗口。反向仍比继续走更贵。
+    for (int i = 0; i < 6; ++i)
+        tap.update({});
+    for (double through : {0., .5, 1.}) {
+        assert(tap.inputCost(left, through) > tap.inputCost(right, through));
+        assert(tap.inputCost(right, through) > resting.inputCost(right, through));
+        assert(!tap.inputCost({}, through));
+    }
+    for (int i = 6; i < P::directionWindow; ++i)
+        tap.update({});
+    assert(tap.inputCost(left, 0) == resting.inputCost(left, 0));
+}
+
+void checkPrecision() {
+    using namespace refuge;
+    struct Hint { double age, start, active, x, y, length, angle, rotationLeft, width; };
+    std::unordered_map<int, Hint> lasers;
+    std::unordered_map<int64_t, Moving> motion;
+    Safety area({0, -150}, motion, 33, 1, P::delay, lasers);
+    const P::PrecisionBounds bounds(area.origin);
+    P planner;
+    planner.preparePrecision();
+    const int x = P::side / 2, y = P::height / 2;
+    for (auto &slice : planner.clearanceByTime)
+        for (auto &row : slice)
+            row.fill(P::clearance - 1);
+    for (int sign : {-1, 1}) {
+        const P::Input fast{sign, 0, false}, slow{sign, 0, true};
+        P::Way w;
+        for (int i = 0; i < 6; ++i)
+            w.update(fast);
+        auto fee = [&](P::Input key) {
+            return planner.precisionCost(area, bounds, 0, x, y, w, key);
+        };
+        assert(!fee(fast) && !fee({}));
+        // 经过点及其当帧宽度不变。沿途多个备选停靠点两帧后消失时，应增加移动费用。
+        auto &later = planner.clearanceByTime[2][y];
+        later[x + 8 * sign] = 2;
+        const int one = fee(fast);
+        later[x - 8 * sign] = 2;
+        assert(one > 0 && fee(fast) > 2 * one);
+        later[x + 8 * sign] = later[x - 8 * sign] = P::clearance - 1;
+
+        // 自机正好停在宽处，但按早或按晚两帧可能碰到障碍。低速的同样失误偏移较小。
+        for (int side : {-1, 1}) {
+            auto &edge = planner.clearanceByTime[3][y][x + side * 9];
+            edge = 0;
+            assert(fee({}) > 0);
+            P::Way careful;
+            for (int i = 0; i < 6; ++i)
+                careful.update(slow);
+            assert(!planner.precisionCost(area, bounds, 0, x, y, careful, {}));
+            edge = P::clearance - 1;
+        }
+        assert(!fee({}));
+    }
 }
 
 // 回推整行的向量结果必须等于逐个落点结算的结果，尤其是墙和接近饱和的代价。
 void checkPropagation() {
     P solver;
     P::Grid grid;
+    std::array<uint8_t, P::side> depths;
+    for (int i = 0; i < P::side; ++i)
+        depths[i] = uint8_t(i % P::clearance);
+    for (int i = 0; i < P::side; i += P::lanes)
+        *reinterpret_cast<P::Lane *>(grid.data() + i) = P::depthCosts(depths.data() + i);
+    for (int i = 0; i < P::side; ++i)
+        assert(grid[i] == P::edgeCost(depths[i]));
     // 与实际评分一致，先把整行写入网格，避免 MinGW 8 在栈上暂存 32 字节向量。
     auto batch = std::make_unique<P::Grid>();
     std::mt19937 random(59);
@@ -286,15 +672,31 @@ int main() {
     checkForecast();
     checkClearance();
     checkReplayStyle();
+    checkDistant<Safety>();
+    checkDistant<refuge::FieldSafety>();
+    checkInputHistory();
+    checkPrecision();
+    checkHold();
+    checkUniformWidths();
+    checkTiming<Safety>();
+    checkTiming<refuge::FieldSafety>();
+    checkExits();
     checkClosing();
     checkField();
+    checkReserve();
+    checkPassing();
     checkPropagation();
     for (int sign : {-1, 1}) {
         checkGaps<1>(sign);
         checkGaps<P::stride>(sign);
     }
     P::PixelRoom room;
-    const auto curve = P::makeCurve();
+    for (int m = 0; m <= P::full; ++m) {
+        auto cost = P::areaCost(P::Lane{} + uint16_t(m));
+        uint16_t first;
+        std::memcpy(&first, &cost, sizeof(first));
+        assert(first == int(std::round(6 * (1 - double(m) / P::full))));
+    }
     std::mt19937 engine(13);
     unsigned hash = 0;
     for (int trial = 0; trial < 100; ++trial) {
@@ -305,13 +707,16 @@ int main() {
                 if (!trial || engine() % 9)
                     g[P::index(x, y)] = trial ? engine() % 300 : 0;
         auto before = g;
-        room.update(g, curve);
+        room.update(g);
         if (!trial)
             assert(room.mass[P::index(32, 32)] == P::full);
         for (int y = 0; y < P::height; ++y)
             for (int x = 0; x < P::side; ++x) {
                 int i = P::index(x, y);
                 assert(room.mass[i] <= P::full);
+                assert(room.q[i] == P::PixelRoom::quality(before[i]));
+                if (before[i] != P::wall)
+                    assert(g[i] == before[i] + int(std::round(6 * (1 - double(room.mass[i]) / P::full))));
                 assert((before[i] == P::wall) == (g[i] == P::wall));
                 hash = hash * 31u + room.mass[i];
             }

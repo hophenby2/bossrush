@@ -48,9 +48,10 @@ struct Bits {
 #endif
 
 // 两种分辨率共用投影。按整格覆盖，中心不变，格宽只影响边界的取整。
-template <int width, int rowsCount, int cell, typename Mask>
+template <int width, int rowsCount, int cell, typename Mask, int spacing = 1, int steps = REFUGE_HORIZON,
+          int skip = 0>
 struct SafetyGrid {
-    static constexpr int side = width, height = rowsCount, horizon = REFUGE_HORIZON;
+    static constexpr int side = width, height = rowsCount, horizon = steps;
     static constexpr int pitch = cell;
     using Bits = Mask;
     static constexpr int center = side / 2;
@@ -59,6 +60,30 @@ struct SafetyGrid {
     Point origin;
 
     std::array<Rows, horizon> free{};
+#ifdef REFUGE_ROOM
+    // 同一安全区的两个属性。近处额外量出原地停留的余量，远处保留方向误差过大的投影。
+    static constexpr int holdMargin = 4, distantCost = 3;
+    static constexpr double spreadLimit = 3., spreadPerRefresh = 1.;
+    std::array<Rows, pitch == 1 ? horizon : 0> room{};
+    std::array<Rows, horizon> reliable{};
+    Rows board{};
+    // 先在整个窗口量弹框余量，包括刚越过板边的子弹。只有选择落点时才裁掉屏外像素。
+    Rows standable(int t) const {
+        Rows rows = free[t];
+        for (int y = 0; y < height; ++y)
+            rows[y] &= board[y];
+        return rows;
+    }
+    static bool uncertain(const Moving &m, int j, int delay) {
+        if (j < REFUGE_REFRESH)
+            return false;
+        // 本轮输入之后，如果每次更新方向误差就会多出一个精细格，
+        // 即使总误差还没到三格，也只给这条外推加风险分。两个分辨率共用游戏像素。
+        const double t = delay + j + 1;
+        const double spread2 = sq(m.uncertaintyX) + sq(m.uncertaintyY);
+        return sq(REFUGE_REFRESH) * spread2 > sq(spreadPerRefresh) || sq(t) * spread2 > sq(spreadLimit);
+    }
+#endif
     // 外推的起点是观测帧。方向误差按弹道法向增长，包含已经排队的输入时间。
     // 对矩形判定取两侧极限方向的轴向包围，真实碰撞不使用这个范围。
     static Point forecastPadding(const Moving &m, int elapsed, double margin) {
@@ -74,10 +99,20 @@ struct SafetyGrid {
     SafetyGrid(Point p, const std::unordered_map<int64_t, Moving> &motion, int level, double margin, int delay,
                 const Lasers &lasers)
         : origin{p.x - center * pitch, p.y - height / 2 * pitch} {
-        auto board = range(int(std::ceil((-184 - origin.x) / pitch)), int(std::floor((184 - origin.x) / pitch)));
+        auto limits = range(int(std::ceil((-184 - origin.x) / pitch)), int(std::floor((184 - origin.x) / pitch)));
+#ifdef REFUGE_ROOM
+        for (int y = 0; y < height; ++y)
+            board[y] = origin.y + pitch * y >= -208 && origin.y + pitch * y <= playerMotion.top ? limits : 0;
+        for (auto &rows : free)
+            rows.fill(range(0, side - 1));
+        reliable = free;
+        if constexpr (pitch == 1)
+            room = free;
+#else
         for (auto &rows : free)
             for (int y = 0; y < height; ++y)
-                rows[y] = origin.y + pitch * y >= -208 && origin.y + pitch * y <= playerMotion.top ? board : 0;
+                rows[y] = origin.y + pitch * y >= -208 && origin.y + pitch * y <= playerMotion.top ? limits : 0;
+#endif
         for (const auto &entry : motion) {
             const auto &m = entry.second;
             const auto &r = m.row.v;
@@ -96,95 +131,126 @@ struct SafetyGrid {
             if (level == 29 && r[12] == 2 && r[9] == 6)
                 continue;
             int type = int(r[3]);
-            for (int j = 0; j < horizon; ++j) {
-                int t = delay + j + 1;
-                double cx = r[4] + t * m.vx - origin.x, cy = r[5] + t * m.vy - origin.y;
-                const auto [ex, ey] = forecastPadding(m, t, margin);
-                if (type <= 2 || type == 5) {
-                    double radius = std::abs(r[6]) + std::abs(r[7]);
-                    if (cx + radius + ex < 0 || cx - radius - ex > (side - 1) * pitch || cy + radius + ey < 0 ||
-                        cy - radius - ey > (height - 1) * pitch)
-                        continue;
-                }
-                // 轴对齐弹框一次扣除整段。重复覆盖同一个空隙不会叠加费用。
+#ifdef REFUGE_ROOM
+            if constexpr (pitch == 1) {
+                // 直线投影连同最大模糊包络都在窗口同一侧时，跳过整条弹道。
+                // 这里只裁剪精细窗口，全屏安全区仍会计算这些弹。
                 if (type == 2 && r[8] == 0 && m.vr == 0) {
-                    if (r[6] < 0 || r[7] < 0)
+                    const int end = delay + skip + horizon * spacing;
+                    auto pad = forecastPadding(m, end, margin + holdMargin);
+                    auto outside = [end](double p, double speed, double extent, int limit) {
+                        double q = p + speed * end;
+                        return std::max(p, q) + extent < -1 || std::min(p, q) - extent > limit;
+                    };
+                    if (outside(r[4] - origin.x, m.vx, r[6] + pad.x, side) ||
+                        outside(r[5] - origin.y, m.vy, r[7] + pad.y, height))
                         continue;
-                    auto bits = range(int(std::ceil((cx - r[6] - ex) / pitch)), int(std::floor((cx + r[6] + ex) / pitch)));
-                    int lo = std::max(0, int(std::ceil((cy - r[7] - ey) / pitch))),
-                        hi = std::min(height - 1, int(std::floor((cy + r[7] + ey) / pitch)));
-                    for (int y = lo; y <= hi; ++y)
-                        free[j][y] &= ~bits;
-                    continue;
                 }
-                if (type == 0 || type == 5) {
-                    if (r[6] <= 0)
-                        continue;
-                    int lo = std::max(0, int(std::ceil((cy - r[6] - ey) / pitch))),
-                        hi = std::min(height - 1, int(std::floor((cy + r[6] + ey) / pitch)));
-                    for (int y = lo; y <= hi; ++y) {
-                        double dy = std::max(0., std::abs(pitch * y - cy) - ey);
-                        double dx = std::sqrt(std::max(0., sq(r[6]) - dy * dy)) + ex;
-                        free[j][y] &= ~range(int(std::ceil((cx - dx) / pitch)), int(std::floor((cx + dx) / pitch)));
+            }
+#endif
+            for (int j = 0; j < horizon; ++j) {
+                int t = delay + skip + (j + 1) * spacing;
+                double cx = r[4] + t * m.vx - origin.x, cy = r[5] + t * m.vy - origin.y;
+                auto project = [&](Rows &rows, double ex, double ey, double pad) {
+                    if (type <= 2 || type == 5) {
+                        double radius = std::abs(r[6]) + std::abs(r[7]);
+                        if (cx + radius + ex < 0 || cx - radius - ex > (side - 1) * pitch || cy + radius + ey < 0 ||
+                            cy - radius - ey > (height - 1) * pitch)
+                            return;
                     }
-                    continue;
-                }
-                Row projected = extrapolateObserved(m, t);
-                if (phase) {
-                    const auto &h = hint->second;
-                    double age = h.age + t;
-                    if (age <= h.start || age > h.start + h.active)
-                        continue;
-                    projected.v[4] = h.x;
-                    projected.v[5] = h.y;
-                    projected.v[6] = projected.v[14] = 0;
-                    projected.v[7] = h.length;
-                    projected.v[8] = h.angle + m.vr * std::min(double(t), h.rotationLeft);
-                    projected.v[15] = h.width / 2;
-                } else if (warning && r[17] == 1 && t < r[16])
-                    continue;
-                Shape s(projected);
-                int left = std::max(0, int(std::ceil((s.x0 - origin.x - ex) / pitch))),
-                    right = std::min(side - 1, int(std::floor((s.x1 - origin.x + ex) / pitch)));
-                int lo = std::max(0, int(std::ceil((s.y0 - origin.y - ey) / pitch))),
-                    hi = std::min(height - 1, int(std::floor((s.y1 - origin.y + ey) / pitch)));
-                if (type == 3 && projected.v[6] == 0 && projected.v[14] == 0) {
-                    // 等宽光柱以两对边界求逐行覆盖，避免在整块包围盒逐点采样。
-                    double padAxis = (margin + .5 * pitch) * (std::abs(s.si) + std::abs(s.co));
-                    for (int y = lo; y <= hi; ++y) {
-                        double dy = origin.y + pitch * y - projected.v[5], a = left, b = right;
-                        auto clip = [&](double u, double v, double l, double h) {
-                            if (std::abs(u) < 1e-10) {
-                                if (v < l || v > h)
-                                    a = b + 1;
-                                return;
-                            }
-                            double x = (l - v) / (u * pitch), z = (h - v) / (u * pitch);
-                            a = std::max(a, std::min(x, z));
-                            b = std::min(b, std::max(x, z));
-                        };
-                        double dx = origin.x - projected.v[4];
-                        clip(s.co, dx * s.co + dy * s.si, -padAxis, projected.v[7] + padAxis);
-                        clip(-s.si, -dx * s.si + dy * s.co, -projected.v[15] - padAxis,
-                             projected.v[15] + padAxis);
-                        if (a <= b)
-                            free[j][y] &= ~range(int(std::ceil(a)), int(std::floor(b)));
+                    // 轴对齐弹框一次扣除整段。重复覆盖同一个空隙不会叠加费用。
+                    if (type == 2 && r[8] == 0 && m.vr == 0) {
+                        if (r[6] < 0 || r[7] < 0)
+                            return;
+                        auto bits = range(int(std::ceil((cx - r[6] - ex) / pitch)), int(std::floor((cx + r[6] + ex) / pitch)));
+                        int lo = std::max(0, int(std::ceil((cy - r[7] - ey) / pitch))),
+                            hi = std::min(height - 1, int(std::floor((cy + r[7] + ey) / pitch)));
+                        for (int y = lo; y <= hi; ++y)
+                            rows[y] &= ~bits;
+                        return;
                     }
-                    continue;
-                }
-                for (int y = lo; y <= hi; ++y)
-                    for (int x = left; x <= right; ++x) {
-                        double px = origin.x + pitch * x, py = origin.y + pitch * y;
-                        bool hit = false;
-                        for (int u = -1; u <= 1 && !hit; ++u)
-                            for (int v = -1; v <= 1; ++v)
-                                if (s.hit(px + ex * u, py + ey * v)) {
-                                    hit = true;
-                                    break;
+                    if (type == 0 || type == 5) {
+                        if (r[6] <= 0)
+                            return;
+                        int lo = std::max(0, int(std::ceil((cy - r[6] - ey) / pitch))),
+                            hi = std::min(height - 1, int(std::floor((cy + r[6] + ey) / pitch)));
+                        for (int y = lo; y <= hi; ++y) {
+                            double dy = std::max(0., std::abs(pitch * y - cy) - ey);
+                            double dx = std::sqrt(std::max(0., sq(r[6]) - dy * dy)) + ex;
+                            rows[y] &= ~range(int(std::ceil((cx - dx) / pitch)), int(std::floor((cx + dx) / pitch)));
+                        }
+                        return;
+                    }
+                    Row projected = extrapolateObserved(m, t);
+                    if (phase) {
+                        const auto &h = hint->second;
+                        double age = h.age + t;
+                        if (age <= h.start || age > h.start + h.active)
+                            return;
+                        projected.v[4] = h.x;
+                        projected.v[5] = h.y;
+                        projected.v[6] = projected.v[14] = 0;
+                        projected.v[7] = h.length;
+                        projected.v[8] = h.angle + m.vr * std::min(double(t), h.rotationLeft);
+                        projected.v[15] = h.width / 2;
+                    } else if (warning && r[17] == 1 && t < r[16])
+                        return;
+                    Shape s(projected);
+                    int left = std::max(0, int(std::ceil((s.x0 - origin.x - ex) / pitch))),
+                        right = std::min(side - 1, int(std::floor((s.x1 - origin.x + ex) / pitch)));
+                    int lo = std::max(0, int(std::ceil((s.y0 - origin.y - ey) / pitch))),
+                        hi = std::min(height - 1, int(std::floor((s.y1 - origin.y + ey) / pitch)));
+                    if (type == 3 && projected.v[6] == 0 && projected.v[14] == 0) {
+                        // 等宽光柱以两对边界求逐行覆盖，避免在整块包围盒逐点采样。
+                        double padAxis = pad * (std::abs(s.si) + std::abs(s.co));
+                        for (int y = lo; y <= hi; ++y) {
+                            double dy = origin.y + pitch * y - projected.v[5], a = left, b = right;
+                            auto clip = [&](double u, double v, double l, double h) {
+                                if (std::abs(u) < 1e-10) {
+                                    if (v < l || v > h)
+                                        a = b + 1;
+                                    return;
                                 }
-                        if (hit)
-                            free[j][y] &= ~(Bits(1) << x);
+                                double x = (l - v) / (u * pitch), z = (h - v) / (u * pitch);
+                                a = std::max(a, std::min(x, z));
+                                b = std::min(b, std::max(x, z));
+                            };
+                            double dx = origin.x - projected.v[4];
+                            clip(s.co, dx * s.co + dy * s.si, -padAxis, projected.v[7] + padAxis);
+                            clip(-s.si, -dx * s.si + dy * s.co, -projected.v[15] - padAxis,
+                                 projected.v[15] + padAxis);
+                            if (a <= b)
+                                rows[y] &= ~range(int(std::ceil(a)), int(std::floor(b)));
+                        }
+                        return;
                     }
+                    for (int y = lo; y <= hi; ++y)
+                        for (int x = left; x <= right; ++x) {
+                            double px = origin.x + pitch * x, py = origin.y + pitch * y;
+                            bool hit = false;
+                            for (int u = -1; u <= 1 && !hit; ++u)
+                                for (int v = -1; v <= 1; ++v)
+                                    if (s.hit(px + ex * u, py + ey * v)) {
+                                        hit = true;
+                                        break;
+                                    }
+                            if (hit)
+                                rows[y] &= ~(Bits(1) << x);
+                        }
+                };
+                const auto [ex, ey] = forecastPadding(m, t, margin);
+                const double pad = margin + .5 * pitch;
+#ifdef REFUGE_ROOM
+                // 本轮会执行的全部输入保留完整模糊包络。其后的远投影只计一次风险，
+                // 不让几条方向误差已经超过阈值的弹道把一整排像素提前封死。
+                if (r[12] == 0 && type <= 2 && uncertain(m, t - delay - 1, delay)) {
+                    project(reliable[j], ex, ey, pad);
+                    continue;
+                }
+                if constexpr (pitch == 1)
+                    project(room[j], pad + holdMargin, pad + holdMargin, pad + holdMargin);
+#endif
+                project(free[j], ex, ey, pad);
             }
         }
     }
@@ -223,8 +289,9 @@ struct LocalPlanner {
     static constexpr int wall = 28000;
     static int index(int x, int y) { return offset + y * stride + x; }
 #ifdef REFUGE_ROOM
-    // 录像里低速微调是常态。低速与停留同价，只有高速移动另外收费。
-    static constexpr int slowAxis = 0, slowDiagonal = 0, fastAxis = 7, fastDiagonal = 7;
+    // 已有可停留的落点时，短距离微调比换到远处另一条等价的缝便宜。
+    static constexpr int slowAxis = 3, slowDiagonal = 3, fastAxis = 15, fastDiagonal = 15;
+    static constexpr int changeScale = 2;
 #else
     static constexpr int slowAxis = 7, slowDiagonal = 9, fastAxis = 16, fastDiagonal = 18;
 #endif
@@ -235,17 +302,72 @@ struct LocalPlanner {
         return key.focus ? (diagonal ? slowDiagonal : slowAxis) : (diagonal ? fastDiagonal : fastAxis);
     }
 #ifdef REFUGE_ROOM
-    // 对同一安全区内的可站像素，按录像回到下方后的站位给出平滑偏好。
-    // 横向居中，纵向在下边界上方约 26 像素。按世界坐标计算，局部窗口移动时不重置。
-    static constexpr double preferredY = -208. + 26.;
-    static constexpr double positionScale = 25.;
-    static int positionCost(double offset) {
-        const double u = offset / positionScale;
-        return int(std::round(2. * (u * u)));
+    // 只认本次观测到的击破目标。时符、旧观测缺少标志、目标消失时均不向板中牵引。
+    static constexpr double aimGain = .75;
+    static constexpr int aimCap = 64, borderWidth = 8, borderCap = 3;
+    struct Aim {
+        bool active = false;
+        double x = 0, halfWidth = 0;
+        int cost(double px) const {
+            if (!active)
+                return 0;
+            const double miss = std::max(0., std::abs(px - x) - halfWidth);
+            return std::min(aimCap, int(std::round(miss * aimGain)));
+        }
+    } aim;
+    int aimedUpdates = 0;
+    static Aim observedAim(const std::unordered_map<int64_t, Moving> &motion, Point start) {
+        for (const auto &entry : motion) {
+            const auto &r = entry.second.row.v;
+            if (r[12] == 5 && r[17] == 1 && r[11] == 1 && r[5] > start.y &&
+                std::abs(r[4]) <= 192 + r[6] && r[5] <= 224 + r[7])
+                return {true, r[4], r[6]};
+        }
+        return {};
+    }
+    // 仅在最后几像素为少一个退让方向加少量费用，不指定固定横坐标或高度。
+    static int borderCost(double remaining) {
+        const double lost = std::clamp(1. - remaining / borderWidth, 0., 1.);
+        return int(std::round(borderCap * lost * lost));
+    }
+    int lateralCost(double x) const { return aim.cost(x) + borderCost(184 - std::abs(x)); }
+    static int verticalCost(double y) { return borderCost(std::min(y + 208, playerMotion.top - y)); }
+    // 缝宽变化仍比较三帧后的同一截面。路过一个点所需的时机容差由另一组参数决定。
+    static constexpr int timing = 3, maxTiming = 7, timingCap = 600;
+    static constexpr int passTiming = 1, maxPassTiming = 2, passCap = 56;
+    static constexpr double passBegin = .55, passFull = .80;
+    double crossing = 0;
+    int softCap = timingCap;
+    static int timingRadius(int t, double through = 0) {
+        int dwell = timing + (maxTiming - timing) * (delay + t + 1) / (delay + horizon);
+        int pass = t < horizon / 2 ? passTiming : maxPassTiming;
+        return int(std::round(dwell + through * (pass - dwell)));
+    }
+    // 横移通道逐渐封闭时，减小路过同一点所要求的时机容差。
+    // 对原地停留的额外优惠仍由 holdMask 独立检查，不随通过容差放宽。
+    template <class Safety>
+    static typename Safety::Rows steadyMask(const Safety &area, int t, double through = 0) {
+        const int r = timingRadius(t, through);
+        const int first = std::max(0, t - r), last = std::min(t + r, horizon - 1);
+        auto steady = area.free[first];
+        for (int j = first + 1; j <= last; ++j)
+            for (int y = 0; y < Safety::height; ++y)
+                steady[y] &= area.free[j][y];
+        return steady;
+    }
+    // 只给相邻切片中同一个像素都留有实体余量的位置减费。原有的可站掩码、
+    // 站位、缝宽和收窄费用照常生效，不能用停留优惠跨过墙或在压下来的弹排中抢穿。
+    static constexpr int holdRadius = 4, holdCap = 4;
+    static LocalSafety::Rows holdMask(const LocalSafety &area, int t) {
+        auto mask = area.room[t];
+        for (int j = std::max(0, t - holdRadius); j <= std::min(horizon - 1, t + holdRadius); ++j)
+            if (j != t)
+                for (int y = 0; y < height; ++y)
+                    mask[y] &= area.room[j][y];
+        return mask;
     }
     // 在含方向误差的安全区内，逐格测量到边界还可容纳多少圈。
     // 以 10 格为软目标，狭窄区域仍可走。它和决定能否通行的硬余量相互独立。
-    static constexpr int timing = 3, timingCap = 600;
     static constexpr int clearance = 10;
     static constexpr int edgeScale = 50;
     static constexpr int edgeCost(int depth) {
@@ -275,7 +397,12 @@ struct LocalPlanner {
             for (int x = 0; x < side; x += 8) {
                 uint64_t count = 0;
                 for (const auto &row : layers)
+#if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+                    // 每 8 格正好是行掩码中的一个字节，避免逐圈移位两个 128 位字。
+                    count += bytes[reinterpret_cast<const unsigned char *>(&row[y])[x / 8]];
+#else
                     count += bytes[uint8_t(row[y] >> x)];
+#endif
 #if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
                 count = __builtin_bswap64(count);
 #endif
@@ -300,9 +427,27 @@ struct LocalPlanner {
 #if defined(__AVX2__) && (defined(__GNUC__) || defined(__clang__)) && !defined(REFUGE_SCALAR)
     typedef uint16_t Lane __attribute__((vector_size(32), aligned(1), may_alias));
     static constexpr Lane laneBits = {1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768};
+    // 同一组 16 个深度同时索引费用的低、高字节，交错还原 16 位整数。
+    static Lane depthCosts(const uint8_t *depth) {
+        static_assert(clearance <= 16, "深度表超出单次查表范围");
+        static constexpr auto table = []() constexpr {
+            std::array<uint8_t, 32> a{};
+            for (int i = 0; i < clearance; ++i) {
+                a[i] = uint8_t(edgeCost(i));
+                a[i + 16] = uint8_t(edgeCost(i) >> 8);
+            }
+            return a;
+        }();
+        auto indices = _mm_loadu_si128(reinterpret_cast<const __m128i *>(depth));
+        auto bytes = _mm256_loadu_si256(reinterpret_cast<const __m256i *>(table.data()));
+        auto pair = _mm256_shuffle_epi8(bytes, _mm256_broadcastsi128_si256(indices));
+        auto lo = _mm256_castsi256_si128(pair), hi = _mm256_extracti128_si256(pair, 1);
+        return (Lane)_mm256_set_m128i(_mm_unpackhi_epi8(lo, hi), _mm_unpacklo_epi8(lo, hi));
+    }
 #else
     using Lane = uint16_t;
     static constexpr Lane laneBits = 1;
+    static Lane depthCosts(const uint8_t *depth) { return uint16_t(edgeCost(*depth)); }
 #endif
     static constexpr int lanes = sizeof(Lane) / sizeof(uint16_t);
     static_assert(side % lanes == 0, "向量长度必须整除评分窗口宽度");
@@ -318,7 +463,8 @@ struct LocalPlanner {
         return (x * factor + uint16_t(one / 2)) >> fractionBits;
     }
     // 只从逐像素的安全分计算截面。每个满分像素折合一格，遇不可站格终止。
-    template <int axis> static void widths(const Plane &q, Plane &w) {
+    template <int axis> static bool widths(const Plane &q, Plane &w, Edges &edge) {
+        Lane wide{}, thin{};
         for (int y = 0; y < height; ++y)
             for (int x = 0; x < side; x += lanes) {
                 int i = index(x, y);
@@ -330,13 +476,27 @@ struct LocalPlanner {
                     sum += (a & lo) + (b & hi);
                 }
                 store(w, i, sum);
+                Lane open = nonzero(sum);
+                Lane narrow = (sum - uint16_t(gate)) >> 15;
+                wide |= open & ~narrow & uint16_t(1);
+                thin |= open & narrow;
+                store(edge.lo, i, open & uint16_t(one));
+                store(edge.hi, i, open & uint16_t(one));
             }
+        // 全图没有宽窄交界时，两侧都保持原系数。
+#if defined(__AVX2__) && (defined(__GNUC__) || defined(__clang__)) && !defined(REFUGE_SCALAR)
+        auto a = (__m256i)wide, b = (__m256i)thin;
+        return !_mm256_testz_si256(a, a) && !_mm256_testz_si256(b, b);
+#else
+        return wide && thin;
+#endif
     }
     // 横穿用纵截面，竖穿用横截面。连续的窄格合为一条缝，按其平均
     // 有效宽度计算系数。只在走出窄段、进入宽区的那条有向边上扣一次。
-    template <int axis> static void exits(const Plane &q, Edges &edge) {
+    template <int axis> static bool exits(const Plane &q, Edges &edge) {
         Plane w;
-        widths<(axis == 1 ? stride : 1)>(q, w);
+        if (!widths<(axis == 1 ? stride : 1)>(q, w, edge))
+            return false;
         constexpr int length = axis == 1 ? side : height;
         for (int line = 0; line < (axis == 1 ? height : side); ++line) {
             const int origin = axis == 1 ? index(0, line) : index(line, 0);
@@ -344,8 +504,6 @@ struct LocalPlanner {
             int start = i, total = 0, count = 0;
             for (int k = 0; k <= length; ++k, i += axis) {
                 int width = k == length ? 0 : w[i];
-                if (k < length)
-                    edge.lo[i] = edge.hi[i] = width ? one : 0;
                 if (width > 0 && width < gate) {
                     if (!count)
                         start = i;
@@ -361,61 +519,82 @@ struct LocalPlanner {
                 }
             }
         }
+        return true;
     }
     // 逐格向两侧取值，系数只影响出口以后的像素。穿过多条缝时相乘。
-    template <int axis, bool add> static void spread(const Plane &input, const Edges &edge, Plane &output) {
+    template <int axis, bool add, bool attenuate = true> static void spread(const Plane &input, const Edges &edge, Plane &output) {
         for (int y = 0; y < height; ++y)
             for (int x = 0; x < side; x += lanes) {
                 int i = index(x, y);
                 Lane lo = Lane{} + uint16_t(one), hi = lo, s = load(input, i);
                 for (int k = 1; k <= radius; ++k) {
                     int a = i - k * axis, b = i + k * axis;
-                    lo = scale(lo, load(edge.lo, a));
-                    hi = scale(hi, load(edge.hi, b));
-                    s += scale(lo, load(input, a)) + scale(hi, load(input, b));
+                    if constexpr (attenuate) {
+                        lo = scale(lo, load(edge.lo, a));
+                        hi = scale(hi, load(edge.hi, b));
+                        s += scale(lo, load(input, a)) + scale(hi, load(input, b));
+                    } else {
+                        // 没有收窄出口时只有墙会截断传播，无需定点乘法。
+                        lo &= load(edge.lo, a);
+                        hi &= load(edge.hi, b);
+                        s += (nonzero(lo) & load(input, a)) + (nonzero(hi) & load(input, b));
+                    }
                 }
                 if (add)
                     s += load(output, i);
                 store(output, i, s & nonzero(load(edge.hi, i)));
             }
     }
-    static std::array<int, full + 1> makeCurve() {
-        std::array<int, full + 1> fees;
-        for (int i = 0; i <= full; ++i) {
-            double a = double(i) / full;
-            fees[i] = int(std::round(6 * (1 - a)));
-        }
-        return fees;
+    // 面积分母固定，整行计算 round(6 × (1 − 有效面积 / 满面积))。
+    static Lane areaCost(Lane mass) {
+        static_assert(6 * full + full / 2 < 65536, "面积费用超出向量范围");
+        return (uint16_t(6 * full + full / 2) - mass * uint16_t(6)) / uint16_t(full);
     }
     struct PixelRoom {
         Plane q{}, tmp{}, mass{};
         Edges x{}, y{};
         // 只读本帧已有的像素代价。它已经包含可到达的未来代价，
         // 近处即将关闭的通路也会缩窄。正分表示可站，墙恒为零。
-        static uint16_t quality(int z) {
+        static constexpr uint16_t quality(int z) {
             if (z >= wall)
                 return 0;
             int denominator = halfScoreCost + z;
             return uint16_t(std::max(1, (pixel * halfScoreCost + denominator / 2) / denominator));
         }
-        void update(Grid &v, const std::array<int, full + 1> &fees) {
+        void update(Grid &v) {
+            // 墙和饱和费用都在表内。普通像素每次更新只查一次表，省去逐像素除法。
+            static constexpr auto qualityAt = []() constexpr {
+                std::array<uint8_t, wall + 1> table{};
+                for (int i = 0; i <= wall; ++i)
+                    table[i] = uint8_t(quality(i));
+                return table;
+            }();
             for (int j = 0; j < height; ++j)
                 for (int k = 0; k < side; ++k) {
                     int i = index(k, j), z = v[i];
-                    q[i] = quality(z);
+                    q[i] = qualityAt[z];
                 }
-            exits<1>(q, x);
-            exits<stride>(q, y);
+            bool narrowX = exits<1>(q, x);
+            bool narrowY = exits<stride>(q, y);
             // 横后纵和纵后横各积一次。两条路径都被墙隔断时贡献为零。
-            spread<1, false>(q, x, tmp);
-            spread<stride, false>(tmp, y, mass);
-            spread<stride, false>(q, y, tmp);
-            spread<1, true>(tmp, x, mass);
+            if (!narrowX && !narrowY) {
+                spread<1, false, false>(q, x, tmp);
+                spread<stride, false, false>(tmp, y, mass);
+                spread<stride, false, false>(q, y, tmp);
+                spread<1, true, false>(tmp, x, mass);
+            } else {
+                spread<1, false>(q, x, tmp);
+                spread<stride, false>(tmp, y, mass);
+                spread<stride, false>(q, y, tmp);
+                spread<1, true>(tmp, x, mass);
+            }
             for (int j = 0; j < height; ++j)
-                for (int k = 0; k < side; ++k) {
+                for (int k = 0; k < side; k += lanes) {
                     int i = index(k, j);
-                    if (v[i] < wall)
-                        v[i] = int16_t(std::min(27500, v[i] + fees[mass[i]]));
+                    const Lane z = *reinterpret_cast<const Lane *>(v.data() + i);
+                    Lane sum = z + areaCost(load(mass, i));
+                    *reinterpret_cast<Lane *>(v.data() + i) =
+                        z == uint16_t(wall) ? z : minCost(sum, Lane{} + uint16_t(27500));
                 }
         }
     };
@@ -512,6 +691,118 @@ struct LocalPlanner {
             z = std::min(z, std::min(p[j], p[-j]) + fastAxis);
         return z * 63 / 64;
     }
+    // 远处仍按同一套像素安全区打分。每次更新只补齐逐帧网格没有覆盖的切片。
+    static constexpr int surveyPeriod = 12, surveyCount = 14;
+    static constexpr int reused = std::min(horizon / surveyPeriod, surveyCount);
+    using Tail = SafetyGrid<FieldSafety::side, FieldSafety::height, FieldSafety::pitch,
+                            FieldSafety::Bits, surveyPeriod, surveyCount - reused, reused * surveyPeriod>;
+    std::vector<uint16_t> reserve = std::vector<uint16_t>(fieldSize);
+    // 只保留本局最近几次更新中，首个可控切片的空间损失。每局随规划器重置。
+    std::vector<double> recentLoss = std::vector<double>(fieldSize);
+    static constexpr double recentDecay = .85, recentLimit = .4, recentScale = 110.;
+    double constrained = 0;
+    double startY = 0;
+
+    // 保留属于任一连续 8 格宽通道的像素。两次投影中都必须能横移。
+    static FieldSafety::Bits longRuns(FieldSafety::Bits row) {
+        auto starts = row & (row >> 1);
+        starts &= starts >> 2;
+        starts &= starts >> 4;
+        auto covered = starts | (starts << 1);
+        covered |= covered << 2;
+        return covered | (covered << 4);
+    }
+    int rowCost(double y) const {
+        // 有足够长的横移通道时，少做无必要的纵向调整。通道变短就放开。
+        const double keep = std::max(0., 1. - 4. * constrained);
+        return verticalCost(y) + int(std::round(keep * std::min(28., std::abs(y - startY) * .84)));
+    }
+    void scoreReserve(const FieldSafety &all, const Tail &tail) {
+        constexpr int W = FieldSafety::side, H = FieldSafety::height;
+        constexpr int left = (192 - 184) / 4, right = (192 + 184) / 4, bottom = (224 - 208) / 4;
+        const int top = int((playerMotion.top - all.origin.y) / FieldSafety::pitch);
+        auto slice = [&](int j, bool reliable) -> const FieldSafety::Rows & {
+            if (j < reused) {
+                int t = (j + 1) * surveyPeriod - 1;
+                return reliable ? all.reliable[t] : all.free[t];
+            }
+            return reliable ? tail.reliable[j - reused] : tail.free[j - reused];
+        };
+
+        // 在下方 112 像素内量持续开放的横向空间。收紧立即响应，放宽逐次恢复，
+        // 避免一排弹刚过便退回底部。只记本局上一次更新的通道损失比例。
+        constexpr int band = 112 / FieldSafety::pitch + 1;
+        int lost = 0;
+        for (int y = bottom; y < bottom + band; ++y) {
+            auto span = longRuns(slice(2, false)[y] & slice(3, false)[y]);
+            auto missing = all.board[y] & ~span;
+            lost += __builtin_popcountll(uint64_t(missing)) + __builtin_popcountll(uint64_t(missing >> 64));
+        }
+        const double loss = double(lost) / (band * (right - left + 1));
+        constrained = std::max(constrained * .94, std::clamp((loss - .12) * 2., 0., 1.));
+
+        // 统计各格在不同切片上能留出 0、4、8 像素余量的次数。远处的方向误差也
+        // 影响宽裕程度，但不把远期的模糊预测变成当下的墙。
+        std::fill(reserve.begin(), reserve.end(), 0);
+        for (int j = 0; j < surveyCount; ++j) {
+            auto z = slice(j, false);
+            const auto &certain = slice(j, true);
+            for (int y = 0; y < H; ++y)
+                z[y] &= certain[y];
+            auto inner = FieldSafety::erode(z, 1), deep = FieldSafety::erode(inner, 1);
+            for (int y = bottom; y <= top; ++y) {
+                for (int x = 0; x < W; x += lanes) {
+                    auto bit = [x](FieldSafety::Bits row) -> Lane {
+                        return nonzero((Lane{} + uint16_t(row >> x)) & laneBits) & uint16_t(1);
+                    };
+                    auto p = reserve.data() + (y + 1) * fieldStride + x + 1;
+                    *reinterpret_cast<Lane *>(p) += bit(z[y]) + bit(inner[y]) + bit(deep[y]);
+                }
+            }
+        }
+        // 用二维前缀和计算每个落点周围的可用空间。横向按板内面积归一化，
+        // 仅在横移受阻时计入纵向退路损失。两种分辨率读取同一格的附加分。
+        struct Prefix {
+            int sum[H + 1][W + 1]{};
+            int box(int l, int lo, int r, int hi) const {
+                return sum[hi][r] - sum[lo][r] - sum[hi][l] + sum[lo][l];
+            }
+        } forecast, current;
+        const auto &now = all.free[0];
+        auto inner = FieldSafety::erode(now, 1), deep = FieldSafety::erode(inner, 1);
+        for (int y = bottom; y <= top; ++y) {
+            int row = 0, first = 0;
+            for (int x = left; x <= right; ++x) {
+                row += reserve[(y + 1) * fieldStride + x + 1];
+                first += int((now[y] >> x) & 1) + int((inner[y] >> x) & 1) + int((deep[y] >> x) & 1);
+                forecast.sum[y + 1][x + 1] = forecast.sum[y][x + 1] + row;
+                current.sum[y + 1][x + 1] = current.sum[y][x + 1] + first;
+            }
+        }
+        constexpr int radius = 12, diameter = 2 * radius + 1;
+        // 直接使用本局安全区的横向通道损失，空旷时保留原有的停留与微调习惯。
+        crossing = std::clamp((constrained - passBegin) / (passFull - passBegin), 0., 1.);
+        softCap = int(std::round(timingCap + (passCap - timingCap) * crossing));
+        const double retreat = constrained * constrained * (.5 + (.95 - .5) * crossing);
+        for (int y = bottom; y <= top; ++y) {
+            int lo = std::max(y - radius, bottom), hi = std::min(y + radius, top) + 1;
+            double missing = (diameter - (hi - lo)) * retreat / diameter;
+            for (int x = left; x <= right; ++x) {
+                int l = std::max(x - radius, left), r = std::min(x + radius, right) + 1;
+                int i = (y + 1) * fieldStride + x + 1;
+                int full = (r - l) * (hi - lo) * 3;
+                int open = forecast.box(l, lo, r, hi);
+                double risk = double(full * surveyCount - open) / (full * surveyCount);
+                // 刚刚腾出的空白不能立刻抵消连续多次的狭窄。只影响软分，不更改弹速或硬判定。
+                double latest = 1. - double(current.box(l, lo, r, hi)) / full;
+                double &recent = recentLoss[i];
+                recent = recentDecay * recent + (1. - recentDecay) * latest;
+                double unstable = recentScale * std::max(0., recent - recentLimit);
+                double space = risk * (.05 + .95 * constrained) + missing;
+                reserve[i] = uint16_t(std::round((36 + 4 * crossing) * space + unstable));
+            }
+        }
+    }
     void scoreField(const FieldSafety &all) {
         if (field.empty()) {
             field.resize(horizon + 1);
@@ -522,18 +813,17 @@ struct LocalPlanner {
                 std::fill_n(field.back().data() + (y + 1) * fieldStride + 1, FieldSafety::side, 0);
         }
         std::array<uint16_t, FieldSafety::side> lateral;
+        std::array<int, FieldSafety::height> vertical;
         for (int x = 0; x < FieldSafety::side; ++x)
-            lateral[x] = positionCost(all.origin.x + x * 4);
+            lateral[x] = lateralCost(all.origin.x + x * 4);
+        for (int y = 0; y < FieldSafety::height; ++y)
+            vertical[y] = rowCost(all.origin.y + y * 4);
         for (int t = horizon - 1; t >= 0; --t) {
-            const auto &mask = all.free[t];
-            auto steady = mask;
-            for (int j = std::max(0, t - timing); j <= std::min(t + timing, horizon - 1); ++j)
-                for (int y = 0; y < FieldSafety::height; ++y)
-                    steady[y] &= all.free[j][y];
-            auto m1 = FieldSafety::erode(mask, 1), m2 = FieldSafety::erode(m1, 1);
+            const auto mask = all.standable(t);
+            auto steady = steadyMask(all, t, crossing);
+            auto m1 = FieldSafety::erode(all.free[t], 1), m2 = FieldSafety::erode(m1, 1);
             auto s1 = FieldSafety::erode(steady, 1), s2 = FieldSafety::erode(s1, 1);
             for (int y = 0; y < FieldSafety::height; ++y) {
-                int vertical = positionCost(all.origin.y + y * 4 - preferredY);
                 int line = (y + 1) * fieldStride + 1;
                 for (int x = 0; x < FieldSafety::side; x += lanes) {
                     int i = line + x;
@@ -548,10 +838,14 @@ struct LocalPlanner {
                     *reinterpret_cast<Lane *>(depths[t].data() + i) = clearance;
                     // 以整格中最靠近障碍的一侧计算。两圈以外统一按 8 像素的下界计。
                     constexpr uint16_t tight = edgeCost(0), open = edgeCost(4), easy = edgeCost(8);
-                    Lane fee = Lane{} + uint16_t(vertical + tight + timingCap);
+                    const uint16_t passOpen = std::min<int>(softCap, open);
+                    const uint16_t passEasy = std::min<int>(softCap, easy);
+                    Lane fee = Lane{} + uint16_t(vertical[y] + tight + softCap);
                     fee += *reinterpret_cast<const Lane *>(lateral.data() + x);
+                    fee += *reinterpret_cast<const Lane *>(reserve.data() + i);
                     fee -= (a & uint16_t(tight - open)) + (b & uint16_t(open - easy));
-                    fee -= (c & uint16_t(timingCap - open)) + (d & uint16_t(open - easy));
+                    fee -= (c & uint16_t(softCap - passOpen)) + (d & uint16_t(passOpen - passEasy));
+                    fee += ~maskAt(all.reliable[t]) & uint16_t(FieldSafety::distantCost);
                     const auto *p = field[t + 1].data() + i;
                     auto take = [p](int j) { return *reinterpret_cast<const Lane *>(p + j); };
                     Lane best = take(0);
@@ -606,21 +900,48 @@ struct LocalPlanner {
                (prev.focus && key.focus ? 0 : 12);
     }
     // 在安全区分数中比较连续按键的总成本。每帧都能换向，没有锁定方向或强制按键时长。
-    // 多看几帧，避免刚好把折返藏在下一次更新里。远期仍由完整预测的像素分提供。
-    static constexpr int keep = 32, look = std::min(horizon, refresh + 6);
+    // 把换键和急停费用比较到下次更新再加一个反应窗口，防止只看见穿缝、没看见折返。
+    static constexpr int keep = 32, look = std::min(horizon, refresh + delay);
+    static constexpr int directionWindow = delay, fastHold = 6, diagonalEffort = 16;
+    static constexpr int clusterCost = 64, shortCost = 36;
     struct Way {
         Point p;
         int spent = 0, age = 0;
         Input prev{};
         // 记住最近五次输入中每个轴最后一次非零的方向。斜向过渡或停一帧不抹去折返。
         int lastX = 0, lastY = 0, turns = 0;
+        // 在一个反应窗口内累加方向向量。停顿只移出过期的输入，不能把折返变成起步。
+        // 轴向用 10，斜向分量用 7。低速和高速同方向时计为直行。
+        std::array<Input, directionWindow> history{};
+        int cursor = 0, sumX = 0, sumY = 0, moving = 0, diagonal = 0;
+        static int component(Input key) { return key.x && key.y ? 7 : 10; }
+        void accumulate(Input key, int sign) {
+            sumX += sign * component(key) * key.x;
+            sumY += sign * component(key) * key.y;
+            moving += sign * int(key.x || key.y);
+            diagonal += sign * int(key.x && key.y);
+        }
+        int bend(Input key) const {
+            if (!key.x && !key.y)
+                return 0;
+            // 累加 1 − cos(夹角)。两斜向点积的满值为 98，修正取整使同向费用严格为零。
+            int full = 100 * moving - (key.x && key.y ? 2 * diagonal : 0);
+            int projection = (sumX * key.x + sumY * key.y) * component(key);
+            return (full - projection) / 8;
+        }
         static int remember(int history, int direction) {
             return direction ? direction * 5 : history - (history > 0) + (history < 0);
         }
         void update(Input key) {
+            accumulate(history[cursor], -1);
+            history[cursor] = key;
+            cursor = (cursor + 1) % directionWindow;
+            accumulate(key, 1);
             lastX = remember(lastX, key.x);
             lastY = remember(lastY, key.y);
-            turns = ((turns << 1) | !same(prev, key)) & 15;
+            // 12 个输入之间有 11 个相邻差分。排队前的虚拟静止键不算一次切换。
+            constexpr int mask = (1 << (directionWindow - 1)) - 1;
+            turns = ((turns << 1) | !same(prev, key)) & mask;
             age = same(prev, key) ? age + 1 : 1;
             prev = key;
         }
@@ -628,22 +949,155 @@ struct LocalPlanner {
             if (same(prev, key))
                 return 0;
             int back = std::max(0, -lastX * key.x) + std::max(0, -lastY * key.y);
-            int recent = __builtin_popcount(turns);
-            return 4 * back + 8 * recent * recent;
+            // 保留紧挨着换键的费用。一次起步再停下很正常，从窗口内第三次变化起
+            // 另按次数的平方计费，包括短停和切速，跨规划更新也不会把它们抹掉。
+            int recent = __builtin_popcount(turns & 15);
+            int cluster = std::max(0, __builtin_popcount(turns) - 1);
+            return 4 * back + 16 * recent * recent + clusterCost * cluster * cluster;
+        }
+        // 回推按格估计移动成本。实际按键区分持续横拉、组合键以及尚未按稳就换向的操作。
+        int inputCost(Input key, double through) const {
+            const bool held = same(prev, key);
+            const int shortfall = held ? 0 : std::max(0, 4 - age);
+            const int changes = changeScale * (turn(prev, key, age) + change(key)) + shortCost * shortfall * shortfall;
+            // 横向通道开放时也要记住刚才的方向，短停后立即折返仍有代价。
+            const int curve = bend(key);
+            int normal = toll(key) + changes + curve / 2;
+            if (through == 0)
+                return normal;
+            int chord = key.x && key.y ? diagonalEffort * (held ? 1 : 3) : 0;
+            int pass = (key.focus ? toll(key) : fastHold) + chord + 5 * shortfall * shortfall + curve + changes;
+            return int(std::round(through * pass + (1. - through) * normal));
         }
         std::array<Input, refresh> keys{};
     };
     struct Option {
         int estimate, spent, from, cell;
         Input key;
+        bool reserved = false;
         Point p;
     };
+    // 先让分散在不同位置的可站像素各自竞争一个名额，再按全局成本补足。
+    // 相邻帧错开半格，避免一直在同一条格线上合并候选。分组不改变落点、费用或可通行性。
+    static constexpr int groupSize = 2 * FieldSafety::pitch, reservedCount = keep / 2;
+    using Options = std::array<Option, 17 * keep>;
+    static void reserveExits(Options &options, int count, Point start, int t) {
+        constexpr int cols = FieldSafety::side, rows = FieldSafety::height;
+        std::array<uint16_t, cols * rows> best{};
+        std::array<int, 17 * keep> groups;
+        int used = 0;
+        const int shift = (t % 2) * (groupSize / 2);
+        for (int k = 0; k < count; ++k) {
+            const auto &o = options[k];
+            const int x = int(o.p.x - start.x + cols * groupSize / 2 + shift) / groupSize;
+            const int y = int(o.p.y - start.y + rows * groupSize / 2 + shift) / groupSize;
+            const int g = std::clamp(y, 0, rows - 1) * cols + std::clamp(x, 0, cols - 1);
+            auto &id = best[g];
+            if (!id)
+                groups[used++] = g;
+            else if (options[id - 1].estimate <= o.estimate)
+                continue;
+            id = uint16_t(k + 1);
+        }
+        auto winner = [&](int g) -> Option & { return options[best[g] - 1]; };
+        if (used > reservedCount)
+            std::nth_element(groups.begin(), groups.begin() + reservedCount, groups.begin() + used,
+                             [&](int a, int b) { return winner(a).estimate < winner(b).estimate; });
+        for (int k = 0; k < std::min(used, reservedCount); ++k)
+            winner(groups[k]).reserved = true;
+    }
+    // 复用安全区已经算好的边界距离，只保留按键搜索和松键容差用到的切片。
+    static constexpr int precisionRadius = 7, releaseLook = 3;
+    static constexpr int pathScale = 2, releaseScale = 4;
+    using ClearanceSlice = std::array<ClearanceRows::Depth, height>;
+    std::vector<ClearanceSlice> clearanceByTime;
+    struct Offset { int x, y; };
+    struct Reach { Offset one, two, three; };
+    std::array<Reach, 18> reach;
+    static int inputIndex(Input key) { return (key.focus ? 9 : 0) + 4 + key.x + 3 * key.y; }
+
+    void preparePrecision() {
+        clearanceByTime.resize(std::min(horizon, look + releaseLook));
+        // 从实际机体的移动函数取位移。先乘帧数再取整，避免高速走两帧被算成十格。
+        for (bool focus : {true, false})
+            for (int y = -1; y <= 1; ++y)
+                for (int x = -1; x <= 1; ++x) {
+                    Input key{x, y, focus};
+                    Point v = advance({0, 0}, key);
+                    auto at = [&](int n) { return Offset{int(std::round(v.x * n)), int(std::round(v.y * n))}; };
+                    reach[inputIndex(key)] = {at(1), at(2), at(3)};
+                }
+    }
+
+    // 误差落点也受版边限位。越出精细窗口时查同一时刻的全屏安全区。
+    struct PrecisionBounds {
+        int left, right, bottom, top;
+        explicit PrecisionBounds(Point origin)
+            : left(int(std::round(-184 - origin.x))), right(left + 368),
+              bottom(int(std::round(-208 - origin.y))), top(int(std::round(playerMotion.top - origin.y))) {}
+    };
+    int precisionCost(const LocalSafety &area, const PrecisionBounds &bounds, int t, int x, int y,
+                      const Way &w, Input key) const {
+        auto deficit = [&](int j, int px, int py) {
+            px = std::clamp(px, bounds.left, bounds.right);
+            py = std::clamp(py, bounds.bottom, bounds.top);
+            int depth;
+            if (unsigned(px) < side && unsigned(py) < height) {
+                depth = clearanceByTime[j][py][px];
+            } else {
+                if (field.empty())
+                    return 0;
+                const int cell = fieldIndex(area.origin.x + px, area.origin.y + py);
+                depth = std::max(0, (depths[j][cell] & 15) - 2);
+            }
+            const int missing = std::max(0, precisionRadius - depth);
+            return missing * missing;
+        };
+        const int t1 = std::min(horizon - 1, t + 1), t2 = std::min(horizon - 1, t + 2);
+        const int t3 = std::min(horizon - 1, t + releaseLook);
+        const auto &next = reach[inputIndex(key)];
+        int cost = 0;
+        if (key.x || key.y) {
+            // 同一走法快一帧、慢一帧时，经过的像素也应留有调整空间。
+            const int behind = deficit(t, x - next.one.x, y - next.one.y);
+            const int ahead = deficit(t, x + next.one.x, y + next.one.y);
+            const int here = deficit(t, x, y);
+            const int persistent = std::min(here, deficit(t2, x, y));
+            cost = 2 * (2 * here + behind + ahead + persistent) / (key.focus ? 6 : 1);
+
+            // 沿移动方向量可停的位置。当帧或两帧后不足五圈余量，这个点便不适合急停。
+            // 每步只按沿途失去的停靠位置计费，开阔路段不会因移动得远而额外加费。
+            int closed = 0;
+            for (int i : {-12, -8, -4, 4, 8, 12}) {
+                const int px = x + i * key.x, py = y + i * key.y;
+                closed += deficit(t, px, py) > 4 || deficit(t2, px, py) > 4;
+            }
+            cost += pathScale * closed * closed * (key.focus ? 1 : 2) / 2;
+        }
+        if (same(w.prev, key) || (!w.prev.x && !w.prev.y))
+            return cost;
+
+        // 松键、减速和变向都按两次输入的位移差估计早切、晚切的落点。
+        // 检查偏移刚出现和继续移动后的安全区。旧键只按过一帧时最多提前一帧。
+        const auto &old = reach[inputIndex(w.prev)];
+        const Offset one{old.one.x - next.one.x, old.one.y - next.one.y};
+        const Offset two{old.two.x - next.two.x, old.two.y - next.two.y};
+        int error = 0;
+        for (int sign : {-1, 1}) {
+            const Offset shift = sign < 0 && w.age == 1 ? one : two;
+            error += 2 * deficit(t, x + sign * one.x, y + sign * one.y);
+            error += deficit(t1, x + next.one.x + sign * shift.x, y + next.one.y + sign * shift.y);
+            error += deficit(t3, x + next.three.x + sign * shift.x, y + next.three.y + sign * shift.y);
+        }
+        return cost + releaseScale * error / (w.prev.focus ? 8 : 3);
+    }
     void trace(Point p, const LocalSafety &area) {
+        const PrecisionBounds bounds(area.origin);
         std::array<Way, keep> active{}, next{};
         active[0].p = p;
         for (auto key : pending)
             active[0].update(key);
-        std::array<Option, 17 * keep> options;
+        Options options;
         std::array<uint8_t, side * height + fieldSize> seen{};
         int n = 1;
         for (int t = 0; t < look; ++t) {
@@ -659,7 +1113,7 @@ struct LocalPlanner {
                             Point q = advance(w.p, key);
                             int x = int(std::round(q.x - area.origin.x));
                             int y = int(std::round(q.y - area.origin.y));
-                            int fee = w.spent + turn(w.prev, key, w.age) + toll(key) + w.change(key);
+                            int fee = w.spent + w.inputCost(key, crossing);
                             int z, tail, cell;
                             if (unsigned(x) < side && unsigned(y) < height) {
                                 int i = index(x, y);
@@ -678,9 +1132,16 @@ struct LocalPlanner {
                                 tail = farFuture(field[t + 1].data() + j);
                                 cell = side * height + j;
                             }
+                            // 通道宽时，慢速在 steadyMask 中已经要求较长的停留时间。
+                            // 随通过容差放宽补回精度费用。涉及高速的操作始终按全额计算。
+                            const bool slowStep = key.focus && w.prev.focus;
+                            if (!slowStep || crossing > 0) {
+                                const int effort = precisionCost(area, bounds, t, x, y, w, key);
+                                fee += slowStep ? int(std::round(effort * crossing)) : effort;
+                            }
                             // 回推中包含的远期费用只用于排序。
                             int spent = fee + z - std::min(z, tail);
-                            options[count++] = {fee + z, spent, k, cell, key, q};
+                            options[count++] = {fee + z, spent, k, cell, key, false, q};
                         }
             }
             if (!count) {
@@ -688,7 +1149,10 @@ struct LocalPlanner {
                     ++noClearPlan;
                 break;
             }
-            auto less = [](const Option &a, const Option &b) { return a.estimate < b.estimate; };
+            reserveExits(options, count, p, t);
+            auto less = [](const Option &a, const Option &b) {
+                return a.reserved != b.reserved ? a.reserved : a.estimate < b.estimate;
+            };
             const int take = std::min(count, keep * 3);
             if (take < count)
                 std::nth_element(options.begin(), options.begin() + take, options.begin() + count, less);
@@ -760,57 +1224,60 @@ struct LocalPlanner {
         if (fast > 8 || fast < 0 || slow > 8 || slow < 0)
             throw std::runtime_error("自机移速超出安全区边界缓冲");
 #ifdef REFUGE_ROOM
-        static const auto fees = makeCurve();
+        preparePrecision();
         PixelRoom room;
         std::array<Apertures, timing + 1> openings;
-        if (!field.empty())
+        std::array<uint16_t, side * height> extra{};
+        if (!field.empty()) {
             boundary(area);
-        // 同一个窗口的 48 个切片共用这两组数，直接计入像素分。
-        std::array<int, side> lateral{};
+            for (int y = 0; y < height; ++y)
+                for (int x = 0; x < side; ++x)
+                    extra[y * side + x] = reserve[cellMap[index(x, y)]];
+        }
+        // 同一个窗口的所有切片共用这几组数，直接计入像素分。
+        std::array<uint16_t, side> lateral{};
         std::array<int, height> vertical{};
         for (int i = 0; i < side; ++i)
-            lateral[i] = positionCost(area.origin.x + i);
+            lateral[i] = lateralCost(area.origin.x + i);
         for (int i = 0; i < height; ++i)
-            vertical[i] = positionCost(area.origin.y + i - preferredY);
+            vertical[i] = rowCost(area.origin.y + i);
 #endif
         for (int t = horizon - 1; t >= 0; --t) {
-            const auto &mask = area.free[t];
 #ifdef REFUGE_ROOM
-            const ClearanceRows clearanceRows(mask);
+            const auto mask = area.standable(t);
+            const ClearanceRows clearanceRows(area.free[t]);
             // 允许穿越时机有少量偏差，分数偏好前后几帧都能容身的缝。
             // 交集只影响软费用。当前能否站立仍按这一帧原有的掩码决定。
-            auto steady = mask;
-            for (int j = std::max(0, t - timing); j <= std::min(t + timing, horizon - 1); ++j)
-                for (int y = 0; y < height; ++y)
-                    steady[y] &= area.free[j][y];
+            auto steady = steadyMask(area, t, crossing);
             const ClearanceRows stableRows(steady);
+            const auto hold = holdMask(area, t);
 #else
+            const auto &mask = area.free[t];
             auto a = LocalSafety::erode(mask, 1);
             auto b = LocalSafety::erode(a, 2);
             auto c = LocalSafety::erode(b, 3);
 #endif
             for (int y = 0; y < height; ++y) {
 #ifdef REFUGE_ROOM
-                static constexpr auto depthFee = []() constexpr {
-                    std::array<int, clearance> a{};
-                    for (int i = 0; i < clearance; ++i)
-                        a[i] = edgeCost(i);
-                    return a;
-                }();
                 auto depthAt = clearanceRows.rowDepth(y);
                 auto safeAt = stableRows.rowDepth(y);
                 if (!field.empty())
                     fillEdges(t, y, depthAt, safeAt);
+                if (t < int(clearanceByTime.size()))
+                    clearanceByTime[t][y] = depthAt;
 #endif
                 auto *row = values[t].data() + index(0, y);
                 const auto *next = values[t + 1].data() + index(0, y);
 #ifdef REFUGE_ROOM
-                std::array<uint16_t, side> feesAt;
-                for (int x = 0; x < side; ++x)
-                    feesAt[x] = uint16_t(depthFee[depthAt[x]] + std::min(timingCap, depthFee[safeAt[x]]) +
-                                         lateral[x] + vertical[y]);
                 for (int x = 0; x < side; x += lanes) {
-                    Lane fee = *reinterpret_cast<const Lane *>(feesAt.data() + x);
+                    Lane fee = depthCosts(depthAt.data() + x) +
+                               minCost(depthCosts(safeAt.data() + x), Lane{} + uint16_t(softCap));
+                    Lane stable = nonzero((Lane{} + uint16_t(hold[y] >> x)) & laneBits);
+                    Lane reliable = nonzero((Lane{} + uint16_t(area.reliable[t][y] >> x)) & laneBits);
+                    fee = minCost(fee, (stable & uint16_t(holdCap)) | ~stable);
+                    fee += ~reliable & uint16_t(LocalSafety::distantCost);
+                    fee += *reinterpret_cast<const Lane *>(lateral.data() + x) + uint16_t(vertical[y]);
+                    fee += *reinterpret_cast<const Lane *>(extra.data() + y * side + x);
                     Lane total = minCost(futureRow(next + x) + fee, Lane{} + uint16_t(27500));
                     Lane bits = Lane{} + uint16_t(mask[y] >> x);
                     Lane ok = nonzero(bits & laneBits);
@@ -827,7 +1294,7 @@ struct LocalPlanner {
 #endif
             }
 #ifdef REFUGE_ROOM
-            room.update(values[t], fees);
+            room.update(values[t]);
             // 当前截面宽度始终取本次面积计算用的同一份 q，不从附加费反算。
             auto &here = openings[t % openings.size()];
             here.collect(mask, room.q);
@@ -881,7 +1348,12 @@ struct LocalPlanner {
                 start = advance(start, key);
             LocalSafety area(start, motion, level, margin, delay, lasers);
 #ifdef REFUGE_ROOM
+            aim = observedAim(motion, start);
+            aimedUpdates += aim.active;
             FieldSafety all({0, 0}, motion, level, margin, delay, lasers);
+            Tail tail({0, 0}, motion, level, margin, delay, lasers);
+            startY = start.y;
+            scoreReserve(all, tail);
             scoreField(all);
 #endif
             choose(area, start);

@@ -91,7 +91,11 @@
     if(curve){const m=(s[1]-t0)/(t1-t0);value+=(s[h+7+k]-a-(z-a)*m)/(m*(m-1))*u*(u-1);}v.push(value);}
    const [x,y,angle,a,middle,tail,width]=v,len=a+middle+tail,rad=angle*Math.PI/180;
    const sp=sprites[card.key+':laser:'+b[3]];if(!sp)throw Error('原激光贴图缺失 '+b[3]);
-   if(len>0&&width>0){ctx.save();ctx.translate(...xy(x+Math.cos(rad)*len/2,y+Math.sin(rad)*len/2));ctx.rotate(-rad+Math.PI/2);ctx.globalAlpha=b[4]?1:.28;ctx.drawImage(sp.image,-width*scale/2,-len*scale/2,width*scale,len*scale);ctx.restore();}
+   if(len>0&&width>0){
+    const w=(card.laserDisplay?.width??width)*scale,h=len*(card.laserDisplay?.lengthScale??1)*scale;
+    ctx.save();ctx.translate(...xy(x+Math.cos(rad)*len/2,y+Math.sin(rad)*len/2));ctx.rotate(-rad+Math.PI/2);
+    ctx.globalAlpha=b[4]?1:.28;ctx.drawImage(sp.image,-w/2,-h/2,w,h);ctx.restore();
+   }
   }
   ctx.globalAlpha=1;
   for(const [active,segments] of card.lasers||[]){

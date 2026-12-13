@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__NAME__ · v12 · 轻量回放</title>
+<style>
+:root{color-scheme:dark;--bg:#090d15;--plate:#121925;--rim:#293447;--ink:#e5edf7;--dim:#a0b1c9;--mint:#83ebd7;--gold:#ffd075;--screen:clamp(390px,min(51vw,calc((100dvh - 312px) * .85714)),645px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 'Microsoft YaHei UI','PingFang SC',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(calc(100% - 36px),calc(var(--screen) + 375px));margin:0 auto;padding:16px 0 12px}
+header,.bar,.line,nav,.tools,.legend,.tabs,.numbers{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{margin-bottom:14px}small,.dim,footer{font-size:12px;color:var(--dim)}h1{font-size:23px;letter-spacing:.03em;margin:1px 0 0;font-weight:650}b{color:var(--mint)}h2{font-size:14px;margin:0;font-weight:600}
+section{display:grid;grid-template-columns:var(--screen) minmax(0,1fr);gap:15px}
+canvas{display:block;width:100%;background:#070b12;border-radius:8px}#stage{cursor:pointer;outline:1px solid var(--rim)}
+aside{display:flex;flex-direction:column;justify-content:space-between;gap:11px;min-width:0}
+article,.bottom{background:var(--plate);border:1px solid var(--rim);border-radius:13px;padding:14px 16px}aside article{display:grid;gap:11px;align-content:space-between;flex:1}
+#zoom{aspect-ratio:1.73;outline:1px solid var(--rim)}.legend{font-size:12px;flex-wrap:wrap;gap:5px 10px}
+input,button,select,a{font:inherit;font-variant-numeric:tabular-nums;accent-color:var(--mint);color:var(--ink)}
+a{text-decoration:none}input[type=checkbox]{margin:0 4px 0 0;vertical-align:middle}
+button,select,input[type=number],.tabs{padding:7px 11px;background:#212b3c;border:1px solid #344058;border-radius:7px;transition:border-color .12s}
+button,select,input,label,a{cursor:pointer}button:hover,select:hover,.tabs a:hover{border-color:var(--mint);color:var(--mint)}
+input[type=number]{max-width:84px;cursor:text}#play{background:var(--mint);color:#09201e;border-color:var(--mint);min-width:66px;font-weight:700}
+#frame{font-family:Consolas,monospace;font-size:16px}.tools,.numbers{justify-content:flex-start;gap:6px}.numbers{font-size:13px}.numbers span{color:var(--dim)}
+.bottom{margin-top:14px;display:grid;gap:11px}.timeline{cursor:pointer;position:relative}.timeline canvas{height:44px;border-radius:5px}.timeline input{display:block;width:100%;margin:3px 0 0;height:12px}
+.line{flex-wrap:wrap}#chart{touch-action:none}
+.info{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}.value{font-family:Consolas,monospace;font-size:17px;margin-top:3px}.info>div:last-child{text-align:right}
+.run{border-top:1px solid var(--rim);padding-top:10px;display:flex;gap:8px;align-items:center;justify-content:space-between;color:var(--dim);font-size:12px}.run span:last-child{color:var(--ink)}
+.keys{display:grid;grid-template-columns:repeat(3,32px);grid-template-rows:repeat(2,27px);gap:3px}
+.key,#focus{display:flex;align-items:center;justify-content:center;border:1px solid #39475e;color:#90a3bd;background:#1c2636;border-radius:5px}
+.key.pressed,#focus.pressed{background:var(--mint);color:#052623;border-color:var(--mint)}#focus{font-size:12px;padding:5px 10px}.inputState{display:flex;align-items:center;gap:12px}
+.gold{color:var(--gold)}.mint{color:var(--mint)}.jump{display:flex;gap:5px;flex-wrap:wrap}.jump button{flex:auto;font-size:12px;padding:7px}
+footer{margin-top:10px;text-align:center}#status{color:var(--gold);padding:9px 0;text-align:center}
+@media(max-height:840px) and (min-width:781px){:root{--screen:clamp(390px,min(51vw,calc((100dvh - 251px) * .85714)),645px)}main{padding-top:10px}article,.bottom{padding:10px 12px}aside{gap:9px}aside article{gap:8px}header,.bottom{margin-block:0 10px}.bottom{margin-top:10px;gap:7px}.timeline canvas{height:32px}#zoom{max-height:152px;object-fit:contain}}
+@media(max-width:780px){main{max-width:545px;width:calc(100% - 24px)}section{display:contents}main{display:flex;flex-direction:column}aside{order:3}footer{order:4}.bar{flex-wrap:wrap}.tools{gap:4px}.bottom{padding:10px;margin-bottom:12px}.tools>*{padding:7px}.tabs>*{padding:6px 9px}.jump button{padding:7px 4px}h1{font-size:18px}.jump{gap:4px}.info{font-size:13px}header small{font-size:11px}.tabs{font-size:12px}.timeline canvas{height:34px}}
+#card{max-width:265px;font-size:13px}header h1{font-size:clamp(18px,2.3vw,23px)}nav{flex-wrap:wrap}
+@media(max-width:720px){header{flex-wrap:wrap;gap:7px}nav{width:100%;justify-content:flex-start}#card{flex:1;max-width:none;min-width:0}}
+nav a{color:#85e7db;text-decoration:none}nav a:hover{text-decoration:underline}.warn,#gap.warn{color:#ffbf70}
+</style></head>
+<body><main>
+<header><div><small>__GAME__　/　__KEY__　·　v12 轻量回放　·　__AIM__</small><h1>__NAME__</h1></div>
+<nav><a href="index.html">全部 7 张</a>__LINKS__<label for="card" class="dim">切换回放</label><select id="card">__OPTIONS__</select></nav></header>
+<div id="status">正在读取回放…</div>
+<section>
+<canvas id="stage" width="768" height="896" aria-label="弹幕与自机走位，点击播放或暂停"></canvas>
+<aside>
+<article>
+<div class="line"><h2>自机附近</h2><b id="frame">F 0 / __END__</b></div>
+<canvas id="zoom" width="720" height="416" aria-label="自机附近放大"></canvas>
+<div class="legend"><span>◎ 自机</span><label class="mint"><input id="trail" type="checkbox" checked>已走轨迹</label><label class="gold"><input id="future" type="checkbox">后续 15 帧</label></div>
+</article>
+<article>
+<div class="info"><div><small>横坐标 X</small><div id="x" class="value"></div></div><div><small>纵坐标 Y</small><div id="y" class="value"></div></div><div><small>弹框余量 px</small><div id="gap" class="value mint"></div></div></div>
+<div class="line"><div class="inputState"><div class="keys"><i></i><span class="key" id="up">↑</span><i></i><span class="key" id="left">←</span><span class="key" id="down">↓</span><span class="key" id="right">→</span></div><span id="focus">低速</span></div><b id="motion"></b></div>
+<div class="run"><span>同一按键</span><span id="span"></span></div>
+<div class="jump" style="grid-template-columns:repeat(__COUNT__,1fr) 2fr"><button id="home">开场</button>__MARKS__<button id="tight">最小余量 · F__TIGHT__</button></div>
+</article>
+</aside>
+</section>
+<div class="bottom">
+<div class="bar"><div class="tools"><button id="prev" title="上一帧">−1</button><button id="play">播放</button><button id="next" title="下一帧">+1</button>
+<select id="speed" aria-label="播放速度"><option value="0.1">0.1×</option><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+<label class="numbers">帧<input type="number" id="num" min="0" max="__END__" value="0"><span>/ __END__</span></label></div>
+<div class="timeline"><canvas id="chart" width="1800" height="96" aria-label="普通弹框余量曲线，点击跳转"></canvas><input type="range" id="seek" min="0" max="__END__" value="0" aria-label="跳转帧"></div>
+<div class="line dim"><span id="clock">00:00.00</span><span>普通弹框余量 · 越低越近</span><span>__DURATION__</span></div>
+</div>
+<footer>空格播放或暂停　← → 逐帧　Shift + 方向键跳 15 帧　·　余量只统计普通弹框，不含激光__NOTICE__</footer>
+</main>
+<script id="record" type="application/json">__RECORD__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),D=JSON.parse($('record').textContent),R=D.routes,N=R.length;
+const game=$('stage').getContext('2d',{alpha:false}),zoom=$('zoom').getContext('2d'),chart=$('chart').getContext('2d');
+const params=new URLSearchParams(location.search),pics={},buffers=new Map(),inputs=[['up',16],['down',32],['left',64],['right',128]];
+const clamp=n=>Math.max(0,Math.min(N-1,Math.round(Number(n)||0)));
+let frame=clamp(params.get('f')),active=null,playing=false,req=0,tick=0,carry=0,epoch=0,ready=false;
+const spans=new Array(N);
+for(let a=0;a<N;){
+ let b=a+1;while(b<N&&R[b][2]===R[a][2])++b;
+ const run='F'+a+' – F'+(b-1)+'　共 '+(b-a)+' 帧';
+ spans.fill(run,a,b);a=b
+}
+const speeds=[.1,.25,.5,1,2];if(speeds.includes(+params.get('speed')))$('speed').value=String(+params.get('speed'));
+$('trail').checked=params.get('trail')!=='0';$('future').checked=params.get('future')==='1';
+$('card').onchange=()=>{
+ const filename=$('card').value;
+ const query=new URLSearchParams({speed:$('speed').value,trail:+$('trail').checked,future:+$('future').checked});
+ $('card').value='__FILE__';
+ location.href=filename+'?'+query;
+};
+async function decode(part){
+ const s=D.bullets[part],bytes=Uint8Array.fromBase64?Uint8Array.fromBase64(s):Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+ const raw=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+ const data=new DataView(raw),n=data.byteLength/7,frames=Array.from({length:120},()=>[]);let x=0,y=0;
+ for(let i=0;i<n;i++){
+  const tag=data.getUint8(i);if(tag&128)x=y=0;
+  x+=data.getInt16(n+2*i,true);y+=data.getInt16(3*n+2*i,true);
+  frames[tag&127].push(x/32+192,224-y/32,data.getUint8(5*n+i),data.getUint8(6*n+i));
+ }
+ return frames;
+}
+function load(part){
+ if(!buffers.has(part)){
+  buffers.set(part,decode(part));
+  while(buffers.size>4)buffers.delete(buffers.keys().next().value);
+ }
+ return buffers.get(part);
+}
+const c=Array.from({length:256},(_,i)=>2*Math.cos(i*Math.PI/128)),s=Array.from({length:256},(_,i)=>2*Math.sin(i*Math.PI/128));
+function circle(x,y,r,color,fill){
+ game.beginPath();game.arc(x,y,r,0,Math.PI*2);game.lineWidth=1.5;game.strokeStyle=game.fillStyle=color;fill?game.fill():game.stroke()
+}
+function line(a,b,color,dash){
+ game.beginPath();for(let i=Math.max(0,a);i<=Math.min(b,N-1);i++)game.lineTo(192+R[i][0],224-R[i][1]);
+ game.setLineDash(dash);game.lineWidth=2.8;game.strokeStyle='#050810de';game.stroke();game.lineWidth=1.4;game.strokeStyle=color;game.stroke();game.setLineDash([])
+}
+let graph=document.createElement('canvas');graph.width=1800;graph.height=96;
+function buildGraph(){
+ const g=graph.getContext('2d');g.fillStyle='#080e18';g.fillRect(0,0,1800,96);g.fillStyle='#193442';g.fillRect(0,84,1800,1);
+ for(let x=0;x<1800;x+=2){
+  let m=60;for(let i=Math.floor(N*x/1800);i<Math.floor(N*(x+2)/1800);i++)m=Math.min(m,D.gap[i]);
+  g.fillStyle=m<7?'#f7ae69':'#407386';g.fillRect(x,95,2,-Math.max(2,m*1.45))
+ }
+}
+function draw(){
+ if(!active)return;
+ const [px,py,bits]=R[frame],X=px+192,Y=224-py,b=active[frame%120];
+ game.setTransform(2,0,0,2,0,0);game.fillStyle='#070b13';game.fillRect(0,0,384,448);
+ game.lineWidth=.5;game.strokeStyle='#172030';game.beginPath();
+ for(let k=0;k<448;k+=32){game.moveTo(0,k);game.lineTo(384,k);game.moveTo(k,0);game.lineTo(k,448)}game.stroke();
+ for(let i=0;i<b.length;i+=4){
+  const tag=b[i+2],sp=pics[tag&127],rot=sp.rot?b[i+3]:0;
+  game.globalAlpha=(tag&128)?.32:1;
+  game.setTransform(c[rot],s[rot],-s[rot],c[rot],2*b[i],2*b[i+1]);
+  game.drawImage(sp.img,-sp.w/2,-sp.h/2,sp.w,sp.h)
+ }
+ for(const [col,on,x,y,angle,length,width] of D.lasers[frame]){
+  game.setTransform(2,0,0,2,2*(x+192),2*(224-y));game.rotate(Math.PI/2-angle*Math.PI/180);
+  game.globalAlpha=on?1:.32;
+  const w=D.laserDisplay?.width??width,h=length*(D.laserDisplay?.lengthScale??1);
+  game.drawImage(pics['laser:'+col].img,-w/2,-(length+h)/2,w,h);
+ }
+ game.globalAlpha=1;game.setTransform(2,0,0,2,0,0);
+ if(D.boss[frame]){const [u,v]=D.boss[frame];circle(u+192,224-v,12,'#fc95aa',false);game.font='8px sans-serif';game.fillText('BOSS',181+u,208-v)}
+ if($('trail').checked)line(frame-90,frame,'#72ecd8',[]);
+ if($('future').checked)line(frame,frame+15,'#ffd075',[3,2]);
+ circle(X,Y,5,'#07121f',true);circle(X,Y,5,'#fff',false);circle(X,Y,1.8,'#fff',true);
+ const u=Math.max(0,Math.min(768-216,X*2-108)),v=Math.max(0,Math.min(896-125,Y*2-62.5));
+ zoom.drawImage($('stage'),u,v,216,125,0,0,720,416);
+ $('span').textContent=spans[frame];
+ $('frame').textContent='F '+frame+' / '+(N-1);$('x').textContent=px.toFixed(2);$('y').textContent=py.toFixed(2);
+ $('gap').classList.toggle('warn',D.gap[frame]<1);
+ $('gap').textContent=D.gap[frame]>250?'＞250':D.gap[frame].toFixed(2);
+ for(const [id,mask] of inputs)$(id).classList.toggle('pressed',!!(bits&mask));
+ $('focus').classList.toggle('pressed',!!(bits&4));
+ $('motion').textContent=bits&240?((bits&4?'低速 ':'高速 ')+(bits&64?'左':'')+(bits&128?'右':'')+(bits&16?'上':'')+(bits&32?'下':'')):'停留';
+ $('seek').value=frame;if(document.activeElement!==$('num'))$('num').value=frame;
+ $('clock').textContent=String(Math.floor(frame/3600)).padStart(2,'0')+':'+(frame%3600/60).toFixed(2).padStart(5,'0');
+ chart.drawImage(graph,0,0);chart.fillStyle='#ffce66';chart.fillRect(Math.min(1796,Math.round(frame*1800/N)),0,4,96);
+
+}
+function pause(){playing=false;cancelAnimationFrame(req);$('play').textContent='播放';epoch++}
+function fail(e){pause();$('status').hidden=false;$('status').textContent='回放加载失败，请用新版 Edge 或 Chrome 打开。';console.error(e)}
+async function show(n){
+ const id=++epoch,f=clamp(n),i=Math.floor(f/120),part=await load(i);
+ if(id!==epoch)return false;
+ frame=f;active=part;draw();
+ if(i+1<D.bullets.length)load(i+1).catch(()=>buffers.delete(i+1));
+ return true
+}
+function jump(n){if(!ready)return;pause();show(n).catch(fail)}
+async function animate(now){
+ if(!playing)return;
+ carry+=Math.min(100,now-tick)*.06*Number($('speed').value);tick=now;const n=Math.floor(carry);carry-=n;
+ if(n&&!await show(frame+n))return;
+ if(frame===N-1)pause();else if(playing)req=requestAnimationFrame(run)
+}
+function run(t){animate(t).catch(fail)}
+async function toggle(){
+ if(!ready)return;if(playing)return pause();if(document.activeElement===$('num'))$('num').blur();
+ if(frame===N-1&&!await show(0))return;
+ playing=true;tick=performance.now();carry=0;$('play').textContent='暂停';req=requestAnimationFrame(run)
+}
+$('stage').onclick=$('play').onclick=()=>toggle().catch(fail);
+$('prev').onclick=()=>jump(frame-1);$('next').onclick=()=>jump(frame+1);$('home').onclick=()=>jump(0);
+document.querySelectorAll('[data-jump]').forEach(btn=>btn.onclick=()=>jump(+btn.dataset.jump));
+$('tight').onclick=()=>jump(__TIGHT__);
+$('chart').onclick=e=>jump(e.offsetX/e.target.clientWidth*(N-1));$('seek').oninput=e=>jump(+e.target.value);
+$('num').onfocus=()=>pause();$('num').onchange=e=>{const n=clamp(e.target.value);e.target.value=n;jump(n)};
+$('num').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+$('trail').onchange=$('future').onchange=draw;
+onkeydown=e=>{
+ if(e.target.type==='number'||e.target.tagName==='SELECT'||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(!['ArrowLeft','ArrowRight','Home','End',' '].includes(e.key))return;
+ e.preventDefault();
+ if(e.key===' '){if(!e.repeat)$('play').click();return}
+ jump(e.key==='Home'?0:e.key==='End'?N-1:frame+(e.key==='ArrowLeft'?-1:1)*(e.shiftKey?15:1))
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause()});
+(async()=>{
+ buildGraph();
+ await Promise.all(Object.entries(D.sprites).map(async([name,[w,h,url,rot]])=>{const img=new Image();img.src=url;await img.decode();pics[name]={img,w,h,rot}}));
+ await show(frame);ready=true;$('status').hidden=true;
+})().catch(fail);
+</script></body></html>

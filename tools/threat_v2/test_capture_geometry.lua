@@ -17,16 +17,23 @@ do
     local boss={group=2,IsBoss=true,is_combat=true,hp=100,colli=true,x=9,y=80,a=2,b=3,rot=0,
         _original_damage_box={48,56},_original_contact_box={4,6}}
     local rows={}
-    local function output(_,part,shape,x,y,a,b,rot,active,role)
-        rows[#rows+1]={part,shape,x,y,a,b,rot,active,role}
+    local function output(_,part,shape,x,y,a,b,rot,active,role,tick,u0,u1,u2,u3)
+        rows[#rows+1]={part,shape,x,y,a,b,rot,active,role,u3}
     end
     G.outputTarget(boss,output)
     assert(rows[1][5]==24 and rows[1][6]==28 and rows[1][9]==5,'输出目标误用了较小体术框')
+    assert(rows[1][10]==0,'未知卡片不应默认要求击破')
+    boss.t1,boss.t3,boss.dmg_factor=60,1800,0
     boss.native_actor_collision={damage={17,19,'box'},contact={2,3,'box'},noDamage=true}
     G.outputTarget(boss,output)
     assert(rows[2][5]==17 and rows[2][6]==19 and not rows[2][8],'无受弹目标仍被当作输出机会')
+    assert(rows[2][10]==1,'临时无敌不应改变击破需求')
+    boss.native_actor_collision.noDamage=false
+    boss.t1=boss.t3
+    G.outputTarget(boss,output)
+    assert(rows[3][8] and rows[3][10]==0,'耐久卡即使受弹框有效也不应要求击破')
     assert(boss.hp==100 and boss.a==2 and boss.b==3 and boss.colli,'输出观测修改了游戏状态')
-    boss.is_combat=false;G.outputTarget(boss,output);assert(#rows==2)
+    boss.is_combat=false;G.outputTarget(boss,output);assert(#rows==3)
 end
 assert(#collect({status='del',IsLaser=true,group=10})==0,'已经退役的池化激光被当作缺字段攻击')
 assert(#collect({status='kill',IsBentLaser=true,group=10})==0,'已击杀对象仍要求读取已归还的曲线状态')

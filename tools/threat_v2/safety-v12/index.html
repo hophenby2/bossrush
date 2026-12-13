@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>七张卡全程回放 · v12</title>
+<style>
+*{box-sizing:border-box}body{background:#090e17;color:#e6eef9;font:15px/1.55 "Microsoft YaHei",sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:32px auto;padding:0 24px}header,nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;margin:6px 0 18px}
+h1{font-size:clamp(24px,4vw,34px);margin:0;letter-spacing:1px}small,p{color:#aabbd0}small{display:block;font-size:13px}p{margin:10px 0;font-size:14px}a{color:#84ead9;text-decoration:none}a:hover,a:focus{text-decoration:underline}
+nav a{display:block;padding:8px 12px;border:1px solid #31465a;border-radius:9px;background:#152133}b{color:#edf2fa}
+section{border:1px solid #28374d;border-radius:14px;background:#121b29;overflow:auto;margin:18px 0}
+table{width:100%;min-width:710px;border-collapse:collapse;text-align:right}td,th{padding:9px 15px;white-space:nowrap}th{background:#1b273a;color:#bbcade;font-size:14px;font-weight:500}
+td{border-top:1px solid #26354b}td:first-child,th:first-child{text-align:left}td:first-child a{font-weight:600;font-size:16px}
+tr:hover{background:#192639}.warn{color:#ffca7d}
+@media(max-width:740px){main{margin:18px auto;padding:0 12px}td,th{padding:8px}nav{gap:6px}nav a{font-size:13px}table{min-width:650px}}
+</style>
+<main>
+<small>Windows · LuaSTG Sub　 /　 在线求解器 v12　 /　 48 帧预测 · 15 帧更新 · 12 帧延迟</small>
+<header><h1>七张卡全程回放</h1><nav><a href="Compare-TH10.html">风神录原版录像对照 ↗</a><a href="Compare-Typhoon210.html">二百十日横拉与急停 ↗</a></nav></header>
+<p><b>33,501 帧 · 零碰撞</b>　点卡名从头播放，点余量跳到普通弹框最近的一帧。空格暂停，方向键逐帧查看。</p>
+<section><table><thead><tr><th>卡片</th><th>帧数</th><th>最小余量</th><th>平均毫秒</th><th>P99 毫秒</th><th>超时 / 重算</th></tr></thead>
+<tbody>
+<tr>
+<td><small>风神录　输出对位</small><a href="3300001-Shintoku.html">「风神之神德」 ↗</a></td>
+<td>9,003</td><td><a href="3300001-Shintoku.html?f=4274">3.88 px · F4274</a></td>
+<td>12.43</td><td>16.63</td><td>7 / 601</td>
+</tr>
+<tr>
+<td><small>风神录　输出对位</small><a href="3300003-Nitori.html">河童一非 ↗</a></td>
+<td>3,603</td><td><a href="3300003-Nitori.html?f=914">4.40 px · F914</a></td>
+<td>12.48</td><td>17.08</td><td>4 / 241</td>
+</tr>
+<tr>
+<td><small>风神录　输出对位</small><a href="3300013-Typhoon210.html">风神「二百十日」 ↗</a></td>
+<td>3,603</td><td><a href="3300013-Typhoon210.html?f=1088">5.50 px · F1088</a></td>
+<td>11.68</td><td>15.66</td><td>2 / 241</td>
+</tr>
+<tr>
+<td><small>风神录　耐久</small><a href="3300015-Musou.html">「无双风神」 ↗</a></td>
+<td>1,083</td><td><a href="3300015-Musou.html?f=721">5.53 px · F721</a></td>
+<td>11.56</td><td>15.91</td><td>0 / 73</td>
+</tr>
+<tr>
+<td><small>永夜抄　输出对位</small><a href="2900043-HonestMan.html">灭罪「正直者之死」 ↗</a></td>
+<td>4,203</td><td><a href="2900043-HonestMan.html?f=4167">5.48 px · F4167</a></td>
+<td>11.61</td><td>15.10</td><td>0 / 281</td>
+</tr>
+<tr>
+<td><small>永夜抄　输出对位</small><a href="2900048-Mokou8.html">EX 关底 8 非 ↗</a></td>
+<td>3,603</td><td><a class="warn" href="2900048-Mokou8.html?f=1122">0.33 px · F1122</a></td>
+<td>10.19</td><td>13.73</td><td>0 / 241</td>
+</tr>
+<tr>
+<td><small>红魔乡　输出对位</small><a href="3000005-Scarlet.html">「红色幻想乡」（Lunatic） ↗</a></td>
+<td>8,403</td><td><a href="3000005-Scarlet.html?f=6218">4.15 px · F6218</a></td>
+<td>10.09</td><td>13.22</td><td>0 / 561</td>
+</tr>
+</tbody></table></section>
+<p><b class="warn">保护余量</b>　<a class="warn" href="2900048-Mokou8.html?f=1122">妹红八非 F1122</a> 离普通弹判定框 0.328 像素，是唯一小于 1 像素的帧。表中余量只看普通弹，碰撞另由原生引擎与求解器核对。</p>
+<p><b>耗时</b>　关闭录制后共重算 2,239 次，平均 11.40 毫秒，P99 为 16.06 毫秒，最高 17.83 毫秒。超时按单次重算超过 16.6 毫秒统计，共 13 次。</p>
+<p><b>运行条件</b>　种子 20260916。单卡无头运行，不开火，持续到计时结束。击破卡保留输出对位目标。导出与计时两轮的按键及坐标逐帧一致。</p>
+</main></html>
