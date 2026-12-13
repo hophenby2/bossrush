@@ -1,0 +1,98 @@
+"""双组评分口径与练习目录筛选的最小回归用例。"""
+import json
+import unittest
+from pathlib import Path
+
+import numpy as np
+
+from run_windows_difficulty import covered, selected, rotation_independent
+from score_windows_catalogue import audit_run, can_reuse_contact, COLUMNS, measure, START
+
+ARCHIVE = Path(__file__).with_name('difficulty-windows')/'windows.npz'
+
+
+class CatalogueTests(unittest.TestCase):
+    def test_rotation_recheck(self):
+        for level, boxes in [(35,4),(36,2),(37,4),(38,2),(39,2),(40,2),(41,2)]:
+            data = dict(spec=dict(level=level), shapes={'2':boxes*200}, sampled_frames=200)
+            self.assertTrue(rotation_independent(data))
+            data['shapes']['2']+=1
+            self.assertFalse(rotation_independent(data))
+        self.assertTrue(rotation_independent(dict(spec=dict(level=33))))
+
+    def test_attack_filter(self):
+        rows = [dict(level=level, role=role, aggregate=aggregate) for level, role, aggregate in
+                [(31, 'boss', False), (100, None, False), (29, 'road', False),
+                 (40, 'boss', True), (40, 'boss', False), (41, 'mid', False),
+                 (36, 'alternate', False), (36, 'lastspell', False)]]
+        self.assertEqual(selected(rows), rows[4:])
+
+    def test_missing_beam_hook(self):
+        row = dict(complete=True, manual_classes={})
+        self.assertTrue(covered(row))
+        entry = dict(checks=1, unframed_active_records=32000)
+        row['manual_classes']['@mod/GAME/th39/runtime.lua:894'] = entry
+        self.assertFalse(covered(row))
+        entry.update(checks=32000, unframed_active_records=0)
+        self.assertTrue(covered(row))
+
+    def test_common_end_is_exclusive(self):
+        z = np.zeros((480, len(COLUMNS)), dtype='f4')
+        z[240:, 0] = 1
+        self.assertEqual(measure(z, 0, 240)['score'], [0, 0, 0])
+        self.assertGreater(measure(z, 0, 480)['score'][0], 0)
+        self.assertEqual(measure(z, 0, 480)['score'][1], 0)
+        self.assertEqual(measure(z, 240, 480)['pos'][0], 240)
+        self.assertIsNone(measure(z, 240, 240))
+        self.assertEqual(measure(z, 0, 50)['avg'], measure(z, 0, 50)['peak'])
+        self.assertEqual((START[3300015], START[3300001]), (660, 1950))
+
+    def test_audit_uses_frame_sets(self):
+        z = np.zeros((240, len(COLUMNS)), dtype='f4')
+        z[[2, 5], 13] = 1
+        z[40:45, 15] = 3
+        z[40:44, 16] = 3
+        info = dict(native_collision_ticks=[2, 4], shot_frames=0, other_damaged=0,
+                    other_depleted=0, boss_damage=0, sourceTicks=0,
+                    incomplete_plans=0, margin_violation_frames=0)
+        stats = audit_run(z, info, 120, 200)
+        self.assertEqual((stats['hits'], stats['diff'], stats['first']), (3, 2, 2))
+        self.assertEqual((stats['warnings'], stats['timed'], stats['unknown']), (5, 4, 1))
+        self.assertFalse(can_reuse_contact(37,z,info))
+        info['native_collision_ticks']=[2,5]
+        self.assertTrue(can_reuse_contact(37,z,info))
+        for level in (39,41):
+            self.assertFalse(can_reuse_contact(level,z,info))
+
+    @unittest.skipUnless(ARCHIVE.is_file(),'没有本次全库归档')
+    def test_published_pairs(self):
+        with np.load(ARCHIVE,allow_pickle=False) as data:
+            info=json.loads(data['manifest'].tobytes())
+            rows=info['rows']
+            cards=[r['card'] for r in rows]
+            self.assertEqual(len(cards),info['expected'])
+            self.assertEqual(len(cards)+len(info['excluded']),info['catalogue'])
+            self.assertEqual(selected(cards+info['excluded']),cards)
+            self.assertEqual(len(set(c['key'] for c in cards)),len(cards))
+            self.assertEqual(info['columns'],COLUMNS)
+            self.assertEqual(len(data.files),2*len(rows)+1)
+            for row in rows:
+                key=row['card']['key']
+                for mode in ('run','shoot'):
+                    with self.subTest(key=key,mode=mode):
+                        z=data[f'{mode}_{key}']
+                        audit=row[mode]
+                        self.assertEqual(z.shape[1],len(COLUMNS))
+                        self.assertGreater(len(z),START.get(key,0))
+                        self.assertTrue(np.isfinite(z).all())
+                        self.assertTrue(np.all(z[:,16]<=z[:,15]))
+                        self.assertEqual(audit['shot_frames']>0,mode=='shoot')
+                        self.assertEqual(np.flatnonzero(z[:,13]).tolist(),audit.get('native_collision_ticks',[]))
+                        if row['card']['level']==36:
+                            self.assertGreater(audit['sourceTicks'],0)
+                        if row['card']['level'] in (39,41):
+                            self.assertIn(audit['fingerprint'],(info['current'],info['previous_visual']))
+
+
+if __name__ == '__main__':
+    unittest.main()

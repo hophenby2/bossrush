@@ -32,6 +32,8 @@ def prepare(output):
         except OSError:
             shutil.copy2(source, target)
     for name in ('THlib', 'mod', 'Resources', 'music', 'shader', 'BadApple'):
+        if name == 'BadApple' and not (ROOT / name).exists():
+            continue
         target = output / name
         if target.is_junction():
             assert target.resolve() == (ROOT / name).resolve(), target

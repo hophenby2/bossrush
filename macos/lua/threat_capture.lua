@@ -3,11 +3,21 @@ local T={}
 function T.install()
     local ffi=require('ffi')
     ffi.cdef[[void* gzopen(const char*,const char*);int gzwrite(void*,const void*,unsigned int);int gzclose(void*);]]
-    local zlib=ffi.load('z')
-    local _,objectContext,readPointer=lstg.AndroidObjectAccess()
-    local readNative=ffi.cast('double(*)(void*,unsigned int,int)',readPointer)
-    local function nativeUID(o)return tonumber(readNative(objectContext,rawget(o,2),19))end
+    local windows=ffi.os=='Windows'
+    local zlib=ffi.load(windows and 'zlib1' or 'z')
+    local nativeUID,AndroidRegisterClass=nil,AndroidRegisterClass
+    if windows then
+        AndroidInput={}
+        AndroidRegisterClass=function(cls) assert(cls[3]==cls.frame and cls[5]==cls.colli) end
+        nativeUID=function(o)return rawget(o,2) end
+        lstg.MacWindowState=function()return {platform='Windows'} end
+    else
+        local _,objectContext,readPointer=lstg.AndroidObjectAccess()
+        local readNative=ffi.cast('double(*)(void*,unsigned int,int)',readPointer)
+        nativeUID=function(o)return tonumber(readNative(objectContext,rawget(o,2),19))end
+    end
     local G=dofile('macos/threat_capture_geometry.lua')
+    G.windows=windows
     -- 安全区专项在原生调度中实际移动自机，后续狙弹读取新的真实站位。
     -- 只保存路线和事件，避免为同一批次复制数百GB原始弹体轨迹。
     local refugePath=os.getenv('BOSSRUSH_REFUGE_LIBRARY')
@@ -33,6 +43,28 @@ function T.install()
     local wanted={};for k in (os.getenv('BOSSRUSH_CAPTURE_KEYS') or ''):gmatch('%d+') do wanted[tonumber(k)]=true end
     local plan,index,runTick={},0,0
     local current,card,oldInit,oldDel,start
+    local firing=os.getenv('BOSSRUSH_CAPTURE_SHOOT')=='1'
+    local damaged
+    if windows and refuge and firing then
+        -- 从正式受伤入口观察结果，不主动扣血。部分作品另有手写伤害，故只报告确认值。
+        local damage=Damage
+        Damage=function(o,dmg)
+            local hp=o.hp
+            local boss=current and (o==current.boss or o._bosssys)
+            local result=damage(o,dmg)
+            if current and start and hp and hp>0 and IsValid(o) and o.hp and o.hp<hp then
+                if boss then current.boss_damage=current.boss_damage+hp-o.hp
+                else
+                    if not damaged[o] then
+                        damaged[o]=true
+                        current.other_damaged=current.other_damaged+1
+                    end
+                    if o.hp<=0 then current.other_depleted=current.other_depleted+1 end
+                end
+            end
+            return result
+        end
+    end
     local file,frameFile,eventFile,ids,serial,lastFrame,lastState,lastSampleTick
     local width,capacity=20,8192
     local buffer=ffi.new((refuge and 'double' or 'float')..'[?]',width*capacity)
@@ -132,13 +164,16 @@ function T.install()
         if count==capacity then flush() end
         local k=count*width
         local id=identity(o,f)
-        -- 预测只使用已观测位置与当前速度；不读取加速度、等待结束时刻或未来变换程序。
-        local values={f,id,part,shape,x,y,a,b,rot,GetAttr(o,'group'),outputWeight or o._index or o.index or o.t10_color or 0,
-            active and 1 or 0,role,tick or -1,u0 or 0,u1 or 0,u2 or 0,u3 or 0,px or x,py or y}
-        for i=1,width do
-            local v=assert(tonumber(values[i]),'碰撞几何字段不是数值')
+        -- 只额外允许可见预警的亮起时点。直接写缓冲，避免为每个弹体分配临时表。
+        buffer[k],buffer[k+1],buffer[k+2],buffer[k+3]=f,id,part,shape
+        buffer[k+4],buffer[k+5],buffer[k+6],buffer[k+7],buffer[k+8]=x,y,a,b,rot
+        buffer[k+9],buffer[k+10]=GetAttr(o,'group'),tonumber(outputWeight or o._index or o.index or o.t10_color or 0)
+        buffer[k+11],buffer[k+12],buffer[k+13]=active and 1 or 0,role,tick or -1
+        buffer[k+14],buffer[k+15],buffer[k+16],buffer[k+17]=u0 or 0,u1 or 0,u2 or 0,u3 or 0
+        buffer[k+18],buffer[k+19]=px or x,py or y
+        for i=k,k+width-1 do
+            local v=buffer[i]
             assert(v==v and math.abs(v)<math.huge,'碰撞几何含非有限值')
-            buffer[k+i-1]=v
         end
         count=count+1;current.records=current.records+1
         if traceBeam and active and role==1 and shape==1 and o.mhj and IsValid(player) then
@@ -202,6 +237,27 @@ function T.install()
         if not (refuge and current and start) then return end
         beginCheck()
         emit(o,0,3,o.x,o.y,o.l1,o.l2,o.rot,o.colli and (o.alpha or 1)>.999,1,nil,o.l3,o.w)
+        -- 红魔乡两种预热光柱的实际判定都可能只有中点短段。
+        -- 另存玩家看到的整条线，按进入 ACTIVE 分支的下一帧才投影全长。
+        if windows and not o._native_cancelled then
+            if o.t10_wait and o.t10_state==3 and o.t10_len>0 then
+                local w=o.w0>=32 and o.w0-(o.w0+16)/3 or o.w0/2
+                emit(o,201,3,o.x,o.y,0,o.l2,o.rot,false,3,nil,0,w,o.t10_wait-o.t10_age+1,1)
+            elseif o.run and o.mode=='ray' and o.age<60 then
+                emit(o,201,3,o.x,o.y,0,o.l2,o.rot,false,3,nil,0,o.w,60-o.age,1)
+            elseif o.th06_prepare and o.th06_state==0 and o.th06_draw_length then
+                local offset=o.th06_draw_start
+                local wait=o.th06_prepare-o.th06_timer+1
+                if o.th06_flags%2==1 then wait=math.min(o.th06_prepare,o.th06_hitstart)-o.th06_timer end
+                if wait>0 then
+                    emit(o,201,3,o.th06_origin_x+cos(o.rot)*offset,o.th06_origin_y+sin(o.rot)*offset,
+                        0,o.th06_draw_length,o.rot,false,3,nil,0,o.th06_width/2,wait,1)
+                end
+            elseif o.th06_age and o.th06_start and o.th06_age<=o.th06_start then
+                emit(o,201,3,o.th06_x,o.th06_y,0,o.th06_length,o.rot,false,3,nil,0,o.th06_width/2,
+                    math.max(50,o.th06_start+1)-o.th06_age,1)
+            end
+        end
         local m=o._native_laser_managed==10 and o.t10_motion
         if m and o.t10_term==0 and not m.tp[2] then
             local command=m.tp[1]
@@ -235,7 +291,14 @@ function T.install()
             end
             if current and start and g and g.phase==1 and not o._native_cancelled then
                 beginCheck()
-                emit(o,201,3,o.x,o.y,o.l1,o.l2,o.rot,false,3,nil,o.l3,(g.width or o.w)/2,0,2)
+                local wait
+                if windows and o.pl_tStart then
+                    wait=o.pl_state==0 and o.pl_tStart-o.pl_t+2 or 1
+                    if g.flags%2==1 then wait=math.max(0,math.min(o.pl_hbStart,o.pl_tStart)-o.pl_t+1) end
+                elseif windows and o.l198_state then
+                    wait=o.l198_state==1 and 62-o.l198_t or 1
+                end
+                emit(o,201,3,o.x,o.y,o.l1,o.l2,o.rot,false,3,nil,o.l3,(g.width or o.w)/2,wait or 0,wait and 1 or 2)
                 flush()
             end
             return native(o,callback,...)
@@ -257,7 +320,9 @@ function T.install()
         local originalBent=lstg.BentLaserData
         local owners=setmetatable({},{__mode='kv'})
         local function bentFactory(...)
-            local data=originalBent(...);local check=assert(data.CollisionCheck)
+            local data=originalBent(...)
+            if windows then data=G.windowsBent(data) end
+            local check=assert(data.CollisionCheck)
             data.CollisionCheck=function(d,x,y,...)
                 local owner=owners[d]
                 if not (owner and IsValid(owner) and owner.data==d) then
@@ -318,7 +383,10 @@ function T.install()
         end end
         local p=IsValid(player) and player
         if refuge and not stateOnly then
-            -- 超时观测不实际开火，避免改变符卡生命周期。role=6明确表示已知主炮能力，
+            if firing then
+                for _ in ObjList(GROUP.PLAYER_BULLET) do current.shot_frames=current.shot_frames+1;break end
+            end
+            -- 两组使用相同的输出对位信息。role=6明确表示已知主炮能力，
             -- 不是已经发出的弹；定义直接来自当前机体实际shoot共用的发射函数。
             local profile=p and p.class.directFireProfile
             assert(profile,'安全区观测缺少当前机体的直射主炮定义')
@@ -477,17 +545,18 @@ function T.install()
     -- cheat会让MHJ等后端根本跳过激光/扫掠判定；安全区模式只截断受击处理，不开作弊开关。
     cheat=not refuge
     GetLastKey=function()return KEY.NULL end;GetMouseState=function()return false end
-    GetInput=function()LoadSaveInputState({})end
+    GetInput=function()LoadSaveInputState(firing and current and start and {shoot=true} or {})end
     PlaySound=function()end;lstg.PlaySound=PlaySound
     local osTime=os.time;os.time=function(v) return v and osTime(v) or seed end
     local function catalogue()
         hookSourceTicks()
-        for _,g in ipairs(P.stages) do if g.level==level and g.level~=31 then
-            for _,r in ipairs(P.cards(level)) do
-                local c=r.unit.sc_group[1].card;local key=level*100000+r.index
+        for _,g in ipairs(P.stages) do if (g.level==level or level==0) and (windows or g.level~=31) then
+            for _,r in ipairs(P.cards(g.level)) do
+                local c=r.unit.sc_group[1].card;local key=g.level*100000+r.index
                 if next(wanted)==nil or wanted[key] then
-                    plan[#plan+1]={key=key,level=level,index=r.index,id=c.card_id,name=r.unit.CardName or c.name,
-                        work=g.title,role=r.role,chapter=r.chapter,declared_duration=c.t3,spell=c.is_sc==true}
+                    plan[#plan+1]={key=key,level=g.level,index=r.index,id=c.card_id,name=r.unit.CardName or c.name,
+                        work=g.title,role=r.role,chapter=r.chapter,declared_duration=c.t3,spell=c.is_sc==true,
+                        aggregate=c.phase_source and c.phase_source.aggregate or nil}
                 end
             end
         end end
@@ -514,6 +583,9 @@ function T.install()
             fingerprint=fingerprint,seed=seed,observation_only=not refuge,score_ready=false,
             kinematics=2,visible_attack_warnings=1,manual_classes={}}
         current.headless=os.getenv('BOSSRUSH_MAC_HEADLESS')=='1'
+        damaged=setmetatable({},{__mode='k'})
+        current.firing=firing
+        current.shot_frames,current.boss_damage,current.other_damaged,current.other_depleted=0,0,0,0
         current.window_state=lstg.MacWindowState()
         if current.headless then
             assert(not current.window_state.visible and not current.window_state.focused and current.window_state.activation_policy==2,'后台采样窗口仍可见或取得焦点')
@@ -611,7 +683,8 @@ function T.install()
                 -- 不重设protect/死亡/无敌字段；紫的ECL与多个后端会读取这些状态。
                 player.colli=true;SetAttr(player,'colli',true)
             end
-            local ok,quit=pcall(originalFrame)
+            local ok,quit=xpcall(originalFrame,debug.traceback)
+            if windows and not ok then error(quit) end
             if not ok then if current then finish('error: '..tostring(quit)) end;return true end
             local scene=stage.current_stage
             if refuge and current and start and IsValid(player) then
@@ -640,6 +713,18 @@ function T.install()
     end
     function RenderFunc()
         if not current or ui.ResourceLoading and ui.ResourceLoading.state or RogueEncounter and RogueEncounter.preloading() then return originalRender() end
+    end
+    if windows then
+        local frame=FrameFunc
+        FrameFunc=function()
+            local ok,res=xpcall(frame,debug.traceback)
+            if not ok then
+                local f=assert(io.open('capture-error.txt','w'))
+                f:write(tostring(res));f:close()
+                return true
+            end
+            return res
+        end
     end
 end
 return T

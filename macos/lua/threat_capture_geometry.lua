@@ -4,6 +4,72 @@ local abs,sqrt,cos,sin=math.abs,math.sqrt,cos,sin
 local function on(v) return v and 1 or 0 end
 local function attr(o,k) return GetAttr(o,k) end
 local function enabled(o) return attr(o,'colli') and o.status~='del' and o.status~='kill' end
+-- Sub 的曲线对象是不可写的 userdata。镜像正式 Update 的节点队列，
+-- 碰撞、出屏与绘制仍然委托给同一原生对象。每次更新核对原生队列长度。
+function G.windowsBent(native)
+    local nodes,raw={},{}
+    local d={active={},raw=raw,envelope={native:GetEnvelope()}}
+    function raw:getNodeCount() return #nodes end
+    function raw:getNodePosition(i) return nodes[i] end
+    function raw:getNodeWidth(i) return nodes[i].width end
+    function d:Update(o,b,c,e,f)
+        local x,y,n,width,active
+        if type(o)=='number' then x,y,n,width,active=o,b,e,f,true
+        else x,y,n,width,active=o.x,o.y,b,c,(e or 0)==0 end
+        native:Update(o,b,c,e,f)
+        local last=nodes[#nodes]
+        local same=last and last.x==x and last.y==y
+        while #nodes>=n or #nodes>#native do table.remove(nodes,1);table.remove(self.active,1) end
+        if not same then
+            if #nodes==#native then table.remove(nodes,1);table.remove(self.active,1) end
+            nodes[#nodes+1]={x=x,y=y,width=width}
+            self.active[#nodes]=active
+        elseif #nodes==1 then last.width=width;self.active[1]=active end
+        assert(#nodes==#native,'曲线节点与宿主数量不符')
+    end
+    function d:SetAllWidth(w)
+        native:SetAllWidth(w)
+        for _,p in ipairs(nodes)do p.width=w end
+    end
+    function d:SetEnvelope(...)
+        native:SetEnvelope(...)
+        self.envelope={native:GetEnvelope()}
+    end
+    function d:UpdatePositionByList(list,n,w,index,reverse)
+        native:UpdatePositionByList(list,n,w,index,reverse)
+        while #nodes<#native do table.insert(nodes,1,{});table.insert(self.active,1,false) end
+        for i=1,n do
+            local at=#nodes-(index or 1)+1+(i-1)*((reverse or 0)==0 and -1 or 1)
+            nodes[at]={x=list[i].x,y=list[i].y,width=w};self.active[at]=true
+        end
+    end
+    return setmetatable(d,{__index=function(t,k)
+        local method=native[k]
+        if not method then return end
+        local call=function(_,...)return method(native,...)end
+        rawset(t,k,call)
+        return call
+    end})
+end
+local captureLevel=tonumber(os.getenv('BOSSRUSH_CAPTURE_LEVEL'))
+local function hostAxes(o,a,b)
+    -- 祈华梦的镜像特效直接把负的 hscale 乘进 a。Sub 对宿主碰撞半轴取绝对值。
+    -- 其他作品的手写判定仍按各自的规则处理非正半轴。
+    if G.windows and o.theis_port_object then return math.abs(a),math.abs(b) end
+    return a,b
+end
+local function hostShape(o,group,rect,a,b,rot)
+    if rect==true or rect==1 then
+        -- 原作碰撞桥按轴对齐框准备普通弹。其余移植用 Sub 实际回调核对过，
+        -- 箭弹长边随对象旋转，不能按弹组把它们统一清零。
+        if G.windows and captureLevel and captureLevel<=33 and
+            (group==GROUP.ENEMY_BULLET or group==GROUP.INDES) then rot=0 end
+        return 2,rot
+    end
+    -- Sub 的 rect=false 同时表示圆和椭圆，必须根据两条半轴区分。
+    if rect==2 or rect=='ellipse' or G.windows and a~=b then return 1,rot end
+    return 0,rot
+end
 -- 受弹框与体术框分别采集；这里不修改对象、不创建自机弹或改变Boss血量。
 function G.outputTarget(o,emit)
     if o.status=='del' or o.status=='kill' or o.IsBoss and not o.is_combat then return end
@@ -88,6 +154,13 @@ local function masks(o,emit,tick)
     end end
 end
 function G.object(o,emit,issue,sourceTick,contactPrepared,volumeContext)
+    -- EIS 的 fade_out_init 先关闭碰撞，下一帧才转入 GHOST。原脚本的零时长变速
+    -- 可使此时的消弹特效坐标非有限。它已退出判定，不把特效送入弹道外推。
+    -- 活动弹或预警的非有限坐标仍由采集器报错。
+    if G.windows and captureLevel==41 and o.fade_out==true and not attr(o,'colli') and not o.IsLaser then
+        local x,y=attr(o,'x'),attr(o,'y')
+        if x~=x or y~=y or abs(x)==math.huge or abs(y)==math.huge then return end
+    end
     -- ObjList包含等待AfterFrame释放的实例；其原作状态可能已归还对象池，已不参与判定。
     if o.status=='del' or o.status=='kill' then
         -- 正式引擎碰撞仍会检查标记删除、尚未AfterFrame释放的普通弹。
@@ -95,8 +168,9 @@ function G.object(o,emit,issue,sourceTick,contactPrepared,volumeContext)
         local group=attr(o,'group')
         if contactPrepared and group~=GROUP.ENEMY and group~=GROUP.NONTJT and not o.IsLaser then
             local rect=attr(o,'rect')
-            emit(o,0,(rect==true or rect==1) and 2 or (rect==2 or rect=='ellipse') and 1 or 0,
-                attr(o,'x'),attr(o,'y'),attr(o,'a'),attr(o,'b'),attr(o,'rot'),attr(o,'colli'),0,sourceTick)
+            local a,b=hostAxes(o,attr(o,'a'),attr(o,'b'))
+            local shape,rot=hostShape(o,group,rect,a,b,attr(o,'rot'))
+            emit(o,0,shape,attr(o,'x'),attr(o,'y'),a,b,rot,attr(o,'colli'),0,sourceTick)
         end
         return
     end
@@ -125,6 +199,13 @@ function G.object(o,emit,issue,sourceTick,contactPrepared,volumeContext)
         local a=F.direction(s);local co,si=cos(a),sin(a)
         local ax,ay=(s.x-4.5-.16*co)*48,(s.y+4.8-.16*si)*48
         local length=(s.lineLength*4-.32)*48
+        if G.windows and s.collision and not s.lineActive and s.lineDelay>=0 and s.lineWidthRate>0 and length>0 then
+            -- 原作每个宿主帧推进两次，按原来的累加顺序处理半宽门限。
+            local w,n=s.lineWidth,0
+            repeat w=w+s.lineWidthRate;n=n+1 until w*2>=s.width or n>120
+            emit(o,201,4,ax,ay,ax-length*co,ay-length*si,0,false,3,sourceTick or s.c.time,
+                s.lineRadius*48,0,math.ceil((s.lineDelay+n)/2),3)
+        end
         emit(o,0,4,ax,ay,ax-length*co,ay-length*si,0,s.collision and s.lineActive,1,sourceTick or s.c.time,s.lineRadius*48)
         return
     end
@@ -222,15 +303,17 @@ function G.object(o,emit,issue,sourceTick,contactPrepared,volumeContext)
     end
     local a,b=attr(o,'a'),attr(o,'b')
     if type(a)~='number' or type(b)~='number' then issue(o,'引擎未提供判定尺寸');return end
+    a,b=hostAxes(o,a,b)
     local x,y,rot=attr(o,'x'),attr(o,'y'),attr(o,'rot')
     local rect=attr(o,'rect')
-    local shape=(rect==true or rect==1) and 2 or (rect==2 or rect=='ellipse') and 1 or 0
+    local shape
+    shape,rot=hostShape(o,group,rect,a,b,rot)
     local active=enabled(o)
     -- 使魔落位后的光柱预告属于已见信息，不能等激光对象出生才让规划器看见。
     -- 使用现有Sub65状态：120帧结束位移、180帧发光；不修改攻击或消费随机数。
     if o.f_lf0 and o.f_color and o.f_t and not o.f_move and o.f_t<=180 then
         emit(o,15,3,x,y,0,2400,-math.deg(o.f_lf0),false,3,sourceTick,
-            0,8,math.max(0,180-o.f_t),1)
+            0,8,math.max(0,(G.windows and 181 or 180)-o.f_t),1)
     end
     if o.th07_doll or o.th07_contact_box then
         -- 人偶可受弹与体术开关独立，不可受弹不等于没有体术。
@@ -287,6 +370,11 @@ function G.object(o,emit,issue,sourceTick,contactPrepared,volumeContext)
     elseif role==0 and o.tb and type(attr(o,'vx'))=='number' and type(attr(o,'vy'))=='number' then
         -- TH10写回引擎的速度包含本帧出生半速、DECEL及已执行的变换。
         vx,vy,known=attr(o,'vx'),attr(o,'vy'),1
+    end
+    if G.windows and role==0 and not active and o.run and o.region and o.region>=0 and o.age and o.age<9
+        and not o.hide and a>0 and b>0 then
+        -- 夏夜祭普通弹的出生显形期。只在已有弹体和碰撞尺寸时登记。
+        emit(o,201,shape,x,y,a,b,rot,false,3,sourceTick,0,0,9-o.age,3)
     end
     emit(o,0,shape,x,y,a,b,rot,active,role,sourceTick or (mhj and (mhj.controller and mhj.controller.time or mhj.age)) or (s and s.c.time),
         vx,vy,known,manualContact)

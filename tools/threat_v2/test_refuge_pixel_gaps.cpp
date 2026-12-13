@@ -56,6 +56,24 @@ void checkForecast() {
     v[12] = 2;
     Safety inactiveBody({0, 0}, motion, 33, 1, 12, lasers);
     assert(inactiveBody.free[0][32] & center);
+    // 已知在观测后第14帧激活，输入延迟12帧。物体和光柱均不能提早封路。
+    for (int type : {2, 3, 4}) {
+        v[3] = type;
+        v[4] = type == 2 ? 0 : -10;
+        v[6] = type == 2 ? 2 : type == 3 ? 0 : 10;
+        v[7] = type == 2 ? 2 : type == 3 ? 20 : 0;
+        v[12] = 3;
+        v[14] = type == 4 ? 2 : 0;
+        v[15] = 4;
+        v[16] = 14;
+        v[17] = type == 3 ? 1 : 3;
+        Safety warning({0, 0}, motion, 33, 1, 12, lasers);
+        assert(warning.free[0][32] & center);
+        assert(!(warning.free[1][32] & center));
+        Frame actual;
+        actual.add(bullet.row, 33);
+        assert(actual.shapes.empty());
+    }
 }
 
 void checkClearance() {
@@ -668,7 +686,52 @@ void checkPropagation() {
     }
 }
 
+// 逐格重算九个采样点，覆盖小数原点、退化线段、平行边和跨字掩码。
+template <class Grid> void checkConvexProjection() {
+    using namespace refuge;
+    using B = typename Grid::Bits;
+    std::mt19937 rng(4100109);
+    auto draw = [&](int n) { return int(rng() % (2*n+1))-n; };
+    for (int type : {4,9}) for (int t=0; t<180; ++t) {
+        Row r{};
+        auto &v=r.v;
+        v[3]=type;
+        v[4]=draw(125); v[5]=draw(120);
+        v[6]=draw(220); v[7]=draw(150);
+        if (type==4 && t%10==0) { v[6]=v[4]; v[7]=v[5]; }
+        v[8]=t%4 ? draw(1800)*.1 : (t/4%4)*90;
+        v[14]=type==4 ? draw(60)*.5 : 250+draw(240);
+        v[15]=100+draw(100);
+        v[16]=t%3 ? .9 : 1.;
+        v[17]=t%2 ? 2./3 : 1.;
+        Shape s(r);
+        Point origin{-Grid::side*Grid::pitch*.5+draw(3)*.25,-Grid::height*Grid::pitch*.5+draw(3)*.25};
+        double ex=2.+draw(4)*.5, ey=3.+draw(6)*.5;
+        typename Grid::Rows rows;
+        rows.fill(Grid::range(0,Grid::side-1));
+        Grid::projectConvex(rows,s,origin,ex,ey,0,Grid::side-1,0,Grid::height-1);
+        for (int y=0; y<Grid::height; ++y) for (int x=0; x<Grid::side; ++x) {
+            bool hit=false;
+            for (int u=-1; u<=1; ++u) for (int j=-1; j<=1; ++j)
+                hit |= s.hit(origin.x+x*Grid::pitch+ex*u,origin.y+y*Grid::pitch+ey*j);
+            assert(bool(rows[y] & (B(1)<<x)) == !hit);
+        }
+    }
+}
 int main() {
+#if defined(_WIN32) && defined(REFUGE_METRICS)
+    refuge::Frame real;
+    refuge::Row circle{};
+    circle.v[4]=4.5; circle.v[5]=-176;
+    circle.v[6]=circle.v[7]=2; circle.v[11]=1;
+    real.add(circle,37);
+    assert(real.observedHit({6.5,-176})==0);
+    assert(real.observedHit({4.5,-174})==0);
+    assert(real.observedHit({6.500001,-176})<0);
+    assert(real.observedHit({4.5,-173.999999})<0);
+#endif
+    checkConvexProjection<refuge::LocalSafety>();
+    checkConvexProjection<refuge::FieldSafety>();
     checkForecast();
     checkClearance();
     checkReplayStyle();

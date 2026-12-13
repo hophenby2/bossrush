@@ -95,6 +95,55 @@ struct SafetyGrid {
         right = std::min(side - 1, right);
         return left > right ? 0 : (~Bits(0) << left) & (~Bits(0) >> (sizeof(Bits) * 8 - 1 - right));
     }
+    // 雪莲华线段与幕华祭实体的外接框有时覆盖全屏。两种截面均为凸集，
+    // 每条水平扫描线至多命中一个连续区间。先解外框，再用原判定收紧两端。
+    static void projectConvex(Rows &rows, const Shape &s, Point origin, double ex, double ey,
+                              int left, int right, int lo, int hi) {
+        const double *r=s.row.v;
+        const double dx=r[6]-r[4], dy=r[7]-r[5];
+        const double radius=std::abs(r[14]), extent=std::hypot(dx,dy)*radius;
+        const double cx=r[6]+std::floor(r[14]/2), cy=r[7]+std::floor(r[15]/2);
+        const double ix=std::trunc((r[6]-cx)*r[16]+cx), iy=std::trunc((r[7]-cy)*r[16]+cy);
+        const double w=std::trunc(r[14]*r[16]), h=std::trunc(r[15]*r[16]);
+        if (left>right || (s.type==9 && (w<=0 || h<=0 || r[17]<=0))) return;
+        // 先裁掉整个实体都够不到的行。只使用外包络，不改变右、下开区间。
+        if (s.type==9) {
+            double mid=r[5]-((ix+w*.5)*s.si+(iy+h*.5)*s.co)*r[17];
+            double d=(w*std::abs(s.si)+h*std::abs(s.co))*.5*r[17]+ey+1e-6;
+            lo=std::max(lo,int(std::ceil((mid-d-origin.y)/pitch)));
+            hi=std::min(hi,int(std::floor((mid+d-origin.y)/pitch)));
+        }
+        for (int y=lo; y<=hi; ++y) {
+            if (!rows[y]) continue;
+            for (int v=-1; v<=1; ++v) {
+                double py=origin.y+pitch*y+v*ey;
+                if (py<s.y0 || py>s.y1) continue;
+                double a=s.x0, b=s.x1, off=py-r[5];
+                auto clip=[&](double u,double c,double low,double high) {
+                    // 这里是保守剔除；接近平行的边交给 hit 的原始浮点比较。
+                    if (std::abs(u)<1e-10) return;
+                    double x=r[4]+(low-c)/u, z=r[4]+(high-c)/u;
+                    a=std::max(a,std::min(x,z)-1e-6);
+                    b=std::min(b,std::max(x,z)+1e-6);
+                };
+                if (s.type==9) {
+                    clip(s.co,-off*s.si,ix*r[17],(ix+w)*r[17]);
+                    clip(-s.si,-off*s.co,iy*r[17],(iy+h)*r[17]);
+                } else {
+                    clip(dy,-off*dx,-extent,extent);
+                }
+                if (a>b) continue;
+                for (int u=-1; u<=1; ++u) {
+                    int begin=std::max(left,int(std::ceil((a-origin.x-u*ex)/pitch-1e-7)));
+                    int end=std::min(right,int(std::floor((b-origin.x-u*ex)/pitch+1e-7)));
+                    if (!(rows[y] & range(begin,end))) continue;
+                    while (begin<=end && !s.hit(origin.x+pitch*begin+ex*u,py)) ++begin;
+                    while (begin<=end && !s.hit(origin.x+pitch*end+ex*u,py)) --end;
+                    rows[y] &= ~range(begin,end);
+                }
+            }
+        }
+    }
     template <class Lasers>
     SafetyGrid(Point p, const std::unordered_map<int64_t, Moving> &motion, int level, double margin, int delay,
                 const Lasers &lasers)
@@ -120,13 +169,14 @@ struct SafetyGrid {
             auto hint = lasers.find(int(r[1]));
             bool phase = r[3] == 3 && hint != lasers.end();
             bool warning = r[3] == 3 && r[12] == 3 && (r[17] == 1 || r[17] == 2);
+            bool timedObject = r[12] == 3 && r[17] == 3;
             bool forecast = r[11] == 1;
 #ifdef REFUGE_ROOM
             // 已观测到运动信息的普通弹可能在下一次可控输入前生效。
             // 只凭当前观测做保守投影，不推断何时激活，也不改变实际碰撞开关。
             forecast |= r[12] == 0 && r[3] <= 2 && r[16] == 1;
 #endif
-            if (!phase && !warning && (!forecast || r[12] >= 3))
+            if (r[3] == 10 || r[3] == 15 || (!phase && !warning && !timedObject && (!forecast || r[12] >= 3)))
                 continue;
             if (level == 29 && r[12] == 2 && r[9] == 6)
                 continue;
@@ -150,6 +200,8 @@ struct SafetyGrid {
 #endif
             for (int j = 0; j < horizon; ++j) {
                 int t = delay + skip + (j + 1) * spacing;
+                if (timedObject && t < r[16])
+                    continue;
                 double cx = r[4] + t * m.vx - origin.x, cy = r[5] + t * m.vy - origin.y;
                 auto project = [&](Rows &rows, double ex, double ey, double pad) {
                     if (type <= 2 || type == 5) {
@@ -222,6 +274,10 @@ struct SafetyGrid {
                             if (a <= b)
                                 rows[y] &= ~range(int(std::ceil(a)), int(std::floor(b)));
                         }
+                        return;
+                    }
+                    if (type==4 || type==9) {
+                        projectConvex(rows,s,origin,ex,ey,left,right,lo,hi);
                         return;
                     }
                     for (int y = lo; y <= hi; ++y)

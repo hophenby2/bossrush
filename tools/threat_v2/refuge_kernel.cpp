@@ -334,6 +334,22 @@ struct Frame {
    if(knownShapeHit(s,p,maximumId,warnings,previous))return i;
   }return -1;
  }
+ // Windows Sub 点对圆的快速包围盒允许相切，随后用单精度圆心距离检查。
+ // 这里只核对当前宿主的实际接触，不改变其他平台或规划时的余量。
+ int observedHit(Point p)const{
+#if defined(_WIN32) && defined(REFUGE_METRICS)
+  for(int i:cells[celly(p.y)*NX+cellx(p.x)]){
+   const auto&s=shapes[i];const auto*r=s.row.v;
+   if(s.type!=0){if(shapeHit(s,p))return i;continue;}
+   if(r[6]<=0||p.x<r[4]-r[6]||p.x>r[4]+r[6]||p.y<r[5]-r[6]||p.y>r[5]+r[6])continue;
+   float dx=float(p.x)-float(r[4]),dy=float(p.y)-float(r[5]),a=float(r[6]);
+   if(dx*dx+dy*dy<=a*a)return i;
+  }
+  return -1;
+#else
+  return hit(p);
+#endif
+ }
  // 规划用的站位误差验收，与真实自机碰撞分开。中心和八个固定偏移均需安全。
  int guardedHit(Point p,double margin,int maximumId=std::numeric_limits<int>::max(),const std::vector<Row>* warnings=nullptr,bool physicalOnly=false,const Point* previous=nullptr)const{
   int h=hit(p,maximumId,warnings,physicalOnly,previous);if(h>=0||margin<=0)return h;
@@ -1064,7 +1080,13 @@ struct ControlRooms {
 #ifdef REFUGE_SCORED
 #include "refuge_local.hpp"
 #endif
+#ifdef REFUGE_METRICS
+#include "refuge_measure.hpp"
+#endif
 struct Driver {
+#ifdef REFUGE_METRICS
+ Difficulty measurements;
+#endif
 #ifdef REFUGE_SCORED
  LocalPlanner localPlanner;
 #endif
@@ -1571,6 +1593,10 @@ struct Driver {
 #endif
   // 用实测点集识别完整扩张弹环；只用于安全区的环内外身份，不补进真实碰撞。
   std::unordered_map<int64_t,Moving> motion;
+#ifdef REFUGE_METRICS
+  // 逐帧判定、历史仍全量更新。外推只在取视野样本或计划更新时需要。
+  if(tick%3==0 || tick%LocalPlanner::refresh==0)
+#endif
   for(const auto &r:observed){
    int64_t key=int64_t(r.v[1])*65536+int64_t(r.v[2]);auto old=history.find(key);
    auto m=observedMotion(r,old==history.end()?nullptr:&old->second.row,old==history.end()?0:tick-old->second.tick);
@@ -1781,9 +1807,9 @@ struct Driver {
   int h=-1;Row hitRow{},hitContext{};Point hitPoint=p;bool hasContext=false;
   auto keepHit=[&](const Frame&f,int index,Point where){hitRow=f.shapes[index].row;hitPoint=where;
    auto context=f.volumeContexts.find(int(hitRow.v[1]));if(context!=f.volumeContexts.end()){hitContext=context->second;hasContext=true;}};
-  if(!shifted){h=actual.hit(p);if(h>=0)keepHit(actual,h,p);}
+  if(!shifted){h=actual.observedHit(p);if(h>=0)keepHit(actual,h,p);}
   else for(const auto&phase:phases){if(!phase.vulnerable)continue;Frame test;for(size_t i=phase.begin;i<phase.end;++i)test.add(observed[i],level);
-   h=test.hit(phase.p);if(h>=0){keepHit(test,h,phase.p);break;}}
+   h=test.observedHit(phase.p);if(h>=0){keepHit(test,h,phase.p);break;}}
   if(h>=0){++collisions;hitFrames.push_back(tick);hitIds.push_back({tick,int(hitRow.v[1])});
    std::array<double,24> detail;detail[0]=tick;detail[1]=hitPoint.x;detail[2]=hitPoint.y;detail[3]=h;
    std::copy(hitRow.v,hitRow.v+20,detail.begin()+4);hitGeometry.push_back(detail);}
@@ -2292,9 +2318,18 @@ struct Driver {
   int input=playerMotion.keys(p,next);if(input<0)++illegalMotionFrames;
   if(queueKind!=2)boundaryRemainder={0,0};
   commands.push_back({tick,queueKind,queueEvent,p,next,input,playerMotion.rate});
+#ifdef REFUGE_METRICS
+  measurements.inventory(observed);
+#endif
   if(queueEvent>=0&&tick>=events[queueEvent].depart&&length(p,next)>.01)events[queueEvent].executed=true;
   output[0]=next.x;output[1]=next.y;observed.clear();phases.clear();laserHints.clear();phaseLasers.clear();interruptedPlan.clear();++tick;
-  recent.emplace_back(tick-1,std::move(actual));while(recent.size()>120)recent.pop_front();
+  recent.emplace_back(tick-1,std::move(actual));
+#ifdef REFUGE_METRICS
+  measurements.record(tick-1,p,h>=0,motion,recent,commands);
+  while(recent.size()>22)recent.pop_front();
+#else
+  while(recent.size()>120)recent.pop_front();
+#endif
  }
 };
 Driver driver;
@@ -2345,6 +2380,9 @@ void refuge_motion_sample(int level,double rate,double x,double y,unsigned input
 }
 void refuge_finish(const char* prefix){
  using namespace refuge;auto&d=driver;
+#ifdef REFUGE_METRICS
+ d.measurements.finish(prefix,d.recent,d.commands);
+#endif
  if(d.regionView){gzclose(d.regionView);d.regionView=nullptr;}
  if(d.observedView){gzclose(d.observedView);d.observedView=nullptr;}
  std::ofstream refinements(std::string(prefix)+".region_choices.tsv");

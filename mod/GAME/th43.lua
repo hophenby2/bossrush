@@ -82,6 +82,8 @@ function Card.createFullCardBoss(editor,res,diff,paths,hidden)
         if practice then o.y=144;R.practiceBoss=o end
         o._a,o._r,o._g,o._b=255,255,255,255
         o.aura_alpha_d,o.aura_alpha=1,255
+        -- 光背在 bossInitial 内就读取原作环境的 _boss，不能等到卡片 before 才绑定。
+        E._boss=o
         if res.bossInitial then res.bossInitial(o) end
         (NativeActorCollision or dofile('THlib/native_actor_collision.lua')).preserve(o)
         o.scOpenEffect=o.scOpenEffect or E.boss.defaultScOpenEffect

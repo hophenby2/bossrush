@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>避弹难度 · 射击对照</title>
+<style>
+*{box-sizing:border-box}body{background:#0a101a;color:#e7edf7;font:14px/1.6 "Microsoft YaHei",system-ui;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:1510px;margin:auto;padding:28px 3vw}h1,h2,p{margin:0 0 10px}h1{font-size:30px;letter-spacing:.02em}h2{font-size:19px}
+small,.sub,summary,dt,th{color:#9cacbf}strong,.cool{color:#7ce7d2}.warm{color:#ffbf73}
+header,nav,.line{display:flex;flex-wrap:wrap;align-items:center;gap:10px}header,.line{justify-content:space-between}header{margin-bottom:12px}
+nav{margin:15px 0}input,select,button{color:#e7edf7;font:inherit;border-radius:7px;background:#192534;border:1px solid #34445c;padding:8px 12px}
+select,button,summary,tbody tr{cursor:pointer}button[aria-pressed=true]{color:#0d2726;background:#7ce7d2;border-color:#7ce7d2}
+.layout{display:grid;grid-template-columns:minmax(620px,1fr) minmax(320px,390px);gap:14px;align-items:start}
+.list,aside,details{background:#101a28;border:1px solid #253347;border-radius:10px;overflow:hidden}
+.list{max-height:74vh;overflow:auto;scrollbar-color:#354960 transparent}table{border-collapse:collapse;font-size:13px;width:100%;white-space:nowrap}
+th,td{text-align:right;padding:10px 8px;border-bottom:1px solid #213043}th{position:sticky;top:0;background:#172336;font-weight:500;z-index:1}
+td:first-child,th:first-child{text-align:left;padding-left:15px}td:last-child,th:last-child{padding-right:15px}tbody tr:hover,.picked{background:#20364a}
+td:first-child{white-space:normal;max-width:295px;min-width:168px;line-height:1.45}small{font-size:12px;display:block}
+td b{display:block;position:relative;font-weight:600;line-height:1.3}
+td i{display:block;margin:5px 0 0 auto;height:3px;border-radius:3px;background:currentColor;opacity:.7}
+aside{padding:17px}aside table tr{cursor:default}aside th{position:static}aside td,aside th{padding:5px 7px}aside p{margin-top:10px}details{margin:14px 0 0;padding:12px 16px}details p{margin:7px 0;max-width:1000px}summary{color:#b5ccdf}
+#note{padding:4px 0 12px;color:#a2b3c8;font-size:13px}#rank{margin-left:auto}#count{font-size:23px}#filters{margin-bottom:8px}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}.list{max-height:53vh}main{padding:16px}input{max-width:185px}#rank{margin-left:0}}
+</style>
+<main>
+<header><div><small>WINDOWS　/　原生练习　·　同种子双组</small><h1>避弹难度与射击对照</h1></div>
+<div><strong id="count"></strong><div class="sub" id="total"></div></div></header>
+<nav id="filters">
+<select id="work" aria-label="作品"><option value="">全部作品</option></select>
+<select id="type" aria-label="类型"><option value="">符卡与非符</option><option value="1">符卡</option><option value="0">非符</option></select>
+<input id="query" placeholder="卡名、练习键或编号" aria-label="搜索">
+<select id="flag" aria-label="筛选"><option value="">全部记录</option><option value="damaged">其他敌机受伤</option><option value="depleted">其他敌机血量归零</option><option value="timed">有定时预警</option><option value="unknown">含未知时点预警</option><option value="diff">判定有差异</option><option value="hits">有接触</option><option value="clean">两组均无接触</option><option value="incomplete">有未完成规划</option></select>
+<button id="reset">重置</button>
+</nav>
+<nav><button id="full" aria-pressed="true">各自全程</button><button id="common" aria-pressed="false">共同时间段</button>
+<select id="axis" aria-label="维度"><option value="2">综合</option><option value="0">机控</option><option value="1">视野</option></select>
+<select id="rank" aria-label="排序"><option value="a">不开枪从难到易</option><option value="b">开枪从难到易</option><option value="decrease">开枪后下降最多</option><option value="increase">开枪后上升最多</option><option value="key">按练习键排列</option></select></nav>
+<div id="note"></div>
+<div class="layout"><div class="list" id="list"><table>
+<thead><tr><th>攻击阶段</th><th class="cool">不开枪</th><th class="warm">开枪</th><th>差值</th><th>峰值 · 关 / 开</th><th>整场接触帧 · 关 / 开</th></tr></thead>
+<tbody id="rows"></tbody></table></div><aside id="detail"></aside></div>
+<details><summary>怎么看分数与两组差异</summary>
+<p>每张卡用同一基础种子分别实跑，开枪组从开卡起持续射击。玩家走位会改变狙弹，击破也会改变敌机和弹场，所以两组差值包含所有这些影响。共同时间段截止到较早结束的一组。</p>
+<p>机控反映切键、短按、急停以及提前或延后 1、2 帧的风险。视野反映来弹方向分歧、远处进入自机附近的危险区域，以及旧观测外推 12、24 帧后的漏判。只对可见且有明确时点的预警应用倒计时。统计中的预警帧按在场帧计，不能当作不同预警的数量。</p>
+<p>两秒滑窗内先合成机控与视野再计算综合。三项都取全段平均的 60% 与最高窗口的 40%。不足两秒时只用全段一个窗口。无双风神与风神之神德从此前多种子测得的平台期开始计分。若提前结束，未进入平台的组显示空值。所有接触计数均为整场。</p>
+<p>采用在线走位且在接触后继续观测，记录原生受击回调与几何接触的并集。手写判定等可能造成两者差异。受伤统计只含通用 Damage 入口确认的掉血，其他敌机含可打掉的使魔和其他非 Boss 目标。空值与零分含义不同。单种子结果用来横向比较，不能推算玩家通关概率。</p>
+</details>
+</main>
+<script id="data" type="application/json">__RESULTS__</script>
+<script>
+const $=id=>document.getElementById(id),D=JSON.parse($('data').textContent),R=D.rows
+const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const dec=(x,n=1)=>x==null?'—':x.toFixed(n), num=x=>x.toLocaleString('zh-CN')
+let scope='full',selected=Number(location.hash.slice(1)),filtered=[]
+for(const w of new Set(R.map(r=>r.work)))$('work').add(new Option(w,w))
+$('total').textContent='共 '+num(R.length)+' / '+num(D.expected)+' 张　种子基数 '+D.seed
+const index=()=>Number($('axis').value)
+function score(x,field='score'){return x[scope]?.[field][index()]}
+function diff(r){let x=score(r.a),y=score(r.b);return x==null||y==null?null:y-x}
+function metric(r){
+ let v=$('rank').value
+ if(v==='key')return -r.key
+ let d=diff(r)
+ if(v==='decrease'||v==='increase')return d==null?-Infinity:d*(v==='decrease'?-1:1)
+ return score(r[v])??-Infinity
+}
+function item(x,style){return '<td class="'+style+'"><b>'+dec(x)+'</b><i style="width:'+(x??0)+'%"></i></td>'}
+function label(r){return safe(r.work)+' · '+(r.spell?'符卡':'非符')+' · '+r.key}
+function render(){
+ const term=$('query').value.toLowerCase().trim(),f=$('flag').value
+ filtered=R.filter(r=>(!$('work').value||r.work===$('work').value)&&(!$('type').value||Number(r.spell)===+$('type').value)
+ &&(!term||[r.key,r.name,r.id].join(' ').toLowerCase().includes(term))
+ &&(!f||(f==='clean'?!r.a.hits&&!r.b.hits:r.a[f]||r.b[f]))).sort((x,y)=>metric(y)-metric(x)||x.key-y.key)
+ $('count').textContent=num(filtered.length)+' 张'
+ $('note').textContent='差值为开枪减去不开枪。当前筛选中有 '+filtered.filter(r=>r.b.damaged).length+' 张确认其他敌机受伤，'+filtered.filter(r=>r.a.diff||r.b.diff).length+' 张存在原生回调与几何差异。点击行查看明细。'
+ if(!filtered.some(r=>r.key===selected))selected=filtered[0]?.key
+ $('rows').innerHTML=filtered.map(r=>{
+ let d=diff(r)
+ return '<tr data-key="'+r.key+'" tabindex="0"><td>'+safe(r.name)+'<small>'+label(r)+'</small></td>'+item(score(r.a),'cool')+item(score(r.b),'warm')+
+ '<td>'+(d>0?'+':'')+dec(d)+'</td><td>'+dec(score(r.a,'peak'))+' / '+dec(score(r.b,'peak'))+'</td><td>'+r.a.hits+' / '+r.b.hits+((r.a.diff||r.b.diff)?' *':'')+'</td></tr>'}).join('')
+ $('list').scrollTop=0
+ show(selected)
+}
+function show(key){
+ selected=key
+ document.querySelector('.picked')?.classList.remove('picked')
+ document.querySelector('tr[data-key="'+key+'"]')?.classList.add('picked')
+ const r=filtered.find(r=>r.key===key)
+ if(!r){$('detail').textContent='没有匹配的记录';return}
+ function line(title,fn){return '<tr><td>'+title+'</td><td>'+fn(r.a)+'</td><td>'+fn(r.b)+'</td></tr>'}
+ let table='<table><thead><tr><th>指标</th><th class="cool">不开枪</th><th class="warm">开枪</th></tr></thead><tbody>'
+ ;['机控','视野','综合'].forEach((name,i)=>table+=line(name,x=>'<b>'+dec(x[scope]?.score[i])+'</b>'))
+ let which=['机控','视野','综合'][index()]
+ table+=line(which+'平均',x=>dec(score(x,'avg')))+line(which+'峰值',x=>dec(score(x,'peak')))+line('峰值窗口首帧',x=>x[scope]?'F'+x[scope].pos[index()]:'—')
+ for(const [k,name] of [['rate','每秒切键'],['short','每秒短按'],['brake','每秒急停'],['precision','时机敏感 %'],['scatter','来弹方向分歧'],['miss12','12 帧漏判 %'],['miss24','24 帧漏判 %']])table+=line(name,x=>dec(x[scope]?.[k],2))
+ table+='<tr><th colspan="3">整场记录 · 不随计分时段截断</th></tr>'
+ table+=line('首次接触',x=>x.first==null?'无':'F'+x.first)
+ table+=line('屏内普通弹在场帧',x=>num(x.active))
+ table+=line('Boss 确认掉血',x=>x.boss?num(x.boss):'未记录')
+ for(const [k,name] of [['n','整场帧数'],['shot','自机弹在场帧'],['damaged','其他敌机受伤数'],['depleted','其他敌机血量归零'],['timed','有定时预警帧'],['unknown','含未知时点帧'],['native','原生回调帧'],['geo','几何接触帧'],['diff','判定差异帧 *'],['incomplete','未完成规划次数']])table+=line(name,x=>num(x[k]))
+ const note=r.common-r.start<120?'<p class="warm">共同时段不足两秒，短段内平均值和峰值相同。零分表示这段没有测到操作或观察负担。</p>':''
+ $('detail').innerHTML='<small>'+label(r)+'</small><h2>'+safe(r.name)+'</h2><p class="sub">计分自 F'+r.start+(scope==='common'?' 至 F'+(r.common-1):' 至各自结束')+'</p>'+note+table+'</tbody></table>'
+}
+function selectRow(e){let tr=e.target.closest('tr');if(tr){show(+tr.dataset.key);location.hash=selected}}
+$('rows').onclick=selectRow
+$('rows').onkeydown=e=>{if(e.key==='Enter')selectRow(e)}
+for(let id of ['axis','rank','work','type','flag','query'])$(id).oninput=render
+for(let id of ['full','common'])$(id).onclick=()=>{scope=id;for(let q of ['full','common'])$(q).setAttribute('aria-pressed',String(q===scope));render()}
+$('reset').onclick=()=>{for(let el of document.querySelectorAll('select'))el.selectedIndex=0;$('query').value='';$('full').click()}
+render()
+</script></html>

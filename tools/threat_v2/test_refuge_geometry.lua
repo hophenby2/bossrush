@@ -186,3 +186,33 @@ do
  end end end end end end end
 end
 print('PASS 安全区内核与正式判定逐点对照 '..n..' 点')
+
+-- 独立环境模拟 Sub 的属性接口，避免污染原作几何夹具。
+local function sample(level,o)
+ local env=setmetatable({
+    GROUP={ENEMY_BULLET=1,INDES=5,ENEMY=2,NONTJT=6,LASER=9},
+    GetAttr=rawget,os={getenv=function(k) if k=='BOSSRUSH_CAPTURE_LEVEL' then return tostring(level) end end}
+ },{__index=_G})
+ local G=setfenv(assert(loadfile('macos/lua/threat_capture_geometry.lua')),env)()
+ G.windows=true
+ local data={}
+ G.object(o,function(_,part,shape,x,y,a,b,rot,active,role,tick,u0,u1,u2,u3)
+    data[#data+1]={shape=shape,x=x,y=y,a=a,b=b,rot=rot,active=active,role=role,wait=u2,kind=u3}
+ end,function(_,msg)error(msg)end,nil,true)
+ return data
+end
+local o={x=-224,y=0,a=-120,b=120,group=1,rot=88,colli=true,status='normal',theis_port_object=true}
+local z=sample(39,o)[1]
+assert(z.shape==0 and z.a==120 and z.b==120 and z.active)
+o.a,o.b,o.rect,o.theis_port_object=3,5,true,nil
+assert(sample(41,o)[1].rot==88 and sample(33,o)[1].rot==0)
+o.rect=false
+assert(sample(41,o)[1].shape==1)
+o.colli,o.fade_out,o.x=false,true,0/0
+assert(#sample(41,o)==0)
+o.colli=true
+assert(#sample(41,o)==1,'活动对象必须送入有限性检查')
+o.colli,o.fade_out,o.x,o.run,o.age,o.region=false,nil,0,{},5,1
+local w=sample(38,o)
+assert(#w==2 and w[1].role==3 and w[1].kind==3 and w[1].wait==4 and not w[2].active)
+print('PASS Windows 镜像半轴、旋转框、椭圆、消弹退出及显形倒计时')

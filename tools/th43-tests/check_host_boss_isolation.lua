@@ -28,3 +28,28 @@ local M=R.env.EISlib.Bullet.Laser
 local beam=R.env.New(M.lead_laser,1,1,0,0,10,-90,300,20,30,1,true,false,100)
 assert(beam.IsLaser and beam.group==GROUP.GHOST and type(beam.len)=='table','派生GHOST激光没有被标记')
 print('PASS 栖霞园宿主Boss隔离、实际Boss交接、道中重置及派生GHOST激光标记')
+
+-- 六面光背在第一张卡的 before 以前创建。模拟附属对象和原脚本一样读取私有 _boss。
+local class=assert(_editor_boss.bdb_s6boss_4a41)
+local res
+for i=1,100 do
+    local name,v=debug.getupvalue(class.init,i)
+    if name=='res' then res=v;break end
+end
+assert(res)
+R.playMusic=function() end
+ext.sc_pr=false
+local host=_boss
+res.bossLoadRes,res.scbg=nil,nil
+res.bossInitial=function(owner)
+    owner.backlight={boss=R.env._boss}
+end
+for i=1,2 do
+    local owner=New(object)
+    owner.class=class
+    owner._bosssys={aura={_live=false}}
+    class.init(owner,{})
+    assert(owner.backlight.boss==owner and _boss==host,'光背创建时未绑定当前本作 Boss')
+    R.clear()
+end
+print('PASS 栖霞园六面光背在初始化阶段绑定所属实例，重试时重新绑定')
