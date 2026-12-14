@@ -14,7 +14,12 @@ static void sceneConfig(){
 #ifdef TH10_HEADLESS_WINDOWS
 static bool inScene(int stage,int){return sceneOn&&stage>=1&&stage<=6;}
 #else
-static bool inScene(int stage,int frame){return sceneOn&&((controlStage==stage&&frame>=controlFirst&&frame<=controlLast)||(stage==3&&frame>=6800&&frame<=9900)||(stage==4&&frame>=10000&&frame<=13400)||(stage==6&&frame>=14100&&frame<=17000));}
+static bool inScene(int stage,int frame){
+ if(sceneOn==2)return stage>=1&&stage<=6;
+ return sceneOn&&((controlStage==stage&&frame>=controlFirst&&frame<=controlLast)||
+   (stage==3&&frame>=6800&&frame<=9900)||(stage==4&&frame>=10000&&frame<=13400)||
+   (stage==6&&frame>=14100&&frame<=17000));
+}
 #endif
 static const char* routineName(uintptr_t manager,uintptr_t enemy){
  uintptr_t db=pointer(manager+0x54),ctx=pointer(enemy+4),ip=pointer(ctx+4);

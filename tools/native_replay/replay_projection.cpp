@@ -52,9 +52,24 @@ void replay_projection_target(double x,double y,double qx,double qy,double*out){
  auto&c=currentForecast();Point p{x,y};int life=c.life(p,0,H);
  auto path=playerMotion.route(p,{qx,qy});
  if(int(path.size())>life-6)path=playerMotion.route(p,{qx,qy},true);
- Driver audit;audit.margin=guard;auto choice=audit.relocationDeparture(c,p,path,0,life);
- out[0]=life;out[1]=path.size();out[2]=choice.start;out[3]=choice.stay;
- out[4]=choice.cost;out[5]=driver.localEntryFlow(path.empty()?p:path.back());
+ // 路线作为待核验的外部输入。源点等待、移动及目标等待均需通过同一张预测图。
+ Point goal=path.empty()?p:path.back();
+ out[0]=life;out[1]=path.size();out[2]=-1;out[3]=0;out[4]=1e99;
+ out[5]=driver.localEntryFlow(goal);
+ if(!inside(p)||!inside(goal)||path.size()>H)return;
+ SafetyRegions atlas(c,p);
+ auto terminal=atlas.map(H,H+1);
+ Driver audit;audit.margin=guard;
+ for(int wait=0;wait<=H-int(path.size()) && (!wait||wait<life);++wait){
+  const int arrival=wait+int(path.size());
+  if(!c.inputPath(p,path,wait)||c.life(goal,arrival,H+1-arrival)<H+1-arrival)continue;
+  std::vector<Point> plan(wait,p);
+  plan.insert(plan.end(),path.begin(),path.end());
+  plan.resize(H,goal);
+  auto choice=audit.measureRegionPlan(c,atlas,p,std::move(plan),&terminal,out[4]);
+  if(choice.cost<out[4]){out[2]=wait;out[3]=H-arrival;out[4]=choice.cost;}
+  if(path.empty())break;
+ }
 }
 // 局部48×48的真实连通可停留点集，排除墙外或不连通空间。
 // 超出观测120帧时明确返回截断，不把未观察部分当作安全。

@@ -59,6 +59,11 @@ class CatalogueTests(unittest.TestCase):
         stats = audit_run(z, info, 120, 200)
         self.assertEqual((stats['hits'], stats['diff'], stats['first']), (3, 2, 2))
         self.assertEqual((stats['warnings'], stats['timed'], stats['unknown']), (5, 4, 1))
+        self.assertNotIn('direct_waves', stats)
+        info.update(direct_waves=8, fan_waves=1, stream_updates=5, stream_pulls=2, stream_turns=1)
+        updated = audit_run(z, info, 120, 200)
+        self.assertEqual(updated['stream_updates'], 5)
+        self.assertEqual(updated['full'], stats['full'])
         self.assertFalse(can_reuse_contact(37,z,info))
         info['native_collision_ticks']=[2,5]
         self.assertTrue(can_reuse_contact(37,z,info))

@@ -37,6 +37,7 @@ static bool readable(uintptr_t p,size_t n){MEMORY_BASIC_INFORMATION m{};return p
 static uintptr_t ptr(uintptr_t p){return readable(p,4)?at<uintptr_t>(p):0;}
 static void event(const char*n,int a=0,int b=0,int c=0){fprintf(events,"%lu\t%s\t%d\t%d\t%d\n",GetTickCount()-started,n,a,b,c);fflush(events);}
 #include "game_profile.hpp"
+#include "full_field.hpp"
 #if NATIVE_GAME == 6
 #include "native_scene6.hpp"
 #endif
@@ -52,8 +53,9 @@ static void observe(){
  if(!trace){trace=fopen("native-replay.tsv","wb");fprintf(trace,"counter\tstage\tx\ty\tstate\tinput\tspell\tflags\tbonus\trng\n");event("replay_started",f.stage,f.counter);}
  fprintf(trace,"%d\t%d\t%.6f\t%.6f\t%d\t%u\t%d\t%u\t%d\t%u\n",f.counter,f.stage,f.x,f.y,f.state,f.input,f.spell,f.flags,f.bonus,f.rng);
 #if NATIVE_GAME == 6
- observeScene6(f);
+ if(!field_capture::enabled())observeScene6(f);
 #endif
+ field_capture::observe(f);
  if(probeLimit&&++observedFrames>=probeLimit){fflush(trace);FILE*out=fopen("native-probe.json","wb");fprintf(out,"{\"game\":%d,\"observed_frames\":%d,\"termination\":\"probe_limit\"}\n",NATIVE_GAME,observedFrames);fclose(out);event("probe_complete",observedFrames);ExitProcess(0);}
  if(f.counter%300==0){fflush(trace);event("replay_progress",f.counter,f.spell,f.state);}
 }
@@ -63,6 +65,7 @@ static void complete(){
 #endif
  if(trace){fflush(trace);fclose(trace);trace=nullptr;}
  if(IsWindowVisible(hiddenWindow)){event("unexpected_visible_window");ExitProcess(82);}
+ field_capture::finish();
  FILE*f=fopen("native-complete.json","wb");fprintf(f,"{\"game\":%d,\"last_stage\":%d,\"last_observed_counter\":%d,\"termination\":\"returned_to_replay_menu\",\"window_visible\":false,\"screenshots_valid\":%s}\n",NATIVE_GAME,lastStage,lastCounter,skipDraw?"false":"true");fclose(f);event("replay_complete",lastStage,lastCounter);ExitProcess(0);
 }
 static BOOL WINAPI keyboard(PBYTE data){

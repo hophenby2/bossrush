@@ -1356,7 +1356,28 @@ void checkObservedMotion() {
     assert(!parallel.active(32) && !fan.active(60));
 }
 
+void checkGrowingBeam() {
+    using namespace refuge;
+    Row a{};
+    a.v[1]=1; a.v[3]=11; a.v[4]=40; a.v[6]=10; a.v[7]=4; a.v[11]=1; a.v[12]=1;
+    Row b=a; b.v[4]+=4; b.v[6]+=4;
+    auto m=observedMotion(b,&a,1);
+    assert(m.growth==4 && m.vx==0);
+    auto q=extrapolateObserved(m,15);
+    assert(q.v[4]-q.v[6]==30 && q.v[4]+q.v[6]==178);
+    assert(!observedMotion(b,&a,2).growth);
+    b.v[4]=a.v[4];
+    assert(!observedMotion(b,&a,1).growth);
+    P planner;
+    planner.startY=130;
+    planner.exposed=true;
+    assert(planner.rowCost(110)<planner.rowCost(130));
+    planner.startY=-166;
+    assert(planner.rowCost(-166)<planner.rowCost(-156));
+}
+
 int main() {
+    checkGrowingBeam();
     checkObservedMotion();
 #if defined(_WIN32) && defined(REFUGE_METRICS)
     refuge::Frame real;

@@ -913,6 +913,7 @@ struct LocalPlanner {
     static constexpr double recentDecay = .85, recentLimit = .4, recentScale = 110.;
     double constrained = 0;
     double startY = 0;
+    bool exposed = false;
 
     // 保留属于任一连续 8 格宽通道的像素。两次投影中都必须能横移。
     static FieldSafety::Bits longRuns(FieldSafety::Bits row) {
@@ -932,7 +933,11 @@ struct LocalPlanner {
     int rowCost(double y) const {
         // 有足够长的横移通道时，少做无必要的纵向调整。通道变短就放开。
         const double keep = std::max(0., 1. - 4. * constrained);
-        return verticalCost(y) + heightCost(y) + int(std::round(keep * std::min(28., std::abs(y - startY) * .84)));
+        // 高位接管时，往下场退让不能同时支付保持原高度的费用。
+        // 低位照旧惩罚上下晃动，退路被弹幕截断时仍由像素危险分选路。
+        const double anchor = exposed ? std::min(startY, double(lowBandTop + height)) : startY;
+        const double drift = std::max({0., y-startY, anchor-y});
+        return verticalCost(y) + heightCost(y) + int(std::round(keep * std::min(28., drift * .84)));
     }
     void scoreReserve(const FieldSafety &all, const Tail &tail) {
         constexpr int W = FieldSafety::side, H = FieldSafety::height;
@@ -1876,6 +1881,13 @@ struct LocalPlanner {
             FieldSafety all({0, 0}, motion, level, margin, delay, lasers);
             Tail tail({0, 0}, motion, level, margin, delay, lasers);
             startY = start.y;
+            // 上半场开局时尽早利用空档下撤。回到下场后解除，避免清屏瞬间反复停步。
+            exposed = startY > lowBandTop + height && (exposed || startY > 0 ||
+                std::any_of(motion.begin(),motion.end(),[](const auto &item) {
+                    const auto *r = item.second.row.v;
+                    return (r[12]==3 || (r[12]<=2 && r[11]==1)) &&
+                           std::abs(r[4])<=192+r[6] && std::abs(r[5])<=224+r[7];
+                }));
             visibleBeams(motion);
             patternRisk(all, area, observations-1);
             scoreReserve(all, tail);

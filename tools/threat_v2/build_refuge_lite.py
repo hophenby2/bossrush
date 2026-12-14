@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""把 v12 至 v20 的七张 Windows 闭环记录导出为不依赖切片的轻量 HTML。"""
+"""把 v12 至 v21 的七张 Windows 闭环记录导出为不依赖切片的轻量 HTML。"""
 import argparse
 import base64
 import gzip
@@ -80,7 +80,8 @@ def load_card(run, scenes, key):
     if (meta['route_planner'] not in ('scored_safety_room_v12', 'scored_safety_room_v13', 'scored_safety_room_v14',
                                      'scored_safety_room_v15', 'scored_safety_room_v16',
                                      'scored_safety_room_v17', 'scored_safety_room_v18',
-                                     'scored_safety_room_v19','scored_safety_room_v20') or capture['ended'] != 'card_end'
+                                     'scored_safety_room_v19', 'scored_safety_room_v20',
+                                     'scored_safety_room_v21') or capture['ended'] != 'card_end'
             or not all(capture[k] for k in ('complete', 'geometry_complete', 'lifecycle_complete'))
             or n != capture['sampled_frames'] or int(capture['spec']['key']) != key):
         raise ValueError(f'{key} 版本不符或记录不完整')

@@ -45,7 +45,7 @@ def read_run(path, key, mode, seed, card=None):
     for k in ('route_planner', 'short_horizons', 'escape_plans', 'review_interval', 'early_updates',
               'curve_samples', 'beam_samples', 'body_samples', 'beam_period', 'period_matches',
               'pulse_updates', 'convergences', 'stream_updates', 'stream_pulls', 'stream_turns',
-              'renewed_matches', 'beam_previews'):
+              'renewed_matches', 'beam_previews', 'trend_samples', 'direct_waves', 'fan_waves'):
         if k in meta:
             audit[k] = meta[k]
     return series, audit
@@ -152,6 +152,8 @@ def audit_run(z, audit, start, common, *, trend=False):
                 shot=audit['shot_frames'], damaged=audit.get('other_damaged'), depleted=audit.get('other_depleted'),
                 boss=round(audit['boss_damage'],1) if 'boss_damage' in audit else None, ticks=audit['sourceTicks'],
                 incomplete=audit['incomplete_plans'], margin=audit['margin_violation_frames'],
+                **{k: audit[k] for k in ('direct_waves', 'fan_waves', 'stream_updates',
+                                         'stream_pulls', 'stream_turns', 'trend_samples') if k in audit},
                 full=measure(z,start,len(z),trend=trend), common=measure(z,start,common,trend=trend))
 
 

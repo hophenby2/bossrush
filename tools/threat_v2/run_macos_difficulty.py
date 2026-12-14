@@ -90,6 +90,7 @@ def main():
     parser.add_argument('--seed', type=int, default=20260916)
     parser.add_argument('--batch', type=int, default=12)
     parser.add_argument('--jobs', type=int, default=4)
+    parser.add_argument('--timings', type=Path, help='上一轮 batches.jsonl，仅用于优先调度耗时长的批次')
     parser.add_argument('--levels', nargs='+', type=int, help='只补测指定作品，默认跑完整目录')
     args = parser.parse_args()
     base = args.folder.resolve()
@@ -131,7 +132,16 @@ def main():
                 batches.append((mode, level, chunk))
     # 先启动长批次，两个模式使用一致的分批和启动顺序。
     durations = {c['key']: c.get('declared_duration') or 0 for c in cards}
-    batches.sort(key=lambda b: -sum(durations[k] for k in b[2]))
+    # 只调度整批，不改变批内顺序、初始条件或任何求解输入。
+    times = {}
+    if args.timings:
+        with args.timings.open(encoding='utf-8') as log:
+            for line in log:
+                item = json.loads(line)
+                if item['status'] == 0 and not item['bad']:
+                    key = tuple(item['keys'])
+                    times[key] = max(times.get(key, 0), item['seconds'])
+    batches.sort(key=lambda b: (-times.get(tuple(b[2]), 0), -sum(durations[k] for k in b[2])))
     todo = []
     for mode, level, keys in batches:
         out = base / f'{mode}-{args.seed}'

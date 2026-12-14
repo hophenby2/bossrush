@@ -58,10 +58,15 @@ def main():
     p.add_argument('--start-stage',type=int,default=1,choices=range(1,7),help='原版关卡选择；TH10四面须从三面或更早进入')
     p.add_argument('--stop',help='TH10选段结束，例如4:13400；不声称完整回放')
     p.add_argument('--config',type=Path,help='原目录无配置时使用独立的已知配置来源')
+    p.add_argument('--full-scene', action='store_true', help='从开头记录整份录像的逐帧弹场')
     args = p.parse_args()
+    if args.full_scene:
+        if args.start_stage != 1 or args.stop or args.probe_frames or os.environ.get('NATIVE_CONTROL_RANGE'):
+            p.error('全程弹场只接受从一面开始的原样回放')
+        args.scene = True
     meta = read(args.replay)
     game = meta['game']
-    assert game in [6,10] or not args.scene,'该作尚未适配原版弹场记录'
+    assert game in [6,10] or args.full_scene or not args.scene,'该作尚未适配原版弹场记录'
     assert game in [6,10] or args.start_stage==1,'本作未适配关卡选择'
     assert game!=10 or args.start_stage!=4,'TH10四面起播有原版bug，须从三面或更早进入'
     assert game==10 or not args.stop,'按计数器结束选段仅支持TH10'
@@ -109,7 +114,10 @@ def main():
     env.pop('NATIVE_REPLAY_SKIP_DRAW', None)
     env.pop('NATIVE_REPLAY_PROBE_FRAMES', None)
     env['NATIVE_REPLAY_CLOCK_SCALE'] = str(args.clock_scale)
-    if args.scene:env['NATIVE_REPLAY_SCENE']=env['NATIVE_TH10_SCENE']='1'
+    for option in ('NATIVE_REPLAY_SCENE', 'NATIVE_TH10_SCENE', 'NATIVE_REPLAY_STOP'):
+        env.pop(option, None)
+    if args.scene:
+        env['NATIVE_REPLAY_SCENE'] = env['NATIVE_TH10_SCENE'] = '2' if args.full_scene else '1'
     env['NATIVE_REPLAY_START_STAGE']=str(args.start_stage)
     if args.stop:env['NATIVE_REPLAY_STOP']=args.stop
     if args.probe_frames:
@@ -121,10 +129,12 @@ def main():
                       source=str(source), wine_prefix=str(prefix), input_source='original replay manager')
     provenance['observer_sources'] = {f.name: digest(f) for f in [observer, HERE / 'profiles.hpp', HERE / 'game_profile.hpp']}
     if args.scene:
-        extra=HERE/'native_scene6.hpp' if game==6 else HERE.parent/'th10_replay/native_scene.hpp'
+        extra = HERE.parent/'th10_replay/native_scene.hpp' if game == 10 else HERE/'full_field.hpp'
+        if game == 6:
+            provenance['observer_sources']['native_scene6.hpp'] = digest(HERE/'native_scene6.hpp')
         provenance['observer_sources'][extra.name]=digest(extra)
         if game==10:provenance['observer_sources']['native_control.hpp']=digest(HERE.parent/'th10_replay/native_control.hpp')
-    provenance.update(scene=args.scene,start_stage=args.start_stage,stop=args.stop)
+    provenance.update(scene=args.scene,full_scene=args.full_scene,start_stage=args.start_stage,stop=args.stop)
     if os.environ.get('NATIVE_CONTROL_RANGE'):
         provenance.update(input_source='任务进程内按帧接收输入；非原录像输入复现',control_range=os.environ['NATIVE_CONTROL_RANGE'])
         provenance['initial_position_request']=os.environ.get('NATIVE_CONTROL_INITIAL_POSITION')

@@ -168,6 +168,10 @@ function show(key){
  table+=line('屏内普通弹在场帧',x=>num(x.active))
  if(damageTracked)table+=line('Boss 确认掉血',x=>x.boss?num(x.boss):'未记录')
  for(const [k,name] of [['n','整场帧数'],['shot','自机弹在场帧'],['damaged','其他敌机受伤数'],['depleted','其他敌机血量归零'],['timed','有定时预警帧'],['unknown','含未知时点帧'],['native','原生回调帧'],['geo','几何接触帧'],['diff','判定差异帧 *'],['incomplete','未完成规划次数'],['margin','余量不足帧']])if(r.b[k]!=null)table+=line(name,x=>num(x[k]))
+ if(r.a.direct_waves!=null && r.b.direct_waves!=null){
+  table+='<tr><th colspan="3">自机狙与运动预测 · 整场</th></tr>'
+  for(const [k,name] of [['direct_waves','正瞄线索（波）'],['fan_waves','多点偏瞄线索（波）'],['stream_updates','自机狙计费次数'],['stream_pulls','横拉预备次数'],['stream_turns','折返预备次数'],['trend_samples','变速或转弯观测数']])table+=line(name,x=>num(x[k]))
+ }
  const note=r.common<=r.start?'<p class="warm">有一组在计分前结束，共同时段没有得分。</p>':r.common-r.start<120?'<p class="warm">共同时段不足两秒，按实际长度计分。</p>':''
  $('detail').innerHTML='<small>'+label(r)+'</small><h2>'+safe(r.name)+'</h2><p class="sub">计分自 F'+r.start+(scope==='common'?' 至 F'+(r.common-1):' 至各自结束')+'</p>'+note+'<div id="trend"></div>'+table+'</tbody></table>'
  $('detail').scrollTop=0
@@ -184,6 +188,7 @@ $('reset').onclick=()=>{
  $('query').value='';selected=undefined;$('full').click()
  if(location.hash)location.hash=''
 }
+if(['scored_safety_room_v20','scored_safety_room_v21'].includes(D.planner))document.querySelector('details').insertAdjacentHTML('beforeend','<p>自机狙按当前和此前实测的弹道与自机位置识别。同一帧最多记一波线索，瞄点重复跟随自机横移后才对安全区内的走位计费。横拉和折返统计反映规划偏好，实际执行仍取决于周围弹场。变速或转弯观测数按参与趋势外推的对象分部累计，单颗弹可能多次计入。</p><p>连续观测到稳定的速度变化后，安全区和视野测量一起使用变速或转弯预测。外推改善本身就可能降低漏判分。预警与光束的已知时点限制点亮、收束和停判区间。自机狙识别次数和碰撞次数均不直接加减分。</p>')
 if(D.planner==='scored_safety_room_v19')document.querySelector('details').insertAdjacentHTML('beforeend','<p>v19 使用已显示的预警和光束自带的计时信息。明确的点亮与停判时间限定光束的生效区间，收束后仍有中央判定的光束先放开两侧。只知道创建时间的提示影响停留代价。其余运动依据当前观测外推。</p>')
 if(D.platform)document.querySelector('details').insertAdjacentHTML('beforeend','<p>曲线每 30 帧取一个窗口，另保留各项峰值和末尾窗口。移到图上查看附近的采样值及对应的窗口首帧。排名和评分使用全部逐帧窗口。</p>')
 render()

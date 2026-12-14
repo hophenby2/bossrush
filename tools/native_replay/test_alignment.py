@@ -46,6 +46,19 @@ class AlignmentTests(unittest.TestCase):
     def test_inactive_bullet_is_not_awakened_by_a_hidden_countdown(self):
         self.assertEqual(self.life([-100,-104,-105],active=0,metadata=1),[120.,120.,1.])
 
+    def test_external_target_reports_a_feasible_departure(self):
+        self.lib.replay_projection_reset(33, 1.)
+        target = self.lib.replay_projection_target
+        target.argtypes = [ctypes.c_double]*4 + [self.ptr]
+        target.restype = None
+        out = (ctypes.c_double*6)()
+        target(0., -176., 0., -176., out)
+        self.assertEqual(list(out[:4]), [120., 0., 0., 120.])
+        target(0., -176., 8., -176., out)
+        self.assertGreater(out[1], 0)
+        self.assertGreaterEqual(out[2], 0)
+        self.assertEqual(sum(out[1:4]), 120.)
+
     def test_conversion_preserves_raw_data_and_uses_native_player_footprint(self):
         raw=np.zeros((2,20));raw[:,1]=[9000,-1e12];raw[:,3]=[2,3];raw[:,6:8]=[2,3];raw[:,17]=99
         before=raw.copy();rows=canonical_rows(raw,10,{},0)

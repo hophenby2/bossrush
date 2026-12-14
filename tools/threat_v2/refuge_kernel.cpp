@@ -93,6 +93,15 @@ Moving observedMotion(const Row&r,const Row*previous,double dt){
   if(std::hypot(dx,dy)<=32){m.vx=dx;m.vy=dy;}
  }
  m.steadyVelocity=adjacent || (v[12]==0 && v[3]<=2 && v[16]==1);
+ // 中心加半长的光束：扣除伸长带来的中心位移，分别外推发射端与末端。
+ // 只对持续同向伸长的实测光束生效，预警短段切全长时重新取样。
+ if(adjacent && v[3]==11 && v[12]==1 && v[11] && previous->v[11]){
+  double g=v[6]-previous->v[6],a=previous->v[8]*pi/180;
+  double dx=g*std::cos(a),dy=g*std::sin(a);
+  if(g>.05 && g<=24 && std::hypot(m.vx-dx,m.vy-dy)<.5+g*.1){
+   m.growth=g;m.vx-=dx;m.vy-=dy;
+  }
+ }
  // 只从当前端点移动量估计光束伸长。中点切全长的瞬时跳变不属于伸长。
  if(adjacent && v[3]==3 && v[12]==1 && v[11]==previous->v[11] && !v[6] && !v[14] && v[15]>0){
   double growth=v[7]-previous->v[7];
@@ -131,6 +140,10 @@ Row extrapolateObserved(const Moving&m,int k){
 #ifdef REFUGE_ROOM
  // 仅延伸当前可见的光带，不预读最大长度。沿用直线激光的 24 帧伸长上限。
  if(r.v[3]==12)r.v[7]+=m.growth*std::min(k,24);
+ if(r.v[3]==11 && m.growth>0){
+  double gain=m.growth*std::min(k,24),a=r.v[8]*pi/180;
+  r.v[4]+=gain*std::cos(a);r.v[5]+=gain*std::sin(a);r.v[6]+=gain;
+ }
 #endif
  if(r.v[3]==4){r.v[6]+=dx;r.v[7]+=dy;}
  if(r.v[3]==6||r.v[3]==9){r.v[18]+=dx;r.v[19]+=dy;}
@@ -2586,7 +2599,7 @@ void refuge_finish(const char* prefix){
 #ifdef REFUGE_SCORED
  std::ofstream meta(std::string(prefix)+".refuge.json");
 #ifdef REFUGE_ROOM
- meta<<R"({"route_planner":"scored_safety_room_v20","projection":"observed_motion","warning_schema":3,"workload_schema":0,"frames":)"<<d.tick
+ meta<<R"({"route_planner":"scored_safety_room_v21","projection":"observed_motion","warning_schema":3,"workload_schema":0,"frames":)"<<d.tick
      <<R"(,"player_top":)"<<playerMotion.top<<R"(,"aim_enabled":)"<<(d.localPlanner.aimEnabled?"true":"false")
      <<R"(,"low_band_top":)"<<LocalPlanner::lowBandTop<<R"(,"height_step":)"<<LocalPlanner::heightStep
      <<R"(,"direction_error_degrees":)"<<directionErrorDegrees<<R"(,"position_margin":)"<<d.margin
