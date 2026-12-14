@@ -28,7 +28,9 @@ local function createCard(difficulty)
                     )
                     _connect(_boss, obj, 0, true)
                     task.New(obj, function()
-                        task.Wait(40)
+                        local delay = 40
+                        obj._warningCreateAt = obj.timer + delay
+                        task.Wait(delay)
                         PlaySound("lazer01")
                         New(lead_laser,
                                 1, COLOR_YELLOW, --type, co
@@ -54,7 +56,9 @@ local function createCard(difficulty)
                     _connect(_boss, obj, 0, true)
                     obj.bound = false
                     task.New(obj, function()
-                        task.Wait(60)
+                        local delay = 60
+                        obj._warningCreateAt = obj.timer + delay
+                        task.Wait(delay)
                         PlaySound("lazer01")
                         B.laser3.create(x, y, a, len, u)
                     end)

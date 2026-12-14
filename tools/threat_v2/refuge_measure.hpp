@@ -98,7 +98,9 @@ struct Difficulty {
             int dt=t-past.t;
             for(const auto &m:past.visible) {
                 auto r=m.row.v;
-                if (r[12]==3 && (r[17]!=1 && r[17]!=3 || r[16]>dt)) continue;
+                if (m.expired(dt)) continue;
+                // 只知道创建范围的软提示不能作为准确预测抵消漏判。
+                if (r[12]==3 && ((r[17]!=1 && r[17]!=3) || r[16]>dt)) continue;
                 if (r[12]==0 && r[3]<=2 &&
                     std::hypot(std::max(0.,std::abs(r[4]-past.p.x)-r[6]),
                                std::max(0.,std::abs(r[5]-past.p.y)-r[7]))>40) outside[id(m.row)]|=1<<j;
@@ -147,7 +149,11 @@ struct Difficulty {
         auto &out=rows.back();
         for(const auto &entry:observed) {
             auto r=entry.v;
-            if(r[12]==3) {++out[15];if(r[17]==1 || r[17]==3)++out[16];}
+            if(r[12]==3) {
+                ++out[15];
+                double kind=r[17]-(beamTiming(r)?8:0);
+                if(kind==1 || kind==3 || kind==4)++out[16];
+            }
             if(r[12]==0 && r[11]==1 && std::abs(r[4])<=192 && std::abs(r[5])<=224) ++out[14];
         }
     }

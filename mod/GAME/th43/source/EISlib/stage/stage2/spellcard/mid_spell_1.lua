@@ -46,10 +46,12 @@ local function createCard(difficulty)
                         obj.a = 6
                         obj.rect = true
                         movePointWithPar(obj, x1, y1, 8*cos(obj.rot), 30, 1)
-                        warning_laser.setTrailLength(New(warning_laser, obj.x, obj.y,
+                        local line = New(warning_laser, obj.x, obj.y,
                                 600, 20, --len, l_t
                                 3, 10, --wide, w_t
-                                a + da1, "mul+add", Color(200, 255, 0, 0), 40), 40)
+                                a + da1, "mul+add", Color(200, 255, 0, 0), 40)
+                        line._directionOnly = true
+                        warning_laser.setTrailLength(line, 40)
                         --再biu出去
                         for i = 0, layer - 1 do
                             stg.newSimpleStraight(obj.x, obj.y, v0 + dv*i, a + da1, stg.arrow_mid, COLOR_DEEP_RED)

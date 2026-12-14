@@ -105,7 +105,9 @@ local function createCard(difficulty)
                     obj.bound = false
                     warning_laser.setTrailLength(obj, 40)
                     task.New(obj, function()
-                        task.Wait(45)
+                        local delay = 45
+                        obj._warningCreateAt = obj.timer + delay
+                        task.Wait(delay)
                         B.laser1.create(x, y, a)
                     end)
                 end

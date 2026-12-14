@@ -122,17 +122,175 @@ function G.th07Trail(o,emit,tick)
     node(1)
     for i=2,tr.collision_count,6 do node(i) end
 end
--- 仅用于已经显示的预热光柱。没有已知时点就返回 nil，由求解器记软费用。
+-- 只有已经显示的预热线才可读点亮倒计时。实际判定仍由 part=0 记录。
+-- time 在 laser.frame 的正式判定入口采集，尚未执行本帧末尾的自增。
+function G.visibleBeam(o,emit)
+    if o._native_cancelled or not o.th06_draw_width or o.th06_draw_width<=0
+        or (o.th06_draw_alpha or 1)<=0 or o.w<=0 then return end
+    local x,y,length,full,middle
+    if o.th06_draw_length then
+        if o.th06_state~=0 or not o.th06_prepare or o.th06_prepare<=0 then return end
+        local remaining=o.th06_prepare-o.th06_timer
+        if remaining<0 then return end
+        length=o.th06_draw_length
+        x=o.th06_origin_x+cos(o.rot)*o.th06_draw_start
+        y=o.th06_origin_y+sin(o.rot)*o.th06_draw_start
+        if o.th06_flags%2==1 then
+            -- 淡入型已有全长，只有 alpha>.999 且 colli 时才可接触。
+            local opaque=math.floor(.999*o.th06_prepare)+1
+            full=math.min(o.th06_prepare,math.max(opaque,o.th06_hitstart))-o.th06_timer
+        else
+            -- STARTING 转 ACTIVE 当帧仍计算短段，下一帧才判全长。
+            full=remaining+1
+            middle=math.min(o.th06_hitstart,o.th06_prepare)-o.th06_timer
+        end
+    elseif o.th06_age and o.th06_start and o.th06_age<=o.th06_start then
+        x,y,length=o.th06_x,o.th06_y,o.th06_length
+        -- 大卫之星光束在 age=50 开始判定，age>start 才展开。
+        full=math.max(50,o.th06_start+1)-o.th06_age
+        middle=50-o.th06_age
+    end
+    if not length or length<=0 or full<=0 then return end
+    emit(o,201,3,x,y,0,length,o.rot,false,3,nil,0,o.w,full,1)
+    if middle and middle>0 and middle<full then
+        -- 用光柱判定宽度包住增宽中的短段，保持中点不动。只增加预警，
+        -- 不把全长提前到中点时刻，也不影响实际碰撞。
+        local size=math.min(length,o.w)
+        local offset=(length-size)/2
+        emit(o,203,3,x+cos(o.rot)*offset,y+sin(o.rot)*offset,0,size,o.rot,false,3,nil,0,o.w,middle,1)
+    end
+end
+-- 预热线的相位在实际判定入口读取。转段当帧仍是中点，下一帧才展开。
+local function phaseRate(o,phase,g)
+    local now=o[phase[2]]
+    if now and now>g.timer then return now-g.timer end
+    return 1
+end
 function G.laserWait(o,g)
-    if o.lw209_state then
-        -- th31.lua 的 lw209 在 t=110 转段，转段当帧仍判中点短段。
-        -- 采样时 timer 已自增，下个宿主帧才按整条激光判定。
-        return o.lw209_state==1 and 112-o.lw209_timer or 1
-    elseif G.windows and o.pl_tStart then
-        if g.flags%2==1 then return math.max(0,math.min(o.pl_hbStart,o.pl_tStart)-o.pl_t+1) end
-        return o.pl_state==0 and o.pl_tStart-o.pl_t+2 or 1
-    elseif G.windows and o.l198_state then
-        return o.l198_state==1 and 62-o.l198_t or 1
+    local phase=o._native_laser_phase
+    local start,hit,age
+    local rate=1
+    if phase and phase[5] then
+        start,hit=phase[5],phase[6] or phase[5]
+        age=o[phase[1]]==1 and g.timer or start
+        -- 部分原作时钟在回调前已经推进了本帧的实际倍率。慢速时换算到宿主帧；
+        -- 尚未自增的时钟按每帧一拍，未来倍率变化等下一次观测再修正。
+        if age<start then rate=phaseRate(o,phase,g) end
+    elseif o.pl_tStart then
+        start,hit=o.pl_tStart,o.pl_hbStart
+        age=o.pl_state==0 and o.pl_t-1 or start
+    else
+        return nil
+    end
+    local middle=math.max(0,math.ceil((math.min(start,hit)-age)/rate))
+    if g.flags%2==1 then return middle end
+    return math.max(1,math.ceil((start-age)/rate)+1),middle
+end
+-- 统一为宿主帧相对时间，返回全长首次失效帧、最后一段也失效的帧。
+-- 只读已出现的判定或可见预热线。创建预告、方向提示与装饰淡出没有停判时刻。
+local function beamEnds(change,tail,short)
+    -- ACTIVE 切到收束时已经检查过全长，下一帧才释放两侧。
+    local full=change+1
+    local stop=math.max(full,change+tail)
+    return short and full or stop,stop
+end
+function G.beamEnd(o,part,shape,role,tick,kind,firstSubtick)
+    if role~=1 and (role~=3 or (kind~=1 and kind~=3)) then return end
+    if shape==11 then
+        if o.h_beam_carrier then return 180-(role==1 and tick+1 or o.h_t-1) end
+        if o.o_color==1 and o.o_t then return 240-o.o_t end
+        if o.th08_spark_script==6 and o.sp_t then return 311-o.sp_t end
+    elseif shape==12 then
+        -- updateState 在当帧碰撞前扣减计时，归零时立即关闭碰撞。
+        if o.left_time and o.left_time>0 and not o.turn_off then return o.left_time end
+    elseif shape==4 and o.asl then
+        local s=o.asl
+        if s.beamMode==1 and s.life and s.life>=0 then
+            -- 固定激光首次 life<0 的源 tick 收束。任一子帧还在判定，整帧都不能放行。
+            return 1+math.floor((s.life+(firstSubtick and 0 or 1))/2)
+        end
+    elseif shape==1 and o.mhj and role==1 then
+        return o.mhj.life-o.mhj.age+1
+    elseif shape==3 then
+        if o._warningOffAt then return o._warningOffAt-o.timer end
+        if o.t10_wait then
+            local state,t=o.t10_state,o.t10_age-1
+            if state==3 then return o.t10_wait-t+o.t10_grow+o.t10_hold end
+            if state==4 then return o.t10_grow-t+o.t10_hold end
+            if state==2 then return o.t10_hold-t end
+        elseif o.run and (o.mode=='ray' or o.mode=='laser') and o.life and o.life>0 then
+            -- cull 在本帧判定后执行，age>life 的首次越界帧仍会判定。
+            return o.life-o.age+2
+        elseif o.th06_age and o.th06_start then
+            local t=o.th06_age
+            if t<=o.th06_start and part~=201 then return o.th06_start+1-t end
+            if t>150 then return 166-t end
+            return 151-t,166-t
+        elseif o.th06_active then
+            local state,t=o.th06_state,o.th06_timer
+            local tail=math.min(o.th06_hitend,o.th06_fade)
+            if state==2 then return tail-t end
+            local short=o.th06_flags%2==0
+            if short and state==0 and part~=201 then return o.th06_prepare-t+1 end
+            return beamEnds(o.th06_active-t+(state==0 and o.th06_prepare or 0),tail,short)
+        end
+        local g,phase=o._native_laser_geometry,o._native_laser_phase
+        if not g then return end
+        local state,start,duration,rate
+        if phase and phase[7] then
+            state,start,duration=o[phase[1]],phase[5],phase[7]
+            rate=phaseRate(o,phase,g)
+        elseif o.pl_dur then
+            state,start,duration,rate=o.pl_state+1,o.pl_tStart,o.pl_dur,1
+        else return end
+        local short=g.flags%2==0
+        local tail=g.hitend
+        if o.pl_tEnd then tail=math.min(tail,o.pl_tEnd) end
+        if g.phase==3 then return math.ceil((tail-g.timer)/rate) end
+        if short and g.phase==1 and part~=201 then return (G.laserWait(o,g)) end
+        local change=0
+        if state==1 then change=math.ceil((start-g.timer)/rate)+math.ceil(duration/rate)
+        elseif state==2 then change=math.ceil((duration-g.timer)/rate) end
+        return beamEnds(change,math.ceil(tail/rate),short)
+    end
+end
+-- 固定光束开始增宽后仍保留预告，直到全宽判定接手。不能让第一帧的细线覆盖整个未来。
+function G.fixedWarning(o,emit)
+    local t=o.t10_age-1
+    local wait
+    if o.t10_state==3 then wait=o.t10_wait-t
+    elseif o.t10_state==4 then wait=o.t10_grow-t end
+    if wait and wait>0 and o.t10_len>0 and not o.hide then
+        local w=o.w0>=32 and o.w0-(o.w0+16)/3 or o.w0/2
+        emit(o,201,3,o.x,o.y,0,o.l2,o.rot,false,3,nil,0,w,wait,1)
+    end
+end
+function G.nativeWarning(o,g,emit)
+    if not g or g.phase~=1 or o._native_cancelled or o.hide or (o.pl_alpha or 255)<=0 then return end
+    local wait,middle=G.laserWait(o,g)
+    local length=o.l1+o.l2+o.l3
+    local w=(g.width or o.w)/2
+    if length<=0 or w<=0 or wait==0 then return end
+    emit(o,201,3,o.x,o.y,o.l1,o.l2,o.rot,false,3,nil,o.l3,w,wait or 0,wait and 1 or 2)
+    if middle and middle>0 and middle<wait then
+        local size=math.min(length,w)
+        local d=(length-size)/2
+        emit(o,203,3,o.x+d*cos(o.rot),o.y+d*sin(o.rot),0,size,o.rot,false,3,nil,0,w,middle,1)
+    end
+end
+-- 只登记当前已经出现的火花载体。移动、转向由实时几何更新，不读随后瞄准的自机位置。
+local function sparkWarning(o,emit)
+    if o._native_cancelled or o.hide then return end
+    local x,y,outer,inner,wait
+    if o.h_beam_carrier and o.h_t and o.h_t<=60 then
+        x,y,outer,inner,wait=o.h_x0,o.h_y0,288,224,61-o.h_t
+    elseif o.o_color==1 and o.o_t and o.o_t<120 then
+        x,y,outer,inner,wait=o.o_cx,o.o_cy,240,192,120-o.o_t
+    elseif o.th08_spark_script==6 and o.sp_t and o.sp_t>=60 and o.sp_t<=120 then
+        x,y,outer,inner,wait=o.x-o.sp_dx,o.y-o.sp_dy,160,128,121-o.sp_t
+    end
+    if wait then
+        emit(o,201,11,x+295*cos(o.rot),y+295*sin(o.rot),295,outer/2,o.rot,false,3,nil,inner,0,wait,3)
     end
 end
 -- ExIns9/25在移动前直接判定：必须在调用处记下真正使用的原点，不能用帧末头位置反推。
@@ -166,7 +324,27 @@ local function masks(o,emit,tick)
         end
     end end
 end
-function G.object(o,emit,issue,sourceTick,contactPrepared,volumeContext)
+-- role=3 的 aux3：1 / 3 按判定生效时间封路，2 仅提示，4 在创建时间起给可见范围计费。
+-- 单独绘制的提示和真正的攻击对象可有不同编号，不能把显示剩余寿命当成创建时间。
+local function lineCue(o,length,width,emit)
+    if o.hide or o._native_cancelled or o._directionOnly or length<=0 then return end
+    if o._warningCreateAt then
+        local wait=o._warningCreateAt-o.timer
+        if wait>0 and width>0 then
+            emit(o,204,3,o.x,o.y,0,length,o.rot,false,3,nil,0,width,wait,4)
+        end
+    elseif o.theis_port_object then
+        -- 只有增亮到碰撞门限才算真正的预热。半亮、熄灭和残影不能封路。
+        if o.colli and o.counter and o.counter>0 and o.da>0 and o.alpha>0 and o.alpha<.9999
+            and (o._a or 255)>0 and o.alpha+o.counter*o.da>=.9999 then
+            local n=math.ceil((.9999-o.alpha)/o.da)
+            emit(o,201,3,o.x,o.y,o.l1,o.l2,o.rot,false,3,nil,o.l3,width,n,1)
+        end
+    elseif width>0 and not o.turn_off then
+        emit(o,0,3,o.x,o.y,o.trail_len or 0,length,o.rot,false,3,nil,o.head_len or 0,width,0,2)
+    end
+end
+function G.object(o,emit,issue,sourceTick,contactPrepared,volumeContext,firstSubtick)
     -- EIS 的 fade_out_init 先关闭碰撞，下一帧才转入 GHOST。原脚本的零时长变速
     -- 可使此时的消弹特效坐标非有限。它已退出判定，不把特效送入弹道外推。
     -- 活动弹或预警的非有限坐标仍由采集器报错。
@@ -190,14 +368,8 @@ function G.object(o,emit,issue,sourceTick,contactPrepared,volumeContext)
     -- 自机正式colli在非战斗Boss上直接返回。结卡后后端状态已释放，遗留外接框不再是障碍。
     if o.IsBoss and not o.is_combat then return end
     local group=attr(o,'group')
-    -- 二重火花的 Sub57 已完成 60 帧展开，当前光柱就是将生效的矩形。
-    -- sp_t 已自增，首次 spark_hit 使用 t=120。另用预警分部，不覆盖正式回调。
-    if o.th08_spark_script==6 and o.sp_t and o.sp_t>=60 and o.sp_t<=120 then
-        local a=o.rot
-        emit(o,201,11,o.x-o.sp_dx+295*cos(a),o.y-o.sp_dy+295*sin(a),
-            295,80,a,false,3,nil,128,0,121-o.sp_t,3)
-    end
     local visualSpark=o.th08_spark_script~=nil
+    if visualSpark then sparkWarning(o,emit) end
     local role=(group==GROUP.ENEMY or group==GROUP.NONTJT) and 2 or (not visualSpark and (o.IsLaser or group==GROUP.LASER)) and 1 or 0
     local s=o.asl
     if s and s.kind=='field' then
@@ -219,12 +391,16 @@ function G.object(o,emit,issue,sourceTick,contactPrepared,volumeContext)
         local a=F.direction(s);local co,si=cos(a),sin(a)
         local ax,ay=(s.x-4.5-.16*co)*48,(s.y+4.8-.16*si)*48
         local length=(s.lineLength*4-.32)*48
-        if G.windows and s.collision and not s.lineActive and s.lineDelay>=0 and s.lineWidthRate>0 and length>0 then
+        if s.collision and not s.lineActive and s.lineDelay>=0 and s.lineWidthRate>0 and length>0 then
             -- 原作每个宿主帧推进两次，按原来的累加顺序处理半宽门限。
             local w,n=s.lineWidth,0
             repeat w=w+s.lineWidthRate;n=n+1 until w*2>=s.width or n>120
-            emit(o,201,4,ax,ay,ax-length*co,ay-length*si,0,false,3,sourceTick or s.c.time,
-                s.lineRadius*48,0,math.ceil((s.lineDelay+n)/2),3)
+            -- 本宿主帧若还有一次源更新，先扣掉该 tick。当前帧点亮时由实际碰撞行接手。
+            local wait=math.ceil((s.lineDelay+n-(firstSubtick and 1 or 0))/2)
+            if wait>0 then
+                emit(o,201,4,ax,ay,ax-length*co,ay-length*si,0,false,3,sourceTick or s.c.time,
+                    s.lineRadius*48,0,wait,3)
+            end
         end
         emit(o,0,4,ax,ay,ax-length*co,ay-length*si,0,s.collision and s.lineActive,1,sourceTick or s.c.time,s.lineRadius*48)
         return
@@ -281,8 +457,16 @@ function G.object(o,emit,issue,sourceTick,contactPrepared,volumeContext)
         end
         -- EIS warning_laser是纯预警线，显式colli=false、a=b=0；不是漏掉的攻击激光。
         if o.len and o.wide and not enabled(o) and attr(o,'a')==0 and attr(o,'b')==0 then
-            emit(o,0,3,o.x,o.y,o.trail_len or 0,o.len,o.rot,false,3,sourceTick,o.head_len or 0,o.wide)
+            lineCue(o,o.len,o.wide,emit)
             return
+        end
+        if o.theis_port_object and o.l1 and o.l2 and o.l3 and not (o.colli and o.alpha>=.9999) then
+            -- 共用一条载体的虚影不各自预测一束激光。
+            local w=o.w
+            if o._warningCreateAt and (w<=0 or (o._a or 255)<=0) then
+                w=o._warningShown and o.w0 or 0
+            end
+            lineCue(o,o.l1+o.l2+o.l3,w,emit)
         end
         local function straight(b)
             local l1,l2,l3,w=b.l1,b.l2,b.l3,b.w
@@ -333,7 +517,7 @@ function G.object(o,emit,issue,sourceTick,contactPrepared,volumeContext)
     -- 使用现有Sub65状态：120帧结束位移、180帧发光；不修改攻击或消费随机数。
     if o.f_lf0 and o.f_color and o.f_t and not o.f_move and o.f_t<=180 then
         emit(o,15,3,x,y,0,2400,-math.deg(o.f_lf0),false,3,sourceTick,
-            0,8,math.max(0,(G.windows and 181 or 180)-o.f_t),1)
+            0,8,181-o.f_t,4)
     end
     if o.th07_doll or o.th07_contact_box then
         -- 人偶可受弹与体术开关独立，不可受弹不等于没有体术。
@@ -391,7 +575,25 @@ function G.object(o,emit,issue,sourceTick,contactPrepared,volumeContext)
         -- TH10写回引擎的速度包含本帧出生半速、DECEL及已执行的变换。
         vx,vy,known=attr(o,'vx'),attr(o,'vy'),1
     end
-    if G.windows and role==0 and not active and o.run and o.region and o.region>=0 and o.age and o.age<9
+    if role==0 and not o.hide then
+        if not active and o._warningActiveAt and o.timer<o._warningActiveAt and (o._a or 255)>0 then
+            emit(o,201,2,x,y,o._warningHalfX,o._warningHalfY,rot,false,3,sourceTick,0,0,o._warningActiveAt-o.timer,3)
+        elseif o.th43_bullet and o.creatBullet and o.timer>=1 and o.timer<11 and not o.fade_out then
+            -- 可见雾化只给出创建点和回调时间，不执行回调，不猜出弹方向或数量。
+            emit(o,204,0,x,y,math.min(12,math.max(a,b)),0,0,false,3,sourceTick,0,0,11-o.timer,4)
+        elseif not active and s and s.affixLaser and s.alpha>0 and a>0 and b>0 then
+            -- 拉伸普通弹绘制的可见光带没有确定生效时点时，只影响可靠区域。
+            emit(o,204,shape,x,y,a,b,rot,false,3,sourceTick,0,0,0,2)
+        elseif not active and mhj and mhj.affixLaser and not mhj.dis and (mhj.alpha or 100)>0 then
+            -- 有些预告的碰撞半径为零，范围取画面上的纹理宽高与缩放。
+            local p=TH39.runtime.weaponProfile(mhj)
+            if p and p[3]>0 and p[4]>0 and p[16]~='' and mhj.wscale~=0 and mhj.hscale~=0 then
+                emit(o,204,2,x,y,p[3]*abs(mhj.wscale)/3,p[4]*abs(mhj.hscale)/3,rot,
+                    false,3,sourceTick,0,0,0,2)
+            end
+        end
+    end
+    if role==0 and not active and o.run and o.mode=='bullet' and o.mist and o.region and o.region>=0 and o.age and o.age<9
         and not o.hide and a>0 and b>0 then
         -- 夏夜祭普通弹的出生显形期。只在已有弹体和碰撞尺寸时登记。
         emit(o,201,shape,x,y,a,b,rot,false,3,sourceTick,0,0,9-o.age,3)

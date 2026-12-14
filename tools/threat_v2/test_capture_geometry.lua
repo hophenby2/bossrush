@@ -52,7 +52,7 @@ do
     local fam={group=GROUP.NONTJT,a=8,b=8,x=20,y=-224,rot=0,colli=true,
         _original_collision_game=8,f_t=120,f_lf0=-math.pi/2,f_color=6}
     local r=collect(fam)
-    assert(#r==2 and r[1].role==3 and not r[1].active and r[1].u2==60)
+    assert(#r==2 and r[1].role==3 and not r[1].active and r[1].u2==61 and r[1].u3==4)
     assert(not r[2].active,'能受自机弹的NONTJT使魔不应有体术判定')
     for _,game in ipairs({6,7,10})do
         fam._original_collision_game=game
@@ -79,6 +79,22 @@ for x=-100,100,10 do for y=-100,100,10 do
     local t=math.max(0,math.min(1,((x-row.x)*vx+(y-row.y)*vy)/len))
     near(math.sqrt((x-row.x-t*vx)^2+(y-row.y-t*vy)^2),F.distance(s,x,y))
 end end
+-- 固定激光的延迟和增宽都以 120 Hz 推进，核对宿主帧数和真实点亮时刻。
+for _,windows in ipairs({false,true}) do
+    G.windows=windows
+    local beam={kind='beam',beamMode=1,x=4.5,y=-4.8,direction=37,lineLength=2,lineRadius=.06,
+        collision=true,lineActive=false,c={time=10},lineGenerated=2,life=180,lineDelay=3,
+        width=1.2,lineWidth=.1,lineWidthRate=.012}
+    local obj={group=10,IsLaser=true,asl=beam}
+    local projected=collect(obj)
+    assert(#projected==2 and projected[1].role==3 and projected[1].u3==3 and not projected[2].active)
+    local ticks=0
+    repeat F.step(beam);ticks=ticks+1 until beam.lineActive or ticks>=180
+    assert(beam.lineActive and projected[1].u2==math.ceil(ticks/2))
+    local active=collect(obj)
+    assert(#active==1 and active[1].active)
+end
+G.windows=false
 -- 每条曲线保留同一父对象的节点号；失效节点保留原状态，不能计成另一颗弹。
 local curves=collect({group=10,asl={kind='curve',width=2,laserStyle=4,collision=true,alpha=100,c={time=1},
     path={{x=1,y=2},{x=2,y=3},{x=3,y=4,dead=true}}}})
@@ -247,6 +263,10 @@ for _,name in ipairs({'getWide','getWideByLength','getColliWideByLength','colliP
     setfenv(assert(loadstring(chunk)),env)()
 end
 TH43={runtime={env={EISlib={Bullet={Laser=M}}}}}
+-- EIS 独立提示的剩余显示时间并不提供对应攻击的生效时间。
+local hint=collect({IsLaser=true,group=5,colli=false,a=0,b=0,len=100,wide=12,
+    left_time=7,x=0,y=0,rot=-90})[1]
+assert(not hint.active and hint.role==3 and hint.u2==0 and hint.u3==2)
 local eis={IsLaser=true,th43_bullet=true,group=5,colli=true,len={20,50,30},base_w0=18,base_w1=7,w0=18,w1=7,x=10,y=20,rot=-68}
 row=collect(eis)[1];assert(row.shape==12 and row.active)
 for x=-60,100,2 do for y=-100,80,2 do
@@ -276,12 +296,81 @@ row=collect({group=5,theis_port_object=true,enemys={},r0=40,r1=55,x=10,y=20,coll
 assert(row.shape==14 and row.active and row.a==40 and row.b==55)
 print('PASS 原生采样几何：标准弹/光、MHJ扫掠/实体/遮罩、火花、EIS变宽激光、使魔拖尾、力场与激光圈')
 
+-- 预警一出现就知道计时。中点和全长分别到期，预警不能参与实际碰撞。
+for _,windows in ipairs({false,true}) do
+    G.windows=windows
+    local function observe(o)
+        local rows={}
+        G.visibleBeam(o,function(obj,part,shape,x,y,h,length,rot,active,role,_,tail,w,wait,kind)
+            assert(obj==o and not rows[part] and shape==3 and not active and role==3)
+            assert(h==0 and tail==0 and w==o.w and rot==o.rot and wait>0 and kind==1)
+            rows[part]={x=x,y=y,length=length,wait=wait}
+        end)
+        return rows
+    end
+    local a={th06_x=-30,th06_y=100,th06_length=440,th06_draw_width=1.2,
+             w=10,rot=-90,th06_age=0,th06_start=76}
+    local r=observe(a)
+    assert(r[201].wait==77 and r[201].length==440 and r[203].wait==50)
+    near(r[203].x,-30);near(r[203].y,-115);assert(r[203].length==10)
+    a.th06_age=49
+    assert(observe(a)[203].wait==1)
+    a.th06_age=50
+    assert(not observe(a)[203] and observe(a)[201].wait==27)
+    a.th06_age=76
+    assert(observe(a)[201].wait==1)
+    a.th06_age=77
+    assert(not next(observe(a)))
+    local b={th06_draw_length=436,th06_origin_x=21,th06_origin_y=36,th06_draw_start=64,
+             th06_draw_width=1.2,w=12,rot=-90,th06_state=0,th06_prepare=23,
+             th06_timer=0,th06_hitstart=23,th06_flags=0}
+    r=observe(b)
+    near(r[201].x,21);near(r[201].y,-28)
+    assert(r[201].wait==24 and r[201].length==436 and r[203].wait==23)
+    b.th06_timer=23
+    assert(observe(b)[201].wait==1 and not observe(b)[203])
+    b.th06_state=1
+    assert(not next(observe(b)))
+    b.th06_state,b.th06_flags,b.th06_hitstart,b.th06_timer,b.th06_draw_alpha=0,1,10,8,.3
+    assert(observe(b)[201].wait==15 and not observe(b)[203])
+    b.th06_draw_alpha=0
+    assert(not next(observe(b)))
+    b.th06_draw_alpha,b.th06_draw_width=1,0
+    assert(not next(observe(b)))
+    b.th06_draw_width,b._native_cancelled=1.2,true
+    assert(not next(observe(b)))
+    assert(G.laserWait({pl_state=0,pl_tStart=20,pl_hbStart=20,pl_t=7},{flags=0})==15)
+    assert(G.laserWait({pl_state=0,pl_tStart=20,pl_hbStart=15,pl_t=7},{flags=1})==9)
+    assert(G.laserWait({_native_laser_phase={"state","t",20,16,60},state=2},{timer=0,flags=4})==1)
+end
+print('PASS 双端可见预热线精确计时、中点和全长切换、淡入与取消')
 -- F110、F219、F220 都是同一条光柱的预警，F221 全长生效。
 for _,windows in ipairs({false,true}) do
     G.windows=windows
-    assert(G.laserWait({lw209_state=1,lw209_timer=1},{})==111)
-    assert(G.laserWait({lw209_state=1,lw209_timer=110},{})==2)
-    assert(G.laserWait({lw209_state=2,lw209_timer=1},{})==1)
+    local o={_native_laser_phase={'state','age',20,10,110},state=1,x=8,y=60,l1=0,l2=300,l3=0,rot=-90}
+    local g={phase=1,flags=0,width=10,timer=0}
+    local function check(full,mid)
+        local rows={}
+        G.nativeWarning(o,g,function(_,part,shape,x,y,_,length,_,live,role,_,_,_,wait)
+            assert(shape==3 and role==3 and not live)
+            if part==203 then near(x,8);near(y-length/2,-90) end
+            rows[part]=wait
+        end)
+        assert(rows[201]==full and rows[203]==mid)
+    end
+    check(111,110)
+    g.timer=109;check(2,1)
+    o.state,g.timer=2,0;check(1,nil)
+    o.state=1;o._native_laser_phase[5]=120;o._native_laser_phase[6]=90
+    check(121,90)
+    o.age=.5;check(241,180)
+    o.age=0;g.timer=90;check(31,nil)
+    o._native_cancelled=true;check(nil,nil)
+    o._native_cancelled,o._native_laser_phase=nil,nil
+    o.pl_state,o.pl_tStart,o.pl_hbStart,o.pl_t=0,120,16,1
+    check(121,16)
+    o.pl_t=17;check(105,nil)
+    g.phase=2;check(nil,nil)
     assert(G.laserWait({},{})==nil)
 end
 G.windows=false
@@ -300,7 +389,80 @@ G.spark(spark,spark.x-spark.sp_dx,spark.y-spark.sp_dy,160,128,120,function(_,par
 end)
 spark.th08_spark_script=7
 assert(not warning(120))
+spark.th08_spark_script,spark.h_beam_carrier,spark.h_t,spark.h_x0,spark.h_y0=22,true,2,0,0
+assert(warning(0).u2==59 and warning(0).b==144)
+spark.h_t=61;assert(not warning(0))
+spark.th08_spark_script,spark.o_color,spark.o_t,spark.o_cx,spark.o_cy=18,1,1,0,0
+assert(warning(0).u2==119 and warning(0).b==120)
+spark.o_t=120;assert(not warning(0))
+do
+    local cue={group=5,IsLaser=true,colli=false,x=0,y=0,len=400,wide=2,a=0,b=0,rot=0,
+        timer=2,left_time=58,_warningCreateAt=50}
+    local birth=collect(cue)[1]
+    assert(birth.u2==48 and birth.u3==4 and not birth.active)
+    cue.timer=50;assert(#collect(cue)==0)
+    cue._warningCreateAt=nil;cue._directionOnly=true;assert(#collect(cue)==0)
+    local marker={group=1,x=1,y=1,a=4,b=4,rot=0,colli=false,_warningActiveAt=25,
+        timer=2,_warningHalfX=10,_warningHalfY=5}
+    local event=collect(marker)[1]
+    assert(event.role==3 and event.shape==2 and event.u2==23 and event.u3==3 and event.a==10)
+    marker.colli=true;assert(#collect(marker)==1)
+    -- 雾化只预告回调时间。不可提前执行回调或读取尚未创建的弹幕。
+    local fog={group=1,x=5,y=7,a=6,b=6,rot=0,colli=false,timer=1,th43_bullet=true,
+        creatBullet=function() error('不应执行未到期的创建回调') end}
+    local notice=collect(fog)[1]
+    assert(notice.role==3 and notice.part==204 and notice.u2==10 and notice.u3==4)
+    for _,state in ipairs({{0,false,false},{11,false,false},{4,true,false},{4,false,true}}) do
+        fog.timer,fog.hide,fog.fade_out=unpack(state)
+        for _,r in ipairs(collect(fog)) do assert(r.role~=3) end
+    end
+end
 print('PASS 天网整段激活倒计时、二重火花展开与判定交接')
+do
+    local function ends(o,full,stop,part)
+        local a,b=G.beamEnd(o,part or 0,3,part and 3 or 1,nil,part and 1 or 0)
+        assert(a==full and (b or a)==stop)
+    end
+    local star={th06_age=50,th06_start=76}
+    ends(star,27,27);ends(star,101,116,201)
+    star.th06_age=150;ends(star,1,16)
+    star.th06_age=165;ends(star,1,1)
+    local pulse={th06_active=40,th06_state=1,th06_timer=39,th06_hitend=5,th06_fade=20,th06_flags=0}
+    ends(pulse,2,6)
+    pulse.th06_flags=1;ends(pulse,6,6)
+    pulse.th06_hitend=0;ends(pulse,2,2)
+    local g={phase=2,timer=38,flags=0,hitend=5}
+    local native={_native_laser_phase={'state','age',10,12,60,10,40},state=2,age=39,_native_laser_geometry=g}
+    ends(native,3,7)
+    native.age=38.5;ends(native,5,14)
+    native.state,native.age,g.timer=3,1,0;ends(native,1,5)
+    g.phase,g.timer,native.age=3,4,5;ends(native,1,1)
+    g.phase,g.timer=2,17
+    ends({pl_state=1,pl_tStart=20,pl_dur=20,pl_tEnd=15,_native_laser_geometry=g},4,8)
+    local st={t10_len=100,l2=80,x=0,y=0,rot=0,w0=16,t10_wait=5,t10_grow=10,t10_hold=30,t10_state=3,t10_age=5}
+    ends(st,41,41,201)
+    st.t10_state,st.t10_age=4,3
+    ends(st,38,38)
+    local grow
+    G.fixedWarning(st,function(_,part,_,_,_,_,_,_,live,role,_,_,w,dt)
+        grow=part==201 and not live and role==3 and w==8 and dt==8
+    end)
+    assert(grow)
+    st.t10_state,st.t10_age=2,30;ends(st,1,1)
+    st.t10_state=5;ends(st,nil,nil)
+    ends({run={},mode='ray',age=120,life=120},2,2)
+    ends({_warningOffAt=25,timer=24},1,1)
+    assert(G.beamEnd({left_time=2},0,12,1)==2)
+    assert(G.beamEnd({left_time=2},204,3,3,nil,4)==nil)
+    assert(G.beamEnd({h_beam_carrier=true},1,11,1,178)==1)
+    assert(G.beamEnd({o_color=1,o_t=239},1,11,1,239)==1)
+    assert(G.beamEnd({th08_spark_script=6,sp_t=310},1,11,1,309)==1)
+    local asl={asl={beamMode=1,life=1}}
+    assert(G.beamEnd(asl,0,4,1,nil,nil,true)==1)
+    assert(G.beamEnd(asl,0,4,1,nil,nil,false)==2)
+    assert(not G.beamEnd({t10_term=480},0,3,1))
+end
+print('PASS 光束熄灭、中央残段、增宽交接、双源 tick 与未知时点')
 
 -- 两个宿主都可能保留已退出碰撞的消弹对象。只丢弃坐标非有限的残影。
 do

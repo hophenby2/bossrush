@@ -46,6 +46,7 @@ local function createCard(difficulty)
                             40 --disappear
                     )
                     obj.bound = false
+                    obj._directionOnly = true -- 光束与方向线同帧创建。
                     --_connect(mst, obj, 0, true)
                     task.New(obj, function()
                         while IsValid(mst) do

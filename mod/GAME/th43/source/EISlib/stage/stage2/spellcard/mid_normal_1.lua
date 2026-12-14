@@ -48,10 +48,11 @@ local function createCard(difficulty)
                     obj.rot = a
                     obj.bound = true
                     velchTask(obj, 2, v, a, 20, 20)
-                    New(warning_laser, obj.x, obj.y,
+                    local line = New(warning_laser, obj.x, obj.y,
                             600, 20, --len, l_t
                             2.5, 10, --wide, w_t
                             a, "mul+add", Color(200, 255, 0, 0), 30)
+                    line._directionOnly = true -- 箭弹已经在场，不再预告一次创建。
                     --生成拖尾
                     B.light.create(obj, x, y, obj.rot)
                     task.New(obj, function()

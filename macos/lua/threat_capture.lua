@@ -22,18 +22,19 @@ function T.install()
     -- 只保存路线和事件，避免为同一批次复制数百GB原始弹体轨迹。
     local refugePath=os.getenv('BOSSRUSH_REFUGE_LIBRARY')
     local traceBeam=os.getenv('BOSSRUSH_CAPTURE_TRACE_BEAM')=='1'
-    local refuge,refugeNext
+    local refuge,refugeNext,configureCapture
     if refugePath then
         ffi.cdef[[void refuge_reset(int);void refuge_observe(const double*,int);
           void refuge_observe_at(const double*,int,double,double,int);
           void refuge_step(double,double,double*);void refuge_finish(const char*);
           void refuge_protect(double);
+          void refuge_configure_capture(int,double);
           void refuge_move_rate(double);
-          void refuge_laser_hint(int,double,double,double,double,double,double,double,double,double,int,int);
-          void refuge_phase_laser_hint(int,double,double,double,double,double,double,double,double,double,double);
-          void refuge_hint(int,double,double,double,double,double,double);
           void refuge_th10_vector_hint(int,double,double,double,double,double,double,double,double,double);]]
         refuge=ffi.load(refugePath);refugeNext=ffi.new('double[2]',{0,-176})
+        -- 仍能装载旧版对照库。新版只在开卡时传入当前输入模式和宿主边界。
+        local ok,fn=pcall(function()return refuge.refuge_configure_capture end)
+        if ok then configureCapture=fn end
     end
     local P=dofile('mod/original_practice.lua')
     local level=tonumber(assert(os.getenv('BOSSRUSH_CAPTURE_LEVEL')))
@@ -159,12 +160,20 @@ function T.install()
         end
         return entry.id
     end
+    local firstSourceTick
     local function emit(o,part,shape,x,y,a,b,rot,active,role,tick,u0,u1,u2,u3,px,py,outputWeight)
         local f=stage.current_stage.timer-start
         if count==capacity then flush() end
         local k=count*width
         local id=identity(o,f)
-        -- 只额外允许可见预警的亮起时点。直接写缓冲，避免为每个弹体分配临时表。
+        -- 已知时点只随可见预热线和激光自身传入。沿用 20 列，aux3 的位 8 标记
+        -- 最后两列是全长与残余短段的排他截止帧。旧行和扫掠坐标保持原义。
+        if (role==1 and active or role==3) and not px and not py then
+            local full,stop=G.beamEnd(o,part,shape,role,tick,u3,firstSourceTick)
+            if full and full>0 and full<math.huge then
+                u3,px,py=(u3 or 0)+8,full,stop or full
+            end
+        end
         buffer[k],buffer[k+1],buffer[k+2],buffer[k+3]=f,id,part,shape
         buffer[k+4],buffer[k+5],buffer[k+6],buffer[k+7],buffer[k+8]=x,y,a,b,rot
         buffer[k+9],buffer[k+10]=GetAttr(o,'group'),tonumber(outputWeight or o._index or o.index or o.t10_color or 0)
@@ -217,9 +226,13 @@ function T.install()
         sampledPoint=p and {p.x,p.y,(not cheat and (p.protect or 0)<=0 and (p.death or 0)<=0 and not p.hit and not p.dialog
             and not lstg.var.ON_astral and not (PlayerRespawn and PlayerRespawn.locked(p))) and 1 or 0} or nil
     end
-    recordObject=function(o,tick)
+    recordObject=function(o,tick,firstSubtick)
         if not (refuge and current and start and o and IsValid(o)) then return end
-        beginCheck();G.object(o,emit,issue,tick);checkedAt[o]=runTick;auditManual(o,true);flush()
+        beginCheck()
+        firstSourceTick=firstSubtick
+        G.object(o,emit,issue,tick,false,false,firstSubtick)
+        firstSourceTick=nil
+        checkedAt[o]=runTick;auditManual(o,true);flush()
     end
     local function recordNightPart(o,part)
         if not (refuge and current and start and o and IsValid(o)) then return end
@@ -237,39 +250,14 @@ function T.install()
         if not (refuge and current and start) then return end
         beginCheck()
         emit(o,0,3,o.x,o.y,o.l1,o.l2,o.rot,o.colli and (o.alpha or 1)>.999,1,nil,o.l3,o.w)
-        -- 红魔乡两种预热光柱的实际判定都可能只有中点短段。
-        -- 另存玩家看到的整条线，按进入 ACTIVE 分支的下一帧才投影全长。
-        if windows and not o._native_cancelled then
-            if o.t10_wait and o.t10_state==3 and o.t10_len>0 then
-                local w=o.w0>=32 and o.w0-(o.w0+16)/3 or o.w0/2
-                emit(o,201,3,o.x,o.y,0,o.l2,o.rot,false,3,nil,0,w,o.t10_wait-o.t10_age+1,1)
-            elseif o.run and o.mode=='ray' and o.age<60 then
-                emit(o,201,3,o.x,o.y,0,o.l2,o.rot,false,3,nil,0,o.w,60-o.age,1)
-            elseif o.th06_prepare and o.th06_state==0 and o.th06_draw_length then
-                local offset=o.th06_draw_start
-                local wait=o.th06_prepare-o.th06_timer+1
-                if o.th06_flags%2==1 then wait=math.min(o.th06_prepare,o.th06_hitstart)-o.th06_timer end
-                if wait>0 then
-                    emit(o,201,3,o.th06_origin_x+cos(o.rot)*offset,o.th06_origin_y+sin(o.rot)*offset,
-                        0,o.th06_draw_length,o.rot,false,3,nil,0,o.th06_width/2,wait,1)
-                end
-            elseif o.th06_age and o.th06_start and o.th06_age<=o.th06_start then
-                emit(o,201,3,o.th06_x,o.th06_y,0,o.th06_length,o.rot,false,3,nil,0,o.th06_width/2,
-                    math.max(50,o.th06_start+1)-o.th06_age,1)
-            end
-        end
-        local m=o._native_laser_managed==10 and o.t10_motion
-        if m and o.t10_term==0 and not m.tp[2] then
-            local command=m.tp[1]
-            local simple=not command or command.k==0x400 or command.k==0x800 or command.k==0x8000000
-            local bounce=m.af.bounce and m.st.bounce
-            if simple and (not bounce or bounce.max<=1) then
-                local angle=-o.t10_ang
-                local len=o.t10_len
-                refuge.refuge_laser_hint(identity(o,stage.current_stage.timer-start),
-                    o.x-math.cos(angle)*len*.1,o.y-math.sin(angle)*len*.1,
-                    len,o.t10_max,angle,o.t10_spd,bounce and bounce.v0>=0 and bounce.v0 or o.t10_spd,
-                    o.t10_initial,o.w,m.af.bounce or 0,bounce and bounce.max or 0)
+        if not o._native_cancelled then
+            if o.t10_wait then
+                G.fixedWarning(o,emit)
+            elseif o.run and (o.mode=='ray' or o.mode=='laser') and not o.hide and o.l2>0 and (o.alpha or 1)>0 then
+                local wait=(o.mode=='ray' and 60 or 9)-o.age
+                if wait>0 then emit(o,201,3,o.x,o.y,0,o.l2,o.rot,false,3,nil,0,o.w,wait,1) end
+            else
+                G.visibleBeam(o,emit)
             end
         end
         checkedAt[o]=runTick;auditManual(o,true);flush()
@@ -280,19 +268,9 @@ function T.install()
         local native=OriginalBulletVisual.laser_collision
         OriginalBulletVisual.laser_collision=function(o,callback,...)
             local g=o._native_laser_geometry
-            -- TH08 laser198 的既定生命周期参数来自原类：60/120/20，旋转180帧。
-            -- 这是判定形状预测适配；不改变原激光、射击或评分权重。
-            if current and start and o.l198_state and not o._native_cancelled then
-                local age=(o.l198_t or 1)-1
-                if o.l198_state==2 then age=age+60
-                elseif o.l198_state==3 then age=age+180 end
-                refuge.refuge_phase_laser_hint(identity(o,stage.current_stage.timer-start),
-                    o.x,o.y,o.rot,o.l1+o.l2+o.l3,16,age,60,120,20,math.max(0,179-age))
-            end
             if current and start and g and g.phase==1 and not o._native_cancelled then
                 beginCheck()
-                local wait=G.laserWait(o,g)
-                emit(o,201,3,o.x,o.y,o.l1,o.l2,o.rot,false,3,nil,o.l3,(g.width or o.w)/2,wait or 0,wait and 1 or 2)
+                G.nativeWarning(o,g,emit)
                 flush()
             end
             return native(o,callback,...)
@@ -368,7 +346,8 @@ function T.install()
                         else
                             local night=o.mhj and not (TH37 and TH37.runtime.objects[o]) and o.mhj.is_projectile
                             G.object(o,function(a,part,shape,...)
-                                if not night or part==0 then emit(a,part,shape,...) end
+                                -- 1/2 是已在手写判定处采集的体积与扫掠，保留独立的可见预告。
+                                if not night or part==0 or part==204 then emit(a,part,shape,...) end
                             end,issue,nil,true)
                         end
                     end
@@ -380,7 +359,7 @@ function T.install()
             if firing then
                 for _ in ObjList(GROUP.PLAYER_BULLET) do current.shot_frames=current.shot_frames+1;break end
             end
-            -- 两组使用相同的输出对位信息。role=6明确表示已知主炮能力，
+            -- 保留两组相同的观测，是否计入横向对位由本局射击状态决定。role=6明确表示已知主炮能力，
             -- 不是已经发出的弹；定义直接来自当前机体实际shoot共用的发射函数。
             local profile=p and p.class.directFireProfile
             assert(profile,'安全区观测缺少当前机体的直射主炮定义')
@@ -483,7 +462,10 @@ function T.install()
         end
         if TH38 and TH38.runtime and not TH38.runtime._threatCaptureStep then
             local R=TH38.runtime;local step=R.step;R._threatCaptureStep=step
+            local firstSubtick
             R.step=function(c,defer)
+                -- 控制器的第一拍显式传 true 或 false，第二拍省略 defer。
+                firstSubtick=defer~=nil
                 -- 仅多投影第一tick的实际属性，物理、发射器和时钟仍由原step推进一次。
                 if refuge then step(c,defer) else step(c,false) end
                 if current and start and c and not c.closed then
@@ -499,7 +481,7 @@ function T.install()
                 end
                 local move=assert(up(step,'move'));local fixed=assert(up(move,'FixedLaser'))
                 local collide=fixed.collide
-                fixed.collide=function(s,b)recordObject(b,s.c.time);return collide(s,b)end
+                fixed.collide=function(s,b)recordObject(b,s.c.time,firstSubtick);return collide(s,b)end
                 local contains=R.forceField.contains
                 R.forceField.contains=function(s,p)
                     if current and start and p==player and s.native then
@@ -601,6 +583,7 @@ function T.install()
             if not start then
                 -- PracticeStart及stage.init会重新读入练习默认无敌，必须在实际开卡处清掉。
                 if refuge then cheat=false;lstg.var.cheat=false end
+                if configureCapture then configureCapture(firing and 1 or 0,lstg.world.pt-32) end
                 start=stage.current_stage.timer;current.boss=o;current.start_host_tick=runTick
                 current.world={};for k,v in pairs(lstg.world)do if type(v)=='number' then current.world[k]=v end end
                 ran:Seed(seed+spec.index*7919);math.randomseed(seed+spec.index*7919);lstg.var.th38_seed=seed+spec.index*7919

@@ -31,11 +31,18 @@ struct Point {double x,y;};
 #ifdef REFUGE_ROOM
 #include "refuge_patterns.hpp"
 #endif
+// schema 3：激光行的 aux3 位 8 标记末两列为停判时间。旧行末两列仍是坐标。
+inline bool beamTiming(const double *v){
+ return (v[12]==1 || v[12]==3) && v[17]>=8 &&
+        (v[3]==1 || v[3]==3 || v[3]==4 || v[3]==11 || v[3]==12);
+}
 struct Moving {
  Row row;
  double vx=0,vy=0,vr=0,uncertaintyX=0,uncertaintyY=0;
  Point jitter{};
  bool steadyVelocity=false;
+ double fullUntil=0,until=0;
+ bool expired(int k)const{return until>0 && k>=until;}
 #ifdef REFUGE_ROOM
  LearnedPath learned{};
  Point flow{};
@@ -45,7 +52,7 @@ struct Moving {
 constexpr double directionErrorDegrees=1.;
 Point directionPerceptionSpread(Point velocity){
  // 目测方向的固定小角度误差：横向误差随外推距离增长，扫掠区为梯形。
- // 默认沿当前速度匀速外推。已验证的重复运动可以改变各层的预测中心。
+ // 当前速度确定外推中心，方向不确定性只作用于外圈。
  double slope=std::tan(directionErrorDegrees*pi/180);
  return {-velocity.y*slope,velocity.x*slope};
 }
@@ -57,16 +64,43 @@ Point observedLateralSpread(Point velocity,const std::deque<std::pair<int,Point>
 }
 Moving observedMotion(const Row&r,const Row*previous,double dt){
  Moving m{r};
- if(previous&&dt>0){
-  m.vx=(r.v[4]-previous->v[4])/dt;m.vy=(r.v[5]-previous->v[5])/dt;
-  m.vr=std::remainder(r.v[8]-previous->v[8],360.)/dt;
+ if(beamTiming(r.v)){
+  m.row.v[17]-=8;
+  m.fullUntil=r.v[18];m.until=r.v[19];
+  m.row.v[18]=r.v[4];m.row.v[19]=r.v[5];
+ }
+ // 速度只来自同一对象当前观测。分部变化、断采后均不得沿用旧速度。
+ const auto *v=r.v;
+ const bool adjacent=previous && dt==1 && previous->v[3]==v[3] && previous->v[12]==v[12];
+ if(adjacent){
+  m.vx=v[4]-previous->v[4];m.vy=v[5]-previous->v[5];
+  m.vr=std::remainder(v[8]-previous->v[8],360.);
+  if(v[3]==11 && m.vr!=0){
+   // 宽光束记录的是矩形中心。分离本帧转动造成的圆弧位移，得到光源的瞬时平移。
+   const double a=v[8]*pi/180,b=previous->v[8]*pi/180;
+   m.vx-=v[6]*(std::cos(a)-std::cos(b));
+   m.vy-=v[6]*(std::sin(a)-std::sin(b));
+  }
   if(std::hypot(m.vx,m.vy)>32)m.vx=m.vy=0;
- }else if(!previous&&(r.v[3]==0||r.v[3]==1||r.v[3]==2)&&r.v[16]==1){m.vx=r.v[14];m.vy=r.v[15];}
+ }
+ // aux2 在预警中表示剩余帧数，不能将剩一帧的预警误读为普通弹速度。
+ if(v[12]==0 && v[3]<=2 && v[16]==1){m.vx=v[14];m.vy=v[15];}
 #ifdef REFUGE_ROOM
- else if(!previous&&r.v[3]==6){
-  // 首次看见扫掠弹时，这一拍的首尾坐标已随判定一起观测。
-  double dx=r.v[4]-r.v[18],dy=r.v[5]-r.v[19];
+ if(v[12]==0 && v[3]==6){
+  double dx=v[4]-v[18],dy=v[5]-v[19];
   if(std::hypot(dx,dy)<=32){m.vx=dx;m.vy=dy;}
+ }
+ m.steadyVelocity=adjacent || (v[12]==0 && v[3]<=2 && v[16]==1);
+ // 只从当前端点移动量估计光束伸长。中点切全长的瞬时跳变不属于伸长。
+ if(adjacent && v[3]==3 && v[12]==1 && v[11]==previous->v[11] && !v[6] && !v[14] && v[15]>0){
+  double growth=v[7]-previous->v[7];
+  if(growth>.05 && growth<40)m.growth=growth;
+ }
+ // 变宽光束先伸展末段，再增加中段。用三段总长的瞬时差分，避免把段间转换当作突然加速。
+ if(adjacent && v[3]==12 && v[12]==1 && v[11] && previous->v[11]){
+  const auto* p=previous->v;
+  const double growth=(v[6]+v[7]+v[14])-(p[6]+p[7]+p[14]);
+  if(growth>.05 && growth<40)m.growth=growth;
  }
 #endif
  return m;
@@ -74,12 +108,30 @@ Moving observedMotion(const Row&r,const Row*previous,double dt){
 Row extrapolateObserved(const Moving&m,int k){
  Row r=m.row;double dx=m.vx*k,dy=m.vy*k;
  // 只用已经观测的速度与转向；不估计加速度，不查询未来轨迹或变换程序。
+ if(r.v[3]==11 && m.vr!=0){
+  const double a=r.v[8]*pi/180,b=(r.v[8]+m.vr*k)*pi/180;
+  dx+=r.v[6]*(std::cos(b)-std::cos(a));
+  dy+=r.v[6]*(std::sin(b)-std::sin(a));
+ }
  r.v[4]+=dx;r.v[5]+=dy;r.v[8]+=m.vr*k;
- if(r.v[3]==1&&r.v[17]==2){double a=m.vr*k*pi/180,ca=std::cos(a),sa=std::sin(a),co=r.v[14],si=r.v[15];
+ // 全长收束后，只保留中点判定的保守包络。整束到期由各投影入口统一跳过。
+ if(r.v[3]==3 && m.fullUntil>0 && k>=m.fullUntil && k<m.until){
+  double length=r.v[6]+r.v[7]+r.v[14],size=std::min(length,r.v[15]);
+  double shift=(length-size)*.5,a=r.v[8]*pi/180;
+  r.v[4]+=shift*std::cos(a);r.v[5]+=shift*std::sin(a);
+  r.v[6]=r.v[14]=0;r.v[7]=size;
+ }
+ if(r.v[3]==1&&r.v[12]!=3&&r.v[17]==2){double a=m.vr*k*pi/180,ca=std::cos(a),sa=std::sin(a),co=r.v[14],si=r.v[15];
   r.v[14]=co*ca-si*sa;r.v[15]=co*sa+si*ca;}
+#ifdef REFUGE_ROOM
+ // 仅延伸当前可见的光带，不预读最大长度。沿用直线激光的 24 帧伸长上限。
+ if(r.v[3]==12)r.v[7]+=m.growth*std::min(k,24);
+#endif
  if(r.v[3]==4){r.v[6]+=dx;r.v[7]+=dy;}
  if(r.v[3]==6||r.v[3]==9){r.v[18]+=dx;r.v[19]+=dy;}
  if(r.v[3]==13){r.v[18]+=dx/48;r.v[19]+=dy/48;}
+ // 预警标记与实际椭圆的方向余弦、手动判定模式共用字段，投影时先分离。
+ if(r.v[3]<=2 && r.v[12]==3)r.v[17]=0;
  if(r.v[3]<=2&&r.v[12]==0){r.v[18]=m.uncertaintyX*k;r.v[19]=m.uncertaintyY*k;}
  return r;
 }
@@ -185,7 +237,8 @@ double seg(double x,double y,double ax,double ay,double bx,double by,bool native
 struct Shape {
  Row row; double co,si,x0,x1,y0,y1; int type,id,part;
  Shape(const Row& r):row(r),type(int(r.v[3])),id(int(r.v[1])),part(int(r.v[2])) {
-  const double* v=r.v;double a=std::abs(v[6]),b=std::abs(v[7]);
+  if(beamTiming(row.v))row.v[17]-=8;
+  const double* v=row.v;double a=std::abs(v[6]),b=std::abs(v[7]);
   co=std::cos(v[8]*pi/180);si=std::sin(v[8]*pi/180);
   if(type==1&&v[17]==2){co=v[14];si=v[15];}
   double x=v[4],y=v[5],rx=0,ry=0;
@@ -1656,26 +1709,6 @@ struct Driver {
   for(const auto &r:observed){
    int64_t key=int64_t(r.v[1])*65536+int64_t(r.v[2]);auto old=history.find(key);
    auto m=observedMotion(r,old==history.end()?nullptr:&old->second.row,old==history.end()?0:tick-old->second.tick);
-#ifdef REFUGE_ROOM
-   if(old!=history.end()){
-    const Motion &past=old->second;
-    m.jitter=past.deviation(m,tick);
-#ifdef REFUGE_SCORED
-    // 连续两次观察到相似的伸长或半径增加，才采用短时尺寸预测。不预判收缩。
-    if(past.consecutive && past.tick==tick-1 && past.row.v[3]==r.v[3] &&
-       ((r.v[3]==3 && r.v[12]==1 && !r.v[6] && !r.v[14] && r.v[15]>0 && std::abs(m.vr)<.01) ||
-        // 高速弹在首个可控帧前已穿过半屏，不能把它的短暂变大一直外推。
-        (r.v[3]==0 && r.v[12]==0 && r.v[11]==1 && r.v[6]==r.v[7] &&
-         (sq(m.vx)+sq(m.vy))*sq(LocalPlanner::delay+1)<=sq(192.)))){
-     double change=r.v[7]-past.row.v[7];
-     if(change>.05 && change<40 && past.sizeChange>0 && std::abs(change-past.sizeChange)<=change*.25)
-      m.growth=std::min(change,past.sizeChange);
-    }
-#endif
-    m.steadyVelocity=past.consecutive && past.tick==tick-1 && r.v[3]==past.row.v[3] &&
-                     !m.jitter.x && !m.jitter.y;
-   }
-#endif
    if(r.v[3]<=2&&r.v[12]==0){auto spread=directionPerceptionSpread({m.vx,m.vy});
     m.uncertaintyX=spread.x;m.uncertaintyY=spread.y;}
 #ifndef REFUGE_SCORED
@@ -1913,42 +1946,10 @@ struct Driver {
    }
   }
 #endif
-#if defined(REFUGE_ROOM) && defined(REFUGE_SCORED)
-  renewed.begin();
-  for(const auto &r:observed)
-   if(r.v[3]==11)localPlanner.preparation.activate(r,tick);
-#endif
-  // 历史键包含原生UID映射后的父ID和分部；跨屏不补横穿全屏的连线。
+  // 只保存同一对象分部的末次观测，供下一帧差分。没有跨对象轨迹库、波次或周期补弹。
   for(const auto &r:observed){
    int64_t key=int64_t(r.v[1])*65536+int64_t(r.v[2]);
-#ifdef REFUGE_ROOM
-   auto entry=history.try_emplace(key,Motion{r,double(tick)});
-   auto &past=entry.first->second;
-   if(!entry.second)past.remember(r,tick);
-#ifdef REFUGE_SCORED
-   const double *v=r.v;
-   if(entry.second)renewed.observe(r,motion);
-   localPlanner.preparation.observe(r,tick);
-   localPlanner.cycle.add(r,tick);
-   bool active=v[11]==1 && v[12]==0;
-   if(active && !past.track.active){
-    Point at{v[4],v[5]}, speed{};
-    if(v[3]<=2 && v[16]==1) speed={v[14],v[15]};
-    if(v[3]==6) speed={v[4]-v[18],v[5]-v[19]};
-    localPlanner.stream.note(tick,p,at,speed);
-    localPlanner.pulses.note(tick,at,speed,std::min(v[6],v[7]));
-    if(v[3]<=2 && std::min(v[6],v[7])>=4) localPlanner.fronts.note(at);
-   }
-   auto learned=paths.observe(past.track,r,tick);
-   past.track.active=active;
-   if(learned.samples){
-    auto it=motion.find(key);
-    if(it!=motion.end())it->second.learned=learned;
-   }
-#endif
-#else
    history[key]={r,double(tick)};
-#endif
   }
   // 逐帧换编号时，失效历史会远多于场上对象。只在大量堆积时提早回收已断采的键。
   int retention=300;
@@ -1965,12 +1966,6 @@ struct Driver {
 #ifdef REFUGE_SCORED
   ++decisions;
   queueKind=0;queueEvent=-1;
-#ifdef REFUGE_ROOM
-  localPlanner.preparation.finish(tick);
-  localPlanner.cycle.finish(tick);
-  localPlanner.fronts.finish(tick);
-  localPlanner.pulses.expire(tick);
-#endif
   queue.push_back(localPlanner.step(p,motion,level,margin,phaseLasers));
 #else
   if(queue.empty()){
@@ -2021,6 +2016,7 @@ struct Driver {
    for(const auto&rows:reflected)if(!rows.empty()&&firstReflectionPrediction<0)firstReflectionPrediction=tick;
    auto appendForecast=[&](int begin,int end){for(int k=begin;k<end;++k){forecast.starts.push_back(forecast.rows.size());
     for(const auto &entry:motion){const auto&m=entry.second;Row r=m.row;
+     if(m.expired(k))continue;
      auto phaseLaser=phaseLasers.find(int(r.v[1]));
      if(phaseLaser!=phaseLasers.end()&&r.v[3]==3){
       const auto&h=phaseLaser->second;
@@ -2472,6 +2468,15 @@ void refuge_reset(int level){refuge::driver=refuge::Driver();refuge::driver.leve
  if(const char*value=std::getenv("BOSSRUSH_REFUGE_TARGET_POLICY"))refuge::driver.preferReserve=std::string(value)!="nearest";
  if(const char*value=std::getenv("BOSSRUSH_REFUGE_AREA_DIAGNOSTICS"))refuge::driver.areaDiagnostics=std::string(value)=="1";
  if(!refuge::inside(refuge::driver.setupGoal))throw std::runtime_error("初始择位超出实际可动范围");}
+// 移植宿主练习模式的开卡配置。原版录像仍使用对应原作的移动范围。
+void refuge_configure_capture(int firing,double top){
+ if(refuge::driver.tick || !std::isfinite(top) || top<0 || top>224)
+  throw std::runtime_error("采集边界或设置时机无效");
+ refuge::playerMotion.top=std::min(refuge::playerMotion.top,top);
+#if defined(REFUGE_SCORED) && defined(REFUGE_ROOM)
+ refuge::driver.localPlanner.aimEnabled=firing!=0;
+#endif
+}
 void refuge_observe(const double* rows,int n){refuge::driver.observe(reinterpret_cast<const refuge::Row*>(rows),n);}
 void refuge_observe_at(const double* rows,int n,double x,double y,int vulnerable){refuge::driver.observeAt(reinterpret_cast<const refuge::Row*>(rows),n,{x,y},vulnerable!=0);}
 // 旧探针ABI保留为空操作，防止外部旧调用把不可知的加速度/倒计时重新传入规划。
@@ -2482,7 +2487,10 @@ void refuge_th10_vector_hint(int id,double vx,double vy,double ax,double ay,doub
 void refuge_laser_hint(int id,double x,double y,double len,double maximum,double angle,double speed,double childSpeed,double initial,double width,int kind,int pending){
  refuge::driver.laserHints[id]={x,y,len,maximum,angle,speed,childSpeed,initial,width,kind,pending};}
 void refuge_phase_laser_hint(int id,double x,double y,double angle,double length,double width,double age,double start,double active,double despawn,double rotationLeft){
- refuge::driver.phaseLasers[id]={x,y,angle,length,width,age,start,active,despawn,rotationLeft};}
+#ifndef REFUGE_SCORED
+ refuge::driver.phaseLasers[id]={x,y,angle,length,width,age,start,active,despawn,rotationLeft};
+#endif
+}
 void refuge_step(double x,double y,double* output){refuge::driver.step(x,y,output);}
 void refuge_synchronous_observations(int enabled){
  if(refuge::driver.tick)throw std::runtime_error("观测时序模型只能在开始运行前设置");
@@ -2543,7 +2551,9 @@ void refuge_finish(const char* prefix){
 #ifdef REFUGE_SCORED
  std::ofstream meta(std::string(prefix)+".refuge.json");
 #ifdef REFUGE_ROOM
- meta<<R"({"route_planner":"scored_safety_room_v15","workload_schema":0,"frames":)"<<d.tick
+ meta<<R"({"route_planner":"scored_safety_room_v19","projection":"instantaneous","warning_schema":3,"workload_schema":0,"frames":)"<<d.tick
+     <<R"(,"player_top":)"<<playerMotion.top<<R"(,"aim_enabled":)"<<(d.localPlanner.aimEnabled?"true":"false")
+     <<R"(,"low_band_top":)"<<LocalPlanner::lowBandTop<<R"(,"height_step":)"<<LocalPlanner::heightStep
      <<R"(,"direction_error_degrees":)"<<directionErrorDegrees<<R"(,"position_margin":)"<<d.margin
      <<R"(,"clearance_curve_pixels":)"<<LocalPlanner::clearance<<R"(,"clearance_curve_scale":)"<<LocalPlanner::edgeScale
      <<R"(,"safety_width":)"<<LocalPlanner::side<<R"(,"safety_height":)"<<LocalPlanner::height

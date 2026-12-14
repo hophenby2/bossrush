@@ -366,6 +366,7 @@ local function createCard(difficulty)
                     warning_laser.setTrailLength(ws, 40)
                     PlaySound("lazer00")
                     ws.bound = false
+                    ws._directionOnly = true -- 跟随已有光束的方向标记。
                     task.New(ws, function()
                         while IsValid(obj) do
                             ws.x, ws.y = obj.x, obj.y

@@ -355,6 +355,7 @@ struct BeamPreparation {
         Point center, direction;
         double length, width;
         int remaining;
+        double until = 0;
     };
     std::vector<Zone> zones;
     int updates = 0;

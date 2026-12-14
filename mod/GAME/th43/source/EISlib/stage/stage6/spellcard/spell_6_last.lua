@@ -328,13 +328,16 @@ local function createCard(difficulty)
                         obj.layer = LAYER_ENEMY_BULLET - 1
                         accdecVelch(obj, v, a, 30, 0, 30)
                         a = Angle(obj, player) + da
-                        New(warning_laser,
+                        local line = New(warning_laser,
                                 obj.x, obj.y, --x, y
                                 600, 30, --len, l_t
                                 4, 10, --wide, w_t
-                                a, "mul+add", Color(200, 255, 0, 0), 60).bound = false
+                                a, "mul+add", Color(200, 255, 0, 0), 60)
+                        line.bound = false
+                        local delay = 30 + dt
+                        line._warningCreateAt = delay
                         PlaySound("lazer00")
-                        task.Wait(30 + dt)
+                        task.Wait(delay)
                         PlaySound("lazer01")
                         New(lead_laser,
                                 1, COLOR_RED, --type, co
@@ -366,7 +369,9 @@ local function createCard(difficulty)
                     obj.bound = false
                     --
                     task.New(obj, function()
-                        task.Wait(45)
+                        local delay = 45
+                        obj._warningCreateAt = obj.timer + delay
+                        task.Wait(delay)
                         local ls =  New(lead_laser,
                                 1, COLOR_RED, --type, co
                                 obj.x, obj.y, 15, rot, --x, y, v, a

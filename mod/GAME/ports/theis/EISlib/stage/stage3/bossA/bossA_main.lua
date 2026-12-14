@@ -1494,7 +1494,9 @@ local function card2_init_Mokou_E(self)
 					aerfa = aerfa + _d_aerfa
 				end
 				task.Wait(30)
-				laser._TurnOn(obj, 10, false, true)
+				local rise = 10
+				obj._warningOffAt = obj.timer + rise
+				laser._TurnOn(obj, rise, false, true)
 				misc.ShakeScreen(30, 3)
 				PlaySound("enep00")
 				for i = 0, 4 do
@@ -1605,7 +1607,9 @@ local function card2_init_Mokou_N(self)
 					aerfa = aerfa + _d_aerfa
 				end
 				task.Wait(30)
-				laser._TurnOn(obj, 10, false, true)
+				local rise = 10
+				obj._warningOffAt = obj.timer + rise
+				laser._TurnOn(obj, rise, false, true)
 				misc.ShakeScreen(30, 3)
 				PlaySound("enep00")
 				for i = 0, 4 do
@@ -1716,7 +1720,9 @@ local function card2_init_Mokou_H(self)
 					aerfa = aerfa + _d_aerfa
 				end
 				task.Wait(30)
-				laser._TurnOn(obj, 10, false, true)
+				local rise = 10
+				obj._warningOffAt = obj.timer + rise
+				laser._TurnOn(obj, rise, false, true)
 				misc.ShakeScreen(30, 3)
 				PlaySound("enep00")
 				for i = 0, 6 do
@@ -1824,7 +1830,9 @@ local function card2_init_Mokou_L(self)
 					aerfa = aerfa + _d_aerfa
 				end
 				task.Wait(30)
-				laser._TurnOn(obj, 10, false, true)
+				local rise = 10
+				obj._warningOffAt = obj.timer + rise
+				laser._TurnOn(obj, rise, false, true)
 				misc.ShakeScreen(30, 3)
 				PlaySound("enep00")
 				for i = 0, 9 do

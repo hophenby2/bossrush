@@ -93,7 +93,9 @@ local function createCard(difficulty)
                     )
                     _connect(_boss, obj, 0, true)
                     task.New(obj, function()
-                        task.Wait(30)
+                        local delay = 30
+                        obj._warningCreateAt = obj.timer + delay
+                        task.Wait(delay)
                         B.arrow_big.create(obj.x, obj.y, a)
                     end)
                 end

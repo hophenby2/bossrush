@@ -249,56 +249,62 @@ local function createCard(difficulty)
                         end
                     end
                     --将激光和弹幕连接
+                    local warningStep, firingStep, pause = 15, 10, 30
                     local function link_laser(new_laser_func, wait)
+                        -- 同一批的预警和发射间隔不同，创建延迟不能从淡出时间推断。
+                        local delay = 2*warningStep + pause
                         local ls
                         local angle_list = {}
                         for i = 1, #balls do
                             ls = balls[i][1]
                             if IsValid(ls) then
                                 table.insert(angle_list, -Angle(b, ls))
-                                new_laser_func(b.x, b.y, co1, 10, -angle_list[i], Dist(b, ls), 10, 12)
-                                new_laser_func(b.x, b.y, co2, 8, -angle_list[i], 500, 10, 12)
+                                new_laser_func(b.x, b.y, co1, 10, -angle_list[i], Dist(b, ls), 10, 12, delay)
+                                new_laser_func(b.x, b.y, co2, 8, -angle_list[i], 500, 10, 12, delay)
                             else
                                 table.insert(angle_list, 0)
                             end
                         end
                         task.Wait(wait)
+                        delay = delay - warningStep + firingStep
                         local ls1, ls2
                         for i = 1, #balls do
                             ls1 = balls[i][1]
                             ls2 = balls[i][2]
                             if IsValid(ls1) and IsValid(ls2) then
                                 table.insert(angle_list, Angle(ls1, ls2))
-                                new_laser_func(ls1.x, ls1.y, co1, 10, angle_list[i + #balls], Dist(ls1, ls2), 10, 12)
+                                new_laser_func(ls1.x, ls1.y, co1, 10, angle_list[i + #balls], Dist(ls1, ls2), 10, 12, delay)
                             else
                                 table.insert(angle_list, 0)
                             end
                         end
                         task.Wait(wait)
+                        delay = delay - warningStep + firingStep
                         local u = 1
                         for i = 1, #balls do
                             ls = balls[i][2]
                             u = -u
                             if IsValid(ls) then
-                                new_laser_func(ls.x, ls.y, co1, 10, angle_list[i] + 2*angle_list[i + #balls], 400, 10, 12)
+                                new_laser_func(ls.x, ls.y, co1, 10, angle_list[i] + 2*angle_list[i + #balls], 400, 10, 12, delay)
                             end
                         end
                     end
                     --生成预警激光函数
-                    local function new_warning_laser_func(x, y, co, v, a, len, w0, w1)
+                    local function new_warning_laser_func(x, y, co, v, a, len, w0, w1, delay)
                         local t = len/v
-                        New(warning_laser, x, y, len, t, 1, 5, a, "mul+add", Color(255, 255, 255, 255), 60)
+                        local line = New(warning_laser, x, y, len, t, 1, 5, a, "mul+add", Color(255, 255, 255, 255), 60)
+                        line._warningCreateAt = delay
                     end
                     --生成激光函数
                     local function new_laser_func(x, y, co, v, a, len, w0, w1)
                         New(lead_laser, 1, co, x, y, v, a, len, w0, w1, 1, true, false, 60)
                     end
                     --预警激光
-                    link_laser(new_warning_laser_func, 15)
-                    task.Wait(30)
+                    link_laser(new_warning_laser_func, warningStep)
+                    task.Wait(pause)
                     --为最里层弹幕连上激光
                     PlaySound("lazer00")
-                    link_laser(new_laser_func, 10)
+                    link_laser(new_laser_func, firingStep)
                     --激光球爆炸
                     oneLayerBallAttack(1)
                     task.Wait(10)

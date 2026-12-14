@@ -442,6 +442,7 @@ _editor_class["s3_紫二符激光预警"].init = function(self, _x, _y, a)
 	lasttask = task.New(self, function()
 		laser._TurnHalfOn(self, 1, false)
 		self.w = 2
+		local delay = 30
 		local da = ran:Float(-0.5, 0.5)
 		lasttask = task.New(self, function()
 			task.MoveTo(400 * cos(a), 400 * sin(a), 30, MOVE_DECEL)
@@ -450,7 +451,9 @@ _editor_class["s3_紫二符激光预警"].init = function(self, _x, _y, a)
 		do
 			local aerfa, _d_aerfa = (0), (1)
 			local aa, _d_aa = (a + 180), (da)
-			for _ = 1, 90 do
+			local sweep = 90
+			self._warningCreateAt = self.timer + sweep + delay
+			for _ = 1, sweep do
 				self.l2 = 1750 * sin(aerfa)
 				self.rot = aa
 				task._Wait(1)
@@ -458,7 +461,7 @@ _editor_class["s3_紫二符激光预警"].init = function(self, _x, _y, a)
 				aa = aa + _d_aa
 			end
 		end
-		task._Wait(30)
+		task._Wait(delay)
 		lasttask = task.New(self, function()
 			PlaySound("lazer00", 0.5, 0, false)
 			do
@@ -737,12 +740,14 @@ _editor_class["s3_紫三符射线"].init = function(self, _x, _y, v, a)
 		self.layer = LAYER_ENEMY_BULLET-1
 		self.bound = false
 		self.rot = a
+		local wait, extend, hold = 61, 18, 60
+		self._warningOffAt = self.timer + wait + extend + hold + 1
 		laser._TurnOn(self, 1, false, false)
-		task._Wait(61)
+		task._Wait(wait)
 		PlaySound("lazer00", 0.5, 0, false)
 		do
 			local l, _d_l = (40), (v * 2)
-			for _ = 1, 18 do
+			for _ = 1, extend do
 				self.l1 = 1.1 * l
 				self.l2 = 0.4 * l
 				self.l3 = 1.1 * l
@@ -752,7 +757,7 @@ _editor_class["s3_紫三符射线"].init = function(self, _x, _y, v, a)
 		end
 		self.node = 0
 		SetV2(self, v, a, true, false)
-		task._Wait(60)
+		task._Wait(hold)
 		_del(self, true)
 	end)
 end
@@ -764,12 +769,14 @@ _editor_class["s3_紫三符射线2"].init = function(self, _x, _y, v, a)
 		self.layer = LAYER_ENEMY_BULLET-1
 		self.bound = false
 		self.rot = a
+		local wait, extend, hold = 61, 18, 60
+		self._warningOffAt = self.timer + wait + extend + hold + 1
 		laser._TurnOn(self, 1, false, false)
-		task._Wait(61)
+		task._Wait(wait)
 		PlaySound("lazer00", 0.5, 0, false)
 		do
 			local l, _d_l = (40), (v * 2)
-			for _ = 1, 18 do
+			for _ = 1, extend do
 				self.l1 = 0.9 * l
 				self.l2 = 0.4 * l
 				self.l3 = 0.9 * l
@@ -779,7 +786,7 @@ _editor_class["s3_紫三符射线2"].init = function(self, _x, _y, v, a)
 		end
 		self.node = 0
 		SetV2(self, v, a, true, false)
-		task._Wait(60)
+		task._Wait(hold)
 		_del(self, true)
 	end)
 end

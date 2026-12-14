@@ -1890,19 +1890,21 @@ _editor_class["stage_3_boss_yuyuko_NoSpell3_all_lasereffect"].init = function(se
 	self.rot, self.bound = an.an, false
 	self.da = 0
 	lasttask = task.New(self, function()
-		laser._TurnOn(self, 15, false, true)
+		local rise, sweep, hold = 15, 30, 480
+		self._warningOffAt = self.timer + rise + sweep + 15 + hold + sweep
+		laser._TurnOn(self, rise, false, true)
 		lasttask = task.New(self, function()
 			ex.SmoothSetValueTo("da", dsa, 30, MOVE_DECEL, nil, 0, MODE_SET)
 		end)
 		do
-			for _ = 1, 30 do
+			for _ = 1, sweep do
 				self.rot = an.an + self.da * i
 				task._Wait(1)
 			end
 		end
 		task._Wait(15)
 		do
-			for _ = 1, 480 do
+			for _ = 1, hold do
 				self.rot = an.an + dsa * i
 				task._Wait(1)
 			end
@@ -1911,7 +1913,7 @@ _editor_class["stage_3_boss_yuyuko_NoSpell3_all_lasereffect"].init = function(se
 			ex.SmoothSetValueTo("da", 0, 30, MOVE_DECEL, nil, 0, MODE_SET)
 		end)
 		do
-			for _ = 1, 30 do
+			for _ = 1, sweep do
 				self.rot = an.an + self.da * i
 				task._Wait(1)
 			end

@@ -85,6 +85,144 @@ void checkForecast() {
             v[11] = 0;
         }
     }
+    // 只知道创建时间时，允许经过；预计到期后降低该位置的可靠性。
+    {
+        Moving cue{};
+        auto &r=cue.row.v;
+        r[3]=0; r[6]=8; r[12]=3; r[16]=14; r[17]=4;
+        Safety birth({0,0}, {{1,cue}}, 33, 1, 12, lasers);
+        assert(birth.reliable[0][32]&center);
+        assert(!(birth.reliable[1][32]&center));
+        assert(birth.free[1][32]&center);
+        assert(birth.lineClear.empty());
+        Moving line = cue;
+        auto &v = line.row.v;
+        v[3] = 3;
+        v[4] = -80;
+        v[6] = 0;
+        v[7] = 160;
+        v[15] = 8;
+        Safety lit({0,0}, {{1,line}}, 33, 1, 12, lasers);
+        assert(lit.free[1][32] & center);
+        assert(lit.room[0][32] & center);
+        assert(!(lit.room[1][32] & center));
+        assert(P::steadyMask(lit, 0)[32] & center);
+        assert(!(P::steadyMask(lit, 1)[32] & center));
+        assert(P::steadyMask(lit, 1)[48] & center);
+        r[16]=1; r[14]=7;
+        assert(observedMotion(cue.row,nullptr,0).vx==0);
+        r[12]=0;
+        auto prior=cue.row;
+        prior.v[4]=10;
+        assert(observedMotion(cue.row,&prior,1).vx==7);
+        r[16]=0;
+        assert(observedMotion(cue.row,&prior,1).vx==-10);
+        assert(observedMotion(cue.row,&prior,2).vx==0);
+    }
+    // 倒计时以观测为零点。第 14 帧亮起，16 帧两侧释放，18 帧中点也可站。
+    {
+        Row signal{};
+        auto &v=signal.v;
+        v[2]=201; v[3]=3; v[4]=-60; v[7]=120; v[12]=3;
+        v[15]=8; v[16]=14; v[17]=9; v[18]=16; v[19]=18;
+        auto timed=observedMotion(signal,nullptr,0);
+        assert(timed.row.v[17]==1 && timed.fullUntil==16 && timed.until==18);
+        Safety grid({0,0},{{1,timed}},33,1,12,lasers);
+        auto side=center << 30;
+        assert(grid.free[0][32]&center);
+        assert(!(grid.free[1][32]&side) && !(grid.free[2][32]&center));
+        assert((grid.free[3][32]&side) && !(grid.free[3][32]&center));
+        assert(!(grid.free[4][32]&center) && (grid.free[5][32]&center));
+        assert(grid.room[5][32]&center);
+        assert(!timed.expired(17) && timed.expired(18));
+        // 旧格式的末两列是坐标，不能冒充时间。当前真实判定仍须保留。
+        v[11]=1; v[12]=1; v[17]=0;
+        auto old=observedMotion(signal,nullptr,0);
+        assert(!old.expired(30));
+        v[17]=8; v[18]=v[19]=1;
+        auto ending=observedMotion(signal,nullptr,0);
+        assert(ending.expired(1));
+        Frame now;
+        now.add(signal,33);
+        assert(now.shapes.size()==1 && now.shapes.front().hit(0,0));
+        Safety released({0,0},{{1,ending}},33,1,12,lasers);
+        assert(released.free[0][32]&center);
+    }
+    // 变宽光束从高处向下伸展。只移动光头也会改变 13 帧后的安全区。
+    {
+        Row prev{};
+        auto &p = prev.v;
+        p[3] = 12;
+        p[5] = 190;
+        p[6] = 30;
+        p[8] = -90;
+        p[11] = p[12] = 1;
+        p[14] = 80;
+        p[15] = p[16] = 7.5;
+        Row now = prev;
+        now.v[14] += 10;
+        auto beam = observedMotion(now, &prev, 1);
+        assert(beam.growth == 10 && !Shape(now).hit(0, 0));
+        assert(Shape(extrapolateObserved(beam, 13)).hit(0, 0));
+        assert(extrapolateObserved(beam, 48).v[7] == 240);
+        Safety forecast({0,0}, {{1,beam}}, 41, 1, 12, lasers);
+        assert(!(forecast.free[0][32] & center));
+        assert(observedMotion(now, nullptr, 0).growth == 0);
+        assert(observedMotion(now, &prev, 2).growth == 0);
+        now.v[7] += 10;
+        now.v[14] -= 20;
+        assert(observedMotion(now, &prev, 1).growth == 0);
+    }
+    // 光源每帧右移 1，光轴每帧转 1°。矩形中心的圆弧位移不能重复算作平移。
+    {
+        Row prev{};
+        prev.v[3] = 11;
+        prev.v[12] = 1;
+        prev.v[4] = prev.v[6] = 295;
+        prev.v[7] = 120;
+        Row now = prev;
+        now.v[4] = 1 + 295 * std::cos(pi / 180);
+        now.v[5] = 295 * std::sin(pi / 180);
+        now.v[8] = 1;
+        auto end = extrapolateObserved(observedMotion(now, &prev, 1), 89);
+        assert(std::abs(end.v[4] - 90) < 1e-7 && std::abs(end.v[5] - 295) < 1e-7);
+    }
+    // 未定时的椭圆提示使用角度，不得把提示类型 2 当成实际椭圆的方向余弦开关。
+    {
+        Row oval{};
+        oval.v[3] = 1;
+        oval.v[6] = 8;
+        oval.v[7] = 4;
+        oval.v[12] = 3;
+        oval.v[17] = 2;
+        Shape shape(extrapolateObserved(observedMotion(oval, nullptr, 0), 1));
+        assert(std::abs(shape.x0 + 8) < 1e-5 && std::abs(shape.y1 - 4) < 1e-5);
+    }
+    // 同一束光的中央短段和全长按不同倒计时投影。第 13 帧仍可站，
+    // 第 14 帧只封中点，直到第 20 帧才封住两侧。
+    motion.clear();
+    auto warn = [&](int part, int length, int wait) {
+        auto &r = motion[65536 + part].row.v;
+        r[1] = 1;
+        r[2] = part;
+        r[3] = 3;
+        r[4] = -length / 2;
+        r[7] = length;
+        r[12] = 3;
+        r[15] = 10;
+        r[16] = wait;
+        r[17] = 1;
+    };
+    warn(201, 100, 20);
+    warn(203, 10, 14);
+    Safety beam({0, 0}, motion, 30, 1, 12, lasers);
+    const auto sides = (center << 26) | (center >> 26);
+    assert(beam.free[0][32] & center);
+    for (int j = 1; j < 7; ++j) {
+        assert(!(beam.free[j][32] & center));
+        assert((beam.free[j][32] & sides) == sides);
+    }
+    assert(!(beam.free[7][32] & (center | sides)));
 }
 
 void checkClearance() {
@@ -133,6 +271,44 @@ template <int axis> void checkGaps(int sign) {
     P::exits<axis>(q, e);
     P::spread<axis, false>(impulse, e, result);
     assert(result[origin] == 0);
+}
+
+void checkCaptureMode() {
+    using namespace refuge;
+    refuge_reset(30);
+    assert(playerMotion.top == 208); // 独立原版后端
+    refuge_configure_capture(0,192);
+    assert(!driver.localPlanner.aimEnabled && playerMotion.top == 192);
+    assert(!inside({0,193}) && playerMotion.step({0,191},0,1,false).y == 192);
+    assert(P::heightCost(-208) == 0 && P::heightCost(-144) == 0);
+    assert(P::heightCost(-138) == 1 && P::heightCost(0) == 24);
+    // 横向通道受限时，允许先向上避让，仍对长时间停留在高位计费。
+    auto &idle = driver.localPlanner;
+    idle.constrained = 1;
+    assert(idle.rowCost(0) - idle.rowCost(-144) == 24);
+    idle.constrained = 0;
+    std::unordered_map<int, Driver::PhaseLaserHint> lasers;
+    std::unordered_map<int64_t, Moving> motion;
+    auto &r = motion[1].row.v;
+    r[4] = 120; r[5] = 96; r[6] = 16; r[11] = 1; r[12] = 5; r[17] = 1;
+    Point pos{0, -176};
+    assert(P::observedAim(motion,pos).active);
+    // 不开枪时，提供侧面的有效受弹目标必须与没有目标时得到相同输入。
+    auto empty=std::make_unique<P>();
+    Point control=pos;
+    for (int t=0;t<P::delay+P::refresh;++t) {
+        pos=idle.step(pos,motion,30,1,lasers);
+        control=empty->step(control,{},30,1,lasers);
+        assert(pos.x==control.x && pos.y==control.y);
+    }
+    assert(pos.x==0 && pos.y==-176 && !idle.aim.active && idle.aimedUpdates==0);
+    auto grid=std::make_unique<Safety>(Point{0,192},motion,30,1,P::delay,lasers);
+    assert(grid->standable(0)[32] && !grid->standable(0)[33]);
+    refuge_reset(30);
+    refuge_configure_capture(1,192);
+    driver.localPlanner.step(pos,motion,30,1,lasers);
+    assert(driver.localPlanner.aimedUpdates==1);
+    refuge_reset(33);
 }
 
 void checkReplayStyle() {
@@ -1161,6 +1337,7 @@ int main() {
     checkConvexProjection<refuge::FieldSafety>();
     checkForecast();
     checkClearance();
+    checkCaptureMode();
     checkReplayStyle();
     checkDistant<Safety>();
     checkDistant<refuge::FieldSafety>();

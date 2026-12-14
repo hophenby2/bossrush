@@ -116,6 +116,9 @@ local function createCard(difficulty)
                     local obj = stg.newSimpleBullet(x + 40*cos(a + 90*u), y + 40*sin(a + 90*u), stg.ball_mid, COLOR_YELLOW, true)
                     obj.rot = a
                     obj.colli = false
+                    local arming, halfX, halfY = 25, 10, 5
+                    obj._warningActiveAt = arming
+                    obj._warningHalfX, obj._warningHalfY = halfX, halfY
                     robject.set_color(obj, "mul+add", 0, 255, 255, 255)
                     setSize(obj, 5, 5)
                     --velchTask(obj, 4, 0, a + da, 60)
@@ -131,8 +134,8 @@ local function createCard(difficulty)
                     end)
                     --判定模块
                     task.New(obj, function()
-                        task.Wait(25)
-                        obj.a, obj.b = 10, 5
+                        task.Wait(arming)
+                        obj.a, obj.b = halfX, halfY
                         obj.colli = true
                         obj.rect = true
                     end)
@@ -144,13 +147,14 @@ local function createCard(difficulty)
     --预警线
     B.warning_laser = EISlib.Bullet.Shooter.createBulletClass(
             function(diff, rank)
-                local function create(x, y, rot)
+                local function create(x, y, rot, delay)
                     local obj = New(warning_laser,
                             x, y,
                             600, 10, 15, 5, rot, --len, l_t, wide, w_t, a
                             "mul+add", Color(255, 255, 0, 0), --blend, color
                             45 --disappear
                     )
+                    obj._warningCreateAt = delay
                     warning_laser.setTrailLength(obj, 40)
                     obj.bound = false
                 end
@@ -475,9 +479,10 @@ local function createCard(difficulty)
                     for _ = 1, count do
                         x, y, a = b.x, 224, Angle(b.x, 224, player.x, player.y)
                         PlaySound("sword")
-                        for _ = 1, 3 do
-                            B.warning_laser.create(x, y, a)
-                            task.Wait(10)
+                        local pulses, step = 3, 10
+                        for pulse = 1, pulses do
+                            B.warning_laser.create(x, y, a, (pulses-pulse+1)*step)
+                            task.Wait(step)
                         end
                         PlaySound("ch00")
                         x0, y0 = tranRot(ran:Float(-10, 10), 0, a - 0)
@@ -489,11 +494,12 @@ local function createCard(difficulty)
                     if rank == 4 then
                         x, y, a = b.x, 224, Angle(b.x, 224, player.x, player.y)
                         PlaySound("sword")
-                        for _ = 1, 3 do
+                        local pulses, step = 3, 10
+                        for pulse = 1, pulses do
                             for i = -1, 1 do
-                                B.warning_laser.create(x, y, a + 35*i)
+                                B.warning_laser.create(x, y, a + 35*i, (pulses-pulse+1)*step)
                             end
-                            task.Wait(10)
+                            task.Wait(step)
                         end
                         --task.Wait(15)
                         PlaySound("ch00")

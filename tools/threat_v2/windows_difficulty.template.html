@@ -35,6 +35,7 @@ aside{min-width:0;max-height:74vh;overflow:auto;scrollbar-color:#354960 transpar
 <select id="type" aria-label="类型"><option value="">符卡与非符</option><option value="1">符卡</option><option value="0">非符</option></select>
 <input id="query" type="search" placeholder="卡名、练习键或编号" aria-label="搜索">
 <select id="flag" aria-label="筛选"><option value="">全部记录</option><option value="damaged">其他敌机受伤</option><option value="depleted">其他敌机血量归零</option><option value="timed">有定时预警</option><option value="unknown">含未知时点预警</option><option value="diff">判定有差异</option><option value="hits">有接触</option><option value="clean">两组均无接触</option><option value="incomplete">有未完成规划</option></select>
+<select id="names" aria-label="同名入口"><option value="">保留全部入口</option><option value="a">同名取不开枪最高分</option><option value="b">同名取开枪最高分</option></select>
 <button id="reset">重置</button>
 </nav>
 <nav><button id="full" aria-pressed="true">各自全程</button><button id="common" aria-pressed="false">共同时间段</button>
@@ -45,6 +46,7 @@ aside{min-width:0;max-height:74vh;overflow:auto;scrollbar-color:#354960 transpar
 <thead><tr><th>攻击阶段</th><th class="cool">不开枪</th><th class="warm">开枪</th><th>差值</th><th>峰值 · 关 / 开</th><th>整场接触帧 · 关 / 开</th></tr></thead>
 <tbody id="rows"></tbody></table></div><aside id="detail"></aside></div>
 <details><summary>怎么看分数与两组差异</summary>
+<p>同名筛选只合并同一作品、同一类型、名称完全相同的入口。按当前维度和时段选择得分最高的入口，两组分数都来自该入口。按练习键搜索可以单独查看指定入口。</p>
 <p>每张卡用同一基础种子分别实跑，开枪组从开卡起持续射击。玩家走位会改变狙弹，击破也会改变敌机和弹场，所以两组差值包含所有这些影响。共同时间段截止到较早结束的一组。</p>
 <p>机控反映切键、短按、急停以及提前或延后 1、2 帧的风险。视野反映来弹方向分歧、远处进入自机附近的危险区域，以及旧观测外推 12、24 帧后的漏判。只对可见且有明确时点的预警应用倒计时。统计中的预警帧按在场帧计，不能当作不同预警的数量。</p>
 <p>两秒滑窗内先合成机控与视野再计算综合。三项都取全段平均的 60% 与最高窗口的 40%。不足两秒时只用全段一个窗口。无双风神与风神之神德从此前多种子测得的平台期开始计分。若提前结束，未进入平台的组显示空值。所有接触计数均为整场。</p>
@@ -62,7 +64,7 @@ $('total').textContent='共 '+num(R.length)+' / '+num(D.expected)+' 张　种子
 const damageTracked=R.some(r=>r.b.damaged!=null)
 if(!damageTracked){
  for(const v of ['damaged','depleted'])$('flag').querySelector('option[value="'+v+'"]').remove()
- $('damageInfo').textContent='本次 macOS 采集没有记录 Boss 和其他敌机的掉血量，CSV 中相关列留空。'
+ $('damageInfo').textContent='本次 macOS 采集未记录 Boss 和其他敌机的掉血量。'
 }
 const index=()=>Number($('axis').value)
 function score(x,field='score'){return x[scope]?.[field][index()]}
@@ -82,15 +84,27 @@ function render(){
  const term=normalize($('query').value),f=$('flag').value
  filtered=R.filter(r=>(!$('work').value||r.work===$('work').value)&&(!$('type').value||Number(r.spell)===+$('type').value)
  &&(!term||[r.key,r.name,r.id].some(s=>s!=null&&normalize(String(s)).includes(term)))
- &&(!f||(f==='clean'?!r.a.hits&&!r.b.hits:r.a[f]||r.b[f]))).sort((x,y)=>metric(y)-metric(x)||x.key-y.key)
+ &&(!f||(f==='clean'?!r.a.hits&&!r.b.hits:r.a[f]||r.b[f])))
+ const mode=$('names').value
+ if(mode){
+  const best=new Map()
+  for(const r of filtered){
+   const key=JSON.stringify([r.level,r.spell,r.name])
+   const old=best.get(key)
+   if(!old||(score(r[mode])??-Infinity)>(score(old[mode])??-Infinity))best.set(key,r)
+  }
+  filtered=[...best.values()]
+ }
+ filtered.sort((x,y)=>metric(y)-metric(x)||x.key-y.key)
  $('count').textContent=num(filtered.length)+' 张'
  const clean=filtered.filter(r=>!r.a.hits&&!r.b.hits).length
- $('note').textContent='差值为开枪减去不开枪。当前有 '+clean+' 张两组均无接触，'+filtered.filter(r=>r.a.diff||r.b.diff).length+' 张原生回调与几何接触存在差异。选择一行查看明细。'
+ $('note').textContent='差值用开枪分减去不开枪分，再保留一位小数。当前有 '+clean+' 张两组均无接触，'+filtered.filter(r=>r.a.diff||r.b.diff).length+' 张原生回调与几何接触存在差异。选择一行查看明细。'
  if(!filtered.some(r=>r.key===selected))selected=filtered[0]?.key
  $('rows').innerHTML=filtered.map(r=>{
- let d=diff(r)
+ const d=diff(r)
+ const change=d==null?'—':Math.abs(d)<.05?'0.0':(d>0?'+':'')+dec(d)
  return '<tr data-key="'+r.key+'" tabindex="0"><td>'+safe(r.name)+'<small>'+label(r)+'</small></td>'+item(score(r.a),'cool')+item(score(r.b),'warm')+
- '<td>'+(d>0?'+':'')+dec(d)+'</td><td>'+dec(score(r.a,'peak'))+' / '+dec(score(r.b,'peak'))+'</td><td>'+r.a.hits+' / '+r.b.hits+((r.a.diff||r.b.diff)?' *':'')+'</td></tr>'}).join('')
+ '<td>'+change+'</td><td>'+dec(score(r.a,'peak'))+' / '+dec(score(r.b,'peak'))+'</td><td>'+r.a.hits+' / '+r.b.hits+((r.a.diff||r.b.diff)?' *':'')+'</td></tr>'}).join('')
  $('list').scrollTop=0
  show(selected)
  const row=document.querySelector('.picked')
@@ -162,7 +176,7 @@ function show(key){
 function selectRow(e){let tr=e.target.closest('tr');if(tr){show(+tr.dataset.key);location.hash=selected}}
 $('rows').onclick=selectRow
 $('rows').onkeydown=e=>{if(e.key==='Enter')selectRow(e)}
-for(let id of ['axis','work','type','flag','query'])$(id).oninput=render
+for(let id of ['axis','work','type','flag','query','names'])$(id).oninput=render
 $('rank').oninput=()=>{selected=undefined;render()}
 for(let id of ['full','common'])$(id).onclick=()=>{scope=id;for(let q of ['full','common'])$(q).setAttribute('aria-pressed',String(q===scope));render()}
 $('reset').onclick=()=>{
@@ -170,6 +184,7 @@ $('reset').onclick=()=>{
  $('query').value='';selected=undefined;$('full').click()
  if(location.hash)location.hash=''
 }
+if(D.planner==='scored_safety_room_v19')document.querySelector('details').insertAdjacentHTML('beforeend','<p>v19 使用已显示的预警和光束自带的计时信息。明确的点亮与停判时间限定光束的生效区间，收束后仍有中央判定的光束先放开两侧。只知道创建时间的提示影响停留代价。其余运动依据当前观测外推。</p>')
 if(D.platform)document.querySelector('details').insertAdjacentHTML('beforeend','<p>曲线每 30 帧取一个窗口，另保留各项峰值和末尾窗口。移到图上查看附近的采样值及对应的窗口首帧。排名和评分使用全部逐帧窗口。</p>')
 render()
 </script></html>

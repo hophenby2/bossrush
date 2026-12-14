@@ -436,8 +436,10 @@ do
 			laser._TurnHalfOn(self, 1, true)
 			task._Wait(t0)
 			self.w = 6
-			laser._TurnOn(self, 10, true, true)
-			task._Wait(30)
+			local rise, hold = 10, 30
+			self._warningOffAt = self.timer + rise + hold
+			laser._TurnOn(self, rise, true, true)
+			task._Wait(hold)
 			laser._TurnOff(self, 10, true)
 		end)
 	end
@@ -1073,6 +1075,8 @@ do
 		lasttask = task.New(self, function()
 			self.rot = a
 			self.undestoryable = true
+			local extend = 60
+			self._warningOffAt = self.timer + extend + 1
 			laser._TurnOn(self, 1, false, false)
 			PlaySound("lazer01", 0.4, 0, false)
 			--_set_a(self, 0.25, a, false)
@@ -1084,7 +1088,7 @@ do
 			end)
 			do
 				local l, _d_l = (40), (3)
-				for _ = 1, 60 do
+				for _ = 1, extend do
 					self.l1 = 0.4 * l
 					self.l2 = 0.4 * l
 					self.l3 = 0.4 * l
@@ -4520,7 +4524,9 @@ do
 			self.rot = a
 			lasttask = task.New(self, function()
 				self.w = 12
-				laser._TurnOn(self, 4, true, true)
+				local rise, shrink = 4, 10
+				self._warningOffAt = self.timer + rise + shrink + 1
+				laser._TurnOn(self, rise, true, true)
 				lasttask = task.New(self, function()
 					task._Wait(5)
 					do
@@ -4535,8 +4541,8 @@ do
 					end
 				end)
 				do
-					local w, _d_w = (16), (-16 / 10)
-					for _ = 1, 10 do
+					local w, _d_w = (16), (-16 / shrink)
+					for _ = 1, shrink do
 						self.w = w
 						task._Wait(1)
 						w = w + _d_w
@@ -5949,9 +5955,13 @@ do
 			_object.set_color(self, "mul+add", 0, 255, 255, 255)
 			self.rot = a
 			lasttask = task.New(self, function()
+				-- 一组可见虚影共用一个创建时刻，不给每条装饰光带重复报时。
+				local flashes, delay = 10, 60
 				do
 					local aerfa, _d_aerfa = (-90), (360 / 20)
-					for _ = 1, 20 do
+					local pulse = 20
+					self._warningCreateAt = self.timer + pulse + flashes + delay
+					for _ = 1, pulse do
 						_object.set_color(self, "mul+add", 125 + 125 * sin(aerfa), 255, 255, 255)
 						task._Wait(1)
 						aerfa = aerfa + _d_aerfa
@@ -5959,14 +5969,15 @@ do
 				end
 				do
 					local v, _d_v = (0.02), (0.075)
-					for _ = 1, 10 do
+					for flash = 1, flashes do
+						if flash>1 then self._warningShown = true end
 						last = New(_editor_class["s2_一符使魔预警虚影"], self.x, self.y, self.rot, self.rot + 90, v, c)
 						last = New(_editor_class["s2_一符使魔预警虚影"], self.x, self.y, self.rot, self.rot - 90, v, c)
 						task._Wait(1)
 						v = v + _d_v
 					end
 				end
-				task._Wait(60)
+				task._Wait(delay)
 				last = New(_editor_class["s2_一符使魔:Lunatic"], self.x, self.y, 10, a, c, mode, self.x, self.y)
 				_del(self, true)
 			end)
@@ -6387,16 +6398,20 @@ do
 			_object.set_color(self, "mul+add", 0, 255, 255, 255)
 			self.rot = a
 			lasttask = task.New(self, function()
+				-- 一组可见虚影共用一个创建时刻，不给每条装饰光带重复报时。
+				local flashes, delay = 10, 60
 				do
 					local v, _d_v = (0.02), (0.065)
-					for _ = 1, 10 do
+					self._warningCreateAt = self.timer + flashes + delay
+					for flash = 1, flashes do
+						if flash>1 then self._warningShown = true end
 						last = New(_editor_class["s2_一符使魔预警虚影"], self.x, self.y, self.rot, self.rot + 90, v, c)
 						last = New(_editor_class["s2_一符使魔预警虚影"], self.x, self.y, self.rot, self.rot - 90, v, c)
 						task._Wait(1)
 						v = v + _d_v
 					end
 				end
-				task._Wait(60)
+				task._Wait(delay)
 				last = New(_editor_class["s2_二符权杖激光:Lunatic"], self.x, self.y, a)
 				_del(self, true)
 			end)
@@ -6466,7 +6481,9 @@ do
 			self.rot = a
 			lasttask = task.New(self, function()
 				self.w = 12
-				laser._TurnOn(self, 4, true, true)
+				local rise, shrink = 4, 10
+				self._warningOffAt = self.timer + rise + shrink + 1
+				laser._TurnOn(self, rise, true, true)
 				lasttask = task.New(self, function()
 					task._Wait(5)
 					do
@@ -6481,8 +6498,8 @@ do
 					end
 				end)
 				do
-					local w, _d_w = (16), (-16 / 10)
-					for _ = 1, 10 do
+					local w, _d_w = (16), (-16 / shrink)
+					for _ = 1, shrink do
 						self.w = w
 						task._Wait(1)
 						w = w + _d_w
@@ -6740,9 +6757,13 @@ do
 			laser._TurnHalfOn(self, 1, false)
 			self.rot = a
 			lasttask = task.New(self, function()
+				-- 一组可见虚影共用一个创建时刻，不给每条装饰光带重复报时。
+				local flashes, delay = 10, 60
 				do
 					local aerfa, _d_aerfa = (-90), (360 / 20)
-					for _ = 1, 20 do
+					local pulse = 20
+					self._warningCreateAt = self.timer + pulse + flashes + delay
+					for _ = 1, pulse do
 						_object.set_color(self, "mul+add", 125 + 125 * sin(aerfa), 255, 255, 255)
 						task._Wait(1)
 						aerfa = aerfa + _d_aerfa
@@ -6750,7 +6771,8 @@ do
 				end
 				do
 					local v, _d_v = (0.02), (0.075)
-					for _ = 1, 10 do
+					for flash = 1, flashes do
+						if flash>1 then self._warningShown = true end
 						last = New(_editor_class["s2_三符激光预警虚影"], self.x, self.y, self.rot, self.rot + 90, v, c)
 						last = New(_editor_class["s2_三符激光预警虚影"], self.x, self.y, self.rot, self.rot - 90, v, c)
 						task._Wait(1)
@@ -6758,7 +6780,7 @@ do
 					end
 				end
 				laser._TurnOff(self, 5, false)
-				task._Wait(60)
+				task._Wait(delay)
 				last = New(_editor_class["s2_三符射线"], self.x, self.y, 12, a, c, v1)
 				_del(self, true)
 			end)
@@ -6802,6 +6824,8 @@ do
 			self.bound = false
 			lasttask = task.New(self, function()
 				self.rot = a
+				local extend, hold = 120, 270
+				self._warningOffAt = self.timer + extend + hold + 1
 				laser._TurnOn(self, 1, false, false)
 				PlaySound("lazer00", 0.4, 0, false)
 				v1 = v1 or 0.25*60
@@ -6813,7 +6837,7 @@ do
 				end)
 				do
 					local l, _d_l = (0), (v1/60 * 10)
-					for _ = 1, 120 do
+					for _ = 1, extend do
 						self.l1 = l
 						self.l2 = l
 						self.l3 = l
@@ -6821,7 +6845,7 @@ do
 						l = l + _d_l
 					end
 				end
-				task._Wait(270)
+				task._Wait(hold)
 				_del(self, true)
 			end)
 		end

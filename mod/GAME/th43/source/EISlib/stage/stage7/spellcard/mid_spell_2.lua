@@ -72,7 +72,9 @@ local function createCard(difficulty)
                             a, "mul+add", Color(255, 255, 0, 0), 60)
                     --PlaySound("lazer00")
                     task.New(ls, function()
-                        task.Wait(40)
+                        local delay = 40
+                        ls._warningCreateAt = ls.timer + delay
+                        task.Wait(delay)
                         --以下是产生新的弹幕
                         local obj = stg.newBullet(x, y, stg.arrow_mid, COLOR_DEEP_RED, true)
                         robject.set_color(obj, "mul+add", 255, 255, 255, 255)
@@ -102,7 +104,9 @@ local function createCard(difficulty)
                     PlaySound("lazer00")
                     _connect(_boss, obj, 0, true)
                     task.New(obj, function()
-                        task.Wait(60)
+                        local delay = 60
+                        obj._warningCreateAt = obj.timer + delay
+                        task.Wait(delay)
                         PlaySound("lazer01")
                         _connect(_boss, New(lead_laser,
                                 1, COLOR_BLUE, --type, co

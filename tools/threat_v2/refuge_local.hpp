@@ -66,6 +66,8 @@ struct SafetyGrid {
     static constexpr double spreadLimit = 3., spreadPerRefresh = 1.;
     std::array<Rows, pitch == 1 ? horizon : 0> room{};
     std::array<Rows, horizon> reliable{};
+    // 仅有定时创建预告的局部窗口才需要光路掩码。它只参与停留费用。
+    std::vector<Rows> lineClear;
     Rows board{};
     // 先在整个窗口量弹框余量，包括刚越过板边的子弹。只有选择落点时才裁掉屏外像素。
     Rows standable(int t) const {
@@ -182,7 +184,7 @@ struct SafetyGrid {
             // 预警本身不造成碰撞，但已显示的完整光柱会影响随后可用的空间。
             auto hint = lasers.find(int(r[1]));
             bool phase = r[3] == 3 && hint != lasers.end();
-            bool warning = r[3] == 3 && r[12] == 3 && (r[17] == 1 || r[17] == 2);
+            bool warning = r[12] == 3 && (r[17] == 1 || r[17] == 2 || r[17] == 4);
             bool timedObject = r[12] == 3 && r[17] == 3;
             bool forecast = r[11] == 1;
 #ifdef REFUGE_ROOM
@@ -224,7 +226,8 @@ struct SafetyGrid {
                 int t = delay + skip + (j + 1) * spacing;
                 if constexpr (side == 1)
                     if (!free[j][0]) continue;
-                if (timedObject && t < r[16])
+                if (m.expired(t)) break;
+                if ((timedObject || (warning && r[17] != 2)) && t < r[16])
                     continue;
                 Point delta{t * m.vx, t * m.vy};
                 double beamLength = r[7];
@@ -285,7 +288,7 @@ struct SafetyGrid {
                             projected.v[19] = r[19] + delta.y;
                         }
                     }
-                    if (!phase && !learned && type == 3)
+                    if (!phase && !learned && type == 3 && (!m.fullUntil || t < m.fullUntil))
                         projected.v[7] += growth;
                     if (learned) {
                         projected.v[4] = r[4] + delta.x;
@@ -308,8 +311,7 @@ struct SafetyGrid {
                         projected.v[7] = h.length;
                         projected.v[8] = h.angle + m.vr * std::min(double(t), h.rotationLeft);
                         projected.v[15] = h.width / 2;
-                    } else if (warning && r[17] == 1 && t < r[16])
-                        return;
+                    }
                     Shape s(projected);
                     int left = std::max(0, int(std::ceil((s.x0 - origin.x - ex) / pitch))),
                         right = std::min(side - 1, int(std::floor((s.x1 - origin.x + ex) / pitch)));
@@ -368,8 +370,20 @@ struct SafetyGrid {
                 const auto [ex, ey] = forecastPadding(m, t, margin);
                 const double pad = margin + .5 * pitch;
 #ifdef REFUGE_ROOM
-                // 预警的激活时点未知，真实判定段仍独立扣除。
-                if (!phase && ((warning && r[17] == 2) || (type==3 && m.growth>0 && !r[11]))) {
+                // 未知时点和只知道创建时点的提示都保留通行能力。
+                if (!phase && ((warning && (r[17] == 2 || r[17] == 4)) || (type==3 && m.growth>0 && !r[11]))) {
+                    if constexpr (pitch == 1 && side > 1) {
+                        // 可见光路到期后不宜原地等待。取消停留优惠，按同一套安全区余量计费。
+                        if (type == 3 && warning && r[17] == 4) {
+                            project(room[j], pad + holdMargin, pad + holdMargin, pad + holdMargin);
+                            if (lineClear.empty()) {
+                                Rows clear;
+                                clear.fill(range(0, side - 1));
+                                lineClear.assign(horizon, clear);
+                            }
+                            project(lineClear[j], ex, ey, pad);
+                        }
+                    }
                     project(reliable[j], ex, ey, pad);
                     continue;
                 }
@@ -463,6 +477,7 @@ struct LocalPlanner {
             return std::min(aimCap, int(std::round(miss * aimGain)));
         }
     } aim;
+    bool aimEnabled = true;
     int aimedUpdates = 0;
     static Aim observedAim(const std::unordered_map<int64_t, Moving> &motion, Point start) {
         for (const auto &entry : motion) {
@@ -501,6 +516,9 @@ struct LocalPlanner {
         for (int j = first + 1; j <= last; ++j)
             for (int y = 0; y < Safety::height; ++y)
                 steady[y] &= area.free[j][y];
+        if (!area.lineClear.empty())
+            for (int y = 0; y < Safety::height; ++y)
+                steady[y] &= area.lineClear[t][y];
         return steady;
     }
     // 只给相邻切片中同一个像素都留有实体余量的位置减费。原有的可站掩码、
@@ -892,10 +910,16 @@ struct LocalPlanner {
         covered |= covered << 2;
         return covered | (covered << 4);
     }
+    // 越靠近上方发弹源，观察到威胁后可用的反应时间通常越短。
+    // 下方留出无需调整的空间。高位只增加像素费，不裁掉可走通道。
+    static constexpr int lowBandTop = -144, heightStep = 6;
+    static int heightCost(double y) {
+        return int(std::round(std::max(0., y - lowBandTop) / heightStep));
+    }
     int rowCost(double y) const {
         // 有足够长的横移通道时，少做无必要的纵向调整。通道变短就放开。
         const double keep = std::max(0., 1. - 4. * constrained);
-        return verticalCost(y) + int(std::round(keep * std::min(28., std::abs(y - startY) * .84)));
+        return verticalCost(y) + heightCost(y) + int(std::round(keep * std::min(28., std::abs(y - startY) * .84)));
     }
     void scoreReserve(const FieldSafety &all, const Tail &tail) {
         constexpr int W = FieldSafety::side, H = FieldSafety::height;
@@ -1001,6 +1025,22 @@ struct LocalPlanner {
     static constexpr int pulseCost = 220;
     bool repeatPulse = false;
     int pulseUpdates = 0;
+    // 已出现的宽光束可能随载体沿轴线移动。按撤出光带所需的横向距离给两侧
+    // 计软费用，不假定未来平移方向、速度或时长。实际封路仅使用到期的矩形。
+    void visibleBeams(const std::unordered_map<int64_t, Moving> &motion) {
+        preparation.zones.clear();
+        for (const auto &e : motion) {
+            const auto *r = e.second.row.v;
+            if (r[3] != 11 || r[12] != 3 || r[17] != 3)
+                continue;
+            const double a = r[8] * pi / 180;
+            const Point axis{std::cos(a), std::sin(a)};
+            const Point source{r[4] - r[6] * axis.x, r[5] - r[6] * axis.y};
+            // 腾出一个半宽需要的时间也要留在规划窗口内，真实封路时间不提前。
+            const int lead = int(std::ceil(r[7] / playerMotion.slow));
+            preparation.zones.push_back({source, axis, 2 * r[6], r[7], int(r[16]) - lead, e.second.until});
+        }
+    }
     // 从最后一帧实况生成全场风险层。预测尚未出现的波次只增加费用，不能封死退路。
     void patternRisk(FieldSafety &all, LocalSafety &area, int tick) {
         patternCost.clear();
@@ -1046,7 +1086,7 @@ struct LocalPlanner {
                 }
             };
             for (const auto &z : preparation.zones) {
-                if (lead < z.remaining) continue;
+                if (lead < z.remaining || (z.until > 0 && lead >= z.until)) continue;
                 for (int y=0; y<FieldSafety::height; ++y) {
                     double dy=4*y-224-z.center.y;
                     for (int x=0; x<FieldSafety::side; ++x) {
@@ -1818,11 +1858,12 @@ struct LocalPlanner {
                 start = advance(start, key);
             LocalSafety area(start, motion, level, margin, delay, lasers);
 #ifdef REFUGE_ROOM
-            aim = observedAim(motion, start);
+            aim = aimEnabled ? observedAim(motion, start) : Aim{};
             aimedUpdates += aim.active;
             FieldSafety all({0, 0}, motion, level, margin, delay, lasers);
             Tail tail({0, 0}, motion, level, margin, delay, lasers);
             startY = start.y;
+            visibleBeams(motion);
             patternRisk(all, area, observations-1);
             scoreReserve(all, tail);
             streamRisk(start, area, observations-1);

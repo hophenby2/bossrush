@@ -36,7 +36,7 @@ return function(class, EX, laser)
         init=function(o,x,y,angle)
             laser.init(o,EX.color(6),x,y,angle*RAD,0,LASER_LENGTH,0,1.2,0,0)
             o.keine_phase,o.keine_timer=1,0
-            o._native_laser_phase={'keine_phase','keine_timer',LASER_END,LASER_WIDTH}
+            o._native_laser_phase={'keine_phase','keine_timer',LASER_END,LASER_WIDTH,LASER_START,LASER_HIT, LASER_ACTIVE}
             o.bound,o.colli,o.alpha=false,false,1
         end,
         frame=function(o)

@@ -1393,7 +1393,9 @@ _editor_class["s3_妹红激光预警"].init = function(self, _x, _y, a, nandu)
 		task._Wait(15)
 		laser._TurnOff(self, 20, true)
 		task._Wait(20)
-		laser._TurnOn(self, 10, false, true)
+		local rise = 10
+		self._warningOffAt = self.timer + rise
+		laser._TurnOn(self, rise, false, true)
 		misc.ShakeScreen(30, 3)
 		PlaySound("enep00", 0.3, self.x / 256, false)
 		do
@@ -2846,7 +2848,9 @@ _editor_class["s3_sc3_A1_1"].init = function(self, _x, _y, a)
 		task._Wait(15)
 		laser._TurnOff(self, 20, true)
 		task._Wait(20)
-		laser._TurnOn(self, 10, false, true)
+		local rise = 10
+		self._warningOffAt = self.timer + rise
+		laser._TurnOn(self, rise, false, true)
 		laser._TurnOff(self, 50, true)
 		_del(self, true)
 	end)

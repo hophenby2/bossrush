@@ -374,11 +374,13 @@ local function createCard(difficulty)
                             61  --disapear
                     )
                     task.New(obj, function()
-                        for x = 1, 90, 3 do
+                        local sweep, delay = 30, 30
+                        obj._warningCreateAt = obj.timer + sweep + delay
+                        for x = 1, sweep * 3, 3 do
                             EISlib.Bullet.Laser.laser.setRot(obj, -90 + da*sin(x))
                             task.Wait(1)
                         end
-                        task.Wait(30)
+                        task.Wait(delay)
                         --真激光
                         New(lead_laser, 1, color, obj.x, obj.y, --type, color
                                 8, obj.rot, --v, a

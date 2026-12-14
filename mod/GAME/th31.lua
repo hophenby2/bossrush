@@ -2460,7 +2460,8 @@ lw207_familiar = class.th08_combat.actor("ecldata3sp:58", {
 ---  DESPAWNING（despawnDuration 帧）：宽度线性收到 0，判定留到 hitboxEndDelay。
 lw207_laser = Class(laser, {
     init = function(self, x, y, angle, color, start_time)
-        self._native_laser_phase = { "lw207_state", "lw207_timer", 20, 12 }
+        -- 末两项给可见的预热线标出展开和中点的计时门限，省略中点时沿用展开门限。
+        self._native_laser_phase = { "lw207_state", "lw207_timer", 20, 12, start_time, LASER_HITBOX_START, LASER_DURATION }
         ---laser:init(index, x, y, rot, l1, l2, l3, w, node, head)（THlib/laser/laser.lua:35）
         ---l1/l2/l3 = 尾/身/头三段长度；这里只要一段 640 的身部。
         ---★ 参数是**我们坐标系的弧度**；THlib 的 `rot` 是**角度制**（AGENTS.md C1）⇒ 这里乘 RAD。
@@ -3409,7 +3410,7 @@ lw209_bullet = Class(bullet, {
 ---光柱（ins_114）。状态机见头部注释；`alpha = 1` 是 THlib laser:frame 开判定的条件。
 lw209_laser = Class(laser, {
     init = function(self, x, y, angle)
-        self._native_laser_phase = { "lw209_state", "lw209_timer", 20, 10 }
+        self._native_laser_phase = { "lw209_state", "lw209_timer", 20, 10, LASER_START_TIME, nil, LASER_DURATION }
         self._visual_width_factor = 2
         ---laser:init(index, x, y, rot, l1, l2, l3, w, node, head)（THlib/laser/laser.lua:35）
         ---l1/l2/l3 = 尾/身/头三段长度；这里只要一段 600 的身部。
@@ -5082,7 +5083,7 @@ lw212_bullet = Class(bullet, {
 ---`alpha = 1` 是 THlib laser:frame 开判定的条件。
 lw212_laser = Class(laser, {
     init = function(self, x, y, angle)
-        self._native_laser_phase = { "lw212_state", "lw212_timer", 60, 32 }
+        self._native_laser_phase = { "lw212_state", "lw212_timer", 60, 32, LASER_START_TIME, LASER_HITBOX_START, LASER_DURATION }
         self._visual_width_factor = 2
         ---laser:init(index, x, y, rot, l1, l2, l3, w, node, head)（THlib/laser/laser.lua:35）
         ---l1/l2/l3 = 尾/身/头三段长度；这里只要一段 512 的身部。
@@ -9654,7 +9655,7 @@ end
 laser_cls = Class(laser, {
     ---★ ang = **我们坐标系的弧度**（跟本文件其它 laser 类同一个口径，见文件头「角度单位」）。
     init = function(self, x, y, ang, color)
-        self._native_laser_phase = { "lw_state", "lw_t", 30, 16 }
+        self._native_laser_phase = { "lw_state", "lw_t", 30, 16, LASER_START, LASER_HIT_START, LASER_DURATION }
         self._native_laser_start = 64
         self._visual_width_factor = 2
         ---laser:init(index, x, y, rot, l1, l2, l3, w, node, head)（THlib/laser/laser.lua:35）
@@ -15114,7 +15115,7 @@ local LG_PAUSE_STEP   = 10
 ---  DESPAWNING（despawnDuration 帧）：宽度线性收到 0，判定留到 hitboxEndDelay。
 local laser198 = Class(laser, {
     init = function(self, x, y, ang)
-        self._native_laser_phase = { "l198_state", "l198_t", 20, 16 }
+        self._native_laser_phase = { "l198_state", "l198_t", 20, 16, LG_START_TIME, LG_HITBOX_START, LG_DURATION }
         self._native_laser_flags=4
         ---laser:init(index, x, y, rot, l1, l2, l3, w, node, head)（THlib/laser/laser.lua:35）：
         ---第一位在 THlib 里就是**颜色组**；rot 是**角度制**的世界角（AGENTS.md C1）。
@@ -19735,7 +19736,7 @@ end
 ---光柱（ins_114 CREATE_LASER）。状态机见头部注释。
 local lw166_laser = Class(laser, {
     init = function(self, x, y, angle, color)
-        self._native_laser_phase = { "lw166_state", "lw166_t", 20, 8 }
+        self._native_laser_phase = { "lw166_state", "lw166_t", 20, 8, LASER_START_TIME, nil, LASER_DURATION }
         self._native_laser_type,self._native_laser_flags=1,4
         ---laser:init(index, x, y, rot, l1, l2, l3, w, node, head)（THlib/laser/laser.lua:35）
         ---l1/l2/l3 = 尾/身/头三段长度；这里只要一段 400 的身部。
@@ -21062,7 +21063,7 @@ end
 ---  显示仍保留全长，碰撞时由 visual_match 单独裁剪为原作有效段。
 local lw154_laser = Class(laser, {
     init = function(self, x, y, angle, color, p)
-        self._native_laser_phase = { "lw154_state", "lw154_t", p.despawn, p.width }
+        self._native_laser_phase = { "lw154_state", "lw154_t", p.despawn, p.width, p.startTime, p.hbStart, p.duration }
         self._native_laser_type,self._native_laser_speed=p.bulletType,p.speed
         ---laser:init(index, x, y, rot, l1, l2, l3, w, node, head)（THlib/laser/laser.lua:35）
 ---★ 参数是**我们坐标系的弧度**；THlib 的 `rot` 是**角度制**（AGENTS.md C1）⇒ 这里乘 RAD。
@@ -21611,7 +21612,7 @@ end
 ---  移植版直接把对象摆到**尾**上、把 l2 设成长度，画出来完全一样（同卡 162 的手法）。
 local lw158_laser = Class(laser, {
     init = function(self, x, y, angle, color, p)
-        self._native_laser_phase = { "lw158_state", "lw158_t", p.despawn, p.width }
+        self._native_laser_phase = { "lw158_state", "lw158_t", p.despawn, p.width, p.startTime, p.hbStart, p.duration }
         self._native_laser_type,self._native_laser_speed=p.bulletType,p.speed
         ---laser:init(index, x, y, rot, l1, l2, l3, w, node, head)（THlib/laser/laser.lua:35）
 ---★ 参数是**我们坐标系的弧度**；THlib 的 `rot` 是**角度制**（AGENTS.md C1）⇒ 这里乘 RAD。
@@ -22127,7 +22128,7 @@ end
 ---  移植版直接把对象摆到**尾**上、把 l2 设成长度，画出来完全一样（同卡 209 的手法）。
 local lw162_laser = Class(laser, {
     init = function(self, x, y, angle, color, p)
-        self._native_laser_phase = { "lw162_state", "lw162_t", p.despawn, p.width }
+        self._native_laser_phase = { "lw162_state", "lw162_t", p.despawn, p.width, p.startTime, p.hbStart, p.duration }
         self._native_laser_type,self._native_laser_speed=p.bulletType,p.speed
         ---laser:init(index, x, y, rot, l1, l2, l3, w, node, head)（THlib/laser/laser.lua:35）
 ---★ 参数是**我们坐标系的弧度**；THlib 的 `rot` 是**角度制**（AGENTS.md C1）⇒ 这里乘 RAD。
@@ -24181,7 +24182,7 @@ end
 ---------------------------------------------------------------
 lw146_laser = Class(laser, {
     init = function(self, x, y, ang)
-        self._native_laser_phase = { "lw146_state", "lw146_timer", 10, 16 }
+        self._native_laser_phase = { "lw146_state", "lw146_timer", 10, 16, LASER_START_TIME, nil, LASER_DURATION }
         self._native_laser_type,self._native_laser_flags=1,4
         self._visual_width_factor = 2
         ---laser:init(index, x, y, rot, l1, l2, l3, w, node, head)（THlib/laser/laser.lua:35）
@@ -25370,7 +25371,7 @@ end
 ---------------------------------------------------------------------
 local lw134_laser = Class(laser, {
     init = function(self, x, y, ang)
-        self._native_laser_phase = { "lw134_state", "lw134_t", 60, 8 }
+        self._native_laser_phase = { "lw134_state", "lw134_t", 60, 8, LASER_START, nil, LASER_DURATION }
         self._visual_width_factor = 2
         ---laser:init(index, x, y, rot, l1, l2, l3, w, node, head)（THlib/laser/laser.lua:35）
         ---★ 参数是**我们坐标系的弧度**；THlib 的 `rot` 是**角度制**（AGENTS.md C1）⇒ 这里乘 RAD。
@@ -26288,7 +26289,7 @@ local lw126_laser
 local lw126_node
 lw126_laser = Class(laser, {
     init = function(self, x, y, angle)
-        self._native_laser_phase = { "l_state", "l_timer", 20, 10 }
+        self._native_laser_phase = { "l_state", "l_timer", 20, 10, LASER_START_TIME, nil, LASER_DURATION }
         self._native_laser_type,self._native_laser_flags=1,4
         self._visual_width_factor = 2
         ---laser:init(index, x, y, rot, l1, l2, l3, w, node, head)（THlib/laser/laser.lua:35）
@@ -34295,7 +34296,7 @@ end
 local lw448_laser
 lw448_laser = Class(laser, {
     init = function(self, x, y, angle, color)
-        self._native_laser_phase = { "l448_state", "l448_timer", 10, 16 }
+        self._native_laser_phase = { "l448_state", "l448_timer", 10, 16, LASER_START_TIME, nil, LASER_DURATION }
         self._native_laser_type,self._native_laser_flags=1,6
         self._visual_width_factor = 2
         ---laser:init(index, x, y, rot, l1, l2, l3, w, node, head)（THlib/laser/laser.lua:35）
@@ -35527,7 +35528,7 @@ end
 local lw451_laser
 lw451_laser = Class(laser, {
     init = function(self, x, y, angle_our, color)
-        self._native_laser_phase = { "l451_state", "l451_timer", 20, 16 }
+        self._native_laser_phase = { "l451_state", "l451_timer", 20, 16, LASER_START_TIME, nil, LASER_DURATION }
         self._native_laser_type,self._native_laser_flags=1,6
         self._visual_width_factor = 2
         ---laser:init(index, x, y, rot, l1, l2, l3, w, node, head)（THlib/laser/laser.lua:35）。
