@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""把 v12 的七张 Windows 闭环记录导出为不依赖切片的轻量 HTML。"""
+"""把 v12 至 v14 的七张 Windows 闭环记录导出为不依赖切片的轻量 HTML。"""
 import argparse
 import base64
 import gzip
@@ -77,7 +77,7 @@ def load_card(run, scenes, key):
 
     meta, capture = read('refuge'), read('capture')
     n = meta['frames']
-    if (meta['route_planner'] != 'scored_safety_room_v12' or capture['ended'] != 'card_end'
+    if (meta['route_planner'] not in ('scored_safety_room_v12', 'scored_safety_room_v13', 'scored_safety_room_v14') or capture['ended'] != 'card_end'
             or not all(capture[k] for k in ('complete', 'geometry_complete', 'lifecycle_complete'))
             or n != capture['sampled_frames'] or int(capture['spec']['key']) != key):
         raise ValueError(f'{key} 版本不符或记录不完整')
@@ -132,6 +132,7 @@ def render(folder, key, data, meta):
         links += f'<a href="Compare-TH10.html?card={REPLAY_KEYS[key]}">原版录像对照</a>'
     page = TEMPLATE.read_text(encoding='utf8')
     fields = dict(NAME=title, GAME='东方'+game, KEY=key, FILE=filename(key), OPTIONS=options,
+                  VERSION=meta['route_planner'].rsplit('_', 1)[1],
                   AIM='击破 · 输出对位' if meta['aimed_updates'] else '耐久 · 无需对位',
                   LINKS=links, TIGHT=low, END=n-1, COUNT=len(marks)+1,
                   MARKS=jumps or f'<button data-jump="{n//2}">中段</button>',

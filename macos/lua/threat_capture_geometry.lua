@@ -122,6 +122,19 @@ function G.th07Trail(o,emit,tick)
     node(1)
     for i=2,tr.collision_count,6 do node(i) end
 end
+-- 仅用于已经显示的预热光柱。没有已知时点就返回 nil，由求解器记软费用。
+function G.laserWait(o,g)
+    if o.lw209_state then
+        -- th31.lua 的 lw209 在 t=110 转段，转段当帧仍判中点短段。
+        -- 采样时 timer 已自增，下个宿主帧才按整条激光判定。
+        return o.lw209_state==1 and 112-o.lw209_timer or 1
+    elseif G.windows and o.pl_tStart then
+        if g.flags%2==1 then return math.max(0,math.min(o.pl_hbStart,o.pl_tStart)-o.pl_t+1) end
+        return o.pl_state==0 and o.pl_tStart-o.pl_t+2 or 1
+    elseif G.windows and o.l198_state then
+        return o.l198_state==1 and 62-o.l198_t or 1
+    end
+end
 -- ExIns9/25在移动前直接判定：必须在调用处记下真正使用的原点，不能用帧末头位置反推。
 function G.spark(o,x,y,outer,inner,timer,emit)
     local angle=o.rot
@@ -177,6 +190,13 @@ function G.object(o,emit,issue,sourceTick,contactPrepared,volumeContext)
     -- 自机正式colli在非战斗Boss上直接返回。结卡后后端状态已释放，遗留外接框不再是障碍。
     if o.IsBoss and not o.is_combat then return end
     local group=attr(o,'group')
+    -- 二重火花的 Sub57 已完成 60 帧展开，当前光柱就是将生效的矩形。
+    -- sp_t 已自增，首次 spark_hit 使用 t=120。另用预警分部，不覆盖正式回调。
+    if o.th08_spark_script==6 and o.sp_t and o.sp_t>=60 and o.sp_t<=120 then
+        local a=o.rot
+        emit(o,201,11,o.x-o.sp_dx+295*cos(a),o.y-o.sp_dy+295*sin(a),
+            295,80,a,false,3,nil,128,0,121-o.sp_t,3)
+    end
     local visualSpark=o.th08_spark_script~=nil
     local role=(group==GROUP.ENEMY or group==GROUP.NONTJT) and 2 or (not visualSpark and (o.IsLaser or group==GROUP.LASER)) and 1 or 0
     local s=o.asl

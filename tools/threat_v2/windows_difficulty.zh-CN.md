@@ -2,6 +2,8 @@
 
 [双组对照表](difficulty-windows/index.html) · [原始分数和审计列](difficulty-windows/scores.csv) · [逐帧测量](difficulty-windows/windows.npz) · [七卡多种子基准](difficulty-v12/index.html)
 
+下表与仓库内的 Windows 数据是 v12 归档。当前源码使用相同编译开关时生成 v14，详见[避弹修复顺序与验证](避弹修复计划.md)。请用独立目录保存新批次。
+
 ## 本次结果
 
 Windows 原生练习入口共 1,304 项。排除道中 209 项、文花帖 85 项、原创试验场 22 项和整场重复入口 10 项，得到 11 作的 561 张符卡和 417 张非符。以下统计用种子基数 20260916。

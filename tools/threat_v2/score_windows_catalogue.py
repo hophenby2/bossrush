@@ -38,6 +38,12 @@ def read_run(path, key, mode, seed):
     audit = {k: raw[k] for k in take if k in raw}
     for k in ('margin_violation_frames','incomplete_plans','updates'):
         audit[k]=meta[k]
+    # 原归档没有这些字段。保留新版本的断路、提前更新与观测模型计数，避免把未测值补成零。
+    for k in ('route_planner', 'short_horizons', 'escape_plans', 'review_interval', 'early_updates',
+              'curve_samples', 'beam_samples', 'body_samples', 'beam_period', 'period_matches',
+              'pulse_updates', 'convergences', 'stream_updates', 'stream_pulls', 'stream_turns'):
+        if k in meta:
+            audit[k] = meta[k]
     return series, audit
 
 

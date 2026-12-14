@@ -275,3 +275,29 @@ end end
 row=collect({group=5,theis_port_object=true,enemys={},r0=40,r1=55,x=10,y=20,colli=false})[1]
 assert(row.shape==14 and row.active and row.a==40 and row.b==55)
 print('PASS 原生采样几何：标准弹/光、MHJ扫掠/实体/遮罩、火花、EIS变宽激光、使魔拖尾、力场与激光圈')
+
+-- F110、F219、F220 都是同一条光柱的预警，F221 全长生效。
+for _,windows in ipairs({false,true}) do
+    G.windows=windows
+    assert(G.laserWait({lw209_state=1,lw209_timer=1},{})==111)
+    assert(G.laserWait({lw209_state=1,lw209_timer=110},{})==2)
+    assert(G.laserWait({lw209_state=2,lw209_timer=1},{})==1)
+    assert(G.laserWait({},{})==nil)
+end
+G.windows=false
+local spark={th08_spark_script=6,group=5,sp_dx=12,sp_dy=-34,x=25,y=60,rot=-101.25,a=0,b=0,colli=false}
+local function warning(t)
+    spark.sp_t=t
+    for _,r in ipairs(collect(spark))do if r.role==3 then return r end end
+end
+assert(not warning(59) and not warning(121))
+local w=warning(60)
+assert(w.part==201 and w.shape==11 and w.u2==61 and w.u3==3 and not w.active)
+assert(warning(120).u2==1)
+G.spark(spark,spark.x-spark.sp_dx,spark.y-spark.sp_dy,160,128,120,function(_,part,shape,x,y,a,b,rot,active)
+    assert(part==1 and active and shape==w.shape)
+    near(x,w.x);near(y,w.y);near(a,w.a);near(b,w.b);near(rot,w.rot)
+end)
+spark.th08_spark_script=7
+assert(not warning(120))
+print('PASS 天网整段激活倒计时、二重火花展开与判定交接')

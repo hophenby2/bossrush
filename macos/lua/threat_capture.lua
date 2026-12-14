@@ -291,13 +291,7 @@ function T.install()
             end
             if current and start and g and g.phase==1 and not o._native_cancelled then
                 beginCheck()
-                local wait
-                if windows and o.pl_tStart then
-                    wait=o.pl_state==0 and o.pl_tStart-o.pl_t+2 or 1
-                    if g.flags%2==1 then wait=math.max(0,math.min(o.pl_hbStart,o.pl_tStart)-o.pl_t+1) end
-                elseif windows and o.l198_state then
-                    wait=o.l198_state==1 and 62-o.l198_t or 1
-                end
+                local wait=G.laserWait(o,g)
                 emit(o,201,3,o.x,o.y,o.l1,o.l2,o.rot,false,3,nil,o.l3,(g.width or o.w)/2,wait or 0,wait and 1 or 2)
                 flush()
             end

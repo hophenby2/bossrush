@@ -1,4 +1,4 @@
-// 安全区工具：只回答实际判定是否占据某点，不计算弹速/密度压力。
+// 实际判定与规划分开。观测模型只影响预测安全区与像素费用。
 // schema4 的全部正式形状；无缺省圆形。编译为独立离线工具，原发弹逻辑不变。
 #include <algorithm>
 #include <array>
@@ -28,11 +28,22 @@ namespace refuge {
 constexpr double pi=3.14159265358979323846;
 struct Row {double v[20];};
 struct Point {double x,y;};
-struct Moving {Row row;double vx=0,vy=0,vr=0,uncertaintyX=0,uncertaintyY=0;};
+#ifdef REFUGE_ROOM
+#include "refuge_patterns.hpp"
+#endif
+struct Moving {
+ Row row;
+ double vx=0,vy=0,vr=0,uncertaintyX=0,uncertaintyY=0;
+ Point jitter{};
+ bool steadyVelocity=false;
+#ifdef REFUGE_ROOM
+ LearnedPath learned{};
+#endif
+};
 constexpr double directionErrorDegrees=1.;
 Point directionPerceptionSpread(Point velocity){
  // 目测方向的固定小角度误差：横向误差随外推距离增长，扫掠区为梯形。
- // 这不是加速度；预测中心仍沿当前速度做a=0外推。
+ // 默认沿当前速度匀速外推。已验证的重复运动可以改变各层的预测中心。
  double slope=std::tan(directionErrorDegrees*pi/180);
  return {-velocity.y*slope,velocity.x*slope};
 }
@@ -49,6 +60,13 @@ Moving observedMotion(const Row&r,const Row*previous,double dt){
   m.vr=std::remainder(r.v[8]-previous->v[8],360.)/dt;
   if(std::hypot(m.vx,m.vy)>32)m.vx=m.vy=0;
  }else if(!previous&&(r.v[3]==0||r.v[3]==1||r.v[3]==2)&&r.v[16]==1){m.vx=r.v[14];m.vy=r.v[15];}
+#ifdef REFUGE_ROOM
+ else if(!previous&&r.v[3]==6){
+  // 首次看见扫掠弹时，这一拍的首尾坐标已随判定一起观测。
+  double dx=r.v[4]-r.v[18],dy=r.v[5]-r.v[19];
+  if(std::hypot(dx,dy)<=32){m.vx=dx;m.vy=dy;}
+ }
+#endif
  return m;
 }
 Row extrapolateObserved(const Moving&m,int k){
@@ -1026,7 +1044,34 @@ Run run(const Capture& c,int horizon=120,bool vertical=true){
 } // namespace refuge
 #ifdef REFUGE_LIBRARY
 namespace refuge {
-struct Motion {Row row;double tick;};
+struct Motion {
+ Row row;
+ double tick;
+#ifdef REFUGE_ROOM
+ // 只比较同一分部连续三次观测得到的两个位移。重复采样取同帧最后一份。
+ Point previous{};
+ bool consecutive=false;
+ ObservationTrack track{};
+ void remember(const Row &now, int t) {
+  if(tick!=t){
+   consecutive=tick==t-1 && row.v[3]==now.v[3];
+   previous={row.v[4],row.v[5]};
+   tick=t;
+  }
+  row=now;
+ }
+ Point deviation(const Moving &m, int t) const {
+  const auto &r=m.row.v;
+  if(!consecutive || tick!=t-1 || r[3]!=row.v[3] || r[12]!=0 ||
+     (r[3]>2 && r[3]!=6 && r[3]!=9))return {};
+  Point v{row.v[4]-previous.x,row.v[5]-previous.y};
+  if(std::hypot(v.x,v.y)>32 || std::hypot(r[4]-row.v[4],r[5]-row.v[5])>32)return {};
+  // 抑制浮点坐标噪声，偏差只拓宽可信范围，绝不改变外推中心或方向。
+  auto noise=[](double d){return std::clamp(std::abs(d)-.01,0.,.25);};
+  return {noise(m.vx-v.x),noise(m.vy-v.y)};
+ }
+#endif
+};
 // 同一段15帧实际输入路径周围的二维自由域。位置随路径移动，
 // 不把途经的每个坐标误当作还要在那里原地等待15帧。
 struct ControlRooms {
@@ -1089,6 +1134,9 @@ struct Driver {
 #endif
 #ifdef REFUGE_SCORED
  LocalPlanner localPlanner;
+#ifdef REFUGE_ROOM
+ PathLibrary paths;
+#endif
 #endif
  int level=0,tick=0,collisions=0,marginCollisions=0,late=0,decisions=0,followingFrames=0; double distance=0;
  double protection=0;
@@ -1595,11 +1643,19 @@ struct Driver {
   std::unordered_map<int64_t,Moving> motion;
 #ifdef REFUGE_METRICS
   // 逐帧判定、历史仍全量更新。外推只在取视野样本或计划更新时需要。
-  if(tick%3==0 || tick%LocalPlanner::refresh==0)
+  if(tick%3==0 || localPlanner.needsMotion())
 #endif
   for(const auto &r:observed){
    int64_t key=int64_t(r.v[1])*65536+int64_t(r.v[2]);auto old=history.find(key);
    auto m=observedMotion(r,old==history.end()?nullptr:&old->second.row,old==history.end()?0:tick-old->second.tick);
+#ifdef REFUGE_ROOM
+   if(old!=history.end()){
+    const Motion &past=old->second;
+    m.jitter=past.deviation(m,tick);
+    m.steadyVelocity=past.consecutive && past.tick==tick-1 && r.v[3]==past.row.v[3] &&
+                     !m.jitter.x && !m.jitter.y;
+   }
+#endif
    if(r.v[3]<=2&&r.v[12]==0){auto spread=directionPerceptionSpread({m.vx,m.vy});
     m.uncertaintyX=spread.x;m.uncertaintyY=spread.y;}
 #ifndef REFUGE_SCORED
@@ -1838,11 +1894,44 @@ struct Driver {
   }
 #endif
   // 历史键包含原生UID映射后的父ID和分部；跨屏不补横穿全屏的连线。
-  for(const auto &r:observed){int64_t key=int64_t(r.v[1])*65536+int64_t(r.v[2]);history[key]={r,double(tick)};}
+  for(const auto &r:observed){
+   int64_t key=int64_t(r.v[1])*65536+int64_t(r.v[2]);
+#ifdef REFUGE_ROOM
+   auto entry=history.try_emplace(key,Motion{r,double(tick)});
+   auto &past=entry.first->second;
+   if(!entry.second)past.remember(r,tick);
+#ifdef REFUGE_SCORED
+   const double *v=r.v;
+   localPlanner.cycle.add(r,tick);
+   bool active=v[11]==1 && v[12]==0;
+   if(active && !past.track.active){
+    Point at{v[4],v[5]}, speed{};
+    if(v[3]<=2 && v[16]==1) speed={v[14],v[15]};
+    if(v[3]==6) speed={v[4]-v[18],v[5]-v[19]};
+    localPlanner.stream.note(tick,p,at,speed);
+    localPlanner.pulses.note(tick,at,speed,std::min(v[6],v[7]));
+    if(v[3]<=2 && std::min(v[6],v[7])>=4) localPlanner.fronts.note(at);
+   }
+   auto learned=paths.observe(past.track,r,tick);
+   past.track.active=active;
+   if(learned.samples){
+    auto it=motion.find(key);
+    if(it!=motion.end())it->second.learned=learned;
+   }
+#endif
+#else
+   history[key]={r,double(tick)};
+#endif
+  }
   if(tick%300==0){for(auto i=history.begin();i!=history.end();){if(i->second.tick<tick-300){velocityObservations.erase(i->first);targetObservations.erase(i->first);i=history.erase(i);}else ++i;}}
 #ifdef REFUGE_SCORED
   ++decisions;
   queueKind=0;queueEvent=-1;
+#ifdef REFUGE_ROOM
+  localPlanner.cycle.finish(tick);
+  localPlanner.fronts.finish(tick);
+  localPlanner.pulses.expire(tick);
+#endif
   queue.push_back(localPlanner.step(p,motion,level,margin,phaseLasers));
 #else
   if(queue.empty()){
@@ -2415,7 +2504,7 @@ void refuge_finish(const char* prefix){
 #ifdef REFUGE_SCORED
  std::ofstream meta(std::string(prefix)+".refuge.json");
 #ifdef REFUGE_ROOM
- meta<<R"({"route_planner":"scored_safety_room_v12","workload_schema":0,"frames":)"<<d.tick
+ meta<<R"({"route_planner":"scored_safety_room_v14","workload_schema":0,"frames":)"<<d.tick
      <<R"(,"direction_error_degrees":)"<<directionErrorDegrees<<R"(,"position_margin":)"<<d.margin
      <<R"(,"clearance_curve_pixels":)"<<LocalPlanner::clearance<<R"(,"clearance_curve_scale":)"<<LocalPlanner::edgeScale
      <<R"(,"safety_width":)"<<LocalPlanner::side<<R"(,"safety_height":)"<<LocalPlanner::height
@@ -2435,6 +2524,17 @@ void refuge_finish(const char* prefix){
      <<R"(,"tiny_gap_below":)"<<LocalPlanner::tiny / double(LocalPlanner::pixel)<<R"(,"closing_frames":)"<<LocalPlanner::timing
      <<R"(,"input_candidates":)"<<LocalPlanner::keep<<R"(,"input_lookahead":)"<<LocalPlanner::look
      <<R"(,"reserved_candidates":)"<<LocalPlanner::reservedCount<<R"(,"group_pixels":)"<<LocalPlanner::groupSize
+     <<R"(,"curve_samples":)"<<d.paths.curved<<R"(,"beam_samples":)"<<d.paths.beams
+     <<R"(,"body_samples":)"<<d.paths.bodies
+     <<R"(,"beam_period":)"<<d.localPlanner.cycle.period*BeamCycle::step
+     <<R"(,"period_matches":)"<<d.localPlanner.cycle.matches
+     <<R"(,"pulse_updates":)"<<d.localPlanner.pulseUpdates<<R"(,"convergences":)"<<d.localPlanner.fronts.warnings
+     <<R"(,"stream_updates":)"<<d.localPlanner.stream.priced
+     <<R"(,"stream_pulls":)"<<d.localPlanner.stream.pulls
+     <<R"(,"stream_turns":)"<<d.localPlanner.stream.turns
+     <<R"(,"escape_plans":)"<<d.localPlanner.escapes
+     <<R"(,"short_horizons":)"<<d.localPlanner.shortHorizons
+     <<R"(,"review_interval":)"<<LocalPlanner::review<<R"(,"early_updates":)"<<d.localPlanner.earlyUpdates
      <<R"(,"aimed_updates":)"<<d.localPlanner.aimedUpdates<<R"(,"aim_gain":)"<<LocalPlanner::aimGain
      <<R"(,"survey_period":)"<<LocalPlanner::surveyPeriod<<R"(,"survey_count":)"<<LocalPlanner::surveyCount
      <<R"(,"recent_decay":)"<<LocalPlanner::recentDecay<<R"(,"recent_limit":)"<<LocalPlanner::recentLimit

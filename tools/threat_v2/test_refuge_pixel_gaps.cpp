@@ -57,10 +57,10 @@ void checkForecast() {
     Safety inactiveBody({0, 0}, motion, 33, 1, 12, lasers);
     assert(inactiveBody.free[0][32] & center);
     // 已知在观测后第14帧激活，输入延迟12帧。物体和光柱均不能提早封路。
-    for (int type : {2, 3, 4}) {
+    for (int type : {2, 3, 4, 11}) {
         v[3] = type;
-        v[4] = type == 2 ? 0 : -10;
-        v[6] = type == 2 ? 2 : type == 3 ? 0 : 10;
+        v[4] = type == 2 || type == 11 ? 0 : -10;
+        v[6] = type == 2 || type == 11 ? 2 : type == 3 ? 0 : 10;
         v[7] = type == 2 ? 2 : type == 3 ? 20 : 0;
         v[12] = 3;
         v[14] = type == 4 ? 2 : 0;
@@ -73,6 +73,17 @@ void checkForecast() {
         Frame actual;
         actual.add(bullet.row, 33);
         assert(actual.shapes.empty());
+        if (type == 3) {
+            v[17] = 2;
+            Safety unknown({0, 0}, motion, 33, 1, 12, lasers);
+            assert(unknown.free[0][32] & center);
+            assert(!(unknown.reliable[0][32] & center));
+            v[11] = 1;
+            v[12] = 1;
+            Safety active({0, 0}, motion, 33, 1, 12, lasers);
+            assert(!(active.free[0][32] & center));
+            v[11] = 0;
+        }
     }
 }
 
@@ -261,6 +272,14 @@ void checkDistant() {
     Grid far({0, 0}, motion, 33, 1, P::delay, lasers);
     assert(far.free[P::refresh][y] & center);
     assert(!(far.reliable[P::refresh][y] & center));
+    // 两个连续位移一致后，远期弹体仍封路，但方向误差最外圈只影响可信度。
+    m.steadyVelocity = true;
+    Grid straight({0, 0}, motion, 33, 1, P::delay, lasers);
+    assert(!(straight.free[P::refresh][y] & center));
+    const auto fringe = center << (Grid::pitch == 1 ? 6 : 2);
+    assert(straight.free[P::refresh][y] & fringe);
+    assert(!(straight.reliable[P::refresh][y] & fringe));
+    m.steadyVelocity = false;
     // 另一颗确定的弹仍封住这个像素，不能被软费用覆盖。
     motion[1] = m;
     motion[1].vy = motion[1].uncertaintyX = motion[1].row.v[5] = 0;
@@ -718,6 +737,289 @@ template <class Grid> void checkConvexProjection() {
         }
     }
 }
+// 原有的规划失败计数只统计本批按键中断；完整预测范围另外审计。
+void checkContinuation() {
+    using namespace refuge;
+    playerMotion = PlayerMotion(29);
+    const Point start{0, -176};
+    std::unordered_map<int, Driver::PhaseLaserHint> lasers;
+    std::unordered_map<int64_t, Moving> motion;
+    Safety grid(start, motion, 29, 1, P::delay, lasers);
+    auto p = std::make_unique<P>();
+    int mid = P::index(Safety::center, 32);
+    grid.free[20].fill(0);
+    p->choose(grid, start);
+    assert(p->spanLeft[20][mid] == 0 && p->spanLeft[19][mid] == 1 && p->spanLeft[0][mid] == 20);
+    assert(p->shortHorizons == 1 && p->noClearPlan == 0);
+    // 左边可站但下一步断路，右边可等到末层。将左边费用直接降到零也不能误选。
+    for (int t = 0; t < P::horizon; ++t) {
+        grid.free[t].fill(0);
+        grid.free[t][32] = Safety::Bits(1) << (Safety::center + 4);
+    }
+    grid.free[0][32] = grid.free[0][32] | (Safety::Bits(1) << (Safety::center - 4));
+    p->pending.clear();
+    p->score(grid);
+    p->values[0][mid - 4] = 0;
+    p->trace(start, grid);
+    assert(p->spanLeft[0][mid - 4] == 1 && p->spanLeft[0][mid + 4] == P::horizon);
+    assert(p->pending.front().x == 1 && !p->pending.front().focus);
+    // 只提交已找到的三步，不用其余十二个默认按键补齐。
+    p->pending.clear();
+    grid.free[3].fill(0);
+    p->choose(grid, start);
+    assert(p->pending.size() == 3 && p->noClearPlan == 1);
+    assert(p->pending.front().x == 1);
+    // 粗网格的断路也必须传进精细窗口外圈。
+    FieldSafety field({0, 0}, motion, 29, 1, P::delay, lasers);
+    field.free[5].fill(0);
+    p->scoreField(field);
+    p->score(grid);
+    assert(p->fieldSpan[0][P::fieldIndex(80, -176)] == 5);
+    assert(p->spanLeft[0][P::index(P::side, 32)] == 5);
+    playerMotion = PlayerMotion();
+}
+
+void checkRecoveryAndReview() {
+    using namespace refuge;
+    for (int mode = 0; mode < 4; ++mode) {
+        refuge_reset(33);
+        Point player{0, 0};
+        int first = -1;
+        for (int t = 0; t < 60; ++t) {
+            Row box{};
+            auto &r = box.v;
+            r[1] = 22;
+            r[3] = 2;
+            r[5] = mode == 2 ? 0 : 20 - t;
+            r[6] = r[7] = mode == 2 ? 6 : 2;
+            r[11] = r[16] = 1;
+            r[15] = mode == 2 ? 0 : -1;
+            if (mode != 3 && !(mode == 1 && !t))
+                driver.observe(&box, 1);
+            double out[2];
+            driver.step(player.x, player.y, out);
+            if (first < 0 && (player.x != out[0] || player.y != out[1]))
+                first = t + 1;
+            player = {out[0], out[1]};
+        }
+        const P &p = driver.localPlanner;
+        assert(!driver.illegalMotionFrames);
+        if (mode == 2) {
+            // 12 帧不可变。F13 迈出第一步仍在框内，F14 离开。
+            assert(first == 13 && driver.collisions == 14 && driver.hitFrames.back() == 13);
+            assert(p.escapes && p.noClearPlan);
+        } else {
+            assert(!driver.collisions && !p.noClearPlan);
+            if (mode == 0) assert(first == 13);
+            if (mode == 1) assert(first == 16 && p.earlyUpdates > 0);
+            if (mode == 3) assert(first == -1 && p.updates == 4 && !p.earlyUpdates);
+        }
+    }
+}
+
+void checkMotionConfidence() {
+    using namespace refuge;
+    Row r{};
+    r.v[3] = 2;
+    Motion past{r, 0};
+    r.v[4] = 2;
+    past.remember(r, 1);
+    r.v[4] = 4;
+    auto m = observedMotion(r, &past.row, 1);
+    assert(past.deviation(m, 2).x == 0);
+    r.v[4] = 3;
+    m = observedMotion(r, &past.row, 1);
+    m.jitter = past.deviation(m, 2);
+    assert(m.jitter.x > 0 && m.jitter.y == 0 && !past.deviation(m, 4).x);
+    assert(extrapolateObserved(m, 60).v[4] == 63);
+    auto near = Safety::forecastPadding(m, 13, 1), far = Safety::forecastPadding(m, 60, 1);
+    assert(near.x > near.y && near.y == 1.5 && far.x > near.x && far.x <= 7.5);
+    r.v[3] = 6;
+    r.v[18] = 4;
+    r.v[19] = -3;
+    auto swept = observedMotion(r, nullptr, 0);
+    assert(swept.vx == -1 && swept.vy == 3);
+    r.v[18] = 64;
+    assert(observedMotion(r, nullptr, 0).vx == 0);
+}
+
+// 三批弹先后经过相同的曲线。只有已经出现两次的那一段才允许影响投影。
+void checkObservedPaths() {
+    using namespace refuge;
+    PathLibrary library;
+    Row r{};
+    r.v[3] = 2;
+    r.v[6] = r.v[7] = 1;
+    r.v[11] = 1;
+    LearnedPath path;
+    ObservationTrack track;
+    for (int wave = 0; wave < 3; ++wave) {
+        track = {};
+        for (int age = 0; age <= (wave == 2 ? 5 : 25); ++age) {
+            r.v[4] = age;
+            r.v[5] = .05 * age * age;
+            path = library.observe(track, r, 40 * wave + age);
+            if (wave < 2)
+                assert(!path.samples);
+        }
+    }
+    Point d{};
+    double length = 0;
+    assert(path.project(13, d, length));
+    assert(d.x == 13 && std::abs(d.y - 14.95) < 1e-6);
+    assert(!path.project(21, d, length));
+    struct Hint {
+        double age, start, active, x, y, length, angle, rotationLeft, width;
+    };
+    std::unordered_map<int, Hint> lasers;
+    std::unordered_map<int64_t, Moving> motion;
+    motion[0] = {r, 1, .45};
+    using Review = SafetyGrid<1, 1, 1, uint64_t, 1, 1>;
+    Point target{18, 16.2};
+    Review straight(target, motion, 33, 1, P::delay, lasers);
+    motion[0].learned = path;
+    Review curved(target, motion, 33, 1, P::delay, lasers);
+    Safety local(target, motion, 33, 1, P::delay, lasers);
+    assert(straight.free[0][0] && !curved.free[0][0]);
+    assert(!(local.free[0][P::height / 2] & (Bits(1) << Safety::center)));
+    r.v[4] = 6;
+    r.v[5] = 42;
+    assert(!library.observe(track, r, 86).samples && !track.samples);
+    assert(!library.observe(track, r, 89).samples && track.born == 89);
+
+    // 同帧齐射、静止目标前的匀速弹列都不能作为重复曲线的证据。
+    PathSample same;
+    same.add({}, 0, 1);
+    same.add({}, 0, 1);
+    assert(!same.repeated());
+    for (int i = 0; i < 20; ++i) {
+        r.v[4] = i;
+        assert(!library.observe(track, r, 110 + i).samples);
+    }
+    assert(library.paths.size() == 1);
+
+    // 两批向右伸展的光柱给第三批向上伸展的光柱提供轴向位移与长度。
+    r = {};
+    r.v[3] = 3;
+    r.v[11] = r.v[12] = 1;
+    r.v[15] = 6;
+    for (int wave = 0; wave < 3; ++wave) {
+        track = {};
+        r.v[8] = wave == 2 ? 90 : 0;
+        for (int age = 0; age <= (wave == 2 ? 4 : 24); ++age) {
+            r.v[4] = wave == 2 ? 0 : age;
+            r.v[5] = wave == 2 ? age : 0;
+            r.v[7] = std::min(60, 8 + age * 4);
+            path = library.observe(track, r, 200 + wave * 40 + age);
+        }
+    }
+    assert(path.project(13, d, length));
+    assert(std::abs(d.x) < 1e-6 && d.y == 13 && length == 60);
+    r.v[8] = 60;
+    assert(!library.observe(track, r, 285).samples);
+    assert(!track.samples);
+}
+
+void checkPatternCost() {
+    using namespace refuge;
+    struct Hint {
+        double age, start, active, x, y, length, angle, rotationLeft, width;
+    };
+    std::unordered_map<int, Hint> lasers;
+    std::unordered_map<int64_t, Moving> motion;
+    P plan;
+    Row beam{};
+    beam.v[3] = 3;
+    beam.v[4] = -100;
+    beam.v[7] = 200;
+    beam.v[11] = beam.v[12] = 1;
+    beam.v[15] = 4;
+    for (int k = 0; k <= 48; ++k) {
+        beam.v[5] = -120 + 12 * (k % 16);
+        plan.cycle.add(beam, 3 * k);
+        plan.cycle.finish(3 * k);
+        if (k < 32)
+            assert(!plan.cycle.period);
+    }
+    assert(plan.cycle.period == 16);
+    // F144 的首个可控层是 F157，就近取 F156 的相位，光柱在 y=-72。
+    Point target{0, -72};
+    Safety local(target, motion, 33, 1, P::delay, lasers);
+    FieldSafety all({0, 0}, motion, 33, 1, P::delay, lasers);
+    int i = P::fieldIndex(0, -72), j = P::index(Safety::center, P::height / 2);
+    plan.scoreField(all);
+    plan.score(local);
+    int far = plan.field[0][i], near = plan.values[0][j];
+    plan.patternRisk(all, local, 144);
+    assert(plan.patternCost[0][i] > 0 && !plan.patternCost[0][P::fieldIndex(0, -120)]);
+    assert((local.free[0][P::height / 2] & ~local.reliable[0][P::height / 2]) & (Bits(1) << Safety::center));
+    assert((all.free[0][38] & ~all.reliable[0][38]) & (__uint128_t(1) << 48));
+    plan.scoreField(all);
+    plan.score(local);
+    assert(plan.field[0][i] > far && plan.values[0][j] > near && plan.values[0][j] < P::wall);
+    assert(plan.pending.empty());
+    plan.cycle.finish(147);
+    plan.patternRisk(all, local, 147);
+    assert(!plan.cycle.period && plan.patternCost.empty());
+    plan.pulses.note(0, target, {0, 3}, 15);
+    plan.pulses.note(13, target, {0, 3}, 15);
+    assert(!plan.pulses.recent.front().ready(13));
+    plan.pulses.note(26, target, {0, 3}, 15);
+    plan.patternRisk(all, local, 26);
+    assert(plan.pulseUpdates == 1 && plan.patternCost[0][i] == P::pulseCost);
+    plan.patternRisk(all, local, 40);
+    assert(plan.patternCost.empty());
+    for (int k = 0; k < 6; ++k) {
+        plan.fronts.note({-60. + 4 * k, 0});
+        plan.fronts.note({60. - 4 * k, 0});
+        plan.fronts.finish(k);
+    }
+    assert(plan.fronts.cost(0, 0, 6) > 0 && !plan.fronts.cost(0, 0, 60));
+}
+
+void checkAimedCost() {
+    using namespace refuge;
+    struct Hint {
+        double age, start, active, x, y, length, angle, rotationLeft, width;
+    };
+    std::unordered_map<int, Hint> lasers;
+    std::unordered_map<int64_t, Moving> motion;
+    for (int sign : {-1, 1}) {
+        for (bool blocked : {false, true}) {
+            P plan;
+            AimedStream fixed;
+            for (int k = 0; k <= 7; ++k) {
+                Point origin{144. * sign, 120};
+                Point player{(123. + k * 3) * sign, -120};
+                plan.stream.note(10 * k, player, origin, {(player.x - origin.x) / 80, -3});
+                fixed.note(10 * k, {origin.x, -120}, origin, {0, -3});
+            }
+            assert(!fixed.active(70) && plan.stream.active(70) && !plan.stream.active(100));
+            Point player{144. * sign, -120};
+            Safety area(player, motion, 33, 1, P::delay, lasers);
+            FieldSafety all({0, 0}, motion, 33, 1, P::delay, lasers);
+            if (blocked)
+                for (auto &rows : area.free)
+                    for (auto &row : rows)
+                        row &= ~Safety::range(Safety::center - 17, Safety::center + 17);
+            plan.patternRisk(all, area, 70);
+            assert(plan.patternCost[0][P::fieldIndex(123 * sign, -129)] > 0);
+            auto before = area.free[0];
+            plan.streamRisk(player, area, 70);
+            assert(plan.stream.priced == 1 && plan.stream.pulls == int(!blocked));
+            assert(plan.pending.empty() && area.free[0] == before);
+            if (!blocked) {
+                assert(plan.reserve[P::fieldIndex(player.x, player.y)] >
+                       plan.reserve[P::fieldIndex(player.x + 26 * sign, player.y)]);
+                player.x += 26 * sign;
+                Safety after(player, motion, 33, 1, P::delay, lasers);
+                plan.streamRisk(player, after, 85);
+                assert(plan.stream.direction == -sign && !plan.stream.until && plan.pending.empty());
+            }
+        }
+    }
+}
+
 int main() {
 #if defined(_WIN32) && defined(REFUGE_METRICS)
     refuge::Frame real;
@@ -749,16 +1051,28 @@ int main() {
     checkReserve();
     checkPassing();
     checkPropagation();
+    checkMotionConfidence();
+    checkObservedPaths();
+    checkPatternCost();
+    checkAimedCost();
+    checkContinuation();
+    checkRecoveryAndReview();
     for (int sign : {-1, 1}) {
         checkGaps<1>(sign);
         checkGaps<P::stride>(sign);
     }
     P::PixelRoom room;
+    auto expected = [](int m) {
+        int deficiency = int(std::round(32 * std::max(0., 1 - 8. * m / P::full)));
+        return int(std::round(6 * (1 - double(m) / P::full))) + (deficiency * deficiency + 8) / 16;
+    };
+    assert(expected(0) == 70 && expected(P::full / 16) == 22 && expected(P::full / 8) == 5);
+    assert(expected(P::full / 2) == 3 && expected(P::full) == 0);
     for (int m = 0; m <= P::full; ++m) {
         auto cost = P::areaCost(P::Lane{} + uint16_t(m));
         uint16_t first;
         std::memcpy(&first, &cost, sizeof(first));
-        assert(first == int(std::round(6 * (1 - double(m) / P::full))));
+        assert(first == expected(m));
     }
     std::mt19937 engine(13);
     unsigned hash = 0;
@@ -779,7 +1093,7 @@ int main() {
                 assert(room.mass[i] <= P::full);
                 assert(room.q[i] == P::PixelRoom::quality(before[i]));
                 if (before[i] != P::wall)
-                    assert(g[i] == before[i] + int(std::round(6 * (1 - double(room.mass[i]) / P::full))));
+                    assert(g[i] == before[i] + expected(room.mass[i]));
                 assert((before[i] == P::wall) == (g[i] == P::wall));
                 hash = hash * 31u + room.mass[i];
             }
