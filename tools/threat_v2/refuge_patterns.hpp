@@ -1,3 +1,40 @@
+// 同一枚弹连续三次速度观测。只拟合已经持续的变化，停止或突变即失效。
+struct ObservedArc {
+    double speed = 0, acceleration = 0, turn = 0;
+    static ObservedArc fit(Point a, Point b, Point c) {
+        if (std::abs(c.x-b.x)+std::abs(c.y-b.y)<.00008) return {};
+        const double x = std::hypot(a.x,a.y), y = std::hypot(b.x,b.y), z = std::hypot(c.x,c.y);
+        if (std::min({x,y,z}) < .04 || std::abs(z-y) > .3 || std::abs(x+z-2*y) > .002)
+            return {};
+        auto angle = [](Point u, Point v) {
+            return std::atan2(u.x*v.y-u.y*v.x, u.x*v.x+u.y*v.y);
+        };
+        const double t = angle(b,c);
+        if (std::abs(t) > .1 || std::abs(t-angle(a,b)) > .0005)
+            return {};
+        double ds = std::abs(z-x) > .001 ? (z-x)*.5 : 0.;
+        double da = std::abs(t) > .0002 ? t : 0.;
+        return {ds || da ? z : 0., ds, da};
+    }
+    Point displacement(double vx, double vy, int k) const {
+        if (!speed) return {vx*k, vy*k};
+        // 减到零以后不自行掉头，也不猜重启时间。
+        if (acceleration < 0 && speed + acceleration*k < 0)
+            k = int(speed / -acceleration);
+        if (!turn) {
+            double scale = k*(1 + .5*(k+1)*acceleration/speed);
+            return {vx*scale, vy*scale};
+        }
+        // 第 j 帧的速度为 (v + j·dv) exp(i·j·da)，用等比数列求和。
+        const std::complex<double> rot(std::cos(turn), std::sin(turn));
+        const std::complex<double> last(std::cos(turn*k), std::sin(turn*k));
+        auto sum = rot*(last-1.)/(rot-1.);
+        if (acceleration) sum += (acceleration/speed)*((double(k)*last*rot-sum)/(rot-1.));
+        auto delta = std::complex<double>(vx,vy)*sum;
+        return {delta.real(),delta.imag()};
+    }
+};
+
 // 只学习本局已经观测到的几何。输入为场内形状、宿主帧与自机位置，无关卡或脚本参数。
 // 按观测年龄叠加同类运动。不保存未来程序，也不把统计结果当成真实碰撞。
 struct PathSample {
@@ -231,46 +268,74 @@ struct AimedStream {
     int interval = 0, followed = -10000, direction = 0;
     int priced = 0, pulls = 0, turns = 0, cooldown = 0, until = 0;
     double edge = 0, startX = 0;
+    // 只在起动、首次可测速或突然折向时登记。只保留已发生的线索，
+    // 不能让同一发直线弹在飞行期间累计成一列自机狙。
+    struct Sight { Point origin; double offset; };
+    std::vector<Sight> fan;
+    std::deque<Point> poses;
+    int directWaves = 0, fanWaves = 0;
+    void begin(Point p) {
+        poses.push_front(p);
+        if (poses.size()>16) poses.pop_back();
+        fan.clear();
+    }
+    void detect(int tick, Point origin, Point v, bool launch) {
+        double speed=std::hypot(v.x,v.y);
+        if (speed < .4 || speed > 20 || v.y > -.35*speed) return;
+        const int limit=launch?int(poses.size()):1;
+        for(int i=0;i<limit;++i) {
+            auto p=poses[i];
+            double x=p.x-origin.x,y=p.y-origin.y;
+            const double along=(x*v.x+y*v.y)/speed;
+            if(along<60)continue;
+            double offset=(x*v.y-y*v.x)/speed;
+            if(std::abs(offset)<.08) {
+                note(tick,p,origin,v);
+                return;
+            }
+            // 不同出发位置朝同一自机方向施加相同偏角，是错开正中的扇弹。
+            // 归一化叉积比较角度，完全不依赖扇形路数、颜色或脚本编号。
+            if (i || std::abs(offset)>.48*along || fan.size()>=96)continue;
+            const double slope=offset/along;
+            for(const auto &other:fan) {
+                if (std::abs(other.offset-slope)>.00015 ||
+                    std::hypot(other.origin.x-origin.x,other.origin.y-origin.y)<8) continue;
+                accept(tick,p,origin,v,true);
+                return;
+            }
+            fan.push_back({origin,slope});
+        }
+    }
     void note(int tick, Point player, Point origin, Point v) {
         const double speed = std::hypot(v.x, v.y);
-        if (speed < .4 || speed > 20 || std::abs(v.y) < .65 * speed)
-            return;
-        double dx = player.x - origin.x, dy = player.y - origin.y;
-        if (dx * v.x + dy * v.y < 60 * speed || std::abs(dx * v.y - dy * v.x) > speed * .7)
-            return;
+        if (speed < .4 || speed > 20 || v.y > -.35*speed) return;
+        double dx=player.x-origin.x,dy=player.y-origin.y;
+        if (dx*v.x+dy*v.y < 60*speed || std::abs(dx*v.y-dy*v.x)>speed*.7) return;
+        accept(tick,player,origin,v,false);
+    }
+    void accept(int tick, Point player, Point origin, Point v, bool offset) {
         if (!shots.empty()) {
-            auto last = shots.back();
-            int dt = tick - last.tick;
-            if (dt == 0)
-                return;
-            if (std::hypot(origin.x - last.origin.x, origin.y - last.origin.y) > 8 ||
-                std::abs(speed - std::hypot(last.velocity.x, last.velocity.y)) > .15) {
-                if (dt <= std::max(30, interval * 2))
-                    return;
-                shots.clear();
-            } else if (dt > 90 || (interval && std::abs(dt - interval) > 2)) {
-                if (dt < interval - 2)
-                    return;
-                shots.clear();
-            } else {
-                interval = dt;
-                double mx = anchor.x - origin.x, my = anchor.y - origin.y;
-                if (std::abs(mx * v.y - my * v.x) > 6 * speed) {
-                    if (!direction)
-                        direction = player.x > anchor.x ? 1 : -1;
-                    followed = tick;
-                    anchor = player;
+            int dt=tick-shots.back().tick;
+            if (dt==0) return;
+            if (dt>60 || (interval && dt>std::max(15,3*interval))) shots.clear();
+            else {
+                interval=interval?std::max(1,(interval*3+dt+2)/4):dt;
+                if(std::abs(player.x-anchor.x)>6) {
+                    if(!direction)direction=player.x>anchor.x?1:-1;
+                    followed=tick;
+                    anchor=player;
                 }
             }
         }
         if (shots.empty()) {
-            interval = direction = until = cooldown = 0;
-            followed = -10000;
-            anchor = player;
+            interval=direction=until=cooldown=0;
+            followed=-10000;
+            anchor=player;
         }
-        shots.push_back({origin, v, tick});
-        if (shots.size() > 64)
-            shots.pop_front();
+        if (offset) ++fanWaves;
+        else ++directWaves;
+        shots.push_back({origin,v,tick});
+        while(shots.size()>64 || tick-shots.front().tick>180)shots.pop_front();
     }
     bool active(int tick) const {
         return direction && shots.size() >= 6 && tick - shots.back().tick <= 2 * interval + 2 &&

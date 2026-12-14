@@ -1321,7 +1321,43 @@ void checkBeamPreparation() {
     assert(p.zones.empty());
 }
 
+void checkObservedMotion() {
+    using namespace refuge;
+    for (double turn : {-0.028, 0., 0.013}) {
+        for (double ds : {-0.11, 0., 0.03}) {
+            auto velocity = [&](int t) {
+                double speed = std::max(0., 2. + ds*t);
+                return Point{speed*std::cos(turn*t), speed*std::sin(turn*t)};
+            };
+            auto arc = ObservedArc::fit(velocity(-2), velocity(-1), velocity(0));
+            Point real{};
+            for (int t=1; t<=60; ++t) {
+                real.x+=velocity(t).x; real.y+=velocity(t).y;
+                auto projected=arc.displacement(2,0,t);
+                assert(std::hypot(projected.x-real.x,projected.y-real.y)<1e-7);
+            }
+        }
+    }
+    assert(!ObservedArc::fit({0,-2},{0,-2},{2,0}).speed);
+    assert(!ObservedArc::fit({0,-2},{0,0},{0,-2}).speed);
+    AimedStream direct,fan,parallel;
+    for(int i=0; i<9; ++i) {
+        Point p{4.*i,-170};
+        direct.begin(p); fan.begin(p); parallel.begin(p);
+        for (double x : {-55.,55.}) {
+            Point origin{x,70},v{(p.x-x)/60,-4};
+            direct.detect(i*4,origin,v,false);
+            fan.detect(i*4,origin,{v.x+.12*v.y,v.y-.12*v.x},true);
+            parallel.detect(i*4,origin,{0,-4},true);
+        }
+        assert(int(direct.shots.size())==i+1);
+    }
+    assert(direct.active(32) && fan.active(32) && fan.fanWaves==9);
+    assert(!parallel.active(32) && !fan.active(60));
+}
+
 int main() {
+    checkObservedMotion();
 #if defined(_WIN32) && defined(REFUGE_METRICS)
     refuge::Frame real;
     refuge::Row circle{};

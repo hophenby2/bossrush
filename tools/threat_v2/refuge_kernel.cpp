@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <complex>
 #include <cstdint>
 #include <cstring>
 #include <cstdlib>
@@ -44,6 +45,7 @@ struct Moving {
  double fullUntil=0,until=0;
  bool expired(int k)const{return until>0 && k>=until;}
 #ifdef REFUGE_ROOM
+ ObservedArc arc{};
  LearnedPath learned{};
  Point flow{};
  double flowTurn=0, growth=0;
@@ -107,7 +109,10 @@ Moving observedMotion(const Row&r,const Row*previous,double dt){
 }
 Row extrapolateObserved(const Moving&m,int k){
  Row r=m.row;double dx=m.vx*k,dy=m.vy*k;
- // 只用已经观测的速度与转向；不估计加速度，不查询未来轨迹或变换程序。
+#ifdef REFUGE_ROOM
+ if(m.arc.speed){auto d=m.arc.displacement(m.vx,m.vy,k);dx=d.x;dy=d.y;}
+#endif
+ // 不读取未来轨迹或变换程序。
  if(r.v[3]==11 && m.vr!=0){
   const double a=r.v[8]*pi/180,b=(r.v[8]+m.vr*k)*pi/180;
   dx+=r.v[6]*(std::cos(b)-std::cos(a));
@@ -1108,6 +1113,8 @@ struct Motion {
  double sizeChange=0;
  bool consecutive=false;
  ObservationTrack track{};
+ Point priorSpeed{};
+ bool hasPriorSpeed=false;
  void remember(const Row &now, int t) {
   if(tick!=t){
    consecutive=tick==t-1 && row.v[3]==now.v[3];
@@ -1199,6 +1206,7 @@ struct Driver {
  RenewedTracks renewed;
 #endif
 #endif
+ int trendSamples=0;
  int level=0,tick=0,collisions=0,marginCollisions=0,late=0,decisions=0,followingFrames=0; double distance=0;
  double protection=0;
  double margin=1;
@@ -1710,7 +1718,16 @@ struct Driver {
    int64_t key=int64_t(r.v[1])*65536+int64_t(r.v[2]);auto old=history.find(key);
    auto m=observedMotion(r,old==history.end()?nullptr:&old->second.row,old==history.end()?0:tick-old->second.tick);
    if(r.v[3]<=2&&r.v[12]==0){auto spread=directionPerceptionSpread({m.vx,m.vy});
-    m.uncertaintyX=spread.x;m.uncertaintyY=spread.y;}
+    m.uncertaintyX=spread.x;m.uncertaintyY=spread.y;
+#if defined(REFUGE_SCORED) && defined(REFUGE_ROOM)
+    if(old!=history.end() && old->second.tick==tick-1 && old->second.hasPriorSpeed &&
+       r.v[11]==1 && r.v[16]==1 && old->second.row.v[3]==r.v[3]){
+      const double *v=old->second.row.v;
+      m.arc=ObservedArc::fit(old->second.priorSpeed,{v[14],v[15]},{m.vx,m.vy});
+      if(m.arc.speed) ++trendSamples;
+    }
+#endif
+   }
 #ifndef REFUGE_SCORED
    if(synchronousObservations&&r.v[3]<=2&&r.v[12]==0&&r.v[11]==1){auto&samples=velocityObservations[key];
     auto phase=phaseStart.find(key);
@@ -1946,10 +1963,28 @@ struct Driver {
    }
   }
 #endif
-  // 只保存同一对象分部的末次观测，供下一帧差分。没有跨对象轨迹库、波次或周期补弹。
+#if defined(REFUGE_SCORED) && defined(REFUGE_ROOM)
+  localPlanner.stream.begin(p);
+#endif
+  // 只保存本局观测。分部、激活状态或连续性改变后重新积累速度样本。
   for(const auto &r:observed){
    int64_t key=int64_t(r.v[1])*65536+int64_t(r.v[2]);
+#if defined(REFUGE_SCORED) && defined(REFUGE_ROOM)
+   auto &h=history[key];
+   const auto *v=h.row.v;
+   bool active=r.v[3]<=2 && r.v[12]==0 && r.v[11]==1 && r.v[16]==1;
+   bool adjacent=active && h.tick==tick-1 && v[3]==r.v[3] && v[12]==0 && v[11]==1 && v[16]==1;
+   if(active){
+    Point current{r.v[14],r.v[15]};
+    if(!adjacent || std::hypot(current.x-v[14],current.y-v[15])>.65)
+     localPlanner.stream.detect(tick,{r.v[4]-current.x,r.v[5]-current.y},current,!adjacent);
+   }
+   h.hasPriorSpeed=adjacent;
+   h.priorSpeed={v[14],v[15]};
+   h.row=r;h.tick=tick;
+#else
    history[key]={r,double(tick)};
+#endif
   }
   // 逐帧换编号时，失效历史会远多于场上对象。只在大量堆积时提早回收已断采的键。
   int retention=300;
@@ -2551,7 +2586,7 @@ void refuge_finish(const char* prefix){
 #ifdef REFUGE_SCORED
  std::ofstream meta(std::string(prefix)+".refuge.json");
 #ifdef REFUGE_ROOM
- meta<<R"({"route_planner":"scored_safety_room_v19","projection":"instantaneous","warning_schema":3,"workload_schema":0,"frames":)"<<d.tick
+ meta<<R"({"route_planner":"scored_safety_room_v20","projection":"observed_motion","warning_schema":3,"workload_schema":0,"frames":)"<<d.tick
      <<R"(,"player_top":)"<<playerMotion.top<<R"(,"aim_enabled":)"<<(d.localPlanner.aimEnabled?"true":"false")
      <<R"(,"low_band_top":)"<<LocalPlanner::lowBandTop<<R"(,"height_step":)"<<LocalPlanner::heightStep
      <<R"(,"direction_error_degrees":)"<<directionErrorDegrees<<R"(,"position_margin":)"<<d.margin
@@ -2579,6 +2614,9 @@ void refuge_finish(const char* prefix){
      <<R"(,"beam_period":)"<<d.localPlanner.cycle.period*BeamCycle::step
      <<R"(,"period_matches":)"<<d.localPlanner.cycle.matches
      <<R"(,"pulse_updates":)"<<d.localPlanner.pulseUpdates<<R"(,"convergences":)"<<d.localPlanner.fronts.warnings
+     <<R"(,"trend_samples":)"<<d.trendSamples
+     <<R"(,"direct_waves":)"<<d.localPlanner.stream.directWaves
+     <<R"(,"fan_waves":)"<<d.localPlanner.stream.fanWaves
      <<R"(,"stream_updates":)"<<d.localPlanner.stream.priced
      <<R"(,"stream_pulls":)"<<d.localPlanner.stream.pulls
      <<R"(,"stream_turns":)"<<d.localPlanner.stream.turns

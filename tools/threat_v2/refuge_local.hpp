@@ -204,7 +204,7 @@ struct SafetyGrid {
             if constexpr (pitch == 1 && side > 1) {
                 // 直线投影连同最大模糊包络都在窗口同一侧时，跳过整条弹道。
                 // 这里只裁剪精细窗口，全屏安全区仍会计算这些弹。
-                if (!m.learned.samples && !m.flow.x && !m.flow.y && type == 2 && r[8] == 0 && m.vr == 0) {
+                if (!m.arc.speed && !m.learned.samples && !m.flow.x && !m.flow.y && type == 2 && r[8] == 0 && m.vr == 0) {
                     const int end = delay + skip + horizon * spacing;
                     auto pad = forecastPadding(m, end, margin + holdMargin);
                     auto outside = [end](double p, double speed, double extent, int limit) {
@@ -232,6 +232,7 @@ struct SafetyGrid {
                 Point delta{t * m.vx, t * m.vy};
                 double beamLength = r[7];
 #ifdef REFUGE_ROOM
+                if (m.arc.speed) delta = m.arc.displacement(m.vx, m.vy, t);
                 bool learned = !phase && m.learned.project(t, delta, beamLength);
                 if (m.flow.x || m.flow.y)
                     delta = {t*m.flow.x,t*m.flow.y};
@@ -367,7 +368,19 @@ struct SafetyGrid {
                         }
                     }
                 };
-                const auto [ex, ey] = forecastPadding(m, t, margin);
+                auto [ex, ey] = forecastPadding(m, t, margin);
+#ifdef REFUGE_ROOM
+                // 减速趋零的时刻最不可靠。允许弹还停在原处，也允许它沿旧方向
+                // 缓慢前进一段。只扩大预测区域，绝不写入下一次起动的速度或时点。
+                if (m.arc.acceleration < 0) {
+                    double left = t + 1 + m.arc.speed / m.arc.acceleration;
+                    if (left > 0) {
+                        double half = std::min(12., left) * .5 / m.arc.speed;
+                        cx += half*m.vx; cy += half*m.vy;
+                        ex += half*std::abs(m.vx); ey += half*std::abs(m.vy);
+                    }
+                }
+#endif
                 const double pad = margin + .5 * pitch;
 #ifdef REFUGE_ROOM
                 // 未知时点和只知道创建时点的提示都保留通行能力。

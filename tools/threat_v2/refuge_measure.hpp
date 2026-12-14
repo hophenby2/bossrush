@@ -72,7 +72,7 @@ struct Difficulty {
         out[4]=.5f*(failed[0]+failed[1]);
         out[5]=.5f*(failed[2]+failed[3]);
     }
-    // 在实际落点附近比较旧观测直线外推与当前危险格。远来弹按实体和分部关联。
+    // 在实际落点附近比较旧观测的运动外推与当前危险格。远来弹按实体和分部关联。
     void sight(int t, Point p, Result &out) {
         struct Cell {
             Point p;
