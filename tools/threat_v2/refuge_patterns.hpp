@@ -188,11 +188,11 @@ struct PulseStream {
     };
     std::vector<Pulse> recent;
     void note(int t, Point p, Point v, double radius) {
-        if (radius < 8 || radius > 96 || std::hypot(v.x, v.y) < .5 || std::hypot(v.x, v.y) > 20)
+        if (radius < 8 || radius > 128 || std::hypot(v.x, v.y) < .5 || std::hypot(v.x, v.y) > (radius >= 32 ? 32 : 20))
             return;
         for (auto &s : recent) {
-            if (std::hypot(s.origin.x - p.x, s.origin.y - p.y) > 3 || std::abs(s.radius - radius) > 1 ||
-                std::hypot(s.velocity.x - v.x, s.velocity.y - v.y) > .08)
+            if (std::hypot(s.origin.x - p.x, s.origin.y - p.y) > (radius >= 32 ? radius * .12 : 3.) ||
+                std::abs(s.radius - radius) > 1 || std::hypot(s.velocity.x - v.x, s.velocity.y - v.y) > .08)
                 continue;
             int dt = t - s.tick;
             if (!dt)
@@ -332,5 +332,105 @@ struct ConvergingFronts {
         double dx = x - center.x, dy = y - center.y;
         double along = std::abs(dx * axis.x + dy * axis.y), side = std::abs(dx * axis.y - dy * axis.x);
         return int(std::round(160 * std::max(0., 1 - along / 64) * std::max(0., 1 - side / 224)));
+    }
+};
+
+// 某些宽光束先显示移动的载体，停下片刻后才出现伤害矩形。只在同一对象实际
+// 亮起后记住它的行程、长宽和等待时间。相似的后续载体只提供软预警。
+struct BeamPreparation {
+    struct Marker {
+        Point origin, point;
+        int last = -1, still = 0;
+        bool fired;
+    };
+    struct Profile {
+        double length = 0, width = 0;
+        int wait = 0;
+        double sweep = 0;
+    } profile;
+    int watching = -1, lastActive = -1;
+    double lastAngle = 0, turn = 0;
+    std::map<int, Marker> markers;
+    struct Zone {
+        Point center, direction;
+        double length, width;
+        int remaining;
+    };
+    std::vector<Zone> zones;
+    int updates = 0;
+
+    void observe(const Row &r, int tick) {
+        const double *v = r.v;
+        if (v[12] != 2 || v[11] != 0 || v[2] != 0 || v[3] > 2)
+            return;
+        Point at{v[4], v[5]};
+        auto &m = markers[int(v[1])];
+        if (m.last != tick - 1 || !tick)
+            m = {at, at, tick, 0, false};
+        else {
+            m.still = std::hypot(at.x - m.point.x, at.y - m.point.y) < .1 ? m.still + 1 : 0;
+            m.point = at;
+            m.last = tick;
+        }
+    }
+
+    void activate(const Row &r, int tick) {
+        const double *v = r.v;
+        auto it = markers.find(int(v[1]));
+        if (it == markers.end() || v[11] != 1 || v[12] != 1 || v[3] != 11)
+            return;
+        auto &m = it->second;
+        if (watching == int(v[1]) && tick == lastActive + 1) {
+            double step = std::abs(std::remainder(v[8] - lastAngle, 360.));
+            // 对上一束光实际扫过的角距留出余量。双向都按软费用估算。
+            if (step < 5)
+                turn = std::min(60., turn + step);
+            profile.sweep = std::max(profile.sweep, std::sin(turn * pi / 180));
+            lastAngle = v[8];
+            lastActive = tick;
+        }
+        if (m.fired || m.last != tick - 1)
+            return;
+        m.fired = true;
+        double dx = m.point.x - m.origin.x, dy = m.point.y - m.origin.y;
+        if (m.still < 6 || v[6] <= 0 || v[7] <= 0 || std::abs(std::hypot(dx, dy) - v[6]) > 3 ||
+            std::hypot(m.point.x - v[4], m.point.y - v[5]) > 6)
+            return;
+        double angle = v[8] * pi / 180;
+        if (std::abs(dx * std::sin(angle) - dy * std::cos(angle)) > 6)
+            return;
+        if (std::abs(profile.width - v[7]) > 1 || std::abs(profile.length - v[6]) > 1)
+            profile.sweep = 0;
+        profile.length = v[6];
+        profile.width = v[7];
+        profile.wait = m.still;
+        watching = int(v[1]);
+        lastActive = tick;
+        lastAngle = v[8];
+        turn = 0;
+    }
+
+    void finish(int tick) {
+        zones.clear();
+        for (auto it = markers.begin(); it != markers.end();) {
+            const auto &m = it->second;
+            if (m.last != tick) {
+                it = markers.erase(it);
+                continue;
+            }
+            ++it;
+            if (!profile.wait || m.still < 2 || m.still > profile.wait || m.fired)
+                continue;
+            double dx = m.point.x - m.origin.x, dy = m.point.y - m.origin.y;
+            double length = std::hypot(dx, dy);
+            if (length <= 0 || std::abs(length - profile.length) > 3)
+                continue;
+            bool duplicate = std::any_of(zones.begin(), zones.end(), [&](const Zone &z) {
+                return std::hypot(z.center.x - m.point.x, z.center.y - m.point.y) < 1;
+            });
+            if (!duplicate)
+                zones.push_back(
+                    {m.point, {dx / length, dy / length}, profile.length, profile.width, profile.wait - m.still});
+        }
     }
 };

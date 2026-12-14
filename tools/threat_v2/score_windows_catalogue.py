@@ -1,7 +1,8 @@
-"""从 Windows 双组原生采样生成可重算的评分、逐卡审计和离线网页。"""
+"""从 Windows 或 macOS 双组原生采样生成可重算的评分、逐卡审计和离线网页。"""
 import argparse
 import csv
 import json
+from html import escape
 from pathlib import Path
 
 import numpy as np
@@ -16,7 +17,7 @@ with np.load(HERE/'difficulty-v12/measurements.npz') as reference:
 COLUMNS = FIELDS+['active_records', 'warnings', 'timed_warnings']
 
 
-def read_run(path, key, mode, seed):
+def read_run(path, key, mode, seed, card=None):
     from run_windows_difficulty import covered
     raw = json.loads((path/f'{key}.capture.json').read_text('utf8'))
     meta = json.loads((path/f'{key}.refuge.json').read_text('utf8'))
@@ -31,6 +32,8 @@ def read_run(path, key, mode, seed):
             and len(raw.get('native_collision_ticks', [])) == raw.get('native_collision_frames', 0)
             and not meta['illegal_motion_frames']):
         raise ValueError(f'{key} {mode} 采样或合法移动审计不通过')
+    if card is not None and raw['spec'] != card:
+        raise ValueError(f'{key} 练习入口与目录不一致')
     if raw['spec']['level']==36 and not raw['sourceTicks']:
         raise ValueError(f'{key} 未捕获雪莲华源 tick')
     take = ('native_collision_ticks', 'shot_frames', 'other_damaged', 'other_depleted',
@@ -41,7 +44,8 @@ def read_run(path, key, mode, seed):
     # 原归档没有这些字段。保留新版本的断路、提前更新与观测模型计数，避免把未测值补成零。
     for k in ('route_planner', 'short_horizons', 'escape_plans', 'review_interval', 'early_updates',
               'curve_samples', 'beam_samples', 'body_samples', 'beam_period', 'period_matches',
-              'pulse_updates', 'convergences', 'stream_updates', 'stream_pulls', 'stream_turns'):
+              'pulse_updates', 'convergences', 'stream_updates', 'stream_pulls', 'stream_turns',
+              'renewed_matches', 'beam_previews'):
         if k in meta:
             audit[k] = meta[k]
     return series, audit
@@ -54,8 +58,15 @@ def can_reuse_contact(level, series, audit):
 
 
 def collect(base, folder, seed, partial=False, previous_rotation=None, previous_contact=None, current=None,
-            previous_visual=None):
+            previous_visual=None, *, macos=False):
     from run_windows_difficulty import selected, rotation_independent
+    if macos:
+        spec = json.loads((base/'run.json').read_text('utf8'))
+        if spec['seed'] != seed or not spec['fingerprint'] or spec.get('levels'):
+            raise ValueError('macOS 评分要求完整目录和与采集一致的基础种子')
+        if partial or any((current, previous_rotation, previous_contact, previous_visual)):
+            raise ValueError('macOS 全库不能混用 Windows 的分批兼容选项')
+        current = spec['fingerprint']
     catalog = json.loads((base/'catalogue.json').read_text('utf8'))['cards']
     cards=selected(catalog)
     keys={c['key'] for c in cards}
@@ -67,7 +78,14 @@ def collect(base, folder, seed, partial=False, previous_rotation=None, previous_
         row, pair = dict(card=card), {}
         for mode in MODES:
             try:
-                series, audit=read_run(base/f'{mode}-{seed}',key,mode,seed)
+                series, audit=read_run(base/f'{mode}-{seed}',key,mode,seed,card if macos else None)
+                if macos and (audit['fingerprint'] != current or
+                              audit.get('native_collision_ticks', []) != np.flatnonzero(series[:,13]).tolist()):
+                    raise ValueError(f'{key} 采样指纹或原生接触帧不符')
+                if macos:
+                    # 宿主仅在 Windows 挂接 Damage。macOS 的初始化值 0 不能用作观测值。
+                    for field in ('other_damaged', 'other_depleted', 'boss_damage'):
+                        audit.pop(field, None)
                 version=audit['fingerprint']
                 if current and version not in (current,previous_rotation,previous_contact,previous_visual):
                     raise ValueError(f'{key} 未核对的采样指纹')
@@ -97,22 +115,33 @@ def collect(base, folder, seed, partial=False, previous_rotation=None, previous_
               previous_contact=previous_contact,previous_visual=previous_visual,current=current,
               roads=sum(c.get('role')=='road' for c in catalog),rows=table,
               excluded=[c for c in catalog if c['key'] not in keys])
+    if macos:
+        planners = {row[mode]['route_planner'] for row in table for mode in MODES}
+        if len(planners) != 1:
+            raise ValueError('macOS 采样混用了多个求解器版本')
+        info.update(platform='macOS', planner=planners.pop())
     data['manifest']=np.frombuffer(json.dumps(info,ensure_ascii=False,separators=(',',':')).encode(),dtype='u1')
     folder.mkdir(exist_ok=True,parents=True)
-    np.savez_compressed(folder/'windows.npz',**data)
+    np.savez_compressed(folder/('macos.npz' if macos else 'windows.npz'),**data)
 
 
-def measure(z, start, end):
+def measure(z, start, end, *, trend=False):
     if end<=start:
         return None
     stats=describe(z[start:end,:14],start,width=min(120,end-start))
-    stats.pop('curve')
+    curve = stats.pop('curve')
     stats.pop('onset')
-    return {k:[round(x,3) for x in v] if isinstance(v,list) else round(v,4)
-            for k,v in stats.items()}
+    result = {k:[round(x,3) for x in v] if isinstance(v,list) else round(v,4)
+              for k,v in stats.items()}
+    if trend:
+        # 展示每半秒的窗口，额外保留各轴峰值和最后一个窗口。评分仍使用逐帧窗口。
+        peaks = set(stats['pos'])
+        result['trend'] = [[int(t), *scores] for t, *scores in curve
+                           if (t-start) % 30 == 0 or t in peaks or t == curve[-1][0]]
+    return result
 
 
-def audit_run(z, audit, start, common):
+def audit_run(z, audit, start, common, *, trend=False):
     physics=set(np.flatnonzero(z[:,13]).tolist())
     native=set(audit.get('native_collision_ticks',[]))
     return dict(n=len(z), geo=len(physics), native=len(native), diff=len(native^physics),
@@ -120,25 +149,27 @@ def audit_run(z, audit, start, common):
                 active=int(np.count_nonzero(z[:,14])),
                 timed=int(np.count_nonzero(z[:,16])), warnings=int(np.count_nonzero(z[:,15])),
                 unknown=int(np.count_nonzero(z[:,15]>z[:,16])),
-                shot=audit['shot_frames'], damaged=audit['other_damaged'], depleted=audit['other_depleted'],
-                boss=round(audit['boss_damage'],1), ticks=audit['sourceTicks'],
+                shot=audit['shot_frames'], damaged=audit.get('other_damaged'), depleted=audit.get('other_depleted'),
+                boss=round(audit['boss_damage'],1) if 'boss_damage' in audit else None, ticks=audit['sourceTicks'],
                 incomplete=audit['incomplete_plans'], margin=audit['margin_violation_frames'],
-                full=measure(z,start,len(z)),common=measure(z,start,common))
+                full=measure(z,start,len(z),trend=trend), common=measure(z,start,common,trend=trend))
 
 
-def export(folder):
+def export(folder, *, macos=False):
     rows=[]
-    with np.load(folder/'windows.npz',allow_pickle=False) as data:
+    with np.load(folder/('macos.npz' if macos else 'windows.npz'),allow_pickle=False) as data:
         info=json.loads(data['manifest'].tobytes())
         if info['columns']!=COLUMNS or info['schema']!=1:
             raise ValueError('测量列不匹配')
+        if info.get('platform', 'Windows') != ('macOS' if macos else 'Windows'):
+            raise ValueError('测量归档与目标平台不匹配')
         info.pop('excluded',None)
         for row in info.pop('rows'):
             c=row['card']
             k=c['key']
             z=[data[f'{mode}_{k}'] for mode in MODES]
             start,common=START.get(k,0),min(map(len,z))
-            a,b=[audit_run(v,row[mode],start,common) for v,mode in zip(z,MODES)]
+            a,b=[audit_run(v,row[mode],start,common,trend=macos) for v,mode in zip(z,MODES)]
             rows.append(dict(key=k,id=c.get('id'),name=c['name'],work=c['work'],level=c['level'],
                              role=c.get('role'),spell=c['spell'],start=start,common=common,a=a,b=b))
     rows.sort(key=lambda r:(r['level'],r['key']))
@@ -163,6 +194,10 @@ def export(folder):
                             *(x[k] for k in ('shot','boss','damaged','depleted','warnings','timed','unknown','native',
                                              'geo','diff','hits','first','margin','incomplete','ticks','active'))])
     page=(HERE/'windows_difficulty.template.html').read_text('utf8')
+    platform = 'WINDOWS'
+    if macos:
+        platform = 'macOS　/　' + info['planner'].rsplit('_', 1)[-1]
+    page = page.replace('__PLATFORM__', escape(platform))
     blob=json.dumps(dict(rows=rows,**info),ensure_ascii=False,separators=(',',':'),allow_nan=False)
     with (folder/'index.html').open('w',encoding='utf8',newline='\n') as page_out:
         page_out.write(page.replace('__RESULTS__',blob.replace('</','<\\/')))
@@ -170,13 +205,15 @@ def export(folder):
     for k in ('a','b'):
         print(LABELS[k=='b'],sum(r[k]['n'] for r in rows),'帧',
               {field:sum(bool(r[k][field]) for r in rows) for field in
-               ('hits','diff','damaged','depleted','timed','unknown','shot','incomplete')})
+               ('hits','diff','damaged','depleted','timed','unknown','shot','incomplete')
+               if any(r[k][field] is not None for r in rows)})
 
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--base',type=Path)
-    p.add_argument('--output',type=Path,default=HERE/'difficulty-windows')
+    p.add_argument('--macos',action='store_true',help='使用 macOS 全库归档与采集指纹')
+    p.add_argument('--output',type=Path)
     p.add_argument('--seed',type=int,default=20260916)
     p.add_argument('--partial',action='store_true',help='仅供复核已完成的配对')
     p.add_argument('--previous-rotation')
@@ -184,7 +221,8 @@ if __name__=='__main__':
     p.add_argument('--previous-visual')
     p.add_argument('--current',help='核对归档时允许的当前完整指纹')
     args=p.parse_args()
+    folder = args.output or HERE/('difficulty-macos' if args.macos else 'difficulty-windows')
     if args.base:
-        collect(args.base,args.output,args.seed,args.partial,args.previous_rotation,args.previous_contact,
-                args.current,args.previous_visual)
-    export(args.output)
+        collect(args.base,folder,args.seed,args.partial,args.previous_rotation,args.previous_contact,
+                args.current,args.previous_visual,macos=args.macos)
+    export(folder,macos=args.macos)

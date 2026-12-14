@@ -301,3 +301,28 @@ end)
 spark.th08_spark_script=7
 assert(not warning(120))
 print('PASS 天网整段激活倒计时、二重火花展开与判定交接')
+
+-- 两个宿主都可能保留已退出碰撞的消弹对象。只丢弃坐标非有限的残影。
+do
+    local original=os.getenv
+    os.getenv=function(key) if key=='BOSSRUSH_CAPTURE_LEVEL' then return '41' end return original(key) end
+    local geometry=dofile('macos/lua/threat_capture_geometry.lua')
+    os.getenv=original
+    for _,windows in ipairs({true,false}) do
+        geometry.windows=windows
+        local o={status='del',group=GROUP.ENEMY_BULLET,rect=true,a=3,b=3,rot=0,x=0/0,y=1,colli=false,fade_out=true}
+        local function emitted()
+            local n=0
+            geometry.object(o,function()n=n+1 end,error,nil,true)
+            return n
+        end
+        assert(emitted()==0)
+        o.colli=true
+        assert(emitted()==1)
+        o.colli=false;o.fade_out=false
+        assert(emitted()==1)
+        o.fade_out=true;o.x=0
+        assert(emitted()==1)
+    end
+end
+print('PASS 双宿主非有限消弹特效过滤与活动对象保留')

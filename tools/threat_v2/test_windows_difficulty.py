@@ -1,4 +1,4 @@
-"""双组评分口径与练习目录筛选的最小回归用例。"""
+"""Windows 与 macOS 双组评分口径、练习目录与归档验证。"""
 import json
 import unittest
 from pathlib import Path
@@ -9,6 +9,7 @@ from run_windows_difficulty import covered, selected, rotation_independent
 from score_windows_catalogue import audit_run, can_reuse_contact, COLUMNS, measure, START
 
 ARCHIVE = Path(__file__).with_name('difficulty-windows')/'windows.npz'
+MAC_ARCHIVE = Path(__file__).with_name('difficulty-macos')/'macos.npz'
 
 
 class CatalogueTests(unittest.TestCase):
@@ -64,9 +65,30 @@ class CatalogueTests(unittest.TestCase):
         for level in (39,41):
             self.assertFalse(can_reuse_contact(level,z,info))
 
-    @unittest.skipUnless(ARCHIVE.is_file(),'没有本次全库归档')
+    def test_trend_does_not_change_score(self):
+        z = np.zeros((371, len(COLUMNS)), dtype='f4')
+        z[171:291, 0] = 1
+        z[40:160, 6] = .1
+        for end in (31, 171, len(z)):
+            stats = measure(z, 17, end, trend=True)
+            samples = stats.pop('trend')
+            self.assertEqual(stats, measure(z, 17, end))
+            self.assertEqual(samples[0][0], 17)
+            self.assertEqual(samples[-1][0], max(17, end-120))
+            by_frame = {t: values for t, *values in samples}
+            for i, pos in enumerate(stats['pos']):
+                self.assertAlmostEqual(by_frame[pos][i], stats['peak'][i], delta=.006)
+
+    @unittest.skipUnless(ARCHIVE.is_file(),'没有 Windows 全库归档')
     def test_published_pairs(self):
-        with np.load(ARCHIVE,allow_pickle=False) as data:
+        self.check_archive(ARCHIVE)
+
+    @unittest.skipUnless(MAC_ARCHIVE.is_file(),'没有 macOS 全库归档')
+    def test_macos_pairs(self):
+        self.check_archive(MAC_ARCHIVE)
+
+    def check_archive(self, archive):
+        with np.load(archive,allow_pickle=False) as data:
             info=json.loads(data['manifest'].tobytes())
             rows=info['rows']
             cards=[r['card'] for r in rows]
@@ -90,7 +112,12 @@ class CatalogueTests(unittest.TestCase):
                         self.assertEqual(np.flatnonzero(z[:,13]).tolist(),audit.get('native_collision_ticks',[]))
                         if row['card']['level']==36:
                             self.assertGreater(audit['sourceTicks'],0)
-                        if row['card']['level'] in (39,41):
+                        if archive == MAC_ARCHIVE:
+                            self.assertEqual(info['platform'], 'macOS')
+                            self.assertEqual(audit['route_planner'], info['planner'])
+                            self.assertEqual(audit['fingerprint'], info['current'])
+                            self.assertFalse({'other_damaged','other_depleted','boss_damage'} & audit.keys())
+                        elif row['card']['level'] in (39,41):
                             self.assertIn(audit['fingerprint'],(info['current'],info['previous_visual']))
 
 

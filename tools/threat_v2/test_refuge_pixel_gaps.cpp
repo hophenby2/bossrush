@@ -711,13 +711,14 @@ template <class Grid> void checkConvexProjection() {
     using B = typename Grid::Bits;
     std::mt19937 rng(4100109);
     auto draw = [&](int n) { return int(rng() % (2*n+1))-n; };
-    for (int type : {4,9}) for (int t=0; t<180; ++t) {
+    for (int type : {4,9,1,2,11}) for (int t=0; t<180; ++t) {
         Row r{};
         auto &v=r.v;
         v[3]=type;
         v[4]=draw(125); v[5]=draw(120);
         v[6]=draw(220); v[7]=draw(150);
         if (type==4 && t%10==0) { v[6]=v[4]; v[7]=v[5]; }
+        if (type<=2) {v[6]=1+std::abs(v[6]);v[7]=1+std::abs(v[7]);}
         v[8]=t%4 ? draw(1800)*.1 : (t/4%4)*90;
         v[14]=type==4 ? draw(60)*.5 : 250+draw(240);
         v[15]=100+draw(100);
@@ -1020,6 +1021,130 @@ void checkAimedCost() {
     }
 }
 
+// 连续三帧的同一弹列使用不同编号。实际扫掠仅 0.01 像素，弹列本身每帧下移 2 像素。
+void checkRenewed() {
+    using namespace refuge;
+    RenewedTracks tracks;
+    std::unordered_map<int64_t, Moving> motion;
+    auto add = [&](int id, double x, double y, double length = 2) {
+        Row r{};
+        r.v[1] = id;
+        r.v[2] = 1;
+        r.v[3] = 6;
+        r.v[4] = r.v[18] = x;
+        r.v[5] = y;
+        r.v[19] = y + .01;
+        r.v[6] = length;
+        r.v[7] = 2;
+        r.v[11] = 1;
+        int key = id * 65536;
+        motion[key + 1] = observedMotion(r, nullptr, 0);
+        Row circle = r;
+        circle.v[2] = circle.v[3] = 0;
+        motion[key] = observedMotion(circle, nullptr, 0);
+        tracks.observe(r, motion);
+    };
+    for (int i = 0; i < 3; ++i) {
+        tracks.begin();
+        motion.clear();
+        add(i + 1, 0, 30 - i * 2);
+        add(i + 10, 20, 30 - i * 2, 60);
+        add(i + 20, -30, 30 - i * 2);
+        add(i + 30, -30, 30 - i * 2);
+        if (i < 2)
+            assert(!tracks.matches);
+    }
+    assert(tracks.matches == 1 && motion.at(3 * 65536).flow.y == -2);
+    const auto &q = motion.at(3 * 65536 + 1);
+    assert(q.flow.y == -2 && std::abs(q.vy + .01) < 1e-6);
+    std::unordered_map<int, Driver::PhaseLaserHint> lasers;
+    Safety local({0, 0}, motion, 33, 1, P::delay, lasers);
+    FieldSafety all({0, 0}, motion, 33, 1, P::delay, lasers);
+    assert(!(local.free[0][P::height / 2] & (Bits(1) << Safety::center)));
+    assert(!(all.free[0][FieldSafety::height / 2] & (FieldSafety::Bits(1) << FieldSafety::center)));
+    // 缺帧后不沿用旧速度，场地边缘的空间索引也必须有效。
+    tracks.begin();
+    tracks.begin();
+    add(40, 0, 22);
+    add(41, -300, -332);
+    add(42, 300, 332);
+    assert(!motion.at(40 * 65536 + 1).flow.y && tracks.matches == 1);
+}
+
+void checkGrowingShapes() {
+    using namespace refuge;
+    std::unordered_map<int, Driver::PhaseLaserHint> lasers;
+    std::unordered_map<int64_t, Moving> motion;
+    auto &m = motion[0];
+    m.row.v[4] = -60;
+    m.row.v[3] = 3;
+    m.row.v[7] = 12;
+    m.row.v[12] = 1;
+    m.row.v[15] = 4;
+    m.growth = 4;
+    Bits middle = Bits(1) << Safety::center;
+    {
+        Safety warning({0, 0}, motion, 33, 1, P::delay, lasers);
+        assert((warning.free[0][32] & middle) && !(warning.reliable[0][32] & middle));
+    }
+    m.row.v[11] = 1;
+    {
+        Safety active({0, 0}, motion, 33, 1, P::delay, lasers);
+        assert(!(active.free[0][32] & middle));
+    }
+    m.row = {};
+    m.row.v[4] = 15;
+    m.row.v[6] = m.row.v[7] = 3;
+    m.row.v[11] = 1;
+    m.growth = 1;
+    Safety expanded({0, 0}, motion, 33, 1, P::delay, lasers);
+    assert(!(expanded.free[0][32] & middle));
+    // 真实判定和计分用的匀速预测不能被扩大。
+    assert(!Shape(m.row).hit(0, 0) && extrapolateObserved(m, 13).v[6] == 3);
+}
+
+void checkBeamPreparation() {
+    using namespace refuge;
+    P plan;
+    auto &p = plan.preparation;
+    Row marker{};
+    marker.v[1] = 1;
+    marker.v[12] = 2;
+    for (int i = 0; i <= 9; ++i) {
+        marker.v[4] = i ? 0 : -40;
+        p.observe(marker, i);
+        p.finish(i);
+        assert(p.zones.empty());
+    }
+    Row beam{};
+    beam.v[1] = beam.v[11] = beam.v[12] = 1;
+    beam.v[3] = 11;
+    beam.v[6] = 40;
+    beam.v[7] = 18;
+    p.activate(beam, 10);
+    p.observe(marker, 10);
+    beam.v[8] = 1;
+    p.activate(beam, 11);
+    assert(p.profile.wait == 8 && p.profile.sweep > 0);
+    marker.v[1] = 2;
+    for (int t = 12; t <= 15; ++t) {
+        marker.v[4] = t == 12 ? -40 : 0;
+        p.observe(marker, t);
+        p.finish(t);
+    }
+    assert(p.zones.size() == 1);
+    std::unordered_map<int, Driver::PhaseLaserHint> lasers;
+    std::unordered_map<int64_t, Moving> motion;
+    FieldSafety all({0, 0}, motion, 33, 1, P::delay, lasers);
+    Safety area({0, 0}, motion, 33, 1, P::delay, lasers);
+    plan.patternRisk(all, area, 15);
+    assert(plan.patternCost[0][P::fieldIndex(0, 0)] > 0);
+    assert((area.free[0][32] & ~area.reliable[0][32]) & (Bits(1) << Safety::center));
+    assert(plan.pending.empty());
+    p.finish(16);
+    assert(p.zones.empty());
+}
+
 int main() {
 #if defined(_WIN32) && defined(REFUGE_METRICS)
     refuge::Frame real;
@@ -1052,6 +1177,9 @@ int main() {
     checkPassing();
     checkPropagation();
     checkMotionConfidence();
+    checkRenewed();
+    checkGrowingShapes();
+    checkBeamPreparation();
     checkObservedPaths();
     checkPatternCost();
     checkAimedCost();

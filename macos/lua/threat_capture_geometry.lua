@@ -170,7 +170,7 @@ function G.object(o,emit,issue,sourceTick,contactPrepared,volumeContext)
     -- EIS 的 fade_out_init 先关闭碰撞，下一帧才转入 GHOST。原脚本的零时长变速
     -- 可使此时的消弹特效坐标非有限。它已退出判定，不把特效送入弹道外推。
     -- 活动弹或预警的非有限坐标仍由采集器报错。
-    if G.windows and captureLevel==41 and o.fade_out==true and not attr(o,'colli') and not o.IsLaser then
+    if captureLevel==41 and o.fade_out==true and not attr(o,'colli') and not o.IsLaser then
         local x,y=attr(o,'x'),attr(o,'y')
         if x~=x or y~=y or abs(x)==math.huge or abs(y)==math.huge then return end
     end

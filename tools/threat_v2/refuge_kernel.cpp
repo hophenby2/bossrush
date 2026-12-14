@@ -38,6 +38,8 @@ struct Moving {
  bool steadyVelocity=false;
 #ifdef REFUGE_ROOM
  LearnedPath learned{};
+ Point flow{};
+ double flowTurn=0, growth=0;
 #endif
 };
 constexpr double directionErrorDegrees=1.;
@@ -1050,12 +1052,14 @@ struct Motion {
 #ifdef REFUGE_ROOM
  // 只比较同一分部连续三次观测得到的两个位移。重复采样取同帧最后一份。
  Point previous{};
+ double sizeChange=0;
  bool consecutive=false;
  ObservationTrack track{};
  void remember(const Row &now, int t) {
   if(tick!=t){
    consecutive=tick==t-1 && row.v[3]==now.v[3];
    previous={row.v[4],row.v[5]};
+   sizeChange=now.v[7]-row.v[7];
    tick=t;
   }
   row=now;
@@ -1128,6 +1132,9 @@ struct ControlRooms {
 #ifdef REFUGE_METRICS
 #include "refuge_measure.hpp"
 #endif
+#if defined(REFUGE_ROOM) && defined(REFUGE_SCORED)
+#include "refuge_continuity.hpp"
+#endif
 struct Driver {
 #ifdef REFUGE_METRICS
  Difficulty measurements;
@@ -1136,6 +1143,7 @@ struct Driver {
  LocalPlanner localPlanner;
 #ifdef REFUGE_ROOM
  PathLibrary paths;
+ RenewedTracks renewed;
 #endif
 #endif
  int level=0,tick=0,collisions=0,marginCollisions=0,late=0,decisions=0,followingFrames=0; double distance=0;
@@ -1652,6 +1660,18 @@ struct Driver {
    if(old!=history.end()){
     const Motion &past=old->second;
     m.jitter=past.deviation(m,tick);
+#ifdef REFUGE_SCORED
+    // 连续两次观察到相似的伸长或半径增加，才采用短时尺寸预测。不预判收缩。
+    if(past.consecutive && past.tick==tick-1 && past.row.v[3]==r.v[3] &&
+       ((r.v[3]==3 && r.v[12]==1 && !r.v[6] && !r.v[14] && r.v[15]>0 && std::abs(m.vr)<.01) ||
+        // 高速弹在首个可控帧前已穿过半屏，不能把它的短暂变大一直外推。
+        (r.v[3]==0 && r.v[12]==0 && r.v[11]==1 && r.v[6]==r.v[7] &&
+         (sq(m.vx)+sq(m.vy))*sq(LocalPlanner::delay+1)<=sq(192.)))){
+     double change=r.v[7]-past.row.v[7];
+     if(change>.05 && change<40 && past.sizeChange>0 && std::abs(change-past.sizeChange)<=change*.25)
+      m.growth=std::min(change,past.sizeChange);
+    }
+#endif
     m.steadyVelocity=past.consecutive && past.tick==tick-1 && r.v[3]==past.row.v[3] &&
                      !m.jitter.x && !m.jitter.y;
    }
@@ -1893,6 +1913,11 @@ struct Driver {
    }
   }
 #endif
+#if defined(REFUGE_ROOM) && defined(REFUGE_SCORED)
+  renewed.begin();
+  for(const auto &r:observed)
+   if(r.v[3]==11)localPlanner.preparation.activate(r,tick);
+#endif
   // 历史键包含原生UID映射后的父ID和分部；跨屏不补横穿全屏的连线。
   for(const auto &r:observed){
    int64_t key=int64_t(r.v[1])*65536+int64_t(r.v[2]);
@@ -1902,6 +1927,8 @@ struct Driver {
    if(!entry.second)past.remember(r,tick);
 #ifdef REFUGE_SCORED
    const double *v=r.v;
+   if(entry.second)renewed.observe(r,motion);
+   localPlanner.preparation.observe(r,tick);
    localPlanner.cycle.add(r,tick);
    bool active=v[11]==1 && v[12]==0;
    if(active && !past.track.active){
@@ -1923,11 +1950,23 @@ struct Driver {
    history[key]={r,double(tick)};
 #endif
   }
-  if(tick%300==0){for(auto i=history.begin();i!=history.end();){if(i->second.tick<tick-300){velocityObservations.erase(i->first);targetObservations.erase(i->first);i=history.erase(i);}else ++i;}}
+  // 逐帧换编号时，失效历史会远多于场上对象。只在大量堆积时提早回收已断采的键。
+  int retention=300;
+#ifdef REFUGE_ROOM
+  if(history.size()>std::max<size_t>(16000,observed.size()*8)) retention=24;
+#endif
+  if(tick%retention==0) {
+   for(auto i=history.begin(); i!=history.end();) {
+    if(i->second.tick<tick-retention) {
+     velocityObservations.erase(i->first);targetObservations.erase(i->first);i=history.erase(i);
+    }else ++i;
+   }
+  }
 #ifdef REFUGE_SCORED
   ++decisions;
   queueKind=0;queueEvent=-1;
 #ifdef REFUGE_ROOM
+  localPlanner.preparation.finish(tick);
   localPlanner.cycle.finish(tick);
   localPlanner.fronts.finish(tick);
   localPlanner.pulses.expire(tick);
@@ -2504,7 +2543,7 @@ void refuge_finish(const char* prefix){
 #ifdef REFUGE_SCORED
  std::ofstream meta(std::string(prefix)+".refuge.json");
 #ifdef REFUGE_ROOM
- meta<<R"({"route_planner":"scored_safety_room_v14","workload_schema":0,"frames":)"<<d.tick
+ meta<<R"({"route_planner":"scored_safety_room_v15","workload_schema":0,"frames":)"<<d.tick
      <<R"(,"direction_error_degrees":)"<<directionErrorDegrees<<R"(,"position_margin":)"<<d.margin
      <<R"(,"clearance_curve_pixels":)"<<LocalPlanner::clearance<<R"(,"clearance_curve_scale":)"<<LocalPlanner::edgeScale
      <<R"(,"safety_width":)"<<LocalPlanner::side<<R"(,"safety_height":)"<<LocalPlanner::height
@@ -2524,6 +2563,7 @@ void refuge_finish(const char* prefix){
      <<R"(,"tiny_gap_below":)"<<LocalPlanner::tiny / double(LocalPlanner::pixel)<<R"(,"closing_frames":)"<<LocalPlanner::timing
      <<R"(,"input_candidates":)"<<LocalPlanner::keep<<R"(,"input_lookahead":)"<<LocalPlanner::look
      <<R"(,"reserved_candidates":)"<<LocalPlanner::reservedCount<<R"(,"group_pixels":)"<<LocalPlanner::groupSize
+     <<R"(,"renewed_matches":)"<<d.renewed.matches<<R"(,"beam_previews":)"<<d.localPlanner.preparation.updates
      <<R"(,"curve_samples":)"<<d.paths.curved<<R"(,"beam_samples":)"<<d.paths.beams
      <<R"(,"body_samples":)"<<d.paths.bodies
      <<R"(,"beam_period":)"<<d.localPlanner.cycle.period*BeamCycle::step

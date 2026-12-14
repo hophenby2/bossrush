@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>避弹求解器 · 全库走位对照</title>
+<style>
+:root{color-scheme:dark;--bg:#11161f;--panel:#1a212e;--rule:#334053;--text:#e8edf5;--muted:#a7b6c9;--a:#dfbc79;--b:#69dece;--hit:#ff8592}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1520px;margin:auto;padding:22px 3vw}h1,h2,p{margin:0}h1{font-size:24px}h2{font-size:18px}small,.note{color:var(--muted);font-size:12px}
+header,.spread,nav,.figs,.totals{display:flex;align-items:center;gap:12px;justify-content:space-between}header,nav{flex-wrap:wrap}
+.panel,.totals{border:1px solid var(--rule);background:var(--panel);border-radius:12px}.totals{margin:16px 0;display:grid;grid-template-columns:repeat(5,1fr);padding:14px 18px}.totals strong{font-size:21px;display:block}
+.a{color:var(--a)}.b,.better{color:var(--b)}.worse{color:var(--hit)}nav{justify-content:flex-start;gap:8px;margin-bottom:12px}input,select,button{font:inherit;border-radius:7px;border:1px solid #44546c;background:#202a3b;color:var(--text);padding:6px 10px;max-width:100%}input{flex:1;min-width:168px}button,select{cursor:pointer}
+button:hover,button:focus-visible,tr[data-i]:hover{background:#324159}button:disabled{opacity:.5;cursor:default}
+.grid{display:grid;grid-template-columns:minmax(460px,1.17fr) minmax(400px,1fr);gap:16px;align-items:start}
+.list{max-height:calc(100vh - 267px);min-height:245px;overflow:auto}table{border-collapse:collapse;width:100%}th,td{text-align:right;white-space:nowrap;padding:9px 10px;border-bottom:1px solid #2a3547}th{position:sticky;top:0;background:#243144;font-weight:500;z-index:1}td:first-child,th:first-child{text-align:left}td:first-child{white-space:normal}tr[data-i]{cursor:pointer}tr.selected{background:#274150;box-shadow:inset 3px 0 var(--b)}tr:last-child td{border:0}td small{display:block}
+article{padding:14px 16px}figure{margin:0;flex:1;min-width:0;text-align:center}canvas{display:block;width:min(100%,29.14vh);height:auto;aspect-ratio:6/7;margin:auto;background:#0e141e;border:1px solid var(--rule);border-radius:5px}
+figcaption{margin:7px 0 4px}.tools{display:flex;gap:5px;flex-shrink:0}.tools button{font-size:16px;padding:3px 9px}
+article table td,article th{padding:4px 7px}article table{margin:10px 0}footer{margin-top:16px}.empty{padding:30px;text-align:center}
+@media(max-width:960px){.grid{grid-template-columns:1fr}.list{max-height:35vh}.totals{grid-template-columns:repeat(3,1fr)}.totals strong{font-size:17px}main{padding:14px}canvas{width:min(100%,36vh)}}
+@media(max-width:600px){.totals{grid-template-columns:repeat(2,1fr)}.grid{display:block}article{margin-top:10px;padding:10px}td,th{padding:7px;font-size:13px}.list{min-height:185px}h1{font-size:20px}.list td:first-child{min-width:130px}small{font-size:11px}}
+</style>
+<main>
+<header><h1>全库走位对照</h1><div id="build" class="note"></div></header>
+<div class="totals" id="stats"></div>
+<nav aria-label="筛选">
+<input type="search" id="query" placeholder="按卡名或练习键搜索" aria-label="卡名或练习键">
+<select id="mode" aria-label="模式"><option value="">两种模式</option><option>不开枪</option><option>开枪</option></select>
+<select id="work" aria-label="作品"><option value="">全部作品</option></select>
+<select id="kind" aria-label="变化"><option value="">全部结果</option><option value="less">接触减少</option><option value="more">接触增加</option><option value="new">新增接触</option><option value="clean">消除接触</option><option value="still">仍有接触</option><option value="same">接触不变</option></select>
+<select id="order" aria-label="排序"><option value="abs">变化幅度最大</option><option value="worse">增加最多</option><option value="better">减少最多</option><option value="left">剩余接触最多</option><option value="key">练习键顺序</option></select>
+<button id="clear">重置</button>
+</nav>
+<div class="grid">
+<div class="panel list" id="list">
+<table><thead><tr><th>卡片 / 模式</th><th class="a" id="v0"></th><th class="b" id="v1"></th><th>帧差</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+<article class="panel">
+<div id="detail">
+<div class="spread"><div><h2 id="name"></h2><small id="sub"></small></div><div class="tools"><button id="prev" aria-label="上一局">↑</button><button id="next" aria-label="下一局">↓</button></div></div>
+<div class="figs"><figure><figcaption id="cap0" class="a"></figcaption><canvas id="before" width="768" height="896"></canvas></figure>
+<figure><figcaption id="cap1" class="b"></figcaption><canvas id="after" width="768" height="896"></canvas></figure></div>
+<p class="note">同一场地比例　○ 起点　□ 终点　<span class="worse">● 原生接触位置</span>　路径取自实测坐标</p>
+<table><tbody id="details"></tbody></table><p id="common" class="note"></p>
+</div>
+<p id="empty" class="empty" hidden>没有符合条件的记录</p>
+</article>
+</div>
+<footer class="note">列表按完整时长统计接触帧，负值代表接触减少。连续多帧接触计为一段。关闭受击死亡处理，接触次数不能换算为掉残。开枪组击破时间可能不同，右侧同时列出两版较短时长内的接触帧。综合难度沿用原有机控与视野评分，独立于接触统计。筛选条件会同步更新顶部汇总。图中显示全程走位与接触位置，未收录弹幕画面。</footer>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), {rows,seed,versions:v}=JSON.parse(el('data').textContent);
+el('data').remove();
+el('build').textContent='macOS arm64　·　'+v.join(' → ')+'　·　种子基数 '+seed;
+document.title=v.join(' → ')+' · 全库走位对照';
+for(let i=0;i<2;i++)el('v'+i).textContent=v[i]+' 接触帧';
+for(const label of new Set(rows.map(r=>r[2])))el('work').add(new Option(label,label));
+let shown=[],index=0;
+const fmt=n=>n===''?'—':Number(n).toLocaleString('zh-CN',{maximumFractionDigits:1});
+const diff=r=>r[5][1]-r[4][1];
+const tone=x=>x>0?'worse':x<0?'better':'';
+function draw(canvas,encoded,ink){
+ const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0)), view=new DataView(bytes.buffer);
+ const ctx=canvas.getContext('2d'), hits=[];
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,768,896);ctx.setTransform(2,0,0,-2,384,448);
+ ctx.strokeStyle='#263245';ctx.lineWidth=.6;ctx.beginPath();
+ for(let x=-96;x<=96;x+=96){ctx.moveTo(x,-224);ctx.lineTo(x,224)}
+ for(let y=-112;y<=112;y+=112){ctx.moveTo(-192,y);ctx.lineTo(192,y)}
+ ctx.stroke();ctx.strokeStyle=ink;ctx.lineJoin='round';ctx.lineWidth=1.4;ctx.beginPath();
+ let x,y,x0,y0;
+ for(let p=0;p<bytes.length;p+=16){
+   x=view.getInt32(p+4,true)/100;y=view.getInt32(p+8,true)/100;
+   if(!p){ctx.moveTo(x,y);x0=x;y0=y}else ctx.lineTo(x,y);
+   if(view.getInt32(p+12,true))hits.push([x,y]);
+ }
+ ctx.stroke();ctx.strokeStyle='#fff';ctx.beginPath();ctx.arc(x0,y0,5,0,Math.PI*2);ctx.stroke();ctx.strokeRect(x-3,y-3,6,6);
+ ctx.fillStyle='#ff6578b5';for(const [a,b] of hits){ctx.beginPath();ctx.arc(a,b,2,0,Math.PI*2);ctx.fill()}
+}
+function cell(tr,str,cl=''){let td=tr.insertCell();td.textContent=str;td.className=cl;return td}
+function show(i,scroll=false){
+ index=i;el('detail').hidden=!shown.length;el('empty').hidden=!!shown.length;
+ if(!shown.length)return;
+ const r=shown[i],a=r[4],b=r[5];
+ const prev=el('rows').querySelector('.selected');if(prev)prev.classList.remove('selected');
+ const tr=el('rows').rows[i];tr.classList.add('selected');
+ if(scroll){const L=el('list'),T=tr.getBoundingClientRect(),R=L.getBoundingClientRect();
+ if(T.bottom>R.bottom)L.scrollTop+=T.bottom-R.bottom;if(T.top<R.top+43)L.scrollTop+=T.top-R.top-43}
+ el('name').textContent=r[3];el('sub').textContent=[r[2],r[1],r[0]].join('　·　');
+ el('prev').disabled=!i;el('next').disabled=i===shown.length-1;
+ const items=['全程帧数','接触帧','接触段','首次接触帧','最长连续接触帧','规划断路次数','余量不足帧','横移像素','纵移像素','横向换向次数','综合难度'];
+ el('details').replaceChildren();
+ items.forEach((label,j)=>{const tr=el('details').insertRow();cell(tr,label);cell(tr,fmt(a[j]),'a');cell(tr,fmt(b[j]),'b')});
+ el('common').textContent='共同前 '+fmt(Math.min(a[0],b[0]))+' 帧，接触 '+fmt(r[6])+' → '+fmt(r[7])+' 帧';
+ [a,b].forEach((z,j)=>{el('cap'+j).textContent=v[j]+'　'+fmt(z[1])+' 帧接触';draw(el(j?'after':'before'),z[11],j?'#69dece':'#dfbc79')});
+}
+function filter(){
+ const q=el('query').value.trim().toLowerCase(),mode=el('mode').value,work=el('work').value;
+ const kind=el('kind').value,order=el('order').value;
+ shown=rows.filter(r=>{
+   if(mode&&r[1]!==mode||work&&r[2]!==work||q&&!(r[0]+' '+r[3]).toLowerCase().includes(q))return false;
+   const a=r[4][1],b=r[5][1];
+   return !kind||({less:b<a,more:b>a,new:!a&&b,clean:a&&!b,still:b>0,same:a===b})[kind];
+ });
+ const score={abs:r=>-Math.abs(diff(r)),worse:r=>-diff(r),better:diff,left:r=>-r[5][1],key:r=>r[0]}[order];
+ shown.sort((a,b)=>score(a)-score(b)||a[0]-b[0]);
+ const sum=f=>shown.reduce((s,r)=>s+Number(f(r)),0);
+ const metrics=[['卡片 / 局数',new Set(shown.map(r=>r[0])).size+' / '+fmt(shown.length)],
+ ['接触帧',fmt(sum(r=>r[4][1]))+' → '+fmt(sum(r=>r[5][1]))],
+ ['有接触的局数',sum(r=>r[4][1]>0)+' → '+sum(r=>r[5][1]>0)],
+ ['接触减少 / 增加',sum(r=>diff(r)<0)+' / '+sum(r=>diff(r)>0)],
+ ['消除 / 新增接触',sum(r=>r[4][1]&&!r[5][1])+' / '+sum(r=>!r[4][1]&&r[5][1]>0)]];
+ el('stats').replaceChildren();
+ for(const [label,n] of metrics){let d=document.createElement('div'),s=document.createElement('small'),b=document.createElement('strong');s.textContent=label;b.textContent=n;d.append(s,b);el('stats').append(d)}
+ const body=document.createElement('tbody');body.id='rows';
+ shown.forEach((r,i)=>{let tr=body.insertRow(),d=diff(r);tr.dataset.i=i;let n=cell(tr,r[3]);let sub=document.createElement('small');sub.textContent=r[0]+' · '+r[1]+' · '+r[2];n.append(sub);cell(tr,fmt(r[4][1]));cell(tr,fmt(r[5][1]));cell(tr,(d>0?'+':'')+fmt(d),tone(d))});
+ el('rows').replaceWith(body);el('list').scrollTop=0;show(0)
+}
+el('list').onclick=e=>{const tr=e.target.closest('tr[data-i]');if(tr)show(Number(tr.dataset.i))};
+el('prev').onclick=()=>show(index-1,true);el('next').onclick=()=>show(index+1,true);
+const controls=['query','mode','work','kind','order'];controls.forEach(id=>el(id).oninput=filter);
+el('clear').onclick=()=>{controls.forEach(id=>{if(id==='query')el(id).value='';else el(id).selectedIndex=0});filter()};
+filter()
+</script>
+</html>

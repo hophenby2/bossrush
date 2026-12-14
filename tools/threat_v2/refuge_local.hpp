@@ -97,50 +97,62 @@ struct SafetyGrid {
         right = std::min(side - 1, right);
         return left > right ? 0 : (~Bits(0) << left) & (~Bits(0) >> (sizeof(Bits) * 8 - 1 - right));
     }
-    // 雪莲华线段与幕华祭实体的外接框有时覆盖全屏。两种截面均为凸集，
+    // 线段、实体、矩形光束和大椭圆的外接框有时覆盖全屏。这些判定均为凸集，
     // 每条水平扫描线至多命中一个连续区间。先解外框，再用原判定收紧两端。
-    static void projectConvex(Rows &rows, const Shape &s, Point origin, double ex, double ey,
-                              int left, int right, int lo, int hi) {
-        const double *r=s.row.v;
-        const double dx=r[6]-r[4], dy=r[7]-r[5];
-        const double radius=std::abs(r[14]), extent=std::hypot(dx,dy)*radius;
-        const double cx=r[6]+std::floor(r[14]/2), cy=r[7]+std::floor(r[15]/2);
-        const double ix=std::trunc((r[6]-cx)*r[16]+cx), iy=std::trunc((r[7]-cy)*r[16]+cy);
-        const double w=std::trunc(r[14]*r[16]), h=std::trunc(r[15]*r[16]);
-        if (left>right || (s.type==9 && (w<=0 || h<=0 || r[17]<=0))) return;
+    static void projectConvex(Rows &rows, const Shape &s, Point origin, double ex, double ey, int left, int right,
+                              int lo, int hi) {
+        const double *r = s.row.v;
+        const double dx = r[6] - r[4], dy = r[7] - r[5];
+        const double radius = std::abs(r[14]), extent = std::hypot(dx, dy) * radius;
+        const double cx = r[6] + std::floor(r[14] / 2), cy = r[7] + std::floor(r[15] / 2);
+        const double ix = std::trunc((r[6] - cx) * r[16] + cx), iy = std::trunc((r[7] - cy) * r[16] + cy);
+        const double w = std::trunc(r[14] * r[16]), h = std::trunc(r[15] * r[16]);
+        if (left > right || (s.type == 9 && (w <= 0 || h <= 0 || r[17] <= 0)))
+            return;
         // 先裁掉整个实体都够不到的行。只使用外包络，不改变右、下开区间。
-        if (s.type==9) {
-            double mid=r[5]-((ix+w*.5)*s.si+(iy+h*.5)*s.co)*r[17];
-            double d=(w*std::abs(s.si)+h*std::abs(s.co))*.5*r[17]+ey+1e-6;
-            lo=std::max(lo,int(std::ceil((mid-d-origin.y)/pitch)));
-            hi=std::min(hi,int(std::floor((mid+d-origin.y)/pitch)));
+        if (s.type == 9) {
+            double mid = r[5] - ((ix + w * .5) * s.si + (iy + h * .5) * s.co) * r[17];
+            double d = (w * std::abs(s.si) + h * std::abs(s.co)) * .5 * r[17] + ey + 1e-6;
+            lo = std::max(lo, int(std::ceil((mid - d - origin.y) / pitch)));
+            hi = std::min(hi, int(std::floor((mid + d - origin.y) / pitch)));
         }
-        for (int y=lo; y<=hi; ++y) {
-            if (!rows[y]) continue;
-            for (int v=-1; v<=1; ++v) {
-                double py=origin.y+pitch*y+v*ey;
-                if (py<s.y0 || py>s.y1) continue;
-                double a=s.x0, b=s.x1, off=py-r[5];
-                auto clip=[&](double u,double c,double low,double high) {
+        for (int y = lo; y <= hi; ++y) {
+            if (!rows[y])
+                continue;
+            for (int v = -1; v <= 1; ++v) {
+                double py = origin.y + pitch * y + v * ey;
+                if (py < s.y0 || py > s.y1)
+                    continue;
+                double a = s.x0, b = s.x1, off = py - r[5];
+                auto clip = [&](double u, double c, double low, double high) {
                     // 这里是保守剔除；接近平行的边交给 hit 的原始浮点比较。
-                    if (std::abs(u)<1e-10) return;
-                    double x=r[4]+(low-c)/u, z=r[4]+(high-c)/u;
-                    a=std::max(a,std::min(x,z)-1e-6);
-                    b=std::min(b,std::max(x,z)+1e-6);
+                    if (std::abs(u) < 1e-10)
+                        return;
+                    double x = r[4] + (low - c) / u, z = r[4] + (high - c) / u;
+                    a = std::max(a, std::min(x, z) - 1e-6);
+                    b = std::min(b, std::max(x, z) + 1e-6);
                 };
-                if (s.type==9) {
-                    clip(s.co,-off*s.si,ix*r[17],(ix+w)*r[17]);
-                    clip(-s.si,-off*s.co,iy*r[17],(iy+h)*r[17]);
-                } else {
-                    clip(dy,-off*dx,-extent,extent);
+                if (s.type == 9) {
+                    clip(s.co, -off * s.si, ix * r[17], (ix + w) * r[17]);
+                    clip(-s.si, -off * s.co, iy * r[17], (iy + h) * r[17]);
+                } else if (s.type == 11) {
+                    clip(s.co, off * s.si, -std::abs(r[6]), std::abs(r[6]));
+                    clip(-s.si, off * s.co, -std::abs(r[7]), std::abs(r[7]));
+                } else if (s.type == 4) {
+                    clip(dy, -off * dx, -extent, extent);
                 }
-                if (a>b) continue;
-                for (int u=-1; u<=1; ++u) {
-                    int begin=std::max(left,int(std::ceil((a-origin.x-u*ex)/pitch-1e-7)));
-                    int end=std::min(right,int(std::floor((b-origin.x-u*ex)/pitch+1e-7)));
-                    if (!(rows[y] & range(begin,end))) continue;
-                    while (begin<=end && !s.hit(origin.x+pitch*begin+ex*u,py)) ++begin;
-                    while (begin<=end && !s.hit(origin.x+pitch*end+ex*u,py)) --end;
+                // 椭圆和矩形可能用单精度判定，沿包围盒两端按实际形状收紧。
+                if (a > b)
+                    continue;
+                for (int u = -1; u <= 1; ++u) {
+                    int begin = std::max(left, int(std::ceil((a - origin.x - u * ex) / pitch - 1e-7)));
+                    int end = std::min(right, int(std::floor((b - origin.x - u * ex) / pitch + 1e-7)));
+                    if (!(rows[y] & range(begin, end)))
+                        continue;
+                    while (begin <= end && !s.hit(origin.x + pitch * begin + ex * u, py))
+                        ++begin;
+                    while (begin <= end && !s.hit(origin.x + pitch * end + ex * u, py))
+                        --end;
                     rows[y] &= ~range(begin,end);
                 }
             }
@@ -177,17 +189,20 @@ struct SafetyGrid {
             // 已观测到运动信息的普通弹可能在下一次可控输入前生效。
             // 只凭当前观测做保守投影，不推断何时激活，也不改变实际碰撞开关。
             forecast |= r[12] == 0 && r[3] <= 2 && r[16] == 1;
+            forecast |= r[3]==3 && m.growth>0;
 #endif
             if (r[3] == 10 || r[3] == 15 || (!phase && !warning && !timedObject && (!forecast || r[12] >= 3)))
                 continue;
             if (level == 29 && r[12] == 2 && r[9] == 6)
                 continue;
             int type = int(r[3]);
+            bool aligned = type == 2 && r[8] == 0 && m.vr == 0;
 #ifdef REFUGE_ROOM
+            aligned &= m.flowTurn == 0;
             if constexpr (pitch == 1 && side > 1) {
                 // 直线投影连同最大模糊包络都在窗口同一侧时，跳过整条弹道。
                 // 这里只裁剪精细窗口，全屏安全区仍会计算这些弹。
-                if (!m.learned.samples && type == 2 && r[8] == 0 && m.vr == 0) {
+                if (!m.learned.samples && !m.flow.x && !m.flow.y && type == 2 && r[8] == 0 && m.vr == 0) {
                     const int end = delay + skip + horizon * spacing;
                     auto pad = forecastPadding(m, end, margin + holdMargin);
                     auto outside = [end](double p, double speed, double extent, int limit) {
@@ -207,23 +222,33 @@ struct SafetyGrid {
                         origin = suffix[j];
                 }
                 int t = delay + skip + (j + 1) * spacing;
+                if constexpr (side == 1)
+                    if (!free[j][0]) continue;
                 if (timedObject && t < r[16])
                     continue;
                 Point delta{t * m.vx, t * m.vy};
                 double beamLength = r[7];
 #ifdef REFUGE_ROOM
                 bool learned = !phase && m.learned.project(t, delta, beamLength);
+                if (m.flow.x || m.flow.y)
+                    delta = {t*m.flow.x,t*m.flow.y};
+                double growth = m.growth*std::min(t,24);
 #endif
                 double cx = r[4] + delta.x - origin.x, cy = r[5] + delta.y - origin.y;
                 auto project = [&](Rows &rows, double ex, double ey, double pad) {
-                    if (type <= 2 || type == 5) {
+                    if (type <= 2 || type == 5 || type == 6) {
                         double radius = std::abs(r[6]) + std::abs(r[7]);
+                        if (type == 6)
+                            radius += std::max(std::abs(r[4]-r[18]),std::abs(r[5]-r[19]));
+#ifdef REFUGE_ROOM
+                        if (!type) radius += growth;
+#endif
                         if (cx + radius + ex < 0 || cx - radius - ex > (side - 1) * pitch || cy + radius + ey < 0 ||
                             cy - radius - ey > (height - 1) * pitch)
                             return;
                     }
                     // 轴对齐弹框一次扣除整段。重复覆盖同一个空隙不会叠加费用。
-                    if (type == 2 && r[8] == 0 && m.vr == 0) {
+                    if (aligned) {
                         if (r[6] < 0 || r[7] < 0)
                             return;
                         auto bits = range(int(std::ceil((cx - r[6] - ex) / pitch)), int(std::floor((cx + r[6] + ex) / pitch)));
@@ -236,17 +261,32 @@ struct SafetyGrid {
                     if (type == 0 || type == 5) {
                         if (r[6] <= 0)
                             return;
-                        int lo = std::max(0, int(std::ceil((cy - r[6] - ey) / pitch))),
-                            hi = std::min(height - 1, int(std::floor((cy + r[6] + ey) / pitch)));
+                        double radius = r[6];
+#ifdef REFUGE_ROOM
+                        if (!type) radius += growth;
+#endif
+                        int lo = std::max(0, int(std::ceil((cy - radius - ey) / pitch))),
+                            hi = std::min(height - 1, int(std::floor((cy + radius + ey) / pitch)));
                         for (int y = lo; y <= hi; ++y) {
                             double dy = std::max(0., std::abs(pitch * y - cy) - ey);
-                            double dx = std::sqrt(std::max(0., sq(r[6]) - dy * dy)) + ex;
+                            double dx = std::sqrt(std::max(0., sq(radius) - dy * dy)) + ex;
                             rows[y] &= ~range(int(std::ceil((cx - dx) / pitch)), int(std::floor((cx + dx) / pitch)));
                         }
                         return;
                     }
                     Row projected = extrapolateObserved(m, t);
 #ifdef REFUGE_ROOM
+                    if (m.flow.x || m.flow.y) {
+                        projected.v[4] = r[4] + delta.x;
+                        projected.v[5] = r[5] + delta.y;
+                        projected.v[8] = r[8] + t * m.flowTurn;
+                        if (type == 6) {
+                            projected.v[18] = r[18] + delta.x;
+                            projected.v[19] = r[19] + delta.y;
+                        }
+                    }
+                    if (!phase && !learned && type == 3)
+                        projected.v[7] += growth;
                     if (learned) {
                         projected.v[4] = r[4] + delta.x;
                         projected.v[5] = r[5] + delta.y;
@@ -299,29 +339,37 @@ struct SafetyGrid {
                         }
                         return;
                     }
-                    if (type==4 || type==9) {
+                    if (type==4 || type==9 || type==11 || ((type==1 || type==2) && right-left>=8)) {
                         projectConvex(rows,s,origin,ex,ey,left,right,lo,hi);
                         return;
                     }
-                    for (int y = lo; y <= hi; ++y)
+                    // 同层已被占用的像素不会再变为可通行。跳过重叠形状的重复九点检查。
+                    if (left > right || lo > hi) return;
+                    auto columns = range(left, right);
+                    for (int y = lo; y <= hi; ++y) {
+                        if (!(rows[y] & columns)) continue;
                         for (int x = left; x <= right; ++x) {
+                            if (!(rows[y] & (Bits(1) << x))) continue;
                             double px = origin.x + pitch * x, py = origin.y + pitch * y;
                             bool hit = false;
-                            for (int u = -1; u <= 1 && !hit; ++u)
-                                for (int v = -1; v <= 1; ++v)
+                            for (int u : {0,-1,1}) {
+                                if (hit) break;
+                                for (int v : {0,-1,1})
                                     if (s.hit(px + ex * u, py + ey * v)) {
                                         hit = true;
                                         break;
                                     }
+                            }
                             if (hit)
                                 rows[y] &= ~(Bits(1) << x);
                         }
+                    }
                 };
                 const auto [ex, ey] = forecastPadding(m, t, margin);
                 const double pad = margin + .5 * pitch;
 #ifdef REFUGE_ROOM
                 // 预警的激活时点未知，真实判定段仍独立扣除。
-                if (!phase && warning && r[17] == 2) {
+                if (!phase && ((warning && r[17] == 2) || (type==3 && m.growth>0 && !r[11]))) {
                     project(reliable[j], ex, ey, pad);
                     continue;
                 }
@@ -945,6 +993,7 @@ struct LocalPlanner {
         }
     }
     BeamCycle cycle;
+    BeamPreparation preparation;
     PulseStream pulses;
     ConvergingFronts fronts;
     AimedStream stream;
@@ -958,7 +1007,8 @@ struct LocalPlanner {
         repeatPulse =
             std::any_of(pulses.recent.begin(), pulses.recent.end(), [tick](const auto &s) { return s.ready(tick); });
         const bool aimed = stream.active(tick);
-        if (!repeatPulse && !cycle.period && !aimed)
+        preparation.updates += !preparation.zones.empty();
+        if (!repeatPulse && !cycle.period && !aimed && preparation.zones.empty())
             return;
         pulseUpdates += repeatPulse;
         patternCost.resize(horizon);
@@ -995,6 +1045,20 @@ struct LocalPlanner {
                     mark(y, int(std::ceil((cx - dx + 192) / 4)), int(std::floor((cx + dx + 192) / 4)), fee);
                 }
             };
+            for (const auto &z : preparation.zones) {
+                if (lead < z.remaining) continue;
+                for (int y=0; y<FieldSafety::height; ++y) {
+                    double dy=4*y-224-z.center.y;
+                    for (int x=0; x<FieldSafety::side; ++x) {
+                        double dx=4*x-192-z.center.x;
+                        double along=dx*z.direction.x+dy*z.direction.y;
+                        double depth=z.width+4+preparation.profile.sweep*(along+z.length)
+                                     -std::abs(dx*z.direction.y-dy*z.direction.x);
+                        if (depth>0 && std::abs(along)<=z.length+4)
+                            mark(y,x,x,90+int(std::min(700.,2*depth)));
+                    }
+                }
+            }
             if (cycle.period) {
                 const auto &mask = cycle.forecast(lead + tick % BeamCycle::step);
                 for (int y = 0; y < FieldSafety::height; ++y)
@@ -1639,6 +1703,11 @@ struct LocalPlanner {
                     fillEdges(t, y, depthAt, safeAt);
                 if (t < int(clearanceByTime.size()))
                     clearanceByTime[t][y] = depthAt;
+                if (!mask[y]) {
+                    std::fill_n(values[t].data()+index(0,y), side, wall);
+                    std::fill_n(spanLeft[t].data()+index(0,y), side, 0);
+                    continue;
+                }
 #endif
                 auto *row = values[t].data() + index(0, y);
                 const auto *next = values[t + 1].data() + index(0, y);

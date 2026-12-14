@@ -1,8 +1,8 @@
 # Windows 原生练习难度评估
 
-[双组对照表](difficulty-windows/index.html) · [原始分数和审计列](difficulty-windows/scores.csv) · [逐帧测量](difficulty-windows/windows.npz) · [七卡多种子基准](difficulty-v12/index.html)
+[macOS v15 难度评分](difficulty-macos/index.html) · [Windows v12 双组对照表](difficulty-windows/index.html) · [原始分数和审计列](difficulty-windows/scores.csv) · [逐帧测量](difficulty-windows/windows.npz) · [七卡多种子基准](difficulty-v12/index.html)
 
-下表与仓库内的 Windows 数据是 v12 归档。当前源码使用相同编译开关时生成 v14，详见[避弹修复顺序与验证](避弹修复计划.md)。请用独立目录保存新批次。
+下表与仓库内的 Windows 数据是 v12 归档。当前源码使用相同编译开关时生成 v15，详见[修复顺序](避弹修复计划.md)和 [macOS 全量对比](避弹全量对比.md)。请用独立目录保存新批次。
 
 ## 本次结果
 
