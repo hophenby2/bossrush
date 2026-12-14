@@ -6,7 +6,7 @@ from html import escape
 from pathlib import Path
 
 import numpy as np
-from score_refuge_difficulty import FIELDS, describe
+from score_refuge_difficulty import FIELDS, SAFETY_FIELDS, describe
 
 HERE = Path(__file__).resolve().parent
 MODES = ('run', 'shoot')
@@ -15,6 +15,7 @@ LABELS = ('不开枪', '开枪')
 with np.load(HERE/'difficulty-v12/measurements.npz') as reference:
     START = {int(k[6:]): int(reference[k]) for k in reference.files if k.startswith('start_')}
 COLUMNS = FIELDS+['active_records', 'warnings', 'timed_warnings']
+SAFETY_COLUMNS = COLUMNS + SAFETY_FIELDS
 
 
 def read_run(path, key, mode, seed, card=None):
@@ -48,6 +49,16 @@ def read_run(path, key, mode, seed, card=None):
               'renewed_matches', 'beam_previews', 'trend_samples', 'direct_waves', 'fan_waves'):
         if k in meta:
             audit[k] = meta[k]
+    schema = meta.get('vision_schema', 0)
+    if schema == 1:
+        aux = np.fromfile(path/f'{key}.vision.f32', '<f4').reshape(-1, len(SAFETY_FIELDS))
+        if (len(aux) != len(series) or not np.isfinite(aux).all() or
+                np.any(aux < 0) or np.any(aux > 1.00001) or
+                np.any(aux[:,6:8] + series[:,[7,10]] > 1.00001)):
+            raise ValueError(f'{key} {mode} 安全区测量未对齐或超出范围')
+        series = np.column_stack((series, aux))
+    elif schema != 0:
+        raise ValueError(f'未知视野采样版本 {schema}')
     return series, audit
 
 
@@ -111,7 +122,12 @@ def collect(base, folder, seed, partial=False, previous_rotation=None, previous_
     fingerprints = {row[mode]['fingerprint'] for row in table for mode in MODES}
     if len(fingerprints-{previous_rotation,previous_contact,previous_visual})>1:
         raise ValueError('检测到多个版本的求解器或采样器')
-    info=dict(schema=1,seed=seed,columns=COLUMNS,expected=len(cards),catalogue=len(catalog),previous_rotation=previous_rotation,
+    widths={z.shape[1] for z in data.values()}
+    if len(widths)!=1:
+        raise ValueError('新旧视野测量不能混合计分')
+    safety = widths == {len(SAFETY_COLUMNS)}
+    info=dict(schema=2 if safety else 1,seed=seed,columns=SAFETY_COLUMNS if safety else COLUMNS,
+              expected=len(cards),catalogue=len(catalog),previous_rotation=previous_rotation,
               previous_contact=previous_contact,previous_visual=previous_visual,current=current,
               roads=sum(c.get('role')=='road' for c in catalog),rows=table,
               excluded=[c for c in catalog if c['key'] not in keys])
@@ -128,7 +144,17 @@ def collect(base, folder, seed, partial=False, previous_rotation=None, previous_
 def measure(z, start, end, *, trend=False):
     if end<=start:
         return None
-    stats=describe(z[start:end,:14],start,width=min(120,end-start))
+    if z.shape[1] not in (len(COLUMNS),len(SAFETY_COLUMNS)):
+        raise ValueError('测量列不匹配')
+    width = min(120,end-start)
+    series = z[start:end,:14]
+    safety = z[start:end,len(COLUMNS):] if z.shape[1]==len(SAFETY_COLUMNS) else None
+    stats=describe(series,start,width=width,safety=safety)
+    if safety is not None:
+        # 取完全相同的实跑帧按旧公式复算，避免混入平台或随机种子差异。
+        stats['previous']=describe(series,start,width=width)['score']
+        for name,value in zip(SAFETY_FIELDS, safety.mean(axis=0,dtype='f8')):
+            stats[name]=value if name=='incoming' else value*100
     curve = stats.pop('curve')
     stats.pop('onset')
     result = {k:[round(x,3) for x in v] if isinstance(v,list) else round(v,4)
@@ -161,7 +187,8 @@ def export(folder, *, macos=False):
     rows=[]
     with np.load(folder/('macos.npz' if macos else 'windows.npz'),allow_pickle=False) as data:
         info=json.loads(data['manifest'].tobytes())
-        if info['columns']!=COLUMNS or info['schema']!=1:
+        safety=info['schema']==2
+        if info['schema'] not in (1,2) or info['columns']!=(SAFETY_COLUMNS if safety else COLUMNS):
             raise ValueError('测量列不匹配')
         if info.get('platform', 'Windows') != ('macOS' if macos else 'Windows'):
             raise ValueError('测量归档与目标平台不匹配')
@@ -171,7 +198,9 @@ def export(folder, *, macos=False):
             k=c['key']
             z=[data[f'{mode}_{k}'] for mode in MODES]
             start,common=START.get(k,0),min(map(len,z))
-            a,b=[audit_run(v,row[mode],start,common,trend=macos) for v,mode in zip(z,MODES)]
+            if any(v.shape[1]!=len(info['columns']) for v in z):
+                raise ValueError(f'{k} 测量版本与归档表头不符')
+            a,b=[audit_run(v,row[mode],start,common,trend=macos or safety) for v,mode in zip(z,MODES)]
             rows.append(dict(key=k,id=c.get('id'),name=c['name'],work=c['work'],level=c['level'],
                              role=c.get('role'),spell=c['spell'],start=start,common=common,a=a,b=b))
     rows.sort(key=lambda r:(r['level'],r['key']))
@@ -183,7 +212,10 @@ def export(folder, *, macos=False):
                     '切键每秒','短按每秒','急停每秒','时机敏感百分比','方向分歧','12帧漏判百分比','24帧漏判百分比',
                     '自机弹在场帧','Boss确认伤害','其他敌机确认受伤数','其他敌机血量归零次数','预警在场帧',
                     '有已知时点帧','含未知时点帧','原生回调帧','几何接触帧','差异帧','接触并集帧','首接触',
-                    '余量违规帧','未找到完整路线次数','雪莲华源tick','屏内普通弹在场帧'])
+                    '余量违规帧','未找到完整路线次数','雪莲华源tick','屏内普通弹在场帧']+
+                   (['接近弹方向分歧','前12帧封口百分比','后12帧封口百分比','前12帧停留紧迫度百分比',
+                     '后12帧停留紧迫度百分比','初始可用出口百分比','12帧修正覆盖百分比','24帧修正覆盖百分比',
+                     '旧公式同路线机控','旧公式同路线视野','旧公式同路线综合'] if safety else []))
         for r in rows:
             for mode,label in zip(('a','b'),LABELS):
                 x=r[mode]
@@ -194,11 +226,14 @@ def export(folder, *, macos=False):
                             *((x['common'] or {}).get('score',[None]*3)),
                             *(s.get(k) for k in ('rate','short','brake','precision','scatter','miss12','miss24')),
                             *(x[k] for k in ('shot','boss','damaged','depleted','warnings','timed','unknown','native',
-                                             'geo','diff','hits','first','margin','incomplete','ticks','active'))])
+                                             'geo','diff','hits','first','margin','incomplete','ticks','active'))]+
+                           ([*(s.get(k) for k in SAFETY_FIELDS),*s.get('previous',[None]*3)] if safety else []))
     page=(HERE/'windows_difficulty.template.html').read_text('utf8')
     platform = 'WINDOWS'
     if macos:
         platform = 'macOS　/　' + info['planner'].rsplit('_', 1)[-1]
+    if safety:
+        platform += '　/　安全区视野评分'
     page = page.replace('__PLATFORM__', escape(platform))
     blob=json.dumps(dict(rows=rows,**info),ensure_ascii=False,separators=(',',':'),allow_nan=False)
     with (folder/'index.html').open('w',encoding='utf8',newline='\n') as page_out:

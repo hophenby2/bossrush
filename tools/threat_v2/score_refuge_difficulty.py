@@ -17,6 +17,8 @@ BLOCK = {3300015: 30, 3300001: 150}
 MOTION = 'switch short brake need err1 err2'.split()
 VISION = 'split miss12 far12 outside12 miss24 far24 outside24'.split()
 FIELDS = MOTION + VISION + ['hit']
+# 对应 Difficulty::Vision。旧的 14 列测量和已归档的得分仍可原样复算。
+SAFETY_FIELDS = 'incoming close12 close24 wait12 wait24 initial_exits read12 read24'.split()
 
 
 def compact(run, scene, dest):
@@ -243,13 +245,35 @@ SUFFIX = dict(zip(KEYS, ('Mokou8', 'Scarlet', 'Musou', 'Shintoku', 'Typhoon210',
 AXES = ('机控', '视野', '综合')
 
 
-def windows(series, width=120, motor_weight=.5, revision=.6):
+def safety_sight(series, safety):
+    """按已走路线复核，统计截止当前帧的出口消失和判断修正。"""
+    if safety.shape != (len(series), len(SAFETY_FIELDS)):
+        raise ValueError('安全区测量与原始帧未对齐')
+    incoming, near, later, early_stop, late_stop, _, read12, read24 = safety.astype('f8').T
+    m12, f12, d12, m24, f24, d24 = series[:, 7:13].astype('f8').T
+    # 每个时间跨度内两类格互斥。第一类经模型修正仍漏判，第二类是
+    # 必须看出转弯或变速，才能从直线外推的空位修正为危险的格。
+    revise = (m12 + d12 + read12 + m24 + d24 + read24) / 2
+    remote = np.minimum(1., (f12 + f24) / .10)
+    deadline = early_stop + .5*late_stop
+    closure = .6*near + .4*later
+    # 方向分歧仅是附加读图负担。出口没有收缩且原地可停时不计，
+    # 已经离开的弹仍能挡住出口，但不再按迎面来弹统计方向。
+    split = incoming * np.minimum(1., closure/.25 + deadline)
+    return (.60*revise/.02 + .05*remote + .20*deadline/.10 +
+            .10*closure/.25 + .05*split/.06)
+
+
+def windows(series, width=120, motor_weight=.5, revision=.6, safety=None):
     """先合成同一时段的两类负担，再对三条曲线分别求全段平均和峰值。"""
     switch, short, brake, need, e1, e2, split, m12, f12, d12, m24, f24, d24, _ = series.astype('f8').T
     control = (switch + .5*(short+brake+need) + e1+e2) * 60/8
-    revise = (m12+m24+d12+d24)/2
-    remote = np.minimum(1., (f12+f24)/.10)
-    sight = revision*revise/.02 + (.90-revision)*split/.06 + .10*remote
+    if safety is None:
+        revise = (m12+m24+d12+d24)/2
+        remote = np.minimum(1., (f12+f24)/.10)
+        sight = revision*revise/.02 + (.90-revision)*split/.06 + .10*remote
+    else:
+        sight = safety_sight(series, safety)
     sums = np.cumsum(np.vstack((np.zeros(2), np.column_stack((control, sight)))), axis=0)
     x, y = ((sums[width:]-sums[:-width])/width).T
     power = np.vstack((x*x, y*y, motor_weight*x*x + (1-motor_weight)*y*y))

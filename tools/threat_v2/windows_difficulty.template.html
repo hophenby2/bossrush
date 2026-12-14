@@ -48,7 +48,8 @@ aside{min-width:0;max-height:74vh;overflow:auto;scrollbar-color:#354960 transpar
 <details><summary>怎么看分数与两组差异</summary>
 <p>同名筛选只合并同一作品、同一类型、名称完全相同的入口。按当前维度和时段选择得分最高的入口，两组分数都来自该入口。按练习键搜索可以单独查看指定入口。</p>
 <p>每张卡用同一基础种子分别实跑，开枪组从开卡起持续射击。玩家走位会改变狙弹，击破也会改变敌机和弹场，所以两组差值包含所有这些影响。共同时间段截止到较早结束的一组。</p>
-<p>机控反映切键、短按、急停以及提前或延后 1、2 帧的风险。视野反映来弹方向分歧、远处进入自机附近的危险区域，以及旧观测外推 12、24 帧后的漏判。只对可见且有明确时点的预警应用倒计时。统计中的预警帧按在场帧计，不能当作不同预警的数量。</p>
+<p>机控反映切键、短按、急停以及提前或延后 1、2 帧的风险。视野考虑远处进入自机附近的危险区域和旧观测外推 12、24 帧后的漏判。只对可见且有明确时点的预警应用倒计时。统计中的预警帧按在场帧计。</p>
+<p id="visionHelp">旧版按附近所有弹的方向分歧计入视野分。</p>
 <p>两秒滑窗内先合成机控与视野再计算综合。三项都取全段平均的 60% 与最高窗口的 40%。不足两秒时只用全段一个窗口。无双风神与风神之神德从此前多种子测得的平台期开始计分。若提前结束，未进入平台的组显示空值。所有接触计数均为整场。</p>
 <p>采用在线走位且在接触后继续观测，记录原生受击回调与几何接触的并集。手写判定等可能造成两者差异。<span id="damageInfo">受伤统计只含通用 Damage 入口确认的掉血，其他敌机含可打掉的使魔和其他非 Boss 目标。</span>空值与零分含义不同。单种子结果用来横向比较，不能推算玩家通关概率。</p>
 </details>
@@ -56,10 +57,17 @@ aside{min-width:0;max-height:74vh;overflow:auto;scrollbar-color:#354960 transpar
 <script id="data" type="application/json">__RESULTS__</script>
 <script>
 const $=id=>document.getElementById(id),D=JSON.parse($('data').textContent),R=D.rows
+if(D.schema===2)$('visionHelp').textContent='每三帧在已走过的弹场检验原地停留和八方向低速移动。前 12 帧封口率统计原本可走的方案中有多少被封。后 12 帧只看上一段幸存的方案。原地越早失去余量，停留紧迫度越高。方向只统计接近自机的普通弹，出口收缩或停留受限时才加分。修正覆盖指保持当前速度会漏掉，但根据已见变速或转弯可以发现的危险格。旧公式取同一场、同一时段重新计算。'
 const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const dec=(x,n=1)=>x==null?'—':x.toFixed(n), num=x=>x.toLocaleString('zh-CN')
 let scope='full',selected=Number(location.hash.slice(1)),filtered=[]
 for(const w of new Set(R.map(r=>r.work)))$('work').add(new Option(w,w))
+if(D.schema===2){
+ for(const [m,mode] of [['a','不开枪'],['b','开枪']]){
+  $('rank').add(new Option(mode+' · 换公式后上升最多',m+'Plus'))
+  $('rank').add(new Option(mode+' · 换公式后下降最多',m+'Minus'))
+ }
+}
 $('total').textContent='共 '+num(R.length)+' / '+num(D.expected)+' 张　种子基数 '+D.seed
 const damageTracked=R.some(r=>r.b.damaged!=null)
 if(!damageTracked){
@@ -72,6 +80,10 @@ function diff(r){let x=score(r.a),y=score(r.b);return x==null||y==null?null:y-x}
 function metric(r){
  let v=$('rank').value
  if(v==='key')return -r.key
+ if(v.endsWith('Plus')||v.endsWith('Minus')){
+  const x=r[v[0]]
+  return x[scope]?(score(x)-score(x,'previous'))*(v.endsWith('Minus')?-1:1):-Infinity
+ }
  if(v==='peakA'||v==='peakB')return score(v==='peakA'?r.a:r.b,'peak')??-Infinity
  let d=diff(r)
  if(v==='decrease'||v==='increase')return d==null?-Infinity:d*(v==='decrease'?-1:1)
@@ -162,7 +174,15 @@ function show(key){
  ;['机控','视野','综合'].forEach((name,i)=>table+=line(name,x=>'<b>'+dec(x[scope]?.score[i])+'</b>'))
  let which=['机控','视野','综合'][index()]
  table+=line(which+'平均',x=>dec(score(x,'avg')))+line(which+'峰值',x=>dec(score(x,'peak')))+line('峰值窗口首帧',x=>x[scope]?'F'+x[scope].pos[index()]:'—')
- for(const [k,name] of [['rate','每秒切键'],['short','每秒短按'],['brake','每秒急停'],['precision','时机敏感 %'],['scatter','来弹方向分歧'],['miss12','12 帧漏判 %'],['miss24','24 帧漏判 %']])table+=line(name,x=>dec(x[scope]?.[k],2))
+ if(D.schema===2){
+  table+=line('同路线旧公式 · '+which,x=>dec(x[scope]?.previous[index()]))
+  table+=line('新旧差值 · '+which,x=>x[scope]?dec(score(x)-x[scope].previous[index()]):'—')
+ }
+ for(const [k,name] of [['rate','每秒切键'],['short','每秒短按'],['brake','每秒急停'],['precision','时机敏感 %'],['scatter','全方向分歧'],['miss12','12 帧漏判 %'],['miss24','24 帧漏判 %']])table+=line(name,x=>dec(x[scope]?.[k],2))
+ if(D.schema===2){
+  table+='<tr><th colspan="3">安全区变化 · 当前计分时段</th></tr>'
+  for(const [k,name] of [['incoming','接近弹方向分歧'],['initial_exits','初始可用出口 %'],['close12','前 12 帧封口 %'],['close24','后 12 帧封口 %'],['wait12','前 12 帧停留紧迫度 %'],['wait24','后 12 帧停留紧迫度 %'],['read12','12 帧修正覆盖 %'],['read24','24 帧修正覆盖 %']])table+=line(name,x=>dec(x[scope]?.[k],k==='incoming'?3:2))
+ }
  table+='<tr><th colspan="3">整场记录 · 不随计分时段截断</th></tr>'
  table+=line('首次接触',x=>x.first==null?'无':'F'+x.first)
  table+=line('屏内普通弹在场帧',x=>num(x.active))
@@ -190,6 +210,6 @@ $('reset').onclick=()=>{
 }
 if(['scored_safety_room_v20','scored_safety_room_v21'].includes(D.planner))document.querySelector('details').insertAdjacentHTML('beforeend','<p>自机狙按当前和此前实测的弹道与自机位置识别。同一帧最多记一波线索，瞄点重复跟随自机横移后才对安全区内的走位计费。横拉和折返统计反映规划偏好，实际执行仍取决于周围弹场。变速或转弯观测数按参与趋势外推的对象分部累计，单颗弹可能多次计入。</p><p>连续观测到稳定的速度变化后，安全区和视野测量一起使用变速或转弯预测。外推改善本身就可能降低漏判分。预警与光束的已知时点限制点亮、收束和停判区间。自机狙识别次数和碰撞次数均不直接加减分。</p>')
 if(D.planner==='scored_safety_room_v19')document.querySelector('details').insertAdjacentHTML('beforeend','<p>v19 使用已显示的预警和光束自带的计时信息。明确的点亮与停判时间限定光束的生效区间，收束后仍有中央判定的光束先放开两侧。只知道创建时间的提示影响停留代价。其余运动依据当前观测外推。</p>')
-if(D.platform)document.querySelector('details').insertAdjacentHTML('beforeend','<p>曲线每 30 帧取一个窗口，另保留各项峰值和末尾窗口。移到图上查看附近的采样值及对应的窗口首帧。排名和评分使用全部逐帧窗口。</p>')
+if(D.platform||D.schema===2)document.querySelector('details').insertAdjacentHTML('beforeend','<p>曲线每 30 帧取一个窗口，另保留各项峰值和末尾窗口。移到图上查看附近的采样值及对应的窗口首帧。排名和评分使用全部逐帧窗口。</p>')
 render()
 </script></html>

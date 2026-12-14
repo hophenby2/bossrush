@@ -1376,7 +1376,63 @@ void checkGrowingBeam() {
     assert(planner.rowCost(-166)<planner.rowCost(-156));
 }
 
+#ifdef REFUGE_METRICS
+void checkSafetyMeasurement() {
+    using namespace refuge;
+    Difficulty sampler;
+    auto bullet=[](double x,double y,double vx,double vy) {
+        Moving b{};
+        b.row.v[3]=2;b.row.v[4]=x;b.row.v[5]=y;
+        b.row.v[6]=b.row.v[7]=2;b.row.v[11]=1;
+        b.row.v[14]=vx;b.row.v[15]=vy;
+        b.vx=vx;b.vy=vy;
+        return b;
+    };
+    // 两颗弹方向不同，但只有一颗接近，不应产生来向分歧。
+    Point p{0,0};
+    sampler.views.push_back({0,p,{bullet(0,12,0,-2),bullet(12,0,2,0)}});
+    Difficulty::Vision v{};
+    Difficulty::Result old{};
+    sampler.sight(0,p,old,v);
+    assert(old[6]>.3&&v[0]<1e-6);
+    sampler.views.back().visible[1]=bullet(12,0,-2,0);
+    sampler.sight(0,p,old,v);
+    assert(v[0]>.3&&std::abs(old[6]-v[0])<1e-6);
+    // 静止的墙只改变初始可用出口。原先能走的方向在墙不动时不会被反复扣分。
+    Frame wall;
+    wall.add(bullet(12,0,0,0).row,33);
+    for(int t=0;t<=24;t+=3) {
+        Difficulty::Vision z{};
+        sampler.observeExits(t,p,wall,z);
+        assert(!z[1]&&!z[2]&&!z[3]&&!z[4]);
+        if(t==12)assert(z[5]>0&&z[5]<1);
+    }
+    // 横排在前半窗和后半窗分别压到原位置。后半窗只统计此前幸存的方案。
+    for(int arrival:{6,18}) {
+        sampler.exits.clear();
+        Frame clear,closed;
+        auto row=bullet(0,0,0,0).row;
+        row.v[6]=row.v[7]=32;
+        closed.add(row,33);
+        for(int t=0;t<=24;t+=3) {
+            Difficulty::Vision z{};
+            sampler.observeExits(t,p,t<arrival?clear:closed,z);
+            if(t==12) {
+                assert(z[1]==(arrival==6?1.f:0.f));
+                assert(z[3]==(arrival==6?.75f:0.f));
+            } else if(t==24) {
+                assert(z[2]==(arrival==18?1.f:0.f));
+                assert(z[4]==(arrival==18?.75f:0.f));
+            }
+        }
+    }
+}
+#endif
+
 int main() {
+#ifdef REFUGE_METRICS
+    checkSafetyMeasurement();
+#endif
     checkGrowingBeam();
     checkObservedMotion();
 #if defined(_WIN32) && defined(REFUGE_METRICS)

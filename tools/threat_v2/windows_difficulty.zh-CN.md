@@ -2,9 +2,38 @@
 
 [macOS v21 难度评分](difficulty-macos/v21.html) · [macOS v19 归档](difficulty-macos/v19.html) · [macOS v15 归档](difficulty-macos/index.html) · [Windows v12 双组对照表](difficulty-windows/index.html) · [原始分数和审计列](difficulty-windows/scores.csv) · [逐帧测量](difficulty-windows/windows.npz) · [七卡多种子基准](difficulty-v12/index.html)
 
-下表与仓库内的 Windows 数据是 v12 归档。当前源码使用相同编译开关时生成 v21。两个平台共用预警采集和安全区投影逻辑。v21 已在 macOS 重跑 978 个入口的开枪和不开枪两组，Windows 归档分数未重算。详见[修复顺序](避弹修复计划.md)和 [macOS 全量对比](避弹全量对比.md)。请用独立目录保存新批次。
+上方 Windows 链接保留 v12 归档。当前源码沿用 v21 走位，在已提交输入后另测安全区变化。两个平台共用预警采集和安全区投影逻辑。v21 已在 macOS 重跑 978 个入口的开枪和不开枪两组。详见[修复顺序](避弹修复计划.md)和 [macOS 全量对比](避弹全量对比.md)。请用独立目录保存新批次。
 
-## 本次结果
+## 安全区视野评分
+
+新采样的 `refuge.json` 含 `vision_schema=1`。原有 `difficulty.f32` 的 17 列保留，另写入每帧 8 列的 `vision.f32`。每三帧采一次，间隔帧沿用上一次读数。合并归档的 `schema=2`，共 25 列，网页与 CSV 同时列出同一场同一计分时段的旧公式结果。旧归档按原公式复算。版本不一致、未写完的测量不能混合。
+
+- `incoming` 只计速度指向自机一侧的普通弹。自机附近 48 × 48 的范围每隔 6 px 采样，按距离加权，沿用原有方向分歧上限。远离自机的弹仍能阻挡退路。
+- 固定观测时刻的自机位置、低速步长与边界，在冻结弹场内试八方向，各按 3、6、9、12 帧再停，保持 3 px 判定余量。沿途原本就走不通或越界的方案不计入分母。`initial_exits` 为初始可用方案占 32 个候选的比例。这里只测低速下的局部操作空间。
+- `close12`、`close24` 用后续实测弹场核对各个方案的中间位置和落点。首次失去余量后移出候选。前 12 帧分母是初始可用方案，后 12 帧分母是前半程幸存的方案。分母为零时没有新增损失。实测结果在窗口末帧记账。两项同时出现时分别来自 12 帧前和 24 帧前的起点。
+- `wait12`、`wait24` 检查原地停留。每个起点只记一次首次失去余量的时刻，各段内按先后记 1、0.75、0.5、0.25。该项是紧迫度，数值越大表示可等待时间越短。
+- `read12`、`read24` 核对旧观测外推与当前实测的危险格。只计保持当时速度会漏掉、经过已见转弯或变速修正后覆盖到的格，与最终仍漏判的部分互斥。只比较普通弹的平移，保留其余对象和预警的原有预测。
+
+视野由判断修正、远来危险格、停留紧迫度、出口封闭和接近弹分歧构成。系数及量纲见 `score_refuge_difficulty.safety_sight`，所有卡共用。方向项在出口未收缩且原地仍可停留时为零。机控和原有 120 帧滑窗、均值 60% 加峰值 40% 的汇总方式不变。所有试探均复用当前局已经发生的弹场，不重发自机狙，也不影响求解器输入。评分衡量这条路线的实际负担，单次低分不能证明其他种子或其他路线同样简单。
+
+## Windows 安全区视野评分实测
+
+[全库评分与射击对照](difficulty-windows/safety/report/index.html) · [全库 CSV](difficulty-windows/safety/report/scores.csv) · [逐帧测量](difficulty-windows/safety/report/windows.npz) · [九张基准卡](difficulty-windows/safety/pilot/index.html) · [七种子对照](difficulty-windows/safety/pair.html) · [七种子逐局 CSV](difficulty-windows/safety/pair.csv)
+
+使用基础种子 20260916，11 作 978 个入口的开枪与不开枪组均完成采样。不开枪组 3,061,181 帧，665 张无接触。开枪组 1,984,688 帧，709 张无接触。两组均无接触的有 635 张。5,045,869 帧的原生受击回调与几何接触逐帧一致。两套公式的机控分全部一致。
+
+另对两个红魔乡入口复测基础种子 20260916 至 20260922。下表为每组七局的中位数。旧分与新分在同一次 Windows 实跑上计算。
+
+| 练习键 | 射击 | 机控 | 旧视野 → 新视野 | 旧综合 → 新综合 |
+| --- | --- | ---: | ---: | ---: |
+| 3000004 绯红之主 | 关 | 50.98 | 10.04 → 33.75 | 40.24 → 44.32 |
+| 3000004 绯红之主 | 开 | 52.87 | 8.79 → 33.13 | 40.18 → 45.66 |
+| 3000019 卷柏 9 | 关 | 21.05 | 57.38 → 9.86 | 46.36 → 15.04 |
+| 3000019 卷柏 9 | 开 | 25.15 | 43.45 → 5.05 | 36.95 → 16.50 |
+
+这 28 局各自与改动前同种子的 17 列原始测量逐字节相同，均无接触。卷柏 9 在相同射击条件下七局的 25 列测量完全相同，不能据此估计不同走位的得分分布。
+
+## Windows v12 归档结果
 
 Windows 原生练习入口共 1,304 项。排除道中 209 项、文花帖 85 项、原创试验场 22 项和整场重复入口 10 项，得到 11 作的 561 张符卡和 417 张非符。以下统计用种子基数 20260916。
 
@@ -42,10 +71,11 @@ Windows 原生练习入口共 1,304 项。排除道中 209 项、文花帖 85 �
 
 ## 复算与重跑
 
-仓库根目录运行，Python 需安装 NumPy。只用已保存的逐帧测量就能重建网页和 CSV。
+仓库根目录运行，Python 需安装 NumPy。只用已保存的逐帧测量就能重建全库和九张基准卡的网页与 CSV。省略 `--output` 时复算 Windows v12 归档。
 
 ```powershell
-python -B -X utf8 tools/threat_v2/score_windows_catalogue.py
+python -B -X utf8 tools/threat_v2/score_windows_catalogue.py --output tools/threat_v2/difficulty-windows/safety/report
+python -B -X utf8 tools/threat_v2/score_windows_catalogue.py --output tools/threat_v2/difficulty-windows/safety/pilot
 python -B -X utf8 tools/threat_v2/test_windows_difficulty.py
 ```
 
@@ -57,7 +87,7 @@ New-Item -ItemType Directory -Path $homeDir
 g++ -fno-use-linker-plugin -ffp-contract=off -std=c++17 -O3 -march=native -DREFUGE_METRICS -DREFUGE_LIBRARY -DREFUGE_ROOM -DREFUGE_REFRESH=15 -DREFUGE_SCORED -shared -static-libstdc++ -static-libgcc "-I$env:ZLIB_INCLUDE" tools/threat_v2/refuge_kernel.cpp $env:ZLIB_DLL -o "$homeDir/measure.dll"
 $runner = 'tools/threat_v2/run_windows_difficulty.py'
 python -B -X utf8 $runner $homeDir --zlib $env:ZLIB_DLL --library "$homeDir/measure.dll" --both --jobs 4 --batch 4 --timeout 4500
-python -B -X utf8 tools/threat_v2/score_windows_catalogue.py --base $homeDir
+python -B -X utf8 tools/threat_v2/score_windows_catalogue.py --base $homeDir --output "$homeDir/report"
 ```
 
 单独指定 `--keys 3300001,3300015` 或 `--levels 33` 可复测子集。目录复用时跳过已归档成功项。个别卡加载失败时可用相同命令重试，批次缩小到 1 便于隔离。完整报告要求两组练习键齐全、生命周期和几何采集完整、帧数匹配、无非法位移；`--partial` 仅用于临时检查已配对项。数据文件中的 `manifest` 保存 UTF-8 JSON 元数据，`run_练习键` 和 `shoot_练习键` 为逐帧 float32 矩阵。列顺序见 `manifest.columns`。

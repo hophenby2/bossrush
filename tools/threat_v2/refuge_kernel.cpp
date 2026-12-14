@@ -2600,6 +2600,9 @@ void refuge_finish(const char* prefix){
  std::ofstream meta(std::string(prefix)+".refuge.json");
 #ifdef REFUGE_ROOM
  meta<<R"({"route_planner":"scored_safety_room_v21","projection":"observed_motion","warning_schema":3,"workload_schema":0,"frames":)"<<d.tick
+#ifdef REFUGE_METRICS
+     <<R"(,"vision_schema":1)"
+#endif
      <<R"(,"player_top":)"<<playerMotion.top<<R"(,"aim_enabled":)"<<(d.localPlanner.aimEnabled?"true":"false")
      <<R"(,"low_band_top":)"<<LocalPlanner::lowBandTop<<R"(,"height_step":)"<<LocalPlanner::heightStep
      <<R"(,"direction_error_degrees":)"<<directionErrorDegrees<<R"(,"position_margin":)"<<d.margin

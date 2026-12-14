@@ -1,18 +1,57 @@
 """Windows 与 macOS 双组评分口径、练习目录与归档验证。"""
 import json
+import tempfile
 import unittest
 from pathlib import Path
 
 import numpy as np
 
-from run_windows_difficulty import covered, selected, rotation_independent
-from score_windows_catalogue import audit_run, can_reuse_contact, COLUMNS, measure, START
+from run_windows_difficulty import covered, selected, rotation_independent, measurements_complete
+from score_windows_catalogue import audit_run, can_reuse_contact, COLUMNS, SAFETY_COLUMNS, measure, START
 
 ARCHIVE = Path(__file__).with_name('difficulty-windows')/'windows.npz'
 MAC_ARCHIVE = Path(__file__).with_name('difficulty-macos')/'macos.npz'
 
 
 class CatalogueTests(unittest.TestCase):
+    def test_safety_vision_is_separate_from_motor(self):
+        z = np.zeros((240,len(SAFETY_COLUMNS)),dtype='f4')
+        z[::12,0] = 1
+        z[:,6] = .3
+        old = measure(z[:,:17],0,240)
+        z[:,17] = .2
+        no_pressure = measure(z,0,240)
+        self.assertEqual(no_pressure['previous'],old['score'])
+        self.assertEqual(no_pressure['score'][0],old['score'][0])
+        self.assertEqual(no_pressure['score'][1],0)
+        z[:,18] = .25
+        coupled = measure(z,0,240)
+        z[:,17] = 0
+        self.assertGreater(coupled['score'][1],measure(z,0,240)['score'][1])
+        z[:,20] = .1
+        early = measure(z,0,240)
+        z[:,20:22] = [0,.1]
+        late = measure(z,0,240)
+        self.assertGreater(early['score'][1],late['score'][1])
+        self.assertEqual(early['score'][0],late['score'][0])
+        z[120:,24] = .02
+        self.assertGreater(measure(z,120,240)['score'][1],measure(z,0,120)['score'][1])
+        self.assertEqual(measure(z,0,120)['score'],late['score'])
+
+    def test_safety_sidecar_required_only_for_new_archive(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p=Path(folder)
+            meta=p/'1.refuge.json'
+            meta.write_text('{"frames":3}')
+            np.zeros((3,17),'f4').tofile(p/'1.difficulty.f32')
+            self.assertTrue(measurements_complete(p,1))
+            meta.write_text('{"frames":3,"vision_schema":1}')
+            self.assertFalse(measurements_complete(p,1))
+            np.zeros((2,8),'f4').tofile(p/'1.vision.f32')
+            self.assertFalse(measurements_complete(p,1))
+            np.zeros((3,8),'f4').tofile(p/'1.vision.f32')
+            self.assertTrue(measurements_complete(p,1))
+
     def test_rotation_recheck(self):
         for level, boxes in [(35,4),(36,2),(37,4),(38,2),(39,2),(40,2),(41,2)]:
             data = dict(spec=dict(level=level), shapes={'2':boxes*200}, sampled_frames=200)

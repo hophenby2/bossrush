@@ -140,6 +140,22 @@ def covered(data):
         for source,item in data.get('manual_classes',{}).items())
 
 
+def measurements_complete(folder,key):
+    # 进程中断后不得沿用缺少视野文件的新版采样，也不要求旧版补列。
+    meta=folder/f'{key}.refuge.json'
+    if not meta.is_file():
+        return False
+    try:
+        info=json.loads(meta.read_text('utf8'))
+        frames=info['frames']
+        schema=info.get('vision_schema',0)
+        return (schema in (0,1) and frames>0 and
+                (folder/f'{key}.difficulty.f32').stat().st_size==frames*17*4 and
+                (not schema or (folder/f'{key}.vision.f32').stat().st_size==frames*8*4))
+    except (KeyError, OSError, ValueError):
+        return False
+
+
 def rotation_independent(data):
     """复核旧矩形口径时只复用没有额外矩形的样本。超出已知观测列数就重跑。"""
     level=data['spec']['level']
@@ -168,7 +184,7 @@ def run_all(args, base, cards):
     modes = [False,True] if args.both else [args.shoot]
     outputs = {mode:base/f'{"shoot" if mode else "run"}-{args.seed}' for mode in modes}
     def archive(user,key,output):
-        for ext in ('difficulty.f32','refuge.json','hits.tsv','capture.json'):
+        for ext in ('difficulty.f32','vision.f32','refuge.json','hits.tsv','capture.json'):
             f=user/f'{key}.{ext}'
             if f.exists():
                 shutil.copy2(f,output)
@@ -201,7 +217,7 @@ def run_all(args, base, cards):
                 continue
             key=data['spec']['key']
             dest=outputs[data['firing']]
-            if not (dest/path.name).exists() and (path.parent/f'{key}.difficulty.f32').exists():
+            if (not (dest/path.name).exists() or not measurements_complete(dest,key)) and measurements_complete(path.parent,key):
                 archive(path.parent,key,dest)
     done = set()
     for mode,output in outputs.items():
@@ -211,7 +227,7 @@ def run_all(args, base, cards):
                 if data['fingerprint'] not in (args.previous_rotation,args.previous_contact,args.refresh_fingerprint):
                     raise ValueError('旧结果来自其他版本，请指定新的隔离目录')
                 continue
-            if covered(data) and data['firing']==mode and (output/f"{data['spec']['key']}.difficulty.f32").exists():
+            if covered(data) and data['firing']==mode and measurements_complete(output,data['spec']['key']):
                 done.add((mode,data['spec']['key']))
     chosen = set(map(int,args.keys.split(','))) if args.keys else set()
     levels = list(map(int,args.levels.split(','))) if args.levels else sorted({c['level'] for c in cards})
@@ -298,7 +314,7 @@ def run_all(args, base, cards):
         list(pool.map(guarded_worker,range(min(args.jobs,jobs.qsize()))))
     def finished(mode,output,key):
         path=output/f"{key}.capture.json"
-        if not path.exists() or not (output/f"{key}.difficulty.f32").is_file():
+        if not path.exists() or not measurements_complete(output,key):
             return False
         data=json.loads(path.read_text('utf8'))
         return reusable(data,path) and covered(data) and data['firing']==mode
