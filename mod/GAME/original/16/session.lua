@@ -89,6 +89,7 @@ function M.start(case,options)
         after_update=function()if m.project then Project.sync(m)end;sync(m)end,
         stop=function()if m.project then Project.stop(m)end end})
     m.root=root;local runtime=root.runtime;local w=runtime.world
+    if not m.project then runtime.player.touch_motion=dofile('mod/GAME/original/native_touch.lua').bind(m.carrier,128,0,224,runtime)end
     if m.project then Project.new(m)end
     local baseline=carry or snapshot(w)
     assert(not case.entry or case.entry=='main','TH16正式练习必须从完整main初始化协同对象')

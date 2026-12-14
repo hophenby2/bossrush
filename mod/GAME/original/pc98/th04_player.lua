@@ -18,6 +18,10 @@ function P.move(p,held,shift)
     end
     if not set(input)and p.previous_input~=input then input=bit.band(input,bit.bnot(p.previous_input));retry=false;set(input)end
     if shift then p.vx,p.vy=p.vx/2,p.vy/2 end
+    if p.touch_motion then
+        local dx,dy=p.touch_motion(p.x,p.y,shift and 32 or 64)
+        if dx then p.vx,p.vy=dx<0 and math.ceil(dx)or math.floor(dx),dy<0 and math.ceil(dy)or math.floor(dy)end
+    end
     move(p);p.x,p.y=math.max(128,math.min(6016,p.x)),math.max(128,math.min(5632,p.y))
     if retry then p.previous_input=input end
 end

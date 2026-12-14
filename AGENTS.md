@@ -36,6 +36,8 @@
 | `mod/GAME/th49.lua` | 47 | 怪绮谈（已接入；macOS 原生无头验收通过） |
 | `mod/GAME/th50.lua` | 48 | 秋霜玉（已接入；macOS 原生无头验收通过，范围见 `mod/GAME/original/ssg/README.zh-CN.md`） |
 
+TH11/12/16/02/04/05 的 Android 接入和修复已保存，当前按用户要求暂停原生验收，尚未全量通过。已完成批次、未完成范围及恢复命令见 `tools/official-six/STATUS.android.zh-CN.md`，不能将既有 Mac 结果作为 Android 的通过依据。
+
 文件编号、内部 level、练习显示序号、原作编号和 `card_id` 是不同概念。仓库仍有历史关卡文件，文件存在不等于当前入口会加载它。`core.lua` 的 `STAGE_COUNT` 是历史 level 范围的上界，不是当前保留作品的数量。
 
 不要为消除编号空位而重排 level、`card_id` 或现有练习索引；这些值参与存档、录像和续玩。改变内容入口时联查 `mod/content.lua`、`mod/original_practice.lua`、`mod/sequence_catalog.lua`、`mod/GAME/original/stage_flow.lua` 与对应作品注册代码，按实际依赖更新。

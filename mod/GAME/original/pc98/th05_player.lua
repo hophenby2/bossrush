@@ -45,6 +45,10 @@ function P.update(p,c,host,out)
             input=bit.band(input,bit.bnot(p.input_prev));retry=false
         end
         if c.shift~=0 then p.vx,p.vy=trunc(p.vx/2),trunc(p.vy/2)end
+        if p.touch_motion then
+            local dx,dy=p.touch_motion(p.x,p.y,c.shift~=0 and trunc(c.aligned_speed/2)or c.aligned_speed)
+            if dx then p.vx,p.vy=trunc(dx),trunc(dy)end
+        end
         P.clamp(p);if retry then p.input_prev=input end
         if bit.band(c.keys,32)~=0 and p.shot_time==0 then p.shot_time=18 end
         if p.shot_time>18 then p.shot_time=0 end

@@ -126,7 +126,9 @@ function M.spawn(state)
     m.controller=C.new(machine.selection,{random=R.adapter(m.text_state),animation_random=R.adapter(m.scene_state),
         scene=function()return current(m)and m.root.scene or m.idle end,blocked=function()return player and player.dialog or false end,
         event=function(name,c,...)return player_event(m,name,c,...)end},{power=state.power,lives=state.life})
-    local p=C.attach(m.controller,m.owner);p.name=machine.name;player,lstg.player=p,p;sync(m);return p
+    local p=C.attach(m.controller,m.owner);p.name=machine.name;player,lstg.player=p,p
+    m.controller.player.touch_motion=dofile('mod/GAME/original/native_touch.lua').bind(p,128,0,224,m,'root')
+    sync(m);return p
 end
 function M.start(case,options)
     local m=M.ensure();M.stop(m)

@@ -8,6 +8,9 @@ local function add(stage,kind,phase,pattern,mid_row)
         source={repo='N0zoM1z0/th02',commit='b54e333d5f9594928fceaf7150483399f9c8a0b0',file=kind=='road'and'src/main/units/main_01a.cpp'or('src/main/boss/'..names[stage+1]..'.cpp'),phase=phase,pattern=pattern}}
     row.title=kind=='road'and'完整道中'or kind=='midboss'and('道中头目'..(mid_row==0x660 and' · 第二次遭遇'or''))or('攻击阶段 '..phase..(pattern~=nil and(' · '..pattern)or''))
     row.script_phase=kind=='midboss'or stage~=0
+    -- 魔法球只进行有限轮随机攻击，任意种子不保证遍历函数表。
+    -- 独立入口从已验证的原MAIN种子自然前行；不改写攻击编号、球HP或随机数游标。
+    if stage==3 and phase==2 then row.entry_seed=12345 end
     -- 里香三段只有HP门；明罗末段把每次回调结束后的pattern固定为1，直到击破。
     row.no_timeout=kind=='nonspell'and(stage==0 or stage==1 and phase==2 and pattern==1)
     if kind=='midboss'and stage==2 then row.source.file='src/main/midboss/m3.cpp'end

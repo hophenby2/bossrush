@@ -227,6 +227,7 @@ local function start()
     function AndroidBack() AndroidInput.pulse(27) end
     AndroidFocus=load('game/android/focus.lua')(pauseCache,function()
         uiFpsStart,uiFpsFrames=lstg.AndroidClock(),0
+        if PC98NativeAudio then for owner in pairs(PC98NativeAudio.owners)do PC98NativeAudio.reset_clock(owner)end end
     end)
     FocusLoseFunc = function() AndroidFocus(false) end
     local frames, previousStage = 0, false

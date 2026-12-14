@@ -134,6 +134,7 @@ function M.start(case,options)
             if m.hud then H.stop(m.hud)end
         end})
     m.root=root;local runtime=root.runtime;m.controller=runtime.controller
+    if not m.project then m.controller.player.touch_motion=dofile('mod/GAME/original/native_touch.lua').bind(m.carrier,128,0,224,runtime)end
     if m.project then
         Project.new(m)
         runtime.project_counts=function()return{life=math.max(0,Project.life(m)),bombs=Project.stock(m).bombs,power=GameDrops.power(m.carrier)}end

@@ -16,6 +16,9 @@ def main():
  assert report['window']['visible']is False and report['window']['focused']is False and report['window']['activation_policy']==2;assert[r['game']for r in report['records']]==[2,4,5]
  for row in report['records']:
   pcm=data/'bossrush'/row['pcm_path'];raw=pcm.read_bytes();assert len(raw)==row['bytes']and len(raw)//4==row['stats']['samples'];assert row['stats']['queued']>1000 and row['stats']['playing']==1
+  advances=[op for op in row['trace']if op['kind']=='advance']
+  assert sum(op['samples']for op in advances)==row['stats']['samples']
+  assert sum(op['samples']for op in advances if op['enqueue'])==row['stats']['queued']+row['stats']['pending']
   h=1469598103934665603
   for i in range(0,len(raw),2):h=((h^int.from_bytes(raw[i:i+2],'little'))*1099511628211)&((1<<64)-1)
   assert f'{h:016x}'==row['stats']['pcm_hash'];row['pcm_sha256']=hashlib.sha256(raw).hexdigest()

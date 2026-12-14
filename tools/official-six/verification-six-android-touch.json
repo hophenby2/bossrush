@@ -1,0 +1,5266 @@
+{
+  "passed": true,
+  "scope": "六作原作默认自机横竖屏实际ADB右拖及左拖；核对原作内部坐标。单关超时、保命诊断，不代表全量流程或性能。",
+  "platform": "Android ARM64 emulator / GLES",
+  "source_fingerprint": "c132c658c7e2572e70cf0fa01209aeb398088eca2190b95b995a1431828c1098",
+  "runs": [
+    {
+      "game": 11,
+      "portrait": false,
+      "apk_sha256": "b295a117cb666aeb706089f6880f6f03e5c4d49c34626e75198ecc00a0113ac6",
+      "serial": "emulator-5564",
+      "gestures": [
+        {
+          "start": [
+            410,
+            360
+          ],
+          "end": [
+            614,
+            360
+          ],
+          "duration_ms": 900,
+          "before": {
+            "x": 0,
+            "y": -176,
+            "carrier_x": 0,
+            "carrier_y": -176,
+            "frame": 642
+          },
+          "after": {
+            "x": 150.875,
+            "y": -176,
+            "carrier_x": 150.875,
+            "carrier_y": -176,
+            "frame": 708
+          },
+          "active_samples": [
+            {
+              "x": 0,
+              "y": -176,
+              "target_y": -176,
+              "target_x": 0,
+              "carrier_x": 0,
+              "carrier_y": -176,
+              "frame": 648
+            },
+            {
+              "x": 29,
+              "y": -176,
+              "target_y": -176,
+              "target_x": 29,
+              "carrier_x": 23.375,
+              "carrier_y": -176,
+              "frame": 654
+            },
+            {
+              "x": 46.0625,
+              "y": -176,
+              "target_y": -176,
+              "target_x": 46.0625,
+              "carrier_x": 43.1875,
+              "carrier_y": -176,
+              "frame": 660
+            },
+            {
+              "x": 65.9375,
+              "y": -176,
+              "target_y": -176,
+              "target_x": 65.9375,
+              "carrier_x": 63.0625,
+              "carrier_y": -176,
+              "frame": 666
+            },
+            {
+              "x": 83.125,
+              "y": -176,
+              "target_y": -176,
+              "target_x": 83.125,
+              "carrier_x": 80.25,
+              "carrier_y": -176,
+              "frame": 672
+            },
+            {
+              "x": 105.5625,
+              "y": -176,
+              "target_y": -176,
+              "target_x": 105.5625,
+              "carrier_x": 102.875,
+              "carrier_y": -176,
+              "frame": 678
+            },
+            {
+              "x": 131.0625,
+              "y": -176,
+              "target_y": -176,
+              "target_x": 131.0625,
+              "carrier_x": 122.75,
+              "carrier_y": -176,
+              "frame": 684
+            }
+          ]
+        },
+        {
+          "start": [
+            614,
+            360
+          ],
+          "end": [
+            410,
+            360
+          ],
+          "duration_ms": 900,
+          "before": {
+            "x": 150.875,
+            "y": -176,
+            "carrier_x": 150.875,
+            "carrier_y": -176,
+            "frame": 708
+          },
+          "after": {
+            "x": -0.4375,
+            "y": -176,
+            "carrier_x": -0.4375,
+            "carrier_y": -176,
+            "frame": 774
+          },
+          "active_samples": [
+            {
+              "x": 147.5625,
+              "y": -176,
+              "target_y": -176,
+              "target_x": 147.5625,
+              "carrier_x": 149.3125,
+              "carrier_y": -176,
+              "frame": 714
+            },
+            {
+              "x": 129.9375,
+              "y": -176,
+              "target_y": -176,
+              "target_x": 129.9375,
+              "carrier_x": 132.6875,
+              "carrier_y": -176,
+              "frame": 720
+            },
+            {
+              "x": 112.9375,
+              "y": -176,
+              "target_y": -176,
+              "target_x": 112.9375,
+              "carrier_x": 115.875,
+              "carrier_y": -176,
+              "frame": 726
+            },
+            {
+              "x": 95.9375,
+              "y": -176,
+              "target_y": -176,
+              "target_x": 95.9375,
+              "carrier_x": 98.875,
+              "carrier_y": -176,
+              "frame": 732
+            },
+            {
+              "x": 78.9375,
+              "y": -176,
+              "target_y": -176,
+              "target_x": 78.9375,
+              "carrier_x": 81.875,
+              "carrier_y": -176,
+              "frame": 738
+            },
+            {
+              "x": 61.9375,
+              "y": -176,
+              "target_y": -176,
+              "target_x": 61.9375,
+              "carrier_x": 64.6875,
+              "carrier_y": -176,
+              "frame": 744
+            },
+            {
+              "x": 44.9375,
+              "y": -176,
+              "target_y": -176,
+              "target_x": 44.9375,
+              "carrier_x": 47.875,
+              "carrier_y": -176,
+              "frame": 750
+            },
+            {
+              "x": 27.9375,
+              "y": -176,
+              "target_y": -176,
+              "target_x": 27.9375,
+              "carrier_x": 30.875,
+              "carrier_y": -176,
+              "frame": 756
+            },
+            {
+              "x": 2.5625,
+              "y": -176,
+              "target_y": -176,
+              "target_x": 2.5625,
+              "carrier_x": 5,
+              "carrier_y": -176,
+              "frame": 762
+            }
+          ]
+        }
+      ],
+      "source_x_deltas": [
+        150.875,
+        -151.3125
+      ],
+      "sample_count": 350,
+      "active_samples": [
+        {
+          "x": 0,
+          "y": -176,
+          "target_y": -176,
+          "target_x": 0,
+          "carrier_x": 0,
+          "carrier_y": -176,
+          "frame": 648
+        },
+        {
+          "x": 29,
+          "y": -176,
+          "target_y": -176,
+          "target_x": 29,
+          "carrier_x": 23.375,
+          "carrier_y": -176,
+          "frame": 654
+        },
+        {
+          "x": 46.0625,
+          "y": -176,
+          "target_y": -176,
+          "target_x": 46.0625,
+          "carrier_x": 43.1875,
+          "carrier_y": -176,
+          "frame": 660
+        },
+        {
+          "x": 65.9375,
+          "y": -176,
+          "target_y": -176,
+          "target_x": 65.9375,
+          "carrier_x": 63.0625,
+          "carrier_y": -176,
+          "frame": 666
+        },
+        {
+          "x": 83.125,
+          "y": -176,
+          "target_y": -176,
+          "target_x": 83.125,
+          "carrier_x": 80.25,
+          "carrier_y": -176,
+          "frame": 672
+        },
+        {
+          "x": 105.5625,
+          "y": -176,
+          "target_y": -176,
+          "target_x": 105.5625,
+          "carrier_x": 102.875,
+          "carrier_y": -176,
+          "frame": 678
+        },
+        {
+          "x": 131.0625,
+          "y": -176,
+          "target_y": -176,
+          "target_x": 131.0625,
+          "carrier_x": 122.75,
+          "carrier_y": -176,
+          "frame": 684
+        },
+        {
+          "x": 147.5625,
+          "y": -176,
+          "target_y": -176,
+          "target_x": 147.5625,
+          "carrier_x": 149.3125,
+          "carrier_y": -176,
+          "frame": 714
+        },
+        {
+          "x": 129.9375,
+          "y": -176,
+          "target_y": -176,
+          "target_x": 129.9375,
+          "carrier_x": 132.6875,
+          "carrier_y": -176,
+          "frame": 720
+        },
+        {
+          "x": 112.9375,
+          "y": -176,
+          "target_y": -176,
+          "target_x": 112.9375,
+          "carrier_x": 115.875,
+          "carrier_y": -176,
+          "frame": 726
+        },
+        {
+          "x": 95.9375,
+          "y": -176,
+          "target_y": -176,
+          "target_x": 95.9375,
+          "carrier_x": 98.875,
+          "carrier_y": -176,
+          "frame": 732
+        },
+        {
+          "x": 78.9375,
+          "y": -176,
+          "target_y": -176,
+          "target_x": 78.9375,
+          "carrier_x": 81.875,
+          "carrier_y": -176,
+          "frame": 738
+        },
+        {
+          "x": 61.9375,
+          "y": -176,
+          "target_y": -176,
+          "target_x": 61.9375,
+          "carrier_x": 64.6875,
+          "carrier_y": -176,
+          "frame": 744
+        },
+        {
+          "x": 44.9375,
+          "y": -176,
+          "target_y": -176,
+          "target_x": 44.9375,
+          "carrier_x": 47.875,
+          "carrier_y": -176,
+          "frame": 750
+        },
+        {
+          "x": 27.9375,
+          "y": -176,
+          "target_y": -176,
+          "target_x": 27.9375,
+          "carrier_x": 30.875,
+          "carrier_y": -176,
+          "frame": 756
+        },
+        {
+          "x": 2.5625,
+          "y": -176,
+          "target_y": -176,
+          "target_x": 2.5625,
+          "carrier_x": 5,
+          "carrier_y": -176,
+          "frame": 762
+        }
+      ],
+      "touch_sha256": "7139eecc357ab486f9b40203858865fb0c5d8c46561b0f16e86b77cf5bd290b5",
+      "window": {
+        "portrait": false,
+        "renderer": "OpenGL ES 3.0 (4.1 Metal - 89.4) / Android Emulator OpenGL ES Translator (Apple M4 Max) / GL error=0",
+        "height": 540,
+        "ffi_os": "Linux",
+        "platform": "Android",
+        "jit_enabled": true,
+        "width": 960,
+        "ffi_arch": "arm64"
+      },
+      "result_sha256": "76180530ffb8691c66c5449e849224998ecbd6c61187ac6e33ab6076e96a6866",
+      "path": "/private/tmp/six-dec14-gc-11-landscape-original"
+    },
+    {
+      "game": 11,
+      "portrait": true,
+      "apk_sha256": "b295a117cb666aeb706089f6880f6f03e5c4d49c34626e75198ecc00a0113ac6",
+      "serial": "emulator-5558",
+      "gestures": [
+        {
+          "start": [
+            216,
+            640
+          ],
+          "end": [
+            504,
+            640
+          ],
+          "duration_ms": 900,
+          "before": {
+            "y": -176,
+            "x": 0,
+            "carrier_x": 0,
+            "carrier_y": -176,
+            "frame": 1314
+          },
+          "after": {
+            "y": -176,
+            "x": 150,
+            "carrier_x": 150,
+            "carrier_y": -176,
+            "frame": 1374
+          },
+          "active_samples": [
+            {
+              "y": -176,
+              "x": 19.5625,
+              "carrier_x": 15.9375,
+              "carrier_y": -176,
+              "target_x": 19.5625,
+              "target_y": -176,
+              "frame": 1320
+            },
+            {
+              "y": -176,
+              "x": 38.75,
+              "carrier_x": 36,
+              "carrier_y": -176,
+              "target_x": 38.75,
+              "target_y": -176,
+              "frame": 1326
+            },
+            {
+              "y": -176,
+              "x": 58.875,
+              "carrier_x": 56.125,
+              "carrier_y": -176,
+              "target_x": 58.875,
+              "target_y": -176,
+              "frame": 1332
+            },
+            {
+              "y": -176,
+              "x": 75.9375,
+              "carrier_x": 73.0625,
+              "carrier_y": -176,
+              "target_x": 75.9375,
+              "target_y": -176,
+              "frame": 1338
+            },
+            {
+              "y": -176,
+              "x": 95.9375,
+              "carrier_x": 90.3125,
+              "carrier_y": -176,
+              "target_x": 95.9375,
+              "target_y": -176,
+              "frame": 1344
+            },
+            {
+              "y": -176,
+              "x": 115.625,
+              "carrier_x": 113.125,
+              "carrier_y": -176,
+              "target_x": 115.625,
+              "target_y": -176,
+              "frame": 1350
+            },
+            {
+              "y": -176,
+              "x": 135.5,
+              "carrier_x": 130.0625,
+              "carrier_y": -176,
+              "target_x": 135.5,
+              "target_y": -176,
+              "frame": 1356
+            }
+          ]
+        },
+        {
+          "start": [
+            504,
+            640
+          ],
+          "end": [
+            216,
+            640
+          ],
+          "duration_ms": 900,
+          "before": {
+            "y": -176,
+            "x": 150,
+            "carrier_x": 150,
+            "carrier_y": -176,
+            "frame": 1380
+          },
+          "after": {
+            "y": -176,
+            "x": -0.375,
+            "carrier_x": -0.375,
+            "carrier_y": -176,
+            "frame": 1446
+          },
+          "active_samples": [
+            {
+              "y": -176,
+              "x": 139.0625,
+              "carrier_x": 141.8125,
+              "carrier_y": -176,
+              "target_x": 139.0625,
+              "target_y": -176,
+              "frame": 1386
+            },
+            {
+              "y": -176,
+              "x": 119.125,
+              "carrier_x": 121.8125,
+              "carrier_y": -176,
+              "target_x": 119.125,
+              "target_y": -176,
+              "frame": 1392
+            },
+            {
+              "y": -176,
+              "x": 99.3125,
+              "carrier_x": 102.0625,
+              "carrier_y": -176,
+              "target_x": 99.3125,
+              "target_y": -176,
+              "frame": 1398
+            },
+            {
+              "y": -176,
+              "x": 79.375,
+              "carrier_x": 82.25,
+              "carrier_y": -176,
+              "target_x": 79.375,
+              "target_y": -176,
+              "frame": 1404
+            },
+            {
+              "y": -176,
+              "x": 62.25,
+              "carrier_x": 65.1875,
+              "carrier_y": -176,
+              "target_x": 62.25,
+              "target_y": -176,
+              "frame": 1410
+            },
+            {
+              "y": -176,
+              "x": 45.1875,
+              "carrier_x": 47.9375,
+              "carrier_y": -176,
+              "target_x": 45.1875,
+              "target_y": -176,
+              "frame": 1416
+            },
+            {
+              "y": -176,
+              "x": 25.25,
+              "carrier_x": 28.125,
+              "carrier_y": -176,
+              "target_x": 25.25,
+              "target_y": -176,
+              "frame": 1422
+            },
+            {
+              "y": -176,
+              "x": 8.1875,
+              "carrier_x": 11.0625,
+              "carrier_y": -176,
+              "target_x": 8.1875,
+              "target_y": -176,
+              "frame": 1428
+            }
+          ]
+        }
+      ],
+      "source_x_deltas": [
+        150,
+        -150.375
+      ],
+      "sample_count": 360,
+      "active_samples": [
+        {
+          "y": -176,
+          "x": 19.5625,
+          "carrier_x": 15.9375,
+          "carrier_y": -176,
+          "target_x": 19.5625,
+          "target_y": -176,
+          "frame": 1320
+        },
+        {
+          "y": -176,
+          "x": 38.75,
+          "carrier_x": 36,
+          "carrier_y": -176,
+          "target_x": 38.75,
+          "target_y": -176,
+          "frame": 1326
+        },
+        {
+          "y": -176,
+          "x": 58.875,
+          "carrier_x": 56.125,
+          "carrier_y": -176,
+          "target_x": 58.875,
+          "target_y": -176,
+          "frame": 1332
+        },
+        {
+          "y": -176,
+          "x": 75.9375,
+          "carrier_x": 73.0625,
+          "carrier_y": -176,
+          "target_x": 75.9375,
+          "target_y": -176,
+          "frame": 1338
+        },
+        {
+          "y": -176,
+          "x": 95.9375,
+          "carrier_x": 90.3125,
+          "carrier_y": -176,
+          "target_x": 95.9375,
+          "target_y": -176,
+          "frame": 1344
+        },
+        {
+          "y": -176,
+          "x": 115.625,
+          "carrier_x": 113.125,
+          "carrier_y": -176,
+          "target_x": 115.625,
+          "target_y": -176,
+          "frame": 1350
+        },
+        {
+          "y": -176,
+          "x": 135.5,
+          "carrier_x": 130.0625,
+          "carrier_y": -176,
+          "target_x": 135.5,
+          "target_y": -176,
+          "frame": 1356
+        },
+        {
+          "y": -176,
+          "x": 139.0625,
+          "carrier_x": 141.8125,
+          "carrier_y": -176,
+          "target_x": 139.0625,
+          "target_y": -176,
+          "frame": 1386
+        },
+        {
+          "y": -176,
+          "x": 119.125,
+          "carrier_x": 121.8125,
+          "carrier_y": -176,
+          "target_x": 119.125,
+          "target_y": -176,
+          "frame": 1392
+        },
+        {
+          "y": -176,
+          "x": 99.3125,
+          "carrier_x": 102.0625,
+          "carrier_y": -176,
+          "target_x": 99.3125,
+          "target_y": -176,
+          "frame": 1398
+        },
+        {
+          "y": -176,
+          "x": 79.375,
+          "carrier_x": 82.25,
+          "carrier_y": -176,
+          "target_x": 79.375,
+          "target_y": -176,
+          "frame": 1404
+        },
+        {
+          "y": -176,
+          "x": 62.25,
+          "carrier_x": 65.1875,
+          "carrier_y": -176,
+          "target_x": 62.25,
+          "target_y": -176,
+          "frame": 1410
+        },
+        {
+          "y": -176,
+          "x": 45.1875,
+          "carrier_x": 47.9375,
+          "carrier_y": -176,
+          "target_x": 45.1875,
+          "target_y": -176,
+          "frame": 1416
+        },
+        {
+          "y": -176,
+          "x": 25.25,
+          "carrier_x": 28.125,
+          "carrier_y": -176,
+          "target_x": 25.25,
+          "target_y": -176,
+          "frame": 1422
+        },
+        {
+          "y": -176,
+          "x": 8.1875,
+          "carrier_x": 11.0625,
+          "carrier_y": -176,
+          "target_x": 8.1875,
+          "target_y": -176,
+          "frame": 1428
+        }
+      ],
+      "touch_sha256": "9b89561f8da5f6e8912a098b14056243dbc97112f50fa1b24738a543554bba9c",
+      "window": {
+        "portrait": true,
+        "ffi_os": "Linux",
+        "ffi_arch": "arm64",
+        "platform": "Android",
+        "height": 960,
+        "width": 540,
+        "jit_enabled": true,
+        "renderer": "OpenGL ES 3.0 (4.1 Metal - 89.4) / Android Emulator OpenGL ES Translator (Apple M4 Max) / GL error=0"
+      },
+      "result_sha256": "5e5e41bafecad893b5cbe4d47851e31fcf13f9d05c1f87d10bf251c01506ffdb",
+      "path": "/private/tmp/six-dec14-gc-11-portrait-original"
+    },
+    {
+      "game": 12,
+      "portrait": false,
+      "apk_sha256": "b295a117cb666aeb706089f6880f6f03e5c4d49c34626e75198ecc00a0113ac6",
+      "serial": "emulator-5562",
+      "gestures": [
+        {
+          "start": [
+            410,
+            360
+          ],
+          "end": [
+            614,
+            360
+          ],
+          "duration_ms": 900,
+          "before": {
+            "carrier_x": 0,
+            "carrier_y": -176,
+            "frame": 660,
+            "x": 0,
+            "y": -176
+          },
+          "after": {
+            "carrier_x": 146,
+            "carrier_y": -176,
+            "frame": 726,
+            "x": 146,
+            "y": -176
+          },
+          "active_samples": [
+            {
+              "carrier_x": 12.9375,
+              "carrier_y": -176,
+              "target_x": 12.9375,
+              "target_y": -176,
+              "frame": 672,
+              "x": 12.9375,
+              "y": -176
+            },
+            {
+              "carrier_x": 29.75,
+              "carrier_y": -176,
+              "target_x": 29.75,
+              "target_y": -176,
+              "frame": 678,
+              "x": 29.75,
+              "y": -176
+            },
+            {
+              "carrier_x": 46.9375,
+              "carrier_y": -176,
+              "target_x": 46.9375,
+              "target_y": -176,
+              "frame": 684,
+              "x": 46.9375,
+              "y": -176
+            },
+            {
+              "carrier_x": 64.0625,
+              "carrier_y": -176,
+              "target_x": 64.0625,
+              "target_y": -176,
+              "frame": 690,
+              "x": 64.0625,
+              "y": -176
+            },
+            {
+              "carrier_x": 80.9375,
+              "carrier_y": -176,
+              "target_x": 80.9375,
+              "target_y": -176,
+              "frame": 696,
+              "x": 80.9375,
+              "y": -176
+            },
+            {
+              "carrier_x": 97.75,
+              "carrier_y": -176,
+              "target_x": 97.75,
+              "target_y": -176,
+              "frame": 702,
+              "x": 97.75,
+              "y": -176
+            },
+            {
+              "carrier_x": 117.8125,
+              "carrier_y": -176,
+              "target_x": 117.8125,
+              "target_y": -176,
+              "frame": 708,
+              "x": 117.8125,
+              "y": -176
+            },
+            {
+              "carrier_x": 140.75,
+              "carrier_y": -176,
+              "target_x": 140.75,
+              "target_y": -176,
+              "frame": 714,
+              "x": 140.75,
+              "y": -176
+            }
+          ]
+        },
+        {
+          "start": [
+            614,
+            360
+          ],
+          "end": [
+            410,
+            360
+          ],
+          "duration_ms": 900,
+          "before": {
+            "carrier_x": 146,
+            "carrier_y": -176,
+            "frame": 732,
+            "x": 146,
+            "y": -176
+          },
+          "after": {
+            "carrier_x": -3.625,
+            "carrier_y": -176,
+            "frame": 804,
+            "x": -3.625,
+            "y": -176
+          },
+          "active_samples": [
+            {
+              "carrier_x": 138.1875,
+              "carrier_y": -176,
+              "target_x": 138.1875,
+              "target_y": -176,
+              "frame": 738,
+              "x": 138.1875,
+              "y": -176
+            },
+            {
+              "carrier_x": 121.1875,
+              "carrier_y": -176,
+              "target_x": 121.1875,
+              "target_y": -176,
+              "frame": 744,
+              "x": 121.1875,
+              "y": -176
+            },
+            {
+              "carrier_x": 104,
+              "carrier_y": -176,
+              "target_x": 104,
+              "target_y": -176,
+              "frame": 750,
+              "x": 104,
+              "y": -176
+            },
+            {
+              "carrier_x": 87.1875,
+              "carrier_y": -176,
+              "target_x": 87.1875,
+              "target_y": -176,
+              "frame": 756,
+              "x": 87.1875,
+              "y": -176
+            },
+            {
+              "carrier_x": 70.1875,
+              "carrier_y": -176,
+              "target_x": 70.1875,
+              "target_y": -176,
+              "frame": 762,
+              "x": 70.1875,
+              "y": -176
+            },
+            {
+              "carrier_x": 53.1875,
+              "carrier_y": -176,
+              "target_x": 53.1875,
+              "target_y": -176,
+              "frame": 768,
+              "x": 53.1875,
+              "y": -176
+            },
+            {
+              "carrier_x": 36.1875,
+              "carrier_y": -176,
+              "target_x": 36.1875,
+              "target_y": -176,
+              "frame": 774,
+              "x": 36.1875,
+              "y": -176
+            },
+            {
+              "carrier_x": 19,
+              "carrier_y": -176,
+              "target_x": 19,
+              "target_y": -176,
+              "frame": 780,
+              "x": 19,
+              "y": -176
+            },
+            {
+              "carrier_x": 2,
+              "carrier_y": -176,
+              "target_x": 2,
+              "target_y": -176,
+              "frame": 786,
+              "x": 2,
+              "y": -176
+            }
+          ]
+        }
+      ],
+      "source_x_deltas": [
+        146,
+        -149.625
+      ],
+      "sample_count": 350,
+      "active_samples": [
+        {
+          "carrier_x": 12.9375,
+          "carrier_y": -176,
+          "target_x": 12.9375,
+          "target_y": -176,
+          "frame": 672,
+          "x": 12.9375,
+          "y": -176
+        },
+        {
+          "carrier_x": 29.75,
+          "carrier_y": -176,
+          "target_x": 29.75,
+          "target_y": -176,
+          "frame": 678,
+          "x": 29.75,
+          "y": -176
+        },
+        {
+          "carrier_x": 46.9375,
+          "carrier_y": -176,
+          "target_x": 46.9375,
+          "target_y": -176,
+          "frame": 684,
+          "x": 46.9375,
+          "y": -176
+        },
+        {
+          "carrier_x": 64.0625,
+          "carrier_y": -176,
+          "target_x": 64.0625,
+          "target_y": -176,
+          "frame": 690,
+          "x": 64.0625,
+          "y": -176
+        },
+        {
+          "carrier_x": 80.9375,
+          "carrier_y": -176,
+          "target_x": 80.9375,
+          "target_y": -176,
+          "frame": 696,
+          "x": 80.9375,
+          "y": -176
+        },
+        {
+          "carrier_x": 97.75,
+          "carrier_y": -176,
+          "target_x": 97.75,
+          "target_y": -176,
+          "frame": 702,
+          "x": 97.75,
+          "y": -176
+        },
+        {
+          "carrier_x": 117.8125,
+          "carrier_y": -176,
+          "target_x": 117.8125,
+          "target_y": -176,
+          "frame": 708,
+          "x": 117.8125,
+          "y": -176
+        },
+        {
+          "carrier_x": 140.75,
+          "carrier_y": -176,
+          "target_x": 140.75,
+          "target_y": -176,
+          "frame": 714,
+          "x": 140.75,
+          "y": -176
+        },
+        {
+          "carrier_x": 138.1875,
+          "carrier_y": -176,
+          "target_x": 138.1875,
+          "target_y": -176,
+          "frame": 738,
+          "x": 138.1875,
+          "y": -176
+        },
+        {
+          "carrier_x": 121.1875,
+          "carrier_y": -176,
+          "target_x": 121.1875,
+          "target_y": -176,
+          "frame": 744,
+          "x": 121.1875,
+          "y": -176
+        },
+        {
+          "carrier_x": 104,
+          "carrier_y": -176,
+          "target_x": 104,
+          "target_y": -176,
+          "frame": 750,
+          "x": 104,
+          "y": -176
+        },
+        {
+          "carrier_x": 87.1875,
+          "carrier_y": -176,
+          "target_x": 87.1875,
+          "target_y": -176,
+          "frame": 756,
+          "x": 87.1875,
+          "y": -176
+        },
+        {
+          "carrier_x": 70.1875,
+          "carrier_y": -176,
+          "target_x": 70.1875,
+          "target_y": -176,
+          "frame": 762,
+          "x": 70.1875,
+          "y": -176
+        },
+        {
+          "carrier_x": 53.1875,
+          "carrier_y": -176,
+          "target_x": 53.1875,
+          "target_y": -176,
+          "frame": 768,
+          "x": 53.1875,
+          "y": -176
+        },
+        {
+          "carrier_x": 36.1875,
+          "carrier_y": -176,
+          "target_x": 36.1875,
+          "target_y": -176,
+          "frame": 774,
+          "x": 36.1875,
+          "y": -176
+        },
+        {
+          "carrier_x": 19,
+          "carrier_y": -176,
+          "target_x": 19,
+          "target_y": -176,
+          "frame": 780,
+          "x": 19,
+          "y": -176
+        },
+        {
+          "carrier_x": 2,
+          "carrier_y": -176,
+          "target_x": 2,
+          "target_y": -176,
+          "frame": 786,
+          "x": 2,
+          "y": -176
+        }
+      ],
+      "touch_sha256": "a3714dcf2c95ef1abe1e9eb00905ec107402e51ca9efe3cbc63dd12b473d6996",
+      "window": {
+        "jit_enabled": true,
+        "height": 540,
+        "portrait": false,
+        "width": 960,
+        "renderer": "OpenGL ES 3.0 (4.1 Metal - 89.4) / Android Emulator OpenGL ES Translator (Apple M4 Max) / GL error=0",
+        "platform": "Android",
+        "ffi_os": "Linux",
+        "ffi_arch": "arm64"
+      },
+      "result_sha256": "95ae425cdbc3532129905694c2d21a6dd42058d263a2649814fd5ddf7c3d7c80",
+      "path": "/private/tmp/six-dec14-gc-12-landscape-original"
+    },
+    {
+      "game": 12,
+      "portrait": true,
+      "apk_sha256": "b295a117cb666aeb706089f6880f6f03e5c4d49c34626e75198ecc00a0113ac6",
+      "serial": "emulator-5562",
+      "gestures": [
+        {
+          "start": [
+            166,
+            640
+          ],
+          "end": [
+            338,
+            640
+          ],
+          "duration_ms": 900,
+          "before": {
+            "x": 0,
+            "y": -176,
+            "frame": 1170,
+            "carrier_x": 0,
+            "carrier_y": -176
+          },
+          "after": {
+            "target_x": 104.375,
+            "x": 104.375,
+            "y": -176,
+            "target_y": -176,
+            "frame": 1176,
+            "carrier_x": 104.375,
+            "carrier_y": -176
+          },
+          "active_samples": [
+            {
+              "target_x": 104.375,
+              "x": 104.375,
+              "y": -176,
+              "target_y": -176,
+              "frame": 1176,
+              "carrier_x": 104.375,
+              "carrier_y": -176
+            }
+          ]
+        },
+        {
+          "start": [
+            338,
+            640
+          ],
+          "end": [
+            166,
+            640
+          ],
+          "duration_ms": 900,
+          "before": {
+            "target_x": 104.375,
+            "x": 104.375,
+            "y": -176,
+            "target_y": -176,
+            "frame": 1176,
+            "carrier_x": 104.375,
+            "carrier_y": -176
+          },
+          "after": {
+            "target_x": -35.75,
+            "x": -35.75,
+            "y": -176,
+            "target_y": -176,
+            "frame": 1182,
+            "carrier_x": -35.75,
+            "carrier_y": -176
+          },
+          "active_samples": [
+            {
+              "target_x": -35.75,
+              "x": -35.75,
+              "y": -176,
+              "target_y": -176,
+              "frame": 1182,
+              "carrier_x": -35.75,
+              "carrier_y": -176
+            }
+          ]
+        }
+      ],
+      "source_x_deltas": [
+        104.375,
+        -140.125
+      ],
+      "sample_count": 355,
+      "active_samples": [
+        {
+          "target_x": 104.375,
+          "x": 104.375,
+          "y": -176,
+          "target_y": -176,
+          "frame": 1176,
+          "carrier_x": 104.375,
+          "carrier_y": -176
+        },
+        {
+          "target_x": -35.75,
+          "x": -35.75,
+          "y": -176,
+          "target_y": -176,
+          "frame": 1182,
+          "carrier_x": -35.75,
+          "carrier_y": -176
+        }
+      ],
+      "touch_sha256": "76c4b5453afb4055af3b0c7eeb12c738533c8c7bef88451c4093b71f7611a473",
+      "window": {
+        "width": 540,
+        "height": 960,
+        "renderer": "OpenGL ES 3.0 (4.1 Metal - 89.4) / Android Emulator OpenGL ES Translator (Apple M4 Max) / GL error=0",
+        "portrait": true,
+        "ffi_os": "Linux",
+        "ffi_arch": "arm64",
+        "jit_enabled": true,
+        "platform": "Android"
+      },
+      "result_sha256": "3111e6106ac371514222c201ecc2149e0f8a6d024cc58ca45e1383303caf9153",
+      "path": "/private/tmp/six-dec14-gc-12-portrait-original"
+    },
+    {
+      "game": 16,
+      "portrait": false,
+      "apk_sha256": "b295a117cb666aeb706089f6880f6f03e5c4d49c34626e75198ecc00a0113ac6",
+      "serial": "emulator-5564",
+      "gestures": [
+        {
+          "start": [
+            410,
+            360
+          ],
+          "end": [
+            614,
+            360
+          ],
+          "duration_ms": 900,
+          "before": {
+            "y": -176,
+            "frame": 606,
+            "carrier_x": 0,
+            "carrier_y": -176,
+            "x": 0
+          },
+          "after": {
+            "y": -176,
+            "frame": 678,
+            "carrier_x": 150.9375,
+            "carrier_y": -176,
+            "x": 150.9375
+          },
+          "active_samples": [
+            {
+              "y": -176,
+              "target_y": -176,
+              "target_x": 5.125,
+              "frame": 612,
+              "carrier_x": 5.125,
+              "carrier_y": -176,
+              "x": 5.125
+            },
+            {
+              "y": -176,
+              "target_y": -176,
+              "target_x": 23.4375,
+              "frame": 618,
+              "carrier_x": 23.4375,
+              "carrier_y": -176,
+              "x": 23.4375
+            },
+            {
+              "y": -176,
+              "target_y": -176,
+              "target_x": 40.4375,
+              "frame": 624,
+              "carrier_x": 40.4375,
+              "carrier_y": -176,
+              "x": 40.4375
+            },
+            {
+              "y": -176,
+              "target_y": -176,
+              "target_x": 60.1875,
+              "frame": 630,
+              "carrier_x": 60.1875,
+              "carrier_y": -176,
+              "x": 60.1875
+            },
+            {
+              "y": -176,
+              "target_y": -176,
+              "target_x": 77.375,
+              "frame": 636,
+              "carrier_x": 77.375,
+              "carrier_y": -176,
+              "x": 77.375
+            },
+            {
+              "y": -176,
+              "target_y": -176,
+              "target_x": 94.1875,
+              "frame": 642,
+              "carrier_x": 94.1875,
+              "carrier_y": -176,
+              "x": 94.1875
+            },
+            {
+              "y": -176,
+              "target_y": -176,
+              "target_x": 111.1875,
+              "frame": 648,
+              "carrier_x": 111.1875,
+              "carrier_y": -176,
+              "x": 111.1875
+            },
+            {
+              "y": -176,
+              "target_y": -176,
+              "target_x": 131.25,
+              "frame": 654,
+              "carrier_x": 131.25,
+              "carrier_y": -176,
+              "x": 131.25
+            },
+            {
+              "y": -176,
+              "target_y": -176,
+              "target_x": 148.25,
+              "frame": 660,
+              "carrier_x": 148.25,
+              "carrier_y": -176,
+              "x": 148.25
+            }
+          ]
+        },
+        {
+          "start": [
+            614,
+            360
+          ],
+          "end": [
+            410,
+            360
+          ],
+          "duration_ms": 900,
+          "before": {
+            "y": -176,
+            "frame": 678,
+            "carrier_x": 150.9375,
+            "carrier_y": -176,
+            "x": 150.9375
+          },
+          "after": {
+            "y": -176,
+            "frame": 720,
+            "carrier_x": 5.9375,
+            "carrier_y": -176,
+            "x": 5.9375
+          },
+          "active_samples": [
+            {
+              "y": -176,
+              "target_y": -176,
+              "target_x": 144.8125,
+              "frame": 684,
+              "carrier_x": 144.8125,
+              "carrier_y": -176,
+              "x": 144.8125
+            },
+            {
+              "y": -176,
+              "target_y": -176,
+              "target_x": 124.9375,
+              "frame": 690,
+              "carrier_x": 124.9375,
+              "carrier_y": -176,
+              "x": 124.9375
+            },
+            {
+              "y": -176,
+              "target_y": -176,
+              "target_x": 102.125,
+              "frame": 696,
+              "carrier_x": 102.125,
+              "carrier_y": -176,
+              "x": 102.125
+            },
+            {
+              "y": -176,
+              "target_y": -176,
+              "target_x": 79.6875,
+              "frame": 702,
+              "carrier_x": 79.6875,
+              "carrier_y": -176,
+              "x": 79.6875
+            },
+            {
+              "y": -176,
+              "target_y": -176,
+              "target_x": 28.5625,
+              "frame": 708,
+              "carrier_x": 28.5625,
+              "carrier_y": -176,
+              "x": 28.5625
+            }
+          ]
+        }
+      ],
+      "source_x_deltas": [
+        150.9375,
+        -145.0
+      ],
+      "sample_count": 251,
+      "active_samples": [
+        {
+          "y": -176,
+          "target_y": -176,
+          "target_x": 5.125,
+          "frame": 612,
+          "carrier_x": 5.125,
+          "carrier_y": -176,
+          "x": 5.125
+        },
+        {
+          "y": -176,
+          "target_y": -176,
+          "target_x": 23.4375,
+          "frame": 618,
+          "carrier_x": 23.4375,
+          "carrier_y": -176,
+          "x": 23.4375
+        },
+        {
+          "y": -176,
+          "target_y": -176,
+          "target_x": 40.4375,
+          "frame": 624,
+          "carrier_x": 40.4375,
+          "carrier_y": -176,
+          "x": 40.4375
+        },
+        {
+          "y": -176,
+          "target_y": -176,
+          "target_x": 60.1875,
+          "frame": 630,
+          "carrier_x": 60.1875,
+          "carrier_y": -176,
+          "x": 60.1875
+        },
+        {
+          "y": -176,
+          "target_y": -176,
+          "target_x": 77.375,
+          "frame": 636,
+          "carrier_x": 77.375,
+          "carrier_y": -176,
+          "x": 77.375
+        },
+        {
+          "y": -176,
+          "target_y": -176,
+          "target_x": 94.1875,
+          "frame": 642,
+          "carrier_x": 94.1875,
+          "carrier_y": -176,
+          "x": 94.1875
+        },
+        {
+          "y": -176,
+          "target_y": -176,
+          "target_x": 111.1875,
+          "frame": 648,
+          "carrier_x": 111.1875,
+          "carrier_y": -176,
+          "x": 111.1875
+        },
+        {
+          "y": -176,
+          "target_y": -176,
+          "target_x": 131.25,
+          "frame": 654,
+          "carrier_x": 131.25,
+          "carrier_y": -176,
+          "x": 131.25
+        },
+        {
+          "y": -176,
+          "target_y": -176,
+          "target_x": 148.25,
+          "frame": 660,
+          "carrier_x": 148.25,
+          "carrier_y": -176,
+          "x": 148.25
+        },
+        {
+          "y": -176,
+          "target_y": -176,
+          "target_x": 144.8125,
+          "frame": 684,
+          "carrier_x": 144.8125,
+          "carrier_y": -176,
+          "x": 144.8125
+        },
+        {
+          "y": -176,
+          "target_y": -176,
+          "target_x": 124.9375,
+          "frame": 690,
+          "carrier_x": 124.9375,
+          "carrier_y": -176,
+          "x": 124.9375
+        },
+        {
+          "y": -176,
+          "target_y": -176,
+          "target_x": 102.125,
+          "frame": 696,
+          "carrier_x": 102.125,
+          "carrier_y": -176,
+          "x": 102.125
+        },
+        {
+          "y": -176,
+          "target_y": -176,
+          "target_x": 79.6875,
+          "frame": 702,
+          "carrier_x": 79.6875,
+          "carrier_y": -176,
+          "x": 79.6875
+        },
+        {
+          "y": -176,
+          "target_y": -176,
+          "target_x": 28.5625,
+          "frame": 708,
+          "carrier_x": 28.5625,
+          "carrier_y": -176,
+          "x": 28.5625
+        }
+      ],
+      "touch_sha256": "fbf5aebe0098e0a61bd3b4c4dfabcf77b35686ed62ddafeec36bcd952c7cb4e8",
+      "window": {
+        "portrait": false,
+        "ffi_os": "Linux",
+        "ffi_arch": "arm64",
+        "jit_enabled": true,
+        "height": 540,
+        "width": 960,
+        "platform": "Android",
+        "renderer": "OpenGL ES 3.0 (4.1 Metal - 89.4) / Android Emulator OpenGL ES Translator (Apple M4 Max) / GL error=0"
+      },
+      "result_sha256": "2be3bd74c656e3f07bbb6d341a30f796e6cb6a7ae916a4fa077a1dab55836e91",
+      "path": "/private/tmp/six-dec14-gc-16-landscape-original"
+    },
+    {
+      "game": 16,
+      "portrait": true,
+      "apk_sha256": "b295a117cb666aeb706089f6880f6f03e5c4d49c34626e75198ecc00a0113ac6",
+      "serial": "emulator-5562",
+      "gestures": [
+        {
+          "start": [
+            166,
+            640
+          ],
+          "end": [
+            338,
+            640
+          ],
+          "duration_ms": 900,
+          "before": {
+            "carrier_x": 0,
+            "carrier_y": -176,
+            "x": 0,
+            "y": -176,
+            "frame": 1158
+          },
+          "after": {
+            "carrier_x": 148.625,
+            "carrier_y": -176,
+            "x": 148.625,
+            "y": -176,
+            "frame": 1212
+          },
+          "active_samples": [
+            {
+              "carrier_x": 44,
+              "carrier_y": -176,
+              "target_x": 44,
+              "x": 44,
+              "y": -176,
+              "target_y": -176,
+              "frame": 1164
+            },
+            {
+              "carrier_x": 63.6875,
+              "carrier_y": -176,
+              "target_x": 63.6875,
+              "x": 63.6875,
+              "y": -176,
+              "target_y": -176,
+              "frame": 1170
+            },
+            {
+              "carrier_x": 83.5625,
+              "carrier_y": -176,
+              "target_x": 83.5625,
+              "x": 83.5625,
+              "y": -176,
+              "target_y": -176,
+              "frame": 1176
+            },
+            {
+              "carrier_x": 103.3125,
+              "carrier_y": -176,
+              "target_x": 103.3125,
+              "x": 103.3125,
+              "y": -176,
+              "target_y": -176,
+              "frame": 1182
+            },
+            {
+              "carrier_x": 120.25,
+              "carrier_y": -176,
+              "target_x": 120.25,
+              "x": 120.25,
+              "y": -176,
+              "target_y": -176,
+              "frame": 1188
+            },
+            {
+              "carrier_x": 145.75,
+              "carrier_y": -176,
+              "target_x": 145.75,
+              "x": 145.75,
+              "y": -176,
+              "target_y": -176,
+              "frame": 1194
+            }
+          ]
+        },
+        {
+          "start": [
+            338,
+            640
+          ],
+          "end": [
+            166,
+            640
+          ],
+          "duration_ms": 900,
+          "before": {
+            "carrier_x": 148.625,
+            "carrier_y": -176,
+            "x": 148.625,
+            "y": -176,
+            "frame": 1212
+          },
+          "after": {
+            "carrier_x": -0.375,
+            "carrier_y": -176,
+            "x": -0.375,
+            "y": -176,
+            "frame": 1272
+          },
+          "active_samples": [
+            {
+              "carrier_x": 144.1875,
+              "carrier_y": -176,
+              "target_x": 144.1875,
+              "x": 144.1875,
+              "y": -176,
+              "target_y": -176,
+              "frame": 1218
+            },
+            {
+              "carrier_x": 126.875,
+              "carrier_y": -176,
+              "target_x": 126.875,
+              "x": 126.875,
+              "y": -176,
+              "target_y": -176,
+              "frame": 1224
+            },
+            {
+              "carrier_x": 110.0625,
+              "carrier_y": -176,
+              "target_x": 110.0625,
+              "x": 110.0625,
+              "y": -176,
+              "target_y": -176,
+              "frame": 1230
+            },
+            {
+              "carrier_x": 93.0625,
+              "carrier_y": -176,
+              "target_x": 93.0625,
+              "x": 93.0625,
+              "y": -176,
+              "target_y": -176,
+              "frame": 1236
+            },
+            {
+              "carrier_x": 75.9375,
+              "carrier_y": -176,
+              "target_x": 75.9375,
+              "x": 75.9375,
+              "y": -176,
+              "target_y": -176,
+              "frame": 1242
+            },
+            {
+              "carrier_x": 55.875,
+              "carrier_y": -176,
+              "target_x": 55.875,
+              "x": 55.875,
+              "y": -176,
+              "target_y": -176,
+              "frame": 1248
+            },
+            {
+              "carrier_x": 33.625,
+              "carrier_y": -176,
+              "target_x": 33.625,
+              "x": 33.625,
+              "y": -176,
+              "target_y": -176,
+              "frame": 1254
+            },
+            {
+              "carrier_x": 13.375,
+              "carrier_y": -176,
+              "target_x": 13.375,
+              "x": 13.375,
+              "y": -176,
+              "target_y": -176,
+              "frame": 1260
+            }
+          ]
+        }
+      ],
+      "source_x_deltas": [
+        148.625,
+        -149.0
+      ],
+      "sample_count": 258,
+      "active_samples": [
+        {
+          "carrier_x": 44,
+          "carrier_y": -176,
+          "target_x": 44,
+          "x": 44,
+          "y": -176,
+          "target_y": -176,
+          "frame": 1164
+        },
+        {
+          "carrier_x": 63.6875,
+          "carrier_y": -176,
+          "target_x": 63.6875,
+          "x": 63.6875,
+          "y": -176,
+          "target_y": -176,
+          "frame": 1170
+        },
+        {
+          "carrier_x": 83.5625,
+          "carrier_y": -176,
+          "target_x": 83.5625,
+          "x": 83.5625,
+          "y": -176,
+          "target_y": -176,
+          "frame": 1176
+        },
+        {
+          "carrier_x": 103.3125,
+          "carrier_y": -176,
+          "target_x": 103.3125,
+          "x": 103.3125,
+          "y": -176,
+          "target_y": -176,
+          "frame": 1182
+        },
+        {
+          "carrier_x": 120.25,
+          "carrier_y": -176,
+          "target_x": 120.25,
+          "x": 120.25,
+          "y": -176,
+          "target_y": -176,
+          "frame": 1188
+        },
+        {
+          "carrier_x": 145.75,
+          "carrier_y": -176,
+          "target_x": 145.75,
+          "x": 145.75,
+          "y": -176,
+          "target_y": -176,
+          "frame": 1194
+        },
+        {
+          "carrier_x": 144.1875,
+          "carrier_y": -176,
+          "target_x": 144.1875,
+          "x": 144.1875,
+          "y": -176,
+          "target_y": -176,
+          "frame": 1218
+        },
+        {
+          "carrier_x": 126.875,
+          "carrier_y": -176,
+          "target_x": 126.875,
+          "x": 126.875,
+          "y": -176,
+          "target_y": -176,
+          "frame": 1224
+        },
+        {
+          "carrier_x": 110.0625,
+          "carrier_y": -176,
+          "target_x": 110.0625,
+          "x": 110.0625,
+          "y": -176,
+          "target_y": -176,
+          "frame": 1230
+        },
+        {
+          "carrier_x": 93.0625,
+          "carrier_y": -176,
+          "target_x": 93.0625,
+          "x": 93.0625,
+          "y": -176,
+          "target_y": -176,
+          "frame": 1236
+        },
+        {
+          "carrier_x": 75.9375,
+          "carrier_y": -176,
+          "target_x": 75.9375,
+          "x": 75.9375,
+          "y": -176,
+          "target_y": -176,
+          "frame": 1242
+        },
+        {
+          "carrier_x": 55.875,
+          "carrier_y": -176,
+          "target_x": 55.875,
+          "x": 55.875,
+          "y": -176,
+          "target_y": -176,
+          "frame": 1248
+        },
+        {
+          "carrier_x": 33.625,
+          "carrier_y": -176,
+          "target_x": 33.625,
+          "x": 33.625,
+          "y": -176,
+          "target_y": -176,
+          "frame": 1254
+        },
+        {
+          "carrier_x": 13.375,
+          "carrier_y": -176,
+          "target_x": 13.375,
+          "x": 13.375,
+          "y": -176,
+          "target_y": -176,
+          "frame": 1260
+        }
+      ],
+      "touch_sha256": "7a7c2964e5c7023e8ce367472c9e7939973a44df76e582e62a04971bc28188e1",
+      "window": {
+        "ffi_arch": "arm64",
+        "jit_enabled": true,
+        "portrait": true,
+        "height": 960,
+        "width": 540,
+        "renderer": "OpenGL ES 3.0 (4.1 Metal - 89.4) / Android Emulator OpenGL ES Translator (Apple M4 Max) / GL error=0",
+        "platform": "Android",
+        "ffi_os": "Linux"
+      },
+      "result_sha256": "b3f747438fc8480bfe52ab8b613f184fe63ef4c36654538f4f1c467ebf263c91",
+      "path": "/private/tmp/six-dec14-gc-16-portrait-original"
+    },
+    {
+      "game": 2,
+      "portrait": false,
+      "apk_sha256": "b295a117cb666aeb706089f6880f6f03e5c4d49c34626e75198ecc00a0113ac6",
+      "serial": "emulator-5558",
+      "gestures": [
+        {
+          "start": [
+            410,
+            360
+          ],
+          "end": [
+            614,
+            360
+          ],
+          "duration_ms": 900,
+          "before": {
+            "carrier_y": -160,
+            "frame": 618,
+            "audio": {
+              "queued": 158590,
+              "cycles": 13284282,
+              "pending": 821,
+              "playing": 1,
+              "samples": 159411,
+              "pcm_hash": "4df4e2c883f31daf",
+              "interrupts": 381,
+              "nonzero": 158417
+            },
+            "x": 0,
+            "y": -160,
+            "carrier_x": 0
+          },
+          "after": {
+            "carrier_y": -160,
+            "frame": 696,
+            "audio": {
+              "queued": 221078,
+              "cycles": 18486245,
+              "pending": 756,
+              "playing": 1,
+              "samples": 221834,
+              "pcm_hash": "b1f579a0ca2b8ee7",
+              "interrupts": 533,
+              "nonzero": 220797
+            },
+            "x": 151,
+            "y": -160,
+            "carrier_x": 151
+          },
+          "active_samples": [
+            {
+              "carrier_y": -160,
+              "target_x": 3.5625,
+              "frame": 624,
+              "audio": {
+                "queued": 163402,
+                "cycles": 13686241,
+                "pending": 832,
+                "playing": 1,
+                "samples": 164234,
+                "pcm_hash": "282dc1300c755a4b",
+                "interrupts": 393,
+                "nonzero": 163238
+              },
+              "target_y": -160,
+              "x": 3,
+              "y": -160,
+              "carrier_x": 3
+            },
+            {
+              "carrier_y": -160,
+              "target_x": 20.75,
+              "frame": 630,
+              "audio": {
+                "queued": 168239,
+                "cycles": 14085687,
+                "pending": 789,
+                "playing": 1,
+                "samples": 169028,
+                "pcm_hash": "dce2ff50b35b061d",
+                "interrupts": 405,
+                "nonzero": 168032
+              },
+              "target_y": -160,
+              "x": 20,
+              "y": -160,
+              "carrier_x": 20
+            },
+            {
+              "carrier_y": -160,
+              "target_x": 37.625,
+              "frame": 636,
+              "audio": {
+                "queued": 173023,
+                "cycles": 14484617,
+                "pending": 792,
+                "playing": 1,
+                "samples": 173815,
+                "pcm_hash": "65f0d2dc9dc5f76f",
+                "interrupts": 417,
+                "nonzero": 172815
+              },
+              "target_y": -160,
+              "x": 37,
+              "y": -160,
+              "carrier_x": 37
+            },
+            {
+              "carrier_y": -160,
+              "target_x": 54.75,
+              "frame": 642,
+              "audio": {
+                "queued": 177866,
+                "cycles": 14883556,
+                "pending": 736,
+                "playing": 1,
+                "samples": 178602,
+                "pcm_hash": "7a41e6f3d7421409",
+                "interrupts": 428,
+                "nonzero": 177600
+              },
+              "target_y": -160,
+              "x": 54,
+              "y": -160,
+              "carrier_x": 54
+            },
+            {
+              "carrier_y": -160,
+              "target_x": 71.75,
+              "frame": 648,
+              "audio": {
+                "queued": 182626,
+                "cycles": 15285559,
+                "pending": 800,
+                "playing": 1,
+                "samples": 183426,
+                "pcm_hash": "2cb2d8c9acded0e5",
+                "interrupts": 439,
+                "nonzero": 182423
+              },
+              "target_y": -160,
+              "x": 71,
+              "y": -160,
+              "carrier_x": 71
+            },
+            {
+              "carrier_y": -160,
+              "target_x": 88.9375,
+              "frame": 654,
+              "audio": {
+                "queued": 187455,
+                "cycles": 15682824,
+                "pending": 738,
+                "playing": 1,
+                "samples": 188193,
+                "pcm_hash": "8489d991ff60ff63",
+                "interrupts": 451,
+                "nonzero": 187187
+              },
+              "target_y": -160,
+              "x": 88,
+              "y": -160,
+              "carrier_x": 88
+            },
+            {
+              "carrier_y": -160,
+              "target_x": 105.9375,
+              "frame": 660,
+              "audio": {
+                "queued": 192218,
+                "cycles": 16085658,
+                "pending": 809,
+                "playing": 1,
+                "samples": 193027,
+                "pcm_hash": "df76a8298483cc77",
+                "interrupts": 463,
+                "nonzero": 192014
+              },
+              "target_y": -160,
+              "x": 105,
+              "y": -160,
+              "carrier_x": 105
+            },
+            {
+              "carrier_y": -160,
+              "target_x": 122.9375,
+              "frame": 666,
+              "audio": {
+                "queued": 197030,
+                "cycles": 16485773,
+                "pending": 799,
+                "playing": 1,
+                "samples": 197829,
+                "pcm_hash": "0dd3a172637fbe0b",
+                "interrupts": 475,
+                "nonzero": 196812
+              },
+              "target_y": -160,
+              "x": 122,
+              "y": -160,
+              "carrier_x": 122
+            },
+            {
+              "carrier_y": -160,
+              "target_x": 139.9375,
+              "frame": 672,
+              "audio": {
+                "queued": 201851,
+                "cycles": 16888653,
+                "pending": 812,
+                "playing": 1,
+                "samples": 202663,
+                "pcm_hash": "4378d68a4ccbaf51",
+                "interrupts": 487,
+                "nonzero": 201640
+              },
+              "target_y": -160,
+              "x": 139,
+              "y": -160,
+              "carrier_x": 139
+            }
+          ]
+        },
+        {
+          "start": [
+            614,
+            360
+          ],
+          "end": [
+            410,
+            360
+          ],
+          "duration_ms": 900,
+          "before": {
+            "carrier_y": -160,
+            "frame": 696,
+            "audio": {
+              "queued": 221078,
+              "cycles": 18486245,
+              "pending": 756,
+              "playing": 1,
+              "samples": 221834,
+              "pcm_hash": "b1f579a0ca2b8ee7",
+              "interrupts": 533,
+              "nonzero": 220797
+            },
+            "x": 151,
+            "y": -160,
+            "carrier_x": 151
+          },
+          "after": {
+            "carrier_y": -160,
+            "frame": 762,
+            "audio": {
+              "queued": 279399,
+              "cycles": 23283266,
+              "pending": 0,
+              "playing": 1,
+              "samples": 279399,
+              "pcm_hash": "096834f074167aeb",
+              "interrupts": 672,
+              "nonzero": 278336
+            },
+            "x": 2,
+            "y": -160,
+            "carrier_x": 2
+          },
+          "active_samples": [
+            {
+              "carrier_y": -160,
+              "target_x": 146.125,
+              "frame": 702,
+              "audio": {
+                "queued": 225807,
+                "cycles": 18885130,
+                "pending": 814,
+                "playing": 1,
+                "samples": 226621,
+                "pcm_hash": "4e4184688e286963",
+                "interrupts": 545,
+                "nonzero": 225583
+              },
+              "target_y": -160,
+              "x": 147,
+              "y": -160,
+              "carrier_x": 147
+            },
+            {
+              "carrier_y": -160,
+              "target_x": 128.875,
+              "frame": 708,
+              "audio": {
+                "queued": 230635,
+                "cycles": 19286141,
+                "pending": 798,
+                "playing": 1,
+                "samples": 231433,
+                "pcm_hash": "3c18ec6c04b92715",
+                "interrupts": 556,
+                "nonzero": 230394
+              },
+              "target_y": -160,
+              "x": 129,
+              "y": -160,
+              "carrier_x": 129
+            },
+            {
+              "carrier_y": -160,
+              "target_x": 111.875,
+              "frame": 714,
+              "audio": {
+                "queued": 235467,
+                "cycles": 19683346,
+                "pending": 733,
+                "playing": 1,
+                "samples": 236200,
+                "pcm_hash": "e4bf9211e85269b3",
+                "interrupts": 567,
+                "nonzero": 235161
+              },
+              "target_y": -160,
+              "x": 112,
+              "y": -160,
+              "carrier_x": 112
+            },
+            {
+              "carrier_y": -160,
+              "target_x": 94.875,
+              "frame": 720,
+              "audio": {
+                "queued": 240234,
+                "cycles": 20084639,
+                "pending": 781,
+                "playing": 1,
+                "samples": 241015,
+                "pcm_hash": "d2a10ef5c8f89a3f",
+                "interrupts": 580,
+                "nonzero": 239973
+              },
+              "target_y": -160,
+              "x": 95,
+              "y": -160,
+              "carrier_x": 95
+            },
+            {
+              "carrier_y": -160,
+              "target_x": 60.875,
+              "frame": 726,
+              "audio": {
+                "queued": 250611,
+                "cycles": 20884310,
+                "pending": 0,
+                "playing": 1,
+                "samples": 250611,
+                "pcm_hash": "cbef7c3dfde706ab",
+                "interrupts": 603,
+                "nonzero": 249566
+              },
+              "target_y": -160,
+              "x": 61,
+              "y": -160,
+              "carrier_x": 61
+            },
+            {
+              "carrier_y": -160,
+              "target_x": 43.75,
+              "frame": 732,
+              "audio": {
+                "queued": 255424,
+                "cycles": 21285403,
+                "pending": 0,
+                "playing": 1,
+                "samples": 255424,
+                "pcm_hash": "ac8dc1b61897c083",
+                "interrupts": 614,
+                "nonzero": 254376
+              },
+              "target_y": -160,
+              "x": 44,
+              "y": -160,
+              "carrier_x": 44
+            },
+            {
+              "carrier_y": -160,
+              "target_x": 26.75,
+              "frame": 738,
+              "audio": {
+                "queued": 260261,
+                "cycles": 21688477,
+                "pending": 0,
+                "playing": 1,
+                "samples": 260261,
+                "pcm_hash": "6f48870b74602675",
+                "interrupts": 626,
+                "nonzero": 259209
+              },
+              "target_y": -160,
+              "x": 27,
+              "y": -160,
+              "carrier_x": 27
+            },
+            {
+              "carrier_y": -160,
+              "target_x": 9.75,
+              "frame": 744,
+              "audio": {
+                "queued": 264999,
+                "cycles": 22083302,
+                "pending": 0,
+                "playing": 1,
+                "samples": 264999,
+                "pcm_hash": "9d37d9b50e798c77",
+                "interrupts": 638,
+                "nonzero": 263944
+              },
+              "target_y": -160,
+              "x": 10,
+              "y": -160,
+              "carrier_x": 10
+            }
+          ]
+        }
+      ],
+      "source_x_deltas": [
+        151,
+        -149
+      ],
+      "sample_count": 900,
+      "active_samples": [
+        {
+          "carrier_y": -160,
+          "target_x": 3.5625,
+          "frame": 624,
+          "audio": {
+            "queued": 163402,
+            "cycles": 13686241,
+            "pending": 832,
+            "playing": 1,
+            "samples": 164234,
+            "pcm_hash": "282dc1300c755a4b",
+            "interrupts": 393,
+            "nonzero": 163238
+          },
+          "target_y": -160,
+          "x": 3,
+          "y": -160,
+          "carrier_x": 3
+        },
+        {
+          "carrier_y": -160,
+          "target_x": 20.75,
+          "frame": 630,
+          "audio": {
+            "queued": 168239,
+            "cycles": 14085687,
+            "pending": 789,
+            "playing": 1,
+            "samples": 169028,
+            "pcm_hash": "dce2ff50b35b061d",
+            "interrupts": 405,
+            "nonzero": 168032
+          },
+          "target_y": -160,
+          "x": 20,
+          "y": -160,
+          "carrier_x": 20
+        },
+        {
+          "carrier_y": -160,
+          "target_x": 37.625,
+          "frame": 636,
+          "audio": {
+            "queued": 173023,
+            "cycles": 14484617,
+            "pending": 792,
+            "playing": 1,
+            "samples": 173815,
+            "pcm_hash": "65f0d2dc9dc5f76f",
+            "interrupts": 417,
+            "nonzero": 172815
+          },
+          "target_y": -160,
+          "x": 37,
+          "y": -160,
+          "carrier_x": 37
+        },
+        {
+          "carrier_y": -160,
+          "target_x": 54.75,
+          "frame": 642,
+          "audio": {
+            "queued": 177866,
+            "cycles": 14883556,
+            "pending": 736,
+            "playing": 1,
+            "samples": 178602,
+            "pcm_hash": "7a41e6f3d7421409",
+            "interrupts": 428,
+            "nonzero": 177600
+          },
+          "target_y": -160,
+          "x": 54,
+          "y": -160,
+          "carrier_x": 54
+        },
+        {
+          "carrier_y": -160,
+          "target_x": 71.75,
+          "frame": 648,
+          "audio": {
+            "queued": 182626,
+            "cycles": 15285559,
+            "pending": 800,
+            "playing": 1,
+            "samples": 183426,
+            "pcm_hash": "2cb2d8c9acded0e5",
+            "interrupts": 439,
+            "nonzero": 182423
+          },
+          "target_y": -160,
+          "x": 71,
+          "y": -160,
+          "carrier_x": 71
+        },
+        {
+          "carrier_y": -160,
+          "target_x": 88.9375,
+          "frame": 654,
+          "audio": {
+            "queued": 187455,
+            "cycles": 15682824,
+            "pending": 738,
+            "playing": 1,
+            "samples": 188193,
+            "pcm_hash": "8489d991ff60ff63",
+            "interrupts": 451,
+            "nonzero": 187187
+          },
+          "target_y": -160,
+          "x": 88,
+          "y": -160,
+          "carrier_x": 88
+        },
+        {
+          "carrier_y": -160,
+          "target_x": 105.9375,
+          "frame": 660,
+          "audio": {
+            "queued": 192218,
+            "cycles": 16085658,
+            "pending": 809,
+            "playing": 1,
+            "samples": 193027,
+            "pcm_hash": "df76a8298483cc77",
+            "interrupts": 463,
+            "nonzero": 192014
+          },
+          "target_y": -160,
+          "x": 105,
+          "y": -160,
+          "carrier_x": 105
+        },
+        {
+          "carrier_y": -160,
+          "target_x": 122.9375,
+          "frame": 666,
+          "audio": {
+            "queued": 197030,
+            "cycles": 16485773,
+            "pending": 799,
+            "playing": 1,
+            "samples": 197829,
+            "pcm_hash": "0dd3a172637fbe0b",
+            "interrupts": 475,
+            "nonzero": 196812
+          },
+          "target_y": -160,
+          "x": 122,
+          "y": -160,
+          "carrier_x": 122
+        },
+        {
+          "carrier_y": -160,
+          "target_x": 139.9375,
+          "frame": 672,
+          "audio": {
+            "queued": 201851,
+            "cycles": 16888653,
+            "pending": 812,
+            "playing": 1,
+            "samples": 202663,
+            "pcm_hash": "4378d68a4ccbaf51",
+            "interrupts": 487,
+            "nonzero": 201640
+          },
+          "target_y": -160,
+          "x": 139,
+          "y": -160,
+          "carrier_x": 139
+        },
+        {
+          "carrier_y": -160,
+          "target_x": 146.125,
+          "frame": 702,
+          "audio": {
+            "queued": 225807,
+            "cycles": 18885130,
+            "pending": 814,
+            "playing": 1,
+            "samples": 226621,
+            "pcm_hash": "4e4184688e286963",
+            "interrupts": 545,
+            "nonzero": 225583
+          },
+          "target_y": -160,
+          "x": 147,
+          "y": -160,
+          "carrier_x": 147
+        },
+        {
+          "carrier_y": -160,
+          "target_x": 128.875,
+          "frame": 708,
+          "audio": {
+            "queued": 230635,
+            "cycles": 19286141,
+            "pending": 798,
+            "playing": 1,
+            "samples": 231433,
+            "pcm_hash": "3c18ec6c04b92715",
+            "interrupts": 556,
+            "nonzero": 230394
+          },
+          "target_y": -160,
+          "x": 129,
+          "y": -160,
+          "carrier_x": 129
+        },
+        {
+          "carrier_y": -160,
+          "target_x": 111.875,
+          "frame": 714,
+          "audio": {
+            "queued": 235467,
+            "cycles": 19683346,
+            "pending": 733,
+            "playing": 1,
+            "samples": 236200,
+            "pcm_hash": "e4bf9211e85269b3",
+            "interrupts": 567,
+            "nonzero": 235161
+          },
+          "target_y": -160,
+          "x": 112,
+          "y": -160,
+          "carrier_x": 112
+        },
+        {
+          "carrier_y": -160,
+          "target_x": 94.875,
+          "frame": 720,
+          "audio": {
+            "queued": 240234,
+            "cycles": 20084639,
+            "pending": 781,
+            "playing": 1,
+            "samples": 241015,
+            "pcm_hash": "d2a10ef5c8f89a3f",
+            "interrupts": 580,
+            "nonzero": 239973
+          },
+          "target_y": -160,
+          "x": 95,
+          "y": -160,
+          "carrier_x": 95
+        },
+        {
+          "carrier_y": -160,
+          "target_x": 60.875,
+          "frame": 726,
+          "audio": {
+            "queued": 250611,
+            "cycles": 20884310,
+            "pending": 0,
+            "playing": 1,
+            "samples": 250611,
+            "pcm_hash": "cbef7c3dfde706ab",
+            "interrupts": 603,
+            "nonzero": 249566
+          },
+          "target_y": -160,
+          "x": 61,
+          "y": -160,
+          "carrier_x": 61
+        },
+        {
+          "carrier_y": -160,
+          "target_x": 43.75,
+          "frame": 732,
+          "audio": {
+            "queued": 255424,
+            "cycles": 21285403,
+            "pending": 0,
+            "playing": 1,
+            "samples": 255424,
+            "pcm_hash": "ac8dc1b61897c083",
+            "interrupts": 614,
+            "nonzero": 254376
+          },
+          "target_y": -160,
+          "x": 44,
+          "y": -160,
+          "carrier_x": 44
+        },
+        {
+          "carrier_y": -160,
+          "target_x": 26.75,
+          "frame": 738,
+          "audio": {
+            "queued": 260261,
+            "cycles": 21688477,
+            "pending": 0,
+            "playing": 1,
+            "samples": 260261,
+            "pcm_hash": "6f48870b74602675",
+            "interrupts": 626,
+            "nonzero": 259209
+          },
+          "target_y": -160,
+          "x": 27,
+          "y": -160,
+          "carrier_x": 27
+        },
+        {
+          "carrier_y": -160,
+          "target_x": 9.75,
+          "frame": 744,
+          "audio": {
+            "queued": 264999,
+            "cycles": 22083302,
+            "pending": 0,
+            "playing": 1,
+            "samples": 264999,
+            "pcm_hash": "9d37d9b50e798c77",
+            "interrupts": 638,
+            "nonzero": 263944
+          },
+          "target_y": -160,
+          "x": 10,
+          "y": -160,
+          "carrier_x": 10
+        }
+      ],
+      "touch_sha256": "db253914a73fd19c3ed9d9fe91b7d15aef30c3d38838d7be729c7a2f54cb0959",
+      "window": {
+        "portrait": false,
+        "height": 540,
+        "platform": "Android",
+        "renderer": "OpenGL ES 3.0 (4.1 Metal - 89.4) / Android Emulator OpenGL ES Translator (Apple M4 Max) / GL error=0",
+        "width": 960,
+        "ffi_os": "Linux",
+        "ffi_arch": "arm64",
+        "jit_enabled": true
+      },
+      "result_sha256": "32c8f076eb19aafec480ac3145a34fa1b30cb8c45375e0ae6a35a20a95b6eb30",
+      "path": "/private/tmp/six-dec14-gc-2-landscape-original"
+    },
+    {
+      "game": 2,
+      "portrait": true,
+      "apk_sha256": "b295a117cb666aeb706089f6880f6f03e5c4d49c34626e75198ecc00a0113ac6",
+      "serial": "emulator-5560",
+      "gestures": [
+        {
+          "start": [
+            166,
+            640
+          ],
+          "end": [
+            338,
+            640
+          ],
+          "duration_ms": 900,
+          "before": {
+            "frame": 750,
+            "carrier_y": -160,
+            "x": 0,
+            "y": -160,
+            "audio": {
+              "samples": 285169,
+              "playing": 1,
+              "nonzero": 284089,
+              "queued": 279535,
+              "interrupts": 687,
+              "pcm_hash": "6b03d97c6b0d8507",
+              "cycles": 23764132,
+              "pending": 834
+            },
+            "carrier_x": 0
+          },
+          "after": {
+            "frame": 822,
+            "carrier_y": -160,
+            "x": 150,
+            "y": -160,
+            "audio": {
+              "samples": 342814,
+              "playing": 1,
+              "nonzero": 341704,
+              "queued": 337103,
+              "interrupts": 827,
+              "pcm_hash": "47db25a41426401b",
+              "cycles": 28567847,
+              "pending": 911
+            },
+            "carrier_x": 150
+          },
+          "active_samples": [
+            {
+              "target_x": 3.3125,
+              "target_y": -160,
+              "frame": 756,
+              "carrier_y": -160,
+              "x": 3,
+              "y": -160,
+              "audio": {
+                "samples": 289955,
+                "playing": 1,
+                "nonzero": 288871,
+                "queued": 284367,
+                "interrupts": 698,
+                "pcm_hash": "5bec1ae7b344bb77",
+                "cycles": 24162962,
+                "pending": 788
+              },
+              "carrier_x": 3
+            },
+            {
+              "target_x": 20.375,
+              "target_y": -160,
+              "frame": 762,
+              "carrier_y": -160,
+              "x": 20,
+              "y": -160,
+              "audio": {
+                "samples": 294743,
+                "playing": 1,
+                "nonzero": 293659,
+                "queued": 289169,
+                "interrupts": 711,
+                "pcm_hash": "98f0e5238e38c9d1",
+                "cycles": 24561934,
+                "pending": 774
+              },
+              "carrier_x": 20
+            },
+            {
+              "target_x": 37.6875,
+              "target_y": -160,
+              "frame": 768,
+              "carrier_y": -160,
+              "x": 37,
+              "y": -160,
+              "audio": {
+                "samples": 299576,
+                "playing": 1,
+                "nonzero": 298487,
+                "queued": 293940,
+                "interrupts": 722,
+                "pcm_hash": "cdb24f840b83591f",
+                "cycles": 24964671,
+                "pending": 836
+              },
+              "carrier_x": 37
+            },
+            {
+              "target_x": 54.375,
+              "target_y": -160,
+              "frame": 774,
+              "carrier_y": -160,
+              "x": 54,
+              "y": -160,
+              "audio": {
+                "samples": 304356,
+                "playing": 1,
+                "nonzero": 303267,
+                "queued": 298752,
+                "interrupts": 733,
+                "pcm_hash": "7e4dadabf1309c31",
+                "cycles": 25363007,
+                "pending": 804
+              },
+              "carrier_x": 54
+            },
+            {
+              "target_x": 71.375,
+              "target_y": -160,
+              "frame": 780,
+              "carrier_y": -160,
+              "x": 71,
+              "y": -160,
+              "audio": {
+                "samples": 309098,
+                "playing": 1,
+                "nonzero": 308006,
+                "queued": 303578,
+                "interrupts": 745,
+                "pcm_hash": "72da19903cc23347",
+                "cycles": 25758188,
+                "pending": 720
+              },
+              "carrier_x": 71
+            },
+            {
+              "target_x": 88.5,
+              "target_y": -160,
+              "frame": 786,
+              "carrier_y": -160,
+              "x": 88,
+              "y": -160,
+              "audio": {
+                "samples": 314096,
+                "playing": 1,
+                "nonzero": 313002,
+                "queued": 308414,
+                "interrupts": 757,
+                "pcm_hash": "97d1115d42742605",
+                "cycles": 26174688,
+                "pending": 882
+              },
+              "carrier_x": 88
+            },
+            {
+              "target_x": 105.3125,
+              "target_y": -160,
+              "frame": 792,
+              "carrier_y": -160,
+              "x": 105,
+              "y": -160,
+              "audio": {
+                "samples": 318814,
+                "playing": 1,
+                "nonzero": 317715,
+                "queued": 313121,
+                "interrupts": 769,
+                "pcm_hash": "36ef6ccd34298ced",
+                "cycles": 26567877,
+                "pending": 893
+              },
+              "carrier_x": 105
+            },
+            {
+              "target_x": 122.3125,
+              "target_y": -160,
+              "frame": 798,
+              "carrier_y": -160,
+              "x": 122,
+              "y": -160,
+              "audio": {
+                "samples": 323559,
+                "playing": 1,
+                "nonzero": 322455,
+                "queued": 317935,
+                "interrupts": 780,
+                "pcm_hash": "d43a102b69d626bf",
+                "cycles": 26963282,
+                "pending": 824
+              },
+              "carrier_x": 122
+            },
+            {
+              "target_x": 139.4375,
+              "target_y": -160,
+              "frame": 804,
+              "carrier_y": -160,
+              "x": 139,
+              "y": -160,
+              "audio": {
+                "samples": 328379,
+                "playing": 1,
+                "nonzero": 327275,
+                "queued": 322753,
+                "interrupts": 792,
+                "pcm_hash": "c5e98fce41e035a3",
+                "cycles": 27364974,
+                "pending": 826
+              },
+              "carrier_x": 139
+            }
+          ]
+        },
+        {
+          "start": [
+            338,
+            640
+          ],
+          "end": [
+            166,
+            640
+          ],
+          "duration_ms": 900,
+          "before": {
+            "frame": 828,
+            "carrier_y": -160,
+            "x": 150,
+            "y": -160,
+            "audio": {
+              "samples": 347538,
+              "playing": 1,
+              "nonzero": 346428,
+              "queued": 341994,
+              "interrupts": 838,
+              "pcm_hash": "68ee1f919fa8a9f9",
+              "cycles": 28961519,
+              "pending": 744
+            },
+            "carrier_x": 150
+          },
+          "after": {
+            "frame": 900,
+            "carrier_y": -160,
+            "x": 2,
+            "y": -160,
+            "audio": {
+              "samples": 408337,
+              "playing": 1,
+              "nonzero": 407184,
+              "queued": 402822,
+              "interrupts": 986,
+              "pcm_hash": "b900a1b81c743045",
+              "cycles": 34028149,
+              "pending": 715
+            },
+            "carrier_x": 2
+          },
+          "active_samples": [
+            {
+              "target_x": 146.75,
+              "target_y": -160,
+              "frame": 834,
+              "carrier_y": -160,
+              "x": 147,
+              "y": -160,
+              "audio": {
+                "samples": 352357,
+                "playing": 1,
+                "nonzero": 351247,
+                "queued": 346709,
+                "interrupts": 850,
+                "pcm_hash": "9feeceefcb98a45f",
+                "cycles": 29363102,
+                "pending": 848
+              },
+              "carrier_x": 147
+            },
+            {
+              "target_x": 131.625,
+              "target_y": -160,
+              "frame": 840,
+              "carrier_y": -160,
+              "x": 132,
+              "y": -160,
+              "audio": {
+                "samples": 357137,
+                "playing": 1,
+                "nonzero": 356024,
+                "queued": 351632,
+                "interrupts": 861,
+                "pcm_hash": "efcaa34adf81dd9b",
+                "cycles": 29761429,
+                "pending": 705
+              },
+              "carrier_x": 132
+            },
+            {
+              "target_x": 114.6875,
+              "target_y": -160,
+              "frame": 846,
+              "carrier_y": -160,
+              "x": 115,
+              "y": -160,
+              "audio": {
+                "samples": 361943,
+                "playing": 1,
+                "nonzero": 360825,
+                "queued": 356405,
+                "interrupts": 874,
+                "pcm_hash": "de8953a00d820be7",
+                "cycles": 30161983,
+                "pending": 738
+              },
+              "carrier_x": 115
+            },
+            {
+              "target_x": 97.3125,
+              "target_y": -160,
+              "frame": 852,
+              "carrier_y": -160,
+              "x": 98,
+              "y": -160,
+              "audio": {
+                "samples": 366707,
+                "playing": 1,
+                "nonzero": 365585,
+                "queued": 361907,
+                "interrupts": 885,
+                "pcm_hash": "492fdfba19619973",
+                "cycles": 30558976,
+                "pending": 0
+              },
+              "carrier_x": 98
+            },
+            {
+              "target_x": 69.3125,
+              "target_y": -160,
+              "frame": 858,
+              "carrier_y": -160,
+              "x": 70,
+              "y": -160,
+              "audio": {
+                "samples": 374764,
+                "playing": 1,
+                "nonzero": 373637,
+                "queued": 369964,
+                "interrupts": 904,
+                "pcm_hash": "893d52ead14e4afd",
+                "cycles": 31230407,
+                "pending": 0
+              },
+              "carrier_x": 70
+            },
+            {
+              "target_x": 52.3125,
+              "target_y": -160,
+              "frame": 864,
+              "carrier_y": -160,
+              "x": 53,
+              "y": -160,
+              "audio": {
+                "samples": 379542,
+                "playing": 1,
+                "nonzero": 378409,
+                "queued": 373915,
+                "interrupts": 915,
+                "pcm_hash": "72d2496e2a49f30b",
+                "cycles": 31628554,
+                "pending": 827
+              },
+              "carrier_x": 53
+            },
+            {
+              "target_x": 32.625,
+              "target_y": -160,
+              "frame": 870,
+              "carrier_y": -160,
+              "x": 33,
+              "y": -160,
+              "audio": {
+                "samples": 384413,
+                "playing": 1,
+                "nonzero": 383279,
+                "queued": 378730,
+                "interrupts": 928,
+                "pcm_hash": "01c293a08695f16d",
+                "cycles": 32034461,
+                "pending": 883
+              },
+              "carrier_x": 33
+            },
+            {
+              "target_x": 18.5,
+              "target_y": -160,
+              "frame": 876,
+              "carrier_y": -160,
+              "x": 19,
+              "y": -160,
+              "audio": {
+                "samples": 389152,
+                "playing": 1,
+                "nonzero": 388013,
+                "queued": 383603,
+                "interrupts": 939,
+                "pcm_hash": "d5a2f32599f27bc1",
+                "cycles": 32429405,
+                "pending": 749
+              },
+              "carrier_x": 19
+            },
+            {
+              "target_x": 1.5,
+              "target_y": -160,
+              "frame": 882,
+              "carrier_y": -160,
+              "x": 2,
+              "y": -160,
+              "audio": {
+                "samples": 393946,
+                "playing": 1,
+                "nonzero": 392807,
+                "queued": 388330,
+                "interrupts": 951,
+                "pcm_hash": "2b9170cd4e009595",
+                "cycles": 32828851,
+                "pending": 816
+              },
+              "carrier_x": 2
+            }
+          ]
+        }
+      ],
+      "source_x_deltas": [
+        150,
+        -148
+      ],
+      "sample_count": 900,
+      "active_samples": [
+        {
+          "target_x": 3.3125,
+          "target_y": -160,
+          "frame": 756,
+          "carrier_y": -160,
+          "x": 3,
+          "y": -160,
+          "audio": {
+            "samples": 289955,
+            "playing": 1,
+            "nonzero": 288871,
+            "queued": 284367,
+            "interrupts": 698,
+            "pcm_hash": "5bec1ae7b344bb77",
+            "cycles": 24162962,
+            "pending": 788
+          },
+          "carrier_x": 3
+        },
+        {
+          "target_x": 20.375,
+          "target_y": -160,
+          "frame": 762,
+          "carrier_y": -160,
+          "x": 20,
+          "y": -160,
+          "audio": {
+            "samples": 294743,
+            "playing": 1,
+            "nonzero": 293659,
+            "queued": 289169,
+            "interrupts": 711,
+            "pcm_hash": "98f0e5238e38c9d1",
+            "cycles": 24561934,
+            "pending": 774
+          },
+          "carrier_x": 20
+        },
+        {
+          "target_x": 37.6875,
+          "target_y": -160,
+          "frame": 768,
+          "carrier_y": -160,
+          "x": 37,
+          "y": -160,
+          "audio": {
+            "samples": 299576,
+            "playing": 1,
+            "nonzero": 298487,
+            "queued": 293940,
+            "interrupts": 722,
+            "pcm_hash": "cdb24f840b83591f",
+            "cycles": 24964671,
+            "pending": 836
+          },
+          "carrier_x": 37
+        },
+        {
+          "target_x": 54.375,
+          "target_y": -160,
+          "frame": 774,
+          "carrier_y": -160,
+          "x": 54,
+          "y": -160,
+          "audio": {
+            "samples": 304356,
+            "playing": 1,
+            "nonzero": 303267,
+            "queued": 298752,
+            "interrupts": 733,
+            "pcm_hash": "7e4dadabf1309c31",
+            "cycles": 25363007,
+            "pending": 804
+          },
+          "carrier_x": 54
+        },
+        {
+          "target_x": 71.375,
+          "target_y": -160,
+          "frame": 780,
+          "carrier_y": -160,
+          "x": 71,
+          "y": -160,
+          "audio": {
+            "samples": 309098,
+            "playing": 1,
+            "nonzero": 308006,
+            "queued": 303578,
+            "interrupts": 745,
+            "pcm_hash": "72da19903cc23347",
+            "cycles": 25758188,
+            "pending": 720
+          },
+          "carrier_x": 71
+        },
+        {
+          "target_x": 88.5,
+          "target_y": -160,
+          "frame": 786,
+          "carrier_y": -160,
+          "x": 88,
+          "y": -160,
+          "audio": {
+            "samples": 314096,
+            "playing": 1,
+            "nonzero": 313002,
+            "queued": 308414,
+            "interrupts": 757,
+            "pcm_hash": "97d1115d42742605",
+            "cycles": 26174688,
+            "pending": 882
+          },
+          "carrier_x": 88
+        },
+        {
+          "target_x": 105.3125,
+          "target_y": -160,
+          "frame": 792,
+          "carrier_y": -160,
+          "x": 105,
+          "y": -160,
+          "audio": {
+            "samples": 318814,
+            "playing": 1,
+            "nonzero": 317715,
+            "queued": 313121,
+            "interrupts": 769,
+            "pcm_hash": "36ef6ccd34298ced",
+            "cycles": 26567877,
+            "pending": 893
+          },
+          "carrier_x": 105
+        },
+        {
+          "target_x": 122.3125,
+          "target_y": -160,
+          "frame": 798,
+          "carrier_y": -160,
+          "x": 122,
+          "y": -160,
+          "audio": {
+            "samples": 323559,
+            "playing": 1,
+            "nonzero": 322455,
+            "queued": 317935,
+            "interrupts": 780,
+            "pcm_hash": "d43a102b69d626bf",
+            "cycles": 26963282,
+            "pending": 824
+          },
+          "carrier_x": 122
+        },
+        {
+          "target_x": 139.4375,
+          "target_y": -160,
+          "frame": 804,
+          "carrier_y": -160,
+          "x": 139,
+          "y": -160,
+          "audio": {
+            "samples": 328379,
+            "playing": 1,
+            "nonzero": 327275,
+            "queued": 322753,
+            "interrupts": 792,
+            "pcm_hash": "c5e98fce41e035a3",
+            "cycles": 27364974,
+            "pending": 826
+          },
+          "carrier_x": 139
+        },
+        {
+          "target_x": 146.75,
+          "target_y": -160,
+          "frame": 834,
+          "carrier_y": -160,
+          "x": 147,
+          "y": -160,
+          "audio": {
+            "samples": 352357,
+            "playing": 1,
+            "nonzero": 351247,
+            "queued": 346709,
+            "interrupts": 850,
+            "pcm_hash": "9feeceefcb98a45f",
+            "cycles": 29363102,
+            "pending": 848
+          },
+          "carrier_x": 147
+        },
+        {
+          "target_x": 131.625,
+          "target_y": -160,
+          "frame": 840,
+          "carrier_y": -160,
+          "x": 132,
+          "y": -160,
+          "audio": {
+            "samples": 357137,
+            "playing": 1,
+            "nonzero": 356024,
+            "queued": 351632,
+            "interrupts": 861,
+            "pcm_hash": "efcaa34adf81dd9b",
+            "cycles": 29761429,
+            "pending": 705
+          },
+          "carrier_x": 132
+        },
+        {
+          "target_x": 114.6875,
+          "target_y": -160,
+          "frame": 846,
+          "carrier_y": -160,
+          "x": 115,
+          "y": -160,
+          "audio": {
+            "samples": 361943,
+            "playing": 1,
+            "nonzero": 360825,
+            "queued": 356405,
+            "interrupts": 874,
+            "pcm_hash": "de8953a00d820be7",
+            "cycles": 30161983,
+            "pending": 738
+          },
+          "carrier_x": 115
+        },
+        {
+          "target_x": 97.3125,
+          "target_y": -160,
+          "frame": 852,
+          "carrier_y": -160,
+          "x": 98,
+          "y": -160,
+          "audio": {
+            "samples": 366707,
+            "playing": 1,
+            "nonzero": 365585,
+            "queued": 361907,
+            "interrupts": 885,
+            "pcm_hash": "492fdfba19619973",
+            "cycles": 30558976,
+            "pending": 0
+          },
+          "carrier_x": 98
+        },
+        {
+          "target_x": 69.3125,
+          "target_y": -160,
+          "frame": 858,
+          "carrier_y": -160,
+          "x": 70,
+          "y": -160,
+          "audio": {
+            "samples": 374764,
+            "playing": 1,
+            "nonzero": 373637,
+            "queued": 369964,
+            "interrupts": 904,
+            "pcm_hash": "893d52ead14e4afd",
+            "cycles": 31230407,
+            "pending": 0
+          },
+          "carrier_x": 70
+        },
+        {
+          "target_x": 52.3125,
+          "target_y": -160,
+          "frame": 864,
+          "carrier_y": -160,
+          "x": 53,
+          "y": -160,
+          "audio": {
+            "samples": 379542,
+            "playing": 1,
+            "nonzero": 378409,
+            "queued": 373915,
+            "interrupts": 915,
+            "pcm_hash": "72d2496e2a49f30b",
+            "cycles": 31628554,
+            "pending": 827
+          },
+          "carrier_x": 53
+        },
+        {
+          "target_x": 32.625,
+          "target_y": -160,
+          "frame": 870,
+          "carrier_y": -160,
+          "x": 33,
+          "y": -160,
+          "audio": {
+            "samples": 384413,
+            "playing": 1,
+            "nonzero": 383279,
+            "queued": 378730,
+            "interrupts": 928,
+            "pcm_hash": "01c293a08695f16d",
+            "cycles": 32034461,
+            "pending": 883
+          },
+          "carrier_x": 33
+        },
+        {
+          "target_x": 18.5,
+          "target_y": -160,
+          "frame": 876,
+          "carrier_y": -160,
+          "x": 19,
+          "y": -160,
+          "audio": {
+            "samples": 389152,
+            "playing": 1,
+            "nonzero": 388013,
+            "queued": 383603,
+            "interrupts": 939,
+            "pcm_hash": "d5a2f32599f27bc1",
+            "cycles": 32429405,
+            "pending": 749
+          },
+          "carrier_x": 19
+        },
+        {
+          "target_x": 1.5,
+          "target_y": -160,
+          "frame": 882,
+          "carrier_y": -160,
+          "x": 2,
+          "y": -160,
+          "audio": {
+            "samples": 393946,
+            "playing": 1,
+            "nonzero": 392807,
+            "queued": 388330,
+            "interrupts": 951,
+            "pcm_hash": "2b9170cd4e009595",
+            "cycles": 32828851,
+            "pending": 816
+          },
+          "carrier_x": 2
+        }
+      ],
+      "touch_sha256": "173277408ffd358a42a51a4eedd3efaa8822ae468303664ac14f8bfb87684ce5",
+      "window": {
+        "ffi_os": "Linux",
+        "ffi_arch": "arm64",
+        "platform": "Android",
+        "height": 960,
+        "portrait": true,
+        "width": 540,
+        "renderer": "OpenGL ES 3.0 (4.1 Metal - 89.4) / Android Emulator OpenGL ES Translator (Apple M4 Max) / GL error=0",
+        "jit_enabled": true
+      },
+      "result_sha256": "020a84a3df4fbf61cc316c77197323ca5d5169519cd776bc3754bfa7767dc1cb",
+      "path": "/private/tmp/six-dec14-gc-2-portrait-original"
+    },
+    {
+      "game": 4,
+      "portrait": false,
+      "apk_sha256": "b295a117cb666aeb706089f6880f6f03e5c4d49c34626e75198ecc00a0113ac6",
+      "serial": "emulator-5562",
+      "gestures": [
+        {
+          "start": [
+            410,
+            360
+          ],
+          "end": [
+            614,
+            360
+          ],
+          "duration_ms": 900,
+          "before": {
+            "x": 0,
+            "y": -136,
+            "carrier_x": 0,
+            "carrier_y": -136,
+            "frame": 732,
+            "audio": {
+              "samples": 714427,
+              "pcm_hash": "70757444b56cf161",
+              "interrupts": 1611,
+              "playing": 1,
+              "cycles": 59535645,
+              "pending": 0,
+              "queued": 431227,
+              "nonzero": 713039
+            }
+          },
+          "after": {
+            "x": 100.3125,
+            "y": -136,
+            "carrier_x": 100.3125,
+            "carrier_y": -136,
+            "frame": 750,
+            "audio": {
+              "samples": 860839,
+              "pcm_hash": "7c29c584c3dcb959",
+              "interrupts": 1941,
+              "playing": 1,
+              "cycles": 71736644,
+              "pending": 0,
+              "queued": 476839,
+              "nonzero": 859377
+            }
+          },
+          "active_samples": [
+            {
+              "x": 100.3125,
+              "y": -136,
+              "audio": {
+                "samples": 817111,
+                "pcm_hash": "219afb1c8e07152f",
+                "interrupts": 1842,
+                "playing": 1,
+                "cycles": 68092594,
+                "pending": 0,
+                "queued": 461911,
+                "nonzero": 815672
+              },
+              "carrier_x": 100.3125,
+              "carrier_y": -136,
+              "frame": 744,
+              "target_y": -136,
+              "target_x": 100.3125
+            }
+          ]
+        },
+        {
+          "start": [
+            614,
+            360
+          ],
+          "end": [
+            410,
+            360
+          ],
+          "duration_ms": 900,
+          "before": {
+            "x": 100.3125,
+            "y": -136,
+            "carrier_x": 100.3125,
+            "carrier_y": -136,
+            "frame": 750,
+            "audio": {
+              "samples": 860839,
+              "pcm_hash": "7c29c584c3dcb959",
+              "interrupts": 1941,
+              "playing": 1,
+              "cycles": 71736644,
+              "pending": 0,
+              "queued": 476839,
+              "nonzero": 859377
+            }
+          },
+          "after": {
+            "x": -23.125,
+            "y": -136,
+            "carrier_x": -23.125,
+            "carrier_y": -136,
+            "frame": 774,
+            "audio": {
+              "samples": 936694,
+              "pcm_hash": "0b9994d30a92e08f",
+              "interrupts": 2113,
+              "playing": 1,
+              "cycles": 78057837,
+              "pending": 0,
+              "queued": 523894,
+              "nonzero": 935203
+            }
+          },
+          "active_samples": [
+            {
+              "x": 11.5625,
+              "y": -136,
+              "audio": {
+                "samples": 906650,
+                "pcm_hash": "887abc50c3d0f68f",
+                "interrupts": 2044,
+                "playing": 0,
+                "cycles": 75554192,
+                "pending": 721,
+                "queued": 497929,
+                "nonzero": 905175
+              },
+              "carrier_x": 11.5625,
+              "carrier_y": -136,
+              "frame": 762,
+              "target_y": -136,
+              "target_x": 11.5625
+            }
+          ]
+        }
+      ],
+      "source_x_deltas": [
+        100.3125,
+        -123.4375
+      ],
+      "sample_count": 217,
+      "active_samples": [
+        {
+          "x": 100.3125,
+          "y": -136,
+          "audio": {
+            "samples": 817111,
+            "pcm_hash": "219afb1c8e07152f",
+            "interrupts": 1842,
+            "playing": 1,
+            "cycles": 68092594,
+            "pending": 0,
+            "queued": 461911,
+            "nonzero": 815672
+          },
+          "carrier_x": 100.3125,
+          "carrier_y": -136,
+          "frame": 744,
+          "target_y": -136,
+          "target_x": 100.3125
+        },
+        {
+          "x": 11.5625,
+          "y": -136,
+          "audio": {
+            "samples": 906650,
+            "pcm_hash": "887abc50c3d0f68f",
+            "interrupts": 2044,
+            "playing": 0,
+            "cycles": 75554192,
+            "pending": 721,
+            "queued": 497929,
+            "nonzero": 905175
+          },
+          "carrier_x": 11.5625,
+          "carrier_y": -136,
+          "frame": 762,
+          "target_y": -136,
+          "target_x": 11.5625
+        }
+      ],
+      "touch_sha256": "cb93cd0697655566a0722fabcf72ba0f8c9da5b461c1131792f7e1cb04e878e4",
+      "window": {
+        "jit_enabled": true,
+        "ffi_os": "Linux",
+        "ffi_arch": "arm64",
+        "platform": "Android",
+        "height": 540,
+        "width": 960,
+        "portrait": false,
+        "renderer": "OpenGL ES 3.0 (4.1 Metal - 89.4) / Android Emulator OpenGL ES Translator (Apple M4 Max) / GL error=0"
+      },
+      "result_sha256": "580bd6c72764d5ad1364544b065cca2847ade159ce068c0e36d025032da5a5a1",
+      "path": "/private/tmp/six-dec14-gc-4-landscape-original"
+    },
+    {
+      "game": 4,
+      "portrait": true,
+      "apk_sha256": "b295a117cb666aeb706089f6880f6f03e5c4d49c34626e75198ecc00a0113ac6",
+      "serial": "emulator-5558",
+      "gestures": [
+        {
+          "start": [
+            166,
+            640
+          ],
+          "end": [
+            338,
+            640
+          ],
+          "duration_ms": 900,
+          "before": {
+            "audio": {
+              "pending": 778,
+              "samples": 253910,
+              "playing": 1,
+              "interrupts": 569,
+              "nonzero": 252831,
+              "queued": 253132,
+              "cycles": 21159191,
+              "pcm_hash": "777efda3b1b4f69d"
+            },
+            "carrier_x": 0,
+            "frame": 720,
+            "x": 0,
+            "y": -136,
+            "carrier_y": -136
+          },
+          "after": {
+            "audio": {
+              "pending": 762,
+              "samples": 316312,
+              "playing": 1,
+              "interrupts": 711,
+              "nonzero": 315191,
+              "queued": 315550,
+              "cycles": 26359398,
+              "pcm_hash": "f3d11414361ec277"
+            },
+            "carrier_x": 147.125,
+            "frame": 798,
+            "x": 147.125,
+            "y": -136,
+            "carrier_y": -136
+          },
+          "active_samples": [
+            {
+              "audio": {
+                "pending": 787,
+                "samples": 263493,
+                "playing": 1,
+                "interrupts": 591,
+                "nonzero": 262406,
+                "queued": 262706,
+                "cycles": 21957797,
+                "pcm_hash": "4ba356e8e2648501"
+              },
+              "carrier_x": 11.1875,
+              "frame": 732,
+              "x": 11.1875,
+              "y": -136,
+              "carrier_y": -136,
+              "target_x": 11.1875,
+              "target_y": -136
+            },
+            {
+              "audio": {
+                "pending": 788,
+                "samples": 268319,
+                "playing": 1,
+                "interrupts": 602,
+                "nonzero": 267229,
+                "queued": 267531,
+                "cycles": 22359998,
+                "pcm_hash": "68d79b313b58c185"
+              },
+              "carrier_x": 28,
+              "frame": 738,
+              "x": 28,
+              "y": -136,
+              "carrier_y": -136,
+              "target_x": 28,
+              "target_y": -136
+            },
+            {
+              "audio": {
+                "pending": 750,
+                "samples": 273104,
+                "playing": 1,
+                "interrupts": 613,
+                "nonzero": 272009,
+                "queued": 272354,
+                "cycles": 22758697,
+                "pcm_hash": "97ba610da92059a3"
+              },
+              "carrier_x": 45.1875,
+              "frame": 744,
+              "x": 45.1875,
+              "y": -136,
+              "carrier_y": -136,
+              "target_x": 45.1875,
+              "target_y": -136
+            },
+            {
+              "audio": {
+                "pending": 804,
+                "samples": 277918,
+                "playing": 1,
+                "interrupts": 624,
+                "nonzero": 276821,
+                "queued": 277114,
+                "cycles": 23159875,
+                "pcm_hash": "9034881859fe477f"
+              },
+              "carrier_x": 62.1875,
+              "frame": 750,
+              "x": 62.1875,
+              "y": -136,
+              "carrier_y": -136,
+              "target_x": 62.1875,
+              "target_y": -136
+            },
+            {
+              "audio": {
+                "pending": 782,
+                "samples": 282686,
+                "playing": 1,
+                "interrupts": 634,
+                "nonzero": 281585,
+                "queued": 281904,
+                "cycles": 23557244,
+                "pcm_hash": "8c832135e5efc33f"
+              },
+              "carrier_x": 79.1875,
+              "frame": 756,
+              "x": 79.1875,
+              "y": -136,
+              "carrier_y": -136,
+              "target_x": 79.1875,
+              "target_y": -136
+            },
+            {
+              "audio": {
+                "pending": 841,
+                "samples": 287535,
+                "playing": 1,
+                "interrupts": 645,
+                "nonzero": 286432,
+                "queued": 286694,
+                "cycles": 23961274,
+                "pcm_hash": "e4a33e3d132b14c7"
+              },
+              "carrier_x": 96.125,
+              "frame": 762,
+              "x": 96.125,
+              "y": -136,
+              "carrier_y": -136,
+              "target_x": 96.125,
+              "target_y": -136
+            },
+            {
+              "audio": {
+                "pending": 790,
+                "samples": 292311,
+                "playing": 1,
+                "interrupts": 657,
+                "nonzero": 291204,
+                "queued": 291521,
+                "cycles": 24359323,
+                "pcm_hash": "e38551d3f9440929"
+              },
+              "carrier_x": 113.125,
+              "frame": 768,
+              "x": 113.125,
+              "y": -136,
+              "carrier_y": -136,
+              "target_x": 113.125,
+              "target_y": -136
+            },
+            {
+              "audio": {
+                "pending": 824,
+                "samples": 297140,
+                "playing": 1,
+                "interrupts": 667,
+                "nonzero": 296029,
+                "queued": 296316,
+                "cycles": 24761726,
+                "pcm_hash": "0b4bb4b3042b224d"
+              },
+              "carrier_x": 130.125,
+              "frame": 774,
+              "x": 130.125,
+              "y": -136,
+              "carrier_y": -136,
+              "target_x": 130.125,
+              "target_y": -136
+            },
+            {
+              "audio": {
+                "pending": 847,
+                "samples": 301932,
+                "playing": 1,
+                "interrupts": 678,
+                "nonzero": 300818,
+                "queued": 301085,
+                "cycles": 25161058,
+                "pcm_hash": "f48bf7bad4d67db9"
+              },
+              "carrier_x": 147.125,
+              "frame": 780,
+              "x": 147.125,
+              "y": -136,
+              "carrier_y": -136,
+              "target_x": 147.125,
+              "target_y": -136
+            }
+          ]
+        },
+        {
+          "start": [
+            338,
+            640
+          ],
+          "end": [
+            166,
+            640
+          ],
+          "duration_ms": 900,
+          "before": {
+            "audio": {
+              "pending": 762,
+              "samples": 316312,
+              "playing": 1,
+              "interrupts": 711,
+              "nonzero": 315191,
+              "queued": 315550,
+              "cycles": 26359398,
+              "pcm_hash": "f3d11414361ec277"
+            },
+            "carrier_x": 147.125,
+            "frame": 798,
+            "x": 147.125,
+            "y": -136,
+            "carrier_y": -136
+          },
+          "after": {
+            "audio": {
+              "pending": 828,
+              "samples": 378700,
+              "playing": 1,
+              "interrupts": 852,
+              "nonzero": 377537,
+              "queued": 377872,
+              "cycles": 31558342,
+              "pcm_hash": "ee8a326479f51c51"
+            },
+            "carrier_x": -3.375,
+            "frame": 876,
+            "x": -3.375,
+            "y": -136,
+            "carrier_y": -136
+          },
+          "active_samples": [
+            {
+              "audio": {
+                "pending": 799,
+                "samples": 321129,
+                "playing": 1,
+                "interrupts": 721,
+                "nonzero": 320003,
+                "queued": 320330,
+                "cycles": 26760773,
+                "pcm_hash": "21293dc83a170d6b"
+              },
+              "carrier_x": 147.125,
+              "frame": 804,
+              "x": 147.125,
+              "y": -136,
+              "carrier_y": -136,
+              "target_x": 147.125,
+              "target_y": -136
+            },
+            {
+              "audio": {
+                "pending": 859,
+                "samples": 325948,
+                "playing": 1,
+                "interrupts": 732,
+                "nonzero": 324822,
+                "queued": 325089,
+                "cycles": 27162403,
+                "pcm_hash": "dd4042cdf27b6eab"
+              },
+              "carrier_x": 132.5,
+              "frame": 810,
+              "x": 132.5,
+              "y": -136,
+              "carrier_y": -136,
+              "target_x": 132.5,
+              "target_y": -136
+            },
+            {
+              "audio": {
+                "pending": 797,
+                "samples": 330692,
+                "playing": 1,
+                "interrupts": 743,
+                "nonzero": 329565,
+                "queued": 329895,
+                "cycles": 27557674,
+                "pcm_hash": "010041217dfefb09"
+              },
+              "carrier_x": 115.5,
+              "frame": 816,
+              "x": 115.5,
+              "y": -136,
+              "carrier_y": -136,
+              "target_x": 115.5,
+              "target_y": -136
+            },
+            {
+              "audio": {
+                "pending": 824,
+                "samples": 335505,
+                "playing": 1,
+                "interrupts": 754,
+                "nonzero": 334377,
+                "queued": 334681,
+                "cycles": 27958830,
+                "pcm_hash": "8a88109d6727b3f1"
+              },
+              "carrier_x": 98.5625,
+              "frame": 822,
+              "x": 98.5625,
+              "y": -136,
+              "carrier_y": -136,
+              "target_x": 98.5625,
+              "target_y": -136
+            },
+            {
+              "audio": {
+                "pending": 733,
+                "samples": 340296,
+                "playing": 1,
+                "interrupts": 765,
+                "nonzero": 339164,
+                "queued": 339563,
+                "cycles": 28358047,
+                "pcm_hash": "e7c22047359ad8ef"
+              },
+              "carrier_x": 81.75,
+              "frame": 828,
+              "x": 81.75,
+              "y": -136,
+              "carrier_y": -136,
+              "target_x": 81.75,
+              "target_y": -136
+            },
+            {
+              "audio": {
+                "pending": 808,
+                "samples": 345118,
+                "playing": 1,
+                "interrupts": 776,
+                "nonzero": 343984,
+                "queued": 344310,
+                "cycles": 28759882,
+                "pcm_hash": "8a2d739a9fc5903f"
+              },
+              "carrier_x": 64.75,
+              "frame": 834,
+              "x": 64.75,
+              "y": -136,
+              "carrier_y": -136,
+              "target_x": 64.75,
+              "target_y": -136
+            },
+            {
+              "audio": {
+                "pending": 856,
+                "samples": 349942,
+                "playing": 1,
+                "interrupts": 786,
+                "nonzero": 348800,
+                "queued": 349086,
+                "cycles": 29161858,
+                "pcm_hash": "f95c5b93eb86e21d"
+              },
+              "carrier_x": 47.5625,
+              "frame": 840,
+              "x": 47.5625,
+              "y": -136,
+              "carrier_y": -136,
+              "target_x": 47.5625,
+              "target_y": -136
+            },
+            {
+              "audio": {
+                "pending": 758,
+                "samples": 354715,
+                "playing": 1,
+                "interrupts": 797,
+                "nonzero": 353566,
+                "queued": 353957,
+                "cycles": 29559639,
+                "pcm_hash": "55c9c70f0620ea6f"
+              },
+              "carrier_x": 30.5625,
+              "frame": 846,
+              "x": 30.5625,
+              "y": -136,
+              "carrier_y": -136,
+              "target_x": 30.5625,
+              "target_y": -136
+            },
+            {
+              "audio": {
+                "pending": 734,
+                "samples": 359486,
+                "playing": 1,
+                "interrupts": 809,
+                "nonzero": 358333,
+                "queued": 358752,
+                "cycles": 29957213,
+                "pcm_hash": "9425611afff0caeb"
+              },
+              "carrier_x": 13.625,
+              "frame": 852,
+              "x": 13.625,
+              "y": -136,
+              "carrier_y": -136,
+              "target_x": 13.625,
+              "target_y": -136
+            },
+            {
+              "audio": {
+                "pending": 777,
+                "samples": 364282,
+                "playing": 1,
+                "interrupts": 818,
+                "nonzero": 363126,
+                "queued": 363505,
+                "cycles": 30356859,
+                "pcm_hash": "8ee9325072ed6159"
+              },
+              "carrier_x": -3.375,
+              "frame": 858,
+              "x": -3.375,
+              "y": -136,
+              "carrier_y": -136,
+              "target_x": -3.375,
+              "target_y": -136
+            }
+          ]
+        }
+      ],
+      "source_x_deltas": [
+        147.125,
+        -150.5
+      ],
+      "sample_count": 226,
+      "active_samples": [
+        {
+          "audio": {
+            "pending": 787,
+            "samples": 263493,
+            "playing": 1,
+            "interrupts": 591,
+            "nonzero": 262406,
+            "queued": 262706,
+            "cycles": 21957797,
+            "pcm_hash": "4ba356e8e2648501"
+          },
+          "carrier_x": 11.1875,
+          "frame": 732,
+          "x": 11.1875,
+          "y": -136,
+          "carrier_y": -136,
+          "target_x": 11.1875,
+          "target_y": -136
+        },
+        {
+          "audio": {
+            "pending": 788,
+            "samples": 268319,
+            "playing": 1,
+            "interrupts": 602,
+            "nonzero": 267229,
+            "queued": 267531,
+            "cycles": 22359998,
+            "pcm_hash": "68d79b313b58c185"
+          },
+          "carrier_x": 28,
+          "frame": 738,
+          "x": 28,
+          "y": -136,
+          "carrier_y": -136,
+          "target_x": 28,
+          "target_y": -136
+        },
+        {
+          "audio": {
+            "pending": 750,
+            "samples": 273104,
+            "playing": 1,
+            "interrupts": 613,
+            "nonzero": 272009,
+            "queued": 272354,
+            "cycles": 22758697,
+            "pcm_hash": "97ba610da92059a3"
+          },
+          "carrier_x": 45.1875,
+          "frame": 744,
+          "x": 45.1875,
+          "y": -136,
+          "carrier_y": -136,
+          "target_x": 45.1875,
+          "target_y": -136
+        },
+        {
+          "audio": {
+            "pending": 804,
+            "samples": 277918,
+            "playing": 1,
+            "interrupts": 624,
+            "nonzero": 276821,
+            "queued": 277114,
+            "cycles": 23159875,
+            "pcm_hash": "9034881859fe477f"
+          },
+          "carrier_x": 62.1875,
+          "frame": 750,
+          "x": 62.1875,
+          "y": -136,
+          "carrier_y": -136,
+          "target_x": 62.1875,
+          "target_y": -136
+        },
+        {
+          "audio": {
+            "pending": 782,
+            "samples": 282686,
+            "playing": 1,
+            "interrupts": 634,
+            "nonzero": 281585,
+            "queued": 281904,
+            "cycles": 23557244,
+            "pcm_hash": "8c832135e5efc33f"
+          },
+          "carrier_x": 79.1875,
+          "frame": 756,
+          "x": 79.1875,
+          "y": -136,
+          "carrier_y": -136,
+          "target_x": 79.1875,
+          "target_y": -136
+        },
+        {
+          "audio": {
+            "pending": 841,
+            "samples": 287535,
+            "playing": 1,
+            "interrupts": 645,
+            "nonzero": 286432,
+            "queued": 286694,
+            "cycles": 23961274,
+            "pcm_hash": "e4a33e3d132b14c7"
+          },
+          "carrier_x": 96.125,
+          "frame": 762,
+          "x": 96.125,
+          "y": -136,
+          "carrier_y": -136,
+          "target_x": 96.125,
+          "target_y": -136
+        },
+        {
+          "audio": {
+            "pending": 790,
+            "samples": 292311,
+            "playing": 1,
+            "interrupts": 657,
+            "nonzero": 291204,
+            "queued": 291521,
+            "cycles": 24359323,
+            "pcm_hash": "e38551d3f9440929"
+          },
+          "carrier_x": 113.125,
+          "frame": 768,
+          "x": 113.125,
+          "y": -136,
+          "carrier_y": -136,
+          "target_x": 113.125,
+          "target_y": -136
+        },
+        {
+          "audio": {
+            "pending": 824,
+            "samples": 297140,
+            "playing": 1,
+            "interrupts": 667,
+            "nonzero": 296029,
+            "queued": 296316,
+            "cycles": 24761726,
+            "pcm_hash": "0b4bb4b3042b224d"
+          },
+          "carrier_x": 130.125,
+          "frame": 774,
+          "x": 130.125,
+          "y": -136,
+          "carrier_y": -136,
+          "target_x": 130.125,
+          "target_y": -136
+        },
+        {
+          "audio": {
+            "pending": 847,
+            "samples": 301932,
+            "playing": 1,
+            "interrupts": 678,
+            "nonzero": 300818,
+            "queued": 301085,
+            "cycles": 25161058,
+            "pcm_hash": "f48bf7bad4d67db9"
+          },
+          "carrier_x": 147.125,
+          "frame": 780,
+          "x": 147.125,
+          "y": -136,
+          "carrier_y": -136,
+          "target_x": 147.125,
+          "target_y": -136
+        },
+        {
+          "audio": {
+            "pending": 799,
+            "samples": 321129,
+            "playing": 1,
+            "interrupts": 721,
+            "nonzero": 320003,
+            "queued": 320330,
+            "cycles": 26760773,
+            "pcm_hash": "21293dc83a170d6b"
+          },
+          "carrier_x": 147.125,
+          "frame": 804,
+          "x": 147.125,
+          "y": -136,
+          "carrier_y": -136,
+          "target_x": 147.125,
+          "target_y": -136
+        },
+        {
+          "audio": {
+            "pending": 859,
+            "samples": 325948,
+            "playing": 1,
+            "interrupts": 732,
+            "nonzero": 324822,
+            "queued": 325089,
+            "cycles": 27162403,
+            "pcm_hash": "dd4042cdf27b6eab"
+          },
+          "carrier_x": 132.5,
+          "frame": 810,
+          "x": 132.5,
+          "y": -136,
+          "carrier_y": -136,
+          "target_x": 132.5,
+          "target_y": -136
+        },
+        {
+          "audio": {
+            "pending": 797,
+            "samples": 330692,
+            "playing": 1,
+            "interrupts": 743,
+            "nonzero": 329565,
+            "queued": 329895,
+            "cycles": 27557674,
+            "pcm_hash": "010041217dfefb09"
+          },
+          "carrier_x": 115.5,
+          "frame": 816,
+          "x": 115.5,
+          "y": -136,
+          "carrier_y": -136,
+          "target_x": 115.5,
+          "target_y": -136
+        },
+        {
+          "audio": {
+            "pending": 824,
+            "samples": 335505,
+            "playing": 1,
+            "interrupts": 754,
+            "nonzero": 334377,
+            "queued": 334681,
+            "cycles": 27958830,
+            "pcm_hash": "8a88109d6727b3f1"
+          },
+          "carrier_x": 98.5625,
+          "frame": 822,
+          "x": 98.5625,
+          "y": -136,
+          "carrier_y": -136,
+          "target_x": 98.5625,
+          "target_y": -136
+        },
+        {
+          "audio": {
+            "pending": 733,
+            "samples": 340296,
+            "playing": 1,
+            "interrupts": 765,
+            "nonzero": 339164,
+            "queued": 339563,
+            "cycles": 28358047,
+            "pcm_hash": "e7c22047359ad8ef"
+          },
+          "carrier_x": 81.75,
+          "frame": 828,
+          "x": 81.75,
+          "y": -136,
+          "carrier_y": -136,
+          "target_x": 81.75,
+          "target_y": -136
+        },
+        {
+          "audio": {
+            "pending": 808,
+            "samples": 345118,
+            "playing": 1,
+            "interrupts": 776,
+            "nonzero": 343984,
+            "queued": 344310,
+            "cycles": 28759882,
+            "pcm_hash": "8a2d739a9fc5903f"
+          },
+          "carrier_x": 64.75,
+          "frame": 834,
+          "x": 64.75,
+          "y": -136,
+          "carrier_y": -136,
+          "target_x": 64.75,
+          "target_y": -136
+        },
+        {
+          "audio": {
+            "pending": 856,
+            "samples": 349942,
+            "playing": 1,
+            "interrupts": 786,
+            "nonzero": 348800,
+            "queued": 349086,
+            "cycles": 29161858,
+            "pcm_hash": "f95c5b93eb86e21d"
+          },
+          "carrier_x": 47.5625,
+          "frame": 840,
+          "x": 47.5625,
+          "y": -136,
+          "carrier_y": -136,
+          "target_x": 47.5625,
+          "target_y": -136
+        },
+        {
+          "audio": {
+            "pending": 758,
+            "samples": 354715,
+            "playing": 1,
+            "interrupts": 797,
+            "nonzero": 353566,
+            "queued": 353957,
+            "cycles": 29559639,
+            "pcm_hash": "55c9c70f0620ea6f"
+          },
+          "carrier_x": 30.5625,
+          "frame": 846,
+          "x": 30.5625,
+          "y": -136,
+          "carrier_y": -136,
+          "target_x": 30.5625,
+          "target_y": -136
+        },
+        {
+          "audio": {
+            "pending": 734,
+            "samples": 359486,
+            "playing": 1,
+            "interrupts": 809,
+            "nonzero": 358333,
+            "queued": 358752,
+            "cycles": 29957213,
+            "pcm_hash": "9425611afff0caeb"
+          },
+          "carrier_x": 13.625,
+          "frame": 852,
+          "x": 13.625,
+          "y": -136,
+          "carrier_y": -136,
+          "target_x": 13.625,
+          "target_y": -136
+        },
+        {
+          "audio": {
+            "pending": 777,
+            "samples": 364282,
+            "playing": 1,
+            "interrupts": 818,
+            "nonzero": 363126,
+            "queued": 363505,
+            "cycles": 30356859,
+            "pcm_hash": "8ee9325072ed6159"
+          },
+          "carrier_x": -3.375,
+          "frame": 858,
+          "x": -3.375,
+          "y": -136,
+          "carrier_y": -136,
+          "target_x": -3.375,
+          "target_y": -136
+        }
+      ],
+      "touch_sha256": "4128c6dac0e36b1d9d8e4ce2ffdacb2407e832650636c9277234eb792e5d8e7a",
+      "window": {
+        "renderer": "OpenGL ES 3.0 (4.1 Metal - 89.4) / Android Emulator OpenGL ES Translator (Apple M4 Max) / GL error=0",
+        "width": 540,
+        "ffi_os": "Linux",
+        "ffi_arch": "arm64",
+        "jit_enabled": true,
+        "height": 960,
+        "platform": "Android",
+        "portrait": true
+      },
+      "result_sha256": "7fd86dd04288530eb08c523d1b44a6984aca5587f03d0809cd32e61fa5445d7c",
+      "path": "/private/tmp/six-dec14-gc-4-portrait-original"
+    },
+    {
+      "game": 5,
+      "portrait": false,
+      "apk_sha256": "b295a117cb666aeb706089f6880f6f03e5c4d49c34626e75198ecc00a0113ac6",
+      "serial": "emulator-5560",
+      "gestures": [
+        {
+          "start": [
+            410,
+            360
+          ],
+          "end": [
+            614,
+            360
+          ],
+          "duration_ms": 900,
+          "before": {
+            "carrier_x": 0,
+            "carrier_y": -136,
+            "audio": {
+              "nonzero": 1129433,
+              "queued": 435620,
+              "playing": 1,
+              "pcm_hash": "55dbe390f2f83bfd",
+              "interrupts": 2743,
+              "samples": 1131620,
+              "cycles": 94301742,
+              "pending": 0
+            },
+            "frame": 714,
+            "x": 0,
+            "y": -136
+          },
+          "after": {
+            "carrier_x": 140.0625,
+            "carrier_y": -136,
+            "audio": {
+              "nonzero": 1204798,
+              "queued": 509422,
+              "playing": 1,
+              "pcm_hash": "473292335f9cf18f",
+              "interrupts": 2956,
+              "samples": 1219822,
+              "cycles": 101651847,
+              "pending": 0
+            },
+            "frame": 762,
+            "x": 140.0625,
+            "y": -136
+          },
+          "active_samples": [
+            {
+              "carrier_x": 28.75,
+              "carrier_y": -136,
+              "target_x": 28.75,
+              "target_y": -136,
+              "audio": {
+                "nonzero": 1155517,
+                "queued": 447329,
+                "playing": 1,
+                "pcm_hash": "b1cc15b051f23bc9",
+                "interrupts": 2806,
+                "samples": 1157729,
+                "cycles": 96477438,
+                "pending": 0
+              },
+              "frame": 726,
+              "x": 28.75,
+              "y": -136
+            },
+            {
+              "carrier_x": 61.6875,
+              "carrier_y": -136,
+              "target_x": 61.6875,
+              "target_y": -136,
+              "audio": {
+                "nonzero": 1162141,
+                "queued": 459161,
+                "playing": 1,
+                "pcm_hash": "1a27590ea4e6f8b5",
+                "interrupts": 2833,
+                "samples": 1169561,
+                "cycles": 97463473,
+                "pending": 0
+              },
+              "frame": 732,
+              "x": 61.6875,
+              "y": -136
+            },
+            {
+              "carrier_x": 100.375,
+              "carrier_y": -136,
+              "target_x": 100.375,
+              "target_y": -136,
+              "audio": {
+                "nonzero": 1164424,
+                "queued": 468097,
+                "playing": 1,
+                "pcm_hash": "c1e0e941ec884cd1",
+                "interrupts": 2859,
+                "samples": 1179423,
+                "cycles": 98285293,
+                "pending": 926
+              },
+              "frame": 738,
+              "x": 100.375,
+              "y": -136
+            },
+            {
+              "carrier_x": 132.75,
+              "carrier_y": -136,
+              "target_x": 140.0625,
+              "target_y": -136,
+              "audio": {
+                "nonzero": 1176700,
+                "queued": 481307,
+                "playing": 1,
+                "pcm_hash": "09b50328589fb46d",
+                "interrupts": 2887,
+                "samples": 1191707,
+                "cycles": 99308937,
+                "pending": 0
+              },
+              "frame": 744,
+              "x": 132.75,
+              "y": -136
+            }
+          ]
+        },
+        {
+          "start": [
+            614,
+            360
+          ],
+          "end": [
+            410,
+            360
+          ],
+          "duration_ms": 900,
+          "before": {
+            "carrier_x": 140.0625,
+            "carrier_y": -136,
+            "audio": {
+              "nonzero": 1204798,
+              "queued": 509422,
+              "playing": 1,
+              "pcm_hash": "473292335f9cf18f",
+              "interrupts": 2956,
+              "samples": 1219822,
+              "cycles": 101651847,
+              "pending": 0
+            },
+            "frame": 762,
+            "x": 140.0625,
+            "y": -136
+          },
+          "after": {
+            "carrier_x": -12.25,
+            "carrier_y": -136,
+            "audio": {
+              "nonzero": 1267486,
+              "queued": 572131,
+              "playing": 1,
+              "pcm_hash": "4ec727056aefe2d3",
+              "interrupts": 3108,
+              "samples": 1282531,
+              "cycles": 106877598,
+              "pending": 0
+            },
+            "frame": 810,
+            "x": -12.25,
+            "y": -136
+          },
+          "active_samples": [
+            {
+              "carrier_x": 121.6875,
+              "carrier_y": -136,
+              "target_x": 121.6875,
+              "target_y": -136,
+              "audio": {
+                "nonzero": 1218851,
+                "queued": 523008,
+                "playing": 1,
+                "pcm_hash": "cbc1e621d4b8672d",
+                "interrupts": 2990,
+                "samples": 1233878,
+                "cycles": 102823225,
+                "pending": 470
+              },
+              "frame": 774,
+              "x": 121.6875,
+              "y": -136
+            },
+            {
+              "carrier_x": 101.6875,
+              "carrier_y": -136,
+              "target_x": 101.6875,
+              "target_y": -136,
+              "audio": {
+                "nonzero": 1223699,
+                "queued": 527418,
+                "playing": 1,
+                "pcm_hash": "6aba88b4909aeb83",
+                "interrupts": 3002,
+                "samples": 1238727,
+                "cycles": 103227319,
+                "pending": 909
+              },
+              "frame": 780,
+              "x": 101.6875,
+              "y": -136
+            },
+            {
+              "carrier_x": 68.4375,
+              "carrier_y": -136,
+              "target_x": 68.4375,
+              "target_y": -136,
+              "audio": {
+                "nonzero": 1234182,
+                "queued": 538814,
+                "playing": 1,
+                "pcm_hash": "14db1905fdf4067d",
+                "interrupts": 3027,
+                "samples": 1249214,
+                "cycles": 104101199,
+                "pending": 0
+              },
+              "frame": 786,
+              "x": 68.4375,
+              "y": -136
+            },
+            {
+              "carrier_x": 40,
+              "carrier_y": -136,
+              "target_x": 40,
+              "target_y": -136,
+              "audio": {
+                "nonzero": 1240998,
+                "queued": 545631,
+                "playing": 1,
+                "pcm_hash": "b78d26f465effba7",
+                "interrupts": 3043,
+                "samples": 1256031,
+                "cycles": 104669323,
+                "pending": 0
+              },
+              "frame": 792,
+              "x": 40,
+              "y": -136
+            },
+            {
+              "carrier_x": 1,
+              "carrier_y": -136,
+              "target_x": 1,
+              "target_y": -136,
+              "audio": {
+                "nonzero": 1253492,
+                "queued": 557197,
+                "playing": 1,
+                "pcm_hash": "10ab6629d6cdbba5",
+                "interrupts": 3074,
+                "samples": 1268531,
+                "cycles": 105710934,
+                "pending": 934
+              },
+              "frame": 798,
+              "x": 1,
+              "y": -136
+            }
+          ]
+        }
+      ],
+      "source_x_deltas": [
+        140.0625,
+        -152.3125
+      ],
+      "sample_count": 312,
+      "active_samples": [
+        {
+          "carrier_x": 28.75,
+          "carrier_y": -136,
+          "target_x": 28.75,
+          "target_y": -136,
+          "audio": {
+            "nonzero": 1155517,
+            "queued": 447329,
+            "playing": 1,
+            "pcm_hash": "b1cc15b051f23bc9",
+            "interrupts": 2806,
+            "samples": 1157729,
+            "cycles": 96477438,
+            "pending": 0
+          },
+          "frame": 726,
+          "x": 28.75,
+          "y": -136
+        },
+        {
+          "carrier_x": 61.6875,
+          "carrier_y": -136,
+          "target_x": 61.6875,
+          "target_y": -136,
+          "audio": {
+            "nonzero": 1162141,
+            "queued": 459161,
+            "playing": 1,
+            "pcm_hash": "1a27590ea4e6f8b5",
+            "interrupts": 2833,
+            "samples": 1169561,
+            "cycles": 97463473,
+            "pending": 0
+          },
+          "frame": 732,
+          "x": 61.6875,
+          "y": -136
+        },
+        {
+          "carrier_x": 100.375,
+          "carrier_y": -136,
+          "target_x": 100.375,
+          "target_y": -136,
+          "audio": {
+            "nonzero": 1164424,
+            "queued": 468097,
+            "playing": 1,
+            "pcm_hash": "c1e0e941ec884cd1",
+            "interrupts": 2859,
+            "samples": 1179423,
+            "cycles": 98285293,
+            "pending": 926
+          },
+          "frame": 738,
+          "x": 100.375,
+          "y": -136
+        },
+        {
+          "carrier_x": 132.75,
+          "carrier_y": -136,
+          "target_x": 140.0625,
+          "target_y": -136,
+          "audio": {
+            "nonzero": 1176700,
+            "queued": 481307,
+            "playing": 1,
+            "pcm_hash": "09b50328589fb46d",
+            "interrupts": 2887,
+            "samples": 1191707,
+            "cycles": 99308937,
+            "pending": 0
+          },
+          "frame": 744,
+          "x": 132.75,
+          "y": -136
+        },
+        {
+          "carrier_x": 121.6875,
+          "carrier_y": -136,
+          "target_x": 121.6875,
+          "target_y": -136,
+          "audio": {
+            "nonzero": 1218851,
+            "queued": 523008,
+            "playing": 1,
+            "pcm_hash": "cbc1e621d4b8672d",
+            "interrupts": 2990,
+            "samples": 1233878,
+            "cycles": 102823225,
+            "pending": 470
+          },
+          "frame": 774,
+          "x": 121.6875,
+          "y": -136
+        },
+        {
+          "carrier_x": 101.6875,
+          "carrier_y": -136,
+          "target_x": 101.6875,
+          "target_y": -136,
+          "audio": {
+            "nonzero": 1223699,
+            "queued": 527418,
+            "playing": 1,
+            "pcm_hash": "6aba88b4909aeb83",
+            "interrupts": 3002,
+            "samples": 1238727,
+            "cycles": 103227319,
+            "pending": 909
+          },
+          "frame": 780,
+          "x": 101.6875,
+          "y": -136
+        },
+        {
+          "carrier_x": 68.4375,
+          "carrier_y": -136,
+          "target_x": 68.4375,
+          "target_y": -136,
+          "audio": {
+            "nonzero": 1234182,
+            "queued": 538814,
+            "playing": 1,
+            "pcm_hash": "14db1905fdf4067d",
+            "interrupts": 3027,
+            "samples": 1249214,
+            "cycles": 104101199,
+            "pending": 0
+          },
+          "frame": 786,
+          "x": 68.4375,
+          "y": -136
+        },
+        {
+          "carrier_x": 40,
+          "carrier_y": -136,
+          "target_x": 40,
+          "target_y": -136,
+          "audio": {
+            "nonzero": 1240998,
+            "queued": 545631,
+            "playing": 1,
+            "pcm_hash": "b78d26f465effba7",
+            "interrupts": 3043,
+            "samples": 1256031,
+            "cycles": 104669323,
+            "pending": 0
+          },
+          "frame": 792,
+          "x": 40,
+          "y": -136
+        },
+        {
+          "carrier_x": 1,
+          "carrier_y": -136,
+          "target_x": 1,
+          "target_y": -136,
+          "audio": {
+            "nonzero": 1253492,
+            "queued": 557197,
+            "playing": 1,
+            "pcm_hash": "10ab6629d6cdbba5",
+            "interrupts": 3074,
+            "samples": 1268531,
+            "cycles": 105710934,
+            "pending": 934
+          },
+          "frame": 798,
+          "x": 1,
+          "y": -136
+        }
+      ],
+      "touch_sha256": "7cd49f4e72d63e34fd0344b0b2a710d40864f98ba984ab897de9c46fadf3f0d8",
+      "window": {
+        "jit_enabled": true,
+        "portrait": false,
+        "width": 960,
+        "height": 540,
+        "renderer": "OpenGL ES 3.0 (4.1 Metal - 89.4) / Android Emulator OpenGL ES Translator (Apple M4 Max) / GL error=0",
+        "platform": "Android",
+        "ffi_os": "Linux",
+        "ffi_arch": "arm64"
+      },
+      "result_sha256": "92270caf2dd135c136db9ef70586470ce061297aac588bb973f1cfd87652f624",
+      "path": "/private/tmp/six-dec14-gc-5-landscape-original"
+    },
+    {
+      "game": 5,
+      "portrait": true,
+      "apk_sha256": "b295a117cb666aeb706089f6880f6f03e5c4d49c34626e75198ecc00a0113ac6",
+      "serial": "emulator-5564",
+      "gestures": [
+        {
+          "start": [
+            166,
+            640
+          ],
+          "end": [
+            338,
+            640
+          ],
+          "duration_ms": 900,
+          "before": {
+            "audio": {
+              "nonzero": 1195301,
+              "queued": 489604,
+              "pcm_hash": "4bf5ac211fc56b5d",
+              "pending": 715,
+              "playing": 1,
+              "interrupts": 2933,
+              "cycles": 100859961,
+              "samples": 1210319
+            },
+            "x": 0,
+            "carrier_x": 0,
+            "carrier_y": -136,
+            "frame": 858,
+            "y": -136
+          },
+          "after": {
+            "audio": {
+              "nonzero": 1260080,
+              "queued": 521520,
+              "pcm_hash": "83f49a9faa7a9387",
+              "pending": 0,
+              "playing": 1,
+              "interrupts": 3091,
+              "cycles": 106260055,
+              "samples": 1275120
+            },
+            "x": 134.0625,
+            "carrier_x": 134.0625,
+            "carrier_y": -136,
+            "target_x": 134.0625,
+            "target_y": -136,
+            "frame": 876,
+            "y": -136
+          },
+          "active_samples": [
+            {
+              "audio": {
+                "nonzero": 1260080,
+                "queued": 521520,
+                "pcm_hash": "83f49a9faa7a9387",
+                "pending": 0,
+                "playing": 1,
+                "interrupts": 3091,
+                "cycles": 106260055,
+                "samples": 1275120
+              },
+              "x": 134.0625,
+              "carrier_x": 134.0625,
+              "carrier_y": -136,
+              "target_x": 134.0625,
+              "target_y": -136,
+              "frame": 876,
+              "y": -136
+            }
+          ]
+        },
+        {
+          "start": [
+            338,
+            640
+          ],
+          "end": [
+            166,
+            640
+          ],
+          "duration_ms": 900,
+          "before": {
+            "audio": {
+              "nonzero": 1290648,
+              "queued": 537706,
+              "pcm_hash": "a0924dcd25f004d9",
+              "pending": 0,
+              "playing": 1,
+              "interrupts": 3164,
+              "cycles": 108808902,
+              "samples": 1305706
+            },
+            "x": 138.25,
+            "carrier_x": 138.25,
+            "carrier_y": -136,
+            "frame": 882,
+            "y": -136
+          },
+          "after": {
+            "audio": {
+              "nonzero": 1358803,
+              "queued": 586287,
+              "pcm_hash": "42c3c6cab1aef22d",
+              "pending": 411,
+              "playing": 1,
+              "interrupts": 3330,
+              "cycles": 114491545,
+              "samples": 1373898
+            },
+            "x": -8.1875,
+            "carrier_x": -8.1875,
+            "carrier_y": -136,
+            "frame": 912,
+            "y": -136
+          },
+          "active_samples": [
+            {
+              "audio": {
+                "nonzero": 1309548,
+                "queued": 547019,
+                "pcm_hash": "d6a56100472e5161",
+                "pending": 0,
+                "playing": 1,
+                "interrupts": 3211,
+                "cycles": 110384998,
+                "samples": 1324619
+              },
+              "x": 115.8125,
+              "carrier_x": 115.8125,
+              "carrier_y": -136,
+              "target_x": 115.8125,
+              "target_y": -136,
+              "frame": 888,
+              "y": -136
+            },
+            {
+              "audio": {
+                "nonzero": 1318404,
+                "queued": 555879,
+                "pcm_hash": "af4d0246232dbd55",
+                "pending": 0,
+                "playing": 1,
+                "interrupts": 3232,
+                "cycles": 111123256,
+                "samples": 1333479
+              },
+              "x": 81,
+              "carrier_x": 81,
+              "carrier_y": -136,
+              "target_x": 81,
+              "target_y": -136,
+              "frame": 894,
+              "y": -136
+            },
+            {
+              "audio": {
+                "nonzero": 1326913,
+                "queued": 563764,
+                "pcm_hash": "22d3e05d4eb2b7e7",
+                "pending": 629,
+                "playing": 1,
+                "interrupts": 3252,
+                "cycles": 111832826,
+                "samples": 1341993
+              },
+              "x": 48.1875,
+              "carrier_x": 48.1875,
+              "carrier_y": -136,
+              "target_x": 48.1875,
+              "target_y": -136,
+              "frame": 900,
+              "y": -136
+            }
+          ]
+        }
+      ],
+      "source_x_deltas": [
+        134.0625,
+        -146.4375
+      ],
+      "sample_count": 320,
+      "active_samples": [
+        {
+          "audio": {
+            "nonzero": 1260080,
+            "queued": 521520,
+            "pcm_hash": "83f49a9faa7a9387",
+            "pending": 0,
+            "playing": 1,
+            "interrupts": 3091,
+            "cycles": 106260055,
+            "samples": 1275120
+          },
+          "x": 134.0625,
+          "carrier_x": 134.0625,
+          "carrier_y": -136,
+          "target_x": 134.0625,
+          "target_y": -136,
+          "frame": 876,
+          "y": -136
+        },
+        {
+          "audio": {
+            "nonzero": 1309548,
+            "queued": 547019,
+            "pcm_hash": "d6a56100472e5161",
+            "pending": 0,
+            "playing": 1,
+            "interrupts": 3211,
+            "cycles": 110384998,
+            "samples": 1324619
+          },
+          "x": 115.8125,
+          "carrier_x": 115.8125,
+          "carrier_y": -136,
+          "target_x": 115.8125,
+          "target_y": -136,
+          "frame": 888,
+          "y": -136
+        },
+        {
+          "audio": {
+            "nonzero": 1318404,
+            "queued": 555879,
+            "pcm_hash": "af4d0246232dbd55",
+            "pending": 0,
+            "playing": 1,
+            "interrupts": 3232,
+            "cycles": 111123256,
+            "samples": 1333479
+          },
+          "x": 81,
+          "carrier_x": 81,
+          "carrier_y": -136,
+          "target_x": 81,
+          "target_y": -136,
+          "frame": 894,
+          "y": -136
+        },
+        {
+          "audio": {
+            "nonzero": 1326913,
+            "queued": 563764,
+            "pcm_hash": "22d3e05d4eb2b7e7",
+            "pending": 629,
+            "playing": 1,
+            "interrupts": 3252,
+            "cycles": 111832826,
+            "samples": 1341993
+          },
+          "x": 48.1875,
+          "carrier_x": 48.1875,
+          "carrier_y": -136,
+          "target_x": 48.1875,
+          "target_y": -136,
+          "frame": 900,
+          "y": -136
+        }
+      ],
+      "touch_sha256": "781dec26f95f7a8bbb29fd5cb1929c904f8fbb2fbf7630f61f0f1f179b218e6a",
+      "window": {
+        "platform": "Android",
+        "ffi_arch": "arm64",
+        "jit_enabled": true,
+        "portrait": true,
+        "height": 960,
+        "width": 540,
+        "renderer": "OpenGL ES 3.0 (4.1 Metal - 89.4) / Android Emulator OpenGL ES Translator (Apple M4 Max) / GL error=0",
+        "ffi_os": "Linux"
+      },
+      "result_sha256": "a80576d1f69cb8ae57c91fbe46716ccc58fe28e6312d56e6d66e2c8947f47bc4",
+      "path": "/private/tmp/six-dec14-gc-5-portrait-original"
+    }
+  ]
+}

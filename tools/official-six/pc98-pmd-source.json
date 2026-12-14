@@ -42,8 +42,8 @@
     "android/native/pmd_musical_fm.cpp": {
       "upstream": "pmd_musical_fm.cpp",
       "source_sha256": "c538b4b03036d87416573f557e6fb54b1133136a6496176ebd54231680ce1392",
-      "sha256": "0882be359b8503d7ce6fba3eb9f806d0cb61384da52a315dee3528a19f34dca3",
-      "adaptation": "原PMD.COM cbbe9bd6…：PSP:17B9/17F0按低四位查2D78/2D90表，保留索引12..15的邻接原字；TH05 ST04.M 0E触发原先12项array::at越界。"
+      "sha256": "c4147533fbf368a7337d142a14d6e2429bb2c409d9bd3bdf856726415cc56377",
+      "adaptation": "原PMD.COM cbbe9bd6…：PSP:17B9/17F0按低四位查2D78/2D90表，保留索引12..15的邻接原字；TH05 ST04.M 0E触发原先12项array::at越界。 显式包含<string>以适配Android NDK libc++的std::to_string声明。"
     },
     "android/native/pmd_musical_fm.hpp": {
       "upstream": "pmd_musical_fm.hpp",
@@ -58,8 +58,8 @@
     "android/native/pmd_musical_ssg.cpp": {
       "upstream": "pmd_musical_ssg.cpp",
       "source_sha256": "00376c90e0f7c80e831563a5f02bca6875e2aa737224b3d019ccbc82c8dedc8e",
-      "sha256": "11550963ae2d82fadb3d7893575c8eae305d9456be1c103b1219e7821a71745a",
-      "adaptation": "原PMD.COM cbbe9bd6…：PSP:17B9/17F0按低四位查2D78/2D90表，保留索引12..15的邻接原字；TH05 ST04.M 0E触发原先12项array::at越界。"
+      "sha256": "00b62050c7a0116f5e7dedfb2e2319eab97ed715a6c0d12450ef66af10d9c515",
+      "adaptation": "原PMD.COM cbbe9bd6…：PSP:17B9/17F0按低四位查2D78/2D90表，保留索引12..15的邻接原字；TH05 ST04.M 0E触发原先12项array::at越界。 显式包含<string>以适配Android NDK libc++的std::to_string声明。"
     },
     "android/native/pmd_musical_ssg.hpp": {
       "upstream": "pmd_musical_ssg.hpp",

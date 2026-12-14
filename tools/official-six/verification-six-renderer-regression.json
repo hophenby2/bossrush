@@ -1,159 +1,266 @@
 {
   "passed": true,
-  "scope": "共用深度/模板与渲染命令修复后，正式构建macOS Metal的TH11 92001和TH12 104000超时流程及战场截图定向回归；不代表本轮重做全部Mac六作验收。",
-  "patch_sha256": "d4484a8083731476ea989888d23e6fa7439e4051abc62ecd199abb812c344585",
+  "scope": "共用渲染与退出修复后的正式macOS Metal构建：TH11 92001及TH12 104000各跑超时、击破并核对战场截图；共4流程，非本轮重做全部Mac六作验收。",
+  "patch_sha256": "235d904f016e438215fa7b447e335368abc8056fb06bbe1bbe3af7b7bebc487c",
   "quad_batch_sha256": "fd15d1068feb939b749a09fd30cb564e2c36b3eb0ef935a146736652c86e7975",
   "runs": [
     {
       "game": 11,
       "case_id": 92001,
-      "mode": "timeout",
-      "path": "/tmp/six-android-mac-clear24-th11",
-      "result_sha256": "23ebb697f87da7c3760207459425437a150918e0f1eefbf7082e7e3415e72a65",
-      "screenshot_sha256": "5c369a8f4527e484591c90d747d86d1942efb92b95489ace860da77297e780e9",
+      "modes": [
+        "timeout",
+        "defeat"
+      ],
+      "path": "/tmp/six-dec14-mac-render11-final",
+      "result_sha256": "d2f8bceed9201cf629972f5fb75768c18c27a1fb005614810a23dbfe795e0c63",
+      "captures": [
+        {
+          "name": "official-six-11-92001-defeat.png",
+          "sha256": "5ed5367a1eb5895e309f613c05d4cb658a8125c720186965e6351c8c849246a6",
+          "size": [
+            1280,
+            720
+          ],
+          "rgba_sha256": "0309a1317da239d57c8b2cbb14650d09e632c069e6e9fd40d8869bccaf7bc0db"
+        },
+        {
+          "name": "official-six-11-92001-timeout.png",
+          "sha256": "fb4174842ada44bd12292731ef6f229feeac02e6a84cb0e321901ea1fa7e249a",
+          "size": [
+            1280,
+            720
+          ],
+          "rgba_sha256": "b8e8f6a381b8245a77fa6ade21ee12be4b203bbcfa40adb228a24e6d7055b133"
+        }
+      ],
       "receipt": {
         "exit_code": 0,
-        "wall_seconds": 25.525302917230874,
+        "wall_seconds": 27.19402249995619,
         "error": null,
         "report": {
-          "passed": true,
-          "run_id": "6f6289691eb84ba6b9248347759481f9",
+          "finished": true,
           "inventory": [
             {
-              "total": 94,
-              "game": 11,
-              "spell": 54,
+              "nonspell": 33,
               "road": 7,
-              "nonspell": 33
-            }
-          ],
-          "schema": 1,
-          "source_fingerprint": "7262e71ac57e9ce5d4af7e613d3971d4c9c2ebd78b8d608b4cab97f48cc14501",
-          "diagnostic": true,
-          "records": [
-            {
-              "key": "11/92001/timeout",
-              "kind": "nonspell",
-              "phase_completed": true,
+              "spell": 54,
               "game": 11,
-              "remaining": 0,
-              "initialized": 1,
-              "ended": 1,
-              "mode": "timeout",
-              "frames": 2412,
-              "id": 92001,
-              "passed": true,
-              "renders": 143
+              "total": 94
             }
           ],
+          "planned": 2,
+          "window": {
+            "focused": false,
+            "activation_policy": 2,
+            "visible": false
+          },
+          "passed": true,
+          "run_id": "c37a8a53bac64ff3a40083c6c362a191",
           "expected": [
             {
               "key": "11/92001/timeout",
-              "game": 11,
-              "id": 92001,
               "mode": "timeout",
-              "kind": "nonspell"
+              "kind": "nonspell",
+              "game": 11,
+              "id": 92001
+            },
+            {
+              "key": "11/92001/defeat",
+              "mode": "defeat",
+              "kind": "nonspell",
+              "game": 11,
+              "id": 92001
             }
           ],
-          "missing": {},
-          "finished": true,
-          "planned": 1,
-          "window": {
-            "activation_policy": 2,
-            "focused": false,
-            "visible": false
-          },
-          "errors": {}
+          "schema": 1,
+          "source_fingerprint": "3ab3d70465bb0611cee156cdcc6e1ddf93e06f9a6eb7f4fbeb0cbc739a048953",
+          "diagnostic": true,
+          "records": [
+            {
+              "ended": 1,
+              "initialized": 1,
+              "renders": 284,
+              "frames": 2400,
+              "passed": true,
+              "kind": "nonspell",
+              "key": "11/92001/timeout",
+              "game": 11,
+              "phase_completed": true,
+              "mode": "timeout",
+              "id": 92001,
+              "remaining": 0
+            },
+            {
+              "ended": 1,
+              "initialized": 1,
+              "renders": 80,
+              "frames": 759,
+              "passed": true,
+              "kind": "nonspell",
+              "key": "11/92001/defeat",
+              "game": 11,
+              "phase_completed": true,
+              "mode": "defeat",
+              "id": 92001,
+              "remaining": 0
+            }
+          ],
+          "errors": {},
+          "missing": {}
         }
       },
-      "binary": "9b5ffa66e8cef5b1bb60f6ca4e393a9ab44f0343352d24b69907485347d70bb9",
-      "fingerprints_sha256": "33a50144834a25cbf7e0b0fc4832f07775170bd6ff5ec291a3048ed49b6bd722"
+      "binary": "607f4d498517d01ca7c061069238f080e1bc095002174a468791f6a6e02afe24",
+      "fingerprints_sha256": "431cb97dde96795515945525d6f2d860819581a934aba8bb7996f2ce4498c97f"
     },
     {
       "game": 12,
       "case_id": 104000,
-      "mode": "timeout",
-      "path": "/tmp/six-android-mac-clear24-th12",
-      "result_sha256": "4df5fd3f3757c2db75212e2d1132b58686eba4de467a2849e48a8a118b1f5608",
-      "screenshot_sha256": "65e07251575ca26b61743d56c12d935a699ede0bbe764545c03f537647ba36d7",
+      "modes": [
+        "timeout",
+        "defeat"
+      ],
+      "path": "/tmp/six-dec14-mac-render12-final",
+      "result_sha256": "fb91871d7fe8e21004a30313216627fdf15d14291e05d51380e86803caa5f7cf",
+      "captures": [
+        {
+          "name": "official-six-12-104000-defeat.png",
+          "sha256": "e359629a076c7d8ace7bfbffdc433e67faa915e92af4d25f6b4cc707c5f040dc",
+          "size": [
+            1280,
+            720
+          ],
+          "rgba_sha256": "668ce23795abeb536acaad4ea0bc56f2fdfb37ee9d720c971f801c9a41bb3b74"
+        },
+        {
+          "name": "official-six-12-104000-timeout.png",
+          "sha256": "3f8a200c3b0cdac81ad64d180f819e187164707d91bf02bf23e050e5fea7cb84",
+          "size": [
+            1280,
+            720
+          ],
+          "rgba_sha256": "f21065191406e97a05ad9be20d7d839bd0bb217d9e5629a44baa0cb202337aaf"
+        }
+      ],
       "receipt": {
         "exit_code": 0,
-        "wall_seconds": 48.55875312536955,
+        "wall_seconds": 89.8033626251854,
         "error": null,
         "report": {
+          "errors": {},
           "expected": [
             {
               "kind": "road",
               "game": 12,
+              "key": "12/104000/timeout",
               "mode": "timeout",
-              "id": 104000,
-              "key": "12/104000/timeout"
+              "id": 104000
+            },
+            {
+              "kind": "road",
+              "game": 12,
+              "key": "12/104000/defeat",
+              "mode": "defeat",
+              "id": 104000
             }
           ],
+          "planned": 2,
+          "passed": true,
           "finished": true,
           "inventory": [
             {
+              "nonspell": 32,
+              "game": 12,
               "road": 7,
               "spell": 39,
-              "game": 12,
-              "nonspell": 32,
               "total": 78
             }
           ],
-          "planned": 1,
-          "passed": true,
+          "missing": {},
+          "run_id": "ab36dabc643d44b9b8f3e3b7f91c5356",
           "window": {
-            "visible": false,
             "focused": false,
+            "visible": false,
             "activation_policy": 2
           },
-          "run_id": "d970518062e849b985439555510a188c",
-          "missing": {},
           "schema": 1,
-          "source_fingerprint": "7262e71ac57e9ce5d4af7e613d3971d4c9c2ebd78b8d608b4cab97f48cc14501",
+          "source_fingerprint": "3ab3d70465bb0611cee156cdcc6e1ddf93e06f9a6eb7f4fbeb0cbc739a048953",
           "diagnostic": true,
           "records": [
             {
-              "ended": 1,
               "kind": "road",
-              "mode": "timeout",
-              "key": "12/104000/timeout",
-              "id": 104000,
-              "frames": 8843,
-              "renders": 546,
-              "phase_completed": true,
-              "passed": true,
+              "game": 12,
               "captured_source": {
-                "hud_active": true,
-                "draws": 38,
                 "world": [
                   192,
                   576,
                   46,
                   494
                 ],
-                "scene_level": 43,
-                "stage_visible": true,
-                "clock": -1,
-                "bullets": 16,
-                "ticks": 597,
+                "ticks": 581,
                 "layers": {
-                  "23": 7,
-                  "11": 8,
                   "20": 4,
-                  "21": 4
-                }
+                  "11": 8,
+                  "21": 4,
+                  "23": 7
+                },
+                "stage_visible": true,
+                "bullets": 24,
+                "hud_active": true,
+                "clock": -1,
+                "draws": 73,
+                "scene_level": 43
               },
+              "phase_completed": true,
+              "id": 104000,
+              "frames": 8846,
+              "mode": "timeout",
+              "renders": 1090,
+              "key": "12/104000/timeout",
               "initialized": 1,
-              "remaining": 0,
-              "game": 12
+              "passed": true,
+              "ended": 1,
+              "remaining": 0
+            },
+            {
+              "kind": "road",
+              "game": 12,
+              "captured_source": {
+                "world": [
+                  192,
+                  576,
+                  46,
+                  494
+                ],
+                "ticks": 589,
+                "layers": {
+                  "20": 4,
+                  "11": 72,
+                  "21": 4,
+                  "23": 7
+                },
+                "stage_visible": true,
+                "bullets": 22,
+                "hud_active": true,
+                "clock": -1,
+                "draws": 74,
+                "scene_level": 43
+              },
+              "phase_completed": true,
+              "id": 104000,
+              "frames": 8840,
+              "mode": "defeat",
+              "renders": 1090,
+              "key": "12/104000/defeat",
+              "initialized": 1,
+              "passed": true,
+              "ended": 1,
+              "remaining": 0
             }
-          ],
-          "errors": {}
+          ]
         }
       },
-      "binary": "9b5ffa66e8cef5b1bb60f6ca4e393a9ab44f0343352d24b69907485347d70bb9",
-      "fingerprints_sha256": "33a50144834a25cbf7e0b0fc4832f07775170bd6ff5ec291a3048ed49b6bd722"
+      "binary": "607f4d498517d01ca7c061069238f080e1bc095002174a468791f6a6e02afe24",
+      "fingerprints_sha256": "431cb97dde96795515945525d6f2d860819581a934aba8bb7996f2ce4498c97f"
     }
   ]
 }

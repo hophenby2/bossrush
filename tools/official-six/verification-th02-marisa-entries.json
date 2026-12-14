@@ -1,0 +1,330 @@
+{
+  "passed": true,
+  "entry_seed": 12345,
+  "scope": "TH02魔理沙第二阶段三种原机体共30个条件入口：从原MAIN自然准备并按原阶段边界退出；Lua会话检查，不代替安卓整体验收。",
+  "runs": [
+    {
+      "shot_type": 0,
+      "entries": [
+        {
+          "id": 470041,
+          "stage": 3,
+          "phase": 2,
+          "pattern": -3,
+          "preroll_refreshes": 45532,
+          "active_refreshes": 129,
+          "active_frames": 129,
+          "result": "script_boundary"
+        },
+        {
+          "id": 470042,
+          "stage": 3,
+          "phase": 2,
+          "pattern": -2,
+          "preroll_refreshes": 45309,
+          "active_refreshes": 192,
+          "active_frames": 192,
+          "result": "script_boundary"
+        },
+        {
+          "id": 470043,
+          "stage": 3,
+          "phase": 2,
+          "pattern": -1,
+          "preroll_refreshes": 47252,
+          "active_refreshes": 129,
+          "active_frames": 129,
+          "result": "script_boundary"
+        },
+        {
+          "id": 470044,
+          "stage": 3,
+          "phase": 2,
+          "pattern": 0,
+          "preroll_refreshes": 45692,
+          "active_refreshes": 153,
+          "active_frames": 153,
+          "result": "script_boundary"
+        },
+        {
+          "id": 470045,
+          "stage": 3,
+          "phase": 2,
+          "pattern": 1,
+          "preroll_refreshes": 45012,
+          "active_refreshes": 266,
+          "active_frames": 266,
+          "result": "script_boundary"
+        },
+        {
+          "id": 470046,
+          "stage": 3,
+          "phase": 2,
+          "pattern": 2,
+          "preroll_refreshes": 50216,
+          "active_refreshes": 509,
+          "active_frames": 509,
+          "result": "script_boundary"
+        },
+        {
+          "id": 470047,
+          "stage": 3,
+          "phase": 2,
+          "pattern": 3,
+          "preroll_refreshes": 45309,
+          "active_refreshes": 299,
+          "active_frames": 299,
+          "result": "script_boundary"
+        },
+        {
+          "id": 470048,
+          "stage": 3,
+          "phase": 2,
+          "pattern": 4,
+          "preroll_refreshes": 47504,
+          "active_refreshes": 199,
+          "active_frames": 199,
+          "result": "script_boundary"
+        },
+        {
+          "id": 470049,
+          "stage": 3,
+          "phase": 2,
+          "pattern": 5,
+          "preroll_refreshes": 45969,
+          "active_refreshes": 419,
+          "active_frames": 419,
+          "result": "script_boundary"
+        },
+        {
+          "id": 470050,
+          "stage": 3,
+          "phase": 2,
+          "pattern": 6,
+          "preroll_refreshes": 46749,
+          "active_refreshes": 157,
+          "active_frames": 157,
+          "result": "script_boundary"
+        }
+      ],
+      "log_sha256": "a384291b21d614d67348331b3b95d086c5d2a6c59c89f3a41247d0e5fbe53903"
+    },
+    {
+      "shot_type": 1,
+      "entries": [
+        {
+          "id": 470041,
+          "stage": 3,
+          "phase": 2,
+          "pattern": -3,
+          "preroll_refreshes": 45309,
+          "active_refreshes": 129,
+          "active_frames": 129,
+          "result": "script_boundary"
+        },
+        {
+          "id": 470042,
+          "stage": 3,
+          "phase": 2,
+          "pattern": -2,
+          "preroll_refreshes": 45469,
+          "active_refreshes": 192,
+          "active_frames": 192,
+          "result": "script_boundary"
+        },
+        {
+          "id": 470043,
+          "stage": 3,
+          "phase": 2,
+          "pattern": -1,
+          "preroll_refreshes": 46106,
+          "active_refreshes": 129,
+          "active_frames": 129,
+          "result": "script_boundary"
+        },
+        {
+          "id": 470044,
+          "stage": 3,
+          "phase": 2,
+          "pattern": 0,
+          "preroll_refreshes": 45692,
+          "active_refreshes": 153,
+          "active_frames": 153,
+          "result": "script_boundary"
+        },
+        {
+          "id": 470045,
+          "stage": 3,
+          "phase": 2,
+          "pattern": 1,
+          "preroll_refreshes": 45012,
+          "active_refreshes": 266,
+          "active_frames": 266,
+          "result": "script_boundary"
+        },
+        {
+          "id": 470046,
+          "stage": 3,
+          "phase": 2,
+          "pattern": 2,
+          "preroll_refreshes": 48067,
+          "active_refreshes": 509,
+          "active_frames": 509,
+          "result": "script_boundary"
+        },
+        {
+          "id": 470047,
+          "stage": 3,
+          "phase": 2,
+          "pattern": 3,
+          "preroll_refreshes": 45309,
+          "active_refreshes": 299,
+          "active_frames": 299,
+          "result": "script_boundary"
+        },
+        {
+          "id": 470048,
+          "stage": 3,
+          "phase": 2,
+          "pattern": 4,
+          "preroll_refreshes": 48607,
+          "active_refreshes": 199,
+          "active_frames": 199,
+          "result": "script_boundary"
+        },
+        {
+          "id": 470049,
+          "stage": 3,
+          "phase": 2,
+          "pattern": 5,
+          "preroll_refreshes": 46299,
+          "active_refreshes": 419,
+          "active_frames": 419,
+          "result": "script_boundary"
+        },
+        {
+          "id": 470050,
+          "stage": 3,
+          "phase": 2,
+          "pattern": 6,
+          "preroll_refreshes": 46749,
+          "active_refreshes": 157,
+          "active_frames": 157,
+          "result": "script_boundary"
+        }
+      ],
+      "log_sha256": "8abcff563fed0995126052e3553a2238b1c70fda486a734ea4c8c29eef121990"
+    },
+    {
+      "shot_type": 2,
+      "entries": [
+        {
+          "id": 470041,
+          "stage": 3,
+          "phase": 2,
+          "pattern": -3,
+          "preroll_refreshes": 45532,
+          "active_refreshes": 129,
+          "active_frames": 129,
+          "result": "script_boundary"
+        },
+        {
+          "id": 470042,
+          "stage": 3,
+          "phase": 2,
+          "pattern": -2,
+          "preroll_refreshes": 45309,
+          "active_refreshes": 192,
+          "active_frames": 192,
+          "result": "script_boundary"
+        },
+        {
+          "id": 470043,
+          "stage": 3,
+          "phase": 2,
+          "pattern": -1,
+          "preroll_refreshes": 47252,
+          "active_refreshes": 129,
+          "active_frames": 129,
+          "result": "script_boundary"
+        },
+        {
+          "id": 470044,
+          "stage": 3,
+          "phase": 2,
+          "pattern": 0,
+          "preroll_refreshes": 45692,
+          "active_refreshes": 153,
+          "active_frames": 153,
+          "result": "script_boundary"
+        },
+        {
+          "id": 470045,
+          "stage": 3,
+          "phase": 2,
+          "pattern": 1,
+          "preroll_refreshes": 45012,
+          "active_refreshes": 266,
+          "active_frames": 266,
+          "result": "script_boundary"
+        },
+        {
+          "id": 470046,
+          "stage": 3,
+          "phase": 2,
+          "pattern": 2,
+          "preroll_refreshes": 50216,
+          "active_refreshes": 509,
+          "active_frames": 509,
+          "result": "script_boundary"
+        },
+        {
+          "id": 470047,
+          "stage": 3,
+          "phase": 2,
+          "pattern": 3,
+          "preroll_refreshes": 45309,
+          "active_refreshes": 299,
+          "active_frames": 299,
+          "result": "script_boundary"
+        },
+        {
+          "id": 470048,
+          "stage": 3,
+          "phase": 2,
+          "pattern": 4,
+          "preroll_refreshes": 47504,
+          "active_refreshes": 199,
+          "active_frames": 199,
+          "result": "script_boundary"
+        },
+        {
+          "id": 470049,
+          "stage": 3,
+          "phase": 2,
+          "pattern": 5,
+          "preroll_refreshes": 45969,
+          "active_refreshes": 419,
+          "active_frames": 419,
+          "result": "script_boundary"
+        },
+        {
+          "id": 470050,
+          "stage": 3,
+          "phase": 2,
+          "pattern": 6,
+          "preroll_refreshes": 46749,
+          "active_refreshes": 157,
+          "active_frames": 157,
+          "result": "script_boundary"
+        }
+      ],
+      "log_sha256": "a384291b21d614d67348331b3b95d086c5d2a6c59c89f3a41247d0e5fbe53903"
+    }
+  ],
+  "sha256": {
+    "mod/GAME/original/2/practice.lua": "e7714beafee8b616e80b8c87e82509152ef3d960b21f5373879c1e07c67e4bee",
+    "mod/GAME/original/2/session.lua": "91c57e64791f9ba1cd04a18d718d4d91d8d86599a5f205f66b5b3a9b1a980b43",
+    "tools/official-six/check_th02_practice.lua": "4917399a99113a93b68a583c160a776ba7e9a06fa7e2a6bc0c8380e255110694"
+  }
+}

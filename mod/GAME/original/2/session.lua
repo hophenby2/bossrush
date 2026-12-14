@@ -33,7 +33,9 @@ function M.start(row,options)
         m.target_stage=row.stage;return m.root
     end
     M.stop(m);m.target_stage,m.continuous=row.stage,options.continuous==true
-    local root=E.create({shot_type=m.shot_type,stage=row.rank==4 and 5 or 0,rank=row.rank,seed=ran:Int(0,65535),lives=m.state.life,bombs=m.state.bombs,start_lives=3,start_bombs=3,
+    local seed=ran:Int(0,65535)
+    if not options.continuous and row.entry_seed then seed=row.entry_seed end
+    local root=E.create({shot_type=m.shot_type,stage=row.rank==4 and 5 or 0,rank=row.rank,seed=seed,lives=m.state.life,bombs=m.state.bombs,start_lives=3,start_bombs=3,
         power=m.state.power,repair_unowned_lines=true,repair_bombs_last_frame=true,manual=options.manual,project=m.project},
         {hold_next_stage=true,
             before_frame=m.project and function(w)Project.begin_frame(m,w)end or nil,
@@ -57,6 +59,7 @@ function M.start(row,options)
     if not options.continuous then F.prepare(root.session,row)
     elseif row.stage>0 and row.stage<5 then F.prepare(root.session,F.roads[row.stage]);root.session.selected_case=nil end
     if m.project then local w=root.session.world;local shots=E.session.world.modules.shots;shots.invalidate(w.player.shots,w.context,w.sink);shots.clear(w.player.shots)end
+    if not m.project then root.session.world.player.touch_motion=dofile('mod/GAME/original/native_touch.lua').bind(m.carrier,1,208,176,root.session)end
     root.session.world.player.invincibility=203;if root.audio then PC98NativeAudio.reset_clock(root.audio)end;sync(m);return root
 end
 function M.finished(root)return F.finished(root.session)end

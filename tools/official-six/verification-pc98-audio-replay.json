@@ -1,26 +1,26 @@
 {
   "passed": true,
-  "run": "/private/tmp/pc98-audio-replay-20261211of",
-  "native_run": "/private/tmp/pc98-native-audio-20261211nz",
-  "native_report_sha256": "3a3b405569409d9385d75d9173bc2225ce4f0bbb36021bdb04d3256b8f150408",
+  "run": "/private/tmp/six-dec14-pcm-queue-replay-final",
+  "native_run": "/private/tmp/six-dec14-mac-pcm-queue-final",
+  "native_report_sha256": "0c22699436215cb0062376a4057a20daf686959ab231ac6db1a295cd5e901d04",
   "records": [
     {
       "game": 2,
-      "samples": 385617,
-      "sha256": "8297e6bfb78a4f926a5548c611b447e5e9b37767dfef99cc69bf83076db47294",
-      "operations": 525
+      "samples": 383379,
+      "sha256": "32fdd9591c8d141ff2c85eb55e4947d6d882b801562605f3fc4d8b1a89d293d7",
+      "operations": 548
     },
     {
       "game": 4,
-      "samples": 384391,
-      "sha256": "5064596ae468034d9223f7344a8696bac342532222a0e7f80e3a42042b2bdbf2",
-      "operations": 524
+      "samples": 384761,
+      "sha256": "3d25318d9c0e511d1f8223a4210af306a50f06bfd6a46cd41808c2e7a5db578f",
+      "operations": 553
     },
     {
       "game": 5,
-      "samples": 384516,
-      "sha256": "006d148da918a2dad27869c3e7a793b7fd00e48e86935702f08b10c2d337b46d",
-      "operations": 523
+      "samples": 384781,
+      "sha256": "5d26c8f58166a9e7b2066f84f224988f2fd67c762b3dc3dcc518a4818d09bd7a",
+      "operations": 547
     }
   ],
   "sha256": {
@@ -33,10 +33,10 @@
     "android/native/pmd_fm_effects.hpp": "dc214aa76ed04ca41fcad90e85db884f93d1b96f4800fafa0901d36fb3c61984",
     "android/native/pmd_fm_player.cpp": "ae879e2021935eb09eba4f6a3224c9e4806fc0f140d61c0413a758e18ba43070",
     "android/native/pmd_fm_player.hpp": "c8261b20e687286647b0990f775cb56fbe9dd810139d0ce5d04124755f5c2639",
-    "android/native/pmd_musical_fm.cpp": "0882be359b8503d7ce6fba3eb9f806d0cb61384da52a315dee3528a19f34dca3",
+    "android/native/pmd_musical_fm.cpp": "c4147533fbf368a7337d142a14d6e2429bb2c409d9bd3bdf856726415cc56377",
     "android/native/pmd_musical_fm.hpp": "6652692523f073386bb53f12d47cfa7c9bcd8750bedbde8e31be68171ef077e3",
     "android/native/pmd_musical_lfo.hpp": "5719c94b4d9ff2d37b54a8173ba44829ce39567a031ac7a8f1b44339d0089eb6",
-    "android/native/pmd_musical_ssg.cpp": "11550963ae2d82fadb3d7893575c8eae305d9456be1c103b1219e7821a71745a",
+    "android/native/pmd_musical_ssg.cpp": "00b62050c7a0116f5e7dedfb2e2319eab97ed715a6c0d12450ef66af10d9c515",
     "android/native/pmd_musical_ssg.hpp": "4db8654375b2cc6082c2f8595f6a35e8699d214125d706f77e23ea6511b5e317",
     "android/native/pmd_pcm.cpp": "0be0f2610529f600c0cc2692f7254ddf8f58ab192f2399e2ca502c368aa510f5",
     "android/native/pmd_pcm.hpp": "eab6ed24953406198425624deb25612adb0d4ff88ba8b182f1b07533df1acfa3",

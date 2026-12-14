@@ -96,6 +96,7 @@ def main():
  p.add_argument('--modes',default='timeout,defeat');p.add_argument('--suite',action='store_true');p.add_argument('--capture',action='store_true')
  p.add_argument('--profile',action='store_true',help='仅定位耗时，函数采样与普通运行结果分开保存')
  p.add_argument('--render-probe',action='store_true',help='只读记录上一显示帧的实际GLES状态')
+ p.add_argument('--probe-touch',action='store_true',help='实际ADB拖动并记录原作坐标；独立于全量矩阵')
  p.add_argument('--probe-no-depth',action='store_true',help='仅定位：关闭深度，不能作为验收')
  p.add_argument('--probe-no-clip',action='store_true',help='仅定位：关闭提交前裁剪，不能作为验收')
  p.add_argument('--probe-no-uniform-cache',action='store_true',help='仅定位：关闭只读UBO共享，不能作为验收')
@@ -140,6 +141,9 @@ def main():
  if a.machine:request['machine']=a.machine
  if a.profile:request['profile']=True
  if a.render_probe:request['render_probe']=True
+ if a.probe_touch:
+  assert a.kind=='practice'and a.realtime and a.steps==1
+  request['probe_touch']=True
  if a.probe_no_depth:request['probe_no_depth']=True
  if a.probe_no_clip:request['probe_no_clip']=True
  if a.probe_no_uniform_cache:request['probe_no_uniform_cache']=True
@@ -156,11 +160,36 @@ def main():
  result=RESULTS[a.kind]
  if a.kind=='sequence'and a.key.startswith(('th02_','th04_','th05_')):result='official-pc98-sequence.json'
  adb('shell','run-as',PACKAGE,'rm','-f',PRIVATE+'/User/'+result)
+ if a.probe_touch:adb('shell','run-as',PACKAGE,'rm','-f',PRIVATE+'/User/official-six-touch.json')
  adb('shell','run-as',PACKAGE,'rm','-f',PRIVATE+'/User/official-six-gl.json',PRIVATE+'/User/official-six-profile.json',PRIVATE+'/User/official-six-profile-partial.json',PRIVATE+'/User/official-six-capture-views.json',PRIVATE+'/User/official-six-capture-ack.json')
- adb('logcat','-c');start=time.monotonic();last=None;report={};error=None;process_id=None;checked_images=set();memory=[];memory_at=0
+ adb('logcat','-c');start=time.monotonic();last=None;report={};error=None;process_id=None;checked_images=set();memory=[];memory_at=0;touch_gestures=None
  try:
   adb('shell','am','start','-n',PACKAGE+'/.BossRushActivity')
   while time.monotonic()-start<a.timeout:
+   if a.probe_touch and touch_gestures is None:
+    try:touch=json.loads(get(PRIVATE+'/User/official-six-touch.json')or b'{}')
+    except json.JSONDecodeError:touch={}
+    if touch.get('ready') and a.capture:
+     # 截图确认期间逻辑暂停；先完成下方确认，避免把冻结帧上的手势误报为不能移动。
+     try:pending_views=json.loads(get(PRIVATE+'/User/official-six-capture-views.json')or b'{}')
+     except json.JSONDecodeError:pending_views={}
+     if not checked_images or any(name not in checked_images for name in pending_views):touch['ready']=False
+    if touch.get('ready'):
+     from PIL import Image
+     raw_screen=adb('exec-out','screencap','-p').stdout
+     with Image.open(io.BytesIO(raw_screen))as picture:width,height=picture.size
+     left,right,bottom,top=touch['world'];sx,sy=width/touch['width'],height/touch['height']
+     x1,x2=round((left+(right-left)*.3)*sx),round((left+(right-left)*.7)*sx)
+     y=round((touch['height']-(bottom+top)/2)*sy)
+     touch_gestures=[]
+     for ax,bx in((x1,x2),(x2,x1)):
+      before=json.loads(get(PRIVATE+'/User/official-six-touch.json'))
+      adb('shell','input','touchscreen','swipe',str(ax),str(y),str(bx),str(y),'900')
+      time.sleep(.3)
+      after=json.loads(get(PRIVATE+'/User/official-six-touch.json'))
+      active=[row for row in after['samples'] if row['frame']>before['samples'][-1]['frame'] and row.get('target_x')is not None]
+      touch_gestures.append(dict(start=[ax,y],end=[bx,y],duration_ms=900,before=before['samples'][-1],after=after['samples'][-1],active_samples=active))
+     (out/'touch-gestures.json').write_text(json.dumps(touch_gestures,ensure_ascii=False,indent=2)+'\n')
    raw=get(PRIVATE+'/User/'+result)
    if raw:
     try:
@@ -218,6 +247,7 @@ def main():
   (out/'window.txt').write_bytes(adb('shell','dumpsys','window',check=False).stdout)
   if a.profile:(out/'profile.json').write_bytes(get(PRIVATE+'/User/official-six-profile.json'))
   if a.render_probe:(out/'gl.json').write_bytes(get(PRIVATE+'/User/official-six-gl.json'))
+  if a.probe_touch:(out/'touch.json').write_bytes(get(PRIVATE+'/User/official-six-touch.json'))
   if a.capture:(out/'capture-views.json').write_bytes(get(PRIVATE+'/User/official-six-capture-views.json'))
   screenshot_dir=out/'snapshot';screenshot_dir.mkdir()
   names=adb('shell','run-as',PACKAGE,'ls','-1',PRIVATE+'/snapshot',check=False).stdout.decode().splitlines()
@@ -242,6 +272,13 @@ def main():
  assert report.get('passed')and report.get('finished')and not report.get('error')and not report.get('errors'),report.get('error')or report.get('errors')
  assert report['source_fingerprint']==signature and report['window']['platform']=='Android'
  assert report['window']['portrait']==a.portrait,'实际横竖屏状态与请求不同'
+ if a.probe_touch:
+  assert touch_gestures and len(touch_gestures)==2,'没有实际发送触屏拖动'
+  rows=json.loads((out/'touch.json').read_bytes())['samples']
+  active=[row for gesture in touch_gestures for row in gesture.get('active_samples',[])]
+  assert any(row.get('target_x')is not None for row in rows+active),'游戏没有收到触屏目标'
+  assert touch_gestures[0]['after']['x']-touch_gestures[0]['before']['x']>20,'右拖没有移动原作自机'
+  assert touch_gestures[1]['after']['x']-touch_gestures[1]['before']['x']< -20,'左拖没有移动原作自机'
  if a.kind=='practice':
   expected={x['key']for x in report['expected']};rows=report['records']
   assert expected=={x['key']for x in rows}and len(rows)==len(expected)

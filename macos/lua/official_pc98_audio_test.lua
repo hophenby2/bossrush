@@ -17,8 +17,8 @@ function T.install()
         row.loads[#row.loads+1]={path=path,effects=effects,size=#data};row.trace[#row.trace+1]={kind='load',input=#row.loads};return native.load(id,data,effects)
     end
     lstg.PC98PmdCommand=function(id,command)local row=assert(owners[id]);row.trace[#row.trace+1]={kind='command',value=command};return native.command(id,command)end
-    lstg.PC98PmdAdvance=function(id,ns)
-        local row=assert(owners[id]);local data,err=native.advance(id,ns,true);assert(data,err);row.pcm_file:write(data);row.bytes=row.bytes+#data;row.elapsed_ns=row.elapsed_ns+ns;row.trace[#row.trace+1]={kind='advance',value=ns};return true
+    lstg.PC98PmdAdvance=function(id,ns,keep,enqueue)
+        local row=assert(owners[id]);local data,err=native.advance(id,ns,true,enqueue);assert(data,err);row.pcm_file:write(data);row.bytes=row.bytes+#data;row.elapsed_ns=row.elapsed_ns+ns;row.trace[#row.trace+1]={kind='advance',value=ns,enqueue=enqueue~=false,samples=#data/4};return keep and data or true
     end
     local scene=stage.New('OfficialPC98AudioTest')
     local function begin()

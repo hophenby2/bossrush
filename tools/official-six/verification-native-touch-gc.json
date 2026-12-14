@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "scope": "LuaJIT热编译后的输入绑定生命周期；48个故障结构对照与两组48个有效绑定，包含有触点和无触点。此报告不替代安卓全量实跑。",
+  "command": [
+    "luajit",
+    "tools/official-six/check_native_touch_gc.lua"
+  ],
+  "stdout": "触控绑定JIT回收通过 legacy=48 no_touch=0 touch=0",
+  "legacy_retained_worlds": 48,
+  "legacy_after_jit_flush": 0,
+  "fixed_retained_worlds": {
+    "no_touch": 0,
+    "touch": 0
+  },
+  "source_hashes": {
+    "tools/official-six/check_native_touch_gc.lua": "2a06112aa035ccb686e036322bec5a3e9976beaaa1ec1cf5baa12b3dc48d2576",
+    "mod/GAME/original/native_touch.lua": "051858bd89af7e28560e82c86570aa8ab9f87aaa02ebdc72342695e6281d0d4b"
+  },
+  "actual_failure_before": {
+    "path": "/tmp/six-android-matrix-20261214-final/practice-16-original/logcat.log",
+    "sha256": "ae444cc8b8deea42642c1bff68b7543efa75ccb3e8ce5a954d1b709760c61b48",
+    "completed": 69,
+    "event": "lowmemorykiller: Kill 'org.bossrush.hd' (7443)",
+    "rss_kb": 1905692,
+    "swap_kb": 1800388
+  }
+}

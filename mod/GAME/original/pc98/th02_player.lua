@@ -39,6 +39,10 @@ function P.controls(p,c,random,sink,host)
     elseif direction==8 then dx=p.aligned_x;p.patnum=3
     else p.patnum=0 end
     if p.aligned_x==5 then if dx<0 then dx=dx+c.page_back elseif dx>0 then dx=dx-c.page_back end;if dy<0 then dy=dy+c.page_back elseif dy>0 then dy=dy-c.page_back end end
+    if p.touch_motion then
+        local back=p.pos[c.page_back];local tx,ty=p.touch_motion(back.x,back.y,p.aligned_x==5 and 5-c.page_back or p.aligned_x)
+        if tx then dx,dy=tx<0 and math.ceil(tx)or math.floor(tx),ty<0 and math.ceil(ty)or math.floor(ty);p.patnum=dx<0 and 2 or dx>0 and 3 or 0 end
+    end
     P.move(p,c,dx,dy);local o=p.option[c.page_back];o.x,o.y=M.word(p.x-16-dx),M.word(p.y+16-dy)
     if bit.band(keys,16)~=0 then
         if p.cycle1==255 then p.cycle1,p.cooldown1=0,0 elseif p.cycle2==255 then p.cycle2,p.cooldown2=0,0 end

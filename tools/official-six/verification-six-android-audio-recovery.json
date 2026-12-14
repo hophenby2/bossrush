@@ -1,0 +1,81 @@
+{
+  "passed": true,
+  "platform": "Android ARM64 emulator / GLES",
+  "scope": "TH02隔离诊断进程以实际SIGSTOP/SIGCONT中断约三秒；旧包稳定触发设备积压错误，新包完整推进PMD、丢弃过时实时输出并继续播放及自然单关退出。三作算法PCM与独立CPU重放另见音频报告。",
+  "sample_rate": 48000,
+  "generated_samples": 170355,
+  "submitted_samples": 16755,
+  "pending_sample_delta": 0,
+  "omitted_historical_samples": 153600,
+  "before": {
+    "path": "/tmp/six-dec14-pcm-pause-before",
+    "apk_sha256": "ea98068aa5559f39d6149c4f3158644b373518bd22ea731b8c5b6c02ba9888d9",
+    "expected_error": "PC98 PCM device stalled",
+    "pause": {
+      "pid": "6187",
+      "seconds": 3.2416704171337187,
+      "method": "SIGSTOP/SIGCONT"
+    },
+    "result_sha256": "c28729ca623cfee68b8b9c0a9f10d8a87bc7ddab2abc48fbfeec881626454414",
+    "runtime_sha256": "3932d60779c6029760d257853f9e9e46232fc952b2f879859333eaaf06950dee"
+  },
+  "after": {
+    "path": "/tmp/six-dec14-gc-2-landscape-original",
+    "apk_sha256": "b295a117cb666aeb706089f6880f6f03e5c4d49c34626e75198ecc00a0113ac6",
+    "pause": {
+      "method": "SIGSTOP/SIGCONT",
+      "seconds": 3.249141000211239,
+      "before": {
+        "carrier_y": -160,
+        "frame": 774,
+        "audio": {
+          "queued": 289060,
+          "cycles": 24088394,
+          "pending": 0,
+          "playing": 1,
+          "samples": 289060,
+          "pcm_hash": "39f65c07cbd9fae5",
+          "interrupts": 696,
+          "nonzero": 287991
+        },
+        "x": 2,
+        "y": -160,
+        "carrier_x": 2
+      },
+      "after": {
+        "carrier_y": -160,
+        "frame": 792,
+        "audio": {
+          "queued": 305815,
+          "cycles": 38284611,
+          "pending": 0,
+          "playing": 1,
+          "samples": 459415,
+          "pcm_hash": "786073e7e769d7e7",
+          "interrupts": 1110,
+          "nonzero": 458247
+        },
+        "x": 2,
+        "y": -160,
+        "carrier_x": 2
+      }
+    },
+    "result_sha256": "32c8f076eb19aafec480ac3145a34fa1b30cb8c45375e0ae6a35a20a95b6eb30",
+    "window": {
+      "portrait": false,
+      "height": 540,
+      "platform": "Android",
+      "renderer": "OpenGL ES 3.0 (4.1 Metal - 89.4) / Android Emulator OpenGL ES Translator (Apple M4 Max) / GL error=0",
+      "width": 960,
+      "ffi_os": "Linux",
+      "ffi_arch": "arm64",
+      "jit_enabled": true
+    }
+  },
+  "sha256": {
+    "android/native/pc98_pmd.inc": "0821c37ce06361ef9c70eb2ec7b38d44516abc796243060ce0d40fe41c0c5bf3",
+    "mod/GAME/original/pc98/audio.lua": "ce63d9a266ad245fe001f3918daf390b8c37053b4e94826cb8059373a91fc5c8",
+    "android/lua/main.lua": "32ef972336a931966e497606cfd3b12c60e21da56c561c5f23f2a43ec5c7d5dd",
+    "android/patch_engine.py": "235d904f016e438215fa7b447e335368abc8056fb06bbe1bbe3af7b7bebc487c"
+  }
+}

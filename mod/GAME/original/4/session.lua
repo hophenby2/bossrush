@@ -86,6 +86,7 @@ function M.start(case,options)
     if not options.continuous then F.prepare(root.session,case)
     elseif case.stage>0 and case.stage<6 then F.prepare(root.session,F.roads[case.stage]);root.session.selected_case=nil end
     local w=root.session.world
+    if not m.project then w.movement.touch_motion=dofile('mod/GAME/original/native_touch.lua').bind(m.carrier,16,192,184,root.session)end
     w.score.power,w.score.remaining_lives,w.score.remaining_bombs=m.state.power,m.state.life+1,m.state.bombs
     w.life.invincibility=64;w.life.miss_time,w.life.respawn_time,w.life.hit=0,0,0
     HUD.power(w.text,w.score.power,Shots.level_for_power(w.score.power));HUD.lives(w.text,w.score.remaining_lives);HUD.bombs(w.text,w.score.remaining_bombs)

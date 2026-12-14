@@ -5,6 +5,7 @@ local bit=require('bit')
 local V=dofile('mod/GAME/original/modern_vm.lua')
 local tables=dofile('mod/GAME/original/11/players.lua').tables
 local constants=dofile('mod/GAME/original/11/player_constants.lua')
+local Touch=dofile('mod/GAME/original/native_touch.lua')
 local f=V.f32
 local P={}
 local function trunc(n)return n<0 and math.ceil(n)or math.floor(n)end
@@ -66,6 +67,11 @@ function P.move(p,input,scale)
     if direction==1 then dy=-speed elseif direction==2 then dy=speed elseif direction==3 then dx=-speed elseif direction==4 then dx=speed
     elseif direction==5 then dx,dy=-diagonal,-diagonal elseif direction==6 then dx,dy=diagonal,-diagonal
     elseif direction==7 then dx,dy=-diagonal,diagonal elseif direction==8 then dx,dy=diagonal,diagonal end
+    if p.touch_motion then
+        local factor=p.selection==2 and not input.shoot and not input.slow and(p.moving_frames or 0)>=10 and 2 or 1
+        local tx,ty=p.touch_motion(p.fixed_x,p.fixed_y,speed*factor,scale)
+        if tx then dx,dy=tx/factor,ty/factor;direction=Touch.direction(dx,dy);p.direction=direction end
+    end
     if p.fire_count==99 then dx=-150 elseif p.fire_count==100 then dx=150 end
     local script
     if dx<0 and p.previous_x>=0 then script=1 elseif dx>0 and p.previous_x<=0 then script=3

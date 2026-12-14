@@ -3,6 +3,7 @@ local bit=require('bit')
 local V=dofile('mod/GAME/original/modern_vm.lua')
 local T=dofile('mod/GAME/original/16/timer.lua')
 local C=dofile('mod/GAME/original/16/player_tables.lua')
+local Touch=dofile('mod/GAME/original/native_touch.lua')
 local tables=dofile('mod/GAME/original/16/players.lua').tables
 local f=V.f32;local M={}
 local function trunc(n)return n<0 and math.ceil(n)or math.floor(n)end
@@ -86,6 +87,13 @@ function M.move(p,input,scale)
     local speed=p.speeds[(direction>=5 and 3 or 1)+(p.focused and 1 or 0)];local q=C.directions[direction+1]
     local vx=trunc(f(f(bit.tobit(bit.tobit(speed*q[1])-trunc(f(p.push_velocity.x*-128))))*p.multiplier))
     local vy=trunc(f(f(bit.tobit(bit.tobit(speed*q[2])-trunc(f(p.push_velocity.y*-128))))*p.multiplier))
+    if p.touch_motion then
+        local tx,ty=p.touch_motion(p.fixed.x,p.fixed.y,p.speeds[p.focused and 2 or 1]*p.multiplier,scale)
+        if tx then
+            vx,vy=trunc(tx+p.push_velocity.x*128*p.multiplier),trunc(ty+p.push_velocity.y*128*p.multiplier)
+            direction=Touch.direction(tx,ty);p.direction=direction
+        end
+    end
     if vx<0 and p.attempted_velocity.x>=0 then event(p,'body_animation',1)end
     if vx>0 and p.attempted_velocity.x<=0 then event(p,'body_animation',3)
     elseif vx==0 and p.attempted_velocity.x<0 then event(p,'body_animation',2)end

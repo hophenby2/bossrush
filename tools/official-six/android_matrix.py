@@ -69,6 +69,7 @@ def main():
     p.add_argument('--serials', nargs='+', required=True)
     p.add_argument('--timeout', type=int, default=14400)
     p.add_argument('--upgrade-diagnostics', action='store_true', help='仅允许诊断脚本、签名及已校验的派生续玩标识变化')
+    p.add_argument('--prioritize', nargs='*', default=[], help='空闲设备优先领取指定批次；不打断已运行的游戏')
     a = p.parse_args(); out = a.out.resolve(); out.mkdir(parents=True, exist_ok=True)
     assert len(set(a.serials)) == len(a.serials)
     baseline = out / 'application.apk'
@@ -109,6 +110,8 @@ def main():
             add(f'war-{game:02d}-' + ('suite' if suite else 'random'), options, (rank, 2))
     add('war-00-mixed', ['--kind', 'war', '--game', '0', '--capture'], (6, 0))
     active = running(out, a.serials); by_name = {j['name']: j for j in jobs}
+    assert len(set(a.prioritize)) == len(a.prioritize) and set(a.prioritize) <= set(by_name), '优先批次名称无效'
+    for index, name in enumerate(a.prioritize): by_name[name]['priority'] = (-1, index)
     for serial, row in active.items():
         assert row['name'] in by_name
         by_name[row['name']].update(state='running', serial=serial)

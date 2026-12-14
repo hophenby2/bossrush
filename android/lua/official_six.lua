@@ -67,6 +67,32 @@ function V.install()
   end
   return frame()
  end
+ if q.probe_touch then
+  local previous=FrameFunc;local samples={}
+  local function sample()
+   if not player or not IsValid(player)or AndroidInput.loading()or AndroidInput.menuMode()then return end
+   local works={[11]=TH44,[12]=TH45,[16]=TH46,[2]=TH47,[4]=TH48,[5]=TH49}
+   local m=works[q.works[1].game].session.active;local root=m and m.root
+   if not root or not IsValid(root)then return end
+   local game=q.works[1].game;local x,y
+   if game==11 then x,y=m.controller.player.x,224-m.controller.player.y
+   elseif game==12 then local p=root.runtime.controller.player;x,y=p.x,224-p.y
+   elseif game==16 then local p=root.runtime.player.pos;x,y=p.x,224-p.y
+   elseif game==2 then local p=root.session.world.player;x,y=p.x-208,176-p.y
+   elseif game==4 then local p=root.session.world.movement;x,y=p.x/16-192,184-p.y/16
+   else local p=root.session.world.player;x,y=p.x/16-192,184-p.y/16 end
+   samples[#samples+1]={frame=display_frame,x=x,y=y,carrier_x=player.x,carrier_y=player.y,
+    target_x=KeyState.touch_x,target_y=KeyState.touch_y}
+   if root.audio and PC98NativeAudio then samples[#samples].audio=PC98NativeAudio.stats(root.audio)end
+   if #samples>900 then table.remove(samples,1)end
+   local w=lstg.world
+   local f=assert(io.open('User/official-six-touch.json.tmp','wb'))
+   f:write(Serialize({samples=samples,width=screen.width,height=screen.height,world={w.scrl,w.scrr,w.scrb,w.scrt},
+    window=V.state(),ready=#samples>=30}));f:close()
+   os.rename('User/official-six-touch.json.tmp','User/official-six-touch.json')
+  end
+  FrameFunc=function()local done=previous();if display_frame%6==0 then sample()end;return done end
+ end
  if q.probe_no_mesh or q.probe_no_background then
   local render=RenderFunc
   function RenderFunc()

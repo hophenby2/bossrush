@@ -14,7 +14,7 @@
     "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_player.py": "edeee92cc8fdb3a8a5ba17ab97fb3493cc4df3e459ce43539ee5318704ca92c4",
     "/Users/happyelements/origin/Boss Rush HD-native-six/tools/official-six/check_th02_player.lua": "9ac1f55f6850a417ec99e71ef19542b9a02daacfc6bf5ebd5f85ffdf3e391151",
     "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_shots.lua": "ef8a0d7985b5fa764bfa63f4363d58404744db9804c0633ea1ac3206c8fe8733",
-    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_player.lua": "e77535299869d57a492f9341c520e5c86c73b96368ab2e8f2cd1ce3b31da0d19"
+    "/Users/happyelements/origin/Boss Rush HD-native-six/mod/GAME/original/pc98/th02_player.lua": "59986b163f73d5043790b7adc12b95acb38ca59face9bda342e26602385343e1"
   },
   "scope": "编译原player.cpp/shot.cpp/player_invalidate及sub_C5B0；三型×十等级×两种效果，真实双周期发射、38槽推进、两页位置、18种按键组合、受弹锁存/无敌/死亡/复活/残机耗尽和全部显示/失效请求逐帧核对。Bomb启动、计分提交、火花和掉落作为有序请求边界，火力等级使用原HUD表；不是完整MAIN或原生游戏。"
 }

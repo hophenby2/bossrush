@@ -66,7 +66,8 @@ function A.frame(now)
     for a in pairs(A.owners)do
         if a.realtime then
             local ns=math.max(0,math.floor((now-a.last)*1000000000));a.last=now
-            while ns>0 do local amount=math.min(ns,100000000);checked(lstg.PC98PmdAdvance(a.handle,amount,false));ns=ns-amount end
+            -- PMD时间线完整补进；错过的音频区间不突发占满设备缓冲，实时播放最新100ms。
+            while ns>0 do local amount=math.min(ns,100000000);checked(lstg.PC98PmdAdvance(a.handle,amount,false,ns<=100000000));ns=ns-amount end
         else a.last=now end
     end
 end

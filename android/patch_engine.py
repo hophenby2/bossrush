@@ -23,11 +23,37 @@ def replace(path, before, after):
         raise RuntimeError(f'补丁上下文不匹配：{path}: {before[:80]}')
     target.write_text(text.replace(before, after), encoding='utf-8')
 
+# Lua对象可能在Director释放事件分发器后才析构；由ProgramState持有原分发器及监听器。
+# 监听器也需保留，避免Director清空监听器列表后留下悬空指针。
+replace('frameworks/cocos2d-x/cocos/renderer/backend/ProgramState.h',
+    '#include "base/CCEventListenerCustom.h"',
+    '#include "base/CCEventListenerCustom.h"\n#include "base/CCEventDispatcher.h"')
+replace('frameworks/cocos2d-x/cocos/renderer/backend/ProgramState.h',
+    '    EventListenerCustom* _backToForegroundListener = nullptr;',
+    '    EventListenerCustom* _backToForegroundListener = nullptr;\n'
+    '    EventDispatcher* _eventDispatcher = nullptr;')
+replace('frameworks/cocos2d-x/cocos/renderer/backend/ProgramState.cpp',
+    '    Director::getInstance()->getEventDispatcher()->addEventListenerWithFixedPriority(_backToForegroundListener, -1);',
+    '    _eventDispatcher = Director::getInstance()->getEventDispatcher();\n'
+    '    CC_SAFE_RETAIN(_eventDispatcher);\n'
+    '    CC_SAFE_RETAIN(_backToForegroundListener);\n'
+    '    _eventDispatcher->addEventListenerWithFixedPriority(_backToForegroundListener, -1);')
+replace('frameworks/cocos2d-x/cocos/renderer/backend/ProgramState.cpp',
+    '    Director::getInstance()->getEventDispatcher()->removeEventListener(_backToForegroundListener);',
+    '    if (_eventDispatcher) _eventDispatcher->removeEventListener(_backToForegroundListener);\n'
+    '    CC_SAFE_RELEASE(_backToForegroundListener);\n'
+    '    CC_SAFE_RELEASE(_eventDispatcher);')
+
 # 退出后Java的GL线程仍可能收到一帧回调；Director重建时没有窗口/Renderer，不能继续绘制。
 replace('frameworks/cocos2d-x/cocos/platform/android/jni/Java_org_cocos_lib_CocosRenderer.cpp',
     '    cocos2d::Director::getInstance()->mainLoop();',
     '    auto* director = cocos2d::Director::getInstance();\n'
     '    if (director->getOpenGLView() && director->getRenderer()) director->mainLoop();')
+
+# 音频线程会把已消费的缓冲放回栈；读取空闲数量与queueData使用同一把锁。
+replace('frameworks/Audio/AudioSource.cpp',
+    'int Source::getFreeBufferCount() const\n{',
+    'int Source::getFreeBufferCount() const\n{\n\tauto l = pool->lock();')
 
 # 兼容层约定3/4为MIN/MAX，保留原BlendOperation的0..2及ABI。
 # 不只导出Lua数值：各图形后端必须提交真正的硬件混合运算。
