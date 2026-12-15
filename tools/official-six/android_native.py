@@ -10,6 +10,46 @@ RESULTS={'practice':'official-six-result.json','war':'official-six-war.json','se
 GPU_ERRORS=('ERROR: 0:','Shader compilation failed','Failed to compile shader','GL_INVALID_OPERATION','GL_INVALID_ENUM','Fatal signal','FATAL EXCEPTION')
 LMK_MARKER="lowmemorykiller: Kill 'org.bossrush.hd'"
 
+def game_pid(adb,expected):
+ # 模拟器忙时单次pidof可能没有输出。只重查空结果，进程号改变仍立即失败。
+ for attempt in range(3):
+  result=adb('shell','pidof',PACKAGE,check=False)
+  raw=result.stdout.strip()
+  if raw.isdigit() and not result.returncode:
+   pid=raw.decode('ascii')
+   if expected is not None and pid!=expected:return None,'验收中游戏进程被替换'
+   return pid,None
+  if raw and not result.returncode:return None,'无法确定唯一游戏进程：'+raw.decode(errors='replace')
+  if attempt<2:time.sleep(.5)
+ if result.returncode not in (0,1) or result.stderr.strip():
+  return None,'ADB查询游戏进程失败：'+result.stderr.decode(errors='replace').strip()
+ return None,None
+
+def resume_captures(adb,get):
+ # 已确认的截图必须保留。只有仍在等待确认的画面会逐帧增加 held_frames。
+ names=adb('shell','run-as',PACKAGE,'ls','-1',PRIVATE+'/snapshot').stdout.decode().splitlines()
+ saved={'snapshot/'+name for name in names if name.endswith('.png')}
+ path=PRIVATE+'/User/official-six-capture-views.json'
+ def read_views():
+  for _ in range(5):
+   try:return json.loads(get(path) or b'{}')
+   except json.JSONDecodeError:time.sleep(.1)
+  raise ValueError('接续时无法读取截图记录')
+ views=read_views()
+ assert saved<=set(views) and len(set(views)-saved)<=1,'接续时历史截图缺失'
+ if not views:return saved
+ # 宿主可能在写入 PNG 后、发送确认前中断。只重拍仍在绘制的那一帧。
+ for _ in range(10):
+  time.sleep(.2)
+  current=read_views()
+  pending={name for name,view in current.items()
+           if view['held_frames']>views.get(name,{}).get('held_frames',-1)}
+  if pending:
+   assert len(pending)==1 and set(current)-saved<=pending,'接续时历史截图与待确认画面不匹配'
+   return saved-pending
+ assert set(views)==saved,'缺少旧截图且无法确认游戏正在等待该画面'
+ return saved
+
 def image_error(raw,view=None):
  from PIL import Image
  with Image.open(io.BytesIO(raw))as picture:
@@ -90,6 +130,7 @@ def fingerprint(apk):
 def main():
  p=argparse.ArgumentParser(description=__doc__)
  p.add_argument('--serial',default='emulator-5554');p.add_argument('--adb',default=str(Path.home()/'Library/Android/sdk/platform-tools/adb'))
+ p.add_argument('--attach-pid',help='宿主中断后接回仍在原进程中运行的批次，沿用原请求、截图和日志')
  p.add_argument('--apk',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
  p.add_argument('--kind',choices=RESULTS,required=True);p.add_argument('--game',type=int,choices=(0,2,4,5,11,12,16))
  p.add_argument('--machine');p.add_argument('--key');p.add_argument('--chapter');p.add_argument('--case-id',type=int)
@@ -109,8 +150,13 @@ def main():
  if a.steps is None:a.steps=8 if a.kind=='war'else 16
  assert a.kind!='war'or a.steps==8,'同源战记基准固定每次绘制8步'
  assert not a.realtime or a.kind=='practice','正常帧率选项仅适用于练习入口'
- out=a.out.resolve();out.mkdir(parents=True,exist_ok=False)
- source_apk=a.apk.resolve();a.apk=out/'application.apk';clone(source_apk,a.apk)
+ out=a.out.resolve()
+ source_apk=a.apk.resolve();a.apk=out/'application.apk'
+ if a.attach_pid:
+  assert a.attach_pid.isdigit() and not a.install and not a.probe_touch
+  assert not (out/'result.json').exists() and not (out/'snapshot').exists(),'不能覆盖已收尾的批次'
+ else:
+  out.mkdir(parents=True,exist_ok=False);clone(source_apk,a.apk)
  signature,hashes=fingerprint(a.apk);base=[a.adb,'-s',a.serial]
  def adb(*words,data=None,check=True):
   r=subprocess.run(base+list(words),input=data,capture_output=True)
@@ -120,13 +166,14 @@ def main():
  def get(path):
   # shell-v2返回远端退出码；exec-out会把缺文件报错当成成功的二进制内容。
   r=adb('shell','-T','run-as',PACKAGE,'cat',path,check=False);return r.stdout if r.returncode==0 else b''
- if a.install:adb('install','-r','-d',str(a.apk.resolve()))
- adb('shell','am','force-stop',PACKAGE)
- adb('shell','run-as',PACKAGE,'rm','-rf',PRIVATE+'/snapshot')
- adb('shell','run-as',PACKAGE,'mkdir','-p',PRIVATE+'/User',PRIVATE+'/snapshot')
- put('files/lstg_log.txt',b'')
- put('files/official-six-validation',b'1')
- put(PRIVATE+'/User/android-diagnostics',b'official-six')
+ if not a.attach_pid:
+  if a.install:adb('install','-r','-d',str(a.apk.resolve()))
+  adb('shell','am','force-stop',PACKAGE)
+  adb('shell','run-as',PACKAGE,'rm','-rf',PRIVATE+'/snapshot')
+  adb('shell','run-as',PACKAGE,'mkdir','-p',PRIVATE+'/User',PRIVATE+'/snapshot')
+  put('files/lstg_log.txt',b'')
+  put('files/official-six-validation',b'1')
+  put(PRIVATE+'/User/android-diagnostics',b'official-six')
  assert not a.realtime or a.steps==1,'正常帧率检查须使用--steps 1'
  request=dict(kind=a.kind,run_id=uuid.uuid4().hex,source_fingerprint=signature,seed=20261211,steps_per_draw=a.steps,capture=a.capture,fast=not a.realtime,portrait=a.portrait,diagnostic=True)
  if a.kind=='practice':
@@ -150,21 +197,35 @@ def main():
  if a.probe_no_ia_cache:request['probe_no_ia_cache']=True
  if a.probe_no_mesh:request['probe_no_mesh']=True
  if a.probe_no_background:request['probe_no_background']=True
- put(PRIVATE+'/User/official-six-request.json',json.dumps(request,ensure_ascii=False).encode())
- (out/'request.json').write_text(json.dumps(request,ensure_ascii=False,indent=2)+'\n')
  metadata=dict(apk=str(a.apk.resolve()),source_apk=str(source_apk),apk_sha256=digest(a.apk),source_fingerprint=signature,hashes=hashes,
   serial=a.serial,avd=adb('emu','avd','name',check=False).stdout.decode(errors='replace').splitlines()[0],
   device={key:adb('shell','getprop',key).stdout.decode().strip()for key in('ro.product.model','ro.product.cpu.abi','ro.build.version.sdk','ro.build.fingerprint')})
  metadata['guest_memory']=adb('shell','cat','/proc/meminfo').stdout.decode().splitlines()[0]
- (out/'frozen.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+'\n')
  result=RESULTS[a.kind]
  if a.kind=='sequence'and a.key.startswith(('th02_','th04_','th05_')):result='official-pc98-sequence.json'
- adb('shell','run-as',PACKAGE,'rm','-f',PRIVATE+'/User/'+result)
- if a.probe_touch:adb('shell','run-as',PACKAGE,'rm','-f',PRIVATE+'/User/official-six-touch.json')
- adb('shell','run-as',PACKAGE,'rm','-f',PRIVATE+'/User/official-six-gl.json',PRIVATE+'/User/official-six-profile.json',PRIVATE+'/User/official-six-profile-partial.json',PRIVATE+'/User/official-six-capture-views.json',PRIVATE+'/User/official-six-capture-ack.json')
- adb('logcat','-c');start=time.monotonic();last=None;report={};error=None;process_id=None;checked_images=set();memory=[];memory_at=0;touch_gestures=None
+ last=None;report={};error=None;process_id=a.attach_pid;checked_images=set();memory=[];memory_at=0;touch_gestures=None
+ if a.attach_pid:
+  frozen=json.loads((out/'frozen.json').read_text())
+  assert metadata==frozen and digest(source_apk)==frozen['apk_sha256'],'接续设备、程序或源码与原批次不同'
+  saved=json.loads((out/'request.json').read_text());request['run_id']=saved['run_id']
+  assert request==saved==json.loads(get(PRIVATE+'/User/official-six-request.json')),'接续请求不同'
+  assert game_pid(adb,process_id)==(process_id,None),'原游戏进程已退出或被替换'
+  report=json.loads(get(PRIVATE+'/User/'+result))
+  assert report['run_id']==request['run_id'] and report['source_fingerprint']==signature and not report.get('finished')
+  memory=json.loads((out/'memory.json').read_text())
+  start=time.monotonic()-(time.time()-(out/'frozen.json').stat().st_mtime)
+  if a.capture:checked_images=resume_captures(adb,get)
+  print('接续原游戏进程',process_id,request['run_id'],len(checked_images),flush=True)
+ else:
+  put(PRIVATE+'/User/official-six-request.json',json.dumps(request,ensure_ascii=False).encode())
+  (out/'request.json').write_text(json.dumps(request,ensure_ascii=False,indent=2)+'\n')
+  (out/'frozen.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+'\n')
+  adb('shell','run-as',PACKAGE,'rm','-f',PRIVATE+'/User/'+result)
+  if a.probe_touch:adb('shell','run-as',PACKAGE,'rm','-f',PRIVATE+'/User/official-six-touch.json')
+  adb('shell','run-as',PACKAGE,'rm','-f',PRIVATE+'/User/official-six-gl.json',PRIVATE+'/User/official-six-profile.json',PRIVATE+'/User/official-six-profile-partial.json',PRIVATE+'/User/official-six-capture-views.json',PRIVATE+'/User/official-six-capture-ack.json')
+  adb('logcat','-c');start=time.monotonic()
  try:
-  adb('shell','am','start','-n',PACKAGE+'/.BossRushActivity')
+  if not a.attach_pid:adb('shell','am','start','-n',PACKAGE+'/.BossRushActivity')
   while time.monotonic()-start<a.timeout:
    if a.probe_touch and touch_gestures is None:
     try:touch=json.loads(get(PRIVATE+'/User/official-six-touch.json')or b'{}')
@@ -225,17 +286,16 @@ def main():
       put(ack+'.tmp',json.dumps({'path':name}).encode())
       adb('shell','run-as',PACKAGE,'mv',ack+'.tmp',ack)
     if error:break
-   pid=adb('shell','pidof',PACKAGE,check=False).stdout.strip()
-   if pid.isdigit():
-    if process_id is not None and process_id!=pid.decode():error='验收中游戏进程被替换';break
-    process_id=pid.decode()
+   pid,error=game_pid(adb,process_id)
+   if error:break
+   if pid:process_id=pid
    now=time.monotonic()
    if pid and now-memory_at>=60:
     text=adb('shell','dumpsys','meminfo',PACKAGE,check=False).stdout.decode(errors='replace')
     memory.append(dict(seconds=round(now-start,2),completed=len(report.get('records',report.get('chapters',[]))),
      totals=[line.strip()for line in text.splitlines()if any(key in line for key in('TOTAL PSS:','TOTAL RSS:','TOTAL SWAP PSS:'))]))
     (out/'memory.json').write_text(json.dumps(memory,ensure_ascii=False,indent=2)+'\n');memory_at=now
-   if time.monotonic()-start>25 and not pid:
+   if not pid and (process_id is not None or time.monotonic()-start>25):
     error='安卓进程提前退出';break
    time.sleep(1)
   else:error='安卓验收超过时间上限'

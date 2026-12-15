@@ -51,6 +51,9 @@ def main():
         for name in ('runtime.log', 'app-logcat.log'):
             log = (folder / name).read_text(errors='replace')
             assert not any(error in log for error in GPU_ERRORS + ('BOSSRUSH_ERROR:', 'BOSSRUSH_BOOT_ERROR:')), (folder, name)
+        host_log = Path(str(folder) + '.log').read_text(errors='replace')
+        assert 'Traceback (most recent call last)' not in host_log and any(
+            line.startswith('安卓实际运行通过 ') for line in host_log.splitlines()), ('宿主未完成校验', folder)
         assert LMK_MARKER not in (folder/'logcat.log').read_text(errors='replace'), folder
         views=read(folder/'capture-views.json');captures=[]
         for path in sorted((folder/'snapshot').glob('*.png')):
@@ -59,6 +62,7 @@ def main():
             assert not image_error(path.read_bytes(),view),(folder,path)
             captures.append(dict(name=path.name,sha256=digest(path),view=view))
         assert captures,'没有完整安卓系统画面'
+        assert {'snapshot/' + c['name'] for c in captures} == set(views), ('截图与画面记录不完整', folder)
         kind = request['kind']
         if kind == 'practice':
             game = request['works'][0]['game']; project = request.get('machine') == 'project:reimu_player'
@@ -92,6 +96,8 @@ def main():
             if game == 0: assert {r['game'] for r in records} == set(GAMES)
             war[key] = len(records)
         rows.append(dict(path=str(folder.resolve()), result_sha256=digest(folder / 'result.json'),
+                         host_log_sha256=digest(Path(str(folder) + '.log')),
+                         monitor_reattached=any(line.startswith('接续原游戏进程 ') for line in host_log.splitlines()),
                          apk_sha256=frozen['apk_sha256'], serial=frozen['serial'], guest_memory=frozen['guest_memory'],
                          effective_steps_per_draw=8 if kind=='war'else request['steps_per_draw'],
                          captures=captures,memory=read(folder/'memory.json'),receipt=receipt))
@@ -118,7 +124,7 @@ def main():
     assert set(war) == {(g, suite) for g in GAMES for suite in (False, True)} | {(0, False)}
     assert len(rows) == 49
     result = dict(passed=True, platform='Android ARM64 emulator / GLES', games=list(GAMES),
-                  scope='横屏六作全部练习条目的超时和击破，原作默认自机及项目灵梦；各自机完整Lunatic/Extra顺序；各作随机38战和33词条专项38战。诊断固定输入、无敌；不证明其他自机、全部词条组合、真机或Windows。',
+                  scope='横屏六作全部练习条目的超时和击破流程，原作默认自机及项目灵梦各跑完整 Lunatic / Extra 顺序。每作随机战记和 33 词条专项各 38 战，另有六作混合 38 战。诊断使用固定输入与无敌，范围限于本次 ARM64 模拟器、所列机体和路线。',
                   practice_flows=sum(practice.values()), sequence_routes=len(sequence),
                   sequence_chapters=sum(sequence.values()), war_rounds=sum(war.values()),
                   war_routes=len(war), production_fingerprint=next(iter(productions)),

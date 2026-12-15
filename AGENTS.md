@@ -28,15 +28,15 @@
 | `mod/GAME/th41.lua` | 39 | 祈华梦 |
 | `mod/GAME/th42.lua` | 40 | Like Dreamer |
 | `mod/GAME/th43.lua` | 41 | 栖霞园 |
-| `mod/GAME/th44.lua` | 42 | 地灵殿（已接入；macOS 原生无头验收通过） |
-| `mod/GAME/th45.lua` | 43 | 星莲船（已接入；macOS 原生无头验收通过） |
-| `mod/GAME/th46.lua` | 44 | 天空璋（已接入；macOS 原生无头验收通过） |
-| `mod/GAME/th47.lua` | 45 | 封魔录（已接入；macOS 原生无头验收通过） |
-| `mod/GAME/th48.lua` | 46 | 幻想乡（已接入；macOS 原生无头验收通过） |
-| `mod/GAME/th49.lua` | 47 | 怪绮谈（已接入；macOS 原生无头验收通过） |
+| `mod/GAME/th44.lua` | 42 | 地灵殿（已接入，macOS 与 Android 原生无头验收通过） |
+| `mod/GAME/th45.lua` | 43 | 星莲船（已接入，macOS 与 Android 原生无头验收通过） |
+| `mod/GAME/th46.lua` | 44 | 天空璋（已接入，macOS 与 Android 原生无头验收通过） |
+| `mod/GAME/th47.lua` | 45 | 封魔录（已接入，macOS 与 Android 原生无头验收通过） |
+| `mod/GAME/th48.lua` | 46 | 幻想乡（已接入，macOS 与 Android 原生无头验收通过） |
+| `mod/GAME/th49.lua` | 47 | 怪绮谈（已接入，macOS 与 Android 原生无头验收通过） |
 | `mod/GAME/th50.lua` | 48 | 秋霜玉（已接入；macOS 原生无头验收通过，范围见 `mod/GAME/original/ssg/README.zh-CN.md`） |
 
-TH11/12/16/02/04/05 的 Android 接入和修复已保存，当前按用户要求暂停原生验收，尚未全量通过。已完成批次、未完成范围及恢复命令见 `tools/official-six/STATUS.android.zh-CN.md`，不能将既有 Mac 结果作为 Android 的通过依据。
+TH11/12/16/02/04/05 的 Android 实测范围为 ARM64 无头模拟器、原作默认自机与项目灵梦。练习、顺序和战记的具体覆盖范围与复测入口见 `tools/official-six/STATUS.android.zh-CN.md`。
 
 文件编号、内部 level、练习显示序号、原作编号和 `card_id` 是不同概念。仓库仍有历史关卡文件，文件存在不等于当前入口会加载它。`core.lua` 的 `STAGE_COUNT` 是历史 level 范围的上界，不是当前保留作品的数量。
 

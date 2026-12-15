@@ -38,6 +38,7 @@ def validate(folder, accepted_apks):
         assert not any(x in log for x in GPU_ERRORS + ('BOSSRUSH_ERROR:', 'BOSSRUSH_BOOT_ERROR:')), (folder, name)
     host_log = Path(str(folder) + '.log').read_text(errors='replace')
     assert 'Traceback (most recent call last)' not in host_log, folder
+    assert any(line.startswith('安卓实际运行通过 ') for line in host_log.splitlines()), ('宿主未完成校验', folder)
     assert LMK_MARKER not in (folder / 'logcat.log').read_text(errors='replace'), folder
 
 
