@@ -99,9 +99,12 @@ class CatalogueTests(unittest.TestCase):
         self.assertEqual((stats['hits'], stats['diff'], stats['first']), (3, 2, 2))
         self.assertEqual((stats['warnings'], stats['timed'], stats['unknown']), (5, 4, 1))
         self.assertNotIn('direct_waves', stats)
-        info.update(direct_waves=8, fan_waves=1, stream_updates=5, stream_pulls=2, stream_turns=1)
+        self.assertNotIn('period_matches', stats)
+        info.update(direct_waves=8, fan_waves=1, stream_updates=5, stream_pulls=2, stream_turns=1,
+                    beam_period=0, period_matches=8)
         updated = audit_run(z, info, 120, 200)
         self.assertEqual(updated['stream_updates'], 5)
+        self.assertEqual((updated['beam_period'], updated['period_matches']), (0, 8))
         self.assertEqual(updated['full'], stats['full'])
         self.assertFalse(can_reuse_contact(37,z,info))
         info['native_collision_ticks']=[2,5]
@@ -140,7 +143,9 @@ class CatalogueTests(unittest.TestCase):
             self.assertEqual(len(cards)+len(info['excluded']),info['catalogue'])
             self.assertEqual(selected(cards+info['excluded']),cards)
             self.assertEqual(len(set(c['key'] for c in cards)),len(cards))
-            self.assertEqual(info['columns'],COLUMNS)
+            self.assertIn(info['schema'], (1, 2))
+            columns = SAFETY_COLUMNS if info['schema'] == 2 else COLUMNS
+            self.assertEqual(info['columns'], columns)
             self.assertEqual(len(data.files),2*len(rows)+1)
             for row in rows:
                 key=row['card']['key']
@@ -148,7 +153,11 @@ class CatalogueTests(unittest.TestCase):
                     with self.subTest(key=key,mode=mode):
                         z=data[f'{mode}_{key}']
                         audit=row[mode]
-                        self.assertEqual(z.shape[1],len(COLUMNS))
+                        self.assertEqual(z.shape[1],len(columns))
+                        if info['schema'] == 2:
+                            vision = z[:,len(COLUMNS):]
+                            self.assertTrue(np.all((vision >= 0) & (vision <= 1.00001)))
+                            self.assertTrue(np.all(vision[:,6:8] + z[:,[7,10]] <= 1.00001))
                         self.assertGreater(len(z),START.get(key,0))
                         self.assertTrue(np.isfinite(z).all())
                         self.assertTrue(np.all(z[:,16]<=z[:,15]))

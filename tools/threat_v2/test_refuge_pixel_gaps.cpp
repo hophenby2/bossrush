@@ -148,6 +148,24 @@ void checkForecast() {
         Safety released({0,0},{{1,ending}},33,1,12,lasers);
         assert(released.free[0][32]&center);
     }
+    // 直线激光在第 13 帧延伸到 x=6。安全区不能漏算伸长，也不能叠加两次。
+    {
+        Row prev{};
+        prev.v[3]=3; prev.v[4]=-60; prev.v[7]=10;
+        prev.v[11]=prev.v[12]=1; prev.v[15]=4;
+        Row now=prev;
+        now.v[7]+=4;
+        auto m=observedMotion(now,&prev,1);
+        assert(m.growth==4 && extrapolateObserved(m,13).v[7]==66);
+        assert(extrapolateObserved(m,60).v[7]==110);
+        Safety grid({0,0},{{1,m}},33,1,12,lasers);
+        assert(!(grid.free[0][32]&center) && (grid.free[0][32]&(center<<24)));
+        m.fullUntil=15; m.until=20;
+        assert(extrapolateObserved(m,15).v[7]==4 && m.expired(20));
+        assert(!observedMotion(now,&prev,2).growth);
+        prev.v[11]=0;
+        assert(!observedMotion(now,&prev,1).growth);
+    }
     // 变宽光束从高处向下伸展。只移动光头也会改变 13 帧后的安全区。
     {
         Row prev{};
@@ -1097,6 +1115,28 @@ void checkObservedPaths() {
     assert(!track.samples);
 }
 
+// 从宿主入口喂观测，覆盖周期检测到安全区计费的连接以及空帧失效。
+void checkBeamCycleDriver() {
+    using namespace refuge;
+    refuge_reset(33);
+    Row beam{};
+    beam.v[1]=beam.v[11]=beam.v[12]=1;
+    beam.v[3]=3; beam.v[4]=-100; beam.v[7]=200; beam.v[15]=4;
+    double pos[]={0,-176};
+    for(int t=0;t<=144;++t) {
+        beam.v[5]=-120+12*((t/3)%16);
+        refuge_observe(beam.v,1);
+        refuge_step(pos[0],pos[1],pos);
+        if(t<96) assert(!driver.localPlanner.cycle.period);
+    }
+    const auto &plan=driver.localPlanner;
+    assert(plan.cycle.period==16 && plan.cycle.matches>0 && !plan.patternCost.empty());
+    for(int t=145;t<=150;++t) refuge_step(pos[0],pos[1],pos);
+    assert(!plan.cycle.period && plan.patternCost.empty());
+    refuge_reset(33);
+    assert(!driver.localPlanner.cycle.matches && driver.localPlanner.cycle.frames.empty());
+}
+
 void checkPatternCost() {
     using namespace refuge;
     struct Hint {
@@ -1398,6 +1438,24 @@ void checkSafetyMeasurement() {
     sampler.views.back().visible[1]=bullet(12,0,-2,0);
     sampler.sight(0,p,old,v);
     assert(v[0]>.3&&std::abs(old[6]-v[0])<1e-6);
+    // 光头匀速伸到自机附近，过去 12/24 帧都已能预见。去掉伸长信息才会漏判。
+    {
+        Difficulty beams;
+        for(int t=0;t<=24;t+=3) {
+            Moving m{};
+            auto &r=m.row.v;
+            r[3]=3; r[4]=-70; r[7]=30+2*t; r[11]=r[12]=1; r[15]=4;
+            m.growth=2;
+            beams.views.push_back({t,p,{m}});
+        }
+        Difficulty::Result out{};
+        Difficulty::Vision vision{};
+        beams.sight(24,p,out,vision);
+        assert(!out[7] && !out[10]);
+        beams.views.front().visible.front().growth=0;
+        beams.sight(24,p,out,vision);
+        assert(!out[7] && out[10]>0);
+    }
     // 静止的墙只改变初始可用出口。原先能走的方向在墙不动时不会被反复扣分。
     Frame wall;
     wall.add(bullet(12,0,0,0).row,33);
@@ -1472,6 +1530,7 @@ int main() {
     checkBeamPreparation();
     checkObservedPaths();
     checkPatternCost();
+    checkBeamCycleDriver();
     checkAimedCost();
     checkContinuation();
     checkRecoveryAndReview();

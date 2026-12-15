@@ -69,6 +69,10 @@ if(D.schema===2){
  }
 }
 $('total').textContent='共 '+num(R.length)+' / '+num(D.expected)+' 张　种子基数 '+D.seed
+if(R.some(r=>r.a.period_matches||r.b.period_matches)){
+ $('flag').add(new Option('识别到激光周期','period_matches'))
+ document.querySelector('details').insertAdjacentHTML('beforeend','<p>每 3 帧采样一次已点亮的直线激光。图案多次重复后，预计扫过的区域增加像素危险分。匹配次数统计整场确认周期的采样次数。结卡时可能已失去匹配，此时显示未锁定。</p>')
+}
 const damageTracked=R.some(r=>r.b.damaged!=null)
 if(!damageTracked){
  for(const v of ['damaged','depleted'])$('flag').querySelector('option[value="'+v+'"]').remove()
@@ -185,6 +189,10 @@ function show(key){
  }
  table+='<tr><th colspan="3">整场记录 · 不随计分时段截断</th></tr>'
  table+=line('首次接触',x=>x.first==null?'无':'F'+x.first)
+ if(r.a.period_matches||r.b.period_matches){
+  table+=line('激光周期匹配次数',x=>x.period_matches==null?'—':num(x.period_matches))
+  table+=line('结卡时的激光周期',x=>x.beam_period==null?'—':x.beam_period?num(x.beam_period)+' 帧':'未锁定')
+ }
  table+=line('屏内普通弹在场帧',x=>num(x.active))
  if(damageTracked)table+=line('Boss 确认掉血',x=>x.boss?num(x.boss):'未记录')
  for(const [k,name] of [['n','整场帧数'],['shot','自机弹在场帧'],['damaged','其他敌机受伤数'],['depleted','其他敌机血量归零'],['timed','有定时预警帧'],['unknown','含未知时点帧'],['native','原生回调帧'],['geo','几何接触帧'],['diff','判定差异帧 *'],['incomplete','未完成规划次数'],['margin','余量不足帧']])if(r.b[k]!=null)table+=line(name,x=>num(x[k]))

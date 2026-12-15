@@ -179,7 +179,8 @@ def audit_run(z, audit, start, common, *, trend=False):
                 boss=round(audit['boss_damage'],1) if 'boss_damage' in audit else None, ticks=audit['sourceTicks'],
                 incomplete=audit['incomplete_plans'], margin=audit['margin_violation_frames'],
                 **{k: audit[k] for k in ('direct_waves', 'fan_waves', 'stream_updates',
-                                         'stream_pulls', 'stream_turns', 'trend_samples') if k in audit},
+                                         'stream_pulls', 'stream_turns', 'trend_samples',
+                                         'beam_period', 'period_matches') if k in audit},
                 full=measure(z,start,len(z),trend=trend), common=measure(z,start,common,trend=trend))
 
 

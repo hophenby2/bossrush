@@ -289,8 +289,6 @@ struct SafetyGrid {
                             projected.v[19] = r[19] + delta.y;
                         }
                     }
-                    if (!phase && !learned && type == 3 && (!m.fullUntil || t < m.fullUntil))
-                        projected.v[7] += growth;
                     if (learned) {
                         projected.v[4] = r[4] + delta.x;
                         projected.v[5] = r[5] + delta.y;

@@ -138,8 +138,9 @@ Row extrapolateObserved(const Moving&m,int k){
  if(r.v[3]==1&&r.v[12]!=3&&r.v[17]==2){double a=m.vr*k*pi/180,ca=std::cos(a),sa=std::sin(a),co=r.v[14],si=r.v[15];
   r.v[14]=co*ca-si*sa;r.v[15]=co*sa+si*ca;}
 #ifdef REFUGE_ROOM
- // 仅延伸当前可见的光带，不预读最大长度。沿用直线激光的 24 帧伸长上限。
- if(r.v[3]==12)r.v[7]+=m.growth*std::min(k,24);
+ // 安全区和视野评分共用观测到的伸长速度，最多外推 24 帧。收束后不再延长。
+ if(r.v[3]==12 || (r.v[3]==3 && (!m.fullUntil || k<m.fullUntil)))
+  r.v[7]+=m.growth*std::min(k,24);
  if(r.v[3]==11 && m.growth>0){
   double gain=m.growth*std::min(k,24),a=r.v[8]*pi/180;
   r.v[4]+=gain*std::cos(a);r.v[5]+=gain*std::sin(a);r.v[6]+=gain;
@@ -1983,6 +1984,7 @@ struct Driver {
   for(const auto &r:observed){
    int64_t key=int64_t(r.v[1])*65536+int64_t(r.v[2]);
 #if defined(REFUGE_SCORED) && defined(REFUGE_ROOM)
+   localPlanner.cycle.add(r,tick);
    auto &h=history[key];
    const auto *v=h.row.v;
    bool active=r.v[3]<=2 && r.v[12]==0 && r.v[11]==1 && r.v[16]==1;
@@ -1999,6 +2001,10 @@ struct Driver {
    history[key]={r,double(tick)};
 #endif
   }
+#if defined(REFUGE_SCORED) && defined(REFUGE_ROOM)
+  // 空帧也要推进采样，避免已消失的周期继续影响像素危险分。
+  localPlanner.cycle.finish(tick);
+#endif
   // 逐帧换编号时，失效历史会远多于场上对象。只在大量堆积时提早回收已断采的键。
   int retention=300;
 #ifdef REFUGE_ROOM
