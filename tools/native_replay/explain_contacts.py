@@ -71,7 +71,7 @@ def explain(folder, comparison):
         stage, start = item["stage"], item["first"]
         key = f"{stage}-{start}"
         b, e = spans[stage, start]
-        frames, _ = field_rows(game, table, raw, offset, matched[b:e])
+        frames, _ = field_rows(game, table, raw, offset, matched[b:e], item["spell"])
         hits = np.loadtxt(comparison / f"{key}.hit_geometry.tsv", ndmin=2)
         with np.load(comparison / f"{key}.npz") as pair:
             if not np.array_equal(hits[:, 0], pair["hits"]):

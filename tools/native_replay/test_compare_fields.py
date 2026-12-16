@@ -5,11 +5,47 @@ import unittest
 from pathlib import Path
 
 import numpy as np
-from compare_fields import evaluate, field_index, observe, overlap, sections
+from compare_fields import evaluate, field_index, observe, overlap, pause_window, sections
 from explain_contacts import onset_history
 
 
 class FieldTests(unittest.TestCase):
+    def test_familiar_warning_has_an_origin_and_a_finite_front(self):
+        rows = np.zeros((1, 20))
+        rows[0, [1, 2, 3, 4, 5, 6, 7, 8]] = [-3, 15, 3, -128, -224, 1200, 4, 90]
+        rows[0, [12, 14, 16, 17, 19]] = [3, 15, 60, 13, 100]
+        r = observe(rows, [], 8, [.825, .825])[0]
+        np.testing.assert_allclose(r[[3, 4, 5, 6, 7]], [11, -128, -224, 15.825, 4.825])
+        np.testing.assert_equal(r[[11, 12, 14, 15, 16, 17, 19]], [0, 3, 15, 15, 60, 13, 100])
+        self.assertEqual(rows[0, 6], 1200)
+
+    def test_pause_clock_and_observed_velocity(self):
+        self.assertIsNone(pause_window(8, 5, None, 340))
+        self.assertIsNone(pause_window(8, 4, 96, 340))
+        for t, expected in [(339, (1, 101)), (340, (0, 100)), (439, (0, 1)),
+                            (440, (100, 200)), (540, (0, 100)), (1439, (0, 1))]:
+            self.assertEqual(pause_window(8, 5, 107, t), expected)
+        raw = np.zeros((1, 20))
+        raw[0, [1, 3, 11]] = [8, 2, 1]
+        before = observe(raw, [], 8, [1, 1])
+        raw[0, 5] -= 1
+        seen = observe(raw, before, 8, [1, 1], (1, 101))
+        np.testing.assert_equal(seen[0, 14:], [0, -1, 1, 20, 1, 101])
+        raw[0, 11] = 0
+        for wait in range(100, 0, -1):
+            raw[0, 4] += .6
+            seen = observe(raw, seen, 8, [1, 1], (0, wait))
+            np.testing.assert_equal(seen[0, 14:], [0, -1, 2, 20, 0, wait])
+            self.assertEqual(seen[0, 11], 0)
+        # 新出现的对象没有可继承的停判前速度。
+        raw[0, 1] += 1
+        self.assertEqual(observe(raw, seen, 8, [1, 1], (0, 1))[0, 16], 0)
+        raw[0, 1] -= 1
+        raw[0, 5] -= 2
+        raw[0, 11] = 1
+        np.testing.assert_equal(observe(raw, seen, 8, [1, 1], (100, 200))[0, 14:],
+                                [0, -2, 1, 20, 100, 200])
+
     def test_input_and_geometry(self):
         source = np.zeros((3, 20))
         source[:, 1] = [7, 9, 8]

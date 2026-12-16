@@ -67,8 +67,19 @@ class CatalogueTests(unittest.TestCase):
         # 分别只有延用或停止试验、早晚一帧、早晚两帧触及余量。
         z[[20,22,24], [3,4,5]] = .5
         critical = measure(z, 0, 120)
-        self.assertEqual(critical['sensitive'], 3)
-        self.assertEqual(critical['score'],critical['previous'])
+        self.assertEqual((critical['sensitive'],critical['hold_only']), (2,1))
+        self.assertLess(critical['score'][0],critical['previous'][0])
+        z[20,3] = 0
+        self.assertEqual(measure(z,0,120)['score'],critical['score'])
+        z[20,4] = .5
+        self.assertEqual(measure(z,0,120)['score'],measure(z,0,120)['previous'])
+
+    def test_long_segment_preserves_peak_weight(self):
+        z = np.zeros((9000,len(SAFETY_COLUMNS)))
+        z[321:441,7] = .2
+        s = measure(z,0,len(z))
+        np.testing.assert_allclose(s['score'],.6*np.array(s['avg'])+.4*np.array(s['peak']),atol=.001)
+        self.assertEqual(s['pos'][2],321)
 
     def test_adjustment_windows_are_independent_of_other_inputs(self):
         z = np.zeros((153, 14))

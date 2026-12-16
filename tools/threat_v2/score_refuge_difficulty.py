@@ -303,10 +303,11 @@ def windows(series, width=120, motor_weight=.5, revision=.6, safety=None, *, pre
     else:
         sight = safety_sight(series, safety, previous=previous_safety)
         if not previous_safety:
-            # 继续旧输入、停下、早晚 1/2 帧，任一试验使余量更差且不超过 2 px
-            # 就保留原操作费和精度费。其余微调不再逐次叠加短按和急停。
-            optional = (need == 0) & (e1 == 0) & (e2 == 0)
+            # 继续旧输入或停下只能证明稍后需要调整。只有早晚 1/2 帧就损失
+            # 安全余量时才收完整操作费，其他切键按间隔计费。保留原始 need 供审计。
+            optional = (e1 == 0) & (e2 == 0)
             action[optional] = 0.
+            need = np.where(optional, 0., need)
     control = (action + .5*need + e1+e2) * 60/8
     sums = np.cumsum(np.vstack((np.zeros(2), np.column_stack((control, sight)))), axis=0)
     x, y = ((sums[width:]-sums[:-width])/width).T

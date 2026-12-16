@@ -14,6 +14,21 @@ local function collect(o,contactPrepared,volumeContext)
 end
 local function near(a,b)assert(math.abs(a-b)<1e-7,('%s ~= %s'):format(tostring(a),tostring(b)))end
 do
+    local b={group=1,x=0,y=-128,a=2,b=2,rot=0,rect=true,colli=true,ex_vx=0,ex_vy=-1.3,
+        _original_collision_game=8,_warningPauseClock={stop=1,resume=101}}
+    local active=collect(b)[1]
+    assert(active.active and active.u2==1 and active.u3==16 and active.px==1 and active.py==101)
+    b.colli,b.ex_vx,b.ex_vy=false,.6,0
+    b._warningPauseClock={stop=0,resume=1}
+    b._warningPauseVX,b._warningPauseVY=0,-1.3
+    local paused=collect(b)[1]
+    assert(not paused.active and paused.u3==16 and paused.px==0 and paused.py==1)
+    assert(paused.u0==0 and paused.u1==-1.3 and paused.u2==2)
+    b._warningPauseClock=nil
+    local preview=collect(b)[1]
+    assert(not preview.active and preview.u0==.6 and preview.u2==1 and preview.u3==0)
+end
+do
     local boss={group=2,IsBoss=true,is_combat=true,hp=100,colli=true,x=9,y=80,a=2,b=3,rot=0,
         _original_damage_box={48,56},_original_contact_box={4,6}}
     local rows={}
@@ -52,11 +67,15 @@ do
     local fam={group=GROUP.NONTJT,a=8,b=8,x=20,y=-224,rot=0,colli=true,
         _original_collision_game=8,f_t=120,f_lf0=-math.pi/2,f_color=6}
     local r=collect(fam)
-    assert(#r==2 and r[1].role==3 and not r[1].active and r[1].u2==61 and r[1].u3==4)
-    assert(not r[2].active,'能受自机弹的NONTJT使魔不应有体术判定')
+    assert(#r==3 and r[1].role==3 and not r[1].active and r[1].u2==62 and r[1].py==63)
+    assert(r[2].shape==11 and r[2].u2==63 and r[2].u3==13 and r[2].u0==15 and r[2].py==103)
+    assert(not r[3].active,'能受自机弹的NONTJT使魔不应有体术判定')
+    fam.f_move={}
+    assert(#collect(fam)==1,'移动中不能预知落点')
+    fam.f_move=nil
     for _,game in ipairs({6,7,10})do
         fam._original_collision_game=game
-        assert(not collect(fam)[2].active,'PLAYER--NONTJT未配对，不应按作品特判为可碰撞')
+        assert(not collect(fam)[3].active,'PLAYER--NONTJT未配对，不应按作品特判为可碰撞')
     end
 end
 -- TH06体术要取ECL受弹框的2/3，与贴图重写后的引擎a/b无关。

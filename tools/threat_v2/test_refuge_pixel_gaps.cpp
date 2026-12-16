@@ -10,6 +10,98 @@
 using P = refuge::LocalPlanner;
 using Safety = refuge::LocalSafety;
 
+void checkObservedRestart() {
+    using namespace refuge;
+    Row r{};
+    r.v[3]=2;r.v[6]=r.v[7]=2;r.v[11]=r.v[16]=1;
+    auto predict=[&](const RestartHistory &history,Point self) {
+        Row seen=r;
+        seen.v[15]=-.3;
+        auto arc=ObservedArc::fit({0,-.5},{0,-.4},{0,-.3});
+        history.apply(seen,arc,self);
+        return arc;
+    };
+    RestartHistory history;
+    r.v[15]=-1;
+    for(int i=1;i<=2;++i)history.observe(r,{0,-.2},{0,-.1},i,{20,0});
+    auto before=predict(history,{20,0});
+    assert(!before.restartAt);
+    history.observe(r,{0,-.2},{0,-.1},3,{20,0});
+    auto after=predict(history,{20,0});
+    assert(!before.restartAt && after.restartAt==3);
+    assert(std::abs(after.displacement(0,-.3,5).y+3.3)<1e-6);
+    r.v[15]=-2;
+    history.observe(r,{0,-.2},{0,-.1},4,{20,0});
+    assert(!predict(history,{20,0}).restartAt);
+    // 重启前改变自机位置，预测只使用新的当前坐标。
+    RestartHistory aimed;
+    r.v[4]=6;r.v[14]=6;r.v[15]=0;
+    for(int i=1;i<=3;++i)aimed.observe(r,{0,-.2},{0,-.1},i,{30,0});
+    auto turn=predict(aimed,{-24,-.3});
+    assert(turn.restartAt==3 && std::abs(turn.displacement(0,-.3,4).x+12)<1e-6);
+}
+
+void checkTimedEmitter() {
+    using namespace refuge;
+    Row r{};
+    r.v[3]=11;r.v[5]=-15;r.v[6]=15;r.v[7]=4;r.v[8]=90;
+    r.v[12]=3;r.v[14]=15;r.v[15]=15;r.v[16]=4;r.v[17]=13;r.v[19]=8;
+    auto m=observedMotion(r,nullptr,0);
+    Frame f;
+    f.add(r,29);
+    assert(f.shapes.empty() && !extrapolateObserved(m,3).v[11]);
+    auto on=extrapolateObserved(m,4),longer=extrapolateObserved(m,5);
+    assert(on.v[11]==1 && on.v[5]==0 && on.v[6]==15);
+    assert(longer.v[5]==15 && longer.v[6]==30 && !extrapolateObserved(m,8).v[11]);
+    std::unordered_map<int,Driver::PhaseLaserHint> lasers;
+    std::unordered_map<int64_t,Moving> motion{{0,m}};
+    LocalSafety area({0,0},motion,29,1,0,lasers);
+    auto bit=LocalSafety::Bits(1)<<LocalSafety::center;
+    assert(area.free[2][32]&bit);
+    assert(!(area.free[3][32]&bit) && (area.free[3][56]&bit));
+    assert(!(area.free[4][56]&bit) && (area.free[7][32]&bit));
+}
+
+// 恢复当帧已经沿原方向移动。停判中仍看得见横移，但实测碰撞和两种网格都必须留空。
+void checkBulletPause() {
+    using namespace refuge;
+    Row r{};
+    r.v[3]=2;r.v[6]=r.v[7]=2;r.v[11]=1;
+    r.v[16]=1;r.v[17]=20;r.v[18]=2;r.v[19]=5;
+    assert(Shape(r).row.v[17]==4);
+    struct Hint { double age, start, active, x, y, length, angle, rotationLeft, width; };
+    std::unordered_map<int, Hint> lasers;
+    std::unordered_map<int64_t,Moving> motion;
+    motion[0]=observedMotion(r,nullptr,0);
+    auto check=[&](const auto &area) {
+        using Grid=std::decay_t<decltype(area)>;
+        auto center=typename Grid::Bits(1)<<Grid::center;
+        for(int j=0;j<6;++j)
+            assert(bool(area.free[j][Grid::height/2]&center)==motion[0].paused(j+1));
+    };
+    check(LocalSafety({0,0},motion,29,1,0,lasers));
+    check(FieldSafety({0,0},motion,29,1,0,lasers));
+    assert(extrapolateObserved(motion[0],1).v[11]==1);
+    assert(extrapolateObserved(motion[0],2).v[11]==0);
+    assert(extrapolateObserved(motion[0],5).v[11]==1);
+    r.v[4]=-1;r.v[5]=2;r.v[11]=0;r.v[15]=-2;
+    r.v[16]=2;r.v[18]=0;r.v[19]=3;
+    Row prev=r;prev.v[4]=-1.5;
+    Frame actual;
+    actual.add(r,29);
+    assert(actual.shapes.empty());
+    auto &m=motion[0];
+    m=observedMotion(r,&prev,1);
+    auto wake=extrapolateObserved(m,3);
+    assert(!extrapolateObserved(m,2).v[11] && wake.v[11]==1);
+    assert(wake.v[4]==0 && wake.v[5]==0 && wake.v[17]==4);
+    assert(extrapolateObserved(m,4).v[5]==-2);
+    LocalSafety area({0,0},motion,29,1,0,lasers);
+    auto bit=LocalSafety::Bits(1)<<LocalSafety::center;
+    assert(area.free[1][32]&bit);
+    assert(!(area.free[2][32]&bit));
+}
+
 // 从观测起算，不能在反应延迟结束后把误差清零。转动弹道时误差方向一起转动。
 void checkForecast() {
     using namespace refuge;
@@ -1438,6 +1530,30 @@ void checkSafetyMeasurement() {
     sampler.views.back().visible[1]=bullet(12,0,-2,0);
     sampler.sight(0,p,old,v);
     assert(v[0]>.3&&std::abs(old[6]-v[0])<1e-6);
+    {
+        Difficulty timed;
+        std::deque<std::pair<int,Frame>> frames;
+        struct Input { Point p; int input; double rate; };
+        std::vector<Input> commands;
+        for(int t=0;t<=24;++t) {
+            Row r{};
+            r.v[3]=2;r.v[5]=t<24?1:0;r.v[6]=r.v[7]=2;
+            r.v[11]=t==24;r.v[15]=-1;r.v[16]=t<24?2:1;
+            r.v[17]=t<24?16:0;r.v[19]=24-t;
+            std::unordered_map<int64_t,Moving> motion{{1,observedMotion(r,nullptr,0)}};
+            frames.emplace_back(t,Frame{});
+            frames.back().second.add(r,29);
+            commands.push_back({p,0,1});
+            timed.inventory({r});
+            timed.record(t,p,false,motion,frames,commands);
+        }
+        assert(!timed.rows.back()[7] && !timed.rows.back()[10]);
+        timed.views.front().visible.clear();
+        Difficulty::Result out{};
+        Difficulty::Vision vision{};
+        timed.sight(24,p,out,vision);
+        assert(!out[7] && out[10]>0);
+    }
     // 光头匀速伸到自机附近，过去 12/24 帧都已能预见。去掉伸长信息才会漏判。
     {
         Difficulty beams;
@@ -1507,6 +1623,9 @@ int main() {
     checkConvexProjection<refuge::LocalSafety>();
     checkConvexProjection<refuge::FieldSafety>();
     checkForecast();
+    checkBulletPause();
+    checkObservedRestart();
+    checkTimedEmitter();
     checkClearance();
     checkCaptureMode();
     checkReplayStyle();

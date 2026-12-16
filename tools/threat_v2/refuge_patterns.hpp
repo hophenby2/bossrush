@@ -1,6 +1,8 @@
 // 同一枚弹连续三次速度观测。只拟合已经持续的变化，停止或突变即失效。
 struct ObservedArc {
     double speed = 0, acceleration = 0, turn = 0;
+    int restartAt = 0;
+    Point restartVelocity{};
     static ObservedArc fit(Point a, Point b, Point c) {
         if (std::abs(c.x-b.x)+std::abs(c.y-b.y)<.00008) return {};
         const double x = std::hypot(a.x,a.y), y = std::hypot(b.x,b.y), z = std::hypot(c.x,c.y);
@@ -18,7 +20,13 @@ struct ObservedArc {
     }
     Point displacement(double vx, double vy, int k) const {
         if (!speed) return {vx*k, vy*k};
-        // 减到零以后不自行掉头，也不猜重启时间。
+        // 只按本局反复观测到的重启规律延长。恢复的第一帧已按新速度走一步。
+        if (restartAt && k >= restartAt) {
+            int n = restartAt - 1;
+            double scale = n*(1 + .5*(n+1)*acceleration/speed);
+            return {vx*scale + (k-n)*restartVelocity.x, vy*scale + (k-n)*restartVelocity.y};
+        }
+        // 未观察到稳定的后段，按原规则在零速截断。
         if (acceleration < 0 && speed + acceleration*k < 0)
             k = int(speed / -acceleration);
         if (!turn) {
@@ -32,6 +40,60 @@ struct ObservedArc {
         if (acceleration) sum += (acceleration/speed)*((double(k)*last*rot-sum)/(rot-1.));
         auto delta = std::complex<double>(vx,vy)*sum;
         return {delta.real(),delta.imag()};
+    }
+};
+
+// 仅记录同尺寸、同减速量的直线弹在预计归零时实际发生的运动。
+// 证据逐局重置，预测值复制进当帧快照，后续观察不能反过来修正以前的预测。
+struct RestartHistory {
+    struct Group {
+        double speed = 0;
+        int count = 0;
+        int64_t last = 0;
+        bool straight = true, aimed = true;
+    };
+    using Key = std::array<int,3>;
+    std::map<Key,Group> samples;
+    static Key key(const Row &r, double decel) {
+        return {int(std::round(r.v[6]*8)),int(std::round(r.v[7]*8)),int(std::round(decel*1000))};
+    }
+    void observe(const Row &r, Point a, Point b, int64_t id, Point player) {
+        double x = std::hypot(a.x,a.y), y = std::hypot(b.x,b.y);
+        if (y<.015 || y>.3 || std::abs(x-2*y)>.002 || a.x*b.x+a.y*b.y<.999*x*y) return;
+        auto k = key(r,y);
+        if (samples.size()>=256 && !samples.count(k)) return;
+        auto &g=samples[k];
+        if ((!g.straight && !g.aimed) || (g.count && g.last==id)) return;
+        double vx=r.v[14], vy=r.v[15], speed=std::hypot(vx,vy);
+        if (speed<.4 || speed>32 || (g.count && std::abs(g.speed-speed)>.02)) {
+            g.straight=g.aimed=false;
+            return;
+        }
+        // 只检验已发生的转向。若多次都朝向当时的自机，可用当前自机位置估计下一次瞄准。
+        double dx=player.x-r.v[4]+vx,dy=player.y-r.v[5]+vy,distance=std::hypot(dx,dy);
+        g.straight &= vx*b.x+vy*b.y>=.999*speed*y;
+        g.aimed &= distance>1 && vx*dx+vy*dy>=.998*speed*distance;
+        g.speed += (speed-g.speed)/++g.count;
+        g.last=id;
+    }
+    void apply(const Row &r, ObservedArc &arc, Point player) const {
+        if (arc.turn || arc.acceleration>=-.015 || samples.empty()) return;
+        auto it=samples.find(key(r,-arc.acceleration));
+        if (it==samples.end() || it->second.count<3) return;
+        const auto &g=it->second;
+        if(!g.straight && !g.aimed) return;
+        double steps=arc.speed/-arc.acceleration;
+        if (steps<.75 || steps>128 || std::abs(steps-std::round(steps))>.15) return;
+        int frame=int(std::round(steps));
+        Point direction{r.v[14],r.v[15]};
+        if(!g.straight){
+            Point offset=arc.displacement(direction.x,direction.y,frame-1);
+            direction={player.x-r.v[4]-offset.x,player.y-r.v[5]-offset.y};
+        }
+        double length=std::hypot(direction.x,direction.y);
+        if(length<.001)return;
+        arc.restartAt=frame;
+        arc.restartVelocity={direction.x*g.speed/length,direction.y*g.speed/length};
     }
 };
 

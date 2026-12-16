@@ -37,6 +37,12 @@ inline bool beamTiming(const double *v){
  return (v[12]==1 || v[12]==3) && v[17]>=8 &&
         (v[3]==1 || v[3]==3 || v[3]==4 || v[3]==11 || v[3]==12);
 }
+// 普通矩形弹的 aux3 位 16 表示末两列是停判、恢复的相对帧数。
+// 停判中 aux2=2 表示 aux0/1 保留停判前最后一次观测的速度。
+inline bool bulletTiming(const double *v){
+ return v[12]==0 && v[3]==2 && (v[17]==16 || v[17]==20) &&
+        v[18]>=0 && v[19]>v[18] && (v[18]>0)==(v[11]==1);
+}
 struct Moving {
  Row row;
  double vx=0,vy=0,vr=0,uncertaintyX=0,uncertaintyY=0;
@@ -44,6 +50,14 @@ struct Moving {
  bool steadyVelocity=false;
  double fullUntil=0,until=0;
  bool expired(int k)const{return until>0 && k>=until;}
+ int pauseAt=0,resumeAt=0;
+ Point resumeShift{};
+ bool paused(int k)const{return resumeAt && k>=pauseAt && k<resumeAt;}
+ Point linearDelta(int k)const{
+  Point d{vx*k,vy*k};
+  if(resumeAt && k>=resumeAt){d.x+=resumeShift.x;d.y+=resumeShift.y;}
+  return d;
+ }
 #ifdef REFUGE_ROOM
  ObservedArc arc{};
  LearnedPath learned{};
@@ -87,6 +101,19 @@ Moving observedMotion(const Row&r,const Row*previous,double dt){
  }
  // aux2 在预警中表示剩余帧数，不能将剩一帧的预警误读为普通弹速度。
  if(v[12]==0 && v[3]<=2 && v[16]==1){m.vx=v[14];m.vy=v[15];}
+ if(bulletTiming(v)){
+  m.row.v[17]-=16;
+  m.pauseAt=int(v[18]);m.resumeAt=int(v[19]);
+  // 停判前未知横移方向。停判后仅从连续观测取得漂移，恢复帧已走第一步正常速度。
+  Point drift{};
+  if(!m.pauseAt){
+   if(adjacent)drift={m.vx,m.vy};
+   m.vx=v[16]==2?v[14]:0;m.vy=v[16]==2?v[15]:0;
+  }
+  int steps=m.resumeAt-std::max(1,m.pauseAt);
+  m.resumeShift={(drift.x-m.vx)*steps,(drift.y-m.vy)*steps};
+  m.row.v[18]=m.row.v[19]=0;
+ }
 #ifdef REFUGE_ROOM
  if(v[12]==0 && v[3]==6){
   double dx=v[4]-v[18],dy=v[5]-v[19];
@@ -117,9 +144,21 @@ Moving observedMotion(const Row&r,const Row*previous,double dt){
  return m;
 }
 Row extrapolateObserved(const Moving&m,int k){
- Row r=m.row;double dx=m.vx*k,dy=m.vy*k;
+ Row r=m.row;
+ // 定时发射的光柱。原点是已显示的光源，aux0 为半长增量，aux1 为初始中心偏移。
+ if(r.v[3]==11 && r.v[12]==3 && r.v[17]==5){
+  if(k<r.v[16] || m.expired(k))return r;
+  double gain=(k-r.v[16])*r.v[14],a=r.v[8]*pi/180;
+  r.v[4]+=(r.v[15]+gain)*std::cos(a);
+  r.v[5]+=(r.v[15]+gain)*std::sin(a);
+  r.v[6]+=gain;r.v[11]=1;r.v[12]=1;r.v[17]=0;
+  return r;
+ }
+ auto d=m.linearDelta(k);
+ double dx=d.x,dy=d.y;
+ if(m.resumeAt)r.v[11]=!m.paused(k);
 #ifdef REFUGE_ROOM
- if(m.arc.speed){auto d=m.arc.displacement(m.vx,m.vy,k);dx=d.x;dy=d.y;}
+ if(m.arc.speed && (!m.resumeAt || k<m.pauseAt)){auto d=m.arc.displacement(m.vx,m.vy,k);dx=d.x;dy=d.y;}
 #endif
  // 不读取未来轨迹或变换程序。
  if(r.v[3]==11 && m.vr!=0){
@@ -257,6 +296,7 @@ struct Shape {
  Row row; double co,si,x0,x1,y0,y1; int type,id,part;
  Shape(const Row& r):row(r),type(int(r.v[3])),id(int(r.v[1])),part(int(r.v[2])) {
   if(beamTiming(row.v))row.v[17]-=8;
+  if(bulletTiming(row.v))row.v[17]-=16;
   const double* v=row.v;double a=std::abs(v[6]),b=std::abs(v[7]);
   co=std::cos(v[8]*pi/180);si=std::sin(v[8]*pi/180);
   if(type==1&&v[17]==2){co=v[14];si=v[15];}
@@ -1217,6 +1257,7 @@ struct Driver {
  LocalPlanner localPlanner;
 #ifdef REFUGE_ROOM
  PathLibrary paths;
+ RestartHistory restarts;
  RenewedTracks renewed;
 #endif
 #endif
@@ -1738,6 +1779,7 @@ struct Driver {
        r.v[11]==1 && r.v[16]==1 && old->second.row.v[3]==r.v[3]){
       const double *v=old->second.row.v;
       m.arc=ObservedArc::fit(old->second.priorSpeed,{v[14],v[15]},{m.vx,m.vy});
+      if(!m.resumeAt)restarts.apply(r,m.arc,p);
       if(m.arc.speed) ++trendSamples;
     }
 #endif
@@ -1989,6 +2031,8 @@ struct Driver {
    const auto *v=h.row.v;
    bool active=r.v[3]<=2 && r.v[12]==0 && r.v[11]==1 && r.v[16]==1;
    bool adjacent=active && h.tick==tick-1 && v[3]==r.v[3] && v[12]==0 && v[11]==1 && v[16]==1;
+   if(adjacent && h.hasPriorSpeed && !bulletTiming(r.v))
+    restarts.observe(r,h.priorSpeed,{v[14],v[15]},key,p);
    if(active){
     Point current{r.v[14],r.v[15]};
     if(!adjacent || std::hypot(current.x-v[14],current.y-v[15])>.65)
@@ -2070,7 +2114,7 @@ struct Driver {
    for(const auto&rows:reflected)if(!rows.empty()&&firstReflectionPrediction<0)firstReflectionPrediction=tick;
    auto appendForecast=[&](int begin,int end){for(int k=begin;k<end;++k){forecast.starts.push_back(forecast.rows.size());
     for(const auto &entry:motion){const auto&m=entry.second;Row r=m.row;
-     if(m.expired(k))continue;
+     if(m.expired(k)||m.paused(k))continue;
      auto phaseLaser=phaseLasers.find(int(r.v[1]));
      if(phaseLaser!=phaseLasers.end()&&r.v[3]==3){
       const auto&h=phaseLaser->second;

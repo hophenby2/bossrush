@@ -775,8 +775,9 @@ local function spawn_pattern(x, y, d)
                     speed = ran:Float(0, d.speed1 - d.speed2) + d.speed2
                 end
             end
-            spawn_one(d.recs, x, y, add_norm(angle), speed, d.btype, d.color,
+            local b = spawn_one(d.recs, x, y, add_norm(angle), speed, d.btype, d.color,
                     d.flags, d.start, d.transformSound)
+            if d.pauseClock then b._warningPauseClock = d.pauseClock end
         end
     end
 end
@@ -820,6 +821,7 @@ function EX.shoot(who, x, y, a)
         count1 = a.count1 or 1, count2 = a.count2 or 1,
         speed1 = a.speed1, speed2 = a.speed2, angle = a.angle,
         angleStep = a.step, flags = a.flags, start = a.start,
+        pauseClock = a.pauseClock,
         recs = copy_records(who),
         spawnSound=a.spawnSound or who.th08_spawn_sound or 7,
         transformSound=a.transformSound or who.th08_transform_sound or 25,
@@ -37579,6 +37581,12 @@ local function reisen_ex12(marker, dir_th08)
                 b.ex_vx = math.cos(b.ex_angle) * b.ex_speed * EX.fm
                 b.ex_vy = math.sin(b.ex_angle) * b.ex_speed * EX.fm
             else
+                -- 只记停判前已显示、已生效的速度，不读取解停后的变换程序。
+                if b.colli then
+                    b._warningPauseVX, b._warningPauseVY = b.ex_vx, b.ex_vy
+                else
+                    b._warningPauseVX, b._warningPauseVY = nil, nil
+                end
                 OriginalBulletVisual.reisen_phase(b,0)
                 b.colli = false
                 b.ex_vx = ux * FREEZE_SPEED * EX.fm
@@ -37688,6 +37696,7 @@ familiar_cls = class.th08_combat.actor("ecldata5:68", {
 ---count1 = 2、count2 = 1 ⇒ 两发按 180° 对开。
 local function gun_shoot(fam, g)
     EX.shoot(fam, fam.x, fam.y, {
+        pauseClock = fam.c456_clock,
         op = 99, type = GUN_TYPE, color = EX.color(g.color),
         count1 = 2, count2 = 1,
         speed1 = g.speed, speed2 = GUN_SPEED2,
@@ -37734,6 +37743,7 @@ end
 local function spawn_familiar(owner, x_th08, y_th08, ang, color, fast_flags)
     local fam = New(familiar_cls, x_th08 - 192, 224 - y_th08,
             ang, color, fast_flags)
+    fam.c456_clock = owner.c456_clock
     owner.c456_fams[#owner.c456_fams + 1] = fam
     familiar_step(fam)
     return fam
@@ -37913,6 +37923,7 @@ local function card_init(owner)
     EX.clear_records(owner)
     EX.pool_clear()
     owner.c456_t = 0
+    owner.c456_clock = {}
     owner.c456_pc = 1
     owner.c456_gen = nil
     owner.c456_eyes = nil
@@ -37939,6 +37950,11 @@ local function card_frame(owner)
         owner.c456_pc = owner.c456_pc + 1
         ins[2](owner)
     end
+    -- 两组弹共享可见的停判/解停节拍。解停帧起，倒计时转向下一轮。
+    local t = owner.c456_t
+    if t >= THAW_T then t = t - (LOOP_T - LOOP_RESET_T) end
+    owner.c456_clock.stop = math.max(0, FREEZE_T - t)
+    owner.c456_clock.resume = THAW_T - t
     owner.c456_t = owner.c456_t + 1
 
     ---② 帧尾的子 context（low_select_next_context，EclRun.cpp:191-209）：按槽序 0 → 1。

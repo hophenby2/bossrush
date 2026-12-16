@@ -47,6 +47,37 @@ static void observe(const NativeFrame &f) {
             t = -1;
     }
     std::vector<Record> rows;
+#if NATIVE_GAME == 8
+    // ecldata4b Sub65：使魔落在底边后给出光柱的方向和点亮倒计时。
+    // 只读当帧已显示的使魔，不从后续激光反推发射位置或随机角。
+    if (f.stage == 4 && (f.flags & 1) && f.spell == 96) {
+        for (int i = 0; i < 480; ++i) {
+            const uintptr_t enemy = 0x577f20 + (i + 1) * 0x53d0, ctx = enemy + 0x7f8;
+            if (!(at<unsigned>(enemy + 0x3324) & 1) || at<short>(ctx + 0x224) != 65)
+                continue;
+            const int age = at<int>(ctx + 12);
+            const double x = at<float>(enemy + 0x2d88), y = at<float>(enemy + 0x2d8c);
+            if (age < 120 || age > 180 || std::abs(y - 448.) > .01)
+                continue;
+            Record r{};
+            r[0] = f.counter;
+            r[1] = -1 - i;
+            r[2] = 15;
+            r[3] = 3;
+            r[4] = x - 192.;
+            r[5] = 224. - y;
+            r[6] = 1200;
+            r[7] = 4;
+            r[8] = -at<float>(ctx + 0x38) * 180. / 3.141592653589793;
+            r[12] = 3;
+            r[14] = 15;  // 每帧延伸的半长
+            r[16] = 181 - age;
+            r[17] = 8 + 5;
+            r[19] = r[16] + 40;
+            rows.push_back(r);
+        }
+    }
+#endif
     for (int i = 0; i < count; i++) {
         uintptr_t b = manager + base + i * stride;
         int state = at<unsigned short>(b + stateAt);

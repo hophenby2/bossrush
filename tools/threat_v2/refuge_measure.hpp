@@ -185,9 +185,9 @@ struct Difficulty {
             int dt=t-past.t;
             for(const auto &m:past.visible) {
                 auto r=m.row.v;
-                if (m.expired(dt)) continue;
+                if (m.expired(dt) || m.paused(dt)) continue;
                 // 只知道创建范围的软提示不能作为准确预测抵消漏判。
-                if (r[12]==3 && ((r[17]!=1 && r[17]!=3) || r[16]>dt)) continue;
+                if (r[12]==3 && ((r[17]!=1 && r[17]!=3 && !(r[3]==11 && r[17]==5)) || r[16]>dt)) continue;
                 if (r[12]==0 && r[3]<=2 &&
                     std::hypot(std::max(0.,std::abs(r[4]-past.p.x)-r[6]),
                                std::max(0.,std::abs(r[5]-past.p.y)-r[7]))>40) outside[id(m.row)]|=1<<j;
@@ -200,8 +200,9 @@ struct Difficulty {
                 if(straight) {
                     Row flat=q;
                     if(r[12]==0 && r[3]<=2) {
-                        flat.v[4]=r[4]+m.vx*dt;
-                        flat.v[5]=r[5]+m.vy*dt;
+                        auto d=m.linearDelta(dt);
+                        flat.v[4]=r[4]+d.x;
+                        flat.v[5]=r[5]+d.y;
                     }
                     if(nearby(flat))straight->add(flat,playerMotion.level);
                 }
@@ -262,7 +263,7 @@ struct Difficulty {
             if(r[12]==3) {
                 ++out[15];
                 double kind=r[17]-(beamTiming(r)?8:0);
-                if(kind==1 || kind==3 || kind==4)++out[16];
+                if(kind==1 || kind==3 || kind==4 || kind==5)++out[16];
             }
             if(r[12]==0 && r[11]==1 && std::abs(r[4])<=192 && std::abs(r[5])<=224) ++out[14];
         }
@@ -275,7 +276,7 @@ struct Difficulty {
         if(t%3==0) views.push_back({t,p,{}});
         for(const auto &e:motion) {
             auto r=e.second.row.v;
-            if(t%3 || r[12]==2 || r[12]>4 || (r[11]!=1 && r[12]!=3 && r[3]!=10 && r[3]!=15)) continue;
+            if(t%3 || r[12]==2 || r[12]>4 || (r[11]!=1 && !e.second.resumeAt && r[12]!=3 && r[3]!=10 && r[3]!=15)) continue;
             Moving m=e.second;
             if(r[12]==0 && r[3]<=2) {
                 if(r[16]==1) {m.vx=r[14];m.vy=r[15];}

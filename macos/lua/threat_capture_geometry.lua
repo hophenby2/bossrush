@@ -265,9 +265,21 @@ function G.fixedWarning(o,emit)
         emit(o,201,3,o.x,o.y,0,o.l2,o.rot,false,3,nil,0,w,wait,1)
     end
 end
+-- 已落位的发射源与随后生成的预热线共用一段时序。移植宿主在创建后一帧
+-- 只开中点判定，再下一帧才是已长至 90 px 的光柱。预告本身没有当前判定。
+local function risingBeam(o,emit,x,y,angle,wait,tick)
+    if wait>=0 then
+        emit(o,16,11,x,y,4,4,angle,false,3,tick,0,30,wait+1,13,0,wait+2)
+    end
+    emit(o,15,11,x,y,45,4,angle,false,3,tick,15,45,wait+2,13,0,wait+42)
+end
 function G.nativeWarning(o,g,emit)
     if not g or g.phase~=1 or o._native_cancelled or o.hide or (o.pl_alpha or 255)<=0 then return end
     local wait,middle=G.laserWait(o,g)
+    if o.l451_ang and wait and wait>0 then
+        risingBeam(o,emit,o.x,o.y,o.rot,wait-2)
+        return
+    end
     local length=o.l1+o.l2+o.l3
     local w=(g.width or o.w)/2
     if length<=0 or w<=0 or wait==0 then return end
@@ -515,9 +527,8 @@ function G.object(o,emit,issue,sourceTick,contactPrepared,volumeContext,firstSub
     local active=enabled(o)
     -- 使魔落位后的光柱预告属于已见信息，不能等激光对象出生才让规划器看见。
     -- 使用现有Sub65状态：120帧结束位移、180帧发光；不修改攻击或消费随机数。
-    if o.f_lf0 and o.f_color and o.f_t and not o.f_move and o.f_t<=180 then
-        emit(o,15,3,x,y,0,2400,-math.deg(o.f_lf0),false,3,sourceTick,
-            0,8,181-o.f_t,4)
+    if o.f_lf0 and o.f_color and o.f_t and not o.f_move and o.f_t<=180 and not o.hide then
+        risingBeam(o,emit,x,y,-math.deg(o.f_lf0),181-o.f_t,sourceTick)
     end
     if o.th07_doll or o.th07_contact_box then
         -- 人偶可受弹与体术开关独立，不可受弹不等于没有体术。
@@ -598,8 +609,20 @@ function G.object(o,emit,issue,sourceTick,contactPrepared,volumeContext,firstSub
         -- 夏夜祭普通弹的出生显形期。只在已有弹体和碰撞尺寸时登记。
         emit(o,201,shape,x,y,a,b,rot,false,3,sourceTick,0,0,9-o.age,3)
     end
+    -- 普通弹的 aux3 位 16 标记末两列是停判、解停倒计时。停判期间横移由相邻位置观测。
+    local clock=o._warningPauseClock
+    local stop,resume
+    if role==0 and shape==2 and clock and clock.stop and not o.hide and (o.ex_despawn or 0)==0 then
+        if active and clock.stop>0 then
+            stop,resume=clock.stop,clock.resume
+        elseif not active and clock.stop==0 then
+            stop,resume=0,clock.resume
+            vx,vy,known=o._warningPauseVX or 0,o._warningPauseVY or 0,o._warningPauseVX and 2 or 0
+        end
+        if stop then manualContact=manualContact+16 end
+    end
     emit(o,0,shape,x,y,a,b,rot,active,role,sourceTick or (mhj and (mhj.controller and mhj.controller.time or mhj.age)) or (s and s.c.time),
-        vx,vy,known,manualContact)
+        vx,vy,known,manualContact,stop,resume)
     if mhj and mhj.is_projectile and role==0 then
         local spring=springObject(o)
         local runtime=spring and TH37.runtime or TH39.runtime

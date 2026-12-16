@@ -154,7 +154,9 @@ def measure(z, start, end, *, trend=False):
         # 两次均用本局同一段的 25 列测量，旧分对应调整前的安全区公式。
         stats['previous']=describe(series,start,width=width,safety=safety,previous_safety=True)['score']
         stats['switches']=int(np.count_nonzero(series[:,0]))
-        stats['sensitive']=int(np.count_nonzero((series[:,0] > 0) & np.any(series[:,3:6] > 0,axis=1)))
+        timed = np.any(series[:,4:6] > 0,axis=1)
+        stats['sensitive']=int(np.count_nonzero((series[:,0]>0) & timed))
+        stats['hold_only']=int(np.count_nonzero((series[:,0]>0) & (series[:,3]>0) & ~timed))
         for name,value in zip(SAFETY_FIELDS, safety.mean(axis=0,dtype='f8')):
             stats[name]=value if name=='incoming' else value*100
     curve = stats.pop('curve')

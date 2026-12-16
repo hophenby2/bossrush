@@ -90,9 +90,18 @@ struct SafetyGrid {
     // 对矩形判定取两侧极限方向的轴向包围，真实碰撞不使用这个范围。
     static Point forecastPadding(const Moving &m, int elapsed, double margin) {
         const double pad = margin + .5 * pitch;
+        Point extra{};
+#ifdef REFUGE_ROOM
+        if (m.arc.restartAt && elapsed >= m.arc.restartAt) {
+            Point spread = directionPerceptionSpread(m.arc.restartVelocity);
+            const int tail = elapsed - m.arc.restartAt + 1;
+            extra = {tail*std::abs(spread.x),tail*std::abs(spread.y)};
+            elapsed -= tail;
+        }
+#endif
         // 沿两个轴分别保留实测位移的波动。额外误差最多 6 像素，匀速时为零。
-        return {pad + elapsed * std::abs(m.uncertaintyX) + std::min(6., elapsed * m.jitter.x),
-                pad + elapsed * std::abs(m.uncertaintyY) + std::min(6., elapsed * m.jitter.y)};
+        return {pad + extra.x + elapsed * std::abs(m.uncertaintyX) + std::min(6., elapsed * m.jitter.x),
+                pad + extra.y + elapsed * std::abs(m.uncertaintyY) + std::min(6., elapsed * m.jitter.y)};
     }
     static Bits range(int left, int right) {
         left = std::max(0, left);
@@ -185,8 +194,8 @@ struct SafetyGrid {
             auto hint = lasers.find(int(r[1]));
             bool phase = r[3] == 3 && hint != lasers.end();
             bool warning = r[12] == 3 && (r[17] == 1 || r[17] == 2 || r[17] == 4);
-            bool timedObject = r[12] == 3 && r[17] == 3;
-            bool forecast = r[11] == 1;
+            bool timedObject = r[12] == 3 && (r[17] == 3 || (r[3] == 11 && r[17] == 5));
+            bool forecast = r[11] == 1 || m.resumeAt;
 #ifdef REFUGE_ROOM
             // 已观测到运动信息的普通弹可能在下一次可控输入前生效。
             // 只凭当前观测做保守投影，不推断何时激活，也不改变实际碰撞开关。
@@ -204,7 +213,7 @@ struct SafetyGrid {
             if constexpr (pitch == 1 && side > 1) {
                 // 直线投影连同最大模糊包络都在窗口同一侧时，跳过整条弹道。
                 // 这里只裁剪精细窗口，全屏安全区仍会计算这些弹。
-                if (!m.arc.speed && !m.learned.samples && !m.flow.x && !m.flow.y && type == 2 && r[8] == 0 && m.vr == 0) {
+                if (!m.resumeAt && !m.arc.speed && !m.learned.samples && !m.flow.x && !m.flow.y && type == 2 && r[8] == 0 && m.vr == 0) {
                     const int end = delay + skip + horizon * spacing;
                     auto pad = forecastPadding(m, end, margin + holdMargin);
                     auto outside = [end](double p, double speed, double extent, int limit) {
@@ -227,12 +236,13 @@ struct SafetyGrid {
                 if constexpr (side == 1)
                     if (!free[j][0]) continue;
                 if (m.expired(t)) break;
+                if (m.paused(t)) continue;
                 if ((timedObject || (warning && r[17] != 2)) && t < r[16])
                     continue;
-                Point delta{t * m.vx, t * m.vy};
+                Point delta = m.linearDelta(t);
                 double beamLength = r[7];
 #ifdef REFUGE_ROOM
-                if (m.arc.speed) delta = m.arc.displacement(m.vx, m.vy, t);
+                if (m.arc.speed && (!m.resumeAt || t<m.pauseAt)) delta = m.arc.displacement(m.vx, m.vy, t);
                 bool learned = !phase && m.learned.project(t, delta, beamLength);
                 if (m.flow.x || m.flow.y)
                     delta = {t*m.flow.x,t*m.flow.y};
@@ -370,7 +380,7 @@ struct SafetyGrid {
 #ifdef REFUGE_ROOM
                 // 减速趋零的时刻最不可靠。允许弹还停在原处，也允许它沿旧方向
                 // 缓慢前进一段。只扩大预测区域，绝不写入下一次起动的速度或时点。
-                if (m.arc.acceleration < 0) {
+                if (m.arc.acceleration < 0 && !m.arc.restartAt) {
                     double left = t + 1 + m.arc.speed / m.arc.acceleration;
                     if (left > 0) {
                         double half = std::min(12., left) * .5 / m.arc.speed;

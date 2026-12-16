@@ -30,7 +30,7 @@ def measure(game, trace, folder, probe, comparison, keys):
             rep, table[matched[begin:end], 3:5], rtol=0, atol=0.00005
         ):
             raise ValueError(f"{key} 原版轨迹与对照不一致")
-        frames, _ = field_rows(game, table, raw, offset, matched[begin:end])
+        frames, _ = field_rows(game, table, raw, offset, matched[begin:end], spell)
         lib.refuge_reset(LEVEL[game])
         lib.refuge_host_float_storage(0)
         lib.refuge_configure_capture(0, 208)

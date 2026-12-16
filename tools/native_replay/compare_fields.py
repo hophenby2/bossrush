@@ -48,7 +48,18 @@ def field_index(folder, trace):
     return table, raw, offset, matched
 
 
-def observe(raw, previous, game, half):
+def pause_window(game, stage, spell, elapsed):
+    """旧版原作采集缺少停判时钟，按来源脚本补回可知的两个事件，不读后续弹场。"""
+    # TH08 ecldata5 Sub66 的两组 ins_136(12,0) 共用同一时钟。
+    # t=540 回卷并在同帧执行 t=340。仅还原事件，不把符卡编号传给求解器。
+    if (game, stage, spell) != (8, 5, 107):
+        return None
+    stop, resume, period = 340, 440, 200
+    cycle = max(0, 1 + (elapsed - resume) // period)
+    return max(0, stop + cycle * period - elapsed), resume + cycle * period - elapsed
+
+
+def observe(raw, previous, game, half, pause=None):
     """移植求解器使用合并判定。删去未提供给求解器的调试字段及对象内部速度。"""
     attack = raw[(raw[:, 12] == 0) | (raw[:, 12] == 1) | (raw[:, 12] == 3)]
     if game == 10:
@@ -59,6 +70,10 @@ def observe(raw, previous, game, half):
         raise ValueError("未适配的攻击几何")
     r = attack.copy()
     bullet = r[:, 3] == 2
+    # 已落位的光源给出最大半长与每帧增加的半长。转换为点亮帧的
+    # 判定半长和中心偏移，只有判定尺寸叠加自机框，发射点保持原位。
+    emitter = (~bullet) & (r[:, 12] == 3) & (r[:, 17] == 13)
+    r[emitter, 6] = r[emitter, 15] = r[emitter, 14]
     r[:, 6:8] += half
     r[~bullet, 3] = 11
     r[bullet, 17] = 4
@@ -77,6 +92,19 @@ def observe(raw, previous, game, half):
         valid = np.max(np.abs(v), axis=1) <= 32
         r[rows[valid], 14:16] = v[valid]
         r[rows[valid], 16] = 1
+        if pause and pause[0] == 0:
+            # 只继承同一弹连续可见的实测速度。横移从相邻位置算，不能拿它当解停速度。
+            r[bullet & (r[:, 11] == 0), 14:17] = 0
+            prior = previous[b]
+            normal = (prior[:, 11] == 1) & (prior[:, 16] == 1)
+            remembered = (prior[:, 17] == 20) & (prior[:, 16] == 2)
+            known = valid & (r[rows, 11] == 0) & (normal | remembered)
+            r[rows[known], 14:16] = prior[known, 14:16]
+            r[rows[known], 16] = 2
+    if pause:
+        affected = bullet & (r[:, 11] == int(pause[0] > 0))
+        r[affected, 17] += 16
+        r[affected, 18:20] = pause
     return r
 
 
@@ -180,14 +208,14 @@ def solve(lib, ptr, level, start, frames, dest):
     return pos[:-1], meta
 
 
-def field_rows(game, table, raw, offset, indices):
+def field_rows(game, table, raw, offset, indices, spell=None):
     previous, frames, geometry, beams = [], [], [], {}
     for t, ix in enumerate(indices):
         part = raw[offset[ix] + 4 : offset[ix + 1]].reshape(-1, 20)
         half = table[ix, 5:7]
         if np.any(half < 0) or np.any(half > 6):
             raise ValueError((int(table[ix, 0]), ix, half))
-        obs = observe(part, previous, game, half)
+        obs = observe(part, previous, game, half, pause_window(game, table[ix, 0], spell, t))
         obs[:, 0] = t
         if game == 10:
             for a in obs[obs[:, 3] == 11, 1]:
@@ -214,7 +242,7 @@ def bench(game, folder, trace, libpath, out, stages=None):
         points = trace[begin:end]
         rep = np.array([[f["x"], f["y"]] for f in points])
         ok = np.array([f["state"] == (1 if game == 10 else 0) for f in points])
-        frames, geometry = field_rows(game, table, raw, offset, matched[begin:end])
+        frames, geometry = field_rows(game, table, raw, offset, matched[begin:end], spell)
         dest = out / f"{stage}-{points[0]['counter']}"
         ai, meta = solve(lib, ptr, LEVEL[game], rep[0], frames, dest)
         ref, rep_hits, pressure = evaluate(geometry, rep, ok)
