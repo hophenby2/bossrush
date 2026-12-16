@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""在独立临时目录检查六作的 Sub 原生接口，不载入玩家存档或回放。"""
+"""在独立临时目录检查六作与秋霜玉的 Sub 原生接口，不载入玩家存档或回放。"""
 import argparse
 import shutil
 import subprocess
@@ -13,12 +13,13 @@ def prepare(work, engine, dll_dir):
     shutil.copy2(engine, work/'LuaSTGSub.exe')
     for dll in ('d3dcompiler_47.dll', 'xaudio2_9redist.dll'):
         shutil.copy2(dll_dir/dll, work/dll)
-    for folder in ('mod/GAME/original', 'Resources/OriginalAudio', 'Resources/Original/16'):
+    for folder in ('mod/GAME/original', 'Resources/OriginalAudio', 'Resources/Original/16', 'Resources/SSG'):
         shutil.copytree(ROOT/folder, work/folder)
     white = Path('Resources/th43/effect/white.png')
     (work/white.parent).mkdir(parents=True)
     shutil.copy2(ROOT/white, work/white)
     shutil.copy2(ROOT/'windows/tests/official_six.lua', work/'core.lua')
+    shutil.copy2(ROOT/'windows/tests/ssg.lua', work/'ssg.lua')
 
 
 def main():
@@ -42,7 +43,7 @@ def main():
         message = result.read_text(encoding='utf-8')
         if message != 'OK':
             raise RuntimeError(message)
-        print('六作 Sub 接口检查通过，覆盖 194 个音效槽、TH16 图元及 PC-98 三作的双层画面和 PCM。')
+        print('六作与秋霜玉 Sub 接口检查通过，覆盖 194 个音效槽、TH16 图元及 PC-98 三作的双层画面和 PCM。')
 
 
 if __name__ == '__main__':

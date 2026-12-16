@@ -73,6 +73,10 @@ def check_dat(a):
             assert (payload/actual).read_bytes()==candidate.read_bytes(),name
             count+=1
         expected.update({'windows/file_index.lua','windows/resume-version.txt'})
+        license=a.root/'native/ssg/upstream/LICENSE'
+        if license.is_file():
+            expected.add('windows/SSG-LICENSE.txt')
+            assert (payload/'windows/SSG-LICENSE.txt').read_bytes()==license.read_bytes(),'秋霜玉许可文本不一致'
         if alias_file.is_file():expected.add('windows/asset_aliases.lua')
         if frames:expected.add('windows/asset_atlases.lua')
         if split:expected.update({'windows/package.lua','windows/resources.lua'})

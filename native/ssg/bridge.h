@@ -4,7 +4,11 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+#if defined(_WIN32)
+#define BRSSG_API __declspec(dllexport)
+#else
 #define BRSSG_API __attribute__((visibility("default")))
+#endif
 typedef struct { float x, y; uint32_t color; } BRSSG_VERTEX;
 typedef struct {
     int kind, texture, layer, blend;
@@ -37,6 +41,7 @@ BRSSG_API int BRSSG_Begin(const BRSSG_REQUEST*);
 BRSSG_API void BRSSG_Stop(void);
 BRSSG_API int BRSSG_Next(const void*, size_t, const void*, size_t, const void*, size_t, int);
 BRSSG_API void BRSSG_Step(int keys, int invincible);
+BRSSG_API void BRSSG_StepTouch(int keys, int invincible, int dx, int dy);
 BRSSG_API const BRSSG_STATE* BRSSG_State(void);
 BRSSG_API const BRSSG_DRAW* BRSSG_Draw(int* count, int project);
 BRSSG_API const BRSSG_ENEMY* BRSSG_Enemies(int* count);

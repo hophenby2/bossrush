@@ -35,7 +35,9 @@ function V.install()
  setting.androidPortrait=q.portrait==true
  if AndroidPortrait then AndroidPortrait.configure(setting)end
  local name=q.kind=='practice'and'official_six_test.lua'or q.kind=='war'and'official_six_war_test.lua'
- if q.kind=='sequence'then
+ if q.kind=='practice'and q.game==100 then name='ssg_test.lua'
+ elseif q.kind=='sequence'and q.key:match('^ssg_')then name='ssg_sequence_test.lua'
+ elseif q.kind=='sequence'then
   local game=assert(tonumber(q.key:match('^th(%d+)_')))
   name=game<6 and'official_pc98_sequence_test.lua'or'official_six_sequence_test.lua'
  end
@@ -72,10 +74,12 @@ function V.install()
   local function sample()
    if not player or not IsValid(player)or AndroidInput.loading()or AndroidInput.menuMode()then return end
    local works={[11]=TH44,[12]=TH45,[16]=TH46,[2]=TH47,[4]=TH48,[5]=TH49}
-   local m=works[q.works[1].game].session.active;local root=m and m.root
+   local game=q.game or q.works[1].game;local work=game==100 and TH50 or works[game]
+   local m=work.session.active;local root=m and m.root
    if not root or not IsValid(root)then return end
-   local game=q.works[1].game;local x,y
-   if game==11 then x,y=m.controller.player.x,224-m.controller.player.y
+   local x,y
+   if game==100 then local s=root.lib.BRSSG_State()[0];x,y=s.x/64-320,240-s.y/64
+   elseif game==11 then x,y=m.controller.player.x,224-m.controller.player.y
    elseif game==12 then local p=root.runtime.controller.player;x,y=p.x,224-p.y
    elseif game==16 then local p=root.runtime.player.pos;x,y=p.x,224-p.y
    elseif game==2 then local p=root.session.world.player;x,y=p.x-208,176-p.y
@@ -83,7 +87,7 @@ function V.install()
    else local p=root.session.world.player;x,y=p.x/16-192,184-p.y/16 end
    samples[#samples+1]={frame=display_frame,x=x,y=y,carrier_x=player.x,carrier_y=player.y,
     target_x=KeyState.touch_x,target_y=KeyState.touch_y}
-   if root.audio and PC98NativeAudio then samples[#samples].audio=PC98NativeAudio.stats(root.audio)end
+   if game<6 and root.audio and PC98NativeAudio then samples[#samples].audio=PC98NativeAudio.stats(root.audio)end
    if #samples>900 then table.remove(samples,1)end
    local w=lstg.world
    local f=assert(io.open('User/official-six-touch.json.tmp','wb'))

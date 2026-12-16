@@ -46,6 +46,9 @@ def verify(path,root,kind):
         if kind=='windows':assert prefix+'LuaSTGSub.exe' in names
         if kind=='android':
             assert 'lib/arm64-v8a/libcocos2dlua.so' in names
+            if (root/'native/ssg/bridge.h').exists():
+                assert 'lib/arm64-v8a/libbossrush_ssg.so' in names
+                assert archive.read(prefix+'SSG-LICENSE.txt')==(root/'native/ssg/upstream/LICENSE').read_bytes()
             for source in (root/'android/lua').rglob('*.lua'):
                 assert same(source,archive.read(prefix+'android/'+source.relative_to(root/'android/lua').as_posix()))
         if kind=='mac':

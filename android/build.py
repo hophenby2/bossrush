@@ -368,6 +368,7 @@ def prepare_assets():
             atlas_report['logical_images'],atlas_report['textures_before'],atlas_report['textures_after'],
             (atlas_report['zip_bytes_before']-atlas_report['zip_bytes_after'])/1048576,atlas_report['prepare_seconds']),flush=True)
     from texture_atlas import manifest as atlas_manifest
+    shutil.copy2(GAME/'native/ssg/upstream/LICENSE',destination/'SSG-LICENSE.txt')
     write_utf8(destination/'asset_atlases.lua',atlas_manifest(atlas_frames))
     write_utf8(BUILD/'asset-pruning.json', json.dumps(excluded, ensure_ascii=False, indent=2)+'\n')
     print(f'裁剪开发资料及宿主已替代资源：{len(excluded)}个', flush=True)
@@ -439,7 +440,17 @@ def native_build(sdk, ndk, jobs):
     run('cmake', '--build', native, '--target', 'cocos2dlua', '-j', jobs)
 
 
-def package_apk(sdk, ndk, assets):
+def build_ssg(ndk,jobs):
+    # 独立 NDK 库也随源码快照构建，避免只更新 Lua 时遗留旧的 C ABI。
+    sys.path.insert(0,str(GAME/'tools/ssg-tests'))
+    from build_native import build
+    cache=BUILD/'ssg'
+    target=cache/'libbossrush_ssg.so'
+    build(target,cache,ndk=ndk,abi=ABI,jobs=jobs)
+    return target
+
+
+def package_apk(sdk, ndk, assets, ssg):
     tools = max((sdk / 'build-tools').iterdir(), key=lambda p: tuple(map(int, p.name.split('.'))))
     platforms = sorted((sdk / 'platforms').glob('*/android.jar'))
     android_jar = platforms[-1]
@@ -483,7 +494,7 @@ def package_apk(sdk, ndk, assets):
         '--min-api', '28', '--lib', android_jar, '--output', dex, class_archive, *jars)
     unsigned = BUILD / 'unsigned.apk'
     shutil.copy2(BUILD / 'resources.apk', unsigned)
-    libs = sorted(NATIVE.rglob('*.so'))
+    libs = [ssg,*sorted(NATIVE.rglob('*.so'))]
     if not any(p.name == 'libcocos2dlua.so' for p in libs):
         raise RuntimeError('原生引擎尚未生成 libcocos2dlua.so，不能生成空壳 APK')
     triplet = {'arm64-v8a':'aarch64-linux-android', 'x86_64':'x86_64-linux-android'}[ABI]
@@ -512,6 +523,7 @@ def package_apk(sdk, ndk, assets):
             if path.is_file():
                 apk.write(path, 'assets/' + path.relative_to(assets).as_posix(), compress_type=asset_compression(path))
     sign_apk(tools, keytool, unsigned)
+    write_utf8(BUILD/'packaged-ssg.sha256',hashlib.sha256(ssg.read_bytes()).hexdigest())
 
 
 def sign_apk(tools, keytool, unsigned):
@@ -607,20 +619,23 @@ def main():
         return
     sdk = Path(os.environ.get('ANDROID_HOME', str(Path.home() / 'Library/Android/sdk')))
     ndk = Path(os.environ.get('ANDROID_NDK_HOME', str(sdk / 'ndk' / LOCK['ndk'])))
+    ssg=build_ssg(ndk,args.jobs)
     if args.update_assets:
         unsigned = BUILD / 'unsigned.apk'
         if not unsigned.exists():
             raise RuntimeError('请先完成一次完整构建')
         previous = BUILD / 'packaged-manifest.sha256'
-        if not previous.exists() or previous.read_text().strip() != hashlib.sha256(manifest.read_bytes()).hexdigest():
+        marker=BUILD/'packaged-ssg.sha256'
+        if (not marker.exists() or marker.read_text().strip()!=hashlib.sha256(ssg.read_bytes()).hexdigest()
+                or not previous.exists() or previous.read_text().strip()!=hashlib.sha256(manifest.read_bytes()).hexdigest()):
             # 安装清单在APK的二进制资源中；版本变更不能只替换Lua后沿用旧清单。
-            package_apk(sdk, ndk, assets)
+            package_apk(sdk, ndk, assets, ssg)
             return
         current = {p.relative_to(BUILD).as_posix(): p for p in assets.rglob('*') if p.is_file()}
         changed = []
         with zipfile.ZipFile(unsigned) as archive:
             if any(name.startswith('assets/') and name not in current for name in archive.namelist()):
-                package_apk(sdk, ndk, assets)
+                package_apk(sdk, ndk, assets, ssg)
                 return
             for name, path in current.items():
                 try:
@@ -655,7 +670,7 @@ def main():
         raise RuntimeError(f'缺少 NDK {LOCK["ndk"]}：{ndk}')
     if not args.package_only:
         native_build(sdk, ndk, args.jobs)
-    package_apk(sdk, ndk, assets)
+    package_apk(sdk, ndk, assets, ssg)
 
 
 if __name__ == '__main__':

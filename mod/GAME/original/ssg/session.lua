@@ -54,6 +54,7 @@ function M.start(case,options)
  }
  local root=E.create({stage=case.stage,rank=case.rank,weapon=options.continuous and m.weapon or case.prefix_weapon or 0,seed=options.continuous and ran:Int(0,2147483647)or 1,project=m.project},services)
  m.root=root
+ if not m.project then root.touch_motion=dofile('mod/GAME/original/native_touch.lua').bind(m.carrier,64,320,240,root)end
  if not options.continuous then root.preroll=F.prepare(root.lib,case)end
  root.lib.BRSSG_Loadout(m.weapon,m.state.power,math.max(0,m.state.life),m.state.bombs,1)
  E.affixes.start(root)

@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-16",
+  "windows": {
+    "scope": "MinGW-w64 + Wine，x64 LuaJIT 测试程序通过 ffi.C 访问内嵌核心，与关闭项目回调的上游核心 DLL 对照。未在完整 Sub 客户端验证绘制和音频。",
+    "cases": 224,
+    "flows": 1344,
+    "routes": 150,
+    "frames": 1868275,
+    "pool_samples": 31080,
+    "draw_samples": 10312,
+    "move_callbacks": 108467,
+    "sub_compile_units": 30,
+    "dat_roundtrip_files": 131,
+    "core_sha256": "d401351264f757c1379713f63db4613f2d09456b281b4cb50c18d6732747ae14",
+    "diff_sha256": "bcd93e6bb4aadc2cd2b26a37ed8d02a2bb2a277d6b98836bbba068b2f9d299a6"
+  },
+  "android": {
+    "scope": "Android 16 ARM64 无头模拟器，诊断 APK，固定输入与诊断无敌。除实际拖动检查外均为加速运行。",
+    "apk_sha256": "206968f60806633c4c4359f92d622b775987d4e9cacf63d8255718197a45cb1e",
+    "source_fingerprint": "8c7dc0687066b68f17033cf65d6eb439f667e0366a8143c10c59c8cd28773ede",
+    "library_sha256": "3088089b8ac0940d1de7938592d92525291d1d90bd380740d127367f38e0a857",
+    "renderer": "OpenGL ES 3.0 (4.1 Metal - 89.4) / Android Emulator OpenGL ES Translator (Apple M4 Max) / GL error=0",
+    "practice": [
+      {
+        "key": "500001/original:wide",
+        "ticks": 2511,
+        "source_renders": 7320,
+        "remaining": 0,
+        "reason": "script_boundary"
+      },
+      {
+        "key": "500160/original:homing",
+        "ticks": 352,
+        "source_renders": 246,
+        "remaining": 0,
+        "reason": "script_boundary"
+      },
+      {
+        "key": "500224/original:laser",
+        "ticks": 832,
+        "source_renders": 318,
+        "remaining": 0,
+        "reason": "script_boundary"
+      },
+      {
+        "key": "500199/project:reimu_player",
+        "ticks": 1748,
+        "source_renders": 492,
+        "remaining": 0,
+        "reason": "script_boundary"
+      }
+    ],
+    "drag": [
+      {
+        "before_x": -0.5,
+        "after_x": 151.625,
+        "touch_samples": 10
+      },
+      {
+        "before_x": 151.625,
+        "after_x": 2.25,
+        "touch_samples": 9
+      }
+    ],
+    "sequences": [
+      {
+        "key": "ssg_lunatic",
+        "machine": "wide",
+        "chapters": 6,
+        "frames": 62678,
+        "remaining": 0,
+        "screenshots": 6
+      },
+      {
+        "key": "ssg_extra",
+        "machine": "project:reimu_player",
+        "chapters": 1,
+        "frames": 29517,
+        "remaining": 0,
+        "screenshots": 1
+      }
+    ],
+    "war": {
+      "seed": 45734,
+      "completed": 38,
+      "affixes": 33,
+      "frames": 59517,
+      "screenshots": 34,
+      "short_battles": [
+        3,
+        5,
+        8,
+        33
+      ],
+      "note": "第 180 个原作 tick 后截图。四场短战斗在此之前结束，均检查了绘制、伤害和结算。"
+    }
+  }
+}

@@ -92,7 +92,7 @@ def production_zip(apk):
    records[name]=hashlib.sha256(z.read(name)).hexdigest()
  return records
 
-def fingerprint(apk):
+def fingerprint(apk,ssg=False):
  from importlib import util
  spec=util.spec_from_file_location('six_asset_policy',ROOT/'android/asset_policy.py');policy=util.module_from_spec(spec);spec.loader.exec_module(policy)
  records={}
@@ -115,6 +115,21 @@ def fingerprint(apk):
   mapping=z.read('assets/game/asset_variants.lua').decode()
   pairs=re.findall(r'\[("(?:[^"\\]|\\.)*")\]\s*=\s*("(?:[^"\\]|\\.)*")',mapping)
   aliases={json.loads(k):json.loads(v)for k,v in pairs}
+  if ssg:
+   assert any(n.endswith('/libbossrush_ssg.so')for n in records),'APK 缺少秋霜玉原生库'
+   for n in ('ssg_test.lua','ssg_sequence_test.lua'):
+    assert 'assets/game/android/'+n in names,n
+   for i in range(48):
+    path=f'Resources/SSG/data/{i:02d}.bin'
+    data=z.read('assets/game/'+path)
+    assert data==(ROOT/path).read_bytes(),('秋霜玉原始关卡资源不一致',path)
+    records[path]=hashlib.sha256(data).hexdigest()
+   for i in range(32):
+    path=f'Resources/SSG/graph/{i:02d}.png'
+    with Image.open(ROOT/path)as source, Image.open(io.BytesIO(z.read('assets/game/'+aliases.get(path,path))))as image:
+     pixels=image.convert('RGBA').tobytes()
+     assert image.size==source.size and pixels==source.convert('RGBA').tobytes(),('秋霜玉核心贴图不一致',path)
+     records[path]=hashlib.sha256(pixels).hexdigest()
   for game in(11,12,16):
    manifest=json.loads((ROOT/f'tools/official-six/th{game}-textures-manifest.json').read_text())
    for archive,info in manifest['archives'].items():
@@ -132,7 +147,7 @@ def main():
  p.add_argument('--serial',default='emulator-5554');p.add_argument('--adb',default=str(Path.home()/'Library/Android/sdk/platform-tools/adb'))
  p.add_argument('--attach-pid',help='宿主中断后接回仍在原进程中运行的批次，沿用原请求、截图和日志')
  p.add_argument('--apk',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
- p.add_argument('--kind',choices=RESULTS,required=True);p.add_argument('--game',type=int,choices=(0,2,4,5,11,12,16))
+ p.add_argument('--kind',choices=RESULTS,required=True);p.add_argument('--game',type=int,choices=(0,2,4,5,11,12,16,100))
  p.add_argument('--machine');p.add_argument('--key');p.add_argument('--chapter');p.add_argument('--case-id',type=int)
  p.add_argument('--modes',default='timeout,defeat');p.add_argument('--suite',action='store_true');p.add_argument('--capture',action='store_true')
  p.add_argument('--profile',action='store_true',help='仅定位耗时，函数采样与普通运行结果分开保存')
@@ -157,7 +172,8 @@ def main():
   assert not (out/'result.json').exists() and not (out/'snapshot').exists(),'不能覆盖已收尾的批次'
  else:
   out.mkdir(parents=True,exist_ok=False);clone(source_apk,a.apk)
- signature,hashes=fingerprint(a.apk);base=[a.adb,'-s',a.serial]
+ ssg=a.key.startswith('ssg_')if a.kind=='sequence'and a.key else a.game==100
+ signature,hashes=fingerprint(a.apk,ssg);base=[a.adb,'-s',a.serial]
  def adb(*words,data=None,check=True):
   r=subprocess.run(base+list(words),input=data,capture_output=True)
   if check and r.returncode:raise RuntimeError((r.stdout+r.stderr).decode(errors='replace'))
@@ -176,7 +192,12 @@ def main():
   put(PRIVATE+'/User/android-diagnostics',b'official-six')
  assert not a.realtime or a.steps==1,'正常帧率检查须使用--steps 1'
  request=dict(kind=a.kind,run_id=uuid.uuid4().hex,source_fingerprint=signature,seed=20261211,steps_per_draw=a.steps,capture=a.capture,fast=not a.realtime,portrait=a.portrait,diagnostic=True)
- if a.kind=='practice':
+ if a.kind=='practice'and ssg:
+  machine=a.machine or 'wide'
+  if machine in ('wide','homing','laser'):machine='original:'+machine
+  request.update(game=100,machines=[machine])
+  if a.case_id:request['cases']=[a.case_id]
+ elif a.kind=='practice':
   assert a.game not in(None,0);request.update(works=[w for w in WORKS if w['game']==a.game],modes=a.modes.split(','),strict_manifest=True,max_case_frames=120000)
   if a.case_id:request['case_id']=a.case_id
  elif a.kind=='sequence':
@@ -202,6 +223,7 @@ def main():
   device={key:adb('shell','getprop',key).stdout.decode().strip()for key in('ro.product.model','ro.product.cpu.abi','ro.build.version.sdk','ro.build.fingerprint')})
  metadata['guest_memory']=adb('shell','cat','/proc/meminfo').stdout.decode().splitlines()[0]
  result=RESULTS[a.kind]
+ if ssg and a.kind!='war':result='ssg-result.json'if a.kind=='practice'else'ssg-sequence.json'
  if a.kind=='sequence'and a.key.startswith(('th02_','th04_','th05_')):result='official-pc98-sequence.json'
  last=None;report={};error=None;process_id=a.attach_pid;checked_images=set();memory=[];memory_at=0;touch_gestures=None
  if a.attach_pid:
@@ -340,13 +362,20 @@ def main():
   assert touch_gestures[0]['after']['x']-touch_gestures[0]['before']['x']>20,'右拖没有移动原作自机'
   assert touch_gestures[1]['after']['x']-touch_gestures[1]['before']['x']< -20,'左拖没有移动原作自机'
  if a.kind=='practice':
-  expected={x['key']for x in report['expected']};rows=report['records']
+  expected=set(report['expected'])if ssg else {x['key']for x in report['expected']};rows=report['records']
+  if ssg:
+   assert len(expected)==(1 if a.case_id else 224)and all(r['ticks']>0 and r['source_renders']>0 for r in rows)
   assert expected=={x['key']for x in rows}and len(rows)==len(expected)
   assert all(r['passed']and r['remaining']==0 and r['renders']>0 and r['initialized']==r['ended']for r in rows)
  elif a.kind=='war':
   assert len(report['records'])==report['completed']==38
   assert all(r['passed']and r['damage_probe']and r['ticks']>0 and r['draws']>0 for r in report['records'])
   if a.suite:assert len({t for r in report['records']for t in r['tags']})==33
+ elif ssg:
+  assert len(report['chapters'])==(1 if a.chapter or a.key=='ssg_extra'else 6)
+  assert all(c['ticks']>0 and c['renders']>0 for c in report['chapters'])
+  if a.capture:
+   for c in report['chapters']:assert (out/'snapshot'/('ssg-sequence-'+c['name']+'.png')).is_file()
  else:assert report['chapters']and all(c['ticks']>0 and c['draws']>0 for c in report['chapters'])
  print('安卓实际运行通过',a.kind,a.game or a.key,a.machine,flush=True)
 

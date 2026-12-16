@@ -37,6 +37,7 @@ function T.install()
    assert(m.carrier==player,'顺序自机引用失效')
    assert(e.ticks>(previous and previous.ticks or 0)and e.renders>(previous and previous.renders or 0),'章节没有实际推进与绘制')
    if previous then assert(e==previous.root,'连续关卡重建了原作会话')end
+   if q.capture then assert(current.captured,'未采集本章节战斗画面')end
    current.ticks=e.ticks-(previous and previous.ticks or 0);current.renders=e.renders-(previous and previous.renders or 0)
    current.frames=frames-current.started;current.started=nil;current.power=tonumber(s.power);current.score=tonumber(s.score);current.seed=tonumber(s.seed)
    r.chapters[#r.chapters+1]=current;previous={root=e,ticks=e.ticks,renders=e.renders};current=nil;save()
@@ -69,7 +70,9 @@ function T.install()
   local ok,err=xpcall(function()
    render();local m=session and session.active;local e=m and m.root
    if e and IsValid(e)and not e.stopped and e.renders>0 then e.options.manual=false end
-   if q.capture and current and e and not e.stopped and e.ticks>=600 and not current.captured then
+   -- 普通关卡复用同一执行体，按本章已经过的 tick 取景，避开转场黑幕。
+   if q.capture and current and e and not e.stopped and not current.captured
+    and e.ticks-(previous and previous.ticks or 0)>=600 and mask_fader.time<=0 then
     plus.CreateDirectory('snapshot');Snapshot('snapshot/ssg-sequence-'..current.name..'.png');current.captured=true
    end
   end,debug.traceback)

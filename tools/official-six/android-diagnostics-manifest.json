@@ -14,5 +14,13 @@
   "official_six_war_test.lua": {
     "source_sha256": "efb8eb9c68a80940ae6506bf5e51f8fec86ca056754fe686fd1549e3911359c3",
     "android_sha256": "411dc70afc425db4950b6b644d72da4ae3a3cabd2544b9cac193ef0b8badaeaf"
+  },
+  "ssg_test.lua": {
+    "source_sha256": "06c76cab19b575e18e21121db14a6f0c109ffedf6211f1729a5435b96cf290b2",
+    "android_sha256": "cad62e1b94e49f3f780e2bc3c38061f3f0d5a69b037f8ba155123f0a9ef62f70"
+  },
+  "ssg_sequence_test.lua": {
+    "source_sha256": "c80c5516ba2a294a7056809ab63e431572f0b58b0c22da9478ec40fad2d0375a",
+    "android_sha256": "9032efed37e45e9619ef698d76eb74563bbceef1ecba5b3b85e3f7efeca8119c"
   }
 }

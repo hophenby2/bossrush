@@ -17,6 +17,25 @@ NS='http://schemas.microsoft.com/developer/msbuild/2003'
 ET.register_namespace('',NS)
 def tag(name): return '{'+NS+'}'+name
 
+def add_ssg(group,output):
+    # 与 Mac 和 Android 使用同一份源文件及项目回调，按独立的 C++23 编译单元链接进 EXE。
+    sys.path.insert(0,str(ROOT/'tools/ssg-tests'))
+    from build_native import inputs
+    sources,includes=inputs(output/'ssg')
+    for source in sources:
+        item=ET.SubElement(group,tag('ClCompile'),{'Include':str(source)})
+        ET.SubElement(item,tag('ObjectFileName')).text='$(IntDir)ssg_'+source.stem+'.obj'
+        ET.SubElement(item,tag('PrecompiledHeader')).text='NotUsing'
+        ET.SubElement(item,tag('ForcedIncludeFiles')).text=str(ROOT/'native/ssg/std.hpp')
+        ET.SubElement(item,tag('LanguageStandard')).text='stdcpplatest'
+        ET.SubElement(item,tag('PreprocessorDefinitions')).text='HATOYAMA_API_LIB;NOMINMAX;%(PreprocessorDefinitions)'
+        ET.SubElement(item,tag('AdditionalIncludeDirectories')).text=';'.join(map(str,includes))+';%(AdditionalIncludeDirectories)'
+    hashes={}
+    for path in sources:
+        base=ROOT/'native/ssg' if path.is_relative_to(ROOT/'native/ssg') else output/'ssg/source'
+        hashes[path.relative_to(base).as_posix()]=hashlib.sha256(path.read_bytes()).hexdigest()
+    return hashes
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--engine',type=Path,default=ROOT/'windows/build/official-sub')
@@ -291,6 +310,7 @@ void luastg::GameObjectPool::setSourceDrawOrder(GameObject* p,uint64_t anchor,ui
         ET.SubElement(item,tag('ForcedIncludeFiles')).text='intrin.h'
         ET.SubElement(item,tag('PreprocessorDefinitions')).text='NOMINMAX;%(PreprocessorDefinitions)'
         ET.SubElement(item,tag('LanguageStandard')).text='stdcpp20'
+    ssg_sources=add_ssg(group,output)
     local_project=output/'SourceModelMesh.vcxproj'
     tree.write(local_project,encoding='utf-8',xml_declaration=True)
     vswhere=Path(os.environ.get('ProgramFiles(x86)','C:/Program Files (x86)'))/'Microsoft Visual Studio/Installer/vswhere.exe'
@@ -323,6 +343,7 @@ void luastg::GameObjectPool::setSourceDrawOrder(GameObject* p,uint64_t anchor,ui
     six_inputs=[six,bindings,six.with_name('six_graphics.hpp'),six.with_name('six_audio.hpp'),
         native/'pc98_pmd.inc',pmd_manifest,*(ROOT/path for path in pmd)]
     record['official_six_sha256']={p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in six_inputs}
+    record['ssg_sources_sha256']=ssg_sources
     record['sound_volume']='独立音效资源音量；不改动全局音效混音器'
     record['sound_header_sha256']=hashlib.sha256(audio_header.read_bytes()).hexdigest()
     record['sound_patch_sha256']=hashlib.sha256(audio_include.read_bytes()).hexdigest()

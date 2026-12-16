@@ -20,7 +20,7 @@ def prepare(build, oracle=False):
             continue
         dest = generated / src.relative_to(NATIVE / 'upstream')
         dest.parent.mkdir(parents=True, exist_ok=True)
-        text = src.read_text()
+        text = src.read_text(encoding='utf-8')
         text = text.replace('import std.compat;', '#include "std.hpp"').replace('import std;', '#include "std.hpp"')
         text = re.sub(r'(\w+)\.value_or\(\{\}\)', r'\1.value_or(decltype(\1)::value_type{})', text)
         # 前端 SCL 回调由宿主处理音乐、章节交接和素材槽；逻辑解析器保持原样。
@@ -38,7 +38,14 @@ def prepare(build, oracle=False):
         if src.name == 'HUD.CPP':
             text = '#include <inttypes.h>\n#include "HUD.H"\n#include "FONTUTY.H"\n#include "LogicInstance.h"\n#include "hatoyama/engine/graphics_backend.h"\n#include "hatoyama/logic/ut_math.h"\nvoid MTitleRender(WINDOW_POINT,const PIXEL_LTWH&);\n' + text[text.index('void SEffectDraw('):text.index('void StdStatusOutput(')]
         if not oracle and src.name == 'Maid.cpp':
-            text = 'extern bool BRSSG_ProjectDead();\n' + text
+            text = 'extern bool BRSSG_ProjectDead();\nextern bool BRSSG_TouchDelta(int&,int&);\n' + text
+            anchor='if(vx && vy){'
+            assert text.count(anchor)==1, 'VIVIT 原作移动位置已变化'
+            text=text.replace(anchor,'''if(BRSSG_TouchDelta(vx,vy)){
+            Viv.x += vx;
+            Viv.y += vy;
+        }
+        else if(vx && vy){''')
             text = text.replace('void C_VIV::Dead(void)\n{', 'void C_VIV::Dead(void)\n{\n\tif(BRSSG_ProjectDead()) return;')
         if not oracle and src.name == 'Enemy.cpp':
             text='#include "source_hooks.hpp"\n'+text
@@ -75,30 +82,50 @@ def prepare(build, oracle=False):
             text = '#include "source_hooks.hpp"\n' + text
             at=text.index('void tama_draw(')
             text=text[:at]+text[at:].replace('auto *t = &storage[ind];','auto *t = &storage[ind];\n        if(BRSSG_DrawTama(ind,*t)) continue;')
-        if not dest.exists() or dest.read_text() != text:
-            dest.write_text(text)
+        if not dest.exists() or dest.read_text(encoding='utf-8') != text:
+            dest.write_text(text,encoding='utf-8')
     return generated
 
-def build(out, cache=None, sanitize=False, oracle=False):
-    from export_api import export
-    export(check=True)
-    cache = Path(cache or ROOT / 'macos/.cache/ssg')
-    cache.mkdir(parents=True, exist_ok=True)
-    generated = prepare(cache, oracle)
-    compiler = os.environ.get('SSG_CXX', '/usr/bin/clang++')
-    flags = ['-std=c++23', '-O2', '-g', '-fPIC', '-fvisibility=hidden', '-DHATOYAMA_API_LIB', '-Wno-unknown-pragmas', '-arch','arm64','-mmacosx-version-min=13.0',
-             '-I' + str(NATIVE), '-I' + str(generated), '-I' + str(generated / 'hatoyama'), '-I' + str(generated / 'GIAN07')]
-    if sanitize:
-        flags += ['-fsanitize=address,undefined', '-fno-omit-frame-pointer']
-    files = sorted((generated / 'ssg/internal').glob('*.cpp'))
+def sources(generated):
+    # 上游 DLLMain.cpp 指定独立 DLL 的入口。嵌入 Sub 时必须保留宿主 CRT 入口。
+    files = sorted(p for p in (generated / 'ssg/internal').glob('*.cpp') if p.name!='DLLMain.cpp')
     files += [generated / 'hatoyama/logic/ut_math.cpp', generated / 'hatoyama/logic/c/buffer_c.cpp']
     files += [generated / ('GIAN07/' + x) for x in ('GameDraw.cpp', 'GEOMETRY.CPP', 'SCROLL.CPP', 'EFFECT.CPP', 'BossHPG.cpp', 'ECLFront.cpp', 'FONTUTY.CPP', 'HUD.CPP')]
     files += [NATIVE / 'bridge.cpp', NATIVE / 'graphics.cpp']
+    includes=[NATIVE, generated, generated/'hatoyama', generated/'GIAN07']
+    return files,includes
+
+def inputs(cache, oracle=False):
+    from export_api import export
+    export(check=True)
+    cache.mkdir(parents=True, exist_ok=True)
+    return sources(prepare(cache, oracle))
+
+def build(out, cache=None, sanitize=False, oracle=False, *, ndk=None, abi=None, jobs=6):
+    cache = Path(cache or ROOT / 'macos/.cache/ssg')
+    files,includes=inputs(cache,oracle)
+    generated = cache/'source'
+    flags = ['-O2','-g','-fPIC','-fvisibility=hidden','-DHATOYAMA_API_LIB','-Wno-unknown-pragmas',
+             *('-I'+str(path) for path in includes)]
+    if ndk:
+        triplet={'arm64-v8a':'aarch64-linux-android','x86_64':'x86_64-linux-android'}[abi]
+        compiler=next(ndk.glob('toolchains/llvm/prebuilt/*/bin/clang++'+('.exe' if os.name=='nt' else '')))
+        artifact=cache/'libbossrush_ssg.so'
+        target='--target='+triplet+'28'
+        flags+=['-std=c++2b',target]
+        link=[target,'-shared','-Wl,--no-undefined,-z,max-page-size=16384,-soname,'+artifact.name]
+    else:
+        compiler=os.environ.get('SSG_CXX','/usr/bin/clang++')
+        flags+=['-std=c++23','-arch','arm64','-mmacosx-version-min=13.0']
+        artifact=cache/('libbossrush_ssg_oracle.dylib' if oracle else 'libbossrush_ssg.dylib')
+        link=['-dynamiclib','-Wl,-install_name,@rpath/'+artifact.name]
+    if sanitize:
+        flags+=['-fsanitize=address,undefined','-fno-omit-frame-pointer']
+        link+=['-fsanitize=address,undefined']
     deps = b''.join(p.read_bytes() for directory in (NATIVE, generated) for p in sorted(directory.rglob('*')) if p.is_file())
-    signature = hashlib.sha256(deps + repr(flags).encode()).hexdigest()
+    signature = hashlib.sha256(deps + repr((str(compiler),flags,link,files)).encode()).hexdigest()
     stamp = cache / 'signature'
     out = Path(out)
-    artifact=cache/('libbossrush_ssg_oracle.dylib' if oracle else 'libbossrush_ssg.dylib')
     if artifact.is_file() and stamp.exists() and stamp.read_text() == signature:
         if out.resolve()!=artifact.resolve():
             out.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(artifact,out)
@@ -107,12 +134,11 @@ def build(out, cache=None, sanitize=False, oracle=False):
         obj = cache / (hashlib.sha256(str(src).encode()).hexdigest()[:16] + '.o')
         subprocess.run([compiler, *flags, '-c', str(src), '-o', str(obj)], check=True)
         return obj
-    with ThreadPoolExecutor(max_workers=6) as pool:
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
         objects = list(pool.map(compile_one, files))
     out.parent.mkdir(parents=True, exist_ok=True)
     temporary=artifact.with_suffix('.linking')
-    subprocess.run([compiler, '-dynamiclib', *map(str, objects), '-o', str(temporary),
-                    '-Wl,-install_name,@rpath/'+artifact.name, *(['-fsanitize=address,undefined'] if sanitize else [])], check=True)
+    subprocess.run([compiler,*link,*map(str,objects),'-o',str(temporary)],check=True)
     temporary.replace(artifact)
     if out.resolve()!=artifact.resolve():shutil.copy2(artifact,out)
     stamp.write_text(signature)

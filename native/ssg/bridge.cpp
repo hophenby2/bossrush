@@ -187,6 +187,18 @@ int BRSSG_Next(const void* ecl,size_t en,const void* scl,size_t sn,const void* m
     const int music=state.music,fade=state.music_fade;
     state={};state.stage=stage;state.music=music;state.music_fade=fade;branch_limits.fill(UINT32_MAX);generations.fill(0);BRSSG_EnemyTexture=stage;sounds.clear();refresh();return 1;
 }
+// 拖动只覆盖这一次 Move 的方向增量。限位、复活锁定、子机及碰撞仍由原作更新。
+static struct { bool active; int dx,dy; } touch;
+bool BRSSG_TouchDelta(int& dx,int& dy) {
+    if(!touch.active || project) return false;
+    dx=touch.dx;dy=touch.dy;
+    return true;
+}
+void BRSSG_StepTouch(int keys,int invincible,int dx,int dy) {
+    touch={true,dx,dy};
+    BRSSG_Step(keys,invincible);
+    touch={};
+}
 void BRSSG_Step(int keys,int invincible) {
     if(!running||state.ended||state.error) return;
     state.project_hit=0;sounds.clear();

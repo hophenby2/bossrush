@@ -1,4 +1,5 @@
 -- 原C++核心只执行原始ECL/SCL；此层负责宿主时钟、资源和显示生命周期。
+local bit=require('bit')
 local F=dofile('mod/GAME/original/ssg/practice.lua');local A=F.api;local ffi=A.ffi
 local E={practice=F,serial=0};local Root,Slice;local count=ffi.new('int[1]')
 local worldKeys={'l','r','b','t','scrl','scrr','scrb','scrt'}
@@ -11,7 +12,7 @@ local function texture(e,id)
  local name=e.name..':sheet:'..id
  if not e.textures[id]then
   local pool=GetResourceStatus();SetResourceStatus(e.pool)
-  LoadTexture(name,string.format('Resources/SSG/graph/%02d.png',id));SetTextureSamplerState(name,'point-clamp');e.textures[id]=name
+  LoadTexture(name,string.format('Resources/SSG/graph/%02d.png',id));SetTextureSamplerState(name,'point+clamp');e.textures[id]=name
   SetResourceStatus(pool)
  end
  return name
@@ -34,7 +35,7 @@ local function draw(e,c)
  end
  if not e.white then
   local pool=GetResourceStatus();SetResourceStatus(e.pool)
-  e.white=e.name..':white';LoadTexture(e.white,'Resources/th43/effect/white.png');SetTextureSamplerState(e.white,'point-clamp')
+  e.white=e.name..':white';LoadTexture(e.white,'Resources/th43/effect/white.png');SetTextureSamplerState(e.white,'point+clamp')
   SetResourceStatus(pool)
  end
  if kind==1 then
@@ -63,7 +64,15 @@ function E.step(e,keys,invincible)
  assert(not e.stopped,'秋霜玉执行体已释放')
  if e.services.before_step then keys,invincible=e.services.before_step(e,keys,invincible)end
  Affixes.update(e)
- e.lib.BRSSG_Step(keys,invincible and 1 or 0);e.ticks=e.ticks+1
+ local dx,dy
+ if e.touch_motion and KeyState and KeyState.touch_x then
+  -- Maid.cpp 的 VivSpeed 为 64×18，低速先除以 3，轴向每步再除以 4。
+  local before=e.lib.BRSSG_State()[0]
+  dx,dy=e.touch_motion(before.x,before.y,bit.band(keys,64)~=0 and 96 or 288)
+ end
+ if dx then e.lib.BRSSG_StepTouch(keys,invincible and 1 or 0,dx,dy)
+ else e.lib.BRSSG_Step(keys,invincible and 1 or 0)end
+ e.ticks=e.ticks+1
  local s=e.lib.BRSSG_State()[0];assert(s.error==0,'秋霜玉原始脚本错误：'..tonumber(s.error))
  if e.services.after_step then e.services.after_step(e)end
  if e.audio then e.audio.step(e)end

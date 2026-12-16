@@ -6,6 +6,10 @@ if not pcall(ffi.typeof,'BRSSG_STATE')then ffi.cdef[[
 
 
 
+
+
+
+
 typedef struct { float x, y; uint32_t color; } BRSSG_VERTEX;
 typedef struct {
     int kind, texture, layer, blend;
@@ -38,6 +42,7 @@ typedef struct {
  void BRSSG_Stop(void);
  int BRSSG_Next(const void*, size_t, const void*, size_t, const void*, size_t, int);
  void BRSSG_Step(int keys, int invincible);
+ void BRSSG_StepTouch(int keys, int invincible, int dx, int dy);
  const BRSSG_STATE* BRSSG_State(void);
  const BRSSG_DRAW* BRSSG_Draw(int* count, int project);
  const BRSSG_ENEMY* BRSSG_Enemies(int* count);
@@ -68,10 +73,16 @@ function M.begin(lib,ecl,scl,map,stage,difficulty,weapon,seed)
 end
 jit.off(M.begin,true)
 function M.library()
- if not M.lib then
-  local path=assert(os.getenv('BOSSRUSH_SSG_LIBRARY')or(ffi.os=='OSX'and'@executable_path/../Frameworks/libbossrush_ssg.dylib'),'当前平台尚未构建秋霜玉原生核心')
-  M.lib=ffi.load(path)
- end
+ if M.lib then return M.lib end
+ local path=os.getenv('BOSSRUSH_SSG_LIBRARY')
+ if path then M.lib=ffi.load(path)
+ elseif ffi.os=='Windows'then
+  -- Sub 直接导出核心，LuaJIT 从主程序解析 C 符号。
+  M.lib=ffi.C
+ elseif ffi.os=='Linux'and AndroidPlatform then M.lib=ffi.load('libbossrush_ssg.so')
+ elseif ffi.os=='OSX'then M.lib=ffi.load('@executable_path/../Frameworks/libbossrush_ssg.dylib')
+ else error('当前平台尚未构建秋霜玉原生核心')end
+ assert(M.lib.BRSSG_Begin and M.lib.BRSSG_Draw and M.lib.BRSSG_SetMove,'秋霜玉原生接口不完整')
  return M.lib
 end
 return M

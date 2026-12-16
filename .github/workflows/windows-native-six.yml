@@ -1,13 +1,17 @@
-name: Windows 六作原生接口验证
+name: Windows 原生接口验证
 on:
   workflow_dispatch:
   push:
     branches: [codex/theis-dreamer-native-sequence]
     paths:
       - 'windows/native/**'
+      - 'native/ssg/**'
+      - 'tools/ssg-tests/build_native.py'
+      - 'mod/GAME/original/ssg/**'
       - 'windows/build_source_mesh.py'
       - 'windows/check_official_six.py'
       - 'windows/tests/official_six.lua'
+      - 'windows/tests/ssg.lua'
       - 'windows/engine.lock.json'
       - '.github/workflows/windows-native-six.yml'
 permissions:
@@ -23,6 +27,9 @@ jobs:
           sparse-checkout: |
             windows
             android/native
+            native/ssg
+            tools/ssg-tests
+            Resources/SSG
             tools/official-six
             mod/GAME/original
             Resources/OriginalAudio
@@ -43,5 +50,5 @@ jobs:
           subprocess.run(['git','-C',path,'submodule','update','--init','--recursive'],check=True)
       - name: 编译 x64 Release 引擎和着色器
         run: python windows/build_source_mesh.py --no-install
-      - name: 运行六作接口检查
+      - name: 运行六作与秋霜玉接口检查
         run: python windows/check_official_six.py
