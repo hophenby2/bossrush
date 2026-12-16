@@ -149,8 +149,11 @@ def measurements_complete(folder,key):
         info=json.loads(meta.read_text('utf8'))
         frames=info['frames']
         schema=info.get('vision_schema',0)
+        motor=info.get('motor_schema',0)
+        motor_columns={0:0,1:6,2:13}[motor]
         return (schema in (0,1) and frames>0 and
                 (folder/f'{key}.difficulty.f32').stat().st_size==frames*17*4 and
+                (not motor or (schema==1 and (folder/f'{key}.motor.f32').stat().st_size==frames*motor_columns*4)) and
                 (not schema or (folder/f'{key}.vision.f32').stat().st_size==frames*8*4))
     except (KeyError, OSError, ValueError):
         return False
@@ -184,7 +187,7 @@ def run_all(args, base, cards):
     modes = [False,True] if args.both else [args.shoot]
     outputs = {mode:base/f'{"shoot" if mode else "run"}-{args.seed}' for mode in modes}
     def archive(user,key,output):
-        for ext in ('difficulty.f32','vision.f32','refuge.json','hits.tsv','capture.json'):
+        for ext in ('difficulty.f32','vision.f32','motor.f32','refuge.json','hits.tsv','capture.json'):
             f=user/f'{key}.{ext}'
             if f.exists():
                 shutil.copy2(f,output)

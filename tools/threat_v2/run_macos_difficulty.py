@@ -42,7 +42,7 @@ def launch(exe, home, level, seed, fingerprint, library=None, keys=(), mode='run
                     tail = tail[-32:]
 
 
-def verify(folder, key, mode, seed, fingerprint):
+def verified_series(folder, key, mode, seed, fingerprint):
     data, audit = read_run(folder, key, mode, seed)
     if audit['fingerprint'] != fingerprint:
         raise ValueError(f'{key} 采样指纹不符')
@@ -55,7 +55,12 @@ def verify(folder, key, mode, seed, fingerprint):
     geometry = (folder / f'{key}.hit_geometry.tsv').read_text().splitlines()
     if [int(float(line.split()[0])) for line in geometry] != native:
         raise ValueError(f'{key} 接触形状的时间戳不符')
-    return len(data), len(native)
+    return data, len(native)
+
+
+def verify(folder, key, mode, seed, fingerprint):
+    data, hits = verified_series(folder, key, mode, seed, fingerprint)
+    return len(data), hits
 
 
 def archive(user, output, key, mode, seed, fingerprint):

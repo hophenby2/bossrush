@@ -46,10 +46,10 @@ footer{margin-top:16px;font-size:13px}code{font:14px Consolas;color:var(--mint)}
 <details><summary>换窗口、换权重，名次还稳吗</summary><p>以下各列以默认 2 秒窗口、平均 60% 和峰值 40% 为基准，每次只改一项。无接触列排除有碰撞记录的种子。这里只检验评分对取法的敏感性。</p>
 <div class="scroll"><table><thead><tr><th>卡片</th><th>基准</th><th>1 秒</th><th>3 秒</th><th>机控占 60%</th><th>视野占 60%</th><th>漏判占视野 50%</th><th>漏判占视野 70%</th><th>无接触</th></tr></thead><tbody id="sensitivity"></tbody></table></div></details>
 <details><summary>评分公式、实验范围与局限</summary>
-<p><b>机控</b>　清除静止时的低速位，方向或速度切换计 1。持续不超过 3 帧的移动、高速结束各加 0.5。另试沿用旧键与停住，若后续 17 帧内更靠近危险且余量不超过 2 像素，每种加 0.25。提前和延后 1、2 帧切换，观察到切换后 12 帧，同样的风险每种加 0.5。窗口内每秒单位数除以 8 得到 M。</p>
-<p><b>视野</b>　每 3 帧在自机旁 ±24 像素内布 9 × 9 个点，按 1 / (1 + (距离 / 16)²) 加权。板外不采样，距普通弹框或激光判定边界 3 像素以内视作占用。重叠弹分摊同一格。普通弹单位方向向量的加权均值长度为 L，静止弹作为独立方向。方向分歧取 √(1 − L)，以两束等重弹相差 60° 时的数值封顶。</p>
+<p id="controlHelp"><b>机控</b>　清除静止时的低速位，方向或速度切换计 1。持续不超过 3 帧的移动、高速结束各加 0.5。另试沿用旧键与停住，若后续 17 帧内更靠近危险且余量不超过 2 像素，每种加 0.25。提前和延后 1、2 帧切换，观察到切换后 12 帧，同样的风险每种加 0.5。窗口内每秒单位数除以 8 得到 M。</p>
+<p><b>视野</b>　每 3 帧在自机旁 ±24 像素内布 9 × 9 个点，按 1 / (1 + (距离 / 16)²) 加权。板外不采样，距普通弹框或激光判定边界 <span id="sightMargin">3 像素</span>以内视作占用。重叠弹分摊同一格。普通弹单位方向向量的加权均值长度为 L，静止弹作为独立方向。方向分歧取 √(1 − L)，以两束等重弹相差 60° 时的数值封顶。</p>
 <p>分别将 12、24 帧前的有效弹按当时速度直推，激光还按最近观测角差旋转。预计可站而实际被封的点计漏判，其中只由远处来弹封住的点再计一次。取两种时距的平均得到 U。只由远处来弹封住的加权占比均值为 B。每个采样的视野负担为 <code>V = 0.6 U / 0.02 + 0.3 方向分歧 / 0.06 + 0.1 min(1, B / 0.05)</code>。方向分歧与远处来源只统计普通弹。</p>
-<p><b>合成</b>　取同一窗口内 M、V 的均值，两项强度为各自均值的平方，综合强度为两项强度的平均。每项按 <code>100 × 强度 / (1 + 强度)</code> 映射。窗口每帧滑动。每种子分别对均值、峰值加权，再跨种子取中位数。曲线每 6 帧抽取一点，另外保留三项峰值，统计使用全部窗口。</p>
+<p><b>合成</b>　取同一窗口内 M、V 的均值，两项强度为各自均值的平方，综合强度为两项强度的平均。<span id="scaledAxes">每项</span>按 <code>100 × 强度 / (1 + 强度)</code> 映射。窗口每帧滑动。每种子分别对均值、峰值加权，再跨种子取中位数。曲线每 6 帧抽取一点，另外保留三项峰值，统计使用全部窗口。</p>
 <p><b>平台期</b>　用七种子平均的全屏有效普通弹数定位。无双风神按 30 帧、神德按 150 帧分块，首次连续两块均在末段三分之一均值的 ±1% 内时，从第一块开始。无双风神只在测试环境将时限和耐久保护延至 4,260 帧，计入 F660–4262。神德计入 F1950–9002。</p>
 <p><b>适用范围</b>　v12 在线避弹，无开火，固定弹场做事后扰动，改变输入不会让自机狙重新瞄准。碰撞继续记帧，不模拟死亡消弹。视野分估计读弹负担，未测真人眼动或背板收益。系数参考了预期排序，七张共用同一公式，分数只适合本组比较。</p></details>
 <footer><a href="seeds.csv">下载 49 段默认评分表</a>　·　<a href="../score_refuge_difficulty.py">评分脚本</a>　·　<a href="../safety-v12/Compare-TH10.html">风神录原录像对照 ↗</a></footer>
@@ -57,16 +57,24 @@ footer{margin-top:16px;font-size:13px}code{font:14px Consolas;color:var(--mint)}
 'use strict';
 const $=id=>document.getElementById(id),{rows,seeds}=JSON.parse($('data').textContent)
 const colors=['#ffc073','#8db9ff','#7fe6ce'],labels=['机控','视野','综合'],fmt=x=>x.toFixed(1)
+if(rows[0].motor_schema){
+ labels[0]=rows[0].motor_schema===2?'机控分':'机控费用'
+ $('controlHelp').innerHTML='<b>机控</b>　'+(rows[0].motor_schema===2
+   ?'单次费用 = 4 × 动作系数 × 必要性 × 时机系数。普通切键乘 0.25，短按或急停乘 1，重叠只计一次。只漏掉本次切键，下一次切键起恢复原输入并保留位置差。17 帧内测得的最大新增风险为必要性。提前、延后各测 1 至 5 帧。每个非零风险值 r 对应一个容限窗口。从原时刻向两边连续数风险小于 r 的帧，合计为 W，遇到相邻操作即止。取 r × (1 − W/10)⁴ 的最大值作为时机系数。必要性或时机系数为零时整笔费用归零。机控分为加权汇总费用乘 50，不封顶。视野和综合沿用原公式。曲线、均值和峰值显示原始费用。'
+   :'短按与急停各自触发时取 1，否则取 2/3。沿用旧键和停下的风险均值为 N，必要性系数为 (2/3) 的 1−N 次方。时机系数取提前和延后风险的最大值，两帧偏差的风险先减半。机控直接累计本窗切键费用。')+'仅计算综合时使用 M，即每秒费用除以 8。'
+ $('sightMargin').textContent='当前速度档的 1.5 帧步长'
+ $('scaledAxes').textContent='视野和综合'
+}
 const median=a=>[...a].sort((a,b)=>a-b)[Math.floor(a.length/2)]
 let card=rows[0],seed=0,width=120,weight=.4,focus=0,stats,trace,active
 function current(r){return width===120?r:r[width]}
-function mix(r,i){return (1-weight)*r.avg[i]+weight*r.peak[i]}
+function mix(r,i){return ((1-weight)*r.avg[i]+weight*r.peak[i])*(i===0&&rows[0].motor_schema===2?50:1)}
 function collect(r){
  const records=r.records.map(current)
  const columns=fn=>median(records.map(fn))
  return {r,avg:columns(o=>o.avg[2]),peak:columns(o=>o.peak[2]),scores:[0,1,2].map(i=>columns(o=>mix(o,i))),min:Math.min(...records.map(o=>mix(o,2))),max:Math.max(...records.map(o=>mix(o,2)))}
 }
-function meter(x,cls){return '<td class="'+cls+'">'+fmt(x)+'<span class="meter"><i style="width:'+x+'%"></i></span></td>'}
+function meter(x,cls){return '<td class="'+cls+'">'+fmt(x)+'<span class="meter"><i style="width:'+Math.min(100,x)+'%"></i></span></td>'}
 function render(){
  width=+$('width').value;weight=+$('weight').value/100;$('avg').textContent=100-$('weight').value+'%';$('pk').textContent=$('weight').value+'%'
  stats=rows.map(collect).sort((a,b)=>b.scores[2]-a.scores[2])
@@ -98,9 +106,10 @@ function draw(){
  const canvas=$('plot'),w=canvas.clientWidth,h=canvas.clientHeight,dpr=window.devicePixelRatio||1
  canvas.width=w*dpr;canvas.height=h*dpr
  const g=canvas.getContext('2d');g.scale(dpr,dpr)
- const x=t=>30+(w-40)*(t-card.start)/(card.n-width),y=z=>h-18-(h-30)*z/100
+ const high=Math.max(100,Math.ceil(active.peak[0]/4)*4)
+ const x=t=>30+(w-40)*(t-card.start)/(card.n-width),y=z=>h-18-(h-30)*z/high
  g.fillStyle='#0c1522';g.fillRect(0,0,w,h);g.font='11px Consolas'
- for(let i=0;i<=100;i+=25){g.fillStyle='#869bb7';g.fillText(i,4,y(i)+4);g.fillStyle='#243246';g.fillRect(30,y(i),w-40,1)}
+ for(let i=0;i<=high;i+=high/4){g.fillStyle='#869bb7';g.fillText(i,4,y(i)+4);g.fillStyle='#243246';g.fillRect(30,y(i),w-40,1)}
  for(let j=0;j<3;j++){
   g.beginPath();g.strokeStyle=colors[j];g.lineWidth=j===2?2:1.15
   for(const r of trace)g.lineTo(x(r[0]),y(r[j+1]));g.stroke()

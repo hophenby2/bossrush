@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 from score_windows_catalogue import START, measure
-from run_macos_difficulty import verify
+from run_macos_difficulty import verified_series
 from run_windows_difficulty import selected
 
 MODES = {'run': '不开枪', 'shoot': '开枪'}
@@ -44,7 +44,8 @@ def pack_route(positions, ticks):
 def read_one(base, spec, card, mode, geometry, routes=None):
     key, seed = card['key'], spec['seed']
     folder = base / f'{mode}-{seed}'
-    n, hits = verify(folder, key, mode, seed, spec['fingerprint'])
+    series, hits = verified_series(folder, key, mode, seed, spec['fingerprint'])
+    n = len(series)
     raw = json.loads((folder / f'{key}.capture.json').read_text())
     meta = json.loads((folder / f'{key}.refuge.json').read_text())
     if raw['spec'] != card:
@@ -56,7 +57,6 @@ def read_one(base, spec, card, mode, geometry, routes=None):
         raise ValueError(f'{key} 逐帧输入无效')
     if routes is not None:
         routes[key, mode] = pack_route(positions, ticks)
-    series = np.fromfile(folder / f'{key}.difficulty.f32', '<f4').reshape(-1, 17)
     score = measure(series, START.get(key, 0), n)
     motor, sight, overall = score['score'] if score is not None else ('', '', '')
     dx, dy = np.diff(positions[:, 1:3], axis=0).T

@@ -2651,7 +2651,7 @@ void refuge_finish(const char* prefix){
 #ifdef REFUGE_ROOM
  meta<<R"({"route_planner":"scored_safety_room_v21","projection":"observed_motion","warning_schema":3,"workload_schema":0,"frames":)"<<d.tick
 #ifdef REFUGE_METRICS
-     <<R"(,"vision_schema":1)"
+     <<R"(,"vision_schema":1,"motor_margin":"one_frame","motor_schema":2,"vision_margin_frames":1.5)"
 #endif
      <<R"(,"player_top":)"<<playerMotion.top<<R"(,"aim_enabled":)"<<(d.localPlanner.aimEnabled?"true":"false")
      <<R"(,"low_band_top":)"<<LocalPlanner::lowBandTop<<R"(,"height_step":)"<<LocalPlanner::heightStep

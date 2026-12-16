@@ -19,6 +19,14 @@ VISION = 'split miss12 far12 outside12 miss24 far24 outside24'.split()
 FIELDS = MOTION + VISION + ['hit']
 # 对应 Difficulty::Vision。旧的 14 列测量和已归档的得分仍可原样复算。
 SAFETY_FIELDS = 'incoming close12 close24 wait12 wait24 initial_exits read12 read24'.split()
+MAX_SHIFT = 5
+SHIFTS = tuple(s for d in range(1,MAX_SHIFT+1) for s in (-d,d))
+MOTOR_RISK_FIELDS = [('early' if s<0 else 'late')+str(abs(s)) for s in SHIFTS]+['keep','stop','omit']
+MOTOR_RISK_V1 = MOTOR_RISK_FIELDS[:4]+['keep','stop']
+MOTOR_SCHEMAS = {1:MOTOR_RISK_V1, 2:MOTOR_RISK_FIELDS}
+BASE_SWITCH_COST = 4.
+ORDINARY_FACTOR = .25
+MOTOR_SCORE_FACTOR = 50.
 # 与机控早晚切键试验的 12 帧判定时段一致。
 ADJUSTMENT_FRAMES = 12
 
@@ -80,7 +88,12 @@ def gap(a, ticks, pos):
     return out
 
 
-def motor(a, top):
+def frame_margins(cmd, top):
+    """七卡轨迹均为常速。松开方向键时也保留低速键状态。"""
+    return np.where(cmd[:, 7].astype(int) & 4, 2., 4.5 if top == 192 else 4.)
+
+
+def motor(a, top, *, with_risk=False):
     cmd = a['cmd']
     p = cmd[:, 3:5]
     key = cmd[:, 7].astype(int)
@@ -88,7 +101,7 @@ def motor(a, top):
     fast = (key != 0) & ((key & 4) == 0)
     direction = np.column_stack([((key & 128)>0)*1-((key & 64)>0),
                                  ((key & 16)>0)*1-((key & 32)>0)])
-    rate = np.where(key & 4, 2., 4.5 if top == 192 else 4.)
+    rate = frame_margins(cmd, top)
     speed = rate / np.maximum(1, np.linalg.norm(direction, axis=1))
     if top == 192:
         speed = np.trunc(speed*100)/100
@@ -103,16 +116,18 @@ def motor(a, top):
     n = len(p)
     pre, post = idx-np.r_[0, idx[:-1]], np.r_[idx[1:], n]-idx
     result = np.zeros((n, len(MOTION)))
+    risk = np.zeros((n, len(MOTOR_RISK_FIELDS))) if with_risk else None
     if not len(idx):
-        return result
+        return (result, risk) if with_risk else result
     result[idx, 0] = 1
     result[idx, 1] = (key[idx] != 0) & (post <= 3)
     result[idx, 2] = fast[idx-1] & ~fast[idx]
-    # 四条早晚切键轨迹、沿用旧键、停下、基准。保持其余按键和本局弹场不变。
-    ns = np.arange(-2, 18)
+    # 按 MOTOR_RISK_FIELDS 的顺序重放各条轨迹，最后一条为基准。
+    ns = np.arange(-MAX_SHIFT, 18)
     ticks = np.clip(idx[:, None]+ns, 0, n-1)
-    moves = np.repeat(v[ticks, None, :], 7, axis=2)
-    for j, delta in enumerate((-1, 1, -2, 2)):
+    trials = len(MOTOR_RISK_FIELDS)+1
+    moves = np.repeat(v[ticks, None, :], trials, axis=2)
+    for j, delta in enumerate(SHIFTS):
         if delta > 0:
             use = (ns >= 0) & (ns < np.minimum(delta, post)[:, None])
             source = idx-1
@@ -120,27 +135,40 @@ def motor(a, top):
             use = (ns < 0) & (ns >= -np.minimum(-delta, pre)[:, None])
             source = idx
         moves[:, :, j] = np.where(use[:, :, None], v[source, None], moves[:, :, j])
-    moves[:, 2:, 4] = v[idx-1, None]
-    moves[:, 2:, 5] = 0
+    moves[:, MAX_SHIFT:, -4] = v[idx-1, None]
+    moves[:, MAX_SHIFT:, -3] = 0
+    # 只用旧键替代这次切键对应的一段。下次切键恢复原输入，不重置坐标。
+    omit = (ns >= 0) & (ns < post[:,None])
+    moves[:, :, -2] = np.where(omit[:,:,None],v[idx-1,None],moves[:, :, -2])
     outside = (idx[:, None]+ns < 0) | (idx[:, None]+ns >= n-1)
     moves[outside] = 0
-    pos = np.repeat(p[ticks[:, 0], None], 7, axis=1)
+    pos = np.repeat(p[ticks[:, 0], None], trials, axis=1)
     trial = []
     for step in moves[:, :-1].transpose(1, 0, 2, 3):
         pos = limit(pos+step)
         trial.append(pos)
-    test = np.stack(trial, axis=1).reshape(-1, 7, 2)
-    q = gap(a, ticks[:, 1:].ravel(), test).reshape(len(idx), -1, 7)
+    test = np.stack(trial, axis=1).reshape(-1, trials, 2)
+    q = gap(a, ticks[:, 1:].ravel(), test).reshape(len(idx), -1, trials)
     # 不把基准轨迹本身的贴弹或碰撞，重复记在所有扰动名下。
-    risky = (q[:, :, :6] <= 2) & (q[:, :, :6] < q[:, :, 6, None]-.001)
-    result[idx, 3] = risky[:, 2:, 4:6].any(axis=1).mean(axis=1)
-    result[idx, 4:6] = risky[:, :14, :4].any(axis=1).reshape(-1, 2, 2).mean(axis=2)
+    margin = rate[ticks[:, :-1], None]
+    risky = (q[:, :, :-1] <= margin) & (q[:, :, :-1] < q[:, :, -1, None]-.001)
+    risky[outside[:, :-1]] = False
+    end = MAX_SHIFT+12
+    # 旧统计列继续只记录 1、2 帧命中率。五档连续风险单独保存。
+    result[idx, 3] = risky[:, MAX_SHIFT:, -3:-1].any(axis=1).mean(axis=1)
+    result[idx, 4:6] = risky[:, :end, :4].any(axis=1).reshape(-1, 2, 2).mean(axis=2)
+    if with_risk:
+        depth = np.where(risky, np.clip(1-q[:, :, :-1]/margin, 0, 1), 0)
+        risk[idx, :len(SHIFTS)] = depth[:, :end, :len(SHIFTS)].max(axis=1)
+        risk[idx, len(SHIFTS):] = depth[:, MAX_SHIFT:, len(SHIFTS):].max(axis=1)
+        return result, risk
     return result
 
 
 def vision(a, top):
     """以实际落点为中心，离线比较两个时距的旧判断和当前安全区。"""
     p = a['cmd'][:, 3:5]
+    margins = frame_margins(a['cmd'], top)
     b, off, ls = a['b'], a['off'], a['ls']
     axis = np.arange(-24, 25, 6)
     grid = np.array(np.meshgrid(axis, axis)).reshape(2, -1)
@@ -152,28 +180,29 @@ def vision(a, top):
     def lasers(t):
         return ls[np.searchsorted(ls[:, 0], t):np.searchsorted(ls[:, 0], t+1)]
 
-    def marks(z, x, y):
-        return ((abs(x-z[:, 1, None]) <= z[:, 3, None]+3) &
-                (abs(y-z[:, 2, None]) <= z[:, 4, None]+3))
+    def marks(z, x, y, pad):
+        return ((abs(x-z[:, 1, None]) <= z[:, 3, None]+pad) &
+                (abs(y-z[:, 2, None]) <= z[:, 4, None]+pad))
 
-    def beam(z, x, y):
+    def beam(z, x, y, pad):
         theta = np.deg2rad(z[:, 6, None])
         c, s = np.cos(theta), np.sin(theta)
         dx, dy = x-z[:, 2, None], y-z[:, 3, None]
         u, v = dx*c+dy*s, dy*c-dx*s
-        return ((u >= -3) & (u <= z[:, 5, None]+3) & (abs(v) <= z[:, 8, None]/2+3)).any(axis=0)
+        return ((u >= -pad) & (u <= z[:, 5, None]+pad) & (abs(v) <= z[:, 8, None]/2+pad)).any(axis=0)
 
     result = []
     for t in range(0, len(p), 3):
+        pad = 1.5*margins[t]
         x, y = p[t, :, None]+grid
         w = weights*((abs(x) <= 184) & (y >= -208) & (y <= top))
         w /= w.sum()
         now = frame(t)
-        now = now[np.max(abs(now[:, 1:3]-p[t])-now[:, 3:5], axis=1) <= 28]
-        blocked = marks(now, x, y)
+        now = now[np.max(abs(now[:, 1:3]-p[t])-now[:, 3:5], axis=1) <= 24+pad]
+        blocked = marks(now, x, y, pad)
         hazard = blocked.any(axis=0)
         if len(ls):
-            hazard |= beam(lasers(t), x, y)
+            hazard |= beam(lasers(t), x, y, pad)
         # 每格只分配一次权重。平行弹群不因颗数多而增加方向分歧。
         shares = blocked @ (w / np.maximum(1, blocked.sum(axis=0)))
         vel = now[:, 5:7]
@@ -188,8 +217,8 @@ def vision(a, top):
             old = frame(first)
             forecast = old.copy()
             forecast[:, 1:3] += old[:, 5:7]*(t-first)
-            local = np.max(abs(forecast[:, 1:3]-p[t])-forecast[:, 3:5], axis=1) <= 28
-            predicted = marks(forecast[local], x, y).any(axis=0)
+            local = np.max(abs(forecast[:, 1:3]-p[t])-forecast[:, 3:5], axis=1) <= 24+pad
+            predicted = marks(forecast[local], x, y, pad).any(axis=0)
             if len(ls):
                 z, before = lasers(first).copy(), lasers(max(0, first-1))
                 for line in z:
@@ -197,7 +226,7 @@ def vision(a, top):
                     if len(prev):
                         line[2:4] += (line[2:4]-prev[0, 2:4])*(t-first)
                         line[6] += (line[6]-prev[0, 6])*(t-first)
-                predicted |= beam(z, x, y)
+                predicted |= beam(z, x, y, pad)
             # 同一枚弹在旧时刻距自机超过 40 像素才算远处来弹。未激活时不猜其来源。
             outside = np.zeros(len(now), bool)
             if len(now) and len(old):
@@ -235,7 +264,8 @@ def extract(source, dest):
                 a['ls'][:, 0] -= start
             top = 192 if key//100000 == 33 else 208
             hits = gap(a, np.arange(len(a['cmd'])), a['cmd'][:, None, 3:5])[:, 0] <= 0
-            samples[f'{seed}_{key}'] = np.column_stack((motor(a, top), vision(a, top), hits)).astype('f4')
+            actions, risk = motor(a, top, with_risk=True)
+            samples[f'{seed}_{key}'] = np.column_stack((actions, vision(a, top), hits, risk)).astype('f4')
             print(key, seed, start, int(hits.sum()), flush=True)
             del a
     np.savez_compressed(dest, **samples)
@@ -291,10 +321,76 @@ def adjustment_cost(switch, optional, width):
     return result
 
 
-def windows(series, width=120, motor_weight=.5, revision=.6, safety=None, *, previous_safety=False):
+def switch_limits(series):
+    """各次切键在相邻输入段内最多能提前、延后几帧。必须在切分统计时段前计算。"""
+    times = np.flatnonzero(series[:,0]>0)
+    limits = np.zeros((len(series),2),dtype=np.int8)
+    if len(times):
+        gaps = np.minimum(MAX_SHIFT,np.diff(np.r_[0,times,len(series)-1]))
+        limits[times,0] = gaps[:-1]
+        limits[times,1] = gaps[1:]
+    return limits
+
+
+def timing_window(offset_risk, limits):
+    """返回时机系数、起决定作用的风险阈值和该阈值下两侧的连续容限。"""
+    # 外侧即使再次安全，也不能跨过中间的危险帧。被相邻切键截断的重复试验不扩窗。
+    depth = np.asarray(offset_risk,dtype='f8').reshape(-1,MAX_SHIFT,2)
+    contiguous = np.maximum.accumulate(depth,axis=1)
+    valid = np.arange(MAX_SHIFT)[None,:,None] < limits[:,None,:]
+    contiguous[~valid] = np.inf
+    # 从低到高扫描风险。比阈值低的帧数即两侧可用帧数之和，等值取第一次出现。
+    ordered = np.sort(contiguous.reshape(-1,len(SHIFTS)),axis=1)
+    ordered[~np.isfinite(ordered)] = 0.
+    weight = (1.-np.arange(len(SHIFTS))/len(SHIFTS))**4
+    costs = ordered * weight
+    best = (np.arange(len(costs)),costs.argmax(axis=1))
+    threshold = ordered[best]
+    width = (contiguous < threshold[:,None,None]).sum(axis=1)
+    width[threshold==0] = limits[threshold==0]
+    return costs[best],threshold,width
+
+
+def motor_cost(series, motor_risk, *, limits=None, previous=False):
+    """必要性与时机分别折减，任一为零即免收整笔费用。六列输入仅用于旧版对照。"""
+    risk = np.asarray(motor_risk, dtype='f8')
+    if (risk.shape not in {(len(series),len(fields)) for fields in MOTOR_SCHEMAS.values()} or
+            not np.isfinite(risk).all() or np.any((risk < 0) | (risk > 1))):
+        raise ValueError('切键扰动余量未对齐或超出范围')
+    switch, short, brake = series[:, :3].astype('f8').T
+    legacy = risk.shape[1] == len(MOTOR_RISK_V1)
+    if legacy:
+        # 两帧历史归档没有后面三档的实测值，按当时的完整公式复算。
+        timing = np.maximum(risk[:,:2].max(axis=1),.5*risk[:,2:4].max(axis=1))
+        necessity = np.power(2/3,1.-risk[:,-2:].mean(axis=1))
+    elif previous:
+        # 同一条路线的旧版对照，取最紧的一侧，短按和急停分别折减。
+        sides = np.maximum(risk[:, :len(SHIFTS):2],risk[:, 1:len(SHIFTS):2])
+        timing = (sides * (np.arange(MAX_SHIFT,0,-1)/MAX_SHIFT)**4).max(axis=1)
+        necessity = risk[:, -1]
+    else:
+        # 只考察漏掉这一次操作的后果。持续沿用旧键或停住只供对照。
+        necessity = risk[:, -1]
+        if limits is None:
+            limits = switch_limits(series)
+        active = switch > 0
+        timing = np.zeros(len(series))
+        timing[active],_,_ = timing_window(risk[active,:len(SHIFTS)],limits[active])
+        # 一次切换只计一种动作。高速转低速短按可能同时触发两个原始标记。
+        action = np.where((short>0) | (brake>0),1.,ORDINARY_FACTOR)
+        return BASE_SWITCH_COST * action * necessity * timing
+    short_factor = np.where(short > 0, 1., 2/3)
+    brake_factor = np.where(brake > 0, 1., 2/3)
+    return BASE_SWITCH_COST * (switch > 0) * short_factor * brake_factor * necessity * timing
+
+
+def windows(series, width=120, motor_weight=.5, revision=.6, safety=None, *, previous_safety=False,
+            motor_risk=None, raw_motor=False, limits=None, previous_motor=False):
     """先合成同一时段的两类负担，再对三条曲线分别求全段平均和峰值。"""
+    if series.shape[1] in (len(FIELDS)+len(MOTOR_RISK_V1),len(FIELDS)+len(MOTOR_RISK_FIELDS)):
+        motor_risk = series[:, len(FIELDS):]
+        series = series[:, :len(FIELDS)]
     switch, short, brake, need, e1, e2, split, m12, f12, d12, m24, f24, d24, _ = series.astype('f8').T
-    action = switch + .5*(short+brake)
     optional = None
     if safety is None:
         revise = (m12+m24+d12+d24)/2
@@ -302,19 +398,31 @@ def windows(series, width=120, motor_weight=.5, revision=.6, safety=None, *, pre
         sight = revision*revise/.02 + (.90-revision)*split/.06 + .10*remote
     else:
         sight = safety_sight(series, safety, previous=previous_safety)
-        if not previous_safety:
-            # 继续旧输入或停下只能证明稍后需要调整。只有早晚 1/2 帧就损失
-            # 安全余量时才收完整操作费，其他切键按间隔计费。保留原始 need 供审计。
+    if motor_risk is not None:
+        control = motor_cost(series,motor_risk,limits=limits,previous=previous_motor)
+        raw_motor = True
+    else:
+        # 旧采样仅有命中次数，无法恢复剩余余量。保留归档的计分口径供对照。
+        action = switch + .5*(short+brake)
+        if safety is not None and not previous_safety:
             optional = (e1 == 0) & (e2 == 0)
             action[optional] = 0.
             need = np.where(optional, 0., need)
-    control = (action + .5*need + e1+e2) * 60/8
+        control = action + .5*need + e1+e2
     sums = np.cumsum(np.vstack((np.zeros(2), np.column_stack((control, sight)))), axis=0)
-    x, y = ((sums[width:]-sums[:-width])/width).T
+    cost, sight_sum = (sums[width:]-sums[:-width]).T
     if optional is not None:
-        x += adjustment_cost(switch, optional, width) * (60/8/width)
-    power = np.vstack((x*x, y*y, motor_weight*x*x + (1-motor_weight)*y*y))
-    return 100*power/(1+power)
+        cost += adjustment_cost(switch, optional, width)
+    # 机控直接报告本窗费用合计。综合分保留原来的两项量纲与权重。
+    x, y = cost*(60/8/width), sight_sum/width
+    joint = motor_weight*x*x + (1-motor_weight)*y*y
+    motor = cost if raw_motor else 100*x*x/(1+x*x)  # 仅旧归档按历史刻度复算
+    return np.vstack((motor, 100*y*y/(1+y*y), 100*joint/(1+joint)))
+
+
+def motor_score(fee):
+    """汇总费用按固定比例换分，不封顶。"""
+    return fee * MOTOR_SCORE_FACTOR
 
 
 def describe(series, start, width=120, **params):
@@ -323,15 +431,29 @@ def describe(series, start, width=120, **params):
     peak = curve.max(axis=1)
     score = avg*.6 + peak*.4
     pos = curve.argmax(axis=1)
-    hit = np.flatnonzero(series[:, -1])
+    hit = np.flatnonzero(series[:, 13])
     touch = hit[np.r_[True, np.diff(hit)>1]]+start if len(hit) else hit
     v = series.mean(axis=0, dtype='f8')
+    risk = params.get('motor_risk')
+    if series.shape[1] == len(FIELDS)+len(MOTOR_RISK_FIELDS):
+        risk = series[:,len(FIELDS):]
+    current = risk is not None and risk.shape[1] == len(MOTOR_RISK_FIELDS)
+    if current:
+        # 只换算最终机控分，保留滑窗、均值、峰值的原始费用和综合分的原量纲。
+        score[0] = motor_score(score[0])
+        need = risk[:,-1].mean(dtype='f8')
+        precision = 100*np.count_nonzero(risk[:,:len(SHIFTS)])/(len(SHIFTS)*max(1,np.count_nonzero(series[:,0])))
+    else:
+        need = v[3]
+        precision = 100*(v[4]+v[5])/(2*v[0]) if v[0] else 0
     # 每 6 帧保留一个绘图点，另保留三个最高点与最末窗口。所有统计均用逐帧窗口。
     idx = np.unique(np.r_[np.arange(0, curve.shape[1], 6), pos, curve.shape[1]-1])
+    plotted = curve[:,idx].T.round(2)
+    if current:
+        plotted[:,0] = curve[0,idx]
     return dict(avg=avg.tolist(), peak=peak.tolist(), score=score.tolist(), pos=(pos+start).tolist(),
-                onset=touch.tolist(), frames=len(hit), curve=np.column_stack((idx+start, curve[:, idx].T.round(2))).tolist(),
-                rate=v[0]*60, short=v[1]*60, brake=v[2]*60, need=v[3]*60,
-                precision=100*(v[4]+v[5])/(2*v[0]) if v[0] else 0,
+                onset=touch.tolist(), frames=len(hit), curve=np.column_stack((idx+start,plotted)).tolist(),
+                rate=v[0]*60, short=v[1]*60, brake=v[2]*60, need=need*60, precision=precision,
                 scatter=v[6], miss12=100*v[7], miss24=100*v[10], distant=50*(v[9]+v[12]))
 
 
@@ -345,6 +467,9 @@ def report(path):
             start = int(samples[f'start_{k}'])
             count = samples[f'count_{k}']
             batch = [samples[f'{s}_{k}'] for s in SEEDS]
+            motor_schema = next((i for i,cols in MOTOR_SCHEMAS.items() if batch[0].shape[1]==len(FIELDS)+len(cols)),0)
+            if any(a.shape[1] != batch[0].shape[1] for a in batch) or (rows and rows[0]['motor_schema'] != motor_schema):
+                raise ValueError('不能混用新版和历史机控测量')
             records = [describe(a, start) for a in batch]
             for a, r in zip(batch, records):
                 for width in (60, 180):
@@ -363,7 +488,7 @@ def report(path):
             if k in BLOCK:
                 later = [windows(a[BLOCK[k]:])[2] for a in batch]
                 checks['later'] = float(np.median([.6*v.mean()+.4*v.max() for v in later]))
-            rows.append(dict(name=NAMES[k], key=k, start=start, n=len(batch[0]),
+            rows.append(dict(name=NAMES[k], key=k, start=start, n=len(batch[0]), motor_schema=motor_schema,
                              file=f'{k}-{SUFFIX[k]}.html', records=records, checks=checks,
                              density=count[:, :-3].mean(axis=0).reshape(-1, 30).mean(axis=1).round(2).tolist(),
                              **summary))
@@ -372,10 +497,11 @@ def report(path):
 
 def export(folder):
     rows = report(folder/'measurements.npz')
+    need_label = '每秒漏掉本次切键的风险权重' if rows[0]['motor_schema']==2 else '每秒保留旧键或停留的风险权重'
     with (folder/'seeds.csv').open('w', encoding='utf-8-sig', newline='') as f:
         writer = csv.writer(f, lineterminator='\n')
         writer.writerow(['编号','卡名','采集种子','起帧','末帧','接触段数','接触帧数','接触起帧',
-                         '每秒换键','每秒短按','每秒高速转慢或停','每秒保留旧键或停留的风险权重',
+                         '每秒换键','每秒短按','每秒高速转慢或停',need_label,
                          '精度敏感占比%','方向分歧','12帧漏判%','24帧漏判%','远处漏判均值%'] +
                         [axis+field for field in ('平均','峰值','峰值起帧','得分') for axis in AXES])
         for row in rows:

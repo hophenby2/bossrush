@@ -48,7 +48,7 @@ aside{min-width:0;max-height:74vh;overflow:auto;scrollbar-color:#354960 transpar
 <details><summary>怎么看分数与两组差异</summary>
 <p>同名筛选只合并同一作品、同一类型、名称完全相同的入口。按当前维度和时段选择得分最高的入口，两组分数都来自该入口。按练习键搜索可以单独查看指定入口。</p>
 <p>每张卡用同一基础种子分别实跑，开枪组从开卡起持续射击。玩家走位会改变狙弹，击破也会改变敌机和弹场，所以两组差值包含所有这些影响。共同时间段截止到较早结束的一组。</p>
-<p>机控反映切键、短按、急停以及提前或延后 1、2 帧的风险。视野考虑远处进入自机附近的危险区域和旧观测外推 12、24 帧后的漏判。只对可见且有明确时点的预警应用倒计时。统计中的预警帧按在场帧计。</p>
+<p>机控反映切键、短按、急停以及提前或延后切键的风险。视野考虑远处进入自机附近的危险区域和旧观测外推 12、24 帧后的漏判。只对可见且有明确时点的预警应用倒计时。统计中的预警帧按在场帧计。</p>
 <p id="visionHelp">旧版按附近所有弹的方向分歧计入视野分。</p>
 <p>两秒滑窗内先合成机控与视野再计算综合。三项都取全段平均的 60% 与最高窗口的 40%。不足两秒时只用全段一个窗口。无双风神与风神之神德从此前多种子测得的平台期开始计分。若提前结束，未进入平台的组显示空值。所有接触计数均为整场。</p>
 <p>采用在线走位且在接触后继续观测，记录原生受击回调与几何接触的并集。手写判定等可能造成两者差异。<span id="damageInfo">受伤统计只含通用 Damage 入口确认的掉血，其他敌机含可打掉的使魔和其他非 Boss 目标。</span>空值与零分含义不同。单种子结果用来横向比较，不能推算玩家通关概率。</p>
@@ -57,14 +57,24 @@ aside{min-width:0;max-height:74vh;overflow:auto;scrollbar-color:#354960 transpar
 <script id="data" type="application/json">__RESULTS__</script>
 <script>
 const $=id=>document.getElementById(id),D=JSON.parse($('data').textContent),R=D.rows
-if(D.schema===2)$('visionHelp').textContent='每三帧在已走过的弹场检验原地停留和八方向低速移动。前 12 帧封口率统计原本可走的方案中有多少被封。后 12 帧只看上一段幸存的方案。原地越早失去余量，停留紧迫度越高。方向只统计接近自机的普通弹，出口收缩或停留受限时才加分。修正覆盖指保持当前速度会漏掉，但根据已见变速或转弯可以发现的危险格。旧公式取同一场、同一时段重新计算。'
+if(D.schema>=2)$('visionHelp').textContent='每三帧在已走过的弹场检验原地停留和八方向低速移动。前 12 帧封口率统计原本可走的方案中有多少被封。后 12 帧只看上一段幸存的方案。原地越早失去余量，停留紧迫度越高。方向只统计接近自机的普通弹，出口收缩或停留受限时才加分。修正覆盖指保持当前速度会漏掉，但根据已见变速或转弯可以发现的危险格。旧公式取同一场、同一时段重新计算。'
 const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const dec=(x,n=1)=>x==null?'—':x.toFixed(n), num=x=>x.toLocaleString('zh-CN')
 let scope='full',selected=Number(location.hash.slice(1)),filtered=[]
 for(const w of new Set(R.map(r=>r.work)))$('work').add(new Option(w,w))
-if(D.schema===2){
- $('visionHelp').textContent+=' 成功修正的格子只收取少量、逐渐饱和的读图费用。实际漏判的权重不变。旧分沿用此前的安全区公式，逐次计算切键，修正覆盖和漏判的基础权重相同。'
- document.querySelector('details').insertAdjacentHTML('beforeend','<p>切键次数按实测输入统计。只有提前或延后 1、2 帧使余量变差且不超过 2 px，才保留完整费用。仅在延用旧键或停下时有风险的切键单独列出，与其他微调同样最多计半次，距前次切键不足 12 帧按间隔折算，免收短按与急停附加费。各窗口独立计算。</p>')
+if(D.schema>=2){
+ $('visionHelp').textContent+=' 成功修正的格子只收取少量、逐渐饱和的读图费用。实际漏判的权重不变。'
+ if(D.schema>=3){
+  $('visionHelp').textContent+=' 切键余量为原输入速度档的一帧步长，视野、等待与出口余量为 '+D.vision_margin_frames+' 帧步长，均含当帧倍率。旧分使用相同视野测量和原切键公式。'
+  $('axis').querySelector('[value="0"]').textContent=D.schema===4?'机控分':'机控费用'
+  const timing=D.schema===4
+   ?'<p>单次费用 = 4 × 动作系数 × 必要性 × 时机系数。普通切键乘 0.25，短按或急停乘 1，重叠只计一次。只漏掉本次切键，下一次切键起恢复原输入并保留位置差。17 帧内测得的最大新增风险为必要性。</p><p>提前、延后各测 1 至 5 帧。每个非零风险值 r 对应一个容限窗口。从原时刻向两边连续数风险小于 r 的帧，合计为 W，遇到相邻操作即止。取 r × (1 − W/10)⁴ 的最大值作为时机系数。必要性或时机系数为零时整笔费用归零。机控分为加权汇总费用乘 50，不封顶。视野和综合沿用原公式。旧分采用原来的独立短按、急停乘数与单侧最大风险，同样乘 50。</p>'
+   :'<p>切键费用 = 4 × 短按系数 × 急停系数 × 必要性系数 × 时机系数。短按、急停各自触发时取 1，否则取 2/3。沿用旧键和停下的风险均值为 N。必要性系数为 (2/3) 的 1−N 次方。时机系数取提前、延后两侧风险的最大值，两帧风险先减半。机控显示窗口内原始费用。</p>'
+  document.querySelector('details').insertAdjacentHTML('beforeend',timing)
+ }else{
+  const margin=D.motor_margin==='one_frame'?'原输入当帧速度档的一帧移动距离（含减速倍率）':'2 px'
+  document.querySelector('details').insertAdjacentHTML('beforeend','<p>切键次数按实测输入统计。只有提前或延后 1、2 帧使余量变差且不超过'+margin+'，才保留完整费用。仅在延用旧键或停下时有风险的切键单独列出，与其他微调同样最多计半次，距前次切键不足 12 帧按间隔折算，免收短按与急停附加费。各窗口独立计算。</p>')
+ }
  for(const [m,mode] of [['a','不开枪'],['b','开枪']]){
   $('rank').add(new Option(mode+' · 换公式后上升最多',m+'Plus'))
   $('rank').add(new Option(mode+' · 换公式后下降最多',m+'Minus'))
@@ -95,7 +105,7 @@ function metric(r){
  if(v==='decrease'||v==='increase')return d==null?-Infinity:d*(v==='decrease'?-1:1)
  return score(r[v])??-Infinity
 }
-function item(x,style){return '<td class="'+style+'"><b>'+dec(x)+'</b><i style="width:'+(x??0)+'%"></i></td>'}
+function item(x,style){return '<td class="'+style+'"><b>'+dec(x)+'</b><i style="width:'+Math.min(100,x??0)+'%"></i></td>'}
 function label(r){return safe(r.work)+' · '+(r.spell?'符卡':'非符')+' · '+r.key}
 function render(){
  const normalize=s=>s.toLowerCase().replace(/[的「」『』\s]/g,'')
@@ -135,8 +145,9 @@ function drawTrend(r,which){
  if(!pair.some(s=>s?.trend?.length))return
  const col=index()+1,colors=['#7ce7d2','#ffbf73']
  const last=Math.max(...pair.map(s=>s?.trend.at(-1)[0]??r.start))
- const x=t=>30+300*(t-r.start)/Math.max(1,last-r.start),y=v=>10+.9*(100-v)
- let svg=[0,50,100].map(v=>'<path d="M30 '+y(v)+'h300" stroke="#2c4055"/><text x="23" y="'+(y(v)+4)+'" text-anchor="end">'+v+'</text>').join('')
+ const high=D.schema>=3&&index()===0?Math.max(1,...pair.map(s=>Math.ceil(s?.peak[0]??0))):100
+ const x=t=>30+300*(t-r.start)/Math.max(1,last-r.start),y=v=>10+90*(1-v/high)
+ let svg=[0,high/2,high].map(v=>'<path d="M30 '+y(v)+'h300" stroke="#2c4055"/><text x="23" y="'+(y(v)+4)+'" text-anchor="end">'+v+'</text>').join('')
  svg+='<text x="30" y="116">F'+r.start+'</text>'
  if(last>r.start)svg+='<text x="330" y="116" text-anchor="end">F'+last+'</text>'
  pair.forEach((s,i)=>{
@@ -147,7 +158,7 @@ function drawTrend(r,which){
   svg+='<circle cx="'+x(peak[0])+'" cy="'+y(peak[col])+'" r="'+(i?2.4:4)+'" fill="'+colors[i]+'"/>'
  })
  const box=$('trend')
- box.innerHTML='<small>'+which+' · 滑窗分数　圆点标出峰值</small><svg viewBox="0 0 340 122" role="img" aria-label="两组'+which+'分数随窗口首帧的变化">'+svg+'<path id="guide" stroke="#b9c9db" stroke-dasharray="2 3"/></svg><div id="reading"></div>'
+ box.innerHTML='<small>'+which+' · 滑窗读数　圆点标出峰值</small><svg viewBox="0 0 340 122" role="img" aria-label="两组'+which+'分数随窗口首帧的变化">'+svg+'<path id="guide" stroke="#b9c9db" stroke-dasharray="2 3"/></svg><div id="reading"></div>'
  const chart=box.querySelector('svg')
  function read(t){
   $('guide').setAttribute('d',t==null?'':'M'+x(t)+' 10v90')
@@ -156,7 +167,7 @@ function drawTrend(r,which){
    if(s && (t==null || t<=s.trend.at(-1)[0])){
     const at=t??s.pos[index()]
     const p=s.trend.reduce((a,b)=>Math.abs(a[0]-at)<=Math.abs(b[0]-at)?a:b)
-    val=dec(p[0]===s.pos[index()]?s.peak[index()]:p[col])+' · F'+p[0]
+    val=dec(p[0]===s.pos[index()]?s.peak[index()]:p[col],D.schema===4&&index()===0?4:1)+' · F'+p[0]
    }
    return '<span class="'+(i?'warm':'cool')+'">'+(i?'开枪':'不开枪')+' '+val+'</span>'
   }).join('')
@@ -177,17 +188,21 @@ function show(key){
  if(!r){$('detail').textContent='没有匹配的记录';return}
  function line(title,fn){return '<tr><td>'+title+'</td><td>'+fn(r.a)+'</td><td>'+fn(r.b)+'</td></tr>'}
  let table='<table><thead><tr><th>指标</th><th class="cool">不开枪</th><th class="warm">开枪</th></tr></thead><tbody>'
- ;['机控','视野','综合'].forEach((name,i)=>table+=line(name,x=>'<b>'+dec(x[scope]?.score[i])+'</b>'))
- let which=['机控','视野','综合'][index()]
- table+=line(which+'平均',x=>dec(score(x,'avg')))+line(which+'峰值',x=>dec(score(x,'peak')))+line('峰值窗口首帧',x=>x[scope]?'F'+x[scope].pos[index()]:'—')
- if(D.schema===2){
+ const dimensions=[D.schema===4?'机控分':D.schema===3?'机控费用':'机控','视野','综合']
+ dimensions.forEach((name,i)=>table+=line(name,x=>'<b>'+dec(x[scope]?.score[i],D.schema===4&&i===0?3:1)+'</b>'))
+ if(D.schema===4)table+=line('机控汇总费用',x=>x[scope]?dec(x[scope].score[0]/50,5):'—')
+ const units=D.schema===4&&index()===0?'机控费用':dimensions[index()]
+ let which=dimensions[index()]
+ table+=line(units+'平均',x=>dec(score(x,'avg'),index()===0?4:1))+line(units+'峰值',x=>dec(score(x,'peak'),index()===0?4:1))+line('峰值窗口首帧',x=>x[scope]?'F'+x[scope].pos[index()]:'—')
+ if(D.schema>=2){
+  if(D.schema>=3)table+=line('计费 / 归零切键',x=>x[scope]?num(x[scope].charged)+' / '+num(x[scope].cancelled):'—')
   table+=line('时机敏感切键 / 总次数',x=>x[scope]?num(x[scope].sensitive)+' / '+num(x[scope].switches):'—')
-  table+=line('仅延用旧键或停下有风险',x=>x[scope]?num(x[scope].hold_only):'—')
+  table+=line(D.schema===4?'漏掉有风险但时机宽松':'仅延用旧键或停下有风险',x=>x[scope]?num(x[scope].hold_only):'—')
   table+=line('同路线旧公式 · '+which,x=>dec(x[scope]?.previous[index()]))
   table+=line('新旧差值 · '+which,x=>x[scope]?dec(score(x)-x[scope].previous[index()]):'—')
  }
  for(const [k,name] of [['rate','每秒切键'],['short','每秒短按'],['brake','每秒急停'],['precision','时机敏感 %'],['scatter','全方向分歧'],['miss12','12 帧漏判 %'],['miss24','24 帧漏判 %']])table+=line(name,x=>dec(x[scope]?.[k],2))
- if(D.schema===2){
+ if(D.schema>=2){
   table+='<tr><th colspan="3">安全区变化 · 当前计分时段</th></tr>'
   for(const [k,name] of [['incoming','接近弹方向分歧'],['initial_exits','初始可用出口 %'],['close12','前 12 帧封口 %'],['close24','后 12 帧封口 %'],['wait12','前 12 帧停留紧迫度 %'],['wait24','后 12 帧停留紧迫度 %'],['read12','12 帧修正覆盖 %'],['read24','24 帧修正覆盖 %']])table+=line(name,x=>dec(x[scope]?.[k],k==='incoming'?3:2))
  }
@@ -207,7 +222,7 @@ function show(key){
  const note=r.common<=r.start?'<p class="warm">有一组在计分前结束，共同时段没有得分。</p>':r.common-r.start<120?'<p class="warm">共同时段不足两秒，按实际长度计分。</p>':''
  $('detail').innerHTML='<small>'+label(r)+'</small><h2>'+safe(r.name)+'</h2><p class="sub">计分自 F'+r.start+(scope==='common'?' 至 F'+(r.common-1):' 至各自结束')+'</p>'+note+'<div id="trend"></div>'+table+'</tbody></table>'
  $('detail').scrollTop=0
- drawTrend(r,which)
+ drawTrend(r,units)
 }
 function selectRow(e){let tr=e.target.closest('tr');if(tr){show(+tr.dataset.key);location.hash=selected}}
 $('rows').onclick=selectRow
@@ -222,6 +237,6 @@ $('reset').onclick=()=>{
 }
 if(['scored_safety_room_v20','scored_safety_room_v21'].includes(D.planner))document.querySelector('details').insertAdjacentHTML('beforeend','<p>自机狙按当前和此前实测的弹道与自机位置识别。同一帧最多记一波线索，瞄点重复跟随自机横移后才对安全区内的走位计费。横拉和折返统计反映规划偏好，实际执行仍取决于周围弹场。变速或转弯观测数按参与趋势外推的对象分部累计，单颗弹可能多次计入。</p><p>连续观测到稳定的速度变化后，安全区和视野测量一起使用变速或转弯预测。外推改善本身就可能降低漏判分。预警与光束的已知时点限制点亮、收束和停判区间。自机狙识别次数和碰撞次数均不直接加减分。</p>')
 if(D.planner==='scored_safety_room_v19')document.querySelector('details').insertAdjacentHTML('beforeend','<p>v19 使用已显示的预警和光束自带的计时信息。明确的点亮与停判时间限定光束的生效区间，收束后仍有中央判定的光束先放开两侧。只知道创建时间的提示影响停留代价。其余运动依据当前观测外推。</p>')
-if(D.platform||D.schema===2)document.querySelector('details').insertAdjacentHTML('beforeend','<p>曲线每 30 帧取一个窗口，另保留各项峰值和末尾窗口。移到图上查看附近的采样值及对应的窗口首帧。排名和评分使用全部逐帧窗口。</p>')
+if(D.platform||D.schema>=2)document.querySelector('details').insertAdjacentHTML('beforeend','<p>曲线每 30 帧取一个窗口，另保留各项峰值和末尾窗口。移到图上查看附近的采样值及对应的窗口首帧。排名和评分使用全部逐帧窗口。</p>')
 render()
 </script></html>

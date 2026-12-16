@@ -7,14 +7,176 @@ from pathlib import Path
 import numpy as np
 
 from run_windows_difficulty import covered, selected, rotation_independent, measurements_complete
-from score_refuge_difficulty import safety_sight, windows
-from score_windows_catalogue import audit_run, can_reuse_contact, COLUMNS, SAFETY_COLUMNS, measure, START
+from score_refuge_difficulty import motor, motor_cost, motor_score, safety_sight, timing_window, windows
+from score_windows_catalogue import audit_run, can_reuse_contact, COLUMNS, SAFETY_COLUMNS, RISK_COLUMNS, SCHEMAS, measure, START
 
 ARCHIVE = Path(__file__).with_name('difficulty-windows')/'windows.npz'
 MAC_ARCHIVE = Path(__file__).with_name('difficulty-macos')/'macos.npz'
 
 
 class CatalogueTests(unittest.TestCase):
+    def test_contiguous_timing_window(self):
+        # 两侧同样紧时，保持原有的五档四次衰减。只有一边紧时要计入另一边容限。
+        depth = np.zeros((9,10))
+        depth[:5] = np.repeat(np.eye(5),2,axis=1)
+        depth[5,1] = 1
+        depth[6,0] = 1
+        depth[7,0:2] = .2
+        depth[7,2:4] = 1
+        limits = np.full((9,2),5)
+        timing,level,span = timing_window(depth,limits)
+        np.testing.assert_allclose(timing,[1,.4096,.1296,.0256,.0016,.0625,.0625,.4096,0])
+        np.testing.assert_equal(span[5:],[[5,0],[0,5],[1,1],[5,5]])
+        np.testing.assert_equal(level[5:],[1,1,1,0])
+        # 一侧只有两帧真实输入，后面被截断的偏移不能反复增加容限。
+        limits[5,0] = 2
+        timing,_,span = timing_window(depth,limits)
+        np.testing.assert_equal(span[5],[2,0])
+        self.assertAlmostEqual(timing[5],.8**4)
+
+    def test_action_class_and_necessity(self):
+        z = np.zeros((8,14))
+        z[:,0] = 1
+        z[1:4,1:3] = [[1,0],[0,1],[1,1]]
+        risk = np.ones((8,13))
+        risk[4,-1] = .5
+        risk[5,-1] = 0
+        risk[6,:10] = 0
+        z[7,0] = 0
+        np.testing.assert_allclose(motor_cost(z,risk),[1,4,4,4,.5,0,0,0])
+        risk[0,9] = np.nan
+        with self.assertRaises(ValueError):
+            motor_cost(z,risk)
+
+    def test_two_frame_archive_reproduces_old_costs(self):
+        z = np.zeros((8, 14))
+        z[:, 0] = 1
+        z[1, 1] = z[2, 2] = 1
+        risk = np.zeros((len(z), 6))
+        risk[3, 4:] = 1
+        risk[4, 0] = .5
+        risk[5, 2] = 1
+        risk[6, :4] = 1
+        z[7, 1:3] = 1
+        risk[7, :] = 1
+        np.testing.assert_allclose(motor_cost(z,risk),
+            [0,0,0,0,16/27,16/27,32/27,4])
+        # 短按、急停、必要性都达到上限时，宽松的时机仍抵消整笔费用。
+        risk[7, :4] = 0
+        self.assertEqual(motor_cost(z,risk)[7], 0)
+        risk[7, 1] = 1
+        self.assertEqual(motor_cost(z,risk)[7], 4)
+        risk.fill(0)
+        z[:,1:3] = 0
+        risk[:,1] = np.linspace(1,0,len(z))
+        self.assertTrue(np.all(np.diff(motor_cost(z,risk)) < 0))
+        risk[0,0] = 1.1
+        with self.assertRaises(ValueError):
+            motor_cost(z,risk)
+
+    def test_motor_windows_are_raw_cost_sums(self):
+        z = np.zeros((120,14))
+        z[:, :3] = 1
+        risk = np.ones((len(z),13))
+        for width in (1,7,120):
+            curve = windows(z,width,motor_risk=risk)
+            np.testing.assert_allclose(curve[0], 4*width)
+            np.testing.assert_equal(curve,windows(np.column_stack((z,risk)),width))
+        z[:, 0] = 0
+        self.assertEqual(windows(z,motor_risk=risk)[0,0], 0)
+
+    def test_motor_score_is_linear_and_uncapped(self):
+        np.testing.assert_allclose(motor_score(np.array([0,.25,1,2,2.4])),[0,12.5,50,100,120])
+        z = np.zeros((120,len(RISK_COLUMNS)))
+        z[30,0:2] = 1
+        z[30,25:] = 1
+        r = measure(z,0,len(z),trend=True)
+        self.assertEqual(r['score'][0],200.)
+        self.assertEqual((r['avg'][0],r['peak'][0],r['trend'][0][1]),(4.,4.,4.))
+        raw = windows(z[:,:14],safety=z[:,17:25],motor_risk=z[:,25:])
+        np.testing.assert_allclose(r['score'][1:],raw[1:,0],atol=.0005)
+
+    def test_five_frame_archive_uses_original_switch_limits_for_subsegments(self):
+        z = np.zeros((251,len(RISK_COLUMNS)))
+        z[5:245:10,0:3] = 1
+        z[5:245:10,-1] = 1
+        z[5:245:10,34] = 1
+        a = measure(z,5,245)
+        self.assertAlmostEqual(a['score'][0],50*12*4*.1**4,places=3)
+        self.assertEqual(a['precision'],10.)
+        self.assertEqual(a['need'],6.)
+        self.assertAlmostEqual(a['previous'][0],50*12*4*.0016,places=3)
+        self.assertEqual((a['charged'],a['cancelled'],a['sensitive']),(24,0,24))
+        z[5:245:20,-1] = 0
+        b = measure(z,5,245)
+        self.assertEqual((b['charged'],b['cancelled'],b['sensitive']),(12,12,24))
+        z[5:245:10,25] = .5
+        # F15 单独取一帧时，仍然使用同一份完整试验。统计边界不能改变这笔费用。
+        self.assertEqual(measure(z,15,16)['score'][0],measure(z,10,21)['score'][0])
+
+    def test_two_frame_archive_and_binary_comparison(self):
+        z = np.zeros((240,len(SCHEMAS[3])))
+        z[::10,0:2] = 1
+        z[::10,4] = .5
+        z[:,18] = .25
+        z[::10,25] = .25
+        a = measure(z,0,len(z))
+        old = measure(z[:,:25],0,len(z))
+        self.assertEqual(a['previous'][1:],old['score'][1:])
+        self.assertEqual(a['previous'][0],24.)
+        self.assertAlmostEqual(a['score'][0],12 * 4 * (2/3)**2 * .25,places=3)
+        self.assertEqual(a['score'][1],old['score'][1])
+        z[::10,25] = .75
+        b = measure(z,0,len(z))
+        self.assertGreater(b['score'][0],a['score'][0])
+        self.assertEqual(b['previous'],a['previous'])
+        self.assertEqual(b['sensitive'],a['sensitive'])
+        self.assertEqual((b['charged'],b['cancelled']),(24,0))
+        z[::20,25] = 0
+        c = measure(z,0,len(z))
+        self.assertEqual((c['charged'],c['cancelled']),(12,12))
+        self.assertEqual(c['sensitive'],b['sensitive'])
+
+    def test_fifth_frame_in_both_directions(self):
+        cmd = np.zeros((24,8))
+        cmd[6:,7] = 128
+        cmd[6:,3] = 4*np.arange(18)
+        cmd[6:,5] = cmd[6:,3]+4
+        for shift in (5,6):
+            bullets = np.array([[1,4*shift+1,0,1,1,0,0],[2,-1,0,1,1,0,0]])
+            off = np.searchsorted([6,6+shift],np.arange(len(cmd)+1))
+            _,risk = motor(dict(cmd=cmd,b=bullets,off=off,ls=[]),208,with_risk=True)
+            np.testing.assert_equal(risk[6],[0]*8+[int(shift==5)]*2+[1,1,1])
+
+    def test_omit_only_one_switch_then_resume_original_input(self):
+        # F5 松开右键，F7 按左。F8 实测 x=16，漏松右键 x=24，持续右移 x=32，持续停下 x=20。
+        cmd = np.zeros((24,8))
+        cmd[:5,7] = 128
+        cmd[7:,7] = 64
+        cmd[:,5] = np.cumsum(np.where(cmd[:,7]==128,4,np.where(cmd[:,7]==64,-4,0)))
+        cmd[1:,3] = cmd[:-1,5]
+        for x,expected in [(19,[0,1,0]),(25,[0,0,1])]:
+            sample = dict(cmd=cmd,b=np.array([[1,x,0,1,1,0,0]]),
+                          off=np.searchsorted([8],np.arange(len(cmd)+1)),ls=[])
+            z,risk = motor(sample,208,with_risk=True)
+            np.testing.assert_equal(risk[5,-3:],expected)
+            self.assertEqual(motor_cost(z,risk)[5]>0,x==25)
+
+    def test_motor_uses_original_frames_speed_mode(self):
+        # 右移一帧后松开方向键。第 3 帧出现的弹只威胁晚起步的路线。
+        def delayed(top, focus, idle_focus, distance):
+            cmd = np.zeros((6, 8))
+            cmd[1, 7] = 128 | focus
+            cmd[2:, 7] = idle_focus
+            cmd[1:, 5] = cmd[2:, 3] = 2 if focus else (4.5 if top == 192 else 4)
+            sample = dict(cmd=cmd, b=np.array([[1, -1-distance, 0, 1, 1, 0, 0]]),
+                          off=np.array([0,0,0,0,1,1,1]), ls=[])
+            return motor(sample,top)[1,4]
+        self.assertEqual(delayed(192,4,0,4.5),.5)
+        self.assertEqual(delayed(208,4,0,4.5),0)
+        self.assertEqual(delayed(208,0,4,2),.5)
+        self.assertEqual(delayed(208,0,4,2.01),0)
+
     def test_safety_vision_is_separate_from_motor(self):
         z = np.zeros((240,len(SAFETY_COLUMNS)),dtype='f4')
         z[::12,0] = 1
@@ -104,6 +266,16 @@ class CatalogueTests(unittest.TestCase):
             np.zeros((2,8),'f4').tofile(p/'1.vision.f32')
             self.assertFalse(measurements_complete(p,1))
             np.zeros((3,8),'f4').tofile(p/'1.vision.f32')
+            self.assertTrue(measurements_complete(p,1))
+            meta.write_text('{"frames":3,"vision_schema":1,"motor_schema":1}')
+            self.assertFalse(measurements_complete(p,1))
+            np.zeros((2,6),'f4').tofile(p/'1.motor.f32')
+            self.assertFalse(measurements_complete(p,1))
+            np.zeros((3,6),'f4').tofile(p/'1.motor.f32')
+            self.assertTrue(measurements_complete(p,1))
+            meta.write_text('{"frames":3,"vision_schema":1,"motor_schema":2}')
+            self.assertFalse(measurements_complete(p,1))
+            np.zeros((3,13),'f4').tofile(p/'1.motor.f32')
             self.assertTrue(measurements_complete(p,1))
 
     def test_rotation_recheck(self):
@@ -197,8 +369,8 @@ class CatalogueTests(unittest.TestCase):
             self.assertEqual(len(cards)+len(info['excluded']),info['catalogue'])
             self.assertEqual(selected(cards+info['excluded']),cards)
             self.assertEqual(len(set(c['key'] for c in cards)),len(cards))
-            self.assertIn(info['schema'], (1, 2))
-            columns = SAFETY_COLUMNS if info['schema'] == 2 else COLUMNS
+            self.assertIn(info['schema'], SCHEMAS)
+            columns = SCHEMAS[info['schema']]
             self.assertEqual(info['columns'], columns)
             self.assertEqual(len(data.files),2*len(rows)+1)
             for row in rows:
@@ -208,10 +380,13 @@ class CatalogueTests(unittest.TestCase):
                         z=data[f'{mode}_{key}']
                         audit=row[mode]
                         self.assertEqual(z.shape[1],len(columns))
-                        if info['schema'] == 2:
-                            vision = z[:,len(COLUMNS):]
+                        if info['schema'] >= 2:
+                            vision = z[:,len(COLUMNS):len(SAFETY_COLUMNS)]
                             self.assertTrue(np.all((vision >= 0) & (vision <= 1.00001)))
                             self.assertTrue(np.all(vision[:,6:8] + z[:,[7,10]] <= 1.00001))
+                        if info['schema'] >= 3:
+                            risk = z[:,len(SAFETY_COLUMNS):]
+                            self.assertTrue(np.all((risk >= 0) & (risk <= 1)))
                         self.assertGreater(len(z),START.get(key,0))
                         self.assertTrue(np.isfinite(z).all())
                         self.assertTrue(np.all(z[:,16]<=z[:,15]))

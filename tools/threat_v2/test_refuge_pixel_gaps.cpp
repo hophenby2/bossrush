@@ -1509,6 +1509,115 @@ void checkGrowingBeam() {
 }
 
 #ifdef REFUGE_METRICS
+void checkMotorMargin() {
+    using namespace refuge;
+    const auto saved=playerMotion;
+    // 向右起步，若晚一帧，仍在原地。左侧子弹只在该落点帧生效。
+    // x=3 使高速测试需要查到旧 2 px 范围以外的相邻空间格。
+    auto delayed=[](int level,int input,double rate,double gap) {
+        playerMotion=PlayerMotion(level);
+        struct Input {Point p;int input;double rate;};
+        std::vector<Input> commands;
+        std::deque<std::pair<int,Frame>> frames;
+        Difficulty d;
+        Point p{3,0};
+        for(int t=0;t<5;++t){
+            commands.push_back({p,t<2?0:input,t==2?rate:1.});
+            frames.emplace_back(t,Frame{});
+            if(t==3){
+                Row r{};
+                r.v[3]=2;r.v[4]=p.x-gap-1;r.v[6]=r.v[7]=1;r.v[11]=1;
+                frames.back().second.add(r,level);
+            }
+        }
+        d.rows.resize(commands.size());
+        d.motor(2,frames,commands);
+        if(rate>0 && gap>=0){
+            const double step=(input&4 ? playerMotion.slow : playerMotion.fast)*rate;
+            assert(std::abs(d.motorRisk[2][1]-std::max(0.,1.-gap/step))<1e-6);
+        }
+        return d.rows[2];
+    };
+    assert(delayed(33,128,1,4.5)[4]==.5);
+    assert(delayed(33,128,1,2.25)[4]==.5);
+    assert(delayed(33,128,1,4.51)[4]==0);
+    assert(delayed(33,132,1,2)[4]==.5);
+    assert(delayed(33,132,1,2.01)[4]==0);
+    assert(delayed(30,128,1,4)[3]==1);
+    assert(delayed(30,128,1,4.01)[3]==0);
+    assert(delayed(32,132,1,1.59)[4]==.5);
+    assert(delayed(32,132,1,1.61)[4]==0);
+    assert(delayed(30,128,.5,2.01)[4]==0);
+    assert(delayed(30,128,.5,2)[4]==.5);
+    // 冻结时基准和延迟动作落点相同，即使重叠也没有新增风险。
+    assert(delayed(30,128,0,-.5)[4]==0);
+    // F6 高速向右起步。首颗弹只碰提前五帧的轨迹，第二颗只碰晚五帧的轨迹。
+    // 改为六帧才会相碰时，五档时机风险都应为零。
+    for (int shift:{5,6}) {
+        playerMotion=PlayerMotion(30);
+        struct Input {Point p;int input;double rate;};
+        std::vector<Input> commands;
+        std::deque<std::pair<int,Frame>> frames;
+        Difficulty d;
+        for (int t=0;t<=23;++t) {
+            commands.push_back({{4.*std::max(t-6,0),0},t<6?0:128,1.});
+            frames.emplace_back(t,Frame{});
+            if (t==6 || t==6+shift) {
+                Row r{};
+                r.v[3]=2;r.v[4]=t==6?4.*shift+1:-1;
+                r.v[6]=r.v[7]=1;r.v[11]=1;
+                frames.back().second.add(r,30);
+            }
+        }
+        d.rows.resize(commands.size());
+        d.motor(6,frames,commands);
+        for (int j=0;j<10;++j) assert(d.motorRisk[6][j]==(shift==5 && j>=8?1.f:0.f));
+        assert(d.motorRisk[6][10]==1 && d.motorRisk[6][11]==1 && d.motorRisk[6][12]==1);
+    }
+    // F5 松开右键，F7 按左。漏松键时 F8 位于 x=24，持续右移为 32，持续停下为 20。
+    for (int x:{19,25}) {
+        playerMotion=PlayerMotion(30);
+        struct Input {Point p;int input;double rate;};
+        std::vector<Input> commands;
+        std::deque<std::pair<int,Frame>> frames;
+        Difficulty d;
+        for (int t=0;t<24;++t) {
+            commands.push_back({{4.*(std::min(t,5)-std::max(0,t-7)),0},t<5?128:t<7?0:64,1.});
+            frames.emplace_back(t,Frame{});
+            if (t==8) {
+                Row r{};r.v[3]=2;r.v[4]=x;r.v[6]=r.v[7]=1;r.v[11]=1;
+                frames.back().second.add(r,30);
+            }
+        }
+        d.rows.resize(commands.size());
+        d.motor(5,frames,commands);
+        assert(d.motorRisk[5][10]==0);
+        assert(d.motorRisk[5][11]==(x==19?1.f:0.f));
+        assert(d.motorRisk[5][12]==(x==25?1.f:0.f));
+    }
+    // 无方向时也保留速度档。6.75 px 是风神录高速的 1.5 帧步长。
+    auto canWait=[](int input,double rate,double distance){
+        playerMotion=PlayerMotion(33);
+        playerMotion.rate=rate;
+        Difficulty d;
+        Row r{};
+        r.v[3]=2;r.v[4]=distance+1;r.v[6]=r.v[7]=r.v[11]=1;
+        std::deque<std::pair<int,Frame>> frames;
+        frames.emplace_back(0,Frame{});
+        frames.back().second.add(r,33);
+        struct Input {Point p;int input;double rate;};
+        std::vector<Input> commands{{{0,0},input,rate}};
+        std::unordered_map<int64_t,Moving> motion{{1,observedMotion(r,nullptr,0)}};
+        d.inventory({r});
+        d.record(0,{0,0},false,motion,frames,commands);
+        return d.exits.back().canWait;
+    };
+    assert(!canWait(0,1,6.75) && canWait(0,1,6.76));
+    assert(!canWait(4,1,3) && canWait(4,1,3.01));
+    assert(!canWait(4,.5,1.5) && canWait(4,.5,1.51));
+    playerMotion=saved;
+}
+
 void checkSafetyMeasurement() {
     using namespace refuge;
     Difficulty sampler;
@@ -1525,10 +1634,10 @@ void checkSafetyMeasurement() {
     sampler.views.push_back({0,p,{bullet(0,12,0,-2),bullet(12,0,2,0)}});
     Difficulty::Vision v{};
     Difficulty::Result old{};
-    sampler.sight(0,p,old,v);
+    sampler.sight(0,p,old,v,3);
     assert(old[6]>.3&&v[0]<1e-6);
     sampler.views.back().visible[1]=bullet(12,0,-2,0);
-    sampler.sight(0,p,old,v);
+    sampler.sight(0,p,old,v,3);
     assert(v[0]>.3&&std::abs(old[6]-v[0])<1e-6);
     {
         Difficulty timed;
@@ -1551,7 +1660,7 @@ void checkSafetyMeasurement() {
         timed.views.front().visible.clear();
         Difficulty::Result out{};
         Difficulty::Vision vision{};
-        timed.sight(24,p,out,vision);
+        timed.sight(24,p,out,vision,3);
         assert(!out[7] && out[10]>0);
     }
     // 光头匀速伸到自机附近，过去 12/24 帧都已能预见。去掉伸长信息才会漏判。
@@ -1566,10 +1675,10 @@ void checkSafetyMeasurement() {
         }
         Difficulty::Result out{};
         Difficulty::Vision vision{};
-        beams.sight(24,p,out,vision);
+        beams.sight(24,p,out,vision,3);
         assert(!out[7] && !out[10]);
         beams.views.front().visible.front().growth=0;
-        beams.sight(24,p,out,vision);
+        beams.sight(24,p,out,vision,3);
         assert(!out[7] && out[10]>0);
     }
     // 静止的墙只改变初始可用出口。原先能走的方向在墙不动时不会被反复扣分。
@@ -1577,7 +1686,7 @@ void checkSafetyMeasurement() {
     wall.add(bullet(12,0,0,0).row,33);
     for(int t=0;t<=24;t+=3) {
         Difficulty::Vision z{};
-        sampler.observeExits(t,p,wall,z);
+        sampler.observeExits(t,p,wall,z,3);
         assert(!z[1]&&!z[2]&&!z[3]&&!z[4]);
         if(t==12)assert(z[5]>0&&z[5]<1);
     }
@@ -1590,7 +1699,7 @@ void checkSafetyMeasurement() {
         closed.add(row,33);
         for(int t=0;t<=24;t+=3) {
             Difficulty::Vision z{};
-            sampler.observeExits(t,p,t<arrival?clear:closed,z);
+            sampler.observeExits(t,p,t<arrival?clear:closed,z,3);
             if(t==12) {
                 assert(z[1]==(arrival==6?1.f:0.f));
                 assert(z[3]==(arrival==6?.75f:0.f));
@@ -1605,6 +1714,7 @@ void checkSafetyMeasurement() {
 
 int main() {
 #ifdef REFUGE_METRICS
+    checkMotorMargin();
     checkSafetyMeasurement();
 #endif
     checkGrowingBeam();
