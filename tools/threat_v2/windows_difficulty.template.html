@@ -63,6 +63,8 @@ const dec=(x,n=1)=>x==null?'—':x.toFixed(n), num=x=>x.toLocaleString('zh-CN')
 let scope='full',selected=Number(location.hash.slice(1)),filtered=[]
 for(const w of new Set(R.map(r=>r.work)))$('work').add(new Option(w,w))
 if(D.schema===2){
+ $('visionHelp').textContent+=' 成功修正的格子只收取少量、逐渐饱和的读图费用。实际漏判的权重不变。旧分沿用此前的安全区公式，逐次计算切键，修正覆盖和漏判的基础权重相同。'
+ document.querySelector('details').insertAdjacentHTML('beforeend','<p>切键次数按实测输入统计。继续旧键、停止移动或提前及延后 1、2 帧时，任一试验比原走位更接近弹幕且余量不超过 2 px，保留该次完整费用。其余调整每次最多计半次，距前次切键不足 12 帧按间隔折算，免收短按与急停附加费。各窗口独立计算。</p>')
  for(const [m,mode] of [['a','不开枪'],['b','开枪']]){
   $('rank').add(new Option(mode+' · 换公式后上升最多',m+'Plus'))
   $('rank').add(new Option(mode+' · 换公式后下降最多',m+'Minus'))
@@ -179,6 +181,7 @@ function show(key){
  let which=['机控','视野','综合'][index()]
  table+=line(which+'平均',x=>dec(score(x,'avg')))+line(which+'峰值',x=>dec(score(x,'peak')))+line('峰值窗口首帧',x=>x[scope]?'F'+x[scope].pos[index()]:'—')
  if(D.schema===2){
+  table+=line('有风险的切键 / 总次数',x=>x[scope]?num(x[scope].sensitive)+' / '+num(x[scope].switches):'—')
   table+=line('同路线旧公式 · '+which,x=>dec(x[scope]?.previous[index()]))
   table+=line('新旧差值 · '+which,x=>x[scope]?dec(score(x)-x[scope].previous[index()]):'—')
  }

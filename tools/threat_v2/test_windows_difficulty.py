@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from run_windows_difficulty import covered, selected, rotation_independent, measurements_complete
+from score_refuge_difficulty import safety_sight, windows
 from score_windows_catalogue import audit_run, can_reuse_contact, COLUMNS, SAFETY_COLUMNS, measure, START
 
 ARCHIVE = Path(__file__).with_name('difficulty-windows')/'windows.npz'
@@ -21,13 +22,14 @@ class CatalogueTests(unittest.TestCase):
         old = measure(z[:,:17],0,240)
         z[:,17] = .2
         no_pressure = measure(z,0,240)
-        self.assertEqual(no_pressure['previous'],old['score'])
-        self.assertEqual(no_pressure['score'][0],old['score'][0])
+        self.assertEqual(no_pressure['previous'][0],old['score'][0])
+        self.assertLess(no_pressure['score'][0],old['score'][0])
         self.assertEqual(no_pressure['score'][1],0)
         z[:,18] = .25
         coupled = measure(z,0,240)
         z[:,17] = 0
         self.assertGreater(coupled['score'][1],measure(z,0,240)['score'][1])
+        self.assertEqual(coupled['score'][0],no_pressure['score'][0])
         z[:,20] = .1
         early = measure(z,0,240)
         z[:,20:22] = [0,.1]
@@ -37,6 +39,47 @@ class CatalogueTests(unittest.TestCase):
         z[120:,24] = .02
         self.assertGreater(measure(z,120,240)['score'][1],measure(z,0,120)['score'][1])
         self.assertEqual(measure(z,0,120)['score'],late['score'])
+
+    def test_successful_prediction_is_discounted_without_discounting_misses(self):
+        z = np.zeros((3, 14))
+        v = np.zeros((3, 8))
+        v[:, 6:] = np.array([.01, .02, .10])[:, None]
+        read = safety_sight(z, v)
+        self.assertTrue(np.all(np.diff(read) > 0))
+        self.assertLess(read[2], .12)
+        self.assertLess(read[1], 2*read[0])
+        z[:, [7, 10]] = .05
+        z[:, [9, 12]] = .01
+        miss = safety_sight(z, v*0)
+        np.testing.assert_allclose(miss, safety_sight(z, v*0, previous=True))
+        np.testing.assert_allclose(safety_sight(z, v), miss + read)
+
+    def test_free_taps_share_cost_but_required_changes_keep_full_price(self):
+        z = np.zeros((120, len(SAFETY_COLUMNS)))
+        z[[20, 22, 24], 0] = 1
+        burst = measure(z, 0, 120)
+        self.assertEqual((burst['switches'],burst['sensitive']), (3,0))
+        z[[20, 24], 1:3] = 1
+        self.assertEqual(measure(z, 0, 120)['score'],burst['score'])
+        spaced = np.zeros_like(z)
+        spaced[[20, 32, 44], 0] = 1
+        self.assertLess(burst['score'][0], measure(spaced, 0, 120)['score'][0])
+        # 分别只有延用或停止试验、早晚一帧、早晚两帧触及余量。
+        z[[20,22,24], [3,4,5]] = .5
+        critical = measure(z, 0, 120)
+        self.assertEqual(critical['sensitive'], 3)
+        self.assertEqual(critical['score'],critical['previous'])
+
+    def test_adjustment_windows_are_independent_of_other_inputs(self):
+        z = np.zeros((153, 14))
+        z[[0, 1, 3, 6, 12, 24, 121, 123, 150], 0] = 1
+        z[[1, 121], 4] = .5
+        v = np.zeros((len(z),8))
+        for width in (1, 9, 120):
+            curve = windows(z, width, safety=v)
+            for t, scores in enumerate(curve.T):
+                s = slice(t,t+width)
+                np.testing.assert_allclose(scores, windows(z[s],width,safety=v[s])[:,0], atol=1e-10)
 
     def test_safety_sidecar_required_only_for_new_archive(self):
         with tempfile.TemporaryDirectory() as folder:

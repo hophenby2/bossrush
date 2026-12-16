@@ -151,8 +151,10 @@ def measure(z, start, end, *, trend=False):
     safety = z[start:end,len(COLUMNS):] if z.shape[1]==len(SAFETY_COLUMNS) else None
     stats=describe(series,start,width=width,safety=safety)
     if safety is not None:
-        # 取完全相同的实跑帧按旧公式复算，避免混入平台或随机种子差异。
-        stats['previous']=describe(series,start,width=width)['score']
+        # 两次均用本局同一段的 25 列测量，旧分对应调整前的安全区公式。
+        stats['previous']=describe(series,start,width=width,safety=safety,previous_safety=True)['score']
+        stats['switches']=int(np.count_nonzero(series[:,0]))
+        stats['sensitive']=int(np.count_nonzero((series[:,0] > 0) & np.any(series[:,3:6] > 0,axis=1)))
         for name,value in zip(SAFETY_FIELDS, safety.mean(axis=0,dtype='f8')):
             stats[name]=value if name=='incoming' else value*100
     curve = stats.pop('curve')
@@ -234,7 +236,7 @@ def export(folder, *, macos=False):
     if macos:
         platform = 'macOS　/　' + info['planner'].rsplit('_', 1)[-1]
     if safety:
-        platform += '　/　安全区视野评分'
+        platform += '　/　安全区与切键风险评分'
     page = page.replace('__PLATFORM__', escape(platform))
     blob=json.dumps(dict(rows=rows,**info),ensure_ascii=False,separators=(',',':'),allow_nan=False)
     with (folder/'index.html').open('w',encoding='utf8',newline='\n') as page_out:

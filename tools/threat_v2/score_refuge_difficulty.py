@@ -19,6 +19,8 @@ VISION = 'split miss12 far12 outside12 miss24 far24 outside24'.split()
 FIELDS = MOTION + VISION + ['hit']
 # 对应 Difficulty::Vision。旧的 14 列测量和已归档的得分仍可原样复算。
 SAFETY_FIELDS = 'incoming close12 close24 wait12 wait24 initial_exits read12 read24'.split()
+# 与机控早晚切键试验的 12 帧判定时段一致。
+ADJUSTMENT_FRAMES = 12
 
 
 def compact(run, scene, dest):
@@ -245,15 +247,20 @@ SUFFIX = dict(zip(KEYS, ('Mokou8', 'Scarlet', 'Musou', 'Shintoku', 'Typhoon210',
 AXES = ('机控', '视野', '综合')
 
 
-def safety_sight(series, safety):
+def safety_sight(series, safety, *, previous=False):
     """按已走路线复核，统计截止当前帧的出口消失和判断修正。"""
     if safety.shape != (len(series), len(SAFETY_FIELDS)):
         raise ValueError('安全区测量与原始帧未对齐')
     incoming, near, later, early_stop, late_stop, _, read12, read24 = safety.astype('f8').T
     m12, f12, d12, m24, f24, d24 = series[:, 7:13].astype('f8').T
-    # 每个时间跨度内两类格互斥。第一类经模型修正仍漏判，第二类是
-    # 必须看出转弯或变速，才能从直线外推的空位修正为危险的格。
-    revise = (m12 + d12 + read12 + m24 + d24 + read24) / 2
+    # 漏判和远来漏判保留原权重。read 只含匀速外推漏掉、实测趋势已预见的格。
+    # 同一片规律弯弹会同时覆盖许多格，读出趋势的代价按原 2% 标尺饱和。
+    if previous:
+        revise = (m12 + d12 + read12 + m24 + d24 + read24) / 2
+    else:
+        miss = (m12 + d12 + m24 + d24) / 2
+        read = (read12 + read24) / 2
+        revise = miss + .20 * read / (1 + read/.02)
     remote = np.minimum(1., (f12 + f24) / .10)
     deadline = early_stop + .5*late_stop
     closure = .6*near + .4*later
@@ -264,18 +271,47 @@ def safety_sight(series, safety):
             .10*closure/.25 + .05*split/.06)
 
 
-def windows(series, width=120, motor_weight=.5, revision=.6, safety=None):
+def adjustment_cost(switch, optional, width):
+    """每窗内，未测出风险的切键至多计半次，相邻操作在 12 帧内共享这笔费用。"""
+    ticks = np.flatnonzero(switch)
+    starts = np.arange(len(switch) - width + 1)
+    if not len(ticks):
+        return np.zeros(len(starts))
+    # 以前一次切键为界，按新增的反应时间计费。松开和连续点移也使用同一规则。
+    gap = np.diff(ticks, prepend=ticks[0]-ADJUSTMENT_FRAMES)
+    cost = .5 * optional[ticks] * np.minimum(1., gap/ADJUSTMENT_FRAMES)
+    prefix = np.r_[0., np.cumsum(cost)]
+    first = np.searchsorted(ticks, starts)
+    end = np.searchsorted(ticks, starts + width)
+    result = prefix[end] - prefix[first]
+    # 窗口外的按键不能给窗内首个动作打折。保证单独复算该时段也得到相同值。
+    valid = first < end
+    idx = first[valid]
+    result[valid] += .5 * optional[ticks[idx]] - cost[idx]
+    return result
+
+
+def windows(series, width=120, motor_weight=.5, revision=.6, safety=None, *, previous_safety=False):
     """先合成同一时段的两类负担，再对三条曲线分别求全段平均和峰值。"""
     switch, short, brake, need, e1, e2, split, m12, f12, d12, m24, f24, d24, _ = series.astype('f8').T
-    control = (switch + .5*(short+brake+need) + e1+e2) * 60/8
+    action = switch + .5*(short+brake)
+    optional = None
     if safety is None:
         revise = (m12+m24+d12+d24)/2
         remote = np.minimum(1., (f12+f24)/.10)
         sight = revision*revise/.02 + (.90-revision)*split/.06 + .10*remote
     else:
-        sight = safety_sight(series, safety)
+        sight = safety_sight(series, safety, previous=previous_safety)
+        if not previous_safety:
+            # 继续旧输入、停下、早晚 1/2 帧，任一试验使余量更差且不超过 2 px
+            # 就保留原操作费和精度费。其余微调不再逐次叠加短按和急停。
+            optional = (need == 0) & (e1 == 0) & (e2 == 0)
+            action[optional] = 0.
+    control = (action + .5*need + e1+e2) * 60/8
     sums = np.cumsum(np.vstack((np.zeros(2), np.column_stack((control, sight)))), axis=0)
     x, y = ((sums[width:]-sums[:-width])/width).T
+    if optional is not None:
+        x += adjustment_cost(switch, optional, width) * (60/8/width)
     power = np.vstack((x*x, y*y, motor_weight*x*x + (1-motor_weight)*y*y))
     return 100*power/(1+power)
 
