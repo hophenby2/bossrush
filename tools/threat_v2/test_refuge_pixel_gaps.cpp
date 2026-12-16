@@ -1768,6 +1768,13 @@ void checkPhysicalKeys() {
     using namespace refuge;
     const auto saved=playerMotion;
     playerMotion=PlayerMotion(29);
+    // 最小余量只在时间上错开，原先的贴弹不能当成新增风险。
+    Difficulty::Encounter pass;
+    pass.observe(2,.7,2);
+    assert(pass.observe(.7,2,2)==0);
+    for(int i=0;i<5;++i)assert(pass.observe(3,3,2)==0);
+    assert(std::abs(pass.observe(1.5,1.,2)-.25)<1e-6);
+    assert(pass.observe(.1,0.,2)==1);
     struct Input {Point p; int input; double rate;};
     std::vector<Input> commands;
     std::deque<std::pair<int,Frame>> frames;
@@ -1810,6 +1817,52 @@ void checkPhysicalKeys() {
     frames.at(48-frames.front().first).second.add(r,29);
     d.sampleEdges(47,frames,commands);
     assert(keys[47][right+4]==1 && keys[47][right+3]==0);
+    // 无间隔折返时，换向点可以提前。连续两个相反方向不能被模拟成静止。
+    {
+        Difficulty turn;
+        frames.clear();commands.clear();p={0,0};
+        for(int t=0;t<12;++t){
+            int k=4|(t<5?64:128);
+            commands.push_back({p,k,1});
+            p=Difficulty::moveKey(playerMotion,p,k);
+            auto &field=frames.emplace_back(t,Frame{}).second;
+            if(t==5){
+                Row b{};
+                b.v[3]=2;b.v[4]=-6;b.v[6]=b.v[7]=.5;b.v[11]=1;
+                field.add(b,29);
+            }
+            turn.keySamples.emplace_back();
+        }
+        turn.sampleEdges(5,frames,commands);
+        assert(turn.keySamples[5][right+1]==5);
+        assert(turn.keySamples[5][right+3]==1);
+    }
+    // 6 帧向右。单端提前或延后 1 帧仍留有余量，同时伸长 2 帧则在
+    // 松开 26 帧后撞上，已经超出旧试验与弹场缓存。移走碰撞物后应归零。
+    for(bool occupied:{true,false}){
+        Difficulty trial;
+        frames.clear();commands.clear();p={0,0};
+        for(int t=0;t<65;++t){
+            int k=4|(t>=8&&t<14?128:0);
+            commands.push_back({p,k,1});
+            p=Difficulty::moveKey(playerMotion,p,k);
+            auto &f=frames.emplace_back(t,Frame{}).second;
+            if(occupied && t==40){
+                Row b{};
+                b.v[3]=2;b.v[4]=16.5;b.v[6]=b.v[7]=.5;b.v[11]=1;
+                f.add(b,29);
+            }
+            trial.keySamples.emplace_back();
+            trial.sampleOmissions(t,f,commands);
+            trial.sampleLengths(t-1-Difficulty::maxShift,frames,commands);
+            trial.sampleEdges(t-17,frames,commands);
+            if(frames.size()>22)frames.pop_front();
+        }
+        const auto &press=trial.keySamples[8];
+        assert(press[right+3]==0 && trial.keySamples[14][right+4]==0);
+        assert(press[right+5]==int(occupied));
+        assert(press[Difficulty::pairOffset+3*Difficulty::timingCount]==int(occupied));
+    }
     playerMotion=saved;
 }
 

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 from score_refuge_difficulty import (FIELDS, SAFETY_FIELDS, MOTOR_RISK_FIELDS, MOTOR_SCHEMAS,
-                                     ACTION_FIELDS, SHIFTS, describe, motor_cost, switch_limits, stand_urgency,
+                                     ACTION_FIELDS, PAIRED_FIELDS, SHIFTS, describe, motor_cost, switch_limits, stand_urgency,
                                      key_presses, press_cost, READING_FIELDS, reading_factors,
                                      reading_contributions)
 
@@ -22,8 +22,9 @@ SAFETY_COLUMNS = COLUMNS + SAFETY_FIELDS
 RISK_COLUMNS = SAFETY_COLUMNS + MOTOR_RISK_FIELDS
 ACTION_COLUMNS = RISK_COLUMNS + ACTION_FIELDS
 READING_COLUMNS = ACTION_COLUMNS + READING_FIELDS
+PAIRED_COLUMNS = RISK_COLUMNS + PAIRED_FIELDS + READING_FIELDS
 SCHEMAS = {1:COLUMNS, 2:SAFETY_COLUMNS, 3:SAFETY_COLUMNS+MOTOR_SCHEMAS[1], 4:RISK_COLUMNS,
-           5:ACTION_COLUMNS, 6:READING_COLUMNS}
+           5:ACTION_COLUMNS, 6:READING_COLUMNS, 7:PAIRED_COLUMNS}
 
 
 def read_run(path, key, mode, seed, card=None):
@@ -79,8 +80,10 @@ def read_run(path, key, mode, seed, card=None):
     elif motor != 0:
         raise ValueError(f'切键测量版本 {motor} 与视野版本 {schema} 不兼容')
     actions = meta.get('action_schema',0)
-    if actions==1 and motor==2:
-        samples = np.fromfile(path/f'{key}.actions.f32','<f4').reshape(-1,len(ACTION_FIELDS))
+    audit['action_schema']=actions
+    if actions in (1,2) and motor==2 and (actions==1 or meta.get('reading_schema')==1):
+        fields=PAIRED_FIELDS if actions==2 else ACTION_FIELDS
+        samples = np.fromfile(path/f'{key}.actions.f32','<f4').reshape(-1,len(fields))
         if len(samples)!=len(series):
             raise ValueError(f'{key} {mode} 方向键测量帧数不匹配')
         key_presses(samples)
@@ -88,7 +91,7 @@ def read_run(path, key, mode, seed, card=None):
     elif actions!=0:
         raise ValueError(f'方向键测量版本 {actions} 与切键版本 {motor} 不兼容')
     reading = meta.get('reading_schema',0)
-    if reading==1 and actions==1:
+    if reading==1 and actions in (1,2):
         samples = np.fromfile(path/f'{key}.reading.f32','<f4').reshape(-1,len(READING_FIELDS))
         if len(samples)!=len(series):
             raise ValueError(f'{key} {mode} 分层视野测量帧数不匹配')
@@ -167,7 +170,10 @@ def collect(base, folder, seed, partial=False, previous_rotation=None, previous_
         raise ValueError('不同切键或视野余量的测量不能混合计分')
     motor_margin,vision_margin=margins.pop()
     schema=next(k for k,fields in SCHEMAS.items() if widths=={len(fields)})
-    info=dict(schema=schema,seed=seed,columns=SCHEMAS[schema],
+    versions={row[mode]['action_schema'] for row in table for mode in MODES}
+    if len(versions)!=1:
+        raise ValueError('不同方向键风险测量不能混合计分')
+    info=dict(schema=schema,seed=seed,columns=SCHEMAS[schema],action_schema=versions.pop(),
               motor_margin=motor_margin,vision_margin_frames=vision_margin,
               expected=len(cards),catalogue=len(catalog),previous_rotation=previous_rotation,
               previous_contact=previous_contact,previous_visual=previous_visual,current=current,
@@ -194,7 +200,8 @@ def measure(z, start, end, *, trend=False, mode=None):
     risk = z[start:end,len(SAFETY_COLUMNS):len(RISK_COLUMNS)] if z.shape[1]>len(SAFETY_COLUMNS) else None
     five = z.shape[1]>=len(RISK_COLUMNS)
     paired = z.shape[1]>=len(ACTION_COLUMNS)
-    reading = z[start:end,len(ACTION_COLUMNS):] if z.shape[1]==len(READING_COLUMNS) else None
+    action_end=len(RISK_COLUMNS)+len(PAIRED_FIELDS) if z.shape[1]==len(PAIRED_COLUMNS) else len(ACTION_COLUMNS)
+    reading = z[start:end,action_end:] if z.shape[1]>action_end else None
     if mode not in (None,'press','switch') or (mode=='press' and not paired):
         raise ValueError('整次按压需要独立的四方向键测量')
     by_key = paired and mode!='switch'
@@ -202,7 +209,7 @@ def measure(z, start, end, *, trend=False, mode=None):
     urgency = None
     key_cost = None
     if paired:
-        actions=z[:,len(RISK_COLUMNS):len(ACTION_COLUMNS)]
+        actions=z[:,len(RISK_COLUMNS):action_end]
         events=key_presses(actions)
         key_cost=press_cost(len(z),events)[start:end]
         urgency=actions[start:end,1]
@@ -248,7 +255,7 @@ def measure(z, start, end, *, trend=False, mode=None):
     result = {k:[round(x,3) for x in v] if isinstance(v,list) else round(v,4)
               for k,v in stats.items()}
     if five:
-        # 保留两项的精度，导出后也可直接核对算术平均。
+        # 保留两项的精度，导出后也可直接核对几何平均。
         for name in ('score','avg','peak','previous'):
             result[name] = stats[name]
     if trend:

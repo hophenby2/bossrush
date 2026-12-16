@@ -33,6 +33,9 @@ KEY_NAMES = ('up','down','left','right')
 EDGE_FIELDS = ['edge','pre','post']+MOTOR_RISK_FIELDS[:len(SHIFTS)]+['omit']
 ACTION_FIELDS = ['stand_urgency','heading_urgency']+[
     f'{key}_{field}' for key in KEY_NAMES for field in EDGE_FIELDS]
+PAIRED_FIELDS = ACTION_FIELDS + [
+    f'{key}_{kind}{k}' for key in KEY_NAMES for k in range(1,MAX_SHIFT+1)
+    for kind in ('extend','shorten')]
 # 对应 FieldReading::Sample，前 3 列为负担或速度，其他列均为比例。
 READING_FIELDS = ('threat_load distinct_load velocity_spread direction_spread '
                   'layer_motion layer_area_delta layer_deformation danger_inside safe_inside '
@@ -409,7 +412,7 @@ def switch_limits(series):
     return limits
 
 
-def timing_window(offset_risk, limits):
+def timing_window(offset_risk, limits, *, diagonal=False):
     """返回时机系数、起决定作用的风险阈值和该阈值下两侧的连续容限。"""
     # 外侧即使再次安全，也不能跨过中间的危险帧。被相邻切键截断的重复试验不扩窗。
     depth = np.asarray(offset_risk,dtype='f8').reshape(-1,MAX_SHIFT,2)
@@ -419,7 +422,9 @@ def timing_window(offset_risk, limits):
     # 从低到高扫描风险。比阈值低的帧数即两侧可用帧数之和，等值取第一次出现。
     ordered = np.sort(contiguous.reshape(-1,len(SHIFTS)),axis=1)
     ordered[~np.isfinite(ordered)] = 0.
-    weight = (1.-np.arange(len(SHIFTS))/len(SHIFTS))**4
+    # 对角线一步同时移动两个边沿，按总共改变的按键帧数换算，避免重复惩罚。
+    step = 2. if diagonal else 1.
+    weight = np.maximum(0.,1.-step*np.arange(len(SHIFTS))/len(SHIFTS))**4
     costs = ordered * weight
     best = (np.arange(len(costs)),costs.argmax(axis=1))
     threshold = ordered[best]
@@ -471,11 +476,12 @@ class KeyPress(NamedTuple):
     necessity: float
     factor: float
     cost: float
+    length_timing: float = 0.
 
     @property
     def tick(self):
-        # 同一次按压只记一笔。归到容限较紧的边沿，同分取按下。
-        return self.stop if self.up>self.down else self.start
+        # 同一次按压只记一笔。双端伸缩最紧时归到松开帧，平局优先按下。
+        return self.stop if self.up>self.down or self.length_timing>self.down else self.start
 
 
 def duration_factor(frames):
@@ -486,17 +492,24 @@ def duration_factor(frames):
 def key_presses(actions):
     """按整关配对，分段、正交键和速度档变化不截断本键的按压。"""
     n=len(actions)
-    if actions.shape!=(n,len(ACTION_FIELDS)) or not np.isfinite(actions).all():
+    if actions.shape not in ((n,len(ACTION_FIELDS)),(n,len(PAIRED_FIELDS))) or not np.isfinite(actions).all():
         raise ValueError('方向键测量列不完整')
     stand,heading=actions[:,:2].T
     if np.any((stand>1)|(heading<0)|(heading>stand)):
         raise ValueError('同向续行紧迫度超出范围')
     events=[]
-    for direction,rows in enumerate(actions[:,2:].reshape(n,4,len(EDGE_FIELDS)).transpose(1,0,2)):
+    pairs=actions[:,len(ACTION_FIELDS):]
+    if np.any((pairs<0)|(pairs>1)):
+        raise ValueError('双端扰动风险超出范围')
+    for direction,rows in enumerate(actions[:,2:len(ACTION_FIELDS)].reshape(n,4,len(EDGE_FIELDS)).transpose(1,0,2)):
         times=np.flatnonzero(rows[:,0])
         edges=rows[times]
         if np.any(rows[rows[:,0]==0,1:]) or not np.array_equal(edges[:,0],1-2*(np.arange(len(times))%2)):
             raise ValueError('方向键按下与抬起不匹配')
+        if pairs.size:
+            joint=pairs.reshape(n,4,len(SHIFTS))[:,direction]
+            if np.any(joint[rows[:,0]!=1]):
+                raise ValueError('时长扰动必须记在按下帧')
         if not len(times):
             continue
         limits=edges[:,1:3]
@@ -512,10 +525,23 @@ def key_presses(actions):
         up=np.r_[timing[1::2],0.][:len(starts)]
         factors=duration_factor(stops-starts)
         need=edges[::2,-1]
-        costs=BASE_SWITCH_COST*factors*need*np.maximum(down,up)
+        duration=np.zeros_like(down)
+        if pairs.size:
+            complete=len(times)//2
+            spans=np.zeros((len(starts),2),dtype=int)
+            spans[:complete,0]=np.minimum(limits[:2*complete:2,0],limits[1::2,1])
+            spans[:complete,1]=np.minimum(MAX_SHIFT,(stops-starts)[:complete]//2)
+            probes=joint[starts].astype('f8')
+            valid=np.arange(MAX_SHIFT)[None,:,None]<spans[:,None,:]
+            if np.any(probes.reshape(-1,MAX_SHIFT,2)[~valid]):
+                raise ValueError('时长扰动超出实测边界')
+            duration=timing_window(probes,spans,diagonal=True)[0]
+            # 双端须能实际伸长和缩短。两帧短按同时缩短即完全省略，已由必要性测过。
+            duration[(spans[:,0]==0)|(stops-starts<3)]=0.
+        costs=BASE_SWITCH_COST*factors*need*np.maximum(np.maximum(down,up),duration)
         events.extend(KeyPress(direction,int(a),int(b),j>=len(times)//2,float(x),float(y),
-                               float(m),float(f),float(c))
-                      for j,(a,b,x,y,m,f,c) in enumerate(zip(starts,stops,down,up,need,factors,costs)))
+                               float(m),float(f),float(c),float(h))
+                      for j,(a,b,x,y,m,f,c,h) in enumerate(zip(starts,stops,down,up,need,factors,costs,duration)))
     return sorted(events,key=lambda e:(e.tick,e.direction))
 
 
@@ -532,7 +558,7 @@ def summarize_windows(curve):
     peak=curve.max(axis=1)
     score=.6*avg+.4*peak
     score[0]=motor_score(score[0])
-    score[2]=(score[0]+score[1])/2
+    score[2]=np.sqrt(score[0]*score[1])
     return avg,peak,score
 
 
@@ -575,7 +601,7 @@ def windows(series, width=120, motor_weight=.5, revision=.6, safety=None, *, pre
     cost, sight_sum = (sums[width:]-sums[:-width]).T
     if linear:
         vision=VISION_SCORE_FACTOR*sight_sum/width
-        return np.vstack((cost,vision,(motor_score(cost)+vision)/2))
+        return np.vstack((cost,vision,np.sqrt(motor_score(cost)*vision)))
     if optional is not None:
         cost += adjustment_cost(switch, optional, width)
     # 机控直接报告本窗费用合计。综合分保留原来的两项量纲与权重。
@@ -642,14 +668,14 @@ def report(path):
                     r[str(width)] = {f: other[f] for f in ('avg', 'peak', 'pos', 'curve')}
             summary = {f: median(records, f) for f in ['avg', 'peak', 'score']}
             if motor_schema==2:
-                summary['score'][2] = sum(summary['score'][:2])/2
+                summary['score'][2] = float(np.sqrt(np.prod(summary['score'][:2])))
             summary['q'] = np.percentile([r['score'][2] for r in records], [25, 75]).tolist()
             def compare(trials, motor_weight=.5, **args):
                 curves = [windows(a, motor_weight=motor_weight, **args) for a in trials]
                 if motor_schema==2:
                     # 权重试验只改最终合成。两项在各自的峰值处独立汇总。
                     m, v, _ = np.median([summarize_windows(c)[2] for c in curves],axis=0)
-                    return float(motor_weight*m + (1-motor_weight)*v)
+                    return float(m**motor_weight * v**(1-motor_weight))
                 return float(np.median([.6*c[2].mean()+.4*c[2].max() for c in curves]))
             checks = {}
             for name, args in [('one', dict(width=60)), ('three', dict(width=180)),
@@ -659,7 +685,7 @@ def report(path):
             clean = [r['score'][2] for r in records if not r['frames']]
             checks['clean'] = float(np.median(clean)) if clean else None
             if motor_schema==2 and clean:
-                checks['clean'] = sum(median([r for r in records if not r['frames']], 'score')[:2])/2
+                checks['clean'] = float(np.sqrt(np.prod(median([r for r in records if not r['frames']], 'score')[:2])))
             if k in BLOCK:
                 checks['later'] = compare([a[BLOCK[k]:] for a in batch])
             rows.append(dict(name=NAMES[k], key=k, start=start, n=len(batch[0]), motor_schema=motor_schema,

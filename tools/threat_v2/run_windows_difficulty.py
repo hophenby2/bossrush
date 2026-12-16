@@ -156,9 +156,9 @@ def measurements_complete(folder,key):
         return (schema in (0,1) and frames>0 and
                 (folder/f'{key}.difficulty.f32').stat().st_size==frames*17*4 and
                 (not motor or (schema==1 and (folder/f'{key}.motor.f32').stat().st_size==frames*motor_columns*4)) and
-                (not actions or (actions==1 and motor==2 and
-                    (folder/f'{key}.actions.f32').stat().st_size==frames*(2+4*14)*4)) and
-                (not reading or (reading==1 and actions==1 and
+                (not actions or (actions in (1,2) and motor==2 and (actions==1 or reading==1) and
+                    (folder/f'{key}.actions.f32').stat().st_size==frames*(58 if actions==1 else 98)*4)) and
+                (not reading or (reading==1 and actions in (1,2) and
                     (folder/f'{key}.reading.f32').stat().st_size==frames*27*4)) and
                 (not schema or (folder/f'{key}.vision.f32').stat().st_size==frames*8*4))
     except (KeyError, OSError, ValueError):

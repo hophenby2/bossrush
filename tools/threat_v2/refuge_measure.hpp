@@ -17,7 +17,8 @@ struct Difficulty {
     // 前两列为同一起点的静止紧迫度和允许同向续行时的紧迫度。
     // 上、下、左、右各自保存边沿符号、左右容限上限、十次时机扰动、整次省略风险。
     static constexpr int edgeSize=4+timingCount, keyOffset=2;
-    using KeySample = std::array<float,keyOffset+4*edgeSize>;
+    static constexpr int pairOffset=keyOffset+4*edgeSize;
+    using KeySample = std::array<float,pairOffset+4*timingCount>;
     std::vector<KeySample> keySamples;
     struct Exits {
         int t;
@@ -157,32 +158,103 @@ struct Difficulty {
         if(!exits.empty()&&t-exits.front().t==24)exits.pop_front();
         exits.push_back(startExits(t,p,f,pad,input>0 && (input&240)?input:0));
     }
-    struct Omission {int start,dir,stop;Point p;};
-    std::vector<Omission> omissions;
-    // 每次只省掉一个方向键。其他方向键、低速键及之后的同键输入全部保留。
-    // 逐帧推进直至松开后 17 帧，长按不受最近弹场缓存长度限制。
+    // 只复核已经发生的弹场。偏移在原位置仍有足够余量时也可能改变稍后的落点。
+    static constexpr int followFrames=48;
+    struct Encounter {
+        double reference=1,trial=1,peak=0;
+        int clear=0;
+        // 一次擦过中最近的时刻可以前后错开。比较两条路线各自最窄的余量，
+        // 不把原路线已有的贴弹程度记到偏移上。新碰撞始终算满风险。
+        float observe(double base,double changed,double pad) {
+            if(changed<=0 && base>0)return 1;
+            if(pad>0 && (base<pad || changed<pad)) {
+                reference=std::min(reference,std::max(0.,base/pad));
+                trial=std::min(trial,std::max(0.,changed/pad));
+                clear=0;
+            } else if(++clear==maxShift) {
+                peak=std::max(peak,reference-trial);
+                reference=trial=1;
+            }
+            return float(std::max(peak,reference-trial));
+        }
+    };
+    struct Perturbation {
+        int start,dir,column,release;
+        Point p;
+        Encounter encounter{};
+        int adjusted=-1;
+        template<class Commands>
+        bool step(int i,const Frame &f,const Commands &c,float &risk,bool toggle=false) {
+            const int k=std::max(0,c[i].input),bit=16<<dir;
+            const bool omit=column==edgeSize-1;
+            if(i>=start && release<0 && !(k&bit))release=i;
+            // 下一次同轴调整可以修正落点。再保留 12 帧以覆盖连续点按和直接折返。
+            if(adjusted<0 && release>=0 && i>=release && (k & (bit|(16<<(dir^1)))))adjusted=i;
+            if(adjusted>=0 && i>=adjusted+12)return false;
+            PlayerMotion m=playerMotion;m.rate=c[i].rate;
+            Point before=p;
+            // 直接折返时，延长旧方向或提前新方向都要挪动换向点。
+            // 保留另一轴和速度档，避免相反方向同时按下而错误地抵消位移。
+            const int opposite=16<<(dir^1);
+            const int input=omit && release<0 ? k&~bit : toggle ? (k^bit)&~opposite : k;
+            p=moveKey(m,before,input);
+            double pad=frameMargin(k,m.rate);
+            double base=room(f,c[i+1].p,c[i].p,pad);
+            double changed=room(f,p,before,pad);
+            risk=encounter.observe(base,changed,pad);
+            const int anchor=column>=edgeSize-1?release:start;
+            return risk<1 && (anchor<0 || i+1<anchor+followFrames);
+        }
+    };
+    // 延续试验位置，既不增加求解器的弹场缓存，也不向规划器提供回看结果。
+    std::vector<Perturbation> pending,paired;
+    template<class Advance>
+    static void advanceTrials(std::vector<Perturbation> &tests,Advance advance) {
+        size_t keep=0;
+        for(auto &test:tests)if(advance(test))tests[keep++]=test;
+        tests.resize(keep);
+    }
     template<class Commands>
     void sampleOmissions(int t,const Frame &f,const Commands &c) {
         if (!t) return;
         const int i=t-1,k=std::max(0,c[i].input),old=i?std::max(0,c[i-1].input):0;
         for(int dir=0;dir<4;++dir)
-            if((k&~old)&(16<<dir)) omissions.push_back({i,dir,-1,c[i].p});
-        if(omissions.empty())return;
-        PlayerMotion m=playerMotion;m.rate=c[i].rate;
-        double pad=frameMargin(k,m.rate),base=room(f,c[t].p,c[i].p,pad);
-        for(auto &o:omissions) {
-            const int bit=16<<o.dir;
-            if(o.stop<0 && !(k&bit))o.stop=i;
-            Point before=o.p;
-            o.p=moveKey(m,o.p,o.stop<0 ? k&~bit : k);
-            double q=room(f,o.p,before,pad);
-            float &risk=keySamples[o.start][keyOffset+(o.dir+1)*edgeSize-1];
-            if(q<=pad && q<base-.001)risk=std::max(risk,q<=0?1.f:float(1.-q/pad));
+            if((k&~old)&(16<<dir))pending.push_back({i,dir,edgeSize-1,-1,c[i].p});
+        advanceTrials(pending,[&](Perturbation &test){
+            auto &risk=keySamples[test.start][keyOffset+test.dir*edgeSize+test.column];
+            return test.step(i,f,c,risk);
+        });
+    }
+    // 沿按下、抬起时刻的对角线测时长容限。把回看延迟五帧，提前松键时
+    // 已有原按键的边沿可用。只需要保留扰动后的位置，长按不受弹场缓存限制。
+    template<class Frames,class Commands>
+    void sampleLengths(int i,const Frames &frames,const Commands &c) {
+        if(i<0)return;
+        int last=int(c.size())-1;
+        auto key=[&](int t){return t<0?0:std::max(0,c[t].input);};
+        for(int t=i?i+maxShift:0;t<=i+maxShift && t<last;++t){
+            int down=key(t)&~key(t-1);
+            for(int dir=0;dir<4;++dir)if(down&(16<<dir)){
+                for(int j=0;j<timingCount;++j){
+                    int begin=t-(j%2?0:j/2+1);
+                    if(begin>=0)paired.push_back({t,dir,edgeSize+j,-1,c[begin].p});
+                }
+            }
         }
-        omissions.erase(std::remove_if(omissions.begin(),omissions.end(),[&](const Omission &o){
-            return (o.stop>=0 && t>=o.stop+17) ||
-                   keySamples[o.start][keyOffset+(o.dir+1)*edgeSize-1]>=1;
-        }),omissions.end());
+        const Frame &f=frames.at(i+1-frames.front().first).second;
+        advanceTrials(paired,[&](Perturbation &test){
+            int j=test.column-edgeSize,k=j/2+1,bit=16<<test.dir;
+            bool longer=j%2==0;
+            if(i<test.start-(longer?k:0))return true;
+            if(test.release<0)for(int t=std::max(test.start,i);t<=i+maxShift && t<last;++t)
+                if(!(key(t)&bit)){test.release=t;break;}
+            bool flip=longer ?
+                i<test.start || (test.release>=0 && i>=test.release && i<test.release+k) :
+                (test.release<0 || i<test.release) &&
+                (i<test.start+k || (test.release>=0 && i>=test.release-k));
+            auto &risk=keySamples[test.start][pairOffset+test.dir*timingCount+j];
+            return test.step(i,f,c,risk,flip);
+        });
     }
     template<class Frames,class Commands>
     void sampleEdges(int t,const Frames &frames,const Commands &c) {
@@ -196,27 +268,25 @@ struct Difficulty {
             const bool down=key(t)&bit;
             auto *out=keySamples[t].data()+keyOffset+dir*edgeSize;
             out[0]=down?1.f:-1.f;
-            // 边沿只受本键及反向键约束，正交方向和速度档变化不切断一次按压。
+            // 无停顿折返可以挪进相邻反向按压，不能再跨过它的另一端。
+            // 有停顿时仍只在这段停顿里延长。
             int pre=0,post=0;
-            while(pre<maxShift && t>pre && (key(t-pre-1)&(bit|opposite))==(down?0:bit))++pre;
-            while(post<maxShift && t+post<last && (key(t+post)&(bit|opposite))==(down?bit:0))++post;
+            const int axis=bit|opposite;
+            const int left=t?key(t-1)&axis:0,right=key(t)&axis;
+            while(pre<maxShift && t>pre && (key(t-pre-1)&axis)==left)++pre;
+            while(post<maxShift && t+post<last && (key(t+post)&axis)==right)++post;
             out[1]=float(pre);out[2]=float(post);
             for(int j=0;j<timingCount;++j) {
                 const int shift=j/2+1;
                 if(shift>(j%2?post:pre))continue;
                 const int begin=j%2?t:t-shift,end=j%2?t+shift:t;
-                Point p=c[begin].p;
-                for(int i=begin;i<std::min(last,t+12);++i) {
+                Perturbation test{t,dir,3+j,down?-1:t,c[begin].p};
+                bool active=true;
+                for(int i=begin;i<last && active;++i) {
                     const Frame &f=frames.at(i+1-frames.front().first).second;
-                    PlayerMotion m=playerMotion;m.rate=c[i].rate;
-                    const int k=key(i);
-                    Point before=p;p=moveKey(m,p,i<end?k^bit:k);
-                    double pad=frameMargin(k,m.rate),q=room(f,p,before,pad);
-                    if(q<=pad && q<room(f,c[i+1].p,c[i].p,pad)-.001) {
-                        out[3+j]=std::max(out[3+j],q<=0?1.f:float(1.-q/pad));
-                        if(out[3+j]>=1)break;
-                    }
+                    active=test.step(i,f,c,out[3+j],i<end);
                 }
+                if(active)pending.push_back(test);
             }
         }
     }
@@ -422,6 +492,7 @@ struct Difficulty {
         readings.emplace_back();
         keySamples.emplace_back();
         sampleOmissions(t,frames.back().second,commands);
+        sampleLengths(t-1-maxShift,frames,commands);
         out[13]=hit;
         if(t%3==0) views.push_back({t,p,{}});
         for(const auto &e:motion) {
@@ -462,7 +533,23 @@ struct Difficulty {
     }
     template<class Frames,class Commands>
     void finish(const char *prefix,const Frames &frames,const Commands &commands) {
+        int last=int(rows.size())-1;
+        for(int i=std::max(0,last-maxShift);i<last;++i)sampleLengths(i,frames,commands);
         for(int t=std::max(0,int(rows.size())-17);t<int(rows.size());++t)sampleEdges(t,frames,commands);
+        // 越过相邻同轴按键、首尾或负时长的组合没有对应的合法输入。
+        for(int dir=0;dir<4;++dir){
+            int start=-1;
+            for(int t=0;t<=last;++t){
+                int edge=keyOffset+dir*edgeSize;
+                if(keySamples[t][edge]>0)start=t;
+                if(start<0 || (keySamples[t][edge]>=0 && t!=last))continue;
+                int extend=t==last?0:int(std::min(keySamples[start][edge+1],keySamples[t][edge+2]));
+                int shorten=t==last?0:(t-start)/2;
+                for(int j=0;j<timingCount;++j)if(j/2+1>(j%2?shorten:extend))
+                    keySamples[start][pairOffset+dir*timingCount+j]=0;
+                start=-1;
+            }
+        }
         for(int t=std::max(1,int(rows.size())-17);t<int(rows.size());++t)motor(t,frames,commands);
         std::ofstream fp(std::string(prefix)+".difficulty.f32",std::ios::binary);
         fp.write(reinterpret_cast<const char*>(rows.data()),rows.size()*sizeof(Result));

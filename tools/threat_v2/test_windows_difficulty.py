@@ -9,9 +9,9 @@ import numpy as np
 from run_windows_difficulty import covered, selected, rotation_independent, measurements_complete
 from score_refuge_difficulty import (motor, motor_cost, motor_score, safety_sight, timing_window,
                                      windows, ACTION_FIELDS, duration_factor, key_presses, press_cost,
-                                     READING_FIELDS, reading_layers, reading_factors)
+                                     PAIRED_FIELDS, READING_FIELDS, reading_layers, reading_factors)
 from score_windows_catalogue import (audit_run, can_reuse_contact, COLUMNS, SAFETY_COLUMNS,
-                                    RISK_COLUMNS, ACTION_COLUMNS, READING_COLUMNS, SCHEMAS, measure, START)
+                                    RISK_COLUMNS, ACTION_COLUMNS, READING_COLUMNS, PAIRED_COLUMNS, SCHEMAS, measure, START)
 
 ARCHIVE = Path(__file__).with_name('difficulty-windows')/'windows.npz'
 MAC_ARCHIVE = Path(__file__).with_name('difficulty-macos')/'macos.npz'
@@ -103,6 +103,39 @@ class CatalogueTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             key_presses(a)
 
+    def test_combined_timing_consumes_two_frames_and_charges_once(self):
+        z=np.zeros((120,len(PAIRED_COLUMNS)))
+        a=z[:,len(RISK_COLUMNS):len(RISK_COLUMNS)+len(PAIRED_FIELDS)]
+        right=a[:,2:len(ACTION_FIELDS)].reshape(120,4,14)[:,3]
+        right[20,:3]=[1,5,5]
+        right[20,-1]=1
+        right[26,:3]=[-1,5,5]
+        # 单端各偏移 1 帧没事，同时拉长和缩短 4 帧均产生碰撞。
+        joint=a[:,len(ACTION_FIELDS):].reshape(120,4,10)[:,3]
+        joint[20,2:4]=1
+        e,=key_presses(a)
+        self.assertEqual((e.down,e.up,e.tick),(0,0,26))
+        self.assertAlmostEqual(e.length_timing,.6**4)
+        self.assertAlmostEqual(e.cost,.6**4)
+        z[:,len(RISK_COLUMNS)+len(PAIRED_FIELDS)+19]=.5
+        score=measure(z,0,len(z))['score']
+        self.assertAlmostEqual(score[0],50*.6**4)
+        self.assertGreater(score[1],0)
+        self.assertAlmostEqual(score[2],np.sqrt(score[0]*score[1]))
+        right[20,-1]=0
+        self.assertEqual(key_presses(a)[0].cost,0)
+        joint[20,7]=1
+        with self.assertRaises(ValueError):
+            key_presses(a)
+
+    def test_short_press_cannot_be_charged_twice_for_omission(self):
+        a=np.zeros((30,len(PAIRED_FIELDS)))
+        a[3,2:5]=[1,3,2]
+        a[3,15]=1
+        a[5,2:5]=[-1,2,5]
+        a[3,len(ACTION_FIELDS)+1]=1
+        self.assertEqual(key_presses(a)[0].length_timing,0)
+
     def test_pressed_key_crosses_segment_boundary(self):
         z=np.zeros((300,len(ACTION_COLUMNS)))
         a=z[:,len(RISK_COLUMNS):]
@@ -121,8 +154,8 @@ class CatalogueTests(unittest.TestCase):
         self.assertEqual(rest['previous'],other['score'])
         self.assertEqual(other['score'][0],0)
         self.assertEqual(rest['score'][1],other['score'][1])
-        self.assertEqual(rest['peak'],[1,100,50])
-        self.assertAlmostEqual(rest['score'][2],sum(rest['score'][:2])/2)
+        self.assertEqual(rest['peak'],[1,100,0])
+        self.assertAlmostEqual(rest['score'][2],np.sqrt(np.prod(rest['score'][:2])))
         self.assertGreater(rest['score'][2],.6*rest['avg'][2]+.4*rest['peak'][2])
         with self.assertRaises(ValueError):
             measure(z[:,:len(RISK_COLUMNS)],0,30,mode='press')
@@ -139,7 +172,7 @@ class CatalogueTests(unittest.TestCase):
         z[:,7]=.2
         a=windows(z,width=40,safety=v,urgency=expected,key_cost=np.zeros(40))
         self.assertAlmostEqual(a[1,0],150+100*expected.mean())
-        self.assertAlmostEqual(a[2,0],a[1,0]/2)
+        self.assertEqual(a[2,0],0)
         with self.assertRaises(ValueError):
             key_presses(np.ones((3,len(ACTION_FIELDS)))*np.nan)
 
@@ -416,6 +449,10 @@ class CatalogueTests(unittest.TestCase):
             np.zeros((2,len(READING_FIELDS)),'f4').tofile(p/'1.reading.f32')
             self.assertFalse(measurements_complete(p,1))
             np.zeros((3,len(READING_FIELDS)),'f4').tofile(p/'1.reading.f32')
+            self.assertTrue(measurements_complete(p,1))
+            meta.write_text('{"frames":3,"vision_schema":1,"motor_schema":2,"action_schema":2,"reading_schema":1}')
+            self.assertFalse(measurements_complete(p,1))
+            np.zeros((3,len(PAIRED_FIELDS)),'f4').tofile(p/'1.actions.f32')
             self.assertTrue(measurements_complete(p,1))
 
     def test_rotation_recheck(self):
