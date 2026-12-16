@@ -1,6 +1,8 @@
 // 三作共用的原PMD -> YMFM -> 48kHz PCM边界；游戏声音策略由各作Lua所有。
 #include "pmd_resident.hpp"
+#ifndef BOSSRUSH_PMD_SOURCE
 #include "Audio/AudioSource.h"
+#endif
 #include <unordered_map>
 #include <stdexcept>
 namespace bossrush_pc98 {
@@ -8,13 +10,20 @@ namespace pmd=th04::portable::pmd;
 namespace sound=th04::portable::sound;
 struct Stream {
     sound::ResidentPmd resident{sound::PmdProfile{}};
+#ifdef BOSSRUSH_PMD_SOURCE
+    std::unique_ptr<BOSSRUSH_PMD_SOURCE> source;
+    explicit Stream(bool audible) {
+        if (audible) source=std::make_unique<BOSSRUSH_PMD_SOURCE>();
+    }
+#else
     audio::Source* source=nullptr;
-    std::vector<pmd::StereoSample> pending;
-    uint64_t samples=0,nonzero=0,queued=0,hash=1469598103934665603ull;
     explicit Stream(bool audible) {
         if(audible){source=audio::Source::create(48000,16,2,8);if(!source)throw std::runtime_error("PC98 PCM source creation failed");source->retain();}
     }
     ~Stream(){if(source){source->stop();source->release();}}
+#endif
+    std::vector<pmd::StereoSample> pending;
+    uint64_t samples=0,nonzero=0,queued=0,hash=1469598103934665603ull;
     void load(const char* data,size_t size,bool effects) {
         const pmd::Bytes bytes(data,data+size);
         if(!effects)resident.command(0x100);
@@ -29,7 +38,10 @@ struct Stream {
             pending.insert(pending.end(),pcm.begin(),pcm.end());
             if(pending.size()>=960 && source->getFreeBufferCount()>0){
                 if(!source->queueData(pending.data(),pending.size()*sizeof(pmd::StereoSample),48000,16,2))throw std::runtime_error("PC98 PCM queue failed");
-                queued+=pending.size();pending.clear();if(!source->isPlaying()&&!source->play())throw std::runtime_error("PC98 PCM playback failed");
+                queued+=pending.size();pending.clear();
+#ifndef BOSSRUSH_PMD_SOURCE
+                if(!source->isPlaying()&&!source->play())throw std::runtime_error("PC98 PCM playback failed");
+#endif
             }
             if(pending.size()>96000)throw std::runtime_error("PC98 PCM device stalled");
         }

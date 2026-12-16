@@ -1,0 +1,47 @@
+name: Windows 六作原生接口验证
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/theis-dreamer-native-sequence]
+    paths:
+      - 'windows/native/**'
+      - 'windows/build_source_mesh.py'
+      - 'windows/check_official_six.py'
+      - 'windows/tests/official_six.lua'
+      - 'windows/engine.lock.json'
+      - '.github/workflows/windows-native-six.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            windows
+            android/native
+            tools/official-six
+            mod/GAME/original
+            Resources/OriginalAudio
+            Resources/Original/16
+            Resources/th43/effect
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 取得锁定的官方 Sub 及子模块
+        shell: python
+        run: |
+          import json, subprocess
+          from pathlib import Path
+          lock = json.loads(Path('windows/engine.lock.json').read_text())
+          path = 'windows/build/official-sub'
+          subprocess.run(['git','clone','--no-checkout',lock['repository'],path],check=True)
+          subprocess.run(['git','-C',path,'checkout','--detach',lock['commit']],check=True)
+          subprocess.run(['git','-C',path,'submodule','update','--init','--recursive'],check=True)
+      - name: 编译 x64 Release 引擎和着色器
+        run: python windows/build_source_mesh.py --no-install
+      - name: 运行六作接口检查
+        run: python windows/check_official_six.py

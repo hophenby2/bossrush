@@ -3,6 +3,7 @@
   "ref": "master",
   "commit": "8728b3f9e91e6cd577665a7f5777c6c7c23b5f31",
   "version": "0.21.129",
+  "official_six_patch": "native/official_six.hpp",
   "patch": "native/source_model_mesh.hpp",
   "frame_rate_controller_patch": "build_source_mesh.py",
   "presentation_patch": "build_source_mesh.py",

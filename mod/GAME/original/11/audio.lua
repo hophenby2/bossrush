@@ -2,7 +2,11 @@
 local data=dofile('mod/GAME/original/11/audio_data.lua')
 local A={}
 local function trunc(n)return n<0 and math.ceil(n)or math.floor(n)end
-function A.new()return {queue={},by_id={},played=0}end
+function A.new()
+    local a={queue={},by_id={},played=0}
+    if lstg and lstg.CreateOriginalSound then a.host=dofile('mod/GAME/original/windows_audio.lua')({})end
+    return a
+end
 function A.queue(a,id,x)
     local record=assert(data.sounds[id],'TH11音效编号不存在：'..tostring(id))
     local entry=a.by_id[id]
@@ -20,13 +24,15 @@ end
 function A.flush(a)
     for _,entry in ipairs(a.queue)do
         local key='original11_sound_'..entry.id
-        if not CheckRes('snd',key)then LoadSound(key,entry.record.path)end
-        if entry.stop then StopSound(key)
+        if not a.host and not CheckRes('snd',key)then LoadSound(key,entry.record.path)end
+        if entry.stop then
+            if a.host then a.host.stop(entry.id)else StopSound(key)end
         else
             local pan=0;for _,n in ipairs(entry.pans)do pan=pan+n end
             if #entry.pans>0 then pan=trunc(pan/#entry.pans)end
-            -- DirectSound的声像为百分之一dB；宿主接口接收[-1,1]范围。
-            lstg.PlaySound(key,10^(entry.record.volume/2000),math.max(-1,math.min(1,pan/10000)))
+            -- Windows 直接按百分之一 dB 调声道，移动端沿用宿主归一化声像。
+            if a.host then a.host.play(entry.id,entry.record.path,entry.record.volume,pan,0)
+            else lstg.PlaySound(key,10^(entry.record.volume/2000),math.max(-1,math.min(1,pan/10000)))end
             a.played=a.played+1
         end
     end
@@ -43,5 +49,8 @@ function A.play(a,chapter,boss)
     end
     PlayMusic(key);a.music=key
 end
-function A.stop(a)if a.music and CheckRes('bgm',a.music)then StopMusic(a.music)end;a.music=nil end
+function A.stop(a)
+    if a.host then a.host.close()end
+    if a.music and CheckRes('bgm',a.music)then StopMusic(a.music)end;a.music=nil
+end
 return A

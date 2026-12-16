@@ -1,6 +1,7 @@
 -- PC-98三作的26K原音源；PMD中断、FM/SSG与PCM由原生共同驱动执行。
 if PC98NativeAudio then return PC98NativeAudio end
 local Raw=dofile('mod/GAME/original/pc98/assets.lua');local A={owners={}}
+local function clock()return (lstg.PC98Clock or lstg.AndroidClock)()end
 local priority_common={0,0,32,16,2,18,18,64,16,17,2,18,32,32,32,32,0}
 local duration_common={0,0,36,16,4,16,8,48,80,17,4,11,80,80,80,32,0}
 local priority2={0,0,32,9,2,16,5,6,48,8,9,5,16,10,17,12,32,32,16}
@@ -16,12 +17,12 @@ end
 function A.command(a,command)return checked(lstg.PC98PmdCommand(a.handle,command))end
 function A.load(a,name,operation)
     name=name:upper():gsub('%.[^.]+$','');local effects=operation==0xb00;local bytes,key=read(a,name..(effects and'.EFC'or a.game==4 and'.M26'or'.M'))
-    checked(lstg.PC98PmdLoad(a.handle,bytes,effects));a.loads[#a.loads+1]={key=key,size=#bytes};a.last=lstg.AndroidClock()
+    checked(lstg.PC98PmdLoad(a.handle,bytes,effects));a.loads[#a.loads+1]={key=key,size=#bytes};a.last=clock()
 end
 function A.new(game)
     assert(lstg.PC98PmdCreate,'当前原生程序未包含PC-98 PMD驱动，请通过正式管线重建')
     local headless=os.getenv('BOSSRUSH_MAC_HEADLESS')=='1';local realtime=not headless or os.getenv('BOSSRUSH_PC98_AUDIO_REALTIME')=='1'
-    local a={game=game,assets=Raw.new(game),playing=255,frame=0,loads={},last=lstg.AndroidClock(),realtime=realtime,requests=0,started=0,
+    local a={game=game,assets=Raw.new(game),playing=255,frame=0,loads={},last=clock(),realtime=realtime,requests=0,started=0,
         priority=game==2 and priority2 or priority_common,duration=game==2 and duration2 or duration_common}
     a.handle=checked(lstg.PC98PmdCreate(realtime));A.owners[a]=true
     A.load(a,game==2 and'HUUMA'or'MIKO',0xb00)
@@ -72,7 +73,7 @@ function A.frame(now)
     end
 end
 function A.stats(a)return checked(lstg.PC98PmdStats(a.handle))end
-function A.reset_clock(a)if a then a.last=lstg.AndroidClock()end end
+function A.reset_clock(a)if a then a.last=clock()end end
 function A.stop(a)if not a or not A.owners[a]then return end;A.owners[a]=nil;lstg.PC98PmdClose(a.handle);a.handle=nil end
 PC98NativeAudio=A
 return A

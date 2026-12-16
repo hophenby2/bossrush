@@ -44,7 +44,16 @@ def main():
     project=engine/'build/amd64/LuaSTG/LuaSTG.vcxproj'
     object_dir=project.parent/'LuaSTG.dir/Release'
     original=engine/'LuaSTG/LuaSTG/LuaBinding/LW_Renderer.cpp'
-    header=ROOT/'windows/native/source_model_mesh.hpp'
+    header=ROOT/'windows'/lock['patch']
+    six=ROOT/'windows'/lock['official_six_patch']
+    bindings=six.with_name('official_six_register.inc')
+    native=ROOT/'android/native'
+    pmd_manifest=ROOT/'tools/official-six/pc98-pmd-source.json'
+    pmd=json.loads(pmd_manifest.read_text(encoding='utf-8'))['files']
+    for path,row in pmd.items():
+        if hashlib.sha256((ROOT/path).read_bytes().replace(b'\r\n',b'\n')).hexdigest()!=row['sha256']:
+            raise RuntimeError(f'PMD/YMFM 源码与清单不符 {path}')
+    pcm=[ROOT/path for path in pmd if path.endswith('.cpp')]
     output=ROOT/'windows/build/source_mesh'
     output.mkdir(parents=True,exist_ok=True)
     # 所有补丁翻译单元使用同一份头文件镜像，避免相对 include 绕过对象池接口补丁。
@@ -86,7 +95,8 @@ void luastg::GameObjectPool::setSourceDrawOrder(GameObject* p,uint64_t anchor,ui
     register='\tstatic luaL_Reg const lib_compat[] = {'
     if source.count(anchor)!=1 or source.count(register)!=1:
         raise RuntimeError('Sub 渲染绑定的补丁上下文不匹配')
-    source=source.replace(anchor,'#include "'+header.as_posix()+'"\n\n'+anchor,1)
+    source=source.replace(anchor,f'#include "{header.as_posix()}"\n#include "{six.as_posix()}"\n\n'+anchor,1)
+    source=source.replace(register,register+f'\n#include "{bindings.as_posix()}"',1)
     # Lua 桥接使用 lstg.*；lib_func 注册到 lstg.Renderer，不能把接口插在那里。
     source=source.replace(register,register+'\n'
         '\t\t{ "CopySourceTable", &source_mesh::copyTable },\n'
@@ -142,12 +152,13 @@ void luastg::GameObjectPool::setSourceDrawOrder(GameObject* p,uint64_t anchor,ui
     sdk=Path(os.environ.get('ProgramFiles(x86)','C:/Program Files (x86)'))/'Windows Kits/10/bin'
     compilers=sorted(sdk.glob('*/x64/fxc.exe'),key=lambda p:tuple(int(n) for n in p.parents[1].name.split('.')))
     if not compilers: raise RuntimeError('缺少 Windows SDK 的 x64 fxc.exe')
-    shader=re.search(r'shader\[\]=R"\((.*?)\)";',header.read_text(encoding='utf-8'),re.S)
-    if not shader: raise RuntimeError('未找到背景网格着色器源码')
-    shader_path=output/'source_model_mesh.hlsl';shader_path.write_text(shader[1],encoding='utf-8')
-    for stage in ('vs','ps'):
-        subprocess.run([str(compilers[-1]),'/nologo','/T',stage+'_4_0','/E',stage+'_main','/O3',
-            '/Fo',str(output/(stage+'.cso')),str(shader_path)],check=True)
+    for h in (header,six.with_name('six_graphics.hpp')):
+        shader=re.search(r'shader\[\]=R"\((.*?)\)";',h.read_text(encoding='utf-8'),re.S)
+        if not shader: raise RuntimeError(f'未找到着色器源码 {h}')
+        shader_path=output/(h.stem+'.hlsl');shader_path.write_text(shader[1],encoding='utf-8')
+        for stage in ('vs','ps'):
+            subprocess.run([str(compilers[-1]),'/nologo','/T',stage+'_4_0','/E',stage+'_main','/O3',
+                '/Fo',str(output/(h.stem+'_'+stage+'.cso')),str(shader_path)],check=True)
 
     # 官方限帧器沿旧截止时间追赶十帧以内的延迟；项目暂时改为按上一帧实际起点限帧。
     pacer_original=engine/'engine/window-system/windows/FrameRateController.cpp'
@@ -273,6 +284,13 @@ void luastg::GameObjectPool::setSourceDrawOrder(GameObject* p,uint64_t anchor,ui
         ET.SubElement(item,tag('ForcedIncludeFiles')).text=str(project.parent/'CMakeFiles/LuaSTG.dir/Release/cmake_pch.hxx')
         ET.SubElement(item,tag('AdditionalIncludeDirectories')).text=(str(output/'include')+';'+str(engine/'engine/window-system')+';'
             +str(engine/'engine/graphics')+';%(AdditionalIncludeDirectories)')
+    # XAudio2 Redist 沿用 Core.Audio 公开的头文件目录。YMFM 在 MSVC 需要 _BitScanReverse。
+    for source_file in pcm:
+        item=ET.SubElement(group,tag('ClCompile'),{'Include':str(source_file)})
+        ET.SubElement(item,tag('PrecompiledHeader')).text='NotUsing'
+        ET.SubElement(item,tag('ForcedIncludeFiles')).text='intrin.h'
+        ET.SubElement(item,tag('PreprocessorDefinitions')).text='NOMINMAX;%(PreprocessorDefinitions)'
+        ET.SubElement(item,tag('LanguageStandard')).text='stdcpp20'
     local_project=output/'SourceModelMesh.vcxproj'
     tree.write(local_project,encoding='utf-8',xml_declaration=True)
     vswhere=Path(os.environ.get('ProgramFiles(x86)','C:/Program Files (x86)'))/'Microsoft Visual Studio/Installer/vswhere.exe'
@@ -302,6 +320,9 @@ void luastg::GameObjectPool::setSourceDrawOrder(GameObject* p,uint64_t anchor,ui
         'texture_patch_sha256':hashlib.sha256(patched_texture.read_bytes()).hexdigest(),
         'texture_loading':'WebP按文件头直接使用引擎libwebp，其他格式保留官方加载路径',
         'patch_sha256':hashlib.sha256(header.read_bytes()).hexdigest(),'exe_sha256':hashlib.sha256(built.read_bytes()).hexdigest()}
+    six_inputs=[six,bindings,six.with_name('six_graphics.hpp'),six.with_name('six_audio.hpp'),
+        native/'pc98_pmd.inc',pmd_manifest,*(ROOT/path for path in pmd)]
+    record['official_six_sha256']={p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in six_inputs}
     record['sound_volume']='独立音效资源音量；不改动全局音效混音器'
     record['sound_header_sha256']=hashlib.sha256(audio_header.read_bytes()).hexdigest()
     record['sound_patch_sha256']=hashlib.sha256(audio_include.read_bytes()).hexdigest()

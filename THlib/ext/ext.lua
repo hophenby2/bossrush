@@ -345,6 +345,7 @@ local mask_fader = mask_fader
 local ui_drawing = ui_drawing
 local setting = setting
 function FrameFunc()
+    if lstg.PC98Clock and PC98NativeAudio then PC98NativeAudio.frame(lstg.PC98Clock()) end
     if DesktopPortrait then DesktopPortrait.beginFrame() end
     if GameNet then GameNet.poll();GameNet.controls() end
     if SaveSync then SaveSync.frame() end
@@ -524,6 +525,13 @@ function RenderFunc()
     end
 end
 
+if lstg.PC98Clock then
+    function FocusGainFunc()
+        if PC98NativeAudio then
+            for owner in pairs(PC98NativeAudio.owners) do PC98NativeAudio.reset_clock(owner) end
+        end
+    end
+end
 function FocusLoseFunc()
     if SaveResume then SaveResume.flush("失去焦点") end
     --[[

@@ -1,5 +1,17 @@
 -- TH16 464F10：D3D源/目标混合因子；各模式单独注册，不能套用项目Soft Additive。
 local B={}
+-- Sub 直接提交当前图元。采样、顶点雾和深度状态只属于当前场景。
+function B.windows(c)
+    local point,u,v,sky
+    c.depth=0
+    c.sampler=function(name,nearest,x,y)point,u,v=nearest,x,y end
+    c.blend=function(mode,fog)sky=fog;return mode end
+    c.draw_native=function(texture,blend,kind,vertices)
+        lstg.RenderOriginal16(texture,blend,kind,vertices,point,u or 1,v or 1,c.depth,sky)
+        point,u,v,sky=nil,nil,nil,nil
+        return true
+    end
+end
 local modes={}
 local sampler_states=setmetatable({},{__mode='k'})
 local alpha_program,fog_program

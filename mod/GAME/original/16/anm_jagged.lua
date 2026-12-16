@@ -44,10 +44,12 @@ function J.draw(v,context)
     for n=1,count do
         local p,color=data.offsets[n],data.colors[n]
         local x,y,z=assert(context.to_engine)(f(f(center[1]+p[1])+pixel),f(f(p[2]+center[2])+pixel),0)
-        vertices[n]={x,y,z,Color(color[4],color[1],color[2],color[3])}
+        local tint=Color(color[4],color[1],color[2],color[3])
+        vertices[n]=context.draw_native and {x,y,z,8,8,tint} or {x,y,z,tint}
     end
     local texture=assert(context.primitive_texture,'TH16折线白纹理服务未接入')()
     local mode=assert(context.blend)(bit.band(bit.rshift(v.flags_lo,5),15))
+    if context.draw_native then return context.draw_native(texture,mode,'line',vertices)end
     local resource=assert(FindResTexture(texture)or FindResRenderTarget(texture),'TH16折线白纹理不存在')
     assert(lstg.AndroidRenderLineStrip,'TH16原生LINE_STRIP接口未提供')(resource,mode,vertices)
     return true

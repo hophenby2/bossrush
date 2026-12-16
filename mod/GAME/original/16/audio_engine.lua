@@ -16,7 +16,7 @@ local function mix(id,db,pan)
 end
 function E.new()
     local state={volume={},loaded={}}
-    return{
+    local host={
         play=function(id,path,db,pan,flags)
             local p=pair(id);state.loaded[id],state.volume[id]=p,db
             for _,source in ipairs(p)do source:stop();source:setTime(0);source:setLooping(bit.band(flags,1)~=0)end
@@ -32,5 +32,7 @@ function E.new()
         end,
         stop_music=function(id)StopMusic('original16_music_'..id)end,
     }
+    if lstg and lstg.CreateOriginalSound then return dofile('mod/GAME/original/windows_audio.lua')(host)end
+    return host
 end
 return E

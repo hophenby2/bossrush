@@ -67,6 +67,7 @@ function S.draw(v,context)
         local u,w=p[4],p[5];if context.map_uv then u,w=context.map_uv(v,u,w,width,height)end
         vertices[n]={x,y,z,u*width,w*height,Color(c[4],c[1],c[2],c[3])}
     end
+    if context.draw_native then return context.draw_native(texture,blend,'strip',vertices)end
     if lstg.AndroidRenderSprite then RenderTexture(texture,blend,vertices[1],vertices[2],vertices[4],vertices[3])
     else
         RenderTexture(texture,blend,vertices[1],vertices[2],vertices[3],vertices[3])
@@ -94,7 +95,8 @@ function S.draw_3d(v,context,fog)
     local write=bit.band(v.flags_lo,0x2000)==0
     if context.depth_write_override~=nil then write=write and context.depth_write_override end
     assert(context.begin_3d,'TH16三维透视后端未提供')(context.camera,write)
-    for n=1,#vertices-2 do RenderTexture(texture,blend,vertices[n],vertices[n+1],vertices[n+2],vertices[n+2])end
+    if context.draw_native then context.draw_native(texture,blend,'strip',vertices)
+    else for n=1,#vertices-2 do RenderTexture(texture,blend,vertices[n],vertices[n+1],vertices[n+2],vertices[n+2])end end
     assert(context.end_3d,'TH16三维透视恢复未提供')()
     return true
 end
@@ -107,6 +109,7 @@ function S.draw_strip(v,vertices,context)
         local x,y,z=assert(context.to_engine)(f(p[1]+pixel),f(p[2]+pixel),p[3]);local color=p[6]
         points[i]={x,y,z,p[4]*width,p[5]*height,Color(bit.band(bit.rshift(color,24),255),bit.band(bit.rshift(color,16),255),bit.band(bit.rshift(color,8),255),bit.band(color,255))}
     end
+    if context.draw_native then return context.draw_native(texture,blend,'strip',points)end
     for i=1,#points-2 do RenderTexture(texture,blend,points[i],points[i+1],points[i+2],points[i+2])end
     return true
 end

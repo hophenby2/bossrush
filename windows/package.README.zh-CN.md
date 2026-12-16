@@ -27,3 +27,32 @@ Lua脚本、启动及显示逻辑、文件索引、续玩源码指纹放在代�
 验证命令：`python tools/check_windows_package.py windows/dist/<文件名>.zip`，检查外层结构、分包边界、依赖指纹、加密、正确/错误密码、CRC、文件完整性、同档媒体及字体依赖。`luajit tools/check_windows_launch.lua` 检查版本排序和依赖失败分支；`python tools/check_windows_split_dat.py --engine <引擎>` 检查资源不变时仅交付代码、资源变化时交付双包，并在独立目录实际启动连续三个代码版本、解码图片与音效。实际引擎检查必须在只有DAT和必要外部文件的独立目录运行，不允许从源码目录回退读取缺失资源。
 
 加载对比使用 `tools/benchmark_windows_archives.py <发行包> --work-dir <独立目录> --output <报告路径> --runs 5`。工具从同一批媒体生成加密/未加密ZIP，核对成员CRC、大小、压缩方法及加密头长度差；双DAT输入会临时合并为单DAT以比较解密成本，不代表正式双包的挂载耗时。两份包均应用当前的默认调试开关。每次使用新进程和独立玩家目录，先预热文件缓存，再交替测量。报告分别记录挂载、脚本初始化、资源准备及主菜单首帧，不能把热缓存结果当作磁盘冷缓存结果。
+
+
+## TH11、TH12、TH16、TH02、TH04、TH05
+
+六作的练习、顺序和战记入口共用同一组 Sub 接口。更新这些 Lua 代码时，配套的 `LuaSTGSub.exe` 也需要重建。打包工具会检查程序是否包含六作的全部绑定。游戏目录仍使用原来的两个 DLL。
+
+- TH11、TH12 和 TH16 通过 Sub 音频解码器读原始音效，支持 DAT 内路径。每个音效槽用一个 XAudio2 立体声声源，按原作参数分别计算左右声道衰减，接入原有音效音量设置。
+- TH16 直接向 Sub 当前的 D3D11 渲染目标提交图元。独立处理十种混合、顶点雾、深度读写、逐轴寻址和采样，提交后恢复 Sub 的绘制状态。
+- PC-98 三作分别上传前后景 RGBA8 画面，战记词条使用预乘混合。原声复用 `tools/official-six/pc98-pmd-source.json` 锁定的 PMD 和 YMFM 源码，按单调时钟更新，48 kHz 双声道 PCM 送入音乐通道。
+
+在 Windows x64 安装 Visual Studio 2022 C++、Windows SDK、CMake、Git 和 Python 后，从项目根目录执行以下 PowerShell 命令。已有锁定版本的干净 Sub 源码时可跳过克隆。
+
+```powershell
+$lock = Get-Content -Raw windows/engine.lock.json | ConvertFrom-Json
+git clone --no-checkout $lock.repository windows/build/official-sub
+git -C windows/build/official-sub checkout --detach $lock.commit
+git -C windows/build/official-sub submodule update --init --recursive
+python windows/build_source_mesh.py --no-install
+python windows/check_official_six.py
+```
+
+检查程序在临时目录直接运行新编译的 Sub，逐槽调用 194 个音效，检查 TH16 七个章节开头各 180 帧中的七次绘制，以及 PC-98 三作各 120 次刷新与前后景上传。另用固定的歌曲和音效命令比对每作 102,085 个立体声采样的摘要。此检查不覆盖全部符卡、道中、顺序通关或战记路线。通过后可用 `python windows/build_source_mesh.py` 安装到本地散装目录，再按原流程封包。
+
+独立的 GPU 回读和 XAudio2 队列检查可在 x64 开发者命令提示符执行。测试需要可用图形和音频设备。
+
+```bat
+cl /std:c++20 /utf-8 /EHsc windows\tests\six_native.cpp /Fo:windows\build\six_native.obj /Fe:windows\build\six_native.exe d3d11.lib d3dcompiler.lib dxgi.lib xaudio2.lib ole32.lib
+windows\build\six_native.exe
+```

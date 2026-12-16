@@ -73,5 +73,6 @@ function A.play_music(a,chapter,boss)
 end
 function A.stop(a)
     A.stop_sound(a,-1);if a.music then assert(a.host.stop_music)(a.music);a.music=nil end
+    if a.host.close then a.host.close()end
 end
 return A

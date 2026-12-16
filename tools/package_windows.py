@@ -45,10 +45,22 @@ def prepared_resources(files,profile_name,prepared):
         'architecture':'x86_64','media_files':media,'windows_fonts_original':True,**PROFILES[profile_name]},selected
 
 
+def check_six_engine(root, data):
+    # 新版 Lua 需要同版 Sub 原生绑定，避免旧引擎进入练习或战记后才报缺接口。
+    if not (root/'mod/GAME/original/windows_audio.lua').is_file():
+        return
+    table=(TOOL_ROOT/'windows/native/official_six_register.inc').read_bytes()
+    names=re.findall(rb'\{\s*"([A-Za-z0-9_]+)"\s*,',table)
+    missing=[name.decode('ascii') for name in names if name+b'\0' not in data]
+    if not names or missing:
+        raise RuntimeError('请用 windows/build_source_mesh.py 重建六作 Windows 引擎，缺少 '+', '.join(missing))
+
+
 def package(version,optimize=False,compression_profile=None,prepared=None,resource_base=None):
     assert version==game_version(ROOT),'交付版本必须与游戏界面一致'
     exe=ENGINE_ROOT/'LuaSTGSub.exe';data=exe.read_bytes();header=struct.unpack_from('<I',data,0x3c)[0]
     assert data[:2]==b'MZ' and data[header:header+4]==b'PE\0\0' and struct.unpack_from('<H',data,header+4)[0]==0x8664,'需要有效Windows x64引擎'
+    check_six_engine(ROOT,data)
     files={name:ROOT/name for name in ['launch.lua','launcher.lua','core.lua','manual']}
     for folder in ['THlib','Resources','mod','music','BadApple','shader']:
         for path in (ROOT/folder).rglob('*'):

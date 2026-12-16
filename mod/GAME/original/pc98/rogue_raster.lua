@@ -99,6 +99,7 @@ end
 local premul
 function P.blend()
  if not enabled()then return ''end
+ if lstg.DrawPC98Pixels then return 'pc98:affix:premul'end
  if not premul then
   premul='pc98:affix:premul';local f=ccb.BlendFactor;local op=ccb.BlendOperation.ADD
   local shader=assert(lstg.RenderMode:getByName('mul+alpha')):getProgram()

@@ -36,6 +36,17 @@ local function view(e,ui)
         c.viewport={128,16,384,448};c.to_engine=function(x,y,z)return x-320,240-y,z end
     end
 end
+local function screen_point(x,y)
+    local u,v=WorldToScreen(x,y)
+    if lstg.RenderOriginal16 then return u+screen.dx,v+screen.dy end
+    return u,v
+end
+local function target_size(texture)
+    -- Sub 的渲染目标绕过了 LoadTexture 的尺寸缓存，随窗口大小变化。
+    if lstg.RenderOriginal16 then return lstg.GetTextureSize(texture)end
+    local t=assert(FindResRenderTarget(texture)):getTexture()
+    return t:getPixelsWide(),t:getPixelsHigh()
+end
 local function blit(e,index,texture)
     local v=assert(e.blits[index]);v.screen_texture=texture;view(e,true)
     assert(Sprite.draw(v,e.context),'TH16原始合成动画绘制失败');v.color_1={255,255,255,255};view(e,false)
@@ -44,12 +55,12 @@ function E.draw(e,v)
     if v.on_draw==4 then Fog.draw_main(v);return end
     if v.fog_strip then
         local texture=assert(v.fog_strip.texture,'TH16屏幕采样缺少前一街机区纹理')
-        local native=assert(FindResRenderTarget(texture)):getTexture();local width,height=native:getPixelsWide(),native:getPixelsHigh()
+        local width,height=target_size(texture)
         local context={};for key,value in pairs(e.context)do context[key]=value end
         context.texture=function()return texture,width,height end
         local vertices={}
         for n,p in ipairs(v.extra_vertices)do
-            local u,w=WorldToScreen(p[4]*640-320,240-p[5]*480)
+            local u,w=screen_point(p[4]*640-320,240-p[5]*480)
             vertices[n]={p[1],p[2],p[3],u/width,w/height,p[6]}
         end
         return Sprite.draw_strip(v,vertices,context)
@@ -64,9 +75,10 @@ function E.new(chapter,options,services,owner)
     local c={screen_scale=1,game_origin={320,16},hud_origin={320,16},camera_offset={0,0},viewport={128,16,384,448},
         stage_viewport={116,4,408,472,0,1},arcade_origin={128,16},arcade_y=16,pixel_center=lstg.AndroidRenderSprite and .5 or 0,
         to_engine=function(x,y,z)return x-320,240-y,z end,blend=RenderState.blend,sampler=RenderState.sampler}
+    if lstg.RenderOriginal16 then RenderState.windows(c)end
     e.context=c
     c.texture=function(v)
-        if v.screen_texture then local t=assert(FindResRenderTarget(v.screen_texture)):getTexture();return v.screen_texture,t:getPixelsWide(),t:getPixelsHigh()end
+        if v.screen_texture then return v.screen_texture,target_size(v.screen_texture)end
         if v.text_texture then
             local row=v.text_texture;if not CheckRes('tex',row.key)then LoadTexture(row.key,row.path)end
             return row.key,row.width,row.height
@@ -84,12 +96,22 @@ function E.new(chapter,options,services,owner)
     end
     c.begin_3d=function(camera,write)
         local v=camera.viewport;SetViewMode('world')
-        local left,top=WorldToScreen(v[1]-320,240-v[2]);local right,bottom=WorldToScreen(v[1]+v[3]-320,240-v[2]-v[4])
+        local left,top=screen_point(v[1]-320,240-v[2]);local right,bottom=screen_point(v[1]+v[3]-320,240-v[2]-v[4])
+        -- WorldToScreen 从顶部计量，Sub 的 SetViewport 则从底部计量。
+        if c.draw_native then
+            local h=screen.height*screen.scale+2*screen.dy
+            bottom,top=h-bottom,h-top
+            lstg.SetScissorRect(left,right,bottom,top)
+        end
         SetViewport(left,right,bottom,top);local eye,at,up=camera.eye,camera.at,camera.up
         SetPerspective(eye[1],eye[2],eye[3],at[1],at[2],at[3],up[1],up[2],up[3],camera.fov,v[3]/v[4],30,8000)
+        if c.draw_native then c.depth=c.depth_test_override==false and 0 or write and 2 or 1;return end
         assert(lstg.SetZBufferEnable)(c.depth_test_override~=false,write and c.depth_test_override~=false)
     end
-    c.end_3d=function()lstg.SetZBufferEnable(false);SetViewMode('world')end
+    c.end_3d=function()
+        if c.draw_native then c.depth=0 else lstg.SetZBufferEnable(false)end
+        SetViewMode('world')
+    end
     local audio=Audio.new();local play=audio.play
     audio.play=function(...)if not e.runtime or not e.runtime.preparing then return play(...)end end
     local host={context=c,mesh_context={origin={320,16},width=640,height=480,arcade_x=128},
@@ -132,7 +154,7 @@ function E.render_slice(e,minimum,maximum)
     view(e,false)
     if minimum==1 then
         layout();view(e,false);lstg.ClearZBuffer()
-        local u0,v0=WorldToScreen(-320,240);local u1,v1=WorldToScreen(320,-240);e.source_uv_mapping={u0,v0,u1-u0,v1-v0}
+        local u0,v0=screen_point(-320,240);local u1,v1=screen_point(320,-240);e.source_uv_mapping={u0,v0,u1-u0,v1-v0}
         e.render_pass,e.render_target=0,nil;e.hud.text.requests={}
     end
     local m,c=e.runtime,e.context;local pass,target=e.render_pass,e.render_target
@@ -184,7 +206,7 @@ function E.render_slice(e,minimum,maximum)
             local layer=layers[priority];view(e,priority>=55);Runtime.animations.draw(m.animations,layer,layer)
         end
         Screen.draw(m.screen,priority,function(field,color)
-            SetImageState('white',RenderState.blend(0),Color(color))
+            SetImageState('white',c.draw_native and '' or RenderState.blend(0),Color(color))
             if field then SetViewMode('world');RenderRect('white',-192,192,-224,224)
             else SetViewMode('ui');RenderRect('white',(screen.width-640)/2,(screen.width+640)/2,(screen.height-480)/2,(screen.height+480)/2)end
             view(e,priority>=55)

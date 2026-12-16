@@ -72,6 +72,7 @@ function P.draw(v,context)
     for _,p in ipairs(points)do local x,y,z=assert(context.to_engine)(f(p[1]+pixel),f(p[2]+pixel),p[3]);local c=p[4]
         vertices[#vertices+1]={x,y,z,8,8,Color(c[4],c[1],c[2],c[3])}
     end
+    if context.draw_native then return context.draw_native(texture,blend,kind,vertices)end
     if kind=='line'then
         local line={};for _,p in ipairs(vertices)do line[#line+1]={p[1],p[2],p[3],p[6]}end
         local resource=assert(FindResTexture(texture)or FindResRenderTarget(texture))
