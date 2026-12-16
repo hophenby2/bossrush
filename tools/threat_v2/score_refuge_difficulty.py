@@ -6,6 +6,7 @@ import gzip
 import json
 from pathlib import Path
 import struct
+from typing import NamedTuple
 
 import numpy as np
 
@@ -27,6 +28,18 @@ MOTOR_SCHEMAS = {1:MOTOR_RISK_V1, 2:MOTOR_RISK_FIELDS}
 BASE_SWITCH_COST = 4.
 ORDINARY_FACTOR = .25
 MOTOR_SCORE_FACTOR = 50.
+VISION_SCORE_FACTOR = 50.
+KEY_NAMES = ('up','down','left','right')
+EDGE_FIELDS = ['edge','pre','post']+MOTOR_RISK_FIELDS[:len(SHIFTS)]+['omit']
+ACTION_FIELDS = ['stand_urgency','heading_urgency']+[
+    f'{key}_{field}' for key in KEY_NAMES for field in EDGE_FIELDS]
+# 对应 FieldReading::Sample，前 3 列为负担或速度，其他列均为比例。
+READING_FIELDS = ('threat_load distinct_load velocity_spread direction_spread '
+                  'layer_motion layer_area_delta layer_deformation danger_inside safe_inside '
+                  'map_error6 map_error12 map_error24 track_error6 track_error12 track_error24 '
+                  'recurrence false_open missed_open layer_overlap open_area layer_error '
+                  'room_error6 room_error12 room_error24 size_spread shared_boundary '
+                  'tracked_threats').split()
 # 与机控早晚切键试验的 12 帧判定时段一致。
 ADJUSTMENT_FRAMES = 12
 
@@ -277,7 +290,58 @@ SUFFIX = dict(zip(KEYS, ('Mokou8', 'Scarlet', 'Musou', 'Shintoku', 'Typhoon210',
 AXES = ('机控', '视野', '综合')
 
 
-def safety_sight(series, safety, *, previous=False):
+def reading_layers(reading):
+    """前两行分别是大空区与局部细节。其余三行是两层共用的倍率。"""
+    if reading.ndim!=2 or reading.shape[1]!=len(READING_FIELDS):
+        raise ValueError('视野分层测量列不完整')
+    if (not np.isfinite(reading).all() or np.any(reading<0)
+            or np.any(reading[:,1]>reading[:,0]) or np.any(reading[:,3:]>1.00001)):
+        raise ValueError('视野分层测量超出范围')
+    z = reading.astype('f8').T
+    raw, distinct, velocity, direction, shift, area, shape, danger, safe = z[:9]
+    repeat, opened, residual = z[15], z[19], z[20]
+    # 两类空场都没有大空区可选。小块消失时不能把相对面积的剧变套给整片视野。
+    extent = np.minimum(1.,4*opened)*np.clip(9*(1-opened),0.,1.)
+    # 交集可以随两条规则弹链的相对运动任意开合。只测各层自身的变化。
+    layout = .30 + .55*shift + .60*area + .45*shape
+    ratio = np.divide(distinct,raw,out=np.ones_like(raw),where=raw>0)
+    pattern = (.22+.78*np.sqrt(ratio))*(1-.45*repeat)
+    # 弹群与空区只共享一条边界。已由整体运动解释的部分保留少量跟踪成本。
+    boundary,tracked = z[25:27]
+    rooms = extent * layout * (.68+1.25*residual) * pattern * (1-.94*boundary)
+    # 近处单独测归属，不能用周围墙面的可预测性抵消独立穿入的散弹。
+    local = np.sqrt(distinct)*(.16+1.2*danger+.45*safe) * (1-.94*tracked)
+    motion = .80 + .30*np.minimum(velocity,1.5) + 1.1*direction
+    scales = 1 + 1.7*z[24]*(1-np.minimum(boundary,tracked))
+    # 每档中空区交集的预测误差占一半，局部轮廓与来弹各占四分之一。
+    lead = 1 + sum(w*(.50*z[21+i]+.25*z[9+i]+.25*z[12+i])
+                   for i,w in enumerate((.60,.25,.15)))
+    return np.vstack((rooms,local,motion,scales,lead))
+
+
+def reading_factors(reading):
+    rooms,local,motion,scales,lead = reading_layers(reading)
+    return np.vstack((rooms+local,motion,scales,lead))
+
+
+def reading_contributions(reading, width, peak):
+    """两层使用同一视野峰值窗。先逐帧乘倍率，不能把各项均值直接相乘。"""
+    layers = reading_layers(reading)
+    loads = layers[:2]*layers[2:].prod(axis=0)
+    prefix = np.cumsum(np.column_stack((np.zeros(2), loads)), axis=1)
+    means = (prefix[:,width:]-prefix[:,:-width])/width
+    return VISION_SCORE_FACTOR*(.6*means.mean(axis=1)+.4*means[:,peak])
+
+
+def stand_urgency(safety):
+    """仅有静止测量时，把前半窗的首次失守对齐到同一起点的第 24 帧。"""
+    early, late = safety[:,3:5].astype('f8').T
+    deadline = .5*late
+    deadline[12:] += np.where(early[:-12]>0, .5+.5*early[:-12], 0.)
+    return deadline
+
+
+def sight_terms(series, safety, *, previous=False, urgency=None, legacy=False):
     """按已走路线复核，统计截止当前帧的出口消失和判断修正。"""
     if safety.shape != (len(series), len(SAFETY_FIELDS)):
         raise ValueError('安全区测量与原始帧未对齐')
@@ -292,13 +356,26 @@ def safety_sight(series, safety, *, previous=False):
         read = (read12 + read24) / 2
         revise = miss + .20 * read / (1 + read/.02)
     remote = np.minimum(1., (f12 + f24) / .10)
-    deadline = early_stop + .5*late_stop
+    if urgency is not None:
+        # 原地和同向试验以同一个起点在第 24 帧结算。不能把不同起点的首次封口相加。
+        deadline = np.asarray(urgency,dtype='f8')
+        if deadline.shape!=(len(series),) or not np.all((deadline>=0)&(deadline<=1)):
+            raise ValueError('同向续行测量未对齐或超出范围')
+    elif legacy:
+        deadline = early_stop + .5*late_stop
+    else:
+        deadline = stand_urgency(safety)
     closure = .6*near + .4*later
     # 方向分歧仅是附加读图负担。出口没有收缩且原地可停时不计，
     # 已经离开的弹仍能挡住出口，但不再按迎面来弹统计方向。
     split = incoming * np.minimum(1., closure/.25 + deadline)
-    return (.60*revise/.02 + .05*remote + .20*deadline/.10 +
-            .10*closure/.25 + .05*split/.06)
+    return np.vstack((.60*revise/.02,.20*deadline/.10,.10*closure/.25,.05*split/.06,.05*remote))
+
+
+def safety_sight(series, safety, *, previous=False, urgency=None, legacy=False):
+    terms = sight_terms(series,safety,previous=previous,urgency=urgency,legacy=legacy)
+    # 保持历史归档浮点累加顺序。
+    return terms[0]+terms[4]+terms[1]+terms[2]+terms[3]
 
 
 def adjustment_cost(switch, optional, width):
@@ -384,21 +461,106 @@ def motor_cost(series, motor_risk, *, limits=None, previous=False):
     return BASE_SWITCH_COST * (switch > 0) * short_factor * brake_factor * necessity * timing
 
 
+class KeyPress(NamedTuple):
+    direction: int
+    start: int
+    stop: int
+    clipped: bool
+    down: float
+    up: float
+    necessity: float
+    factor: float
+    cost: float
+
+    @property
+    def tick(self):
+        # 同一次按压只记一笔。归到容限较紧的边沿，同分取按下。
+        return self.stop if self.up>self.down else self.start
+
+
+def duration_factor(frames):
+    """一帧点按取满系数，六帧及以上回落到普通操作系数。"""
+    return ORDINARY_FACTOR+(1-ORDINARY_FACTOR)*np.clip((6-np.asarray(frames))/5,0,1)**2
+
+
+def key_presses(actions):
+    """按整关配对，分段、正交键和速度档变化不截断本键的按压。"""
+    n=len(actions)
+    if actions.shape!=(n,len(ACTION_FIELDS)) or not np.isfinite(actions).all():
+        raise ValueError('方向键测量列不完整')
+    stand,heading=actions[:,:2].T
+    if np.any((stand>1)|(heading<0)|(heading>stand)):
+        raise ValueError('同向续行紧迫度超出范围')
+    events=[]
+    for direction,rows in enumerate(actions[:,2:].reshape(n,4,len(EDGE_FIELDS)).transpose(1,0,2)):
+        times=np.flatnonzero(rows[:,0])
+        edges=rows[times]
+        if np.any(rows[rows[:,0]==0,1:]) or not np.array_equal(edges[:,0],1-2*(np.arange(len(times))%2)):
+            raise ValueError('方向键按下与抬起不匹配')
+        if not len(times):
+            continue
+        limits=edges[:,1:3]
+        if (np.any((limits<0)|(limits>MAX_SHIFT)|(limits!=np.floor(limits))) or
+                np.any((edges[:,3:]<0)|(edges[:,3:]>1)) or np.any(edges[1::2,-1])):
+            raise ValueError('方向键容限或风险超出范围')
+        timing,_,_=timing_window(edges[:,3:-1].astype('f8'),limits.astype(int))
+        starts=times[::2]
+        stops=np.r_[times[1::2],n-1][:len(starts)]
+        if np.any(stops<=starts):
+            raise ValueError('无有效按压时长')
+        down=timing[::2]
+        up=np.r_[timing[1::2],0.][:len(starts)]
+        factors=duration_factor(stops-starts)
+        need=edges[::2,-1]
+        costs=BASE_SWITCH_COST*factors*need*np.maximum(down,up)
+        events.extend(KeyPress(direction,int(a),int(b),j>=len(times)//2,float(x),float(y),
+                               float(m),float(f),float(c))
+                      for j,(a,b,x,y,m,f,c) in enumerate(zip(starts,stops,down,up,need,factors,costs)))
+    return sorted(events,key=lambda e:(e.tick,e.direction))
+
+
+def press_cost(n, events):
+    costs=np.zeros(n)
+    for event in events:
+        costs[event.tick]+=event.cost
+    return costs
+
+
+def summarize_windows(curve):
+    """机控和视野分别聚合，综合峰值仅用于定位同一时段，不能代替两项各自的峰值。"""
+    avg=curve.mean(axis=1)
+    peak=curve.max(axis=1)
+    score=.6*avg+.4*peak
+    score[0]=motor_score(score[0])
+    score[2]=(score[0]+score[1])/2
+    return avg,peak,score
+
+
 def windows(series, width=120, motor_weight=.5, revision=.6, safety=None, *, previous_safety=False,
-            motor_risk=None, raw_motor=False, limits=None, previous_motor=False):
-    """先合成同一时段的两类负担，再对三条曲线分别求全段平均和峰值。"""
+            motor_risk=None, raw_motor=False, limits=None, previous_motor=False,
+            urgency=None, key_cost=None, reading=None):
+    """新版的窗口机控保留原始费用，视野和综合曲线以分数表示。"""
     if series.shape[1] in (len(FIELDS)+len(MOTOR_RISK_V1),len(FIELDS)+len(MOTOR_RISK_FIELDS)):
         motor_risk = series[:, len(FIELDS):]
         series = series[:, :len(FIELDS)]
     switch, short, brake, need, e1, e2, split, m12, f12, d12, m24, f24, d24, _ = series.astype('f8').T
     optional = None
-    if safety is None:
+    linear = key_cost is not None or (motor_risk is not None and motor_risk.shape[1]==len(MOTOR_RISK_FIELDS))
+    if reading is not None:
+        if len(reading)!=len(series) or not linear:
+            raise ValueError('分层视野需要对齐的新版机控测量')
+        sight = reading_factors(reading).prod(axis=0)
+    elif safety is None:
         revise = (m12+m24+d12+d24)/2
         remote = np.minimum(1., (f12+f24)/.10)
         sight = revision*revise/.02 + (.90-revision)*split/.06 + .10*remote
     else:
-        sight = safety_sight(series, safety, previous=previous_safety)
-    if motor_risk is not None:
+        sight = safety_sight(series,safety,previous=previous_safety,urgency=urgency,legacy=not linear)
+    if key_cost is not None:
+        if key_cost.shape!=(len(series),) or not np.all(np.isfinite(key_cost)&(key_cost>=0)):
+            raise ValueError('方向键费用与帧未对齐或超出范围')
+        control=key_cost
+    elif motor_risk is not None:
         control = motor_cost(series,motor_risk,limits=limits,previous=previous_motor)
         raw_motor = True
     else:
@@ -411,6 +573,9 @@ def windows(series, width=120, motor_weight=.5, revision=.6, safety=None, *, pre
         control = action + .5*need + e1+e2
     sums = np.cumsum(np.vstack((np.zeros(2), np.column_stack((control, sight)))), axis=0)
     cost, sight_sum = (sums[width:]-sums[:-width]).T
+    if linear:
+        vision=VISION_SCORE_FACTOR*sight_sum/width
+        return np.vstack((cost,vision,(motor_score(cost)+vision)/2))
     if optional is not None:
         cost += adjustment_cost(switch, optional, width)
     # 机控直接报告本窗费用合计。综合分保留原来的两项量纲与权重。
@@ -438,9 +603,9 @@ def describe(series, start, width=120, **params):
     if series.shape[1] == len(FIELDS)+len(MOTOR_RISK_FIELDS):
         risk = series[:,len(FIELDS):]
     current = risk is not None and risk.shape[1] == len(MOTOR_RISK_FIELDS)
+    if current or params.get('key_cost') is not None:
+        avg,peak,score=summarize_windows(curve)
     if current:
-        # 只换算最终机控分，保留滑窗、均值、峰值的原始费用和综合分的原量纲。
-        score[0] = motor_score(score[0])
         need = risk[:,-1].mean(dtype='f8')
         precision = 100*np.count_nonzero(risk[:,:len(SHIFTS)])/(len(SHIFTS)*max(1,np.count_nonzero(series[:,0])))
     else:
@@ -449,7 +614,7 @@ def describe(series, start, width=120, **params):
     # 每 6 帧保留一个绘图点，另保留三个最高点与最末窗口。所有统计均用逐帧窗口。
     idx = np.unique(np.r_[np.arange(0, curve.shape[1], 6), pos, curve.shape[1]-1])
     plotted = curve[:,idx].T.round(2)
-    if current:
+    if current or params.get('key_cost') is not None:
         plotted[:,0] = curve[0,idx]
     return dict(avg=avg.tolist(), peak=peak.tolist(), score=score.tolist(), pos=(pos+start).tolist(),
                 onset=touch.tolist(), frames=len(hit), curve=np.column_stack((idx+start,plotted)).tolist(),
@@ -476,18 +641,27 @@ def report(path):
                     other = describe(a, start, width)
                     r[str(width)] = {f: other[f] for f in ('avg', 'peak', 'pos', 'curve')}
             summary = {f: median(records, f) for f in ['avg', 'peak', 'score']}
+            if motor_schema==2:
+                summary['score'][2] = sum(summary['score'][:2])/2
             summary['q'] = np.percentile([r['score'][2] for r in records], [25, 75]).tolist()
+            def compare(trials, motor_weight=.5, **args):
+                curves = [windows(a, motor_weight=motor_weight, **args) for a in trials]
+                if motor_schema==2:
+                    # 权重试验只改最终合成。两项在各自的峰值处独立汇总。
+                    m, v, _ = np.median([summarize_windows(c)[2] for c in curves],axis=0)
+                    return float(motor_weight*m + (1-motor_weight)*v)
+                return float(np.median([.6*c[2].mean()+.4*c[2].max() for c in curves]))
             checks = {}
             for name, args in [('one', dict(width=60)), ('three', dict(width=180)),
                                ('motor', dict(motor_weight=.6)), ('vision', dict(motor_weight=.4)),
                                ('less', dict(revision=.5)), ('more', dict(revision=.7))]:
-                values = [windows(a, **args)[2] for a in batch]
-                checks[name] = float(np.median([.6*v.mean()+.4*v.max() for v in values]))
+                checks[name] = compare(batch, **args)
             clean = [r['score'][2] for r in records if not r['frames']]
             checks['clean'] = float(np.median(clean)) if clean else None
+            if motor_schema==2 and clean:
+                checks['clean'] = sum(median([r for r in records if not r['frames']], 'score')[:2])/2
             if k in BLOCK:
-                later = [windows(a[BLOCK[k]:])[2] for a in batch]
-                checks['later'] = float(np.median([.6*v.mean()+.4*v.max() for v in later]))
+                checks['later'] = compare([a[BLOCK[k]:] for a in batch])
             rows.append(dict(name=NAMES[k], key=k, start=start, n=len(batch[0]), motor_schema=motor_schema,
                              file=f'{k}-{SUFFIX[k]}.html', records=records, checks=checks,
                              density=count[:, :-3].mean(axis=0).reshape(-1, 30).mean(axis=1).round(2).tolist(),

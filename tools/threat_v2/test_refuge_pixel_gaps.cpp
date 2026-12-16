@@ -1618,6 +1618,201 @@ void checkMotorMargin() {
     playerMotion=saved;
 }
 
+void checkSpiralIntersection() {
+    using namespace refuge;
+    FieldReading eye({0,0});
+    // 同型同速、反向旋转的两条螺旋链，起始时刻在同一格相交。
+    auto spiral=[](int t,int arm){
+        Frame f;
+        for(int sign:{-1,1})if(!arm||sign==arm){
+            for(int j=0;j<32;++j){
+                double r=36+1.25*j,omega=.014*sign,angle=.19*j*sign+omega*t;
+                Row row{};
+                row.v[1]=100+sign*(j+1);row.v[3]=2;row.v[11]=1;
+                row.v[4]=r*std::cos(angle);row.v[5]=r*std::sin(angle);
+                row.v[6]=row.v[7]=3;
+                row.v[14]=-omega*row.v[5];row.v[15]=omega*row.v[4];
+                f.add(row,33);
+            }
+        }
+        return f;
+    };
+    auto start=spiral(0,0);
+    auto groups=FieldReading::groups(start);
+    auto render=[&](int t,int arm){
+        return eye.raster(spiral(t,arm),groups,3,Difficulty::gap);
+    };
+    for(int t:{0,6,12,24}){
+        auto left=render(t,-1),right=render(t,1),both=render(t,0);
+        assert(left.walls.size()==1 && right.walls.size()==1 && both.walls.size()==2);
+        for(int i=0;i<FieldReading::cells;++i){
+            assert(both.open[i]==(left.open[i] && right.open[i]));
+            assert(both.interior(i)==(left.interior(i) && right.interior(i)));
+            assert(both.blocked[i]==(left.blocked[i] || right.blocked[i]));
+        }
+    }
+}
+
+void checkReading() {
+    using namespace refuge;
+    FieldReading eye({0,0});
+    auto cell=[](int x,int y){
+        return (FieldReading::radius+y)*FieldReading::side+FieldReading::radius+x;
+    };
+    // 两组弹链各自运动，先画各层，再取补集的交。只因相交而发生的
+    // 分隔不产生额外形变或预判代价。改变加入顺序、重复相同层都不改变空区。
+    FieldReading::Layer vertical,horizontal,left;
+    for(int i=-15;i<=15;++i){
+        vertical.bulk[cell(0,i)]=1;
+        left.bulk[cell(-4,i)]=1;
+        horizontal.bulk[cell(i,0)]=1;
+    }
+    FieldReading::Map before(eye.valid),after(eye.valid),reverse(eye.valid);
+    before.intersect(0,left);before.intersect(1,horizontal);
+    after.intersect(0,vertical);after.intersect(1,horizontal);
+    reverse.intersect(1,horizontal);reverse.intersect(0,vertical);
+    for(int i=0;i<FieldReading::cells;++i){
+        assert(after.open[i]==(eye.valid[i] && !vertical.bulk[i] && !horizontal.bulk[i]));
+        assert(after.bulk[i]==(vertical.bulk[i] || horizontal.bulk[i]));
+    }
+    assert(after.open==reverse.open && after.depth[cell(0,0)]==2);
+    FieldReading::Sample change{},wrong{};
+    eye.changes(before,after,&reverse,change);
+    eye.changes(before,after,&before,wrong);
+    assert(change[4]>0 && !change[5] && !change[6]);
+    assert(!change[16]&&!change[17]&&change[18]>0&&!change[20]);
+    assert(wrong[16]>0 && wrong[17]>0 && wrong[20]>0);
+    assert(eye.roomError(before,after)>0 && !eye.roomError(after,reverse));
+    reverse.intersect(2,vertical);
+    assert(!eye.roomError(after,reverse));
+    // 两层各覆盖 10 格，叠在一起超过 5×5 的半数。层间不得互相补齐一堵墙。
+    FieldReading::Layer top,bottom;
+    for(int i=-2;i<=2;++i)for(int j=1;j<=2;++j){
+        top.blocked[cell(i,j)]=1;
+        bottom.blocked[cell(i,-j)]=1;
+    }
+    top.contours(eye.valid);bottom.contours(eye.valid);
+    FieldReading::Map slot(eye.valid);
+    slot.intersect(0,top);slot.intersect(1,bottom);
+    assert(slot.open[cell(0,0)]);
+    // 即使两种来弹很近，也不能跨组连线。在投影起点确定分组。
+    Frame crossed;
+    for(int j:{-1,1}){
+        Row r{};
+        r.v[1]=j+2;r.v[3]=2;r.v[4]=10*j;r.v[6]=r.v[7]=2;
+        r.v[11]=1;r.v[14]=.4*j;
+        crossed.add(r,33);
+    }
+    auto groups=FieldReading::groups(crossed);
+    auto gaps=eye.raster(crossed,groups,3,Difficulty::gap);
+    assert(gaps.walls.size()==2 && gaps.open[cell(0,0)]);
+    // 贴版边的无弹空场没有需要识别的边界。
+    FieldReading corner({160,-208});
+    FieldReading::Map empty(corner.valid);
+    FieldReading::Sample full{};
+    corner.changes(empty,empty,&empty,full);
+    assert(full[19]==1 && !full[20]);
+    // 大片危险中有空洞，大空区中有独立散弹。粗图不能覆盖精确图。
+    FieldReading::Layer layers;
+    for(int y=-5;y<=5;++y)for(int x=-10;x<=0;++x)layers.blocked[cell(x,y)]=1;
+    layers.blocked[cell(-5,0)]=0;
+    layers.blocked[cell(5,0)]=1;
+    layers.contours(eye.valid);
+    assert(layers.bulk[cell(-5,0)]&&!layers.blocked[cell(-5,0)]);
+    assert(!layers.bulk[cell(5,0)]&&layers.blocked[cell(5,0)]);
+    auto line=[](bool fan){
+        Frame frame;
+        for(int j=-3;j<=3;++j){
+            Row r{};
+            r.v[1]=j+10;r.v[3]=2;r.v[4]=4;r.v[5]=j*10;
+            r.v[6]=r.v[7]=2;r.v[11]=1;r.v[14]=fan?j*.8:0;r.v[15]=-3;
+            frame.add(r,33);
+        }
+        return frame;
+    };
+    Frame clear,train=line(false),fan=line(true);
+    const Frame *past[]={&train,&train,&train},*miss[]={&clear,&clear,&clear};
+    auto regular=eye.measure(train,train,clear,past,3,Difficulty::gap);
+    auto unrecognized=eye.measure(train,train,clear,miss,3,Difficulty::gap);
+    auto varied=eye.measure(fan,fan,clear,miss,3,Difficulty::gap);
+    assert(regular[1]<varied[1] && regular[3]<varied[3]);
+    assert(!regular[9]&&!regular[12]&&!regular[21]);
+    assert(unrecognized[9]>0&&unrecognized[12]>0&&unrecognized[21]>0);
+    // 同一排弹形成空区的边界。用过去两次观测外推整排运动，
+    // 再让一颗脱队，原排不能替它抵扣新增的局部风险。
+    auto wave=[](int step,bool stray){
+        Frame f;
+        for(int i=0;i<7;++i){
+            Row r{};
+            r.v[1]=i+1;r.v[3]=2;r.v[4]=(i-3)*12;r.v[5]=18-6*step;
+            if(i==3&&stray)r.v[5]-=16;
+            r.v[6]=r.v[7]=3;r.v[11]=1;r.v[15]=-1;
+            f.add(r,33);
+        }
+        return f;
+    };
+    auto prev2=wave(0,false),prev1=wave(1,false),stable=wave(2,false),stray=wave(2,true);
+    auto members=FieldReading::groups(prev1);
+    auto fit=FieldReading::formations(prev2,prev1,stable,members);
+    auto broken=FieldReading::formations(prev2,prev1,stray,members);
+    auto id=FieldReading::identity(stable.shapes[3]);
+    assert(fit.at(id)>.99&&broken.at(id)<.001);
+    assert(broken.at(FieldReading::identity(stable.shapes[1]))>.99);
+    const Frame *seen[]={&stable,&stable,nullptr};
+    auto smooth=eye.measure(stable,prev1,prev2,seen,3,Difficulty::gap);
+    auto drift=eye.measure(stray,prev1,prev2,seen,3,Difficulty::gap);
+    assert(smooth[25]>.8 && smooth[26]>.99 && drift[26]<smooth[26]);
+}
+
+void checkPhysicalKeys() {
+    using namespace refuge;
+    const auto saved=playerMotion;
+    playerMotion=PlayerMotion(29);
+    struct Input {Point p; int input; double rate;};
+    std::vector<Input> commands;
+    std::deque<std::pair<int,Frame>> frames;
+    Difficulty d;
+    const int right=Difficulty::keyOffset+3*Difficulty::edgeSize;
+    const int up=Difficulty::keyOffset;
+    Point p{0,0};
+    for(int t=0;t<60;++t) {
+        // 向右长按期间插入低速和上键，松开后再次按右。只有漏掉第一次右键
+        // 才会在第 49 帧到 (8,12)，此时早已超过按下端的短期时机试验。
+        const int k=((t>=5&&t<39)||(t>=45&&t<47)?128:0) |
+                    (t>=7&&t<39?4:0) | (t>=6&&t<11?16:0);
+        commands.push_back({p,k,1});
+        p=Difficulty::moveKey(playerMotion,p,k);
+        frames.emplace_back(t,Frame{});
+        if(t==49) {
+            Row r{};
+            r.v[3]=2;r.v[4]=8;r.v[5]=12;r.v[6]=r.v[7]=.5;r.v[11]=1;
+            frames.back().second.add(r,29);
+        }
+        d.keySamples.emplace_back();
+        d.sampleOmissions(t,frames.back().second,commands);
+        d.sampleEdges(t-17,frames,commands);
+        if(frames.size()>22)frames.pop_front();
+    }
+    for(int t=43;t<60;++t)d.sampleEdges(t,frames,commands);
+    const auto &keys=d.keySamples;
+    for(int i=0;i<60;++i) {
+        assert(keys[i][right]==(i==5||i==45?1:i==39||i==47?-1:0));
+        assert(keys[i][up]==(i==6?1:i==11?-1:0));
+    }
+    assert(keys[5][right+2]==5 && keys[45][right+2]==2);
+    assert(keys[5][right+Difficulty::edgeSize-1]==1);
+    assert(keys[45][right+Difficulty::edgeSize-1]==0);
+    assert(keys[6][up+Difficulty::edgeSize-1]==0);
+    // 松开右键延后一帧的风险只归到右键抬起端。
+    Row r{};
+    r.v[3]=2;r.v[4]=commands[47].p.x+4;r.v[5]=commands[47].p.y;
+    r.v[6]=r.v[7]=.5;r.v[11]=1;
+    frames.at(48-frames.front().first).second.add(r,29);
+    d.sampleEdges(47,frames,commands);
+    assert(keys[47][right+4]==1 && keys[47][right+3]==0);
+    playerMotion=saved;
+}
+
 void checkSafetyMeasurement() {
     using namespace refuge;
     Difficulty sampler;
@@ -1690,6 +1885,26 @@ void checkSafetyMeasurement() {
         assert(!z[1]&&!z[2]&&!z[3]&&!z[4]);
         if(t==12)assert(z[5]>0&&z[5]<1);
     }
+    // 原地失守时，沿原方向仍可前进则无需改向。换成全面封闭后，按同一起点的
+    // 首次失守时间结算，12 帧到 15 帧之间不应出现紧迫度回升。
+    for(int arrival=3;arrival<=24;arrival+=3) {
+        Frame clear,center,blocked;
+        center.add(bullet(0,0,0,0).row,33);
+        auto row=bullet(0,0,0,0).row;
+        row.v[6]=row.v[7]=140;
+        blocked.add(row,33);
+        for(bool sealed:{false,true}) {
+            Difficulty d;
+            Difficulty::KeySample sample{};
+            for(int t=0;t<=24;t+=3) {
+                Difficulty::Vision z{};
+                d.observeExits(t,p,t<3?clear:sealed&&t>=arrival?blocked:center,z,1,128,&sample);
+                if(!t)assert(Difficulty::countExits(d.exits.front().start)==32);
+                if(t<24)assert(!sample[0]&&!sample[1]);
+            }
+            assert(sample[0]==1 && sample[1]==(sealed?(27-arrival)/24.f:0.f));
+        }
+    }
     // 横排在前半窗和后半窗分别压到原位置。后半窗只统计此前幸存的方案。
     for(int arrival:{6,18}) {
         sampler.exits.clear();
@@ -1715,6 +1930,9 @@ void checkSafetyMeasurement() {
 int main() {
 #ifdef REFUGE_METRICS
     checkMotorMargin();
+    checkPhysicalKeys();
+    checkReading();
+    checkSpiralIntersection();
     checkSafetyMeasurement();
 #endif
     checkGrowingBeam();

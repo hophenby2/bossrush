@@ -7,14 +7,142 @@ from pathlib import Path
 import numpy as np
 
 from run_windows_difficulty import covered, selected, rotation_independent, measurements_complete
-from score_refuge_difficulty import motor, motor_cost, motor_score, safety_sight, timing_window, windows
-from score_windows_catalogue import audit_run, can_reuse_contact, COLUMNS, SAFETY_COLUMNS, RISK_COLUMNS, SCHEMAS, measure, START
+from score_refuge_difficulty import (motor, motor_cost, motor_score, safety_sight, timing_window,
+                                     windows, ACTION_FIELDS, duration_factor, key_presses, press_cost,
+                                     READING_FIELDS, reading_layers, reading_factors)
+from score_windows_catalogue import (audit_run, can_reuse_contact, COLUMNS, SAFETY_COLUMNS,
+                                    RISK_COLUMNS, ACTION_COLUMNS, READING_COLUMNS, SCHEMAS, measure, START)
 
 ARCHIVE = Path(__file__).with_name('difficulty-windows')/'windows.npz'
 MAC_ARCHIVE = Path(__file__).with_name('difficulty-macos')/'macos.npz'
 
 
 class CatalogueTests(unittest.TestCase):
+    def test_boundary_and_unrelated_shot_are_complementary(self):
+        r=np.zeros((3,len(READING_FIELDS)))
+        r[:,0:2]=1
+        r[:,19]=.5
+        r[1,25]=1
+        r[2,26]=1
+        rooms,local,*_=reading_layers(r)
+        self.assertAlmostEqual(rooms[1],.06*rooms[0])
+        self.assertEqual(local[1],local[0])
+        self.assertAlmostEqual(local[2],.06*local[0])
+        self.assertEqual(rooms[2],rooms[0])
+
+    def test_room_motion_and_local_threats(self):
+        b=np.zeros((9,len(READING_FIELDS)))
+        b[:,19]=1
+        b[1:6,19]=.6
+        b[1:6,4]=.5
+        b[2,20]=.7
+        b[3,16]=.4
+        b[4,17]=.4
+        b[5,18]=.4
+        b[6:,:2]=1
+        b[7,7]=.2
+        b[8,8]=.2
+        rooms,local,*_=reading_layers(b)
+        self.assertEqual(rooms[0]+local[0],0)
+        self.assertGreater(rooms[1],0)
+        self.assertGreater(rooms[2],rooms[1])
+        # 交集的漏判、多报、重叠占比只供排查。不能再按交集变化额外收费。
+        np.testing.assert_array_equal(rooms[3:6],rooms[1])
+        np.testing.assert_array_equal(reading_factors(b).prod(axis=0)[3:6],
+                                      reading_factors(b).prod(axis=0)[1])
+        self.assertEqual(local[1],0)
+        self.assertEqual(rooms[6],0)
+        self.assertTrue(np.all(local[7:]>local[6]))
+
+    def test_reading_is_multiplicative_and_uses_same_frames_for_both_modes(self):
+        z=np.zeros((180,len(READING_COLUMNS)))
+        reading=z[:,len(ACTION_COLUMNS):]
+        reading[:,:2]=[2,1]
+        reading[:,19]=.5
+        reading[0,21]=reading[1,22]=reading[2,23]=.8
+        reading[4,1]=.1
+        reading[5,15]=.8
+        reading[6,24]=.6
+        reading[7,3]=.5
+        factors=reading_factors(reading)
+        v=factors.prod(axis=0)
+        self.assertTrue(v[0]>v[1]>v[2]>v[3]>v[4])
+        self.assertTrue(v[5]<v[3]<v[6] and v[7]>v[3])
+        w=np.convolve(v,np.ones(120)/120,'valid')
+        s=measure(z,0,len(z))
+        self.assertAlmostEqual(s['score'][1],50*(.6*w.mean()+.4*w.max()))
+        self.assertAlmostEqual(s['rooms_score']+s['local_score'],s['score'][1],places=3)
+        self.assertEqual(s['score'][1],s['previous'][1])
+        z[:,len(COLUMNS)+1:len(COLUMNS)+5]=.5
+        self.assertEqual(s['score'],measure(z,0,len(z))['score'])
+        reading[0,1]=3
+        with self.assertRaises(ValueError):
+            measure(z,0,len(z))
+
+    def test_direction_press_duration_and_overlap(self):
+        np.testing.assert_allclose(duration_factor([1,2,3,4,5,6,60]),[1,.73,.52,.37,.28,.25,.25])
+        a=np.zeros((80,len(ACTION_FIELDS)))
+        keys=a[:,2:].reshape(80,4,14)
+        # 右键跨过上键短按，两个键的最紧时刻重合。无必要性和无时机风险均取消。
+        for key,start,stop in [(3,10,30),(0,28,30),(2,40,42),(1,44,47)]:
+            keys[start,key,:3]=[1,5,min(5,stop-start)]
+            keys[stop,key,:3]=[-1,min(5,stop-start),5]
+            keys[start,key,-1]=key!=2
+        keys[[10,30],3,3:5]=[[.5,.5],[1,1]]
+        keys[[28,30],0,3:5]=[[.25,.25],[1,1]]
+        keys[40,2,3:5]=1
+        events=key_presses(a)
+        self.assertEqual([(e.direction,e.tick) for e in events],[(0,30),(3,30),(2,40),(1,44)])
+        np.testing.assert_allclose([e.cost for e in events],[4*.73,1,0,0])
+        fees=press_cost(len(a),events)
+        self.assertEqual(np.count_nonzero(fees),1)
+        self.assertAlmostEqual(fees[30],3.92)
+        keys[60,0,0]=1
+        self.assertTrue(key_presses(a)[-1].clipped)
+        keys[70,0,0]=1
+        with self.assertRaises(ValueError):
+            key_presses(a)
+
+    def test_pressed_key_crosses_segment_boundary(self):
+        z=np.zeros((300,len(ACTION_COLUMNS)))
+        a=z[:,len(RISK_COLUMNS):]
+        right=a[:,2:].reshape(300,4,14)[:,3]
+        right[10,:3]=[1,5,5]
+        right[10,-1]=1
+        right[40,:5]=[-1,5,5,1,1]
+        a[-120:,:2]=1
+        first=measure(z,0,30)
+        rest=measure(z,30,300)
+        other=measure(z,30,300,mode='switch')
+        self.assertEqual(first['presses'],0)
+        self.assertEqual(rest['presses'],rest['press_charged'])
+        self.assertEqual(rest['presses'],1)
+        self.assertEqual(rest['score'],other['previous'])
+        self.assertEqual(rest['previous'],other['score'])
+        self.assertEqual(other['score'][0],0)
+        self.assertEqual(rest['score'][1],other['score'][1])
+        self.assertEqual(rest['peak'],[1,100,50])
+        self.assertAlmostEqual(rest['score'][2],sum(rest['score'][:2])/2)
+        self.assertGreater(rest['score'][2],.6*rest['avg'][2]+.4*rest['peak'][2])
+        with self.assertRaises(ValueError):
+            measure(z[:,:len(RISK_COLUMNS)],0,30,mode='press')
+
+    def test_sight_deadline_and_linear_scale(self):
+        z=np.zeros((40,14))
+        v=np.zeros((40,8))
+        v[:4,3]=[1,.75,.5,.25]
+        v[16:20,4]=[1,.75,.5,.25]
+        expected=np.zeros(40)
+        expected[12:20]=np.arange(8,0,-1)/8
+        np.testing.assert_allclose(safety_sight(z,v),2*expected)
+        v[:]=0
+        z[:,7]=.2
+        a=windows(z,width=40,safety=v,urgency=expected,key_cost=np.zeros(40))
+        self.assertAlmostEqual(a[1,0],150+100*expected.mean())
+        self.assertAlmostEqual(a[2,0],a[1,0]/2)
+        with self.assertRaises(ValueError):
+            key_presses(np.ones((3,len(ACTION_FIELDS)))*np.nan)
+
     def test_contiguous_timing_window(self):
         # 两侧同样紧时，保持原有的五档四次衰减。只有一边紧时要计入另一边容限。
         depth = np.zeros((9,10))
@@ -276,6 +404,18 @@ class CatalogueTests(unittest.TestCase):
             meta.write_text('{"frames":3,"vision_schema":1,"motor_schema":2}')
             self.assertFalse(measurements_complete(p,1))
             np.zeros((3,13),'f4').tofile(p/'1.motor.f32')
+            self.assertTrue(measurements_complete(p,1))
+            meta.write_text('{"frames":3,"vision_schema":1,"motor_schema":2,"action_schema":1}')
+            self.assertFalse(measurements_complete(p,1))
+            np.zeros((2,len(ACTION_FIELDS)),'f4').tofile(p/'1.actions.f32')
+            self.assertFalse(measurements_complete(p,1))
+            np.zeros((3,len(ACTION_FIELDS)),'f4').tofile(p/'1.actions.f32')
+            self.assertTrue(measurements_complete(p,1))
+            meta.write_text('{"frames":3,"vision_schema":1,"motor_schema":2,"action_schema":1,"reading_schema":1}')
+            self.assertFalse(measurements_complete(p,1))
+            np.zeros((2,len(READING_FIELDS)),'f4').tofile(p/'1.reading.f32')
+            self.assertFalse(measurements_complete(p,1))
+            np.zeros((3,len(READING_FIELDS)),'f4').tofile(p/'1.reading.f32')
             self.assertTrue(measurements_complete(p,1))
 
     def test_rotation_recheck(self):

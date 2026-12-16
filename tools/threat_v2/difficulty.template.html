@@ -60,19 +60,24 @@ const colors=['#ffc073','#8db9ff','#7fe6ce'],labels=['机控','视野','综合']
 if(rows[0].motor_schema){
  labels[0]=rows[0].motor_schema===2?'机控分':'机控费用'
  $('controlHelp').innerHTML='<b>机控</b>　'+(rows[0].motor_schema===2
-   ?'单次费用 = 4 × 动作系数 × 必要性 × 时机系数。普通切键乘 0.25，短按或急停乘 1，重叠只计一次。只漏掉本次切键，下一次切键起恢复原输入并保留位置差。17 帧内测得的最大新增风险为必要性。提前、延后各测 1 至 5 帧。每个非零风险值 r 对应一个容限窗口。从原时刻向两边连续数风险小于 r 的帧，合计为 W，遇到相邻操作即止。取 r × (1 − W/10)⁴ 的最大值作为时机系数。必要性或时机系数为零时整笔费用归零。机控分为加权汇总费用乘 50，不封顶。视野和综合沿用原公式。曲线、均值和峰值显示原始费用。'
-   :'短按与急停各自触发时取 1，否则取 2/3。沿用旧键和停下的风险均值为 N，必要性系数为 (2/3) 的 1−N 次方。时机系数取提前和延后风险的最大值，两帧偏差的风险先减半。机控直接累计本窗切键费用。')+'仅计算综合时使用 M，即每秒费用除以 8。'
+   ?'单次费用 = 4 × 动作系数 × 必要性 × 时机系数。普通切键乘 0.25，短按或急停乘 1，重叠只计一次。只漏掉本次切键，下一次切键起恢复原输入并保留位置差。17 帧内测得的最大新增风险为必要性。提前、延后各测 1 至 5 帧。每个非零风险值 r 对应一个容限窗口。从原时刻向两边连续数风险小于 r 的帧，合计为 W，遇到相邻操作即止。取 r × (1 − W/10)⁴ 的最大值作为时机系数。必要性或时机系数为零时整笔费用归零。机控分为加权汇总费用乘 50，不封顶。曲线、均值和峰值显示原始费用。'
+   :'短按与急停各自触发时取 1，否则取 2/3。沿用旧键和停下的风险均值为 N，必要性系数为 (2/3) 的 1−N 次方。时机系数取提前和延后风险的最大值，两帧偏差的风险先减半。机控直接累计本窗切键费用。')+(rows[0].motor_schema===2?'':'仅计算综合时使用 M，即每秒费用除以 8。')
  $('sightMargin').textContent='当前速度档的 1.5 帧步长'
- $('scaledAxes').textContent='视野和综合'
+ if(rows[0].motor_schema===2){
+  $('scaledAxes').parentElement.innerHTML='<b>合成</b>　机控窗口费用与视野窗口平均负担分别汇总，各乘 50，不封顶。综合取最终两项的算术平均。综合峰值对应同一窗口的最高平均分。'
+  $('board').closest('table').parentElement.nextElementSibling.textContent='机控和视野分别按均值、峰值加权，再取七个种子的中位数。综合为两项的算术平均。接触局数只作核查。'
+ }else $('scaledAxes').textContent='视野和综合'
 }
 const median=a=>[...a].sort((a,b)=>a-b)[Math.floor(a.length/2)]
 let card=rows[0],seed=0,width=120,weight=.4,focus=0,stats,trace,active
 function current(r){return width===120?r:r[width]}
-function mix(r,i){return ((1-weight)*r.avg[i]+weight*r.peak[i])*(i===0&&rows[0].motor_schema===2?50:1)}
+function mix(r,i){if(i===2&&rows[0].motor_schema===2)return (mix(r,0)+mix(r,1))/2;return ((1-weight)*r.avg[i]+weight*r.peak[i])*(i===0&&rows[0].motor_schema===2?50:1)}
 function collect(r){
  const records=r.records.map(current)
  const columns=fn=>median(records.map(fn))
- return {r,avg:columns(o=>o.avg[2]),peak:columns(o=>o.peak[2]),scores:[0,1,2].map(i=>columns(o=>mix(o,i))),min:Math.min(...records.map(o=>mix(o,2))),max:Math.max(...records.map(o=>mix(o,2)))}
+ const scores=[0,1,2].map(i=>columns(o=>mix(o,i)))
+ if(rows[0].motor_schema===2)scores[2]=(scores[0]+scores[1])/2
+ return {r,avg:columns(o=>o.avg[2]),peak:columns(o=>o.peak[2]),scores,min:Math.min(...records.map(o=>mix(o,2))),max:Math.max(...records.map(o=>mix(o,2)))}
 }
 function meter(x,cls){return '<td class="'+cls+'">'+fmt(x)+'<span class="meter"><i style="width:'+Math.min(100,x)+'%"></i></span></td>'}
 function render(){
@@ -106,7 +111,7 @@ function draw(){
  const canvas=$('plot'),w=canvas.clientWidth,h=canvas.clientHeight,dpr=window.devicePixelRatio||1
  canvas.width=w*dpr;canvas.height=h*dpr
  const g=canvas.getContext('2d');g.scale(dpr,dpr)
- const high=Math.max(100,Math.ceil(active.peak[0]/4)*4)
+ const high=Math.max(100,Math.ceil(Math.max(...active.peak)/4)*4)
  const x=t=>30+(w-40)*(t-card.start)/(card.n-width),y=z=>h-18-(h-30)*z/high
  g.fillStyle='#0c1522';g.fillRect(0,0,w,h);g.font='11px Consolas'
  for(let i=0;i<=high;i+=high/4){g.fillStyle='#869bb7';g.fillText(i,4,y(i)+4);g.fillStyle='#243246';g.fillRect(30,y(i),w-40,1)}

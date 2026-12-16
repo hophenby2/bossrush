@@ -1,3 +1,4 @@
+#include "refuge_reading.hpp"
 // 只在诊断库编译。路线已经提交后才测量，任何结果都不反馈给规划器。
 // 前 14 列与 score_refuge_difficulty.FIELDS 一致，另存活跃弹数及可见预警记录数。
 struct Difficulty {
@@ -12,6 +13,12 @@ struct Difficulty {
     // 回看窗口末帧结算，不把尚未发生的判定放进任何一次在线决策。
     using Vision = std::array<float,8>;
     std::vector<Vision> vision;
+    std::vector<FieldReading::Sample> readings;
+    // 前两列为同一起点的静止紧迫度和允许同向续行时的紧迫度。
+    // 上、下、左、右各自保存边沿符号、左右容限上限、十次时机扰动、整次省略风险。
+    static constexpr int edgeSize=4+timingCount, keyOffset=2;
+    using KeySample = std::array<float,keyOffset+4*edgeSize>;
+    std::vector<KeySample> keySamples;
     struct Exits {
         int t;
         Point origin;
@@ -19,6 +26,10 @@ struct Difficulty {
         uint32_t start=0, live=0, halfway=0;
         bool canWait=false;
         int deadline=0;
+        uint32_t sameHeading=0;
+        int heading=0, redirect=0;
+        Point forward{};
+        PlayerMotion motion{};
     };
     std::deque<Exits> exits;
     struct Past {
@@ -69,12 +80,15 @@ struct Difficulty {
                     if(gap(f,f.shapes[i],p,pad)<=pad)return false;
         return true;
     }
-    static Exits startExits(int t,Point p,const Frame &f,double pad) {
+    static Exits startExits(int t,Point p,const Frame &f,double pad,int heading=0) {
         Exits e{t,p};
         e.canWait=openExit(f,p,pad);
+        e.heading=heading;e.forward=p;e.motion=playerMotion;
         int dir=0;
         for(int dx=-1;dx<=1;++dx)for(int dy=-1;dy<=1;++dy)if(dx||dy){
             Point q=p;
+            if (dx==!!(heading&128)-!!(heading&64) && dy==!!(heading&16)-!!(heading&32))
+                e.sameHeading=uint32_t(15)<<(4*dir);
             for(int k=0;k<4;++k) {
                 const auto before=q;
                 for(int i=0;i<3;++i)q=playerMotion.step(q,dx,dy);
@@ -98,7 +112,11 @@ struct Difficulty {
     }
     // 只取实际经过的弹场。每隔 3 帧核对途中和停住后的落点，一条路线
     // 第一次被封就移除。12 帧以后只考察先前仍能走通的路线。
-    void observeExits(int t,Point p,const Frame &f,Vision &v,double pad) {
+    static Point moveKey(const PlayerMotion &m,Point p,int k) {
+        return m.step(p,!!(k&128)-!!(k&64),!!(k&16)-!!(k&32),k&4);
+    }
+    static float urgency(int dt) {return dt ? (27-dt)/24.f : 0.f;}
+    void observeExits(int t,Point p,const Frame &f,Vision &v,double pad,int input=0,KeySample *sample=nullptr) {
         for(auto &e:exits) {
             const int dt=t-e.t, step=std::min(3,dt/3-1);
             if(e.canWait&&!e.deadline&&!openExit(f,e.origin,pad))e.deadline=dt;
@@ -110,6 +128,18 @@ struct Difficulty {
                     if((bits&e.live)&&!openExit(f,e.stops[d+k],pad))e.live&=~bits;
                 }
             }
+            // 除原地等待外，复核保持采样时按键及同向低速点移后停下。
+            // 不跟随录像后来的转向。触边截停和首次失去余量后不再恢复该路线。
+            if (e.canWait && e.heading) {
+                for (int k=0;k<3 && e.heading;++k) {
+                    const Point before=e.forward;
+                    e.forward=moveKey(e.motion,before,e.heading);
+                    if ((e.forward.x==before.x && (e.heading&192)) ||
+                        (e.forward.y==before.y && (e.heading&48))) e.heading=0;
+                }
+                if (!openExit(f,e.forward,pad)) e.heading=0;
+            }
+            if(e.deadline && !e.redirect && !e.heading && !(e.sameHeading&e.live)) e.redirect=dt;
             if(dt==12) {
                 e.halfway=e.live;
                 if(e.start)v[1]=float(countExits(e.start^e.live))/countExits(e.start);
@@ -118,10 +148,77 @@ struct Difficulty {
             } else if(dt==24) {
                 if(e.halfway)v[2]=float(countExits(e.halfway^e.live))/countExits(e.halfway);
                 if(e.deadline>12)v[4]=(27-e.deadline)/12.f;
+                if(sample) {
+                    (*sample)[0]=urgency(e.deadline);
+                    (*sample)[1]=urgency(e.redirect);
+                }
             }
         }
         if(!exits.empty()&&t-exits.front().t==24)exits.pop_front();
-        exits.push_back(startExits(t,p,f,pad));
+        exits.push_back(startExits(t,p,f,pad,input>0 && (input&240)?input:0));
+    }
+    struct Omission {int start,dir,stop;Point p;};
+    std::vector<Omission> omissions;
+    // 每次只省掉一个方向键。其他方向键、低速键及之后的同键输入全部保留。
+    // 逐帧推进直至松开后 17 帧，长按不受最近弹场缓存长度限制。
+    template<class Commands>
+    void sampleOmissions(int t,const Frame &f,const Commands &c) {
+        if (!t) return;
+        const int i=t-1,k=std::max(0,c[i].input),old=i?std::max(0,c[i-1].input):0;
+        for(int dir=0;dir<4;++dir)
+            if((k&~old)&(16<<dir)) omissions.push_back({i,dir,-1,c[i].p});
+        if(omissions.empty())return;
+        PlayerMotion m=playerMotion;m.rate=c[i].rate;
+        double pad=frameMargin(k,m.rate),base=room(f,c[t].p,c[i].p,pad);
+        for(auto &o:omissions) {
+            const int bit=16<<o.dir;
+            if(o.stop<0 && !(k&bit))o.stop=i;
+            Point before=o.p;
+            o.p=moveKey(m,o.p,o.stop<0 ? k&~bit : k);
+            double q=room(f,o.p,before,pad);
+            float &risk=keySamples[o.start][keyOffset+(o.dir+1)*edgeSize-1];
+            if(q<=pad && q<base-.001)risk=std::max(risk,q<=0?1.f:float(1.-q/pad));
+        }
+        omissions.erase(std::remove_if(omissions.begin(),omissions.end(),[&](const Omission &o){
+            return (o.stop>=0 && t>=o.stop+17) ||
+                   keySamples[o.start][keyOffset+(o.dir+1)*edgeSize-1]>=1;
+        }),omissions.end());
+    }
+    template<class Frames,class Commands>
+    void sampleEdges(int t,const Frames &frames,const Commands &c) {
+        const int last=int(c.size())-1;
+        if(t<0 || t>=last)return;
+        auto key=[&](int i){return std::max(0,c[i].input);};
+        const int changed=(t?key(t-1):0)^key(t);
+        for(int dir=0;dir<4;++dir) {
+            const int bit=16<<dir,opposite=16<<(dir^1);
+            if(!(changed&bit))continue;
+            const bool down=key(t)&bit;
+            auto *out=keySamples[t].data()+keyOffset+dir*edgeSize;
+            out[0]=down?1.f:-1.f;
+            // 边沿只受本键及反向键约束，正交方向和速度档变化不切断一次按压。
+            int pre=0,post=0;
+            while(pre<maxShift && t>pre && (key(t-pre-1)&(bit|opposite))==(down?0:bit))++pre;
+            while(post<maxShift && t+post<last && (key(t+post)&(bit|opposite))==(down?bit:0))++post;
+            out[1]=float(pre);out[2]=float(post);
+            for(int j=0;j<timingCount;++j) {
+                const int shift=j/2+1;
+                if(shift>(j%2?post:pre))continue;
+                const int begin=j%2?t:t-shift,end=j%2?t+shift:t;
+                Point p=c[begin].p;
+                for(int i=begin;i<std::min(last,t+12);++i) {
+                    const Frame &f=frames.at(i+1-frames.front().first).second;
+                    PlayerMotion m=playerMotion;m.rate=c[i].rate;
+                    const int k=key(i);
+                    Point before=p;p=moveKey(m,p,i<end?k^bit:k);
+                    double pad=frameMargin(k,m.rate),q=room(f,p,before,pad);
+                    if(q<=pad && q<room(f,c[i+1].p,c[i].p,pad)-.001) {
+                        out[3+j]=std::max(out[3+j],q<=0?1.f:float(1.-q/pad));
+                        if(out[3+j]>=1)break;
+                    }
+                }
+            }
+        }
     }
     template<class Frames,class Commands>
     void motor(int t,const Frames &frames,const Commands &c) {
@@ -185,7 +282,7 @@ struct Difficulty {
         out[5]=.5f*(failed[2]+failed[3]);
     }
     // 在实际落点附近比较旧观测的运动外推与当前危险格。远来弹按实体和分部关联。
-    void sight(int t, Point p, Result &out,Vision &difficulty,double pad) {
+    void sight(int t, Point p, Result &out,Vision &difficulty,double pad,FieldReading::Sample *reading=nullptr) {
         // 实测和两档回看都按同一个目标帧的速度档扩张，避免换档本身造成漏判。
         const double reach=24+pad;
         struct Cell {
@@ -207,33 +304,44 @@ struct Difficulty {
         if (!sum) return;
         auto id=[](const Row &r){return int64_t(r.v[1])*65536+int64_t(r.v[2]);};
         std::unordered_map<int64_t,int> outside;
-        Frame now;
-        for(int j=0;j<2;++j){
-            const auto &past=views[std::max(0,int(views.size())-1-(j?8:4))];
-            Frame predicted;
+        Frame now, prior, older;
+        auto earliest=reading?std::make_unique<Frame>():nullptr;
+        auto maps=std::make_unique<Frame[]>(3);
+        const Frame *forecasts[3]={};
+        // 三档外推共用同一组投影。12/24 帧仍写入原来的诊断列。
+        for(int slot=reading?0:1;slot<3;++slot){
+            const int age=6<<slot, j=slot-1;
+            const auto &past=views[std::max(0,int(views.size())-1-age/3)];
+            Frame &predicted=maps[slot];
+            if(t-past.t==age)forecasts[slot]=&predicted;
             // 求解器已经拟合出的转弯或变速仍然要求玩家去读。另算保持当前
             // 速度的覆盖，只计实际落在危险格且需要修正直线判断的部分。
             std::unique_ptr<Frame> straight;
 #ifdef REFUGE_ROOM
-            if(std::any_of(past.visible.begin(),past.visible.end(),[](const Moving &m){
+            if(j>=0 && std::any_of(past.visible.begin(),past.visible.end(),[](const Moving &m){
                 return m.row.v[12]==0 && m.row.v[3]<=2 && m.arc.speed;
             }))straight=std::make_unique<Frame>();
 #endif
             int dt=t-past.t;
+            auto nearby=[&](const Row &sample) {
+                const auto *v=sample.v;
+                const double bound=FieldReading::extent+pad+std::abs(v[6])+std::abs(v[7]);
+                return v[3]>2 || (std::abs(v[4]-p.x)<=bound && std::abs(v[5]-p.y)<=bound);
+            };
             for(const auto &m:past.visible) {
                 auto r=m.row.v;
+                // 追踪链端时还要容纳从观察圈外进入的前序成员。
+                if(reading && (r[3]>2 ||
+                   (std::abs(r[4]-p.x)<=160 && std::abs(r[5]-p.y)<=160)))
+                    (slot==0?prior:slot==1?older:*earliest).add(m.row,playerMotion.level);
                 if (m.expired(dt) || m.paused(dt)) continue;
                 // 只知道创建范围的软提示不能作为准确预测抵消漏判。
                 if (r[12]==3 && ((r[17]!=1 && r[17]!=3 && !(r[3]==11 && r[17]==5)) || r[16]>dt)) continue;
-                if (r[12]==0 && r[3]<=2 &&
+                if (j>=0 && r[12]==0 && r[3]<=2 &&
                     std::hypot(std::max(0.,std::abs(r[4]-past.p.x)-r[6]),
                                std::max(0.,std::abs(r[5]-past.p.y)-r[7]))>40) outside[id(m.row)]|=1<<j;
                 Row q=extrapolateObserved(m,dt);
                 if (r[12]==3) {q.v[11]=1;q.v[12]=1;}
-                auto nearby=[&](const Row &sample) {
-                    return r[3]>2 || (std::abs(sample.v[4]-p.x)<=reach+std::abs(r[6])+std::abs(r[7]) &&
-                                      std::abs(sample.v[5]-p.y)<=reach+std::abs(r[6])+std::abs(r[7]));
-                };
                 if(straight) {
                     Row flat=q;
                     if(r[12]==0 && r[3]<=2) {
@@ -245,6 +353,7 @@ struct Difficulty {
                 }
                 if(nearby(q))predicted.add(q,playerMotion.level);
             }
+            if(j<0)continue;
             for(const auto &s:predicted.shapes)for(auto &c:cells)
                 if (!c.forecast[j] && gap(predicted,s,c.p,pad)<=pad) c.forecast[j]=true;
             if(straight) {
@@ -253,6 +362,7 @@ struct Difficulty {
             } else for(auto &c:cells)c.linear[j]=c.forecast[j];
         }
         for(const auto &m:views.back().visible)now.add(m.row,playerMotion.level);
+        if(reading)*reading=FieldReading(p).measure(now,prior,older,forecasts,pad,gap,earliest.get());
         for(const auto &s:now.shapes){
             if (p.x<s.x0-reach || p.x>s.x1+reach || p.y<s.y0-reach || p.y>s.y1+reach) continue;
             auto r=s.row.v;
@@ -309,6 +419,9 @@ struct Difficulty {
     void record(int t,Point p,bool hit,const Motion &motion,const Frames &frames,const Commands &commands) {
         Result &out=rows.back();
         vision.emplace_back();
+        readings.emplace_back();
+        keySamples.emplace_back();
+        sampleOmissions(t,frames.back().second,commands);
         out[13]=hit;
         if(t%3==0) views.push_back({t,p,{}});
         for(const auto &e:motion) {
@@ -325,22 +438,41 @@ struct Difficulty {
             while(views.size()>9)views.pop_front();
             // 视野、等待与出口共用 1.5 帧步长，切键扰动仍用一帧。
             const double pad=1.5*frameMargin(commands[t].input,commands[t].rate);
-            sight(t,p,out,vision.back(),pad);
-            observeExits(t,p,frames.back().second,vision.back(),pad);
+            sight(t,p,out,vision.back(),pad,&readings.back());
+            // 点移的松键间隙仍可继续同向低速移动。只回看一个短窗，不读取下一次输入。
+            int heading=std::max(0,commands[t].input);
+            if(!(heading&240)) {
+                for(int i=t-1;i>=std::max(0,t-12);--i) {
+                    const int k=std::max(0,commands[i].input);
+                    if((k&240) && length(commands[i].p,commands[i+1].p)>.001) {
+                        heading=(k&240)|4;
+                        break;
+                    }
+                }
+            }
+            observeExits(t,p,frames.back().second,vision.back(),pad,heading,&keySamples.back());
         } else {
             std::copy_n(rows[t-1].begin()+6,7,out.begin()+6);
             vision.back()=vision[t-1];
+            readings.back()=readings[t-1];
+            for(int j=0;j<keyOffset;++j)keySamples.back()[j]=keySamples[t-1][j];
         }
+        sampleEdges(t-17,frames,commands);
         motor(t-17,frames,commands);
     }
     template<class Frames,class Commands>
     void finish(const char *prefix,const Frames &frames,const Commands &commands) {
+        for(int t=std::max(0,int(rows.size())-17);t<int(rows.size());++t)sampleEdges(t,frames,commands);
         for(int t=std::max(1,int(rows.size())-17);t<int(rows.size());++t)motor(t,frames,commands);
         std::ofstream fp(std::string(prefix)+".difficulty.f32",std::ios::binary);
         fp.write(reinterpret_cast<const char*>(rows.data()),rows.size()*sizeof(Result));
         std::ofstream vf(std::string(prefix)+".vision.f32",std::ios::binary);
         vf.write(reinterpret_cast<const char*>(vision.data()),vision.size()*sizeof(Vision));
+        std::ofstream rf(std::string(prefix)+".reading.f32",std::ios::binary);
+        rf.write(reinterpret_cast<const char*>(readings.data()),readings.size()*sizeof(FieldReading::Sample));
         std::ofstream mf(std::string(prefix)+".motor.f32",std::ios::binary);
         mf.write(reinterpret_cast<const char*>(motorRisk.data()),motorRisk.size()*sizeof(MotorRisk));
+        std::ofstream kf(std::string(prefix)+".actions.f32",std::ios::binary);
+        kf.write(reinterpret_cast<const char*>(keySamples.data()),keySamples.size()*sizeof(KeySample));
     }
 };

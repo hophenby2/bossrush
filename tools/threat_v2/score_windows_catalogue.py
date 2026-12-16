@@ -7,7 +7,9 @@ from pathlib import Path
 
 import numpy as np
 from score_refuge_difficulty import (FIELDS, SAFETY_FIELDS, MOTOR_RISK_FIELDS, MOTOR_SCHEMAS,
-                                     SHIFTS, describe, motor_cost, switch_limits)
+                                     ACTION_FIELDS, SHIFTS, describe, motor_cost, switch_limits, stand_urgency,
+                                     key_presses, press_cost, READING_FIELDS, reading_factors,
+                                     reading_contributions)
 
 HERE = Path(__file__).resolve().parent
 MODES = ('run', 'shoot')
@@ -18,7 +20,10 @@ with np.load(HERE/'difficulty-v12/measurements.npz') as reference:
 COLUMNS = FIELDS+['active_records', 'warnings', 'timed_warnings']
 SAFETY_COLUMNS = COLUMNS + SAFETY_FIELDS
 RISK_COLUMNS = SAFETY_COLUMNS + MOTOR_RISK_FIELDS
-SCHEMAS = {1:COLUMNS, 2:SAFETY_COLUMNS, 3:SAFETY_COLUMNS+MOTOR_SCHEMAS[1], 4:RISK_COLUMNS}
+ACTION_COLUMNS = RISK_COLUMNS + ACTION_FIELDS
+READING_COLUMNS = ACTION_COLUMNS + READING_FIELDS
+SCHEMAS = {1:COLUMNS, 2:SAFETY_COLUMNS, 3:SAFETY_COLUMNS+MOTOR_SCHEMAS[1], 4:RISK_COLUMNS,
+           5:ACTION_COLUMNS, 6:READING_COLUMNS}
 
 
 def read_run(path, key, mode, seed, card=None):
@@ -73,6 +78,24 @@ def read_run(path, key, mode, seed, card=None):
         series = np.column_stack((series,risk))
     elif motor != 0:
         raise ValueError(f'切键测量版本 {motor} 与视野版本 {schema} 不兼容')
+    actions = meta.get('action_schema',0)
+    if actions==1 and motor==2:
+        samples = np.fromfile(path/f'{key}.actions.f32','<f4').reshape(-1,len(ACTION_FIELDS))
+        if len(samples)!=len(series):
+            raise ValueError(f'{key} {mode} 方向键测量帧数不匹配')
+        key_presses(samples)
+        series = np.column_stack((series,samples))
+    elif actions!=0:
+        raise ValueError(f'方向键测量版本 {actions} 与切键版本 {motor} 不兼容')
+    reading = meta.get('reading_schema',0)
+    if reading==1 and actions==1:
+        samples = np.fromfile(path/f'{key}.reading.f32','<f4').reshape(-1,len(READING_FIELDS))
+        if len(samples)!=len(series):
+            raise ValueError(f'{key} {mode} 分层视野测量帧数不匹配')
+        reading_factors(samples)
+        series = np.column_stack((series,samples))
+    elif reading!=0:
+        raise ValueError(f'分层视野版本 {reading} 与按压版本 {actions} 不兼容')
     return series, audit
 
 
@@ -160,7 +183,7 @@ def collect(base, folder, seed, partial=False, previous_rotation=None, previous_
     np.savez_compressed(folder/('macos.npz' if macos else 'windows.npz'),**data)
 
 
-def measure(z, start, end, *, trend=False):
+def measure(z, start, end, *, trend=False, mode=None):
     if end<=start:
         return None
     if z.shape[1] not in {len(cols) for cols in SCHEMAS.values()}:
@@ -168,15 +191,44 @@ def measure(z, start, end, *, trend=False):
     width = min(120,end-start)
     series = z[start:end,:14]
     safety = z[start:end,len(COLUMNS):len(SAFETY_COLUMNS)] if z.shape[1]>=len(SAFETY_COLUMNS) else None
-    risk = z[start:end,len(SAFETY_COLUMNS):] if z.shape[1]>len(SAFETY_COLUMNS) else None
-    five = z.shape[1]==len(RISK_COLUMNS)
+    risk = z[start:end,len(SAFETY_COLUMNS):len(RISK_COLUMNS)] if z.shape[1]>len(SAFETY_COLUMNS) else None
+    five = z.shape[1]>=len(RISK_COLUMNS)
+    paired = z.shape[1]>=len(ACTION_COLUMNS)
+    reading = z[start:end,len(ACTION_COLUMNS):] if z.shape[1]==len(READING_COLUMNS) else None
+    if mode not in (None,'press','switch') or (mode=='press' and not paired):
+        raise ValueError('整次按压需要独立的四方向键测量')
+    by_key = paired and mode!='switch'
     limits = switch_limits(z)[start:end] if five else None
-    stats=describe(series,start,width=width,safety=safety,motor_risk=risk,limits=limits)
+    urgency = None
+    key_cost = None
+    if paired:
+        actions=z[:,len(RISK_COLUMNS):len(ACTION_COLUMNS)]
+        events=key_presses(actions)
+        key_cost=press_cost(len(z),events)[start:end]
+        urgency=actions[start:end,1]
+    elif five:
+        # 旧采样没有同向路径。按关对齐前后两段的首次失守记录，禁止跨片段重新配对。
+        urgency=stand_urgency(z[:,len(COLUMNS):len(SAFETY_COLUMNS)])[start:end]
+    stats=describe(series,start,width=width,safety=safety,motor_risk=risk,limits=limits,
+                   urgency=urgency,key_cost=key_cost if by_key else None,reading=reading)
+    if reading is not None:
+        stats.update(zip(READING_FIELDS,reading.mean(axis=0,dtype='f8')))
+        stats['rooms_score'],stats['local_score']=reading_contributions(
+            reading,width,stats['pos'][1]-start)
+        stats['prior_vision']=describe(series,start,width=width,safety=safety,motor_risk=risk,
+                                       urgency=urgency,limits=limits)['score'][1]
     if safety is not None:
-        # 五帧版保持同一条实测路线和必要性，切换动作、时机公式。历史归档沿用原有对照。
+        # 同一弹场和视野，仅比较两套机控。旧归档保留原来的切键对照。
         stats['previous']=describe(series,start,width=width,safety=safety,
                                    previous_safety=risk is None,raw_motor=risk is not None,
-                                   motor_risk=risk if five else None,previous_motor=five)['score']
+                                   motor_risk=risk if five else None,previous_motor=five and not paired,
+                                   urgency=urgency,limits=limits,reading=reading,
+                                   key_cost=key_cost if paired and not by_key else None)['score']
+        if paired:
+            part=[e for e in events if start<=e.tick<end]
+            stats.update(presses=len(part),press_charged=sum(e.cost>0 for e in part),
+                         stand_urgency=float(actions[start:end,0].mean()),
+                         heading_urgency=float(urgency.mean()))
         stats['switches']=int(np.count_nonzero(series[:,0]))
         if risk is not None:
             stats['charged']=int(np.count_nonzero(motor_cost(series,risk,limits=limits)))
@@ -196,9 +248,9 @@ def measure(z, start, end, *, trend=False):
     result = {k:[round(x,3) for x in v] if isinstance(v,list) else round(v,4)
               for k,v in stats.items()}
     if five:
-        # 四次衰减后的微小费用仍需与完全免收区分。
+        # 保留两项的精度，导出后也可直接核对算术平均。
         for name in ('score','avg','peak','previous'):
-            result[name][0] = stats[name][0]
+            result[name] = stats[name]
     if trend:
         # 展示每半秒的窗口，额外保留各轴峰值和最后一个窗口。评分仍使用逐帧窗口。
         peaks = set(stats['pos'])
@@ -247,7 +299,9 @@ def export(folder, *, macos=False):
     rows.sort(key=lambda r:(r['level'],r['key']))
     with (folder/'scores.csv').open('w',encoding='utf-8-sig',newline='') as f:
         w=csv.writer(f,lineterminator='\n')
-        motor_unit = '机控费用' if info['schema']==4 else '机控'
+        motor_unit = '机控费用' if info['schema']>=4 else '机控'
+        paired = info['schema']>=5
+        comparison = '同路线切键版' if paired else '旧公式同路线'
         w.writerow(['练习键','card_id','作品','卡名','类型','位置','种子基数','射击','帧数','计分首帧','共同截止帧_不含',
                     '机控','视野','综合','平均'+motor_unit,'平均视野','平均综合','峰值'+motor_unit,'峰值视野','峰值综合',
                     '机控峰起帧','视野峰起帧','综合峰起帧','同段机控','同段视野','同段综合',
@@ -257,8 +311,10 @@ def export(folder, *, macos=False):
                     '余量违规帧','未找到完整路线次数','雪莲华源tick','屏内普通弹在场帧']+
                    (['接近弹方向分歧','前12帧封口百分比','后12帧封口百分比','前12帧停留紧迫度百分比',
                      '后12帧停留紧迫度百分比','初始可用出口百分比','12帧修正覆盖百分比','24帧修正覆盖百分比',
-                     '旧公式同路线机控','旧公式同路线视野','旧公式同路线综合'] if safety else [])+
-                   (['计费切键次数','归零切键次数'] if info['schema']>=3 else []))
+                     comparison+'机控',comparison+'视野',comparison+'综合'] if safety else [])+
+                   (['计费切键次数','归零切键次数'] if info['schema']>=3 else [])+
+                   (['方向键按压次数','计费按压次数','原地紧迫度均值','改向紧迫度均值'] if paired else [])+
+                   (['原视野分','大空区贡献','局部贡献',*READING_FIELDS] if info['schema']>=6 else []))
         for r in rows:
             for mode,label in zip(('a','b'),LABELS):
                 x=r[mode]
@@ -271,12 +327,18 @@ def export(folder, *, macos=False):
                             *(x[k] for k in ('shot','boss','damaged','depleted','warnings','timed','unknown','native',
                                              'geo','diff','hits','first','margin','incomplete','ticks','active'))]+
                            ([*(s.get(k) for k in SAFETY_FIELDS),*s.get('previous',[None]*3)] if safety else [])+
-                           ([s.get('charged'),s.get('cancelled')] if info['schema']>=3 else []))
+                           ([s.get('charged'),s.get('cancelled')] if info['schema']>=3 else [])+
+                           ([s.get(k) for k in ('presses','press_charged','stand_urgency','heading_urgency')]
+                            if paired else [])+
+                           ([s.get(k) for k in ('prior_vision','rooms_score','local_score',*READING_FIELDS)]
+                            if info['schema']>=6 else []))
     page=(HERE/'windows_difficulty.template.html').read_text('utf8')
     platform = 'WINDOWS'
     if macos:
         platform = 'macOS　/　' + info['planner'].rsplit('_', 1)[-1]
-    if safety:
+    if paired:
+        platform += '　/　方向键按压与切键评分'
+    elif safety:
         platform += '　/　安全区与切键风险评分'
     page = page.replace('__PLATFORM__', escape(platform))
     blob=json.dumps(dict(rows=rows,**info),ensure_ascii=False,separators=(',',':'),allow_nan=False)
