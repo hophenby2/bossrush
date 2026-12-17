@@ -39126,6 +39126,11 @@ local function reisen_ex14(marker, slow)
         if IsValid(b) and not OriginalBulletVisual.is_cancelling(b,true) and has_bit(b.ex_flags, marker) then
             local ph = b.ex_phase
             if ph == 1 then
+                if b.colli then
+                    b._warningPauseVX, b._warningPauseVY = b.ex_vx, b.ex_vy
+                else
+                    b._warningPauseVX, b._warningPauseVY = nil, nil
+                end
                 OriginalBulletVisual.reisen_phase(b,0,0)
                 b.colli = false
                 b.ex_vx = math.cos(b.ex_angle) * slow * EX.fm
@@ -39313,6 +39318,7 @@ local PROG = {
             count1 = RING1_COUNT, count2 = 1,
             speed1 = RING1_SPEED, speed2 = RING1_SPEED,
             angle = rnd_angle(), step = -RING_STEP, flags = FLAGS_A,
+            pauseClock = owner.c459_clock,
         })
     end },
     { PHASE1_T, function(owner)
@@ -39339,12 +39345,14 @@ local PROG = {
             count1 = RING2_COUNT, count2 = 2,
             speed1 = RING26_SPEED1, speed2 = RING26_SPEED2,
             angle = base, step = -RING_STEP, flags = FLAGS_A,
+            pauseClock = owner.c459_clock,
         })
         EX.shoot(owner, owner.x, owner.y, {
             op = 99, type = RING_TYPE, color = EX.color(RING_COLOR_1),
             count1 = RING2_COUNT, count2 = 2,
             speed1 = RING26_SPEED1, speed2 = RING26_SPEED2,
             angle = base - RING_HALF_STEP, step = -RING_STEP, flags = FLAGS_B,
+            pauseClock = owner.c459_clock,
         })
     end },
     { RING28_T, function(owner)
@@ -39355,12 +39363,14 @@ local PROG = {
             count1 = RING2_COUNT, count2 = 2,
             speed1 = RING28_SPEED1, speed2 = RING28_SPEED2,
             angle = base, step = -RING_STEP, flags = FLAGS_A,
+            pauseClock = owner.c459_clock,
         })
         EX.shoot(owner, owner.x, owner.y, {
             op = 99, type = RING_TYPE, color = EX.color(RING_COLOR_3),
             count1 = RING2_COUNT, count2 = 2,
             speed1 = RING28_SPEED1, speed2 = RING28_SPEED2,
             angle = base - RING_HALF_STEP, step = -RING_STEP, flags = FLAGS_B,
+            pauseClock = owner.c459_clock,
         })
         ---[10036] = 16；lf0 = RANDOM_ANGLE、lf1 = 2.0；Sub75_2192 的生成循环。
         local a = rnd_angle()
@@ -39381,6 +39391,7 @@ local function card_init(owner)
     EX.clear_records(owner)
     EX.pool_clear()
     owner.c459_t = 0
+    owner.c459_clock = { drift = PHASE_SLOW * EX.fm }
     owner.c459_pc = 1
     owner.c459_fams = {}
     owner.c459_eyes = nil
@@ -39404,6 +39415,11 @@ local function card_frame(owner)
         owner.c459_pc = owner.c459_pc + 1
         ins[2](owner)
     end
+    -- 主环从第一次相位推进到第三次推进停判。中间的显形不改变判定。
+    local t = owner.c459_t
+    if t >= PHASE3_T then t = t - (LOOP_T - RING_T) end
+    owner.c459_clock.stop = math.max(0, PHASE1_T - t)
+    owner.c459_clock.resume = PHASE3_T - t
     owner.c459_t = owner.c459_t + 1
 
     ---② 帧尾的子 context（low_select_next_context，EclRun.cpp:191-209）：槽 0 = Sub85。

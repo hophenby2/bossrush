@@ -100,6 +100,21 @@ void checkBulletPause() {
     auto bit=LocalSafety::Bits(1)<<LocalSafety::center;
     assert(area.free[1][32]&bit);
     assert(!(area.free[2][32]&bit));
+    // 已知同向漂移。从停判前一帧到恢复帧，100 次漂移与一次正常位移。
+    r.v[4]=0;r.v[5]=32;r.v[11]=1;
+    r.v[16]=-.3;r.v[18]=1;r.v[19]=101;
+    m=observedMotion(r,nullptr,0);
+    auto hidden=extrapolateObserved(m,80);
+    assert(!hidden.v[11] && std::abs(hidden.v[5]-8)<1e-9);
+    assert(std::abs(extrapolateObserved(m,101).v[5])<1e-9);
+    // 重新显形时没有相邻帧也能正确恢复，安全区与实际判定同步。
+    r.v[11]=0;r.v[5]=2.6;r.v[18]=0;r.v[19]=3;
+    m=observedMotion(r,nullptr,0);
+    assert(std::abs(extrapolateObserved(m,3).v[5])<1e-9);
+    assert(std::abs(extrapolateObserved(m,4).v[5]+2)<1e-9);
+    LocalSafety resumed({0,0},motion,29,1,0,lasers);
+    assert(resumed.free[1][32]&bit);
+    assert(!(resumed.free[2][32]&bit));
 }
 
 // 从观测起算，不能在反应延迟结束后把误差清零。转动弹道时误差方向一起转动。
@@ -1900,9 +1915,10 @@ void checkSafetyMeasurement() {
             std::unordered_map<int64_t,Moving> motion{{1,observedMotion(r,nullptr,0)}};
             frames.emplace_back(t,Frame{});
             frames.back().second.add(r,29);
-            commands.push_back({p,0,1});
+            commands.push_back({p,0,t==1?.5:1.});
             timed.inventory({r});
             timed.record(t,p,false,motion,frames,commands);
+            assert(timed.keySamples.back()[Difficulty::rateOffset]==commands.back().rate);
         }
         assert(!timed.rows.back()[7] && !timed.rows.back()[10]);
         timed.views.front().visible.clear();

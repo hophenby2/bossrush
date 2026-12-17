@@ -58,6 +58,19 @@ python3 tools/native_replay/analyze.py /Users/happyelements/Downloads/th8_ud3ABT
 
 两份永夜抄均经过 4B 魔理沙，分别进入 6A/6B。没有覆盖 4A 灵梦、Extra 等未实际播放内容。这些录像是成功走法的实测样本，不证明其为唯一或最省操作的走法。
 
+## 复算录像原按键的难度
+
+在项目根目录用 macOS 的编译器构建测量库。输入目录须有同一轮原版采集的 `native-run.json`、`native-replay.tsv`、`native-scene-frames.tsv` 和 `native-scene.f64`。省略 `--stage` 会逐关测量整份录像。
+
+```sh
+clang++ -O3 -ffp-contract=off -std=c++17 -dynamiclib tools/native_replay/score_original.cpp -lz -o /tmp/score_original.dylib
+python3 tools/native_replay/score_original.py /path/to/capture --stage 5 --library /tmp/score_original.dylib --out /tmp/score-original
+```
+
+按采集器关号保存每关的 `.npz`。字段 `first` 是首帧计数器，`values` 是第 8 版测量矩阵。复算闭区间 [a, b] 用 `score_windows_catalogue.measure(values, a-first, b-first+1)`，保持整关配对与时钟连续。测量文件留在本地。仓库只收录[汇总页](../threat_v2/difficulty-macos/replay-effort.html)。
+
+原按键与位置取自录像，不调用避弹规划。停判中继续维护已观测的弹速，实际接触与按键扰动都按当帧的弹体判定和自机状态处理。无敌期间保持移动和观测，等到恢复受击再评估位置差。妖妖梦状态 4 碰弹会破坏森罗结界，仍有操作风险。
+
 ## 用于修正规划器的事实
 
 上述机体的常规高速/低速分别为：红魔乡灵梦 B 4/2、妖妖梦灵梦 B 4/1.6、永夜抄结界组 4/2、风神录灵梦 B 4.5/2。斜向仍是方向键组合，风神录每轴截断到百分之一；6/7/8 保存 float 原版坐标。实际减速与冻结另列，不用单卡常数臆造；移植宿主只传入自机上已存在的移速倍率。`check_motion.py` 将原版实测增量与内核运动函数逐帧核对。

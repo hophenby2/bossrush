@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from typing import NamedTuple
 
 import numpy as np
 from analyze import audit, load_frames
@@ -48,15 +49,66 @@ def field_index(folder, trace):
     return table, raw, offset, matched
 
 
+class DriftWindow(NamedTuple):
+    stop: int
+    resume: int
+    speed: float
+    hidden: bool
+
+
 def pause_window(game, stage, spell, elapsed):
     """旧版原作采集缺少停判时钟，按来源脚本补回可知的两个事件，不读后续弹场。"""
-    # TH08 ecldata5 Sub66 的两组 ins_136(12,0) 共用同一时钟。
-    # t=540 回卷并在同帧执行 t=340。仅还原事件，不把符卡编号传给求解器。
-    if (game, stage, spell) != (8, 5, 107):
+    if (game, stage) != (8, 5):
         return None
-    stop, resume, period = 340, 440, 200
+    if spell == 107:
+        # Sub66 的两组 ex12 共用同一时钟，t=540 回卷并在同帧执行 t=340。
+        stop, resume, period = 340, 440, 200
+    elif spell == 115:
+        # Sub75 的 ex14 在 t=140 停判、220 显形、240 恢复。t=300 回卷到 90。
+        stop, resume, period = 140, 240, 210
+    else:
+        return None
     cycle = max(0, 1 + (elapsed - resume) // period)
-    return max(0, stop + cycle * period - elapsed), resume + cycle * period - elapsed
+    left = max(0, stop + cycle * period - elapsed)
+    wait = resume + cycle * period - elapsed
+    if spell == 115:
+        return DriftWindow(left, wait, .3, not left and wait > 20)
+    return left, wait
+
+
+def drift_rows(r, previous, half, window):
+    """Sub75 只有主环参与 ex14。使魔弹半宽为 3，保持自己的判定与运动。"""
+    ring = ((r[:, 3] == 2) & (r[:, 12] == 0) &
+            np.all(r[:, 6:8] == np.asarray(half) + 2, axis=1))
+    if window.stop:
+        r[ring & (r[:, 11] == 1) & (r[:, 16] == 1), 16] = -window.speed
+    elif len(previous):
+        # 透明时原版不输出对象。只从停判前已经看见的同向速度逐帧推移。
+        saved = previous[(previous[:, 17] == 20) & (previous[:, 16] == -window.speed) &
+                         (previous[:, 19] == window.resume + 1)]
+        speed = np.linalg.norm(saved[:, 14:16], axis=1)
+        saved = saved[speed > 0]
+        saved[:, 4:6] += saved[:, 14:16] * (window.speed / speed[speed > 0])[:, None]
+        # full_field.hpp 每次从透明恢复会增加一代编号。只在同槽、同位置且仍
+        # 无判定时接回速度，显形后的坐标一律采用本帧实测值。
+        idx = np.flatnonzero(ring & (r[:, 11] == 0))
+        stride = 1536 + 256
+        _, i, j = np.intersect1d(r[idx, 1] % stride, saved[:, 1] % stride, return_indices=True)
+        same = ((np.linalg.norm(r[idx[i], 4:6] - saved[j, 4:6], axis=1) < .05) &
+                np.isin(r[idx[i], 1] - saved[j, 1], [0, stride]))
+        r[idx, 14:17] = 0
+        r[idx[i[same]], 14:17] = saved[j[same], 14:17]
+        if window.hidden:
+            # 已有实测对象或原槽被复用时，不再补行。
+            saved = saved[~np.isin(saved[:, 1] % stride, r[:, 1] % stride)]
+            saved[:, 11] = 0
+            saved[:, 18:20] = window[:2]
+    affected = ring & (r[:, 11] == int(window.stop > 0))
+    r[affected, 17] = 20
+    r[affected, 18:20] = window[:2]
+    if window.hidden and len(previous):
+        return np.vstack((r, saved))
+    return r
 
 
 def observe(raw, previous, game, half, pause=None):
@@ -92,7 +144,7 @@ def observe(raw, previous, game, half, pause=None):
         valid = np.max(np.abs(v), axis=1) <= 32
         r[rows[valid], 14:16] = v[valid]
         r[rows[valid], 16] = 1
-        if pause and pause[0] == 0:
+        if pause and pause[0] == 0 and not isinstance(pause, DriftWindow):
             # 只继承同一弹连续可见的实测速度。横移从相邻位置算，不能拿它当解停速度。
             r[bullet & (r[:, 11] == 0), 14:17] = 0
             prior = previous[b]
@@ -101,6 +153,8 @@ def observe(raw, previous, game, half, pause=None):
             known = valid & (r[rows, 11] == 0) & (normal | remembered)
             r[rows[known], 14:16] = prior[known, 14:16]
             r[rows[known], 16] = 2
+    if isinstance(pause, DriftWindow):
+        return drift_rows(r, previous, half, pause)
     if pause:
         affected = bullet & (r[:, 11] == int(pause[0] > 0))
         r[affected, 17] += 16
@@ -208,26 +262,34 @@ def solve(lib, ptr, level, start, frames, dest):
     return pos[:-1], meta
 
 
-def field_rows(game, table, raw, offset, indices, spell=None):
-    previous, frames, geometry, beams = [], [], [], {}
+def observations(game, table, raw, offset, indices, spell=None, *, trace=None):
+    """按一关或一个连续片段顺序输出观测。整关计分时换卡只重置事件时钟。"""
+    previous, beams, first = [], {}, 0
     for t, ix in enumerate(indices):
         part = raw[offset[ix] + 4 : offset[ix + 1]].reshape(-1, 20)
         half = table[ix, 5:7]
         if np.any(half < 0) or np.any(half > 6):
             raise ValueError((int(table[ix, 0]), ix, half))
-        obs = observe(part, previous, game, half, pause_window(game, table[ix, 0], spell, t))
+        if trace is not None:
+            row = trace[t]
+            current = row["spell"] if row["flags"] & 1 else None
+            if current != spell:
+                first, spell = t, current
+        obs = observe(part, previous, game, half, pause_window(game, table[ix, 0], spell, t-first))
         obs[:, 0] = t
         if game == 10:
             for a in obs[obs[:, 3] == 11, 1]:
                 beams.setdefault(a, -len(beams) - 1)
             for row in np.flatnonzero(obs[:, 3] == 11):
                 obs[row, 1] = beams[obs[row, 1]]
-        active = obs[obs[:, 11] == 1]
         # 显形但未激活的普通弹也有可见位移，只影响未来安全区。
         previous = obs[obs[:, 3] == 2]
-        frames.append(obs)
-        geometry.append(active)
-    return frames, geometry
+        yield obs
+
+
+def field_rows(game, table, raw, offset, indices, spell=None):
+    frames = list(observations(game, table, raw, offset, indices, spell))
+    return frames, [obs[obs[:, 11] == 1] for obs in frames]
 
 
 def bench(game, folder, trace, libpath, out, stages=None):

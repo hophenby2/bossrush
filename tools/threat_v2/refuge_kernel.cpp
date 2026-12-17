@@ -39,6 +39,7 @@ inline bool beamTiming(const double *v){
 }
 // 普通矩形弹的 aux3 位 16 表示末两列是停判、恢复的相对帧数。
 // 停判中 aux2=2 表示 aux0/1 保留停判前最后一次观测的速度。
+// 带时钟且 aux2<0 时，-aux2 是已知同向漂移速率，aux0/1 是正常速度。
 inline bool bulletTiming(const double *v){
  return v[12]==0 && v[3]==2 && (v[17]==16 || v[17]==20) &&
         v[18]>=0 && v[19]>v[18] && (v[18]>0)==(v[11]==1);
@@ -51,11 +52,15 @@ struct Moving {
  double fullUntil=0,until=0;
  bool expired(int k)const{return until>0 && k>=until;}
  int pauseAt=0,resumeAt=0;
- Point resumeShift{};
+ Point drift{};
  bool paused(int k)const{return resumeAt && k>=pauseAt && k<resumeAt;}
  Point linearDelta(int k)const{
   Point d{vx*k,vy*k};
-  if(resumeAt && k>=resumeAt){d.x+=resumeShift.x;d.y+=resumeShift.y;}
+  if(resumeAt && k>=pauseAt){
+   // 停判当帧已经漂移，恢复当帧已经走第一步正常速度。
+   int steps=std::min(k+1,resumeAt)-std::max(1,pauseAt);
+   d.x+=(drift.x-vx)*steps;d.y+=(drift.y-vy)*steps;
+  }
   return d;
  }
 #ifdef REFUGE_ROOM
@@ -104,14 +109,15 @@ Moving observedMotion(const Row&r,const Row*previous,double dt){
  if(bulletTiming(v)){
   m.row.v[17]-=16;
   m.pauseAt=int(v[18]);m.resumeAt=int(v[19]);
-  // 停判前未知横移方向。停判后仅从连续观测取得漂移，恢复帧已走第一步正常速度。
-  Point drift{};
-  if(!m.pauseAt){
-   if(adjacent)drift={m.vx,m.vy};
+  if(v[16]<0){
+   m.vx=v[14];m.vy=v[15];
+   double speed=std::hypot(m.vx,m.vy);
+   if(speed>0)m.drift={-v[16]*m.vx/speed,-v[16]*m.vy/speed};
+  }else if(!m.pauseAt){
+   // 未预告的横移只从连续观测取得。
+   if(adjacent)m.drift={m.vx,m.vy};
    m.vx=v[16]==2?v[14]:0;m.vy=v[16]==2?v[15]:0;
   }
-  int steps=m.resumeAt-std::max(1,m.pauseAt);
-  m.resumeShift={(drift.x-m.vx)*steps,(drift.y-m.vy)*steps};
   m.row.v[18]=m.row.v[19]=0;
  }
 #ifdef REFUGE_ROOM
@@ -119,7 +125,7 @@ Moving observedMotion(const Row&r,const Row*previous,double dt){
   double dx=v[4]-v[18],dy=v[5]-v[19];
   if(std::hypot(dx,dy)<=32){m.vx=dx;m.vy=dy;}
  }
- m.steadyVelocity=adjacent || (v[12]==0 && v[3]<=2 && v[16]==1);
+ m.steadyVelocity=adjacent || (v[12]==0 && v[3]<=2 && v[16]==1) || (m.resumeAt && v[16]<0);
  // 中心加半长的光束：扣除伸长带来的中心位移，分别外推发射端与末端。
  // 只对持续同向伸长的实测光束生效，预警短段切全长时重新取样。
  if(adjacent && v[3]==11 && v[12]==1 && v[11] && previous->v[11]){
@@ -2651,7 +2657,7 @@ void refuge_finish(const char* prefix){
 #ifdef REFUGE_ROOM
  meta<<R"({"route_planner":"scored_safety_room_v21","projection":"observed_motion","warning_schema":3,"workload_schema":0,"frames":)"<<d.tick
 #ifdef REFUGE_METRICS
-     <<R"(,"vision_schema":1,"motor_margin":"one_frame","motor_schema":2,"action_schema":2,"reading_schema":1,"vision_margin_frames":1.5)"
+     <<R"(,"vision_schema":1,"motor_margin":"one_frame","motor_schema":2,"action_schema":3,"reading_schema":1,"vision_margin_frames":1.5)"
 #endif
      <<R"(,"player_top":)"<<playerMotion.top<<R"(,"aim_enabled":)"<<(d.localPlanner.aimEnabled?"true":"false")
      <<R"(,"low_band_top":)"<<LocalPlanner::lowBandTop<<R"(,"height_step":)"<<LocalPlanner::heightStep

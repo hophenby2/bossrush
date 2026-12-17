@@ -7,7 +7,8 @@ from pathlib import Path
 
 import numpy as np
 from score_refuge_difficulty import (FIELDS, SAFETY_FIELDS, MOTOR_RISK_FIELDS, MOTOR_SCHEMAS,
-                                     ACTION_FIELDS, PAIRED_FIELDS, SHIFTS, describe, motor_cost, switch_limits, stand_urgency,
+                                     ACTION_FIELDS, PAIRED_FIELDS, RATE_FIELDS, SHIFTS, describe, motor_cost,
+                                     switch_limits, timing_steps, stand_urgency,
                                      key_presses, press_cost, READING_FIELDS, reading_factors,
                                      reading_contributions)
 
@@ -23,8 +24,9 @@ RISK_COLUMNS = SAFETY_COLUMNS + MOTOR_RISK_FIELDS
 ACTION_COLUMNS = RISK_COLUMNS + ACTION_FIELDS
 READING_COLUMNS = ACTION_COLUMNS + READING_FIELDS
 PAIRED_COLUMNS = RISK_COLUMNS + PAIRED_FIELDS + READING_FIELDS
+RATE_COLUMNS = RISK_COLUMNS + RATE_FIELDS + READING_FIELDS
 SCHEMAS = {1:COLUMNS, 2:SAFETY_COLUMNS, 3:SAFETY_COLUMNS+MOTOR_SCHEMAS[1], 4:RISK_COLUMNS,
-           5:ACTION_COLUMNS, 6:READING_COLUMNS, 7:PAIRED_COLUMNS}
+           5:ACTION_COLUMNS, 6:READING_COLUMNS, 7:PAIRED_COLUMNS, 8:RATE_COLUMNS}
 
 
 def read_run(path, key, mode, seed, card=None):
@@ -81,8 +83,8 @@ def read_run(path, key, mode, seed, card=None):
         raise ValueError(f'切键测量版本 {motor} 与视野版本 {schema} 不兼容')
     actions = meta.get('action_schema',0)
     audit['action_schema']=actions
-    if actions in (1,2) and motor==2 and (actions==1 or meta.get('reading_schema')==1):
-        fields=PAIRED_FIELDS if actions==2 else ACTION_FIELDS
+    if actions in (1,2,3) and motor==2 and (actions==1 or meta.get('reading_schema')==1):
+        fields={1:ACTION_FIELDS,2:PAIRED_FIELDS,3:RATE_FIELDS}[actions]
         samples = np.fromfile(path/f'{key}.actions.f32','<f4').reshape(-1,len(fields))
         if len(samples)!=len(series):
             raise ValueError(f'{key} {mode} 方向键测量帧数不匹配')
@@ -91,7 +93,7 @@ def read_run(path, key, mode, seed, card=None):
     elif actions!=0:
         raise ValueError(f'方向键测量版本 {actions} 与切键版本 {motor} 不兼容')
     reading = meta.get('reading_schema',0)
-    if reading==1 and actions in (1,2):
+    if reading==1 and actions in (1,2,3):
         samples = np.fromfile(path/f'{key}.reading.f32','<f4').reshape(-1,len(READING_FIELDS))
         if len(samples)!=len(series):
             raise ValueError(f'{key} {mode} 分层视野测量帧数不匹配')
@@ -200,7 +202,7 @@ def measure(z, start, end, *, trend=False, mode=None):
     risk = z[start:end,len(SAFETY_COLUMNS):len(RISK_COLUMNS)] if z.shape[1]>len(SAFETY_COLUMNS) else None
     five = z.shape[1]>=len(RISK_COLUMNS)
     paired = z.shape[1]>=len(ACTION_COLUMNS)
-    action_end=len(RISK_COLUMNS)+len(PAIRED_FIELDS) if z.shape[1]==len(PAIRED_COLUMNS) else len(ACTION_COLUMNS)
+    action_end=z.shape[1]-len(READING_FIELDS) if z.shape[1]>=len(READING_COLUMNS) else len(ACTION_COLUMNS)
     reading = z[start:end,action_end:] if z.shape[1]>action_end else None
     if mode not in (None,'press','switch') or (mode=='press' and not paired):
         raise ValueError('整次按压需要独立的四方向键测量')
@@ -208,28 +210,32 @@ def measure(z, start, end, *, trend=False, mode=None):
     limits = switch_limits(z)[start:end] if five else None
     urgency = None
     key_cost = None
+    switch_steps = None
     if paired:
         actions=z[:,len(RISK_COLUMNS):action_end]
         events=key_presses(actions)
+        if actions.shape[1]==len(RATE_FIELDS):
+            # 用整关倍率，保留片段起始切键提前到片段外的容限。
+            switch_steps=timing_steps(actions[:,-1],start+np.flatnonzero(series[:,0]>0))
         key_cost=press_cost(len(z),events)[start:end]
         urgency=actions[start:end,1]
     elif five:
         # 旧采样没有同向路径。按关对齐前后两段的首次失守记录，禁止跨片段重新配对。
         urgency=stand_urgency(z[:,len(COLUMNS):len(SAFETY_COLUMNS)])[start:end]
     stats=describe(series,start,width=width,safety=safety,motor_risk=risk,limits=limits,
-                   urgency=urgency,key_cost=key_cost if by_key else None,reading=reading)
+                   urgency=urgency,key_cost=key_cost if by_key else None,reading=reading,switch_steps=switch_steps)
     if reading is not None:
         stats.update(zip(READING_FIELDS,reading.mean(axis=0,dtype='f8')))
         stats['rooms_score'],stats['local_score']=reading_contributions(
             reading,width,stats['pos'][1]-start)
         stats['prior_vision']=describe(series,start,width=width,safety=safety,motor_risk=risk,
-                                       urgency=urgency,limits=limits)['score'][1]
+                                       urgency=urgency,limits=limits,switch_steps=switch_steps)['score'][1]
     if safety is not None:
         # 同一弹场和视野，仅比较两套机控。旧归档保留原来的切键对照。
         stats['previous']=describe(series,start,width=width,safety=safety,
                                    previous_safety=risk is None,raw_motor=risk is not None,
                                    motor_risk=risk if five else None,previous_motor=five and not paired,
-                                   urgency=urgency,limits=limits,reading=reading,
+                                   urgency=urgency,limits=limits,reading=reading,switch_steps=switch_steps,
                                    key_cost=key_cost if paired and not by_key else None)['score']
         if paired:
             part=[e for e in events if start<=e.tick<end]
@@ -238,7 +244,7 @@ def measure(z, start, end, *, trend=False, mode=None):
                          heading_urgency=float(urgency.mean()))
         stats['switches']=int(np.count_nonzero(series[:,0]))
         if risk is not None:
-            stats['charged']=int(np.count_nonzero(motor_cost(series,risk,limits=limits)))
+            stats['charged']=int(np.count_nonzero(motor_cost(series,risk,limits=limits,switch_steps=switch_steps)))
             stats['cancelled']=stats['switches']-stats['charged']
         if five:
             timed = np.any(risk[:,:len(SHIFTS)]>0,axis=1)

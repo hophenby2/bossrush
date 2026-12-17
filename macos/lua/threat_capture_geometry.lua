@@ -619,7 +619,11 @@ function G.object(o,emit,issue,sourceTick,contactPrepared,volumeContext,firstSub
             stop,resume=0,clock.resume
             vx,vy,known=o._warningPauseVX or 0,o._warningPauseVY or 0,o._warningPauseVX and 2 or 0
         end
-        if stop then manualContact=manualContact+16 end
+        if stop then
+            manualContact=manualContact+16
+            -- 负 aux2 仅用于有时钟、有正常速度且已知同向漂移速度的弹。
+            if known~=0 and clock.drift and clock.drift>0 then known=-clock.drift end
+        end
     end
     emit(o,0,shape,x,y,a,b,rot,active,role,sourceTick or (mhj and (mhj.controller and mhj.controller.time or mhj.age)) or (s and s.c.time),
         vx,vy,known,manualContact,stop,resume)

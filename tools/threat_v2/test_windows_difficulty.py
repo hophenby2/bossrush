@@ -9,9 +9,10 @@ import numpy as np
 from run_windows_difficulty import covered, selected, rotation_independent, measurements_complete
 from score_refuge_difficulty import (motor, motor_cost, motor_score, safety_sight, timing_window,
                                      windows, ACTION_FIELDS, duration_factor, key_presses, press_cost,
-                                     PAIRED_FIELDS, READING_FIELDS, reading_layers, reading_factors)
+                                     PAIRED_FIELDS, RATE_FIELDS, timing_steps, READING_FIELDS, reading_layers, reading_factors)
 from score_windows_catalogue import (audit_run, can_reuse_contact, COLUMNS, SAFETY_COLUMNS,
-                                    RISK_COLUMNS, ACTION_COLUMNS, READING_COLUMNS, PAIRED_COLUMNS, SCHEMAS, measure, START)
+                                    RISK_COLUMNS, ACTION_COLUMNS, READING_COLUMNS, PAIRED_COLUMNS, RATE_COLUMNS,
+                                    SCHEMAS, measure, START)
 
 ARCHIVE = Path(__file__).with_name('difficulty-windows')/'windows.npz'
 MAC_ARCHIVE = Path(__file__).with_name('difficulty-macos')/'macos.npz'
@@ -125,6 +126,54 @@ class CatalogueTests(unittest.TestCase):
         right[20,-1]=0
         self.assertEqual(key_presses(a)[0].cost,0)
         joint[20,7]=1
+        with self.assertRaises(ValueError):
+            key_presses(a)
+
+    def test_slow_motion_scales_each_tolerated_input_before_threshold_selection(self):
+        # 两侧各容许一帧，W 分别为 2、4、8。低风险的第一档也可能重新成为最大值。
+        depth=np.zeros((1,10))
+        depth[0,2:4]=1
+        def timing(rate):
+            steps=timing_steps(np.full(20,rate),[10])
+            return timing_window(depth,np.array([[5,5]]),steps=steps)[0][0]
+        self.assertAlmostEqual(timing(1.),.8**4)
+        self.assertAlmostEqual(timing(.5),.6**4)
+        self.assertAlmostEqual(timing(.25),.2**4)
+        self.assertAlmostEqual(timing(0.),.8**4)
+        depth[0,:2]=.2
+        self.assertAlmostEqual(timing(1.),.8**4)
+        self.assertAlmostEqual(timing(.5),.2)
+        depth[0,:2]=1
+        self.assertEqual(timing(.25),1.)
+        # 一帧常速和三帧三分之一速恰好达到免收阈值。
+        rates=np.ones(20,dtype='f4')
+        rates[10:13]=1/3
+        depth[0]=[0,0,1,0,1,0,1,1,1,1]
+        self.assertEqual(timing_window(depth,np.array([[5,5]]),steps=timing_steps(rates,[10]))[0][0],0)
+
+    def test_slow_motion_at_both_edges_and_across_section_boundary(self):
+        z=np.zeros((150,len(RATE_COLUMNS)))
+        a=z[:,len(RISK_COLUMNS):len(RISK_COLUMNS)+len(RATE_FIELDS)]
+        a[:,-1]=1
+        a[20,2:5]=[1,5,5]
+        a[20,15]=1
+        a[30,2:5]=[-1,5,5]
+        a[[20,30],7:9]=1
+        a[20,len(ACTION_FIELDS)+2:len(ACTION_FIELDS)+4]=1
+        self.assertEqual(key_presses(a),key_presses(a[:,:-1]))
+        # 按下提前用第 19 帧，松开延后用第 30 帧。伸长一步得 2+4，缩短一步得 1+1。
+        a[19,-1]=.5
+        a[30,-1]=.25
+        e,=key_presses(a)
+        self.assertAlmostEqual(e.down,.7**4)
+        self.assertAlmostEqual(e.up,.5**4)
+        self.assertAlmostEqual(e.length_timing,.2**4)
+        z[20,0]=1
+        z[20,len(SAFETY_COLUMNS)+2:len(SAFETY_COLUMNS)+4]=1
+        z[20,len(RISK_COLUMNS)-1]=1
+        for mode in ('press','switch'):
+            self.assertAlmostEqual(measure(z,20,140,mode=mode)['score'][0],50*.7**4)
+        a[30,-1]=-1
         with self.assertRaises(ValueError):
             key_presses(a)
 
@@ -453,6 +502,10 @@ class CatalogueTests(unittest.TestCase):
             meta.write_text('{"frames":3,"vision_schema":1,"motor_schema":2,"action_schema":2,"reading_schema":1}')
             self.assertFalse(measurements_complete(p,1))
             np.zeros((3,len(PAIRED_FIELDS)),'f4').tofile(p/'1.actions.f32')
+            self.assertTrue(measurements_complete(p,1))
+            meta.write_text('{"frames":3,"vision_schema":1,"motor_schema":2,"action_schema":3,"reading_schema":1}')
+            self.assertFalse(measurements_complete(p,1))
+            np.zeros((3,len(RATE_FIELDS)),'f4').tofile(p/'1.actions.f32')
             self.assertTrue(measurements_complete(p,1))
 
     def test_rotation_recheck(self):

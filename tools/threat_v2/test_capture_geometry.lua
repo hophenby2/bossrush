@@ -24,6 +24,15 @@ do
     local paused=collect(b)[1]
     assert(not paused.active and paused.u3==16 and paused.px==0 and paused.py==1)
     assert(paused.u0==0 and paused.u1==-1.3 and paused.u2==2)
+    b._warningPauseClock.drift=.3
+    paused=collect(b)[1]
+    assert(not paused.active and paused.u2==-.3 and paused.u1==-1.3 and paused.py==1)
+    b._warningPauseClock.stop=1
+    b._warningPauseClock.resume=101
+    b.colli,b.ex_vx,b.ex_vy=true,0,-1.3
+    active=collect(b)[1]
+    assert(active.active and active.u2==-.3 and active.u1==-1.3 and active.px==1)
+    b.colli,b.ex_vx,b.ex_vy=false,.6,0
     b._warningPauseClock=nil
     local preview=collect(b)[1]
     assert(not preview.active and preview.u0==.6 and preview.u2==1 and preview.u3==0)

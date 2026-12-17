@@ -18,7 +18,8 @@ struct Difficulty {
     // 上、下、左、右各自保存边沿符号、左右容限上限、十次时机扰动、整次省略风险。
     static constexpr int edgeSize=4+timingCount, keyOffset=2;
     static constexpr int pairOffset=keyOffset+4*edgeSize;
-    using KeySample = std::array<float,pairOffset+4*timingCount>;
+    static constexpr int rateOffset=pairOffset+4*timingCount;
+    using KeySample = std::array<float,rateOffset+1>;
     std::vector<KeySample> keySamples;
     struct Exits {
         int t;
@@ -491,6 +492,8 @@ struct Difficulty {
         vision.emplace_back();
         readings.emplace_back();
         keySamples.emplace_back();
+        // 松键等待时同样保留宿主倍率，供提前和延后扰动按输入帧折算容限。
+        keySamples.back()[rateOffset]=float(commands[t].rate);
         sampleOmissions(t,frames.back().second,commands);
         sampleLengths(t-1-maxShift,frames,commands);
         out[13]=hit;

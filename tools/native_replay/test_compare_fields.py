@@ -7,9 +7,27 @@ from pathlib import Path
 import numpy as np
 from compare_fields import evaluate, field_index, observe, overlap, pause_window, sections
 from explain_contacts import onset_history
+from check_motion import observed_rates
+from score_original import contact_matters
 
 
 class FieldTests(unittest.TestCase):
+    def test_contact_during_protection(self):
+        self.assertTrue(contact_matters(8,0))
+        self.assertFalse(contact_matters(8,3))
+        self.assertTrue(contact_matters(7,4))
+        self.assertFalse(contact_matters(7,3))
+        self.assertTrue(contact_matters(10,1))
+
+    def test_idle_and_clipped_motion_keep_last_observed_rate(self):
+        class Motion:
+            @staticmethod
+            def refuge_motion_sample(level, rate, x, y, key, out):
+                out[0],out[1]=min(4,x+4*rate*key),y
+        rows=[dict(stage=stage,counter=i,x=x,y=0,input=key) for i,(stage,x,key) in enumerate([
+            (1,1,0),(1,3,1),(1,3,0),(1,4,1),(1,4,0),(2,0,0),(2,0,0),(2,1,1),(2,4,1)])]
+        self.assertEqual(list(observed_rates(rows,29,Motion)),[.5,.5,.5,.5,None,1,.25,1])
+
     def test_familiar_warning_has_an_origin_and_a_finite_front(self):
         rows = np.zeros((1, 20))
         rows[0, [1, 2, 3, 4, 5, 6, 7, 8]] = [-3, 15, 3, -128, -224, 1200, 4, 90]
@@ -18,6 +36,40 @@ class FieldTests(unittest.TestCase):
         np.testing.assert_allclose(r[[3, 4, 5, 6, 7]], [11, -128, -224, 15.825, 4.825])
         np.testing.assert_equal(r[[11, 12, 14, 15, 16, 17, 19]], [0, 3, 15, 15, 60, 13, 100])
         self.assertEqual(rows[0, 6], 1200)
+
+    def test_invisible_ring_drifts_and_reappears_before_collision(self):
+        raw=np.zeros((2,20))
+        raw[:,1]=[21,22]
+        raw[:,3]=2
+        raw[:,6:8]=[[2,2],[3,3]]
+        raw[:,11]=1
+        def sample(t, rows, previous):
+            return observe(rows,previous,8,[.825,.825],pause_window(8,5,115,t))
+        seen=sample(138,raw,[])
+        raw[0,4]=1.4
+        seen=sample(139,raw,seen)
+        np.testing.assert_allclose(seen[0,14:],[1.4,0,-.3,20,1,101])
+        for t in range(140,220):
+            seen=sample(t,raw[1:],seen)
+            self.assertEqual(len(seen),2)
+            self.assertEqual((seen[0,11],seen[0,17]),(1,4))
+            self.assertEqual((seen[1,11],seen[1,19]),(0,240-t))
+            self.assertAlmostEqual(seen[1,4],1.4+.3*(t-139))
+        raw[0,1]+=1792
+        raw[0,11]=0
+        raw[0,4]=100
+        self.assertEqual(sample(220,raw,seen)[0,16],0)  # 同槽但位置对不上
+        for t in range(220,240):
+            raw[0,4]=1.4+.3*(t-139)
+            seen=sample(t,raw,seen)
+            np.testing.assert_allclose(seen[0,14:],[1.4,0,-.3,20,0,240-t])
+            self.assertFalse(seen[0,11])
+        raw[0,11]=1
+        raw[0,4]+=1.4
+        restored=sample(240,raw,seen)
+        np.testing.assert_allclose(restored[0,14:],[1.4,0,-.3,20,110,210])
+        self.assertEqual(restored[0,11],1)
+        self.assertEqual(pause_window(8,5,115,350)[:2],(0,100))
 
     def test_pause_clock_and_observed_velocity(self):
         self.assertIsNone(pause_window(8, 5, None, 340))

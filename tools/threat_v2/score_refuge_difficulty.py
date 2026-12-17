@@ -36,6 +36,7 @@ ACTION_FIELDS = ['stand_urgency','heading_urgency']+[
 PAIRED_FIELDS = ACTION_FIELDS + [
     f'{key}_{kind}{k}' for key in KEY_NAMES for k in range(1,MAX_SHIFT+1)
     for kind in ('extend','shorten')]
+RATE_FIELDS = PAIRED_FIELDS + ['move_rate']
 # 对应 FieldReading::Sample，前 3 列为负担或速度，其他列均为比例。
 READING_FIELDS = ('threat_load distinct_load velocity_spread direction_spread '
                   'layer_motion layer_area_delta layer_deformation danger_inside safe_inside '
@@ -412,7 +413,28 @@ def switch_limits(series):
     return limits
 
 
-def timing_window(offset_risk, limits, *, diagonal=False):
+def timing_steps(rates, times, stops=None):
+    """每一步新增的可用时间。提前第 k 步改变 t-k 的输入，延后改变 t+k-1。"""
+    if rates is None:
+        return None
+    def edge(t):
+        k = np.arange(MAX_SHIFT)
+        index = np.asarray(t)[:,None,None] + np.stack((-k-1,k),axis=1)
+        # 超出首尾的偏移由实测 limits 排除。冻结没有可换算的运动步长，保留原始帧数。
+        rate = np.take(rates,index,mode='clip').astype('f8')
+        dt = np.divide(1.,rate,out=np.ones_like(rate),where=(rate>0)&(rate<1))
+        # 倍率以 float32 归档。消除倒数落在整数附近的存储误差，避免 1/3 速
+        # 三帧加常速一帧得 9.9999997，产生本应归零的计费记录。
+        nearest = np.rint(dt)
+        return np.where(np.abs(dt-nearest)<=np.finfo('f4').eps*dt,nearest,dt)
+    steps = edge(times)
+    if stops is not None:
+        # 对称伸长是提前按下、延后松开。缩短相反，两端可处在不同倍率。
+        steps += edge(stops)[:,:,::-1]
+    return steps
+
+
+def timing_window(offset_risk, limits, *, diagonal=False, steps=None):
     """返回时机系数、起决定作用的风险阈值和该阈值下两侧的连续容限。"""
     # 外侧即使再次安全，也不能跨过中间的危险帧。被相邻切键截断的重复试验不扩窗。
     depth = np.asarray(offset_risk,dtype='f8').reshape(-1,MAX_SHIFT,2)
@@ -420,11 +442,19 @@ def timing_window(offset_risk, limits, *, diagonal=False):
     valid = np.arange(MAX_SHIFT)[None,:,None] < limits[:,None,:]
     contiguous[~valid] = np.inf
     # 从低到高扫描风险。比阈值低的帧数即两侧可用帧数之和，等值取第一次出现。
-    ordered = np.sort(contiguous.reshape(-1,len(SHIFTS)),axis=1)
+    values = contiguous.reshape(-1,len(SHIFTS))
+    if steps is None:
+        ordered = np.sort(values,axis=1)
+        elapsed = (2. if diagonal else 1.)*np.arange(len(SHIFTS))
+    else:
+        # 每个风险阈值分别累计更低风险的容限，再选择费用最大值。相同风险取首项。
+        order = np.argsort(values,axis=1,kind='stable')
+        ordered = np.take_along_axis(values,order,axis=1)
+        delta = np.take_along_axis(steps.reshape(values.shape),order,axis=1)
+        elapsed = np.zeros_like(ordered)
+        elapsed[:,1:] = delta[:,:-1].cumsum(axis=1)
     ordered[~np.isfinite(ordered)] = 0.
-    # 对角线一步同时移动两个边沿，按总共改变的按键帧数换算，避免重复惩罚。
-    step = 2. if diagonal else 1.
-    weight = np.maximum(0.,1.-step*np.arange(len(SHIFTS))/len(SHIFTS))**4
+    weight = np.maximum(0.,1.-elapsed/len(SHIFTS))**4
     costs = ordered * weight
     best = (np.arange(len(costs)),costs.argmax(axis=1))
     threshold = ordered[best]
@@ -433,7 +463,7 @@ def timing_window(offset_risk, limits, *, diagonal=False):
     return costs[best],threshold,width
 
 
-def motor_cost(series, motor_risk, *, limits=None, previous=False):
+def motor_cost(series, motor_risk, *, limits=None, previous=False, switch_steps=None):
     """必要性与时机分别折减，任一为零即免收整笔费用。六列输入仅用于旧版对照。"""
     risk = np.asarray(motor_risk, dtype='f8')
     if (risk.shape not in {(len(series),len(fields)) for fields in MOTOR_SCHEMAS.values()} or
@@ -457,7 +487,7 @@ def motor_cost(series, motor_risk, *, limits=None, previous=False):
             limits = switch_limits(series)
         active = switch > 0
         timing = np.zeros(len(series))
-        timing[active],_,_ = timing_window(risk[active,:len(SHIFTS)],limits[active])
+        timing[active],_,_ = timing_window(risk[active,:len(SHIFTS)],limits[active],steps=switch_steps)
         # 一次切换只计一种动作。高速转低速短按可能同时触发两个原始标记。
         action = np.where((short>0) | (brake>0),1.,ORDINARY_FACTOR)
         return BASE_SWITCH_COST * action * necessity * timing
@@ -492,8 +522,14 @@ def duration_factor(frames):
 def key_presses(actions):
     """按整关配对，分段、正交键和速度档变化不截断本键的按压。"""
     n=len(actions)
-    if actions.shape not in ((n,len(ACTION_FIELDS)),(n,len(PAIRED_FIELDS))) or not np.isfinite(actions).all():
+    if actions.shape not in ((n,len(ACTION_FIELDS)),(n,len(PAIRED_FIELDS)),(n,len(RATE_FIELDS))) or not np.isfinite(actions).all():
         raise ValueError('方向键测量列不完整')
+    rates=None
+    if actions.shape[1]==len(RATE_FIELDS):
+        rates=actions[:,-1]
+        actions=actions[:,:-1]
+        if np.any(rates<0):
+            raise ValueError('自机移动倍率不能为负')
     stand,heading=actions[:,:2].T
     if np.any((stand>1)|(heading<0)|(heading>stand)):
         raise ValueError('同向续行紧迫度超出范围')
@@ -516,7 +552,7 @@ def key_presses(actions):
         if (np.any((limits<0)|(limits>MAX_SHIFT)|(limits!=np.floor(limits))) or
                 np.any((edges[:,3:]<0)|(edges[:,3:]>1)) or np.any(edges[1::2,-1])):
             raise ValueError('方向键容限或风险超出范围')
-        timing,_,_=timing_window(edges[:,3:-1].astype('f8'),limits.astype(int))
+        timing,_,_=timing_window(edges[:,3:-1],limits.astype(int),steps=timing_steps(rates,times))
         starts=times[::2]
         stops=np.r_[times[1::2],n-1][:len(starts)]
         if np.any(stops<=starts):
@@ -535,7 +571,7 @@ def key_presses(actions):
             valid=np.arange(MAX_SHIFT)[None,:,None]<spans[:,None,:]
             if np.any(probes.reshape(-1,MAX_SHIFT,2)[~valid]):
                 raise ValueError('时长扰动超出实测边界')
-            duration=timing_window(probes,spans,diagonal=True)[0]
+            duration=timing_window(probes,spans,diagonal=True,steps=timing_steps(rates,starts,stops))[0]
             # 双端须能实际伸长和缩短。两帧短按同时缩短即完全省略，已由必要性测过。
             duration[(spans[:,0]==0)|(stops-starts<3)]=0.
         costs=BASE_SWITCH_COST*factors*need*np.maximum(np.maximum(down,up),duration)
@@ -564,7 +600,7 @@ def summarize_windows(curve):
 
 def windows(series, width=120, motor_weight=.5, revision=.6, safety=None, *, previous_safety=False,
             motor_risk=None, raw_motor=False, limits=None, previous_motor=False,
-            urgency=None, key_cost=None, reading=None):
+            urgency=None, key_cost=None, reading=None, switch_steps=None):
     """新版的窗口机控保留原始费用，视野和综合曲线以分数表示。"""
     if series.shape[1] in (len(FIELDS)+len(MOTOR_RISK_V1),len(FIELDS)+len(MOTOR_RISK_FIELDS)):
         motor_risk = series[:, len(FIELDS):]
@@ -587,7 +623,7 @@ def windows(series, width=120, motor_weight=.5, revision=.6, safety=None, *, pre
             raise ValueError('方向键费用与帧未对齐或超出范围')
         control=key_cost
     elif motor_risk is not None:
-        control = motor_cost(series,motor_risk,limits=limits,previous=previous_motor)
+        control = motor_cost(series,motor_risk,limits=limits,previous=previous_motor,switch_steps=switch_steps)
         raw_motor = True
     else:
         # 旧采样仅有命中次数，无法恢复剩余余量。保留归档的计分口径供对照。
