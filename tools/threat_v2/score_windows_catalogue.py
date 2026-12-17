@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 from score_refuge_difficulty import (FIELDS, SAFETY_FIELDS, MOTOR_RISK_FIELDS, MOTOR_SCHEMAS,
                                      ACTION_FIELDS, PAIRED_FIELDS, RATE_FIELDS, SHIFTS, describe, motor_cost,
-                                     switch_limits, timing_steps, stand_urgency,
+                                     switch_limits, timing_steps, stand_urgency, MOTOR_SCORE_FACTOR, VISION_SCORE_FACTOR,
                                      key_presses, press_cost, READING_FIELDS, reading_factors,
                                      reading_contributions)
 
@@ -354,7 +354,8 @@ def export(folder, *, macos=False):
     elif safety:
         platform += '　/　安全区与切键风险评分'
     page = page.replace('__PLATFORM__', escape(platform))
-    blob=json.dumps(dict(rows=rows,**info),ensure_ascii=False,separators=(',',':'),allow_nan=False)
+    blob=json.dumps(dict(info, rows=rows, motorFactor=MOTOR_SCORE_FACTOR, visionFactor=VISION_SCORE_FACTOR),
+                    ensure_ascii=False,separators=(',',':'),allow_nan=False)
     with (folder/'index.html').open('w',encoding='utf8',newline='\n') as page_out:
         page_out.write(page.replace('__RESULTS__',blob.replace('</','<\\/')))
     print(f"完成 {len(rows)}/{info['expected']} 张")

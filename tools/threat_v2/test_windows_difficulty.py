@@ -120,7 +120,7 @@ class CatalogueTests(unittest.TestCase):
         self.assertAlmostEqual(e.cost,.6**4)
         z[:,len(RISK_COLUMNS)+len(PAIRED_FIELDS)+19]=.5
         score=measure(z,0,len(z))['score']
-        self.assertAlmostEqual(score[0],50*.6**4)
+        self.assertAlmostEqual(score[0],100*.6**4)
         self.assertGreater(score[1],0)
         self.assertAlmostEqual(score[2],np.sqrt(score[0]*score[1]))
         right[20,-1]=0
@@ -172,7 +172,7 @@ class CatalogueTests(unittest.TestCase):
         z[20,len(SAFETY_COLUMNS)+2:len(SAFETY_COLUMNS)+4]=1
         z[20,len(RISK_COLUMNS)-1]=1
         for mode in ('press','switch'):
-            self.assertAlmostEqual(measure(z,20,140,mode=mode)['score'][0],50*.7**4)
+            self.assertAlmostEqual(measure(z,20,140,mode=mode)['score'][0],100*.7**4)
         a[30,-1]=-1
         with self.assertRaises(ValueError):
             key_presses(a)
@@ -296,12 +296,12 @@ class CatalogueTests(unittest.TestCase):
         self.assertEqual(windows(z,motor_risk=risk)[0,0], 0)
 
     def test_motor_score_is_linear_and_uncapped(self):
-        np.testing.assert_allclose(motor_score(np.array([0,.25,1,2,2.4])),[0,12.5,50,100,120])
+        np.testing.assert_allclose(motor_score(np.array([0,.25,1,2,2.4])),[0,25,100,200,240])
         z = np.zeros((120,len(RISK_COLUMNS)))
         z[30,0:2] = 1
         z[30,25:] = 1
         r = measure(z,0,len(z),trend=True)
-        self.assertEqual(r['score'][0],200.)
+        self.assertEqual(r['score'][0],400.)
         self.assertEqual((r['avg'][0],r['peak'][0],r['trend'][0][1]),(4.,4.,4.))
         raw = windows(z[:,:14],safety=z[:,17:25],motor_risk=z[:,25:])
         np.testing.assert_allclose(r['score'][1:],raw[1:,0],atol=.0005)
@@ -312,10 +312,10 @@ class CatalogueTests(unittest.TestCase):
         z[5:245:10,-1] = 1
         z[5:245:10,34] = 1
         a = measure(z,5,245)
-        self.assertAlmostEqual(a['score'][0],50*12*4*.1**4,places=3)
+        self.assertAlmostEqual(a['score'][0],100*12*4*.1**4,places=3)
         self.assertEqual(a['precision'],10.)
         self.assertEqual(a['need'],6.)
-        self.assertAlmostEqual(a['previous'][0],50*12*4*.0016,places=3)
+        self.assertAlmostEqual(a['previous'][0],100*12*4*.0016,places=3)
         self.assertEqual((a['charged'],a['cancelled'],a['sensitive']),(24,0,24))
         z[5:245:20,-1] = 0
         b = measure(z,5,245)
@@ -581,6 +581,18 @@ class CatalogueTests(unittest.TestCase):
             by_frame = {t: values for t, *values in samples}
             for i, pos in enumerate(stats['pos']):
                 self.assertAlmostEqual(by_frame[pos][i], stats['peak'][i], delta=.006)
+
+    def test_replay_scores_match_current_scale(self):
+        page=(MAC_ARCHIVE.parent/'replay-effort.html').read_text(encoding='utf8')
+        records=json.loads(page.split('<script id="records" type="application/json">',1)[1].split('</script>',1)[0])
+        self.assertEqual(records['motorFactor'],motor_score(1))
+        self.assertEqual(records['visionFactor'],50)
+        for row in records['runs']+records['levels']+records['parts']:
+            for model in ('press','switch'):
+                stats=row[model]
+                motor,vision,total=stats['score']
+                self.assertAlmostEqual(motor,motor_score(.6*stats['avg'][0]+.4*stats['peak'][0]))
+                self.assertAlmostEqual(total,np.sqrt(motor*vision))
 
     @unittest.skipUnless(ARCHIVE.is_file(),'没有 Windows 全库归档')
     def test_published_pairs(self):

@@ -27,7 +27,7 @@ MOTOR_RISK_V1 = MOTOR_RISK_FIELDS[:4]+['keep','stop']
 MOTOR_SCHEMAS = {1:MOTOR_RISK_V1, 2:MOTOR_RISK_FIELDS}
 BASE_SWITCH_COST = 4.
 ORDINARY_FACTOR = .25
-MOTOR_SCORE_FACTOR = 50.
+MOTOR_SCORE_FACTOR = 100.
 VISION_SCORE_FACTOR = 50.
 KEY_NAMES = ('up','down','left','right')
 EDGE_FIELDS = ['edge','pre','post']+MOTOR_RISK_FIELDS[:len(SHIFTS)]+['omit']
@@ -748,7 +748,8 @@ def export(folder):
                                  len(r['onset']),r['frames'],' '.join(map(str, r['onset']))] +
                                 [round(v, 5) for v in metrics])
     template = (HERE/'difficulty.template.html').read_text(encoding='utf8')
-    data = json.dumps(dict(rows=rows, seeds=list(SEEDS)), separators=(',', ':'), ensure_ascii=False, allow_nan=False)
+    data = json.dumps(dict(rows=rows, seeds=list(SEEDS), motorFactor=MOTOR_SCORE_FACTOR,
+                           visionFactor=VISION_SCORE_FACTOR), separators=(',', ':'), ensure_ascii=False, allow_nan=False)
     (folder/'index.html').write_text(template.replace('__DATA__', data), encoding='utf8', newline='\n')
 
 
