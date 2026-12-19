@@ -1,5 +1,6 @@
 -- 关卡练习与符卡练习共用来源范围；显示序号与实际关卡level分开。
 local solo=dofile('mod/GAME/solo/catalog.lua')
+local cave=dofile('mod/GAME/cave/catalog.lua')
 local P={stages={
     {code='TH31',level=29,title='永夜抄原作'},
     {code='TH32',level=30,title='红魔乡原作'},
@@ -15,7 +16,7 @@ local P={stages={
     {code='TH43',level=41,title='栖霞园原作'},
     {code='stagetest',level=100,title='原创符卡试验场',stageName='stagetest@MathTest'},
     {code='solo',level=solo.level,title=solo.title,stageName=solo.stageName},
-    {code='futari15',level=102,title='虫姬双人 1.5',stageName='futari15@Futari15'},
+    cave.levels[102],cave.levels[103],cave.levels[104],
 }}
 -- 练习目录包含原创试验关；原作路线与随机卡池仍由各自目录控制。
 function P.allowed(level)
@@ -32,7 +33,7 @@ function P.canStart(name,spell)
 end
 function P.cards(level)
     local rows={}
-    if level==100 or level==solo.level or level==102 then
+    if level==100 or level==solo.level or cave.levels[level] then
         for index,unit in ipairs(_sc_pr_table[level] or {}) do rows[#rows+1]={index=index,unit=unit} end
     elseif OriginalStageFlow then rows=OriginalStageFlow.units(level)
     else for index,unit in ipairs(_sc_pr_table[level] or {}) do rows[#rows+1]={index=index,unit=unit} end end
@@ -48,8 +49,13 @@ function P.cards(level)
     return out
 end
 function P.chapters(level)
-    if level==102 then
-        return {{key='futari15:5',futari15=true,title='第五面关底 · Arcade / Ultra',level=level}}
+    if cave.levels[level] then
+        local rows={}
+        for _,f in ipairs(cave.levels[level].rows) do
+            local old=level==102 and f.id==216
+            rows[#rows+1]={key=old and 'futari15:5' or f.key,cave=f.key,title=f.title,level=level}
+        end
+        return rows
     end
     if level==solo.level then
         local rows={}

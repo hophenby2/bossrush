@@ -304,6 +304,19 @@ function stg.PracticeStart(stagename, sc_pr, machine, loadout)
     end end
     -- 录像在 stage.Set 前保存本次练习选择，单卡直接从注册项取得所属 Boss。
     lstg.var.__futari15_version=level==102 and 1 or nil
+    if CavePractice and CavePractice.levels[level] then
+        if sc_pr then
+            local unit=_sc_pr_table[level][lstg.var.sc_group[2]]
+            lstg.var.cave_key=unit.sc_group[1].card.cave_key or 'v15_216'
+        elseif level==102 and not lstg.var.cave_key then
+            lstg.var.cave_key='v15_216'
+        end
+        local chosen=assert(CavePractice.byKey[lstg.var.cave_key],'缺少虫姬练习选择')
+        assert(chosen.level==level,'虫姬练习版本错误')
+        lstg.var.__cave_version=CavePractice.version
+    else
+        lstg.var.cave_key,lstg.var.__cave_version=nil,nil
+    end
     if level==101 then
         if sc_pr then
             local unit=_sc_pr_table[level][lstg.var.sc_group[2]]

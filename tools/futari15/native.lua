@@ -51,7 +51,7 @@ function T.install()
             end
             object.RawDel(preview)
             local p=dofile('mod/original_practice.lua')
-            assert(#p.cards(102)==3 and #p.chapters(102)==1)
+            assert(#p.cards(102)==13 and #p.chapters(102)==11)
             started=true
             if single then
                 lstg.var.sc_group={102,single}

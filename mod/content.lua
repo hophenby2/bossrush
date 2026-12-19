@@ -10,6 +10,17 @@ function C.supportsRecord(record)
     if v.current_system and v.current_system~='' then return false end
     local native=v.__native_player_version~=nil
     local group=v.sc_group
+    if v.cave_key then
+        local catalog=dofile('mod/GAME/cave/catalog.lua')
+        local f=catalog.byKey[v.cave_key]
+        if not f or v.__cave_version~=catalog.version or native or v.sequence_player or v.__sequence_system_version then return false end
+        if record.stageName==catalog.levels[f.level].stageName then return true end
+        if record.stageName~='Spell Practice@Spell Practice' or type(group)~='table' or group[1]~=f.level then return false end
+        local unit=_sc_pr_table[f.level] and _sc_pr_table[f.level][group[2]]
+        if not unit then return false end
+        local card=unit.sc_group[1].card
+        return card.cave_key==f.key or (f.key=='v15_216' and card.futari_bar==group[2])
+    end
     local futariSpell=record.stageName=='Spell Practice@Spell Practice' and type(group)=='table' and group[1]==102
     if record.stageName=='futari15@Futari15' or futariSpell then
         if native or v.sequence_player or v.__sequence_system_version or v.__futari15_version~=1 then return false end

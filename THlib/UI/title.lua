@@ -157,9 +157,9 @@ function stage_menu:init()
                     scoredata.practice_chapters[tostring(entry.id)]=selected.key
                     if selected.solo then
                         selectNativePractice(selector,entry.id,function(id) SoloBoss.start(selected.solo,id) end)
-                    elseif selected.futari15 then
+                    elseif selected.cave then
                         selectNativePractice(selector,entry.id,function(id)
-                            stage.group.PracticeStart('futari15@Futari15',false,id)
+                            CavePractice.start(selected.cave,id)
                         end)
                     elseif selected.math_cards then
                         selectNativePractice(selector,entry.id,function(id) StageTest.start(selected.math_cards,id) end)
@@ -172,7 +172,7 @@ function stage_menu:init()
             end
             rows[#rows+1]={'返回',back,'Back',key='back'}
             selector=New(main_menu,entry.title..' · 选择关卡',rows,back)
-            selector.fit_row_text=SoloBoss and entry.id==SoloBoss.level
+            selector.fit_row_text=SoloBoss and entry.id==SoloBoss.level or CavePractice and CavePractice.levels[entry.id]~=nil
             local saved=scoredata.practice_chapters and scoredata.practice_chapters[tostring(entry.id)]
             for i,row in ipairs(rows) do if row.key==saved then selector.pos,selector._pos,selector.pos_pre=i,i,i end end
             menu.FadeOut(menu_stage_practice);menu.FadeIn(selector)

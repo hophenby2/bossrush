@@ -1,6 +1,8 @@
 -- Xbox 360 版 Arcade / Ver 1.5 / Ultra 五面关底。整战与单管共用相同的控制器。
 local Model=dofile('mod/GAME/futari15/model.lua')
 local Art=dofile('mod/GAME/futari15/art.lua')(Model)
+local slow=dofile('mod/GAME/cave/slow.lua')
+local weights
 local U,scale=Model.math.unit,Art.scale
 local function remove(o)
     if o and IsValid(o) then object.RawDel(o) end
@@ -90,13 +92,15 @@ end
 local function prepare(scene)
     Art.load()
     local w=lstg.world
-    local l,r=w.pl,w.pr
+    local l,r,previous=w.pl,w.pr,lstg.var.timeslow
+    if not weights then weights=dofile('mod/GAME/cave/v15/data.lua').weights[10] end
     w.pl,w.pr=-120*scale,120*scale
     lstg.var.power=400
     return function()
         clear(scene.futari)
         scene.futari=nil
         w.pl,w.pr=l,r
+        lstg.var.timeslow=previous
     end
 end
 
@@ -130,9 +134,14 @@ local function makeCard(bar,name)
         local valid=player and IsValid(player)
         local x,y=Art.input(valid and player.x or 0,valid and player.y or 0)
         Model.step(s,x,y,not valid or player.death>0)
+        if lstg.var.__cave_version then
+            local n=#s.live
+            lstg.var.timeslow=slow.futari(weights,n,n+#Model.tables.layouts[s.arms and 2 or s.bar],0)
+        end
         position(self,s)
     end
     function card:del()
+        if lstg.var.__cave_version then lstg.var.timeslow=1 end
         solid(self,false)
         clear(self.futari)
         self.futari_previous,self.futari=self.futari,nil
@@ -172,9 +181,11 @@ scene.level,scene.displayname=102,'虫姬双人 1.5'
 stage_selects[102]={id=102,title=scene.displayname,pulse=0,stage=scene,preview=Art.preview,unlock_way=function() return true end}
 function scene:init()
     self:Option(nil,nil)
-    self.practice_cleanup=prepare(self)
+    local f=CavePractice and CavePractice.byKey[lstg.var.cave_key]
+    local selected=f and f.actor or Actor
+    self.practice_cleanup=selected.prepare_practice(self)
     self:Task(function()
-        local b=New(Actor,Actor.cards)
+        local b=New(selected,selected.cards)
         while IsValid(b) do task.Wait(1) end
     end)
     self:Next()
