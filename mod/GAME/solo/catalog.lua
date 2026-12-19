@@ -92,29 +92,31 @@ longFight('fable',921000,'书铃','童话','TH06_0',{
     {'rhyme','童谣'}, {'toys','发条「玩具兵行进曲」'},
     {'midnight','午夜「星星落在书页上」'}, {'epilogue','「故事从最后一页开始」'},
 })
+longFight('neon',921100,'弧光','霓虹','TH09_5_1',{
+    {'soundcheck','试音'}, {'spectrum','声光「不眠城的十六拍」'},
+    {'junction','交叉口'}, {'voxel','回路「悬空的立方城」'},
+    {'glitch','失真'}, {'metro','电轨「环城末班车」'},
+    {'spotlight','追光'}, {'arcade','街机「再投一枚硬币」'},
+    {'pulse','超频「零点的心电图」'}, {'blackout','「直到最后一盏灯熄灭」'},
+})
+longFight('egypt',921200,'塞芮','埃及','TH10_2',{
+    {'dunes','沙丘'}, {'scarab','日轮「推行太阳的圣甲虫」'},
+    {'oars','双桨'}, {'scales','冥秤「羽毛与心的重量」'},
+    {'ankh','生命之钥'}, {'pyramid','陵墓「九层黄金塔」'},
+    {'cobra','眼镜蛇'}, {'belt','星图「猎户腰间的三颗星」'},
+    {'crowns','王权「双冠与守门之蛇」'}, {'barque','「太阳船穿过冥河之夜」'},
+})
+longFight('candy',921300,'蜜露','糖果','TH06_0',{
+    {'sprinkles','糖针'}, {'lollipop','彩糖「草莓旋风棒棒糖」'},
+    {'soda','苏打汽水'}, {'jelly','软糖「蹦跳的果冻」'},
+    {'wafer','夹心薄饼'}, {'taffy','拉糖「千丝万缕」'},
+    {'wrapper','蝴蝶糖纸'}, {'icing','奶油「裱花师的齿轮」'},
+    {'match','拼盘「七色糖果消消乐」'}, {'jar','「装不下的糖果罐」'},
+})
 C.byKey={}
 for _,fight in ipairs(C.fights) do
     C.byKey[fight.key]=fight
     for _,phase in ipairs(fight.phases) do phase.key=fight.key end
 end
 
--- 初版七战录像按原血量重放。只复制当前出战卡，避免旧录像改写练习表。
-local oldShort={420,1020,560,1260,2320}
-local oldLong={420,950,540,1260,710,1600,910,1950,2780,1000000}
-function C.supportsVersion(key,version)
-    local f=C.byKey[key]
-    return f~=nil and (version==C.version or version==1 and f.phases[1].id<920800)
-end
-function C.cardsForVersion(cards,version)
-    if version~=1 then return cards end
-    local out={}
-    for i,card in ipairs(cards) do
-        local c={}
-        for k,v in pairs(card) do c[k]=v end
-        local original=card.card_id<920400 and oldShort or oldLong
-        c.hp=assert(original[card.card_id%100])
-        out[i]=c
-    end
-    return out
-end
 return C

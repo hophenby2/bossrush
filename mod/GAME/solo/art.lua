@@ -150,7 +150,7 @@ local function bird(x,y,t)
     disk(x,y,4,0xfc634d)
 end
 local actors={tide=lantern,orbit=orrery,ink=bird}
--- 关卡选择页轮播三个阵容，沿用菜单的淡入淡出。
+-- 关卡选择页轮播四个阵容，沿用菜单的淡入淡出。
 function A.preview(x,y,t,alpha,w,h)
     opacity=alpha
     tint('white',0x0a0e24,246)
@@ -170,13 +170,17 @@ function A.preview(x,y,t,alpha,w,h)
         local a=i*15+t*.13
         disk(x+95*cos(a),y+95*sin(a),i%4==0 and 2 or 1.2,0xffdfaf,194)
     end
-    local q=t%720
+    local q=t%960
     opacity=alpha*math.min(1,(240-q%240)/18,q%240/18)
     if q<240 then
+        actors.neon(x,y+54,t)
+        actors.egypt(x-50,y-36,t)
+        actors.candy(x+49,y-37,t)
+    elseif q<480 then
         actors.cloud(x,y+57,t)
         actors.fantasy(x-51,y-33,t)
         actors.fable(x+48,y-38,t)
-    elseif q<480 then
+    elseif q<720 then
         actors.spring(x-49,y+41,t)
         actors.summer(x+46,y+40,t)
         actors.autumn(x-47,y-45,t)
@@ -287,10 +291,11 @@ local primitives={
 }
 dofile('mod/GAME/solo/seasons/art.lua')(primitives,actors,scenes,base)
 dofile('mod/GAME/solo/dreams/art.lua')(primitives,actors,scenes,base)
-function A.background(key,t,last)
+dofile('mod/GAME/solo/wonders/art.lua')(primitives,actors,scenes,base)
+function A.background(key,t,last,state)
     tint('white',base[key])
     RenderRect('white',-192,192,-224,224)
-    scenes[key](t,last)
+    scenes[key](t,last,state)
     restore()
 end
 return A

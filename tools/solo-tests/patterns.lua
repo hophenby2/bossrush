@@ -29,7 +29,7 @@ local function run(p)
     assert(#s.live==0 and peak>0,p.name)
     return peak
 end
-assert(#C.fights==10)
+assert(#C.fights==13)
 local reference=dofile('mod/GAME/th37/catalogue.lua').chapters[6].bosses[2].cards
 assert(#reference==10)
 for i,f in ipairs(C.fights) do
@@ -97,6 +97,9 @@ for _,test in ipairs({
     {'skylight',15,11,84,40},
     {'awakening',71,2,162,12},
     {'epilogue',55,2,162,14},
+    {'blackout',78,1,174,68},
+    {'barque',109,27,152,2},
+    {'jar',49,3,128,74},
 }) do
     local key,p,n,q,m=unpack(test)
     local function count(t) return births(key,t,function() return true end) end
@@ -129,4 +132,37 @@ for i=1,18 do M.step(army,0,-176) end
 assert(math.abs(soldier.x-x-18*2.35)<1e-6 and soldier.y==y)
 for i=19,66 do M.step(army,0,-176) end
 assert(math.abs(soldier.x-x)<1e-6 and math.abs(soldier.y-y+30*2.94)<1e-6)
-print('十战 85 段全时限、分层时序、母弹消除与退场检查通过')
+-- 立方体八个顶点、十二条棱，每条棱五个内点。所有点在同一帧脱离。
+local cube=sample('voxel',107)
+local vertices,edges=0,0
+for _,b in ipairs(cube.live) do
+    if b.age==107 then
+        assert(b.track)
+        if b.style=='star_big' then vertices=vertices+1 else edges=edges+1 end
+    end
+end
+assert(vertices==8 and edges==60)
+M.step(cube,0,-176)
+for _,b in ipairs(cube.live) do
+    if b.age==108 then assert(not b.track and b.v>0 and b.gravity==.018) end
+end
+-- 消掉红秤盘，下一帧不能派生心形弹，另一侧仍按拍子落羽。
+local scales=sample('scales',14)
+scales.pans[1].dead=true
+assert(M.step(scales,0,-176)==0 and not scales.pans[-1].dead)
+for i=16,23 do M.step(scales,0,-176) end
+assert(M.step(scales,0,-176)==7)
+-- 三消时每颗糖独立派生。中间一颗提前消除，两侧保留六片碎星。
+local row=sample('match',43)
+row.live[2].dead=true
+assert(M.step(row,0,-176)==6)
+local gel=sample('jelly',0)
+local center=gel.live[8]
+local rebounds=0
+while not center.dead do
+    local dy=center.dy
+    M.step(gel,0,-176)
+    if dy<0 and center.dy>0 then rebounds=rebounds+1 end
+end
+assert(rebounds==2 and center.y< -272)
+print('十三战 115 段全时限、分层时序、母弹消除与退场检查通过')
