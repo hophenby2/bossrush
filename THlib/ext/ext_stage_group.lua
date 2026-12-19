@@ -294,7 +294,17 @@ function stg.PracticeStart(stagename, sc_pr, machine, loadout)
     if not level then for _,entry in ipairs(catalog.stages) do
         if stagename==(entry.stageName or entry.code..'@BossRush') then level=entry.level;break end
     end end
-    -- 录像在stage.Set前保存实验版本；从实验场切回原作时清掉旧标记。
+    -- 录像在 stage.Set 前保存本次练习选择，单卡直接从注册项取得所属 Boss。
+    if level==101 then
+        if sc_pr then
+            local unit=_sc_pr_table[level][lstg.var.sc_group[2]]
+            lstg.var.solo_key=unit.sc_group[1].card.solo_key
+        end
+        assert(SoloBoss.byKey[lstg.var.solo_key],'缺少单 Boss 战选择')
+        lstg.var.__solo_version=SoloBoss.version
+    else
+        lstg.var.solo_key,lstg.var.__solo_version=nil,nil
+    end
     if level==100 then
         lstg.var.__math_stage_version=StageTest.version
         if sc_pr then

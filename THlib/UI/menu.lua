@@ -543,6 +543,8 @@ function stage_select:render()
             if u.tex and CheckRes("tex", u.tex) then
                 misc.RenderTexInRect(u.tex, x1, x2, y1, y2, 0, 0, 0, 0.7, 0.7, "",
                         Color(255 * alpha, 120 * colorindex, 120 * colorindex, 120 * colorindex))
+            elseif u.preview and i==Pos and pulse>.8 then
+                u.preview(x+way,self.y,t,alpha*math.min(1,(pulse-.8)*5),(x2-x1)/2,(y2-y1)/2)
             end
             SetImageState(white, "", 255 * alpha, 255 * colorindex, 255 * colorindex, 255 * colorindex)
 

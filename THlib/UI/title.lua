@@ -155,7 +155,9 @@ function stage_menu:init()
                 rows[#rows+1]={chapter.title,function()
                     scoredata.practice_chapters=scoredata.practice_chapters or {}
                     scoredata.practice_chapters[tostring(entry.id)]=selected.key
-                    if selected.math_cards then
+                    if selected.solo then
+                        selectNativePractice(selector,entry.id,function(id) SoloBoss.start(selected.solo,id) end)
+                    elseif selected.math_cards then
                         selectNativePractice(selector,entry.id,function(id) StageTest.start(selected.math_cards,id) end)
                     else
                         selectNativePractice(selector,OriginalSequence.catalog.get(selected.route),function(id,loadout)

@@ -112,9 +112,18 @@ check(snapshot.name=='Spell Practice@Spell Practice','永夜篇练习入口')
 state.var.sc_group={41,1}
 group.PracticeStart('Spell Practice@Spell Practice',true)
 check(snapshot.name=='Spell Practice@Spell Practice','栖霞园练习入口')
-local expected={137,105,85,129,80,121,91,123,90,117,111,#TH43.units(),#StageTest.catalog}
+env.stage.stages[SoloBoss.stageName]={group={title='menu'}}
+state.var.solo_key='ink'
+group.PracticeStart(SoloBoss.stageName,false)
+check(state.var.__solo_version==SoloBoss.version and state.var.solo_key=='ink' and not state.var.cheat,'整战记录所选 Boss 并使用常规判定')
+state.var.sc_group={101,7}
+group.PracticeStart('Spell Practice@Spell Practice',true)
+check(state.var.solo_key=='orbit' and state.var.cheat,'单卡按注册项选择 Boss')
+group.PracticeStart('TH34@BossRush',false)
+check(not state.var.solo_key and not state.var.__solo_version,'切回原作练习清理单 Boss 战标记')
+local expected={137,105,85,129,80,121,91,123,90,117,111,#TH43.units(),#StageTest.catalog,15}
 for i,entry in ipairs(catalog.stages) do
-    local units=entry.level==100 and catalog.cards(100) or F.units(entry.level)
+    local units=entry.level>=100 and catalog.cards(entry.level) or F.units(entry.level)
     check(#units==expected[i],'原作条目覆盖数：'..entry.code)
     for _,row in ipairs(units) do
         check(_sc_pr_table[entry.level][row.index]==row.unit,'显示顺序保留真实注册索引')
@@ -148,16 +157,17 @@ dofile('THlib/UI/menu.lua')
 stage_selects={}
 for level=1,41 do stage_selects[level]={id=level,title='旧关卡'} end
 stage_selects[100]={id=100,title=StageTest.model.TITLE}
+stage_selects[101]={id=101,title=SoloBoss.title}
 local menu={pos=35}
 stage_select.fresh(menu)
-check(menu.stage_count==13 and menu.pos==13,'关卡练习包含全部移植作品并夹住旧游标')
+check(menu.stage_count==14 and menu.pos==14,'关卡练习包含全部移植作品与原创关卡并夹住旧游标')
 for i,entry in ipairs(catalog.stages) do check(menu.stage_selects[i].id==entry.level,'关卡入口按五作顺序排列') end
 dofile('THlib/UI/menus/scpr_menu.lua')
 local spellMenu={}
 KeyCodeToName=function() return {} end
 sc_pr_menu.TweakCard(spellMenu,false,false)
 -- 汇总页按练习候选计数，排除空过渡、低难度分支和祈华梦占位阶段。
-check(#spellMenu.spells==14 and #spellMenu.spells[14]==1282+#StageTest.catalog,'符卡练习包含全部作品和汇总页')
+check(#spellMenu.spells==15 and #spellMenu.spells[15]==1282+#StageTest.catalog+15,'符卡练习包含全部作品和汇总页')
 for tab,entry in ipairs(catalog.stages) do
     local rows=spellMenu.spells[tab]
     for i,row in ipairs(rows) do

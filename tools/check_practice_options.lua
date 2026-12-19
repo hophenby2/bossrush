@@ -11,7 +11,10 @@ for _,work in ipairs(P.stages) do
  local seen={}
  for _,entry in ipairs(chapters) do
   assert(not seen[entry.key]);seen[entry.key]=true
-  if entry.math_cards then
+  if entry.solo then
+   local fight=assert(SoloBoss.byKey[entry.solo])
+   assert(work.level==101 and #fight.actor.cards==5 and entry.title==fight.title)
+  elseif entry.math_cards then
    assert(work.level==100 and #entry.math_cards>0)
   else for _,player in ipairs({'reimu_player','marisa_player'}) do
    local list=C.chapters(entry.route,player,entry.chapter)
@@ -36,8 +39,15 @@ assert(b.diffpos==7 and b.pos==6,'下一次练习没有恢复最后位置')
 scoredata.menu_sc_pr={pos=99999,diffpos=99999,card_id=-1}
 local c={};sc_pr_menu.init(c,function() end)
 assert(c.diffpos==#c.difficulty and c.pos==#c.spell,'旧游标或删除的卡必须夹在有效范围')
-assert(P.allowed(100) and #P.cards(100)==12 and #P.chapters(100)==5)
+assert(P.allowed(100) and #P.cards(100)==#StageTest.catalog and #P.chapters(100)==11)
 scoredata.menu_sc_pr={level=100,card_id=910012,pos=1}
 local mathMenu={};sc_pr_menu.init(mathMenu,function() end)
-assert(mathMenu.diffpos==13 and mathMenu.pos==12 and #mathMenu.spell==12,'实验符卡分类和稳定选卡记忆')
-print(('十二作与原创试验场 %d 个独立关卡、原作分支与符卡选项记忆通过'):format(count))
+assert(mathMenu.diffpos==13 and mathMenu.pos==12 and #mathMenu.spell==#StageTest.catalog,'实验符卡分类和稳定选卡记忆')
+assert(P.allowed(101) and #P.cards(101)==15 and #P.chapters(101)==3)
+scoredata.menu_sc_pr={level=101,card_id=920305,pos=1}
+local soloMenu={};sc_pr_menu.init(soloMenu,function() end)
+assert(soloMenu.diffpos==14 and soloMenu.pos==9 and #soloMenu.spell==9,'只显示符卡时隐藏六个非符')
+scoredata.onlyshowcard=false
+local all={};sc_pr_menu.init(all,function() end)
+assert(all.diffpos==14 and all.pos==15 and #all.spell==15,'恢复全部阶段时保留同一张末符')
+print(('十二作、原创试验场与单 Boss 战 %d 个独立关卡、原作分支与符卡选项记忆通过'):format(count))
