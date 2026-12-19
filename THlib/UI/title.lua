@@ -157,6 +157,10 @@ function stage_menu:init()
                     scoredata.practice_chapters[tostring(entry.id)]=selected.key
                     if selected.solo then
                         selectNativePractice(selector,entry.id,function(id) SoloBoss.start(selected.solo,id) end)
+                    elseif selected.futari15 then
+                        selectNativePractice(selector,entry.id,function(id)
+                            stage.group.PracticeStart('futari15@Futari15',false,id)
+                        end)
                     elseif selected.math_cards then
                         selectNativePractice(selector,entry.id,function(id) StageTest.start(selected.math_cards,id) end)
                     else

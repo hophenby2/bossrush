@@ -10,6 +10,13 @@ function C.supportsRecord(record)
     if v.current_system and v.current_system~='' then return false end
     local native=v.__native_player_version~=nil
     local group=v.sc_group
+    local futariSpell=record.stageName=='Spell Practice@Spell Practice' and type(group)=='table' and group[1]==102
+    if record.stageName=='futari15@Futari15' or futariSpell then
+        if native or v.sequence_player or v.__sequence_system_version or v.__futari15_version~=1 then return false end
+        if not futariSpell then return true end
+        local unit=_sc_pr_table[102] and _sc_pr_table[102][group[2]]
+        return unit~=nil and unit.sc_group[1].card.futari_bar==group[2]
+    end
     local soloSpell=record.stageName=='Spell Practice@Spell Practice' and type(group)=='table' and group[1]==101
     if record.stageName=='solo@SoloBoss' or soloSpell then
         local catalog=dofile('mod/GAME/solo/catalog.lua')

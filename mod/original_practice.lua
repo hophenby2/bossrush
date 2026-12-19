@@ -15,6 +15,7 @@ local P={stages={
     {code='TH43',level=41,title='栖霞园原作'},
     {code='stagetest',level=100,title='原创符卡试验场',stageName='stagetest@MathTest'},
     {code='solo',level=solo.level,title=solo.title,stageName=solo.stageName},
+    {code='futari15',level=102,title='虫姬双人 1.5',stageName='futari15@Futari15'},
 }}
 -- 练习目录包含原创试验关；原作路线与随机卡池仍由各自目录控制。
 function P.allowed(level)
@@ -31,7 +32,7 @@ function P.canStart(name,spell)
 end
 function P.cards(level)
     local rows={}
-    if level==100 or level==solo.level then
+    if level==100 or level==solo.level or level==102 then
         for index,unit in ipairs(_sc_pr_table[level] or {}) do rows[#rows+1]={index=index,unit=unit} end
     elseif OriginalStageFlow then rows=OriginalStageFlow.units(level)
     else for index,unit in ipairs(_sc_pr_table[level] or {}) do rows[#rows+1]={index=index,unit=unit} end end
@@ -47,6 +48,9 @@ function P.cards(level)
     return out
 end
 function P.chapters(level)
+    if level==102 then
+        return {{key='futari15:5',futari15=true,title='第五面关底 · Arcade / Ultra',level=level}}
+    end
     if level==solo.level then
         local rows={}
         for _,f in ipairs(solo.fights) do

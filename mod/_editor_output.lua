@@ -1227,6 +1227,7 @@ end
 IncludeLuaFile("mod\\main_stage.lua")
 IncludeLuaFile("mod/GAME/stagetest.lua")
 IncludeLuaFile("mod/GAME/solo.lua")
+IncludeLuaFile("mod/GAME/futari15.lua")
 IncludeLuaFile("mod\\rogue_dual.lua")
 IncludeLuaFile("mod\\roguelike.lua")
 IncludeLuaFile("mod\\original_sequence.lua")

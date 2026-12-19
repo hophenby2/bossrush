@@ -20,7 +20,7 @@ stage.group.DefStageValue(name .. '@' .. name, 'init', function(self)
     if class.prepare_practice then self.practice_cleanup=class.prepare_practice(self,entry.card) end
     task.New(self, function()
         task.Wait(10)
-        if not GameContent.ports[self.level] and GetMusicState(bgm) ~= "playing" then
+        if bgm and not GameContent.ports[self.level] and GetMusicState(bgm) ~= "playing" then
             PlayMusic(bgm, nil, nil, true)
         end
         local _ref = {}

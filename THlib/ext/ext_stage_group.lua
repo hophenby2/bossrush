@@ -303,6 +303,7 @@ function stg.PracticeStart(stagename, sc_pr, machine, loadout)
         if stagename==(entry.stageName or entry.code..'@BossRush') then level=entry.level;break end
     end end
     -- 录像在 stage.Set 前保存本次练习选择，单卡直接从注册项取得所属 Boss。
+    lstg.var.__futari15_version=level==102 and 1 or nil
     if level==101 then
         if sc_pr then
             local unit=_sc_pr_table[level][lstg.var.sc_group[2]]
