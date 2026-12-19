@@ -1,33 +1,39 @@
 -- 单 Boss 战的顺序同时决定符卡练习索引，既有条目只在末尾追加。
-local C={level=101,title='原创单 Boss 战',stageName='solo@SoloBoss',version=1}
+local C={level=101,title='原创单 Boss 战',stageName='solo@SoloBoss',version=2}
 C.fights={
     {key='tide',name='澜灯',title='深海 · 澜灯',music='TH08_NEW_1',phases={
         {id=920101,attack='swell',name='澜灯一非 · 层浪',normal=true,hp=420,seconds=27},
-        {id=920102,attack='medusa',name='灯海「溯流的水母」',hp=1020,seconds=40},
-        {id=920103,attack='undertow',name='澜灯二非 · 离岸流',normal=true,hp=560,seconds=30},
-        {id=920104,attack='whirlpool',name='暗潮「海眼双生」',hp=1260,seconds=44},
-        {id=920105,attack='moonsea',name='终潮「满月沉入鲸歌」',hp=2320,seconds=62},
+        {id=920102,attack='medusa',name='灯海「溯流的水母」',hp=800,seconds=40},
+        {id=920103,attack='undertow',name='澜灯二非 · 离岸流',normal=true,hp=500,seconds=30},
+        {id=920104,attack='whirlpool',name='暗潮「海眼双生」',hp=980,seconds=44},
+        {id=920105,attack='moonsea',name='终潮「满月沉入鲸歌」',hp=1520,seconds=62},
     }},
     {key='orbit',name='星衡',title='星轨 · 星衡',music='TH08_NEW_2',phases={
         {id=920201,attack='pinwheel',name='星衡一非 · 旋臂',normal=true,hp=420,seconds=27},
-        {id=920202,attack='binary',name='星轨「双星掩食」',hp=1020,seconds=40},
-        {id=920203,attack='comet',name='星衡二非 · 彗尾',normal=true,hp=560,seconds=30},
-        {id=920204,attack='chart',name='星图「七曜连珠」',hp=1260,seconds=44},
-        {id=920205,attack='nova',name='星葬「超新星遗迹」',hp=2320,seconds=62},
+        {id=920202,attack='binary',name='星轨「双星掩食」',hp=800,seconds=40},
+        {id=920203,attack='comet',name='星衡二非 · 彗尾',normal=true,hp=500,seconds=30},
+        {id=920204,attack='chart',name='星图「七曜连珠」',hp=980,seconds=44},
+        {id=920205,attack='nova',name='星葬「超新星遗迹」',hp=1520,seconds=62},
     }},
     {key='ink',name='玄羽',title='黑白 · 玄羽',music='TH10_2',phases={
-        {id=920301,attack='brush',name='玄羽一非 · 分墨',normal=true,hp=420,seconds=27},
-        {id=920302,attack='crane',name='折纸「白鹤过隙」',hp=1020,seconds=40},
-        {id=920303,attack='stones',name='玄羽二非 · 落子',normal=true,hp=560,seconds=30},
-        {id=920304,attack='reflection',name='镜界「倒影先行」',hp=1260,seconds=44},
-        {id=920305,attack='equinox',name='两仪「长夜与昼同飞」',hp=2320,seconds=62},
+        {id=920301,attack='brush',name='玄羽一非 · 分墨',normal=true,hp=385,seconds=27},
+        {id=920302,attack='crane',name='折纸「白鹤过隙」',hp=655,seconds=40},
+        {id=920303,attack='stones',name='玄羽二非 · 落子',normal=true,hp=460,seconds=30},
+        {id=920304,attack='reflection',name='镜界「倒影先行」',hp=795,seconds=44},
+        {id=920305,attack='equinox',name='两仪「长夜与昼同飞」',hp=1200,seconds=62},
     }},
 }
 -- 取春雪篇六面主战 37056–37065 的顺序和时限。血量按项目机体设定。
 local seconds={50,60,50,60,50,60,50,40,62,38}
-local hp={420,950,540,1260,710,1600,910,1950,2780,1000000}
+-- 近中线的停留时间影响主炮命中率。按基础火力校准，耐久只看时钟。
+local standard={420,760,475,865,530,960,580,1060,1370,1000000}
+local life={
+    autumn={530,910,610,1030,690,1170,750,1300,1650,1000000},
+    winter={490,870,545,970,620,1100,665,1230,1550,1000000},
+}
 local nonspell={'一非','二非','三非','四非'}
-local function season(key,base,name,title,music,list)
+local function longFight(key,base,name,title,music,list)
+    local hp=life[key] or standard
     local fight={key=key,name=name,title=title..' · '..name,music=music,phases={}}
     for i,pair in ipairs(list) do
         local normal=i<=7 and i%2==1
@@ -37,37 +43,78 @@ local function season(key,base,name,title,music,list)
     end
     C.fights[#C.fights+1]=fight
 end
-season('spring',920400,'花织','春','TH07_1',{
+longFight('spring',920400,'花织','春','TH07_1',{
     {'sprout','初绽'}, {'rosette','花信「五瓣寄春书」'},
     {'willow','垂柳'}, {'swallow','燕返「衔雨穿帘」'},
     {'pollen','授粉'}, {'vine','藤萝「双枝结绶」'},
     {'shower','细雨'}, {'silk','蝶梦「解茧之舞」'},
     {'bouquet','千枝「风中花束」'}, {'vernal','「春归万木，百花齐放」'},
 })
-season('summer',920500,'流萤','夏','TH09_5_1',{
+longFight('summer',920500,'流萤','夏','TH09_5_1',{
     {'heat','热浪'}, {'firefly','萤火「星渡芦汀」'},
     {'drums','阵鼓'}, {'salute','花火「金冠垂柳」'},
     {'squall','骤雨'}, {'thunder','雷鸣「云隙折光」'},
     {'paperfan','团扇'}, {'procession','灯市「百盏游河」'},
     {'sunwheel','日轮「正午十二刻」'}, {'festival','「长夏夜空的万色焰火」'},
 })
-season('autumn',920600,'枫弦','秋','TH10_4',{
+longFight('autumn',920600,'枫弦','秋','TH10_4',{
     {'breeze','金风'}, {'maple','枫狩「七叶回旋」'},
     {'harvest','稻穗'}, {'geese','雁字「一行写尽长空」'},
     {'strings','拨弦'}, {'moonbow','月弓「盈亏之间」'},
     {'whorl','旋风'}, {'fox','狐火「九尾引路」'},
     {'mill','丰穰「风车与麦田」'}, {'equinoxFall','「万山红遍，长空雁归」'},
 })
-season('winter',920700,'凌霜','冬','TH08_NEW_0',{
+longFight('winter',920700,'凌霜','冬','TH08_NEW_0',{
     {'sleet','霰粒'}, {'crystal','雪华「六出冰晶」'},
     {'northwind','朔风'}, {'icicle','冰柱「悬崖倒挂」'},
     {'whiteout','吹雪'}, {'prism','棱镜「极光分色」'},
     {'floe','浮冰'}, {'mirrorIce','冻湖「冰面反射」'},
     {'clock','寒钟「静止的十二刻」'}, {'solstice','「极夜尽头的第一缕光」'},
 })
+longFight('cloud',920800,'霁岚','云','TH08_NEW_3',{
+    {'cirrus','卷云'}, {'whale','天鲸「浮游的群岛」'},
+    {'isobar','等压线'}, {'rainshaft','雨脚「云隙垂帘」'},
+    {'updraft','上升气流'}, {'halo','日晕「虹彩冰轮」'},
+    {'crosswind','切变风'}, {'cumulus','积云「层峰迭起」'},
+    {'cyclone','风眼「逆旋云墙」'}, {'skylight','「云开处，长鲸入海」'},
+})
+longFight('fantasy',920900,'迷迭','幻想','TH06_1',{
+    {'parallax','视差'}, {'kaleidoscope','万华「碎镜生花」'},
+    {'afterimage','残像'}, {'ribbon','梦结「无尽双环」'},
+    {'displace','错位'}, {'gate','幻门「彼岸同归」'},
+    {'iris','虹膜'}, {'rewind','回溯「梦中倒流的砂」'},
+    {'facets','折光「十二面幻境」'}, {'awakening','「醒来之前的第七重梦」'},
+})
+longFight('fable',921000,'书铃','童话','TH06_0',{
+    {'pages','翻页'}, {'carriage','巡游「南瓜马车」'},
+    {'feather','羽毛笔'}, {'castle','城堡「阶梯通往月亮」'},
+    {'chimes','钟摆'}, {'rose','蔷薇「沉睡的花园」'},
+    {'rhyme','童谣'}, {'toys','发条「玩具兵行进曲」'},
+    {'midnight','午夜「星星落在书页上」'}, {'epilogue','「故事从最后一页开始」'},
+})
 C.byKey={}
 for _,fight in ipairs(C.fights) do
     C.byKey[fight.key]=fight
     for _,phase in ipairs(fight.phases) do phase.key=fight.key end
+end
+
+-- 初版七战录像按原血量重放。只复制当前出战卡，避免旧录像改写练习表。
+local oldShort={420,1020,560,1260,2320}
+local oldLong={420,950,540,1260,710,1600,910,1950,2780,1000000}
+function C.supportsVersion(key,version)
+    local f=C.byKey[key]
+    return f~=nil and (version==C.version or version==1 and f.phases[1].id<920800)
+end
+function C.cardsForVersion(cards,version)
+    if version~=1 then return cards end
+    local out={}
+    for i,card in ipairs(cards) do
+        local c={}
+        for k,v in pairs(card) do c[k]=v end
+        local original=card.card_id<920400 and oldShort or oldLong
+        c.hp=assert(original[card.card_id%100])
+        out[i]=c
+    end
+    return out
 end
 return C

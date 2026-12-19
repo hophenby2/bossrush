@@ -421,17 +421,19 @@ function motion.ink(t,w)
     local prev=u==0 and 0 or -side(u)*w
     return prev+(side(u)*w-prev)*(.5-.5*cs(180*f)),116-19*sn(180*f)
 end
--- 四季仅定义各自的发射器与 Boss 运动。弹龄、停放、退场仍走同一个时钟。
+-- 各战只定义发射器与 Boss 运动，弹龄、停放和退场共用一个时钟。
 local emit={shot=shot,fan=fan,aimed=aimed,ring=ring,bend=bend,suspend=suspend,
     aim=aim,side=side,cs=cs,sn=sn}
-for _,key in ipairs({'spring','summer','autumn','winter'}) do
-    local patterns,position=dofile('mod/GAME/solo/seasons/'..key..'.lua')(emit)
+local function register(folder,key)
+    local patterns,position=dofile('mod/GAME/solo/'..folder..'/'..key..'.lua')(emit)
     motion[key]=position
     for id,attack in pairs(patterns) do
         assert(not attacks[id],'发射器重名 '..id)
         attacks[id]=attack
     end
 end
+for _,key in ipairs({'spring','summer','autumn','winter'}) do register('seasons',key) end
+for _,key in ipairs({'cloud','fantasy','fable'}) do register('dreams',key) end
 function M.new(phase)
     return {t=-1,x=0,y=116,phase=phase,attack=assert(attacks[phase.attack]),
         position=assert(motion[phase.key]),live={},spawned=0}

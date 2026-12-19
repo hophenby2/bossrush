@@ -142,7 +142,7 @@ local function register(fight)
     Actor.cards={}
     Actor.prepare_practice=function(scene) return prepare(scene,fight) end
     function Actor:init(cards)
-        boss.init(self,0,202,cards,nil,'All',fight.name,'img_void')
+        boss.init(self,0,202,S.cardsForVersion(cards,lstg.var.__solo_version),nil,'All',fight.name,'img_void')
         self.ui.class=SoloUI
         self.otherboss={}
         self.a,self.b,self.rect=14,14,false

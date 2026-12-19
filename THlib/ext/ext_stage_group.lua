@@ -234,6 +234,12 @@ end
 
 function stg.Start(group,loadout,practice)
     local projectPractice=practice and type(lstg.var.practice_player)=='string' and lstg.var.practice_player:match('^project:')
+    -- 写入开局快照，旧录像仍按当时的强化规则播放。
+    lstg.var.__fixed_practice=practice==true or nil
+    if practice then
+        lstg.var.rogue_run=nil
+        if RogueAffixes then RogueAffixes.reset() end
+    end
     if not practice then lstg.var.practice_player=nil end
     lstg.var.__original_practice_version=nil
     lstg.var.__miss_protect_version=2
@@ -242,7 +248,7 @@ function stg.Start(group,loadout,practice)
     -- 移动模式随关卡初态保存，录像与续玩不依赖之后的本机设置。
     lstg.var.__touch_unlimited=AndroidInput~=nil and setting.touchUnlimited==true
     lstg.var.__touch_always=AndroidInput~=nil and not BossRushDesktop
-    lstg.var.__hp_scale_version=(group._name=='RogueTen' or group._name=='RogueTwo' or group._name=='RogueAffixed' or group._name=='RogueDuo' or group._name=='RogueChain') and 1 or nil
+    lstg.var.__hp_scale_version=not practice and (group._name=='RogueTen' or group._name=='RogueTwo' or group._name=='RogueAffixed' or group._name=='RogueDuo' or group._name=='RogueChain') and 1 or nil
     lstg.var.__rogue_music_version=lstg.var.__hp_scale_version and 1 or nil
     lstg.var.__sequence_version=group.sequence_key and 1 or nil
     lstg.var.__sequence_system_version=group.sequence_key and not group.sequence_native and not projectPractice and SequenceResources and SequenceResources.VERSION or nil
@@ -276,6 +282,8 @@ end
 function stg.PracticeStart(stagename, sc_pr, machine, loadout)
     local catalog=dofile('mod/original_practice.lua')
     if not catalog.canStart(stagename,sc_pr) then return false end
+    lstg.var.__fixed_practice=true
+    if RogueAffixes then RogueAffixes.reset() end
     lstg.var.__miss_protect_version=2
     lstg.var.__sequence_version,lstg.var.sequence_run=nil,nil
     lstg.var.sequence_practice_chapter=nil

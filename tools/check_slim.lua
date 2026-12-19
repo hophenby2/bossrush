@@ -28,11 +28,17 @@ for i,fight in ipairs(SoloBoss.fights) do
     check(music[fight.music],'原创战配乐已注册')
     local v={solo_key=fight.key,__solo_version=SoloBoss.version}
     check(C.supportsRecord(record(SoloBoss.stageName,v)),'整战录像可播放')
+    check(C.supportsRecord(record(SoloBoss.stageName,{solo_key=fight.key,__solo_version=1}))==(i<=7),'旧录像只允许当时已有的七战')
     local spell=record('Spell Practice@Spell Practice',v)
     for j,phase in ipairs(fight.phases) do
         soloIndex=soloIndex+1
         v.sc_group={101,soloIndex}
         local card=fight.actor.cards[j]
+        if i<=7 then
+            local oldCard=SoloBoss.cardsForVersion({card},1)[1]
+            local hp=i<=3 and ({420,1020,560,1260,2320})[j] or ({420,950,540,1260,710,1600,910,1950,2780,1000000})[j]
+            check(oldCard~=card and oldCard.hp==hp and card.hp==phase.hp,'旧版单卡 HP 独立于新练习表')
+        end
         check(card.card_id==phase.id and C.supportsRecord(spell),'单卡录像与整战顺序一致')
         check(card.is_sc==not phase.normal and (card.t1==card.t3)==(phase.survival==true),'非符、符卡、耐久注册类型正确')
     end

@@ -7,6 +7,7 @@ local wrapped=setmetatable({},{__mode='k'})
 local damageDepth=0
 local damageMethods={'take_damage','take_damage2'}
 local function state()
+    if lstg.var.__fixed_practice then return end
     local run=lstg.var.rogue_run
     return lstg.var.__hp_scale_version==H.VERSION and run and run.hp_growth
 end
@@ -58,6 +59,7 @@ function H.factor(o)
     return s and (o and o._hp_growth_factor or s.total) or 1
 end
 function H.targetFactor(o)
+    if lstg.var.__fixed_practice then return 1 end
     return H.factor(o)*(RogueAffixes and RogueAffixes.hpRate or 1)
 end
 function H.enter(index)

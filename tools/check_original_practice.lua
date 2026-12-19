@@ -87,7 +87,7 @@ env.dofile=function(path)
     end
     local chunk=assert(loadfile(path));setfenv(chunk,env);return chunk()
 end
-env.stage.Set=function(mode,name) snapshot={mode=mode,name=name} end
+env.stage.Set=function(mode,name) snapshot={mode=mode,name=name,fixed=state.var.__fixed_practice} end
 local entryFile=assert(io.open('THlib/ext/ext_stage_group.lua','rb'))
 local entrySource=entryFile:read('*a');entryFile:close()
 local first=assert(entrySource:find('function stg.PracticeStart(',1,true))
@@ -100,6 +100,7 @@ state.var.__math_stage_version,state.var.math_stage_cards=4,{1}
 group.PracticeStart('TH34@BossRush',false)
 check(state.var.__math_stage_version==nil and state.var.math_stage_cards==nil,'原作练习清理实验标记')
 check(snapshot.name=='TH34@BossRush','整关练习使用当前入口')
+check(snapshot.fixed and not state.var.__hp_scale_version and not state.var.rogue_run,'整关练习先关闭强化再保存初态')
 state.var.sc_group={32,legacy[32][1].index}
 group.PracticeStart('Spell Practice@Spell Practice',true)
 check(snapshot.name=='Spell Practice@Spell Practice' and state.var.cheat==true,'允许五作符卡入口及练习无敌')
@@ -122,9 +123,12 @@ check(state.var.solo_key=='orbit' and state.var.cheat,'单卡按注册项选择 
 state.var.sc_group={101,55}
 group.PracticeStart('Spell Practice@Spell Practice',true)
 check(state.var.solo_key=='winter' and state.var.cheat,'季节末符按追加索引选择 Boss')
+state.var.sc_group={101,85}
+group.PracticeStart('Spell Practice@Spell Practice',true)
+check(state.var.solo_key=='fable' and snapshot.fixed,'童话单卡按追加索引选择 Boss 并禁用强化')
 group.PracticeStart('TH34@BossRush',false)
 check(not state.var.solo_key and not state.var.__solo_version,'切回原作练习清理单 Boss 战标记')
-local expected={137,105,85,129,80,121,91,123,90,117,111,#TH43.units(),#StageTest.catalog,55}
+local expected={137,105,85,129,80,121,91,123,90,117,111,#TH43.units(),#StageTest.catalog,85}
 for i,entry in ipairs(catalog.stages) do
     local units=entry.level>=100 and catalog.cards(entry.level) or F.units(entry.level)
     check(#units==expected[i],'原作条目覆盖数：'..entry.code)
@@ -170,7 +174,7 @@ local spellMenu={}
 KeyCodeToName=function() return {} end
 sc_pr_menu.TweakCard(spellMenu,false,false)
 -- 汇总页按练习候选计数，排除空过渡、低难度分支和祈华梦占位阶段。
-check(#spellMenu.spells==15 and #spellMenu.spells[15]==1282+#StageTest.catalog+55,'符卡练习包含全部作品和汇总页')
+check(#spellMenu.spells==15 and #spellMenu.spells[15]==1282+#StageTest.catalog+85,'符卡练习包含全部作品和汇总页')
 for tab,entry in ipairs(catalog.stages) do
     local rows=spellMenu.spells[tab]
     for i,row in ipairs(rows) do

@@ -17,6 +17,8 @@ local function fresh()
     return {red=10000,blue=10000,green=10000,bombs=D.BOMB_INITIAL,bomb_fraction=0}
 end
 local function allowDrops(scene)
+    -- 项目机体保留基础 Bomb 和自然恢复，只关闭各阶段的强化奖励。
+    if lstg.var.__fixed_practice then return false end
     scene=scene or (stage and stage.current_stage)
     local run=lstg.var.rogue_run
     local group=scene and scene.group
@@ -45,6 +47,7 @@ function D.slot(o)
 end
 -- HUD 只读，不能因渲染而改变零帧保存点。
 function D.values(o)
+    if lstg.var.__fixed_practice then return 100,100,100 end
     local s=peek();local p=s and s.players[D.slot(o)]
     return p and p.red/100 or 100,p and p.blue/100 or 100,p and p.green/100 or 100
 end
@@ -80,6 +83,7 @@ function D.laserInset(p,angle)
     return math.max(0,radius(box.baseA,box.baseB)-radius(box.A,box.B))
 end
 function D.power(o)
+    if lstg.var.__fixed_practice then return 1 end
     local red=D.values(o)
     return (D.enabled() and red/100 or 1)*(RogueAffixes and RogueAffixes.powerRate or 1)
 end
@@ -133,7 +137,7 @@ function D.playerStep(p)
     local s=ensure();if not s then return end
     local c=s.players[D.slot(p)]
     -- 库存无限，始终积累恢复进度；多次恢复仍保留整数余数。
-    c.bomb_fraction=c.bomb_fraction+c.blue
+    c.bomb_fraction=c.bomb_fraction+(lstg.var.__fixed_practice and 10000 or c.blue)
     local unit=D.BOMB_FRAMES*10000;local restored=math.floor(c.bomb_fraction/unit)
     c.bombs=c.bombs+restored;c.bomb_fraction=c.bomb_fraction-restored*unit
     if restored>0 then Feedback.play('bomb_ready',p.x) end
@@ -210,6 +214,7 @@ function D.clearPending()
     GameQuiz.clearSelection('drops')
 end
 function D.apply(slot,option)
+    if lstg.var.__fixed_practice then return end
     local s=assert(ensure());local p=s.players[D.slot(slot)]
     for _,op in ipairs(assert(D.colorPool[option])) do
         local value=p[op[1]]

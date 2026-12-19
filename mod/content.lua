@@ -13,8 +13,8 @@ function C.supportsRecord(record)
     local soloSpell=record.stageName=='Spell Practice@Spell Practice' and type(group)=='table' and group[1]==101
     if record.stageName=='solo@SoloBoss' or soloSpell then
         local catalog=dofile('mod/GAME/solo/catalog.lua')
-        if native or v.sequence_player or v.__sequence_system_version or v.__solo_version~=catalog.version
-            or not catalog.byKey[v.solo_key] then return false end
+        if native or v.sequence_player or v.__sequence_system_version
+            or not catalog.supportsVersion(v.solo_key,v.__solo_version) then return false end
         if not soloSpell then return true end
         local unit=_sc_pr_table[catalog.level] and _sc_pr_table[catalog.level][group[2]]
         return unit~=nil and unit.sc_group[1].card.solo_key==v.solo_key

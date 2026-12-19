@@ -139,6 +139,7 @@ function items.addmisscount:init(x, y)
     item.init(self, x, y, 7)
 end
 function items.addmisscount:collect()
+    if lstg.var.__fixed_practice then return end
     local sg = stage.current_stage
     if sg.AllowMissCount then
         sg.AllowMissCount = sg.AllowMissCount + 1

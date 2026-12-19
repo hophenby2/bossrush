@@ -29,7 +29,7 @@ local function run(p)
     assert(#s.live==0 and peak>0,p.name)
     return peak
 end
-assert(#C.fights==7)
+assert(#C.fights==10)
 local reference=dofile('mod/GAME/th37/catalogue.lua').chapters[6].bosses[2].cards
 assert(#reference==10)
 for i,f in ipairs(C.fights) do
@@ -94,6 +94,9 @@ for _,test in ipairs({
     {'festival',30,18,0,12},
     {'equinoxFall',35,17,125,9},
     {'solstice',12,11,44,7},
+    {'skylight',15,11,84,40},
+    {'awakening',71,2,162,12},
+    {'epilogue',55,2,162,14},
 }) do
     local key,p,n,q,m=unpack(test)
     local function count(t) return births(key,t,function() return true end) end
@@ -104,4 +107,26 @@ local firework=sample('salute',63)
 firework.live[1].dead=true
 assert(M.step(firework,0,-176)==0,'消弹后烟花仍然炸开')
 assert(#sample('salute',64).live==60,'烟花爆点错误')
-print('七战 55 段全时限、分层时序、母弹消除与退场检查通过')
+-- 天鲸在弹龄 5 帧成对留泡，提前清除母弹也要取消本帧派生。
+local whale=sample('whale',4)
+whale.live[1].dead=true
+assert(M.step(whale,0,-176)==0 and #whale.live==0)
+local bubble=sample('whale',57)
+assert(bubble.live[2].age==52 and bubble.live[2].v==0)
+M.step(bubble,0,-176)
+assert(bubble.live[2].v==1.9)
+-- 首粒砂从原点水平射出，48 帧抵达最远处，80 帧退至最大半径的三分之一。
+local sand=sample('rewind',48)
+local grain=sand.live[1]
+assert(math.abs(grain.x-48*2.44)<1e-6 and grain.a==180)
+for i=49,80 do M.step(sand,0,-176) end
+assert(math.abs(grain.x-16*2.44)<1e-6 and not grain.track and grain.v==2.13 and grain.a==54)
+-- 玩具兵一拍横走、下跳，下一拍换向回到原来的列。
+local army=sample('toys',0)
+local soldier=army.live[1]
+local x,y=soldier.x,soldier.y
+for i=1,18 do M.step(army,0,-176) end
+assert(math.abs(soldier.x-x-18*2.35)<1e-6 and soldier.y==y)
+for i=19,66 do M.step(army,0,-176) end
+assert(math.abs(soldier.x-x)<1e-6 and math.abs(soldier.y-y+30*2.94)<1e-6)
+print('十战 85 段全时限、分层时序、母弹消除与退场检查通过')
