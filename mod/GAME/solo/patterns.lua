@@ -407,7 +407,7 @@ local function move(s,b)
     if math.abs(b.x)>224 or math.abs(b.y)>272 then b.dead=true end
 end
 
--- 三种移位都从 (0,116) 起步。纸鹤在两侧停驻，轮到下一组笔画时再换边。
+-- 各战都从 (0,116) 起步。纸鹤在两侧停驻，轮到下一组笔画时再换边。
 local motion={}
 function motion.tide(t,w)
     return w*sn(t*.78),104+12*cs(t*1.42)
@@ -420,6 +420,17 @@ function motion.ink(t,w)
     local f=math.min(t%120/52,1)
     local prev=u==0 and 0 or -side(u)*w
     return prev+(side(u)*w-prev)*(.5-.5*cs(180*f)),116-19*sn(180*f)
+end
+-- 四季仅定义各自的发射器与 Boss 运动。弹龄、停放、退场仍走同一个时钟。
+local emit={shot=shot,fan=fan,aimed=aimed,ring=ring,bend=bend,suspend=suspend,
+    aim=aim,side=side,cs=cs,sn=sn}
+for _,key in ipairs({'spring','summer','autumn','winter'}) do
+    local patterns,position=dofile('mod/GAME/solo/seasons/'..key..'.lua')(emit)
+    motion[key]=position
+    for id,attack in pairs(patterns) do
+        assert(not attacks[id],'发射器重名 '..id)
+        attacks[id]=attack
+    end
 end
 function M.new(phase)
     return {t=-1,x=0,y=116,phase=phase,attack=assert(attacks[phase.attack]),

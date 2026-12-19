@@ -14,6 +14,10 @@ local function run(p)
             assert(not b.dead and (b.age==0)==(i>#s.live-count),'新生弹的顺序或首帧错误')
             assert(b.age<b.life and math.abs(b.x)<=224 and math.abs(b.y)<=272,p.name)
             assert(b.v>=0 and b.a==b.a and b.color>=1 and b.color<=16,p.name)
+            if b.release then
+                assert(b.release%1==0 and b.release>b.brake and b.release<b.life,p.name)
+                if b.age==b.release then assert(b.v==b.target,p.name) end
+            end
         end
     end
     -- 停止 Boss 发弹，让场内母弹自行结束，检查派生弹也能全部退场。
@@ -25,12 +29,19 @@ local function run(p)
     assert(#s.live==0 and peak>0,p.name)
     return peak
 end
-assert(#C.fights==3)
+assert(#C.fights==7)
+local reference=dofile('mod/GAME/th37/catalogue.lua').chapters[6].bosses[2].cards
+assert(#reference==10)
 for i,f in ipairs(C.fights) do
-    assert(C.byKey[f.key]==f and #f.phases==5)
+    assert(C.byKey[f.key]==f and #f.phases==(i<=3 and 5 or 10))
     for j,p in ipairs(f.phases) do
         assert(not ids[p.id] and p.id==920000+100*i+j and not byAttack[p.attack])
-        assert((not not p.normal)==(j==1 or j==3))
+        if i<=3 then
+            assert((not not p.normal)==(j==1 or j==3))
+        else
+            assert(p.normal==not reference[j].spell and p.seconds==reference[j].seconds)
+            assert(p.survival==(reference[j].flag=='TIME'))
+        end
         ids[p.id],byAttack[p.attack]=true,p
         print(('%s  %s  峰值 %d'):format(p.id,p.name,run(p)))
     end
@@ -77,4 +88,20 @@ for _,test in ipairs({
     local key,t,cycle,n,filter=unpack(test)
     assert(births(key,t,filter)==0 and births(key,t+cycle,filter)==n,key)
 end
-print('三战 15 段全时限、分层时序、母弹消除与退场检查通过')
+-- 每场末符以 360 帧为一轮。前两轮、第三至四轮、第五轮起依次增层。
+for _,test in ipairs({
+    {'vernal',46,1,176,72},
+    {'festival',30,18,0,12},
+    {'equinoxFall',35,17,125,9},
+    {'solstice',12,11,44,7},
+}) do
+    local key,p,n,q,m=unpack(test)
+    local function count(t) return births(key,t,function() return true end) end
+    assert(count(720+p)-count(p)==n,key..' 第二层')
+    assert(count(1440+q)-count(720+q)==m,key..' 第三层')
+end
+local firework=sample('salute',63)
+firework.live[1].dead=true
+assert(M.step(firework,0,-176)==0,'消弹后烟花仍然炸开')
+assert(#sample('salute',64).live==60,'烟花爆点错误')
+print('七战 55 段全时限、分层时序、母弹消除与退场检查通过')

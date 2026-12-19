@@ -150,7 +150,7 @@ local function bird(x,y,t)
     disk(x,y,4,0xfc634d)
 end
 local actors={tide=lantern,orbit=orrery,ink=bird}
--- 关卡选择页直接用三位 Boss 的造型做预览，沿用菜单的淡入淡出。
+-- 关卡选择页轮播两个阵容，沿用菜单的淡入淡出。
 function A.preview(x,y,t,alpha,w,h)
     opacity=alpha
     tint('white',0x0a0e24,246)
@@ -170,9 +170,18 @@ function A.preview(x,y,t,alpha,w,h)
         local a=i*15+t*.13
         disk(x+95*cos(a),y+95*sin(a),i%4==0 and 2 or 1.2,0xffdfaf,194)
     end
-    orrery(x,y+65,t)
-    lantern(x-54,y-28,t)
-    bird(x+47,y-39,t)
+    local q=t%480
+    opacity=alpha*math.min(1,(240-q%240)/18,q%240/18)
+    if q<240 then
+        actors.spring(x-49,y+41,t)
+        actors.summer(x+46,y+40,t)
+        actors.autumn(x-47,y-45,t)
+        actors.winter(x+48,y-44,t)
+    else
+        orrery(x,y+65,t)
+        lantern(x-54,y-28,t)
+        bird(x+47,y-39,t)
+    end
     opacity=1
     restore()
 end
@@ -180,6 +189,25 @@ function A.boss(key,x,y,t,hit)
     actors[key](x,y,t)
     if hit then glow(x,y,28,0xfff4d6,110) end
     restore()
+end
+
+-- 冰排与棱镜沿用方弹的判定尺寸，用有高光的折面区分三种冰晶。
+function A.ice(x,y,a,alpha,color)
+    local u,v=cos(a),sin(a)
+    local X,Y=x+8*u,y+8*v
+    local p,q=x-8*u,y-8*v
+    local r,s=x-6*v,y+6*u
+    local h,k=x+6*v,y-6*u
+    opacity=alpha/255
+    facet(color==6 and 0x6d92ff or 0x5fe5ff,X,Y,r,s,p,q)
+    facet(color==6 and 0x365bc8 or 0x2286df,X,Y,h,k,p,q)
+    facet(0xf6ffff,X,Y,x,y,r,s)
+    tint('white',color==16 and 0xffffff or 0xc6faff)
+    line(X,Y,h,k,1)
+    line(h,k,p,q,1)
+    line(p,q,r,s,1)
+    opacity=1
+    SetImageState('white','',255,255,255,255)
 end
 
 local function sea(t,last)
@@ -250,6 +278,9 @@ local function mountains(t,last)
 end
 local scenes={tide=sea,orbit=sky,ink=mountains}
 local base={tide=0x04152a,orbit=0x09081b,ink=0x191824}
+dofile('mod/GAME/solo/seasons/art.lua')({
+    tint=tint,quad=quad,facet=facet,line=line,glow=glow,disk=disk,oval=oval,
+},actors,scenes,base)
 function A.background(key,t,last)
     tint('white',base[key])
     RenderRect('white',-192,192,-224,224)

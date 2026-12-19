@@ -23,6 +23,48 @@ C.fights={
         {id=920305,attack='equinox',name='两仪「长夜与昼同飞」',hp=2320,seconds=62},
     }},
 }
+-- 取春雪篇六面主战 37056–37065 的顺序和时限。血量按项目机体设定。
+local seconds={50,60,50,60,50,60,50,40,62,38}
+local hp={420,950,540,1260,710,1600,910,1950,2780,1000000}
+local nonspell={'一非','二非','三非','四非'}
+local function season(key,base,name,title,music,list)
+    local fight={key=key,name=name,title=title..' · '..name,music=music,phases={}}
+    for i,pair in ipairs(list) do
+        local normal=i<=7 and i%2==1
+        local label=normal and name..nonspell[(i+1)/2]..' · '..pair[2] or pair[2]
+        fight.phases[i]={id=base+i,attack=pair[1],name=label,normal=normal,
+            hp=hp[i],seconds=seconds[i],survival=i==10}
+    end
+    C.fights[#C.fights+1]=fight
+end
+season('spring',920400,'花织','春','TH07_1',{
+    {'sprout','初绽'}, {'rosette','花信「五瓣寄春书」'},
+    {'willow','垂柳'}, {'swallow','燕返「衔雨穿帘」'},
+    {'pollen','授粉'}, {'vine','藤萝「双枝结绶」'},
+    {'shower','细雨'}, {'silk','蝶梦「解茧之舞」'},
+    {'bouquet','千枝「风中花束」'}, {'vernal','「春归万木，百花齐放」'},
+})
+season('summer',920500,'流萤','夏','TH09_5_1',{
+    {'heat','热浪'}, {'firefly','萤火「星渡芦汀」'},
+    {'drums','阵鼓'}, {'salute','花火「金冠垂柳」'},
+    {'squall','骤雨'}, {'thunder','雷鸣「云隙折光」'},
+    {'paperfan','团扇'}, {'procession','灯市「百盏游河」'},
+    {'sunwheel','日轮「正午十二刻」'}, {'festival','「长夏夜空的万色焰火」'},
+})
+season('autumn',920600,'枫弦','秋','TH10_4',{
+    {'breeze','金风'}, {'maple','枫狩「七叶回旋」'},
+    {'harvest','稻穗'}, {'geese','雁字「一行写尽长空」'},
+    {'strings','拨弦'}, {'moonbow','月弓「盈亏之间」'},
+    {'whorl','旋风'}, {'fox','狐火「九尾引路」'},
+    {'mill','丰穰「风车与麦田」'}, {'equinoxFall','「万山红遍，长空雁归」'},
+})
+season('winter',920700,'凌霜','冬','TH08_NEW_0',{
+    {'sleet','霰粒'}, {'crystal','雪华「六出冰晶」'},
+    {'northwind','朔风'}, {'icicle','冰柱「悬崖倒挂」'},
+    {'whiteout','吹雪'}, {'prism','棱镜「极光分色」'},
+    {'floe','浮冰'}, {'mirrorIce','冻湖「冰面反射」'},
+    {'clock','寒钟「静止的十二刻」'}, {'solstice','「极夜尽头的第一缕光」'},
+})
 C.byKey={}
 for _,fight in ipairs(C.fights) do
     C.byKey[fight.key]=fight

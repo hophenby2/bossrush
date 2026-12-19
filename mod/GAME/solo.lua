@@ -1,4 +1,4 @@
--- 三场独立单 Boss 战。整场与单卡共用注册卡片，阶段状态只保存在当前对象上。
+-- 独立单 Boss 战。整场与单卡共用注册卡片，阶段状态只保存在当前对象上。
 local S=dofile('mod/GAME/solo/catalog.lua')
 local Model=dofile('mod/GAME/solo/patterns.lua')
 local Art=dofile('mod/GAME/solo/art.lua')
@@ -32,6 +32,10 @@ function Shot:init(b)
 end
 function Shot:frame() sync(self) end
 function Shot:render()
+    if self.solo_shot.style=='square' then
+        Art.ice(self.x,self.y,self.rot,self._a,self.solo_shot.color)
+        return
+    end
     bullet.render(self)
     if self.solo_shot.color==15 then
         SetImageState(self.img,'',self._a,15,13,25)
@@ -79,7 +83,9 @@ local function prepare(scene,fight)
 end
 
 local function makeCard(fight,def,final)
-    local card=boss.card.New(def.normal and '' or def.name,1.5,4,def.seconds,def.hp)
+    -- t1、t2 和 t3 相同会走框架原生的耐久结算，整战与单卡规则一致。
+    local immune=def.survival and def.seconds
+    local card=boss.card.New(def.normal and '' or def.name,immune or 1.5,immune or 4,def.seconds,def.hp)
     card.phase_name,card.phase_kind=def.name,'boss'
     card.solo_key,card.boss_names=fight.key,{fight.name}
     function card:before()

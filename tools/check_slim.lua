@@ -23,16 +23,20 @@ for level=29,33 do
 end
 local old=DeSerialize;DeSerialize=function(v) return v end
 local function record(name,v) return {stageName=name,stageExtendInfo=v or {current_system=''}} end
+local soloIndex=0
 for i,fight in ipairs(SoloBoss.fights) do
     check(music[fight.music],'原创战配乐已注册')
     local v={solo_key=fight.key,__solo_version=SoloBoss.version}
     check(C.supportsRecord(record(SoloBoss.stageName,v)),'整战录像可播放')
     local spell=record('Spell Practice@Spell Practice',v)
     for j,phase in ipairs(fight.phases) do
-        v.sc_group={101,(i-1)*5+j}
-        check(fight.actor.cards[j].card_id==phase.id and C.supportsRecord(spell),'单卡录像与整战顺序一致')
+        soloIndex=soloIndex+1
+        v.sc_group={101,soloIndex}
+        local card=fight.actor.cards[j]
+        check(card.card_id==phase.id and C.supportsRecord(spell),'单卡录像与整战顺序一致')
+        check(card.is_sc==not phase.normal and (card.t1==card.t3)==(phase.survival==true),'非符、符卡、耐久注册类型正确')
     end
-    v.sc_group={101,i%3*5+1}
+    v.sc_group={101,soloIndex%#_sc_pr_table[101]+1}
     check(not C.supportsRecord(spell),'拒绝 Boss 与单卡不符的录像')
     v.__solo_version=SoloBoss.version+1
     check(not C.supportsRecord(record(SoloBoss.stageName,v)),'拒绝未知版本的整战录像')
