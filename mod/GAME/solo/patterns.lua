@@ -436,6 +436,7 @@ for _,key in ipairs({'spring','summer','autumn','winter'}) do register('seasons'
 for _,key in ipairs({'cloud','fantasy','fable'}) do register('dreams',key) end
 for _,key in ipairs({'neon','egypt','candy'}) do register('wonders',key) end
 for _,key in ipairs({'aerie','volcano','retro'}) do register('frontiers',key) end
+for _,key in ipairs({'steam','voyage','park'}) do register('journeys',key) end
 function M.new(phase)
     return {t=-1,x=0,y=116,phase=phase,attack=assert(attacks[phase.attack]),
         position=assert(motion[phase.key]),live={},spawned=0}

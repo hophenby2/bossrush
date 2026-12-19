@@ -20,7 +20,7 @@ local function check(fn,...)
     assert(count>0)
     for _,image in ipairs({'white','parimg1','parimg6'}) do assert(state[image],image..' 状态未重置') end
 end
-for _,t in ipairs({0,17,93,178,239,240,310,479,480,537,719,720,785,959,960,1043,1199,1200,1729}) do
+for _,t in ipairs({0,17,93,178,239,240,310,479,480,537,719,720,785,959,960,1043,1199,1200,1280,1439,1440,1729}) do
     check(A.preview,0,0,t,.6,105,146)
     for _,fight in ipairs(C.fights) do
         check(A.background,fight.key,t,t>=480)
@@ -39,7 +39,7 @@ s.pans[-1].dead=true
 check(A.background,'egypt',105,false,s)
 assert(both>single and single>count,'秤盘消除后悬链未消失')
 -- 取真实攻击帧检查提示消失与图块着色，含末符组合层。
-for _,key in ipairs({'aerie','volcano','retro'}) do
+for _,key in ipairs({'aerie','volcano','retro','steam','voyage','park'}) do
     for i,p in ipairs(C.byKey[key].phases) do
         local battle=M.new(p)
         for t=0,(p.survival and 1800 or 240) do
@@ -58,7 +58,11 @@ for _,key in ipairs({'aerie','volcano','retro'}) do
     end
 end
 for _,p in ipairs({C.byKey.aerie.phases[2],C.byKey.aerie.phases[8],C.byKey.volcano.phases[2],
-    C.byKey.volcano.phases[4],C.byKey.retro.phases[2]}) do
+    C.byKey.volcano.phases[4],C.byKey.retro.phases[2],
+    C.byKey.steam.phases[2],C.byKey.steam.phases[4],C.byKey.steam.phases[6],C.byKey.steam.phases[9],
+    C.byKey.voyage.phases[4],C.byKey.voyage.phases[6],C.byKey.voyage.phases[8],
+    C.byKey.park.phases[2],C.byKey.park.phases[3],C.byKey.park.phases[4],C.byKey.park.phases[6],
+    C.byKey.park.phases[8]}) do
     local battle=M.new(p)
     M.step(battle,0,-176)
     check(A.background,p.key,0,false,battle)
@@ -68,4 +72,4 @@ for _,p in ipairs({C.byKey.aerie.phases[2],C.byKey.aerie.phases[8],C.byKey.volca
     check(A.background,p.key,0,false,battle)
     assert(count<before,p.name..' 消除母弹后提示未移除')
 end
-print('十六战的背景、主体、攻击提示和选关预览绘制参数及状态恢复检查通过')
+print('十九战的背景、主体、攻击提示和选关预览绘制参数及状态恢复检查通过')

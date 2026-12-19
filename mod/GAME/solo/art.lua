@@ -150,7 +150,15 @@ local function bird(x,y,t)
     disk(x,y,4,0xfc634d)
 end
 local actors={tide=lantern,orbit=orrery,ink=bird}
--- 关卡选择页轮播五个阵容，沿用菜单的淡入淡出。
+-- 每组依次列出角色和相对选关中心的偏移。新增阵容只需在表首追加。
+local lineups={
+    {{'steam',0,52},{'voyage',-49,-38},{'park',48,-39}},
+    {{'aerie',0,49},{'volcano',-48,-37},{'retro',48,-37}},
+    {{'neon',0,54},{'egypt',-50,-36},{'candy',49,-37}},
+    {{'cloud',0,57},{'fantasy',-51,-33},{'fable',48,-38}},
+    {{'spring',-49,41},{'summer',46,40},{'autumn',-47,-45},{'winter',48,-44}},
+    {{'orbit',0,65},{'tide',-54,-28},{'ink',47,-39}},
+}
 function A.preview(x,y,t,alpha,w,h)
     opacity=alpha
     tint('white',0x0a0e24,246)
@@ -170,29 +178,10 @@ function A.preview(x,y,t,alpha,w,h)
         local a=i*15+t*.13
         disk(x+95*cos(a),y+95*sin(a),i%4==0 and 2 or 1.2,0xffdfaf,194)
     end
-    local q=t%1200
-    opacity=alpha*math.min(1,(240-q%240)/18,q%240/18)
-    if q<240 then
-        actors.aerie(x,y+49,t)
-        actors.volcano(x-48,y-37,t)
-        actors.retro(x+48,y-37,t)
-    elseif q<480 then
-        actors.neon(x,y+54,t)
-        actors.egypt(x-50,y-36,t)
-        actors.candy(x+49,y-37,t)
-    elseif q<720 then
-        actors.cloud(x,y+57,t)
-        actors.fantasy(x-51,y-33,t)
-        actors.fable(x+48,y-38,t)
-    elseif q<960 then
-        actors.spring(x-49,y+41,t)
-        actors.summer(x+46,y+40,t)
-        actors.autumn(x-47,y-45,t)
-        actors.winter(x+48,y-44,t)
-    else
-        orrery(x,y+65,t)
-        lantern(x-54,y-28,t)
-        bird(x+47,y-39,t)
+    local q=t%240
+    opacity=alpha*math.min(1,(240-q)/18,q/18)
+    for _,slot in ipairs(lineups[1+math.floor(t/240)%#lineups]) do
+        actors[slot[1]](x+slot[2],y+slot[3],t)
     end
     opacity=1
     restore()
@@ -297,6 +286,7 @@ dofile('mod/GAME/solo/seasons/art.lua')(primitives,actors,scenes,base)
 dofile('mod/GAME/solo/dreams/art.lua')(primitives,actors,scenes,base)
 dofile('mod/GAME/solo/wonders/art.lua')(primitives,actors,scenes,base)
 dofile('mod/GAME/solo/frontiers/art.lua')(primitives,actors,scenes,base,A)
+dofile('mod/GAME/solo/journeys/art.lua')(primitives,actors,scenes,base)
 function A.background(key,t,last,state)
     tint('white',base[key])
     RenderRect('white',-192,192,-224,224)

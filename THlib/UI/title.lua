@@ -168,6 +168,7 @@ function stage_menu:init()
             end
             rows[#rows+1]={'返回',back,'Back',key='back'}
             selector=New(main_menu,entry.title..' · 选择关卡',rows,back)
+            selector.fit_row_text=SoloBoss and entry.id==SoloBoss.level
             local saved=scoredata.practice_chapters and scoredata.practice_chapters[tostring(entry.id)]
             for i,row in ipairs(rows) do if row.key==saved then selector.pos,selector._pos,selector.pos_pre=i,i,i end end
             menu.FadeOut(menu_stage_practice);menu.FadeIn(selector)

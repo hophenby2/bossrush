@@ -43,14 +43,14 @@ assert(P.allowed(100) and #P.cards(100)==#StageTest.catalog and #P.chapters(100)
 scoredata.menu_sc_pr={level=100,card_id=910012,pos=1}
 local mathMenu={};sc_pr_menu.init(mathMenu,function() end)
 assert(mathMenu.diffpos==13 and mathMenu.pos==12 and #mathMenu.spell==#StageTest.catalog,'实验符卡分类和稳定选卡记忆')
-assert(P.allowed(101) and #P.cards(101)==145 and #P.chapters(101)==16)
+assert(P.allowed(101) and #P.cards(101)==175 and #P.chapters(101)==19)
 scoredata.menu_sc_pr={level=101,card_id=920305,pos=1}
 local soloMenu={};sc_pr_menu.init(soloMenu,function() end)
-assert(soloMenu.diffpos==14 and soloMenu.pos==9 and #soloMenu.spell==87,'只显示符卡时保留前三战原选卡位置')
+assert(soloMenu.diffpos==14 and soloMenu.pos==9 and #soloMenu.spell==105,'只显示符卡时保留前三战原选卡位置')
 scoredata.onlyshowcard=false
 local all={};sc_pr_menu.init(all,function() end)
-assert(all.diffpos==14 and all.pos==15 and #all.spell==145,'恢复全部阶段时保留同一张末符')
-for i=4,16 do
+assert(all.diffpos==14 and all.pos==15 and #all.spell==175,'恢复全部阶段时保留同一张末符')
+for i=4,19 do
  scoredata.menu_sc_pr={level=101,card_id=920000+i*100+10,pos=1}
  for _,only in ipairs({true,false}) do
   scoredata.onlyshowcard=only

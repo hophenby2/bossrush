@@ -341,6 +341,8 @@ function main_menu:render()
     if self.practice_players then x=AndroidPortrait and AndroidPortrait.rendering and screen.width-36 or screen.width*.75 end
     local R, G, B
     local sub_x, sub_y = 0, 0
+    -- 单 Boss 选关共用原行距和点击区域，给描边和选中时的放大留出空间。
+    local text_size = self.fit_row_text and min(1.2, height / 20) or 1.2
     for i = 1, count do
         sub_x = cur_setting.easyrender and 0 or 4 + sin(timer / 2 + i * 45) * 2
         sub_y = cur_setting.easyrender and 0 or sin(timer / 3 + i * 30) * 2.5
@@ -351,7 +353,7 @@ function main_menu:render()
             xos = ui.menu.shake_range * sin(ui.menu.shake_speed * self.pos_changed)
             R, G, B = sp:HSVtoRGB(timer / 5, 0.1, 1)
             ui:RenderText(ttfname, "♪" .. self.text[i], x + xos + r2 * 60, y - i * height,
-                    1.2 + 0.2 * self.tri_alpha, Color(self.alpha * 255, R, G, B), "right", "vcenter")
+                    text_size + 0.2 * self.tri_alpha, Color(self.alpha * 255, R, G, B), "right", "vcenter")
             if self.sub_title[i] and self.sub_title[i]~='' then ui:RenderText(ttfname, self.sub_title[i], x + xos + r2 * 60 + sub_x, y - i * height + sub_y,
                     0.7 + 0.2 * self.tri_alpha, Color(self.alpha * 255, R, G, B), "left", "vcenter") end
         else
@@ -360,7 +362,7 @@ function main_menu:render()
                 G = G / 2
                 B = B / 2
             end
-            ui:RenderText(ttfname, self.text[i], x + r2 * 60, y - i * height, 1.2,
+            ui:RenderText(ttfname, self.text[i], x + r2 * 60, y - i * height, text_size,
                     Color(self.alpha * 255, R, G, B), "right", "vcenter")
             if self.sub_title[i] and self.sub_title[i]~='' then ui:RenderText(ttfname, self.sub_title[i], x + r2 * 60 + sub_x, y - i * height + sub_y, 0.7,
                     Color(self.alpha * 255, R, G, B), "left", "vcenter") end

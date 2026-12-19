@@ -134,6 +134,27 @@ longFight('retro',921600,'比特','经典电子游戏','TH09_5_1',{
     {'platforms','跳台'}, {'warp','迷宫「另一端的传送门」'},
     {'breakwall','连击「打碎彩色砖墙」'}, {'continueGame','「再来一局」'},
 })
+longFight('steam',921700,'铜鸣','蒸汽时代','TH09_5_1',{
+    {'stoke','添煤'}, {'gears','传动「咬合的双生齿轮」'},
+    {'pistons','往复活塞'}, {'pressure','锅炉「红线上的压力计」'},
+    {'whistle','汽笛'}, {'governor','调速「离心飞锤」'},
+    {'valves','阀门阵'}, {'loom','织机「经纬交错的工厂」'},
+    {'express','铁道「穿过晚霞的蒸汽专列」'}, {'industry','「大机器时代的第一声长鸣」'},
+})
+longFight('voyage',921800,'星舵','航海','TH08_NEW_1',{
+    {'wake','分浪'}, {'compass','测向「风玫瑰罗盘」'},
+    {'broadside','舷炮'}, {'anchors','锚泊「沉入海底的双锚」'},
+    {'pennants','信号旗'}, {'lighthouse','航标「灯塔划过浓雾」'},
+    {'reefs','穿礁'}, {'sextant','逐星「六分仪与南天十字」'},
+    {'monsoon','远洋「追赶地平线的季风」'}, {'homeport','「循着北极星回港」'},
+})
+longFight('park',921900,'绮游','游乐园','TH06_0',{
+    {'tickets','彩券'}, {'ferris','观览「云端摩天轮」'},
+    {'trampoline','弹簧床'}, {'carousel','巡游「旋转木马圆舞曲」'},
+    {'hoops','套圈'}, {'coaster','飞车「垂直回环过山车」'},
+    {'bumper','碰碰车'}, {'dropTower','失重「跳楼机倒数三秒」'},
+    {'juggle','压轴「小丑的七球杂耍」'}, {'closing','「闭园前的最后一圈」'},
+})
 C.byKey={}
 for _,fight in ipairs(C.fights) do
     C.byKey[fight.key]=fight

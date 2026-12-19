@@ -29,7 +29,7 @@ local function run(p)
     assert(#s.live==0 and peak>0,p.name)
     return peak
 end
-assert(#C.fights==16)
+assert(#C.fights==19)
 local reference=dofile('mod/GAME/th37/catalogue.lua').chapters[6].bosses[2].cards
 assert(#reference==10)
 for i,f in ipairs(C.fights) do
@@ -103,6 +103,9 @@ for _,test in ipairs({
     {'daybreak',56,2,205,96},
     {'mantle',76,1,104,26},
     {'continueGame',74,1,152,19},
+    {'industry',72,36,156,64},
+    {'homeport',44,25,156,72},
+    {'closing',55,1,193,24},
 }) do
     local key,p,n,q,m=unpack(test)
     local function count(t) return births(key,t,function() return true end) end
@@ -213,4 +216,49 @@ assert(M.step(gates,0,-176)==4)
 for _,b in ipairs(gates.live) do
     if b.age==0 then assert(b.x==-153 and b.y==148 and b.color==8) end
 end
-print('十六战 145 段全时限、分层时序、母弹消除与退场检查通过')
+-- 双齿轮每五帧各解开一齿。压力表的单个刻度和专列烟囱都能单独消掉。
+local gears=sample('gears',93)
+for t=93,129 do
+    if t>93 then M.step(gears,0,-176) end
+    local locked=0
+    for _,b in ipairs(gears.live) do if b.track then locked=locked+1 end end
+    assert(locked==64-8*math.floor((t-89)/5))
+end
+local gauge=sample('pressure',30)
+gauge.gauge[1].dead=true
+assert(M.step(gauge,0,-176)==0)
+for i=32,36 do M.step(gauge,0,-176) end
+assert(M.step(gauge,0,-176)==5)
+local train=sample('express',29)
+assert(M.step(train,0,-176)==8)
+train=sample('express',29)
+train.engine.dead=true
+assert(M.step(train,0,-176)==0)
+-- 灯塔仅沿六帧前的预告角发射。消掉右塔后不应再出现右侧的三粒。
+local lights=sample('lighthouse',1)
+local heading=lights.lamps[-1].light
+for i=2,6 do M.step(lights,0,-176) end
+lights.lamps[1].dead=true
+assert(M.step(lights,0,-176)==3)
+local middle=lights.live[#lights.live-1]
+assert(middle.x==-164 and middle.a==heading and middle.a~=lights.lamps[-1].light)
+lights=sample('lighthouse',169)
+assert(lights.lamps[1].light)
+M.step(lights,0,-176)
+assert(not lights.lamps[1].light)
+for i=171,174 do M.step(lights,0,-176) end
+assert(M.step(lights,0,-176)==6)
+-- 最低点的吊舱和回环顶点的头车各自发扇。碰碰车要在两车同时到达时才发星环。
+for _,gone in ipairs({false,true}) do
+    local wheel=sample('ferris',23)
+    wheel.gondolas[10].dead=gone
+    assert(M.step(wheel,0,-176)==(gone and 0 or 9))
+    local ride=sample('coaster',119)
+    ride.cars[1].dead=gone
+    assert(M.step(ride,0,-176)==(gone and 0 or 11))
+    local cars=sample('bumper',47)
+    cars.bumper[1].dead=gone
+    assert(M.step(cars,0,-176)==(gone and 1 or 30))
+    assert((cars.bumper[-1].track~=nil)==gone)
+end
+print('十九战 175 段全时限、分层时序、母弹消除与退场检查通过')
