@@ -20,7 +20,7 @@ local function check(fn,...)
     assert(count>0)
     for _,image in ipairs({'white','parimg1','parimg6'}) do assert(state[image],image..' 状态未重置') end
 end
-for _,t in ipairs({0,17,93,178,239,240,310,479,480,537,719,720,785,959,960,1729}) do
+for _,t in ipairs({0,17,93,178,239,240,310,479,480,537,719,720,785,959,960,1043,1199,1200,1729}) do
     check(A.preview,0,0,t,.6,105,146)
     for _,fight in ipairs(C.fights) do
         check(A.background,fight.key,t,t>=480)
@@ -38,4 +38,34 @@ local single=count
 s.pans[-1].dead=true
 check(A.background,'egypt',105,false,s)
 assert(both>single and single>count,'秤盘消除后悬链未消失')
-print('十三战的背景、主体和选关预览绘制参数及状态恢复检查通过')
+-- 取真实攻击帧检查提示消失与图块着色，含末符组合层。
+for _,key in ipairs({'aerie','volcano','retro'}) do
+    for i,p in ipairs(C.byKey[key].phases) do
+        local battle=M.new(p)
+        for t=0,(p.survival and 1800 or 240) do
+            M.step(battle,0,-176)
+            if t%20==0 then
+                check(A.background,key,t,p.survival,battle)
+                for _,b in ipairs(battle.live) do
+                    if b.tile then
+                        assert(b.style=='ball_mid_c')
+                        A.tile(b.x,b.y,b.color,math.min(255,80+b.age*15))
+                        assert(state.white,'像素块未恢复白图状态')
+                    end
+                end
+            end
+        end
+    end
+end
+for _,p in ipairs({C.byKey.aerie.phases[2],C.byKey.aerie.phases[8],C.byKey.volcano.phases[2],
+    C.byKey.volcano.phases[4],C.byKey.retro.phases[2]}) do
+    local battle=M.new(p)
+    M.step(battle,0,-176)
+    check(A.background,p.key,0,false,battle)
+    local before=count
+    for _,b in ipairs(battle.live) do b.dead=true end
+    M.step(battle,0,-176)
+    check(A.background,p.key,0,false,battle)
+    assert(count<before,p.name..' 消除母弹后提示未移除')
+end
+print('十六战的背景、主体、攻击提示和选关预览绘制参数及状态恢复检查通过')

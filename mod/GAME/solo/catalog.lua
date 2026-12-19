@@ -113,6 +113,27 @@ longFight('candy',921300,'蜜露','糖果','TH06_0',{
     {'wrapper','蝴蝶糖纸'}, {'icing','奶油「裱花师的齿轮」'},
     {'match','拼盘「七色糖果消消乐」'}, {'jar','「装不下的糖果罐」'},
 })
+longFight('aerie',921400,'云铎','天空之城','TH08_NEW_2',{
+    {'belfry','迎风廊'}, {'skybridge','悬桥「往返云端的信使」'},
+    {'shutters','百叶窗'}, {'roseglass','天钟「十二瓣琉璃彩窗」'},
+    {'beacon','引航灯'}, {'flotilla','空港「乘风起航的白帆」'},
+    {'waterfall','倒流瀑布'}, {'transit','天轨「三线交会站」'},
+    {'inverted','倒悬「穹顶下的整座城」'}, {'daybreak','「钟声飞向黎明」'},
+})
+longFight('volcano',921500,'烬牙','火山','TH10_2',{
+    {'cinders','余烬'}, {'vents','地火「三座呼吸的火山口」'},
+    {'fault','地裂'}, {'obsidian','火山弹「黑曜石的雨季」'},
+    {'thermal','热浪折射'}, {'magma','岩浆房「沸腾的熔岩湖」'},
+    {'shockwave','冲击波'}, {'ashfall','灰降「白昼化为黑夜」'},
+    {'caldera','破火山口「山巅崩落」'}, {'mantle','「地心仍在燃烧」'},
+})
+longFight('retro',921600,'比特','经典电子游戏','TH09_5_1',{
+    {'dpad','方向键'}, {'paddles','弹珠「永不停歇的接球手」'},
+    {'tailbyte','像素长蛇'}, {'lineclear','消行「最后一块拼图」'},
+    {'raceway','弯道竞速'}, {'squadron','编队「八位机飞行中队」'},
+    {'platforms','跳台'}, {'warp','迷宫「另一端的传送门」'},
+    {'breakwall','连击「打碎彩色砖墙」'}, {'continueGame','「再来一局」'},
+})
 C.byKey={}
 for _,fight in ipairs(C.fights) do
     C.byKey[fight.key]=fight

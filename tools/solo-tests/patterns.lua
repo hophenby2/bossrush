@@ -29,7 +29,7 @@ local function run(p)
     assert(#s.live==0 and peak>0,p.name)
     return peak
 end
-assert(#C.fights==13)
+assert(#C.fights==16)
 local reference=dofile('mod/GAME/th37/catalogue.lua').chapters[6].bosses[2].cards
 assert(#reference==10)
 for i,f in ipairs(C.fights) do
@@ -100,6 +100,9 @@ for _,test in ipairs({
     {'blackout',78,1,174,68},
     {'barque',109,27,152,2},
     {'jar',49,3,128,74},
+    {'daybreak',56,2,205,96},
+    {'mantle',76,1,104,26},
+    {'continueGame',74,1,152,19},
 }) do
     local key,p,n,q,m=unpack(test)
     local function count(t) return births(key,t,function() return true end) end
@@ -165,4 +168,49 @@ while not center.dead do
     if dy<0 and center.dy>0 then rebounds=rebounds+1 end
 end
 assert(rebounds==2 and center.y< -272)
-print('十三战 115 段全时限、分层时序、母弹消除与退场检查通过')
+-- 彩窗跟随钟楼展开。第 91 帧只有十二个外尖脱离，内圈保持到第 143 帧。
+local glass=sample('roseglass',90)
+local function attached()
+    local count=0
+    for _,b in ipairs(glass.live) do
+        if b.track then
+            count=count+1
+            local r=math.sqrt((b.x-glass.x)^2+(b.y-glass.y)^2)
+            assert(math.abs(r-b.radius)<1e-6,'彩窗与钟楼偏心')
+        end
+    end
+    return count
+end
+assert(attached()==96)
+M.step(glass,0,-176)
+assert(attached()==84)
+for i=92,142 do M.step(glass,0,-176) end
+assert(attached()==12)
+M.step(glass,0,-176)
+assert(attached()==0)
+-- 飞石第 72 帧在预告位置碎裂，提前消除后不留碎片。
+local rock=sample('obsidian',71)
+local parent=rock.live[1]
+assert(M.step(rock,0,-176)==24 and parent.dead)
+for _,b in ipairs(rock.live) do
+    if b.age==0 then assert(b.x==parent.tx and b.y==parent.ty) end
+end
+rock=sample('obsidian',71)
+rock.live[1].dead=true
+assert(M.step(rock,0,-176)==0)
+-- 两球同时碰到最外侧砖列。少一块砖就少三颗星，消掉一颗球则另一侧独立结算。
+local wall=sample('breakwall',17)
+assert(M.step(wall,0,-176)==18)
+wall=sample('breakwall',17)
+wall.live[3].dead=true
+assert(M.step(wall,0,-176)==15)
+wall=sample('breakwall',17)
+wall.live[1].dead=true
+assert(M.step(wall,0,-176)==9)
+local gates=sample('warp',47)
+gates.live[1].dead=true
+assert(M.step(gates,0,-176)==4)
+for _,b in ipairs(gates.live) do
+    if b.age==0 then assert(b.x==-153 and b.y==148 and b.color==8) end
+end
+print('十六战 145 段全时限、分层时序、母弹消除与退场检查通过')

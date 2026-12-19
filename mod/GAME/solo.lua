@@ -32,6 +32,10 @@ function Shot:init(b)
 end
 function Shot:frame() sync(self) end
 function Shot:render()
+    if self.solo_shot.tile then
+        Art.tile(self.x,self.y,self.solo_shot.color,self._a)
+        return
+    end
     if self.solo_shot.style=='square' then
         Art.ice(self.x,self.y,self.rot,self._a,self.solo_shot.color)
         return
