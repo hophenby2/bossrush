@@ -20,7 +20,7 @@ local function check(fn,...)
     assert(count>0)
     for _,image in ipairs({'white','parimg1','parimg6'}) do assert(state[image],image..' 状态未重置') end
 end
-for _,t in ipairs({0,17,93,178,239,240,310,479,480,537,719,720,785,959,960,1043,1199,1200,1280,1439,1440,1729}) do
+for _,t in ipairs({0,17,93,178,239,240,310,479,480,537,719,720,785,959,960,1043,1199,1200,1280,1439,1440,1504,1679,1680,1729}) do
     check(A.preview,0,0,t,.6,105,146)
     for _,fight in ipairs(C.fights) do
         check(A.background,fight.key,t,t>=480)
@@ -72,4 +72,22 @@ for _,p in ipairs({C.byKey.aerie.phases[2],C.byKey.aerie.phases[8],C.byKey.volca
     check(A.background,p.key,0,false,battle)
     assert(count<before,p.name..' 消除母弹后提示未移除')
 end
-print('十九战的背景、主体、攻击提示和选关预览绘制参数及状态恢复检查通过')
+-- 题诗从右到左逐字出现。每一联成形后核对十四个字的绘制顺序。
+local score=dofile('mod/GAME/solo/river/score.lua')
+local river=M.new(C.byKey.river.phases[1])
+local letters={}
+function Color(a,r,g,b) assert(a>=0 and a<=255);return r end
+function RenderTTF2(font,ch,x,y,size,c,align)
+    assert(font=='sc_menu' and #ch==3 and math.abs(x)<186 and y<200 and size>0 and align=='centerpoint')
+    if c==254 then letters[#letters+1]=ch end
+end
+for t=0,score.duration-1 do
+    M.step(river,0,-176)
+    local k,p=score.clock(t)
+    if p%30==0 or p==419 then
+        letters={}
+        check(A.background,'river',t+60,true,river)
+        if p==120 then assert(table.concat(letters)==table.concat(score.lines[k])) end
+    end
+end
+print('十九战及长符的背景、主体、题诗、提示和选关预览绘制参数及状态恢复检查通过')

@@ -109,7 +109,8 @@ local function makeCard(fight,def,final)
         self.solo_state,scene.solo_state=state,state
         scene.solo_bg.final=final
         self.solo_delay=def.normal and 30 or 60
-        self.colli=true;SetAttr(self,'colli',true)
+        local solid=not fight.bodiless
+        self.colli=solid;SetAttr(self,'colli',solid)
     end
     function card:frame()
         local s=self.solo_state
@@ -151,8 +152,15 @@ local function register(fight)
         self.otherboss={}
         self.a,self.b,self.rect=14,14,false
         self._bosssys.aura.hide=true
+        if fight.bodiless then
+            -- 只保留耐久计时和结算。月轮由独立子弹围成，圆内没有体术判定。
+            self.colli=false;SetAttr(self,'colli',false)
+            self.ui.no_pointer,self.ui.drawname=true,false
+            self.no_killeff=true
+        end
     end
     function Actor:render()
+        if fight.bodiless then return end
         boss.render(self)
         if not self.hide then Art.boss(fight.key,self.x,self.y,self.ani,self.dmgt>0) end
     end

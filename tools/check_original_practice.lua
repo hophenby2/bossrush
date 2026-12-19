@@ -131,9 +131,14 @@ for i,key in ipairs({'neon','egypt','candy','aerie','volcano','retro','steam','v
     group.PracticeStart('Spell Practice@Spell Practice',true)
     check(state.var.solo_key==key and snapshot.fixed and state.var.cheat,'新战末符按追加索引选择 Boss')
 end
+state.var.sc_group={101,176}
+group.PracticeStart('Spell Practice@Spell Practice',true)
+check(state.var.solo_key=='river' and snapshot.fixed and state.var.cheat,'长符单卡按追加索引进入')
+group.PracticeStart(SoloBoss.stageName,false)
+check(state.var.solo_key=='river' and snapshot.fixed and not state.var.cheat,'长符整场使用常规判定')
 group.PracticeStart('TH34@BossRush',false)
 check(not state.var.solo_key and not state.var.__solo_version,'切回原作练习清理单 Boss 战标记')
-local expected={137,105,85,129,80,121,91,123,90,117,111,#TH43.units(),#StageTest.catalog,175}
+local expected={137,105,85,129,80,121,91,123,90,117,111,#TH43.units(),#StageTest.catalog,176}
 for i,entry in ipairs(catalog.stages) do
     local units=entry.level>=100 and catalog.cards(entry.level) or F.units(entry.level)
     check(#units==expected[i],'原作条目覆盖数：'..entry.code)
@@ -179,7 +184,7 @@ local spellMenu={}
 KeyCodeToName=function() return {} end
 sc_pr_menu.TweakCard(spellMenu,false,false)
 -- 汇总页按练习候选计数，排除空过渡、低难度分支和祈华梦占位阶段。
-check(#spellMenu.spells==15 and #spellMenu.spells[15]==1282+#StageTest.catalog+175,'符卡练习包含全部作品和汇总页')
+check(#spellMenu.spells==15 and #spellMenu.spells[15]==1282+#StageTest.catalog+176,'符卡练习包含全部作品和汇总页')
 for tab,entry in ipairs(catalog.stages) do
     local rows=spellMenu.spells[tab]
     for i,row in ipairs(rows) do

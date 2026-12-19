@@ -152,6 +152,7 @@ end
 local actors={tide=lantern,orbit=orrery,ink=bird}
 -- 每组依次列出角色和相对选关中心的偏移。新增阵容只需在表首追加。
 local lineups={
+    {{'river',0,0}},
     {{'steam',0,52},{'voyage',-49,-38},{'park',48,-39}},
     {{'aerie',0,49},{'volcano',-48,-37},{'retro',48,-37}},
     {{'neon',0,54},{'egypt',-50,-36},{'candy',49,-37}},
@@ -287,6 +288,7 @@ dofile('mod/GAME/solo/dreams/art.lua')(primitives,actors,scenes,base)
 dofile('mod/GAME/solo/wonders/art.lua')(primitives,actors,scenes,base)
 dofile('mod/GAME/solo/frontiers/art.lua')(primitives,actors,scenes,base,A)
 dofile('mod/GAME/solo/journeys/art.lua')(primitives,actors,scenes,base)
+dofile('mod/GAME/solo/river/art.lua')(primitives,actors,scenes,base)
 function A.background(key,t,last,state)
     tint('white',base[key])
     RenderRect('white',-192,192,-224,224)

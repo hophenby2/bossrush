@@ -155,6 +155,13 @@ longFight('park',921900,'绮游','游乐园','TH06_0',{
     {'bumper','碰碰车'}, {'dropTower','失重「跳楼机倒数三秒」'},
     {'juggle','压轴「小丑的七球杂耍」'}, {'closing','「闭园前的最后一圈」'},
 })
+-- 单张长耐久，仍使用统一的计时、消弹和练习结算。
+local river=dofile('mod/GAME/solo/river/score.lua')
+C.fights[#C.fights+1]={
+    key='river',name='江月',title='长符 · 春江花月夜',music='TH10_4',bodiless=true,
+    phases={{id=922001,attack='river',name='「春江花月夜」',survival=true,
+        seconds=1+river.duration/60,hp=1000000}},
+}
 C.byKey={}
 for _,fight in ipairs(C.fights) do
     C.byKey[fight.key]=fight

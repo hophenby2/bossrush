@@ -29,14 +29,16 @@ local function run(p)
     assert(#s.live==0 and peak>0,p.name)
     return peak
 end
-assert(#C.fights==19)
+assert(#C.fights==20)
 local reference=dofile('mod/GAME/th37/catalogue.lua').chapters[6].bosses[2].cards
 assert(#reference==10)
 for i,f in ipairs(C.fights) do
-    assert(C.byKey[f.key]==f and #f.phases==(i<=3 and 5 or 10))
+    assert(C.byKey[f.key]==f and #f.phases==(f.key=='river' and 1 or i<=3 and 5 or 10))
     for j,p in ipairs(f.phases) do
         assert(not ids[p.id] and p.id==920000+100*i+j and not byAttack[p.attack])
-        if i<=3 then
+        if f.key=='river' then
+            assert(f.bodiless and p.id==922001 and p.survival and not p.normal and p.seconds==127)
+        elseif i<=3 then
             assert((not not p.normal)==(j==1 or j==3))
         else
             assert(p.normal==not reference[j].spell and p.seconds==reference[j].seconds)
@@ -261,4 +263,4 @@ for _,gone in ipairs({false,true}) do
     assert(M.step(cars,0,-176)==(gone and 1 or 30))
     assert((cars.bumper[-1].track~=nil)==gone)
 end
-print('十九战 175 段全时限、分层时序、母弹消除与退场检查通过')
+print('十九战及长符共 176 段全时限、分层时序、母弹消除与退场检查通过')
