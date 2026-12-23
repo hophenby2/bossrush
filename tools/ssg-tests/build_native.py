@@ -104,6 +104,9 @@ def inputs(cache, oracle=False):
 def build(out, cache=None, sanitize=False, oracle=False, *, ndk=None, abi=None, jobs=6):
     cache = Path(cache or ROOT / 'macos/.cache/ssg')
     files,includes=inputs(cache,oracle)
+    # BSM and SSG export disjoint C symbols from the bundled native library.
+    bsm=ROOT/'native/bsm'
+    if not oracle:files+=sorted(bsm.rglob('*.cpp'))
     generated = cache/'source'
     flags = ['-O2','-g','-fPIC','-fvisibility=hidden','-DHATOYAMA_API_LIB','-Wno-unknown-pragmas',
              *('-I'+str(path) for path in includes)]
@@ -122,7 +125,7 @@ def build(out, cache=None, sanitize=False, oracle=False, *, ndk=None, abi=None, 
     if sanitize:
         flags+=['-fsanitize=address,undefined','-fno-omit-frame-pointer']
         link+=['-fsanitize=address,undefined']
-    deps = b''.join(p.read_bytes() for directory in (NATIVE, generated) for p in sorted(directory.rglob('*')) if p.is_file())
+    deps = b''.join(p.read_bytes() for directory in (NATIVE, generated, bsm) for p in sorted(directory.rglob('*')) if p.is_file())
     signature = hashlib.sha256(deps + repr((str(compiler),flags,link,files)).encode()).hexdigest()
     stamp = cache / 'signature'
     out = Path(out)
@@ -132,7 +135,8 @@ def build(out, cache=None, sanitize=False, oracle=False, *, ndk=None, abi=None, 
         return out
     def compile_one(src):
         obj = cache / (hashlib.sha256(str(src).encode()).hexdigest()[:16] + '.o')
-        subprocess.run([compiler, *flags, '-c', str(src), '-o', str(obj)], check=True)
+        extra=['-std=c++17','-Wno-deprecated-declarations','-Wno-switch'] if src.is_relative_to(bsm) else []
+        subprocess.run([compiler, *flags, *extra, '-c', str(src), '-o', str(obj)], check=True)
         return obj
     with ThreadPoolExecutor(max_workers=jobs) as pool:
         objects = list(pool.map(compile_one, files))

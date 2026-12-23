@@ -1,0 +1,2 @@
+# The ph3 archive uses byte offsets into UTF-8 source text.
+/Resources/BSM/script.bin binary

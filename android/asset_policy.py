@@ -13,7 +13,7 @@ DREAMER_SYSTEM = {'ConfigNumber.png', 'Num_s.png', 'TextBox.png', 'TextIcon.png'
 RUNTIME_SUFFIXES={'.lua','.png','.wav','.flac','.ogg','.ttf','.otf','.fnt','.psi','.hlsl','.vert','.frag'}
 DIAGNOSTIC_SCRIPTS={
     'official_six.lua','official_six_test.lua','official_six_sequence_test.lua',
-    'official_pc98_sequence_test.lua','official_six_war_test.lua','ssg_sequence_test.lua','ssg_test.lua',
+    'official_pc98_sequence_test.lua','official_six_war_test.lua','ssg_sequence_test.lua','ssg_test.lua','bsm_sequence_test.lua','bsm_test.lua',
     'atlas_usage_trace.lua','background_probe.lua','boss_visual_probe.lua','collision_check.lua',
     'content_check.lua','drops_check.lua','fog_check.lua','graphics_check.lua','image_probe.lua',
     'jit_constants_check.lua','performance_case.lua','performance_probe.lua','profiler.lua',
@@ -49,7 +49,7 @@ def include_asset(path):
     if path.startswith(('THlib/save/web/','THlib/net/')):return False
     if path in {'THlib/save/service.lua','THlib/save/transport.lua'}:return False
     if relative.suffix.lower() not in RUNTIME_SUFFIXES and not (
-        path.startswith('Resources/SSG/data/') and relative.suffix=='.bin'
+        path=='Resources/BSM/script.bin' or path.startswith('Resources/SSG/data/') and relative.suffix=='.bin'
         or
         path.startswith('Resources/ports/dreamer/res/likedreamer/text/') and relative.suffix=='.csv'
         or path in {'Resources/ports/theis/EISlib/lib/music.info','Resources/ports/theis/EISlib/lib/soundeffect.info'}

@@ -142,6 +142,7 @@ function F.units(level)
     if level==45 then return assert(TH47,'封魔录未载入').units() end
     if level==46 then return assert(TH48,'幻想乡未载入').units() end
     if level==47 then return assert(TH49,'怪绮谈未载入').units() end
+    if level==49 then return assert(TH51,'魔宝城未载入').units() end
     if level==48 then return assert(TH50,'秋霜玉未载入').units() end
     F.install()
     local out,seen={},{}

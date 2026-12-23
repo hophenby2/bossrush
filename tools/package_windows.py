@@ -61,6 +61,10 @@ def package(version,optimize=False,compression_profile=None,prepared=None,resour
     exe=ENGINE_ROOT/'LuaSTGSub.exe';data=exe.read_bytes();header=struct.unpack_from('<I',data,0x3c)[0]
     assert data[:2]==b'MZ' and data[header:header+4]==b'PE\0\0' and struct.unpack_from('<H',data,header+4)[0]==0x8664,'需要有效Windows x64引擎'
     check_six_engine(ROOT,data)
+    bsm_header=ROOT/'native/bsm/bridge.h'
+    exports=re.findall(rb'^BSM_PUBLIC .*?\b(BRBSM_\w+)\(',bsm_header.read_bytes(),re.M)
+    if not exports or any(name+b'\0' not in data for name in exports):
+        raise RuntimeError('引擎缺少魔宝城接口，请用 windows/build_source_mesh.py 重建')
     ssg_header=ROOT/'native/ssg/bridge.h'
     if ssg_header.is_file():
         exports=re.findall(rb'^BRSSG_API .*?\b(BRSSG_\w+)\(',ssg_header.read_bytes(),re.M)
@@ -100,6 +104,7 @@ def package(version,optimize=False,compression_profile=None,prepared=None,resour
         files['windows/atlas_textures.lua']=ROOT/'windows/atlas_textures.lua'
     files['windows/archive.lua']=ROOT/'windows/archive.lua'
     if ssg_header.is_file():
+        files['windows/ph3-LICENSE.txt']=ROOT/'native/bsm/ph3/LICENSE'
         files['windows/SSG-LICENSE.txt']=ROOT/'native/ssg/upstream/LICENSE'
     names=sorted(set(files)|set(generated)|set(aliases)|{'windows/file_index.lua','windows/resume-version.txt','windows/package.lua','windows/resources.lua'})
     generated['windows/file_index.lua']=('return {\n'+''.join(' '+json.dumps(n,ensure_ascii=False)+',\n' for n in names)+'}\n').encode('utf-8')

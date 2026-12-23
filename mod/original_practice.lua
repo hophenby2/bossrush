@@ -19,6 +19,7 @@ local P={stages={
     {code='TH48',level=46,title='幻想乡原作'},
     {code='TH49',level=47,title='怪绮谈原作'},
     {code='TH50',level=48,title='秋霜玉原作'},
+    {code='TH51',level=49,title='魔宝城原作'},
 }}
 function P.allowed(level)
     for _,entry in ipairs(P.stages) do if entry.level==level then return true end end

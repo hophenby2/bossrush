@@ -368,6 +368,7 @@ def prepare_assets():
             atlas_report['logical_images'],atlas_report['textures_before'],atlas_report['textures_after'],
             (atlas_report['zip_bytes_before']-atlas_report['zip_bytes_after'])/1048576,atlas_report['prepare_seconds']),flush=True)
     from texture_atlas import manifest as atlas_manifest
+    shutil.copy2(GAME/'native/bsm/ph3/LICENSE',destination/'ph3-LICENSE.txt')
     shutil.copy2(GAME/'native/ssg/upstream/LICENSE',destination/'SSG-LICENSE.txt')
     write_utf8(destination/'asset_atlases.lua',atlas_manifest(atlas_frames))
     write_utf8(BUILD/'asset-pruning.json', json.dumps(excluded, ensure_ascii=False, indent=2)+'\n')

@@ -3,7 +3,7 @@
 local T={}
 function T.install()
  local f=assert(io.open('User/official-six-request.json','rb'));local q=DeSerialize(f:read('*a'));f:close()
- local levels={[11]=42,[12]=43,[16]=44,[2]=45,[4]=46,[5]=47};if q.game==100 then levels[100]=48 end;local level=q.game==0 and 0 or assert(levels[q.game]);local games={};for game,index in pairs(levels)do games[index]=game end;local cases={}
+ local levels={[11]=42,[12]=43,[16]=44,[2]=45,[4]=46,[5]=47};if q.game==100 then levels[100]=48 elseif q.game==101 then levels[101]=49 end;local level=q.game==0 and 0 or assert(levels[q.game]);local games={};for game,index in pairs(levels)do games[index]=game end;local cases={}
  local report={run_id=q.run_id,source_fingerprint=q.source_fingerprint,game=q.game,records={},passed=false,finished=false}
  -- 有效对象由引擎对象表强引用；这里只追踪身份，不为已回收的世界延长Lua生命周期。
  local begun,complete,frames,current,returning=false,false,0,nil,false;local roots=setmetatable({},{__mode='k'});local work
@@ -29,6 +29,9 @@ function T.install()
     if a and a.id==phase.enemy and(not target or a.own_boss_id==0)then target=a end
    end end
    if target then x,px=target.final_pos.pos.x,runtime.player.pos.x;dy=400-runtime.player.pos.y end
+  elseif level==49 then
+   local n=require('ffi').new('int[1]');local rows=r.lib.BRBSM_Targets(n)
+   for i=0,n[0]-1 do if rows[i].boss~=0 and rows[i].r>0 then x,px=rows[i].x-192,player.x;dy=400-(224-player.y);break end end
   elseif level==48 then
    local a=work.session.practice.target(r.lib,0,current.ssg_slot)or work.session.practice.target(r.lib)
    if a then x,px=a.x/64-320,player.x;dy=430-(240-player.y)end
@@ -45,12 +48,12 @@ function T.install()
    end
   end
   local ax,ay=RogueAffixes.touchDelta(1,1,player)
-  if x and px then local d=(x-px)*(ax<0 and -1 or 1);local eps=level>=46 and level~=48 and 16 or 2;KeyState.left,KeyState.right=d< -eps,d>eps end
-  if dy then local d=dy*(ay<0 and -1 or 1);local eps=level>=46 and level~=48 and 32 or 2;KeyState.up,KeyState.down=d< -eps,d>eps end
+  if x and px then local d=(x-px)*(ax<0 and -1 or 1);local eps=level>=46 and level<48 and 16 or 2;KeyState.left,KeyState.right=d< -eps,d>eps end
+  if dy then local d=dy*(ay<0 and -1 or 1);local eps=level>=46 and level<48 and 32 or 2;KeyState.up,KeyState.down=d< -eps,d>eps end
  end
  local function launch()
   work=GameContent.ports[level];local selected={}
-  for game,index in pairs(levels)do if q.game==0 or game==q.game then selected[#selected+1]=assert(GameContent.ports[index]);cases[index]=dofile('mod/GAME/original/'..(game==100 and'ssg'or game)..'/practice.lua').by_id end end
+  for game,index in pairs(levels)do if q.game==0 or game==q.game then selected[#selected+1]=assert(GameContent.ports[index]);cases[index]=game==101 and TH51.session.practice.by_id or dofile('mod/GAME/original/'..(game==100 and'ssg'or game)..'/practice.lua').by_id end end
   local filters=RogueTen.defaultFilters('affixed')
   for code in pairs(filters.stages)do filters.stages[code]=false end;for game,index in pairs(levels)do if q.game==0 or game==q.game then filters.stages['TH'..(index+2)]=true end end
   filters.cards.survival=true;filters.rules.disable_tech=true
@@ -66,7 +69,7 @@ function T.install()
   end
   if q.tags then RogueAffixes.draw=function()local out={};for i,id in ipairs(q.tags)do assert(RogueAffixes.terms[id]);out[i]=id end;return out end end
   for _,selectedWork in ipairs(selected)do for _,card in pairs(selectedWork.cards)do local previous=card.del
-   if q.game==100 then local init=card.init;card.init=function(o)init(o);assert(work.session.active.project,'战记没有使用项目自机');o.ssg_root.options.manual=true end end
+   if q.game==100 or q.game==101 then local init=card.init;card.init=function(o)init(o);assert(work.session.active.project,'战记没有使用项目自机');local root=o.ssg_root or o.bsm_root;root.options.manual=true end end
    card.del=function(o)
     local _,r=active()
     if current and r and IsValid(r)and not r.stopped then
@@ -166,11 +169,11 @@ function T.install()
   end,debug.traceback)
   if not ok then fail(err)end;return complete
  end
- FrameFunc=function()for _=1,8 do if one()then return true end end;return false end
+ FrameFunc=function()for _=1,(q.game==101 and q.steps_per_draw or 8)do if one()then return true end end;return false end
  RenderFunc=function()
   if complete then return end
   local ok,err=xpcall(function()render();local _,r=active()
-   if q.game==100 and r and IsValid(r)and not r.stopped and r.renders>0 then r.options.manual=false end
+   if (q.game==100 or q.game==101)and r and IsValid(r)and not r.stopped and r.renders>0 then r.options.manual=false end
    if current and r and IsValid(r)and not r.stopped and r.ticks>=180 and not current.captured then
     plus.CreateDirectory('snapshot');Snapshot('snapshot/war-six-'..q.game..'-'..current.index..'.png');current.captured=true
    end

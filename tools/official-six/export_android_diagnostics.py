@@ -4,20 +4,20 @@ import argparse,hashlib,json,re
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[2]
-NAMES=('official_six_test.lua','official_six_sequence_test.lua','official_pc98_sequence_test.lua','official_six_war_test.lua','ssg_test.lua','ssg_sequence_test.lua')
+NAMES=('official_six_test.lua','official_six_sequence_test.lua','official_pc98_sequence_test.lua','official_six_war_test.lua','ssg_test.lua','ssg_sequence_test.lua','bsm_test.lua','bsm_sequence_test.lua')
 
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--check',action='store_true');a=p.parse_args();records={}
  for name in NAMES:
   source=ROOT/'macos/lua'/name;text=source.read_text()
   text=text.replace("assert(os.getenv('BOSSRUSH_MAC_CASE_CONFIG'))","'User/official-six-request.json'")
-  if name=='ssg_test.lua':
+  if name in ('ssg_test.lua','bsm_test.lua'):
    text,n=re.subn(r"report.window=assert\(lstg.MacWindowState\)\(\);assert\([^\n]+","report.window=AndroidSixValidation.state()",text)
    assert n==1
    text=text.replace('report.window=lstg.MacWindowState()','report.window=AndroidSixValidation.state()')
    text=text.replace('cc.Director:getInstance():setAnimationInterval(1/1000)','if request.fast then cc.Director:getInstance():setAnimationInterval(1/1000)end')
    text=text.replace('if not current then return end','if not current or request.probe_touch then return end',1)
-  elif name=='ssg_sequence_test.lua':
+  elif name in ('ssg_sequence_test.lua','bsm_sequence_test.lua'):
    text,n=re.subn(r"r.window=assert\(lstg.MacWindowState\)\(\);assert\([^\n]+","r.window=AndroidSixValidation.state()",text)
    assert n==1
   elif name=='official_six_war_test.lua':

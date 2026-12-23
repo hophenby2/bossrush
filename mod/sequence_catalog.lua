@@ -56,6 +56,9 @@ addNative('th05_extra','怪绮谈 · Extra',47,'extra','th05')
 for _,d in ipairs({'easy','normal','hard','lunatic','extra'})do
     addNative('ssg_'..d,'秋霜玉 · '..({easy='Easy',normal='Normal',hard='Hard',lunatic='Lunatic',extra='Extra'})[d],48,d,'ssg')
 end
+for _,d in ipairs({'easy','normal','hard','lunatic'})do
+    addNative('bsm_'..d,'魔宝城 · '..({easy='Easy',normal='Normal',hard='Hard',lunatic='Lunatic'})[d],49,d,'bsm')
+end
 C.byKey={}
 for _,entry in ipairs(C.entries) do C.byKey[entry.key]=entry end
 function C.get(key) return C.byKey[key] end
@@ -99,7 +102,7 @@ function C.chapterAllowed(entry,chapter,player)
 end
 local function selected(entry,row,player)
     if entry.native=='thbdb' then return row.difficulty==(entry.difficulty=='extra' and 5 or 4) end
-    if entry.native=='ssg' then return row.difficulty==({easy=0,normal=1,hard=2,lunatic=3,extra=4})[entry.difficulty] end
+    if entry.native=='ssg' or entry.native=='bsm' then return row.difficulty==({easy=0,normal=1,hard=2,lunatic=3,extra=4})[entry.difficulty] end
     local card=row.unit.sc_group[1].card
     local id=card.source_card_id or card.card_id
     if entry.level==30 and row.chapter=='4' and row.role=='boss' then

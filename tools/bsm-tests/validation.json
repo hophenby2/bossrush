@@ -1,0 +1,255 @@
+{
+  "game": "Book of Star Mythology 1.00",
+  "script_sha256": "9956421a0b96b1ce191170c5eb63243de6f5df98f02176e2f95b3f40ab87e94f",
+  "mac_practice": {
+    "entries": 313,
+    "ticks": 1173917,
+    "shots": 3671401
+  },
+  "mac_sequence": [
+    {
+      "key": "bsm_lunatic",
+      "machine": "reimu_a",
+      "frames": 171943,
+      "chapter_ticks": [
+        18456,
+        17988,
+        24756,
+        25206,
+        29292,
+        55372
+      ],
+      "chapter_shots": [
+        42738,
+        29307,
+        60566,
+        177045,
+        94933,
+        193458
+      ],
+      "scene_scripts": [
+        13,
+        10,
+        13,
+        15,
+        15,
+        17
+      ]
+    },
+    {
+      "key": "bsm_normal",
+      "machine": "project:reimu_player",
+      "frames": 169747,
+      "chapter_ticks": [
+        15162,
+        17562,
+        22956,
+        24378,
+        31020,
+        57656
+      ],
+      "chapter_shots": [
+        10248,
+        15159,
+        39455,
+        89441,
+        76894,
+        139484
+      ],
+      "scene_scripts": [
+        11,
+        10,
+        13,
+        15,
+        15,
+        17
+      ]
+    }
+  ],
+  "mac_war": {
+    "frames": 96559,
+    "completed": 38,
+    "moves": 43460313,
+    "ids": [
+      510236,
+      510241,
+      510238,
+      510239,
+      510248,
+      510246,
+      510250,
+      510252,
+      510251,
+      510262,
+      510259,
+      510260,
+      510256,
+      510255,
+      510261,
+      510272,
+      510271,
+      510270,
+      510276,
+      510267,
+      510268,
+      510275,
+      510288,
+      510287,
+      510308,
+      510310,
+      510286,
+      510285,
+      510312,
+      510294,
+      510293,
+      510292,
+      510297,
+      510302,
+      510299,
+      510300,
+      510301,
+      510305
+    ]
+  },
+  "windows_x64_wine_luajit": [
+    {
+      "road": "road01.dnh",
+      "craft": 0,
+      "ticks": 18816,
+      "shots": 44650,
+      "phases": 13,
+      "quads": 105132,
+      "moves": 6629120
+    },
+    {
+      "road": "road02.dnh",
+      "craft": 1,
+      "ticks": 15918,
+      "shots": 23883,
+      "phases": 10,
+      "quads": 57664,
+      "moves": 3036305
+    },
+    {
+      "road": "road03.dnh",
+      "craft": 2,
+      "ticks": 28434,
+      "shots": 77753,
+      "phases": 13,
+      "quads": 171203,
+      "moves": 8782391
+    },
+    {
+      "road": "road04.dnh",
+      "craft": 3,
+      "ticks": 20472,
+      "shots": 104968,
+      "phases": 15,
+      "quads": 110722,
+      "moves": 5791776
+    },
+    {
+      "road": "road05.dnh",
+      "craft": 4,
+      "ticks": 20832,
+      "shots": 45261,
+      "phases": 15,
+      "quads": 125453,
+      "moves": 6435375
+    },
+    {
+      "road": "road06.dnh",
+      "craft": 5,
+      "ticks": 44515,
+      "shots": 127744,
+      "phases": 17,
+      "quads": 309419,
+      "moves": 19015856
+    }
+  ],
+  "android_arm64": {
+    "entries": [
+      "510001/original:reimu_a",
+      "510001/project:reimu_player",
+      "510002/original:reimu_a",
+      "510002/project:reimu_player",
+      "510005/original:reimu_a",
+      "510005/project:reimu_player"
+    ],
+    "renderer": "OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.1 git hash: fbf66f49c7cc)) / Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver-5.0.0)) / GL error=0",
+    "sequence": {
+      "key": "bsm_normal",
+      "machine": "reimu_a",
+      "frames": 168532,
+      "chapter_ticks": [
+        15678,
+        18000,
+        24540,
+        25008,
+        28800,
+        55401
+      ],
+      "chapter_shots": [
+        10691,
+        15745,
+        44087,
+        87639,
+        62225,
+        143380
+      ],
+      "scene_scripts": [
+        11,
+        10,
+        13,
+        15,
+        15,
+        17
+      ]
+    },
+    "war": {
+      "frames": 86861,
+      "completed": 38,
+      "moves": 39438383,
+      "ids": [
+        510238,
+        510239,
+        510307,
+        510242,
+        510248,
+        510249,
+        510245,
+        510252,
+        510251,
+        510255,
+        510259,
+        510260,
+        510256,
+        510262,
+        510263,
+        510272,
+        510271,
+        510267,
+        510275,
+        510270,
+        510268,
+        510273,
+        510288,
+        510285,
+        510308,
+        510289,
+        510286,
+        510313,
+        510310,
+        510298,
+        510301,
+        510302,
+        510297,
+        510292,
+        510299,
+        510294,
+        510303,
+        510295
+      ]
+    }
+  }
+}

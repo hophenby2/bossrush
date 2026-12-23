@@ -30,6 +30,7 @@ def resources():
  payload+=shared_patch_hash()+(ROOT/'patch_engine.py').read_text()
  payload+=''.join(p.name+hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((ROOT/'native').iterdir()) if p.is_file())
  payload+=''.join(p.relative_to(GAME).as_posix()+hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((GAME/'native/ssg').rglob('*')) if p.is_file())
+ payload+=''.join(p.relative_to(GAME).as_posix()+hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((GAME/'native/bsm').rglob('*')) if p.is_file())
  payload+=(GAME/'tools/ssg-tests/build_native.py').read_text()
  (assets/'game/android/resume-version.txt').write_text(hashlib.sha256(payload.encode()).hexdigest())
  return assets
@@ -124,6 +125,7 @@ def main():
  ssg=importlib.util.module_from_spec(ssg_spec);ssg_spec.loader.exec_module(ssg)
  ssg.build(dest/'Frameworks/libbossrush_ssg.dylib',ROOT/'.cache/ssg')
  notices=dest/'Resources/third_party';notices.mkdir(exist_ok=True)
+ shutil.copy2(GAME/'native/bsm/ph3/LICENSE',notices/'ph3-LICENSE.txt')
  shutil.copy2(GAME/'native/ssg/upstream/LICENSE',notices/'ssg-LICENSE.txt')
  bundle_libraries(dest/'MacOS/BossRushHD')
  run('codesign','--force','--deep','--sign','-',APP)

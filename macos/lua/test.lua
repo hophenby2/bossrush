@@ -2,6 +2,8 @@
 local T={}
 function T.install()
     local mode=os.getenv('BOSSRUSH_MAC_TEST')
+    if mode=='bsm-sequence'then return dofile('macos/bsm_sequence_test.lua').install()end
+    if mode=='bsm'then return dofile('macos/bsm_test.lua').install()end
     if mode=='ssg'then return dofile('macos/ssg_test.lua').install()end
     if mode=='ssg-sequence'then return dofile('macos/ssg_sequence_test.lua').install()end
     if mode=='ssg-mechanics'then return dofile('macos/ssg_mechanics_test.lua').install()end

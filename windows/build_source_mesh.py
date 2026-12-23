@@ -310,6 +310,17 @@ void luastg::GameObjectPool::setSourceDrawOrder(GameObject* p,uint64_t anchor,ui
         ET.SubElement(item,tag('ForcedIncludeFiles')).text='intrin.h'
         ET.SubElement(item,tag('PreprocessorDefinitions')).text='NOMINMAX;%(PreprocessorDefinitions)'
         ET.SubElement(item,tag('LanguageStandard')).text='stdcpp20'
+    bsm_sources={}
+    for source in sorted((ROOT/'native/bsm').rglob('*')):
+        if not source.is_file():continue
+        bsm_sources[source.relative_to(ROOT).as_posix()]=hashlib.sha256(source.read_bytes()).hexdigest()
+        if source.suffix!='.cpp':continue
+        item=ET.SubElement(group,tag('ClCompile'),{'Include':str(source)})
+        for key,value in [('ObjectFileName','$(IntDir)bsm_'+source.parent.name+'_'+source.stem+'.obj'),
+                          ('PrecompiledHeader','NotUsing'),('ForcedIncludeFiles',''),('LanguageStandard','stdcpp17'),
+                          ('PreprocessorDefinitions','NOMINMAX;_SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING;%(PreprocessorDefinitions)'),
+                          ('AdditionalOptions','/utf-8 /EHsc %(AdditionalOptions)')]:
+            ET.SubElement(item,tag(key)).text=value
     ssg_sources=add_ssg(group,output)
     local_project=output/'SourceModelMesh.vcxproj'
     tree.write(local_project,encoding='utf-8',xml_declaration=True)
@@ -343,6 +354,7 @@ void luastg::GameObjectPool::setSourceDrawOrder(GameObject* p,uint64_t anchor,ui
     six_inputs=[six,bindings,six.with_name('six_graphics.hpp'),six.with_name('six_audio.hpp'),
         native/'pc98_pmd.inc',pmd_manifest,*(ROOT/path for path in pmd)]
     record['official_six_sha256']={p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in six_inputs}
+    record['bsm_sources_sha256']=bsm_sources
     record['ssg_sources_sha256']=ssg_sources
     record['sound_volume']='独立音效资源音量；不改动全局音效混音器'
     record['sound_header_sha256']=hashlib.sha256(audio_header.read_bytes()).hexdigest()

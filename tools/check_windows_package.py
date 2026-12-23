@@ -73,6 +73,8 @@ def check_dat(a):
             assert (payload/actual).read_bytes()==candidate.read_bytes(),name
             count+=1
         expected.update({'windows/file_index.lua','windows/resume-version.txt'})
+        expected.add('windows/ph3-LICENSE.txt')
+        assert (payload/'windows/ph3-LICENSE.txt').read_bytes()==(a.root/'native/bsm/ph3/LICENSE').read_bytes()
         license=a.root/'native/ssg/upstream/LICENSE'
         if license.is_file():
             expected.add('windows/SSG-LICENSE.txt')

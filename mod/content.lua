@@ -8,6 +8,7 @@ table.insert(C.stages,'47');C.levels[45]=true
 table.insert(C.stages,'48');C.levels[46]=true
 table.insert(C.stages,'49');C.levels[47]=true
 table.insert(C.stages,'50');C.levels[48]=true
+table.insert(C.stages,'51');C.levels[49]=true
 for _,id in ipairs(C.stages) do names['TH'..id..'@BossRush']=true end
 local randomStages={['RogueTen@RogueTen']=true,['RogueTwo@RogueTwo']=true,['RogueAffixed@RogueAffixed']=true,['RogueDuo@RogueDuo']=true,['RogueChain@RogueChain']=true}
 function C.supportsRecord(record)
