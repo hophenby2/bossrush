@@ -21,13 +21,14 @@ void update(){
     auto boss=w.find(w.boss);
     state={w.phaseCount,w.music,w.tick,w.done,w.hit,w.shots,w.timer,w.graze,w.life,w.stock,w.hits,w.boss,0,0,int(w.sounds.size()),w.down,
            w.px,w.py,boss?boss->life:0,w.hp,w.score,w.fast,w.slow};
+    if(w.pack.hsob){state.x-=32;state.y-=16;}
     enemies.clear();
     for(auto& [id,o]:w.objects)if(o.active&&!o.removed){
         if(o.bullet()&&!o.friendly)++state.bullets;
         if(o.enemy()&&o.life>0){
             ++state.enemies;
             auto& c=o.toShot;
-            enemies.push_back({id,o.kind==Obj::Boss,c.r>0?c.x:o.x,c.r>0?c.y:o.y,c.r,o.life});
+            enemies.push_back({id,o.kind==Obj::Boss,(c.r>0?c.x:o.x)-(w.pack.hsob?32:0),(c.r>0?c.y:o.y)-(w.pack.hsob?16:0),c.r,o.life});
         }
     }
 }
@@ -102,7 +103,23 @@ void render(){
             // system/lib/Dat_ItemData.dnh
             Rect src;
             double alpha=1;
-            if(o.graphic==2||o.graphic==12){
+            bool add=o.graphic==3;
+            if(world->pack.hsob){
+                // 真珠岛的碎片、残机和时间道具使用不同于魔宝城的图集位置。
+                add=o.graphic==2||o.graphic==10;
+                if(o.graphic==1){src={0,0,16,16};alpha=160./255;}
+                else if(o.graphic==2){src={80,0,96,16};alpha=68./255;}
+                else if(o.graphic==3||o.graphic==4){
+                    double x=(o.graphic-3)*32;
+                    src={x,32,x+32,64};
+                }else if(o.graphic==5||o.graphic==6||o.graphic==11){
+                    double x=((o.age/4)%5)*64,y=128;
+                    if(o.graphic==11)alpha=160./255;
+                    else{x+=192;y=(o.graphic-5)*64;}
+                    src={x,y,x+64,y+64};
+                }else if(o.graphic==10){src={0,384,64,448};alpha=96./255;}
+                else continue; // 12、13 在脚本中另绘，原图集透明。
+            }else if(o.graphic==2||o.graphic==12){
                 int frame=(o.age/4)%16;
                 double x=(frame%8)*32,y=128+32*(frame/8);
                 src={x,y,x+32,y+32};
@@ -113,7 +130,7 @@ void render(){
             else if(o.graphic==3){src={80,0,96,16};alpha=68./255;}
             else continue;
             double r=(src.r-src.l)/2;
-            quad("img/system/item.png",1,o.graphic==3,src,{-r,-r,r,r},o.x,o.y,o.sx,o.sy,o.rz,color(o,alpha));
+            quad("img/system/item.png",1,add,src,{-r,-r,r,r},o.x,o.y,o.sx,o.sy,o.rz,color(o,alpha));
             continue;
         }
         int layer=o.priority<30?0:o.priority<world->priorityShot?1:2;
@@ -162,11 +179,23 @@ BSM_PUBLIC const char* BRBSM_Step(int keys,int safe,int position,double x,double
     return checked([&]{
         if(!world)throw std::runtime_error("BSM stopped");
         auto& w=*world;
-        if(position){w.px=x;w.py=y;keys&=~15;}
+        if(position){w.px=x+(w.pack.hsob?32:0);w.py=y+(w.pack.hsob?16:0);keys&=~15;}
         if(!w.pl){w.hitRadius=0;w.grazeRadius=0;}
-        if(w.pl&&!w.forbidSpell&&(keys&64)&&!(w.keys&64)&&w.stock>0&&!w.down){
-            if(w.scripts.at(w.pl)->notify(EV_REQUEST_SPELL).as_boolean())++w.bombs;
-        }
+        auto requestSpell=[&]{
+            if(w.pack.hsob){
+                if(w.find(w.spellManager))return false;
+                w.spellManager=w.create(Obj::Sprite,w.pl).id;
+            }
+            if(w.scripts.at(w.pl)->notify(EV_REQUEST_SPELL).as_boolean()){
+                w.hitFrames=0;
+                ++w.bombs;
+                return true;
+            }
+            if(auto* manager=w.find(w.spellManager))manager->removed=true;
+            return false;
+        };
+        if(w.pl&&!w.forbidSpell&&(keys&64)&&!(w.keys&64)&&(w.stock>0||w.pack.hsob)&&!w.down)
+            requestSpell();
         w.step(keys);
         if(w.pl){
             auto& player=*w.scripts.at(w.pl);
@@ -174,11 +203,19 @@ BSM_PUBLIC const char* BRBSM_Step(int keys,int safe,int position,double x,double
             previousGraze=w.graze;
             if(w.down){
                 if(--w.down==0){
-                    w.px=192;w.py=384;
+                    w.px=w.pack.hsob?224:192;w.py=w.pack.hsob?432:384;
                     player.notify(EV_PLAYER_REBIRTH);
                 }
-            }else if(w.hit&&!safe&&w.hitRadius>0){
-                player.notify(EV_HIT);
+            }else if(w.hitFrames||(w.hit&&!safe&&w.hitRadius>0)){
+                if(!w.hitFrames){
+                    w.hitFrames=w.pack.hsob?std::max(0,w.rebirth):0;
+                    player.notify(EV_HIT);
+                    if(w.requestSpell){
+                        w.requestSpell=false;
+                        if(requestSpell()){update();return;}
+                    }
+                    if(w.hitFrames){update();return;}
+                }else if(--w.hitFrames>0){update();return;}
                 player.notify(EV_PLAYER_SHOOTDOWN);
                 ++w.hits;--w.life;w.down=w.downFrames;
                 if(w.last)w.timer=1;
@@ -191,6 +228,9 @@ BSM_PUBLIC const BRBSM_State* BRBSM_Read(){return &state;}
 BSM_PUBLIC const BRBSM_Enemy* BRBSM_Targets(int* n){*n=int(enemies.size());return enemies.data();}
 BSM_PUBLIC const BRBSM_Draw* BRBSM_Render(int* n){
     if(world)render();else draws.clear();
+    if(world&&world->pack.hsob){
+        for(auto& cmd:draws)for(auto& v:cmd.vertices){v.x-=32;v.y-=16;}
+    }
     *n=int(draws.size());return draws.data();
 }
 BSM_PUBLIC const char* BRBSM_Sound(int i){
@@ -205,6 +245,7 @@ BSM_PUBLIC void BRBSM_Hit(int id,double damage){
 }
 BSM_PUBLIC void BRBSM_Cancel(double x,double y,double r){
     if(!world)return;
+    if(world->pack.hsob){x+=32;y+=16;}
     for(auto& [id,o]:world->objects)if(o.bullet()&&!o.friendly&&!o.resist&&hypot(x-o.x,y-o.y)<=r)o.removed=true;
 }
 BSM_PUBLIC void BRBSM_Modifier(BRBSM_Move callback){if(world)world->modifier=callback;}

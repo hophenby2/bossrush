@@ -20,20 +20,22 @@ def batch(index):
     ids=[int(r[0]) for r in rows]
     machine='original:'+MACHINES[index%len(MACHINES)]
     config=work/'request.json'
-    request=dict(steps_per_draw=args.steps,seed=1,capture=args.capture)
+    request=dict(game=game,steps_per_draw=args.steps,seed=1,capture=args.capture)
     mode,filename='bsm','bsm-result.json'
     if args.mode=='practice':
         request.update(cases=ids,machines=[args.machine or machine],fire=args.fire)
     elif args.mode=='sequence':
         mode,filename='bsm-sequence','bsm-sequence.json'
-        request.update(key='bsm_'+args.rank,machine=args.machine or 'reimu_a')
+        request.update(key=('hsob_' if args.hsob else 'bsm_')+args.rank,machine=args.machine or MACHINES[0])
     else:
         mode,filename='official-six-war','official-six-war.json'
-        request.update(game=101,seed=20261211)
+        request.update(seed=20261211)
     config.write_text(json.dumps(request))
     env=dict(os.environ,BOSSRUSH_MAC_DATA=str(work),BOSSRUSH_MAC_HEADLESS='1',
              BOSSRUSH_MAC_TEST=mode,BOSSRUSH_MAC_CASE_CONFIG=str(config),BOSSRUSH_MAC_DIAGNOSTIC_SIZE='960x720')
     result=work/'bossrush/User'/filename
+    # 同一签名程序首次并发初始化可能阻塞在 Metal 共享着色器缓存。
+    if index:time.sleep(index*1.5)
     with (work/'run.log').open('w') as log:
         proc=subprocess.Popen([exe,'-ApplePersistenceIgnoreState','YES'],cwd=work,env=env,stdout=log,stderr=subprocess.STDOUT)
         last,changed=None,time.monotonic()
@@ -62,19 +64,20 @@ def batch(index):
             r['shots']>0 and r['source_renders']>0 and r['remaining']==0 and r['initialized']==r['ended']==1
             for r in records)
     elif args.mode=='sequence':
-        ok=ok and [r['name'] for r in records]==list('123456') and all(
+        ok=ok and [r['name'] for r in records]==(['EX'] if args.rank.startswith('extra') else list('123456')) and all(
             r['shots']>0 and r['phases']>0 and r['renders']>0 for r in records)
     else:
         ok=ok and len(records)==38 and all(
-            r['game']==101 and r['draws']>0 and r['ticks']>0 and r['passed'] for r in records)
+            r['game']==game and r['draws']>0 and r['ticks']>0 and r['passed'] for r in records)
     print(index,ok,len(records),report.get('current'),report.get('errors',report.get('error')),flush=True)
     return ok,records
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--hsob',action='store_true',help='验证真珠岛 1.12')
     parser.add_argument('--mode',choices=('practice','sequence','war'),default='practice')
-    parser.add_argument('--rank',choices=('easy','normal','hard','lunatic'),default='lunatic')
+    parser.add_argument('--rank',choices=('easy','normal','hard','lunatic','extra','extra_easy'),default='lunatic')
     parser.add_argument('--jobs',type=int,default=6)
     parser.add_argument('--steps',type=int,default=150)
     parser.add_argument('--machine')
@@ -83,6 +86,16 @@ if __name__=='__main__':
     parser.add_argument('--fire',action='store_true')
     parser.add_argument('--out',type=Path)
     args=parser.parse_args()
+    game=102 if args.hsob else 101
+    if args.hsob:
+        MACHINES=['reimu_0','marisa_1','sakuya_2','kaguya_3','reimu_4','marisa_5','sakuya_6','kaguya_8','reimu_9']
+        if args.rank.startswith('extra'):MACHINES=['reimu_7','marisa_8','sakuya_9','kaguya_7']
+        def cases():
+            with (ROOT/'Resources/HSOB/catalog.lua').open(encoding='utf8') as f:
+                for line in f:
+                    if line.startswith('{id='):yield (int(line.split(',')[0][4:]),)
+    elif args.rank.startswith('extra'):
+        parser.error('魔宝城 1.00 没有 Extra')
     out=(args.out or Path(tempfile.mkdtemp(prefix='bsm-headless-'))).resolve()
     out.mkdir(parents=True,exist_ok=True)
     print(out,flush=True)
@@ -97,7 +110,7 @@ if __name__=='__main__':
         checks=list(pool.map(batch,range(args.jobs)))
     records=[r for _,rows in checks for r in rows]
     ok=all(passed for passed,_ in checks)
-    expected=dict(practice=len(entries),sequence=6,war=38)[args.mode]
+    expected=dict(practice=len(entries),sequence=1 if args.rank.startswith('extra') else 6,war=38)[args.mode]
     summary=dict(expected=expected,checked=len(records),passed=ok,ticks=sum(r['ticks'] for r in records),
                  shots=sum(r['shots'] for r in records) if args.mode!='war' else None,core=hashlib.sha256((app/'Contents/Frameworks/libbossrush_ssg.dylib').read_bytes()).hexdigest())
     (out/'summary.json').write_text(json.dumps(summary,indent=2))

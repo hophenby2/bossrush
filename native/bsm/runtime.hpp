@@ -32,6 +32,7 @@ enum Api {
 #define PH3_CONST(k) k,
 #define PH3_FUNC(k,n) k,
 #include "bindings.inc"
+#include "hsob.inc"
 #undef PH3_CONST
 #undef PH3_FUNC
 };
@@ -72,6 +73,9 @@ struct Obj {
     Circle toPlayer,toShot;
     bool friendly=false,hit=false;
     vector<int> contacts;
+    int shotHits=0;
+    bool lineActive=false,spellFactor=false;
+    double lineX=0,lineY=0,lineX2=0,lineY2=0,lineWidth=0;
     double laserAngle=0,length=0,width=0,hitWidth=-1,start=-1,end=-1;
     std::deque<Circle> trail;
     bool bullet() const {return kind>=Bullet&&kind<=Curve;}
@@ -85,6 +89,7 @@ struct Program {
     string location(int line) const;
 };
 struct Pack {
+    bool hsob=false;
     script_type_manager types;
     map<string,string> files;
     map<string,Program> programs;
@@ -124,13 +129,16 @@ struct World {
     Rect clip{64,64,64,64};
     using Modifier=void(*)(int,int,double*,double*,double,double,double,int);
     Modifier modifier=nullptr;
+    Rect playerClip{6,24,378,432};
+    int frameWidth=384,frameHeight=448,frameLeft=32,frameTop=16;
+    bool requestSpell=false;
     int music=0;
     int item=0,phase=0,phaseCount=0,activeGroup=0;
     size_t groupIndex=0;
     bool forbidShot=false,forbidSpell=false,sequence=false;
     vector<string> history;
     std::deque<int> pendingGroups;
-    int down=0,downFrames=0,rebirth=0;
+    int down=0,downFrames=0,rebirth=0,hitFrames=0,spellManager=0;
     int tick=0,rank=0,player=0,stage=1,keys=0,previous=0,serial=0,boss=-1,main=0,pl=0,scene=0;
     int timer=-1,original=-1,age=0,shots=0,kills=0,hits=0,graze=0,bombs=0,life=2,stock=2;
     int priorityShot=50,priorityItem=40;

@@ -118,9 +118,14 @@ function stage_menu:init()
         else startPractice(source,function() start(machine.id) end) end
     end
     local practicePlayers=dofile('mod/practice_players.lua')
-    local function selectNativePractice(source,level,start)
+    local function selectNativePractice(source,level,start,group)
         local route=type(level)=='table' and level
         level=route and route.level or level
+        if level==50 then
+            return TH52.selectMachine(source,route,group,function(view,id)
+                startPractice(view,function() start(id) end)
+            end)
+        end
         local machines=practicePlayers.candidates(level)
         local selector
         local function back() menu.FadeOut(selector);menu.FadeIn(source) end
@@ -173,7 +178,7 @@ function stage_menu:init()
             selectNativePractice(menu_spell_practice,group[1],function(id,loadout)
                 lstg.var.sc_index,lstg.var.sc_group=index,group
                 stage.group.PracticeStart('Spell Practice@Spell Practice',true,id,loadout)
-            end)
+            end,group)
         end)
     end
     local function openPractice(mode)
@@ -190,6 +195,11 @@ function stage_menu:init()
             for _,entry in ipairs(OriginalSequence.catalog.entries) do
                 local key=entry.key
                 entries[#entries+1]={entry.title,function()
+                    if entry.level==50 then
+                        return selectNativePractice(menu_sequence_select,entry,function(id)
+                            OriginalSequence.start(key,id)
+                        end)
+                    end
                     local function backPlayer() menu.FadeOut(menu_sequence_player);menu.FadeIn(menu_sequence_select) end
                     local machines={}
                     for _,machine in ipairs(OriginalSequence.machines(entry)) do

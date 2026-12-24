@@ -32,6 +32,7 @@ Pack::Pack(string blob) {
         s.resize(size);
         if(!input.read(s.data(),size)) throw std::runtime_error("short BSM pack");
     }
+    hsob=files.count("hsob")&&files.at("hsob")=="1.12";
     std::istringstream list(files.at("assets"));
     while(std::getline(list,line))assets.insert(line);
     std::istringstream sizesIn(files.at("sizes"));
@@ -60,6 +61,7 @@ static const function bindings[]={
 #define PH3_CONST(k) PH3_FUNC(k,0)
 #define PH3_FUNC(k,n) {#k,[](script_machine* m,int count,const V* args){return static_cast<Script*>(m->data)->api(k,count,args);},n},
 #include "bindings.inc"
+#include "hsob.inc"
 #undef PH3_CONST
 #undef PH3_FUNC
 };

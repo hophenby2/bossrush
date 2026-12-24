@@ -35,8 +35,8 @@ function V.install()
  setting.androidPortrait=q.portrait==true
  if AndroidPortrait then AndroidPortrait.configure(setting)end
  local name=q.kind=='practice'and'official_six_test.lua'or q.kind=='war'and'official_six_war_test.lua'
- if q.kind=='practice'and q.game==101 then name='bsm_test.lua'
- elseif q.kind=='sequence'and q.key:match('^bsm_')then name='bsm_sequence_test.lua'
+ if q.kind=='practice'and(q.game==101 or q.game==102) then name='bsm_test.lua'
+ elseif q.kind=='sequence'and(q.key:match('^bsm_')or q.key:match('^hsob_'))then name='bsm_sequence_test.lua'
  elseif q.kind=='practice'and q.game==100 then name='ssg_test.lua'
  elseif q.kind=='sequence'and q.key:match('^ssg_')then name='ssg_sequence_test.lua'
  elseif q.kind=='sequence'then
@@ -76,11 +76,11 @@ function V.install()
   local function sample()
    if not player or not IsValid(player)or AndroidInput.loading()or AndroidInput.menuMode()then return end
    local works={[11]=TH44,[12]=TH45,[16]=TH46,[2]=TH47,[4]=TH48,[5]=TH49}
-   local game=q.game or q.works[1].game;local work=game==100 and TH50 or works[game]
+   local game=q.game or q.works[1].game;local work=game==100 and TH50 or game==101 and TH51 or game==102 and TH52 or works[game]
    local m=work.session.active;local root=m and m.root
    if not root or not IsValid(root)then return end
    local x,y
-   if game==101 then local s=root.lib.BRBSM_Read()[0];x,y=s.x-192,224-s.y
+   if game==101 or game==102 then local s=root.lib.BRBSM_Read()[0];x,y=s.x-192,224-s.y
    elseif game==100 then local s=root.lib.BRSSG_State()[0];x,y=s.x/64-320,240-s.y/64
    elseif game==11 then x,y=m.controller.player.x,224-m.controller.player.y
    elseif game==12 then local p=root.runtime.controller.player;x,y=p.x,224-p.y

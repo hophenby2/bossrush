@@ -20,6 +20,10 @@ for index,game in ipairs({11,12,16,2,4,5})do
 end
 M.damageUnits[48]=dofile('mod/GAME/original/ssg/hp.lua').unit
 M.damageUnits[49]=1
+if dofile('mod/GAME/original/hsob/installed.lua') then
+    M.sources[#M.sources+1]={level=50,code='TH52',title='真珠岛'}
+    M.damageUnits[50]=1
+end
 function M.tags()
     local out={}
     local function add(code,id,difficulty,role,survival,chapter,lastword)
@@ -78,6 +82,11 @@ function M.tags()
                 row.survival==true,chapter)
         end end
     end
+    if TH52 then for _,row in ipairs(TH52.validation_manifest.cases)do
+        if row.rank==3 or row.rank==4 then
+            add('TH52',row.id,row.rank==4 and 'extra' or 'lunatic',row.role,row.survival,row.stage,row.lastword)
+        end
+    end end
     if TH51 then for _,row in ipairs(TH51.validation_manifest.cases)do
         if row.rank==3 then add('TH51',row.id,'lunatic',row.role,row.survival,row.chapter,row.source:find('spelllw',1,true)~=nil)end
     end end

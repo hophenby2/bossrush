@@ -18,6 +18,12 @@ Shot* World::sprite(const Obj& o) {
     return it==shots.end()?nullptr:&it->second;
 }
 void World::broadcast(int evt,const V& argument) {
+    // 项目机体不加载原作玩家脚本，同步处理其 ev_ResetClip 事件。
+    if(pack.hsob&&!pl&&evt==4000102&&argument.length_as_array()==4){
+        auto edge=[&](unsigned i){return double(argument.index_as_array(i).as_real());};
+        Rect clip{edge(0)+6,edge(1)+16,edge(2)-6,edge(3)-16};
+        if(clip.l<=clip.r&&clip.t<=clip.b)playerClip=clip;
+    }
     if(road&&!sequence&&(evt==3000002||evt==3000006)){done=true;return;}
     for(auto& [id,s]:scripts)if(s->started&&!s->closed)s->notify(evt,argument);
 }
@@ -25,7 +31,13 @@ void World::begin(string entry,int difficulty,int craft,bool withPlayer,bool con
     sequence=continuous;
     file=path(entry);
     stage=file.at(9)-'0';
-    if(stage<1||stage>6||difficulty<0||difficulty>3||craft<0||craft>5)throw std::runtime_error("invalid BSM entry");
+    // 大于等于 40 的机体号编码 Extra 虹色的两个副装备，低两位仍表示角色。
+    int pair=craft>=40?(craft-40)/4:1;
+    bool pairValid=stage==7&&pair/7<pair%7;
+    bool craftValid=craft>=0&&(pack.hsob?(craft<40||pairValid):craft<6);
+    if(stage<1||stage>(pack.hsob?7:6)||difficulty<0||difficulty>(pack.hsob?5:3)||
+       !craftValid||(pack.hsob&&((stage==7)!=(difficulty>=4))))
+        throw std::runtime_error("invalid ph3 entry");
     rank=difficulty;player=craft;
     road=file.find("/road")!=string::npos;
     inspect=file.find("_plural.")!=string::npos;
@@ -33,18 +45,39 @@ void World::begin(string entry,int difficulty,int craft,bool withPlayer,bool con
     scene=create(Obj::Scene,0).id;
     areas["Stg"]={{"StageIndex",number(stage)},{"Difficult",number(rank)},{"PlayMode",number(road||inspect?2:3)}};
     areas["Config"]["Background"]=number(1); // BSM ships its own BackGroundLite tasks.
+    if(pack.hsob){
+        // System/lib/lib_Common 设定全屏坐标。SetYukeMode 在这个坐标系里移动可玩边界。
+        frameWidth=640;frameHeight=480;frameLeft=frameTop=0;
+        playerClip={38,32,410,448};
+        px=p.x=224;py=p.y=432;priorityShot=60;
+        player=craft%4;
+        int equip=craft>=40?7:craft/4;
+        if(stage==7&&equip<7)equip=7;
+        auto& stg=areas["Stg"];
+        // Extra 的最终符卡只在正式流程中判定，正篇以关卡结束为界跳过结局。
+        if(sequence&&stage==7)stg["PlayMode"]=number(1);
+        stg["Difficult"]=number(stage==7?10:rank);
+        stg["DifficultEx"]=number(rank==5?1:0);
+        if(road&&stage==7&&file.find("_part")!=string::npos)
+            stg["ChapterIndex"]=number(file.at(file.find("_part")+5)-'0');
+        auto& system=areas["System"];
+        system["PlayerType"]=system["PlayerType_Base"]=number(equip);
+        if(equip==7)system["PlayerSubWeapon"]=array({number(pair/7),number(pair%7)});
+    }
     if(inspect) {
         areas["Stg"]["LWWishItem"]=number(1);
         areas["Stg"]["StageWishItem"]=number(1);
     }
     if(withPlayer){
         string name=string("player/player_pl0")+char('1'+craft/2)+char('a'+craft%2)+".dnh";
+        if(pack.hsob)name=string("player/hsob/hsob_pl0")+char('1'+player)+".dnh";
         auto& ps=load(name);pl=ps.id;ps.start();
     }
     load("system/controlsound.dnh").start();
-    if(sequence){
+    if(sequence||pack.hsob){
         auto& items=load("system/controlitem.dnh");item=items.id;items.start();
     }
+    if(pack.hsob&&sequence)load("system/chaptersystem.dnh").start();
     auto& s=load(file);main=s.id;
     if(!road&&!inspect)enter(s);
     else s.start();
@@ -145,7 +178,7 @@ void World::move(Obj& o) {
     }
     if(o.erase>=0&&--o.erase<=0)o.removed=true;
     if(o.clip){
-        auto inside=[&](double x,double y){return x>=-clip.l&&x<=384+clip.r&&y>=-clip.t&&y<=448+clip.b;};
+        auto inside=[&](double x,double y){return x>=-clip.l&&x<=frameWidth+clip.r&&y>=-clip.t&&y<=frameHeight+clip.b;};
         if(inside(o.x,o.y))return;
         if(o.kind==Obj::Straight&&inside(o.x+o.length*cs(o.laserAngle),o.y+o.length*sn(o.laserAngle)))return;
         for(auto& pt:o.trail)if(inside(pt.x,pt.y))return;
@@ -161,7 +194,7 @@ static double distanceTo(double x,double y,double x1,double y1,double x2,double 
 void World::collide() {
     vector<Obj*> targets;
     for(auto& [id,o]:objects){
-        o.hit=false;o.contacts.clear();
+        o.hit=false;o.shotHits=0;o.contacts.clear();
         if(!o.enemy()||!o.active||o.removed||o.life<=0)continue;
         if(o.toShot.r>0)targets.push_back(&o);
         auto& c=o.toPlayer;
@@ -183,14 +216,17 @@ void World::collide() {
                     hypot(x-target.x,y-target.y)<c.r+target.r;
                 if(overlap){
                     o.hit=true;o.contacts.push_back(enemy->id);
-                    enemy->life=std::max(0.,enemy->life-o.damage*(bomb?enemy->bombRate:enemy->rate)/100);
+                    if(!bomb)++enemy->shotHits;
+                    enemy->life=std::max(0.,enemy->life-o.damage*((bomb||o.spellFactor)?enemy->bombRate:enemy->rate)/100);
                     if(!bomb&&!o.resist&&--o.penetration<=0){o.removed=true;break;}
                 }
             }
             continue;
         }
         double d=hypot(x-px,y-py)-c.r;
-        if(o.kind!=Obj::Bullet){
+        if(o.lineActive){
+            d=distanceTo(px,py,o.lineX,o.lineY,o.lineX2,o.lineY2)-o.lineWidth/2;
+        }else if(o.kind!=Obj::Bullet){
             double width=o.hitWidth>=0?o.hitWidth:o.width/4;
             double from=o.start<0?o.length*0.1:o.start,to=o.length-(o.end<0?o.length*0.1:o.end);
             if(o.kind==Obj::Straight){
@@ -215,12 +251,12 @@ void World::step(int input) {
     ++tick;previous=keys;keys=input;hit=false;sounds.clear();
     double dx=!!(keys&8)-!!(keys&4),dy=!!(keys&2)-!!(keys&1);
     double speed=(keys&32?slow:fast)/(dx&&dy?sqrt(2.):1.);
-    px=std::clamp(px+dx*speed,6.,378.);py=std::clamp(py+dy*speed,24.,432.);
+    px=std::clamp(px+dx*speed,playerClip.l,playerClip.r);py=std::clamp(py+dy*speed,playerClip.t,playerClip.b);
     auto& p=objects.at(1);p.x=px;p.y=py;
     for(auto& [id,s]:scripts)if(s->started&&!s->closed)s->call("MainLoop");
     for(auto& [id,o]:objects)if(o.active&&!o.removed&&(o.enemy()||o.bullet()||o.kind==Obj::Item))move(o);
     collide();
-    if(sequence){
+    if(item){
         for(auto& [key,o]:objects)if(o.kind==Obj::Item&&!o.removed){
             if(hypot(px-o.x,py-o.y)<16){
                 auto& control=*scripts.at(item);
@@ -229,7 +265,7 @@ void World::step(int input) {
                 o.removed=true;
             }else if(o.y>512)o.removed=true;
         }
-        nextPhase();
+        if(sequence)nextPhase();
     }
     if(phase){
         if(timer>0&&--timer==0)

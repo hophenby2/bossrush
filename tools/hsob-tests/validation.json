@@ -1,0 +1,383 @@
+{
+  "game": "東方真珠島 1.12",
+  "script_sha256": "63105c107a58c1cb569f8f7b68246b9be3e48312b595616d3b9d5fdca77b6381",
+  "mac_practice": {
+    "entries": 340,
+    "ticks": 1294004,
+    "shots": 4817938,
+    "roles": {
+      "road": 56,
+      "spell": 178,
+      "nonspell": 106
+    },
+    "difficulty": {
+      "0": 69,
+      "1": 69,
+      "2": 70,
+      "3": 70,
+      "4": 31,
+      "5": 31
+    }
+  },
+  "mac_sequence": [
+    {
+      "key": "hsob_easy",
+      "machine": "kaguya_3",
+      "frames": 206438,
+      "chapter_ticks": [
+        19401,
+        22287,
+        26613,
+        37479,
+        49254,
+        50187
+      ],
+      "chapter_shots": [
+        11224,
+        15518,
+        51153,
+        38569,
+        116316,
+        139867
+      ],
+      "scene_scripts": [
+        10,
+        8,
+        15,
+        13,
+        19,
+        14
+      ]
+    },
+    {
+      "key": "hsob_normal",
+      "machine": "project:reimu_player",
+      "frames": 164918,
+      "chapter_ticks": [
+        16047,
+        16881,
+        22335,
+        29805,
+        36726,
+        42331
+      ],
+      "chapter_shots": [
+        11645,
+        14325,
+        45672,
+        46130,
+        103413,
+        138257
+      ],
+      "scene_scripts": [
+        10,
+        8,
+        15,
+        13,
+        19,
+        14
+      ]
+    },
+    {
+      "key": "hsob_hard",
+      "machine": "sakuya_2",
+      "frames": 141520,
+      "chapter_ticks": [
+        15159,
+        15741,
+        17967,
+        24189,
+        32292,
+        35029
+      ],
+      "chapter_shots": [
+        15747,
+        17286,
+        37407,
+        52061,
+        104789,
+        117578
+      ],
+      "scene_scripts": [
+        11,
+        8,
+        15,
+        13,
+        19,
+        14
+      ]
+    },
+    {
+      "key": "hsob_lunatic",
+      "machine": "reimu_0",
+      "frames": 177588,
+      "chapter_ticks": [
+        17007,
+        19125,
+        25209,
+        31209,
+        39588,
+        44633
+      ],
+      "chapter_shots": [
+        29712,
+        46302,
+        69961,
+        92861,
+        212468,
+        220173
+      ],
+      "scene_scripts": [
+        11,
+        8,
+        15,
+        13,
+        19,
+        14
+      ]
+    },
+    {
+      "key": "hsob_extra",
+      "machine": "sakuya_7",
+      "frames": 63528,
+      "chapter_ticks": [
+        62925
+      ],
+      "chapter_shots": [
+        279548
+      ],
+      "scene_scripts": [
+        34
+      ]
+    },
+    {
+      "key": "hsob_extra_easy",
+      "machine": "kaguya_8",
+      "frames": 89889,
+      "chapter_ticks": [
+        89286
+      ],
+      "chapter_shots": [
+        355345
+      ],
+      "scene_scripts": [
+        34
+      ]
+    },
+    {
+      "key": "hsob_extra_easy",
+      "machine": "kaguya_7_5_6",
+      "frames": 89719,
+      "chapter_ticks": [
+        89088
+      ],
+      "chapter_shots": [
+        354751
+      ],
+      "scene_scripts": [
+        34
+      ]
+    }
+  ],
+  "mac_war": {
+    "frames": 89400,
+    "completed": 38,
+    "moves": 44593658,
+    "ids": [
+      520215,
+      520213,
+      520217,
+      520211,
+      520224,
+      520219,
+      520223,
+      520221,
+      520220,
+      520235,
+      520229,
+      520233,
+      520230,
+      520236,
+      520227,
+      520245,
+      520241,
+      520247,
+      520240,
+      520246,
+      520243,
+      520242,
+      520263,
+      520255,
+      520260,
+      520258,
+      520264,
+      520252,
+      520256,
+      520277,
+      520272,
+      520274,
+      520271,
+      520276,
+      520266,
+      520275,
+      520268,
+      520267
+    ]
+  },
+  "windows_x64_wine_luajit": [
+    {
+      "road": "road01.dnh",
+      "craft": 3,
+      "ticks": 19881,
+      "shots": 39012,
+      "phases": 11,
+      "quads": 131728,
+      "moves": 8764636
+    },
+    {
+      "road": "road02.dnh",
+      "craft": 1,
+      "ticks": 20193,
+      "shots": 50745,
+      "phases": 8,
+      "quads": 141699,
+      "moves": 7735955
+    },
+    {
+      "road": "road03.dnh",
+      "craft": 2,
+      "ticks": 17025,
+      "shots": 44639,
+      "phases": 15,
+      "quads": 104488,
+      "moves": 6580462
+    },
+    {
+      "road": "road04.dnh",
+      "craft": 3,
+      "ticks": 37479,
+      "shots": 119724,
+      "phases": 13,
+      "quads": 818284,
+      "moves": 21134651
+    },
+    {
+      "road": "road05.dnh",
+      "craft": 0,
+      "ticks": 39576,
+      "shots": 211502,
+      "phases": 19,
+      "quads": 418506,
+      "moves": 31420071
+    },
+    {
+      "road": "road06.dnh",
+      "craft": 1,
+      "ticks": 54133,
+      "shots": 274025,
+      "phases": 14,
+      "quads": 721376,
+      "moves": 42779403
+    },
+    {
+      "road": "road07.dnh",
+      "craft": 2,
+      "ticks": 63222,
+      "shots": 284753,
+      "phases": 34,
+      "quads": 710806,
+      "moves": 30964724
+    }
+  ],
+  "android_arm64": {
+    "entries": [
+      "520001/original:reimu_0",
+      "520001/project:reimu_player",
+      "520003/original:reimu_0",
+      "520003/project:reimu_player",
+      "520006/original:reimu_0",
+      "520006/project:reimu_player",
+      "520279/original:sakuya_7_2_5",
+      "520279/project:reimu_player",
+      "520285/original:sakuya_7_2_5",
+      "520285/project:reimu_player",
+      "520302/original:sakuya_7_2_5",
+      "520302/project:reimu_player"
+    ],
+    "renderer": "OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.1 git hash: fbf66f49c7cc)) / Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver-5.0.0)) / GL error=0",
+    "sequence": {
+      "key": "hsob_normal",
+      "machine": "reimu_0",
+      "frames": 174171,
+      "chapter_ticks": [
+        16323,
+        18867,
+        24735,
+        30849,
+        38328,
+        43880
+      ],
+      "chapter_shots": [
+        12299,
+        17328,
+        50061,
+        45954,
+        113180,
+        143367
+      ],
+      "scene_scripts": [
+        10,
+        8,
+        15,
+        13,
+        19,
+        14
+      ]
+    },
+    "war": {
+      "frames": 84964,
+      "completed": 38,
+      "moves": 49697174,
+      "ids": [
+        520216,
+        520213,
+        520217,
+        520211,
+        520224,
+        520219,
+        520223,
+        520220,
+        520221,
+        520235,
+        520230,
+        520236,
+        520228,
+        520234,
+        520227,
+        520246,
+        520242,
+        520247,
+        520241,
+        520245,
+        520240,
+        520239,
+        520264,
+        520254,
+        520262,
+        520256,
+        520260,
+        520251,
+        520258,
+        520276,
+        520267,
+        520275,
+        520268,
+        520277,
+        520272,
+        520278,
+        520269,
+        520271
+      ]
+    }
+  }
+}

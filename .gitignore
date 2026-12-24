@@ -50,3 +50,6 @@ LuaSTGSub.exe
 
 /android/build-x86_64/
 /android/dist-x86_64/
+
+# 本机从真珠岛 1.12 原包生成，不随代码再分发。
+/Resources/HSOB/

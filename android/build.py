@@ -505,7 +505,7 @@ def package_apk(sdk, ndk, assets, ssg):
     staging = BUILD / 'stripped-libs'
     staging.mkdir(exist_ok=True)
     lib_names = set()
-    with zipfile.ZipFile(unsigned, 'a', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as apk:
+    with zipfile.ZipFile(unsigned, 'a', allowZip64=False, compression=zipfile.ZIP_DEFLATED, compresslevel=9) as apk:
         apk.write(dex / 'classes.dex', 'classes.dex')
         for lib in libs:
             if lib.name not in lib_names:
@@ -620,6 +620,9 @@ def main():
         return
     sdk = Path(os.environ.get('ANDROID_HOME', str(Path.home() / 'Library/Android/sdk')))
     ndk = Path(os.environ.get('ANDROID_NDK_HOME', str(sdk / 'ndk' / LOCK['ndk'])))
+    # Python 在有符号 2 GiB 处提前写入 ZIP64，zipalign 和 Android 只识别标准 APK 目录。
+    # APK 偏移是无符号 32 位，预留 0xffffffff 哨兵值。
+    zipfile.ZIP64_LIMIT = (1 << 32) - 2
     ssg=build_ssg(ndk,args.jobs)
     if args.update_assets:
         unsigned = BUILD / 'unsigned.apk'
@@ -655,7 +658,7 @@ def main():
             changed_names = set(changed)
             replacement = BUILD / 'updated.apk'
             with zipfile.ZipFile(unsigned) as source, zipfile.ZipFile(
-                    replacement, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=6) as target:
+                    replacement, 'w', allowZip64=False, compression=zipfile.ZIP_DEFLATED, compresslevel=6) as target:
                 for entry in source.infolist():
                     if entry.filename not in changed_names:
                         target.writestr(entry, source.read(entry))

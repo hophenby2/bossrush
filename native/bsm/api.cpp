@@ -16,7 +16,7 @@ V Script::api(Api k,int count,const V* a) {
     auto b=[&](int i){return a[i].as_boolean();};
     auto text=[&](int i){return to_mbcs(a[i].as_string());};
     auto get=[&](const Values& v,const string& key,const V& def){auto it=v.find(key);return it==v.end()?def:it->second;};
-    if(k<AddGraze) {
+    if(k<AddGraze||(k>=ALIGNMENT_CENTER&&k<=VK_USER2)) {
         switch(k) {
             case ID_INVALID:return num(-1);
             case NO_CHANGE:return num(-16777216);
@@ -66,10 +66,16 @@ V Script::api(Api k,int count,const V* a) {
             if(found==w.pack.sizes.end())return num(0);
             return num(k==GetTextureWidth?found->second.first:found->second.second);
         }
-        case GetStgFrameLeft:return num(32);
-        case GetStgFrameTop:return num(16);
-        case GetStgFrameWidth:return num(384);
-        case GetStgFrameHeight:return num(448);
+        case GetModuleDirectory:return str("");
+        case GetKeyState:return num(KEY_FREE);
+        case itoa:return str(std::to_string(i));
+        case acos:return num(std::acos(x)/rad);
+        case CreateRenderTarget:return flag(true);
+        case ObjFile_Open:case ObjFile_OpenNW:return flag(false);
+        case GetStgFrameLeft:return num(w.frameLeft);
+        case GetStgFrameTop:return num(w.frameTop);
+        case GetStgFrameWidth:return num(w.frameWidth);
+        case GetStgFrameHeight:return num(w.frameHeight);
         case GetScreenWidth:return num(640);
         case GetScreenHeight:return num(480);
         case Get2DCameraX:return num(192);
@@ -98,11 +104,13 @@ V Script::api(Api k,int count,const V* a) {
         case SetAreaCommonData:{
             auto area=text(0),name=text(1);
             w.areas[area][name]=a[2];
-            if(area=="Title"&&name=="Music_ID")w.music=int(n(2));
+            if(area=="Title"&&(name=="Music_ID"||(w.pack.hsob&&name=="Music_ID2")))w.music=int(n(2));
             break;
         }
         case GetAreaCommonData:return get(w.areas[text(0)],text(1),a[2]);
-        case GetPlayerReplayName:return str(playerNames[w.player]);
+        case GetPlayerReplayName:return str(w.pack.hsob?string("HSOB_PL0")+char('1'+w.player):string(playerNames[w.player]));
+        case SetPlayerClip:if(w.pack.hsob&&x<=n(2)&&y<=n(3))w.playerClip={x,y,n(2),n(3)};break;
+        case CallSpell:w.requestSpell=true;break;
         case GetPlayerScriptID:return num(w.pl);
         case GetPlayerObjectID:return num(1);
         case GetPlayerX:return num(w.px);
@@ -112,7 +120,7 @@ V Script::api(Api k,int count,const V* a) {
         case GetPlayerSpell:return num(w.stock);
         case SetPlayerSpell:w.stock=i;break;
         case SetPlayerSpeed:w.fast=x;w.slow=y;break;
-        case GetPlayerState:return num(w.down?STATE_DOWN:STATE_NORMAL);
+        case GetPlayerState:return num(w.down?STATE_DOWN:w.hitFrames?STATE_HIT:STATE_NORMAL);
         case SetPlayerDownStateFrame:w.downFrames=i;break;
         case SetPlayerRebirthFrame:w.rebirth=i;break;
         case GetPlayerRebirthFrame:return num(w.rebirth);
@@ -121,8 +129,8 @@ V Script::api(Api k,int count,const V* a) {
         case ObjPlayer_ClearIntersection:w.hitRadius=w.grazeRadius=0;break;
         case GetVirtualKeyState:{
             if(i==VK_OK&&w.sequence&&w.original<0)return num(w.tick%6==0?KEY_PUSH:KEY_FREE);
-            int mask=i==VK_SHOT?16:i==VK_SLOWMOVE?32:i==VK_UP?1:i==VK_DOWN?2:i==VK_LEFT?4:i==VK_RIGHT?8:0;
-            return num(w.keys&mask?(w.previous&mask?KEY_HOLD:KEY_PUSH):KEY_FREE);
+            int mask=i==VK_USER1?128:i==VK_USER2?256:i==VK_SHOT?16:i==VK_SLOWMOVE?32:i==VK_UP?1:i==VK_DOWN?2:i==VK_LEFT?4:i==VK_RIGHT?8:0;
+            return num(w.keys&mask?(w.previous&mask?KEY_HOLD:KEY_PUSH):w.pack.hsob&&(w.previous&mask)?KEY_PULL:KEY_FREE);
         }
         case CollectAllItems:
             for(auto& [id,o]:w.objects)if(o.kind==Obj::Item)o.values["AUTO"]=flag(true);
@@ -135,7 +143,8 @@ V Script::api(Api k,int count,const V* a) {
         case SetForbidPlayerSpell:w.forbidSpell=b(0);break;
         case IsPermitPlayerShot:return flag(!w.down&&!w.forbidShot);
         case IsPermitPlayerSpell:return flag(!w.down&&!w.forbidSpell);
-        case IsPlayerSpellActive:return flag(false);
+        case GetSpellManageObject:return num(w.spellManager);
+        case IsPlayerSpellActive:return flag(w.find(w.spellManager)!=nullptr);
         case GetEnemyBossObjectID:{
             vector<V> ids;
             for(int id:w.enemyIds)if(auto o=w.find(id);o&&o->kind==Obj::Boss&&o->active)ids.push_back(num(id));
@@ -147,13 +156,13 @@ V Script::api(Api k,int count,const V* a) {
             auto o=w.find(i),p=w.find(j);
             return num(o&&p?hypot(o->x-p->x,o->y-p->y):0);
         }
-        case GetAllEnemyID:case GetEnemyIntersectionPosition:{
+        case GetAllEnemyID:case GetIntersectionRegistedEnemyID:case GetEnemyIntersectionPosition:{
             vector<V> ids;
             vector<std::pair<double,Circle>> points;
             for(int key:w.enemyIds){
                 auto& o=w.objects.at(key);
                 if(o.removed||!o.active)continue;
-                if(k==GetAllEnemyID)ids.push_back(num(key));
+                if(k!=GetEnemyIntersectionPosition){if(k==GetAllEnemyID||o.toShot.r>0)ids.push_back(num(key));}
                 else if(o.toShot.r>0){
                     auto c=o.toShot;
                     points.emplace_back(hypot(c.x-x,c.y-y),c);
@@ -213,11 +222,11 @@ V Script::api(Api k,int count,const V* a) {
             auto& shots=w.pack.shots[0];
             return num(shots.count(i)?shots[i].hit.r:0);
         }
-        case GetShotIdInCircleA2:case DeleteShotInCircle:case DeleteShotAll:{
+        case GetShotIdInCircleA1:case GetShotIdInCircleA2:case DeleteShotInCircle:case DeleteShotAll:{
             vector<V> ids;
             for(auto& [key,o]:w.objects){
                 if(!o.bullet()||o.friendly||o.removed)continue;
-                if(k==GetShotIdInCircleA2){if(hypot(o.x-x,o.y-y)<=n(2))ids.push_back(num(key));continue;}
+                if(k==GetShotIdInCircleA1||k==GetShotIdInCircleA2){if(hypot(o.x-x,o.y-y)<=n(2))ids.push_back(num(key));continue;}
                 if(i==TYPE_SHOT&&o.resist)continue;
                 if(k==DeleteShotInCircle&&hypot(o.x-n(2),o.y-n(3))>n(4))continue;
                 if(j==TYPE_FADE)o.fade=30;else o.removed=true;
@@ -275,6 +284,19 @@ V Script::objectApi(Api k,int count,const V* a) {
         case Obj_SetValue:o.values[text(1)]=a[2];break;
         case Obj_IsVisible:return flag(o.visible);
         case Obj_SetVisible:o.visible=a[1].as_boolean();break;
+        case Obj_GetRenderPriorityI:return num(o.priority);
+        case Obj_SetRenderPriority:o.priority=indexOf(x*100);break;
+        case ObjCol_GetIntersectedCount:return num(o.contacts.size());
+        case ObjShot_SetSpellFactor:o.spellFactor=a[1].as_boolean();break;
+        case ObjShot_SetIntersectionLine:
+            o.lineActive=true;o.lineX=x;o.lineY=y;o.lineX2=z;o.lineY2=n(4);o.lineWidth=n(5);break;
+        case ObjText_GetTextLengthCU:return num(to_wide(o.text).size());
+        case ObjPrim_GetVertexCount:return num(o.vertices.size());
+        case ObjPrim_GetVertexPosition:{
+            if(x<0||x>=o.vertices.size())return w.array({});
+            auto& v=o.vertices[size_t(x)];
+            return w.array({num(v.x),num(v.y),num(v.z)});
+        }
         case Obj_SetRenderPriorityI:o.priority=int(x);break;
         case ObjEnemy_Regist:case ObjShot_Regist:case ObjSpell_Regist:o.active=true;break;
         case ObjEnemy_SetLife:o.life=x;break;
@@ -282,14 +304,19 @@ V Script::objectApi(Api k,int count,const V* a) {
         case ObjEnemy_SetDamageRate:o.rate=x;o.bombRate=y;break;
         case ObjEnemy_SetIntersectionCircleToPlayer:o.toPlayer={x,y,z};break;
         case ObjEnemy_SetIntersectionCircleToShot:o.toShot={x,y,z};break;
-        case ObjEnemy_GetInfo:return num(x==INFO_DAMAGE_RATE_SHOT?o.rate:x==INFO_DAMAGE_RATE_SPELL?o.bombRate:o.life);
+        case ObjEnemy_GetInfo:return num(x==INFO_SHOT_HIT_COUNT?o.shotHits:x==INFO_DAMAGE_RATE_SHOT?o.rate:x==INFO_DAMAGE_RATE_SPELL?o.bombRate:o.life);
         case ObjMove_GetX:case ObjRender_GetX:return num(o.x);
         case ObjMove_GetY:case ObjRender_GetY:return num(o.y);
         case ObjRender_GetZ:return num(o.z);
-        case ObjMove_SetX:case ObjRender_SetX:o.x=x;break;
-        case ObjMove_SetY:case ObjRender_SetY:o.y=x;break;
+        case ObjMove_SetX:case ObjRender_SetX:
+            o.x=x;if(o.kind==Obj::Player&&w.pack.hsob)w.px=x;break;
+        case ObjMove_SetY:case ObjRender_SetY:
+            o.y=x;if(o.kind==Obj::Player&&w.pack.hsob)w.py=x;break;
         case ObjRender_SetZ:o.z=x;break;
-        case ObjMove_SetPosition:case ObjRender_SetPosition:o.x=x;o.y=y;o.z=z;break;
+        case ObjMove_SetPosition:case ObjRender_SetPosition:
+            o.x=x;o.y=y;o.z=z;
+            if(o.kind==Obj::Player&&w.pack.hsob){w.px=x;w.py=y;}
+            break;
         case ObjMove_GetSpeed:return num(o.speed());
         case ObjMove_GetAngle:return num(o.direction());
         case ObjMove_SetSpeed:polar().speed=x;break;
@@ -309,10 +336,10 @@ V Script::objectApi(Api k,int count,const V* a) {
             break;
         }
         case ObjMove_AddPatternA1:case ObjMove_AddPatternA2:case ObjMove_AddPatternA3:
-        case ObjMove_AddPatternA4:case ObjMove_AddPatternB2:{
+        case ObjMove_AddPatternA4:case ObjMove_AddPatternB1:case ObjMove_AddPatternB2:case ObjMove_AddPatternB3:{
             Motion m;
             m.speed=y;m.dir=z;m.acc=n(4);m.omega=n(5);m.limit=n(6);
-            if(k==ObjMove_AddPatternB2){m.kind=Motion::XY;m.limitY=n(7);}
+            if(k==ObjMove_AddPatternB1||k==ObjMove_AddPatternB2||k==ObjMove_AddPatternB3){m.kind=Motion::XY;m.limitY=n(7);if(count==9)m.graphic=int(n(8));}
             if(k==ObjMove_AddPatternA3)m.graphic=int(n(7));
             if(k==ObjMove_AddPatternA4){m.relative=int(n(7));m.graphic=int(n(8));}
             if(x<=0)w.activate(o,m);

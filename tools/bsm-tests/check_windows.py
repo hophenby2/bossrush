@@ -14,6 +14,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--luajit-src',type=Path,required=True)
     parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--hsob',action='store_true')
     parser.add_argument('--chapters',action='store_true')
     parser.add_argument('--cxx',default='x86_64-w64-mingw32-g++')
     args=parser.parse_args()
@@ -23,7 +24,7 @@ if __name__=='__main__':
     shutil.copy2(jit/'lua51.dll',out)
     (out/'host.cpp').write_text(HOST)
     for name in ['mod/GAME/original/ssg/api.lua','mod/GAME/original/bsm/api.lua',
-                 'Resources/BSM/script.bin','tools/bsm-tests/check_core.lua']:
+                 'Resources/HSOB/script.bin' if args.hsob else 'Resources/BSM/script.bin','tools/bsm-tests/check_core.lua']:
         (out/name).parent.mkdir(parents=True,exist_ok=True)
         shutil.copy2(ROOT/name,out/name)
     subprocess.run([args.cxx,'-std=c++17','-O2','-static','-DNOMINMAX','-Wno-deprecated-declarations',
@@ -31,6 +32,7 @@ if __name__=='__main__':
                     'lua51.dll','-o','bsm.exe'],cwd=out,check=True)
     env=os.environ.copy()
     env.pop('BOSSRUSH_SSG_LIBRARY',None)
+    env['BOSSRUSH_HSOB_TEST']='1' if args.hsob else '0'
     launcher=[]
     if os.name!='nt':
         launcher=['wine']
@@ -38,5 +40,7 @@ if __name__=='__main__':
     host=[*launcher,out/'bsm.exe','tools/bsm-tests/check_core.lua']
     subprocess.run(host,env=env,cwd=out,check=True)
     if args.chapters:
-        for stage in range(1,7):
-            subprocess.run([*host,str(stage)],env=env,cwd=out,check=True)
+        for stage in range(1,8 if args.hsob else 7):
+            result=subprocess.run([*host,str(stage)],env=env,cwd=out,check=True,stdout=subprocess.PIPE)
+            (out/f'win-stage{stage}.log').write_bytes(result.stdout)
+            print(result.stdout.decode().strip(),flush=True)

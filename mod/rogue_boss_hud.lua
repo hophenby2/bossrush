@@ -23,7 +23,7 @@ local function collect()
     local entry=run.encounter
     local rows,seen={},{}
     -- 原生执行体已经绘制自身真实血槽；宿主卡只是流程载体，没有原攻击HP。
-    if entry and entry.level>=42 and entry.level<=49 then return rows end
+    if entry and entry.level>=42 and entry.level<=50 then return rows end
     local function add(b,info)
         if not b or not IsValid(b) or seen[b] then return end
         if b.asl_controller and b.asl_controller.linked and not b.is_exploding then

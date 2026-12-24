@@ -10,6 +10,7 @@ function H.enabled(scene)
         and screen.width>screen.height and not (AndroidPortrait and AndroidPortrait.enabled())
 end
 function H.layout(scene)
+    if TH52 and TH52.hud.active()then TH52.hud.layout();H.shifted=true;return end
     if TH51 and TH51.hud.active()then TH51.hud.layout();H.shifted=true;return end
     if TH50 and TH50.hud.active()then TH50.hud.layout();H.shifted=true;return end
     if TH49 and TH49.hud.active()then TH49.hud.layout();H.shifted=true;return end

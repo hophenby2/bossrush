@@ -82,6 +82,7 @@ function R.savedFilters(variant)
         for _,code in ipairs({'TH44','TH45','TH46','TH47','TH48','TH49','TH50','TH51'})do
             if saved.stages[code]==nil then options.stages[code]=true end
         end
+        if TH52 and saved.stages.TH52==nil then options.stages.TH52=true end
         return options
     end
     if variant=='staged' or variant=='affixed' then

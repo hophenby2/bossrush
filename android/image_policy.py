@@ -8,7 +8,8 @@ CORE_IMAGES=frozenset(json.loads(Path(__file__).with_name('core_images.json').re
 
 
 def is_core_image(path):
-    return str(PurePosixPath(str(path).replace('\\', '/'))) in CORE_IMAGES
+    name=str(PurePosixPath(str(path).replace('\\', '/')))
+    return name in CORE_IMAGES or name.startswith('Resources/HSOB/') and name.endswith('.png')
 
 def noncore_category(path):
     path = str(path).replace('\\', '/')
