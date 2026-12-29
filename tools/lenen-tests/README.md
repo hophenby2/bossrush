@@ -109,6 +109,7 @@ for game in 1 2; do
 done
 luajit tools/lenen-tests/check_pilots.lua
 luajit tools/lenen-tests/check_items.lua
+luajit tools/lenen-tests/check_story.lua
 unset BOSSRUSH_LENEN_LIBRARY
 python3 -B tools/lenen-tests/headless.py --full --capture --jobs 3 --timeout 720
 python3 -B tools/lenen-tests/headless.py --full --fire --jobs 3 --timeout 720
@@ -140,6 +141,44 @@ python3 -B tools/lenen-tests/android.py --serial "$serial" --game 2 --mode war -
 ### 运行边界
 
 Le01 额外关第 19 号槽在 tick 2600 会发生除零。原版对照工具保留异常，游戏桥仅在这个确定位置回收非有限坐标的子弹并计数。其他阶段的非有限坐标仍视为错误。详见 [Le01 原版轨迹对照与地址记录](LE01.md)。
+
+## 素材与成长版验收
+
+本次使用 1.20a 的两个本地游戏包，运行代码对应 `1158c50b`。独立导入的常规贴图、音效及标记各 133 和 135 个文件逐字节一致。另将每作的八张道具图与另一场景中同名上传的 RGBA 像素单独比对，一致。对照了 Mac 和 Android 两个应用中的 421 个本地文件，包括原作资源及运行脚本。两个包中 `media.lua` 和 `story.lua` 比提交版各多一个末尾空行。
+
+### macOS 无头客户端
+
+使用对应原作机体、射击和方向键跟随跑完 49 条完整顺序路线，并单独进入 16 张仅供练习的附加符。核对顺序、道中出场、原作素材调用、计时和结算。
+
+| 作品 | 顺序路线 | 独立练习 | 道中 | 非符 | 符卡（含耐久） | 耐久 | 逻辑帧 | 道中出场数 | 剧情进入次数 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Le01 | 21 | 0 | 150 | 336 | 489 | 18 | 1,115,554 | 34,548 | 183 |
+| Le02 | 28 | 16 | 216 | 464 | 668 | 40 | 1,869,513 | 19,752 | 244 |
+
+Le01 的 `545930` 和 `546230` 两组雀巳终符在持续射击、方向键跟随的条件下到达 3,600 帧时限。单独练习仍然到时。按正常库存每 600 帧尝试一次低速 Bomb 后，分别在 1,487 和 1,807 帧击破。其他非耐久攻击均在连续验收中提前结束。复测不修改弹幕、生命值或库存。
+
+```sh
+python3 -B tools/lenen-tests/headless.py --game 1 --mode practice --cases 545930 546230 --pilot 2 --fire --track --bomb-every 600
+```
+
+另在 24 个客户端进程中抽查单卡、选章和战记，共 197 段。两作分别测试了词缀战记和单人道中，战记只验收到一场结束。全量与抽查都保护自机，未触发正常死亡。最后的复活修正另跑了 9 个进程、195 段，包含两作 Normal 六面和 Extra、第一面复活、双目标符卡及战记。Le01 和 Le02 第一面各注入一次被击，均在扣命后 102 帧恢复射击，其后分别击破 232 和 176 个道中敌人。Le02 雀巳 Extra 在 107 帧后恢复射击。双目标符卡 `557355` 记录到第二目标的有效受击。
+
+`check_story.lua` 在独立 LuaJIT 中模拟翻页和结局选择，检查传给绘字接口的说话人、分页文字、顺序和退出清理。Le01 的 51 段 593 页和 Le02 的 72 段 1,090 页通过逐页检查。客户端自动验收会跳过对话，实际画面仅做抽查。音效只验证导入内容和引擎播放请求。
+
+### Windows x64 运行库
+
+macOS 上使用 Wine 和 x64 LuaJIT。两作各跑第一面 8 段，另验收全部 7 个机体。两作道中掉落、拾取、分数以及 5 档火力的被击测试输出与 macOS 本机逐行一致。未运行完整 Windows 游戏客户端。
+
+### Android ARM64 模拟器
+
+无窗口模拟器在独立存档中使用最终诊断包执行 6 个进程共 50 段。两作 Extra 各 23 段，均通过剧情、原作贴图、音效请求、掉落、拾取和结算检查。两作的自机均从 0 火力成长至 500。Le02 雀巳额外注入一次被击，107 帧后恢复射击。另测了 Le01 单人战记道中、Le02 词缀战记、Le02 的 `557355` 双目标符卡和 Le01 的 `540358` 道中普通 Bomb 与 Flash。全部通过，图形接口报告 `GL error=0`。双目标符卡的第二目标累计 1,648 次有效受击。Android 未逐条重跑 macOS 的 2,323 项。
+
+```sh
+python3 -B tools/lenen-tests/android.py --serial "$serial" --game 1 --mode sequence --route le01_1_4 --pilot 1 --fire --out .cache/lenen/le01-extra.json
+python3 -B tools/lenen-tests/android.py --serial "$serial" --game 2 --mode sequence --route le02_3_4 --pilot 3 --fire --track --test-miss --out .cache/lenen/le02-extra.json
+```
+
+本机完整报告位于 `macos/dist/reports/lenen/media-validation.json`，含各批次请求、阶段 ID、每段计时、素材计数、被击复测和两个平台的补充测试。报告和客户端截图仅保留在本机。
 
 ## 早期数值版验收
 
