@@ -13,6 +13,7 @@ local works={
     {'TH47','封魔录'},{'TH48','幻想乡'},{'TH49','怪绮谈'},{'TH50','秋霜玉'},{'TH51','魔宝城'}}
 if dofile('mod/GAME/original/hsob/installed.lua') then works[#works+1]={'TH52','真珠岛'} end
 if dofile('mod/GAME/original/sp/installed.lua') then works[#works+1]={'TH53','潮圣书'} end
+for _,g in ipairs(dofile('mod/GAME/ports/lenen/installed.lua')) do works[#works+1]={g.code,g.title} end
 for i,work in ipairs(works) do
     options[#options+1]={group='stages',key=work[1],text=work[2],x=505+((i-1)%4)*106,
         y=376-math.floor((i-1)/4)*22,width=100,height=10}

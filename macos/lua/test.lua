@@ -2,6 +2,23 @@
 local T={}
 function T.install()
     local mode=os.getenv('BOSSRUSH_MAC_TEST')
+    if mode=='lenen' then
+        dofile('android/lenen_test.lua').install()
+        local interval=tonumber(os.getenv('BOSSRUSH_MAC_LENEN_BOMB_INTERVAL'))
+        if interval then
+            assert(interval>=2 and interval==math.floor(interval))
+            local input=GetInput
+            function GetInput()
+                input()
+                local gun=player and IsValid(player) and player.lenenGun
+                if gun and gun.tick and gun.tick>0 and gun.tick%interval==0 then
+                    local s=NativePlayers.state()
+                    if s and s.bombs>0 then KeyState.slow,KeyState.spell=true,true end
+                end
+            end
+        end
+        return
+    end
     if mode=='bsm-sequence'then return dofile('macos/bsm_sequence_test.lua').install()end
     if mode=='bsm'then return dofile('macos/bsm_test.lua').install()end
     if mode=='ssg'then return dofile('macos/ssg_test.lua').install()end

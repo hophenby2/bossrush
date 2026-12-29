@@ -83,6 +83,9 @@ function R.savedFilters(variant)
             if saved.stages[code]==nil then options.stages[code]=true end
         end
         if TH52 and saved.stages.TH52==nil then options.stages.TH52=true end
+        for _,g in ipairs(dofile('mod/GAME/ports/lenen/installed.lua')) do
+            if saved.stages[g.code]==nil then options.stages[g.code]=true end
+        end
         if TH53 and saved.stages.TH53==nil then options.stages.TH53=true end
         return options
     end

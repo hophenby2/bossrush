@@ -32,6 +32,7 @@ end
 local fields={stages={'TH31','TH32','TH34','TH35','TH37','TH38','TH39','TH40','TH41','TH42','TH43','TH44','TH45','TH46','TH47','TH48','TH49','TH50','TH51'},difficulties={'lunatic','extra'},encounters={'boss','road'},cards={'nonspell','spell','survival'},rules={'enhanced','disable_tech','disable_tags','auto_bomb'}}
 if dofile('mod/GAME/original/hsob/installed.lua') then fields.stages[#fields.stages+1]='TH52' end
 if dofile('mod/GAME/original/sp/installed.lua') then fields.stages[#fields.stages+1]='TH53' end
+for _,g in ipairs(dofile('mod/GAME/ports/lenen/installed.lua')) do fields.stages[#fields.stages+1]=g.code end
 function P.defaults(variant)
     local single=not variant or variant=='single' or variant=='staged' or variant=='affixed'
     local stages={TH31=true,TH32=single,TH34=true,TH35=true}

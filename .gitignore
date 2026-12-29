@@ -56,3 +56,5 @@ LuaSTGSub.exe
 
 # 东方潮圣书本机构建内容
 /Resources/SP/
+/Resources/LenEn/
+/.cache/lenen/

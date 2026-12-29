@@ -1,17 +1,167 @@
-# 连缘原版的 macOS 启动测试
+# 连缘 1.20a
 
-本机的 `Le01_1_20a.zip` 包含 DxLib 程序、`dat.led`、菜单和符卡名称等文件。185 个符卡名称文件无法提供逐帧的弹幕轨迹、判定和关卡控制。这个目录只构建独立的 Wine 启动应用，保留原程序的游戏逻辑。它没有接入 Boss Rush 的练习、顺序、战记或 Android。
+Le01《连缘无现里》和 Le02《连缘蛇丛剑》按作品单独安装。入口包括符卡练习、章节练习、顺序模式及战记卡池。顺序模式仍使用项目原有的调试开关。未安装相应目录及配套运行库时不注册该作。
 
-## 使用
+| 作品 | 项目脚本 / level | 原版符卡名文件 | 首领阶段 | 道中阶段 | 练习总数 | 章节选项 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Le01 | TH54 / 52 | 185 | 825 | 150 | 975 | 81 |
+| Le02 | TH55 / 53 | 141 | 1,132 | 216 | 1,348 | 108 |
+
+目录按原作机体路线、难度、面和时段区分，包含非符、符卡、耐久和道中。每作覆盖一至六面和 Extra。Le01 有 3 个机体，Le02 有 4 个，每个机体按 4 档通常难度和 3 档 Extra 参数登记。原版未解锁的参数也可用于练习。首领卡先注册，保留此前的练习索引。道中卡占每面预留的 28 和 29 号槽。顺序模式按时间轴重新排序。Le01 第六面中首领之后原作没有第二波敌人，保留 900 帧间隔。Le02 第六面附加耐久独立开放练习。战记沿用原卡池规则，使用通常第 4 档和 Extra 第 1 档。选择可配置的单人卡池可以单独打开道中。
+
+### 关卡数据
+
+在测试存档中用原程序加载每个场景，在第一帧记录已经创建的敌机的数值属性。Le01 的关卡初始化和更新入口分别为 `492450`、`492e60`，Le02 为 `486150`、`486b50`。观测脚本只接受校验通过的本地 1.20a。原程序正常读取游戏资料，脚本不解析归档。仅在本地保留结构化敌机数据，不保存进程地址。Le01 的 26 个场景共有 11,088 架敌机，Le02 的 25 个场景共有 4,326 架。多个机体共用原作的同一关卡数据，Extra 按原版选择共用或分支场景。实际发弹仍依赖运行中的难度和玩家位置。
+
+中首领和关底时刻从原版管理器偏移 `0xfc + 12 × 关卡号` 读取。开场和中首领后半分别以原作关卡时钟为起点。运行库按原作顺序先更新移动、发弹、自定义子弹运动与激光，再激活到时的敌人。玩家击破敌人会停止它之后的发弹。切段时回收这一段的敌机、敌弹和光束，不跨中首领保留残弹。导入器另从用户 ZIP 的 `text_img` 目录装入原版标题、关卡说明、首领名牌、Bomb 和 Flash 名牌。按原包 `talk_6_*_1`、`talk_7_*_1` 和名牌图核对，Le01 第六面关底为 Clause，Extra 关底为 Senri Tsurubami。两作的雀巳都没有独立提供的 Bomb 和 Flash 名牌，沿用数值显示。标题在第一架敌机出场时收起，名牌在首波子弹出现时收起。
+
+### 机体和范围
+
+可选择项目机体，或选择各作的原作射击。自机弹、子机及光束逻辑使用对应版本的数值函数。普通 Bomb 采用原版触发和逐帧更新，擦弹为 Flash 充能。游戏仍使用项目的玩家控制器、界面、碰撞系统和音效。原版图像与声音归档内的背景、角色、弹图、特效、音效及配乐未接入。道中、首领和自机外观使用项目素材。过场对话、结局、原作掉落、火力成长、计分、双目标受击和部分消弹行为仍未与整局原作完全对齐。练习和顺序中原作射击以火力 500 开始。不能将全关卡运行测试当作原版整局一致性验证。
+
+### 双目标受击
+
+原程序分别在 Le01 的 `4cfc54` 和 Le02 的 `4c4de1` 检查第二目标是否处于出场状态。Le02 的 `42c108` 从第二目标读取位置和判定半径，`4c4fc0` 和 `4c5177` 把普通弹和光束收到的伤害扣在第一目标的生命值上。Le01 对应扣血入口为 `4cff8c` 和 `4d0145`。项目中使用独立判定体把命中转交给同一首领，避免全屏 Bomb 重复扣血，退场和切段都回收判定体。碰撞仍由项目引擎判定，两侧判定重合时的命中顺序没有逐帧核对。
+
+### 血量单位
+
+两作的首个原版机体在低速、火力 500、连续射击 600 帧时，各发射 3,400 发自机弹。按每发都命中一次、只累计弹体伤害计算，共 93,000 点，即每秒 9,300 点。测量入口是 Le01 的 `0x48a510` 和 Le02 的 `0x47baf0`。项目基准使用 `tools/official-six/calibrate_th02_project_hp.py` 的 115.5 点每秒。首领在项目中的生命值按 `原 HP × 115.5 / 9300` 换算，传回原作攻击逻辑时按剩余比例恢复到原单位。这个基准不包含移动造成的命中损失、炸弹伤害和各机体的火力差异。耐久段按原倒计时运行。
+
+## 本地导入和构建
+
+原程序只在本地导入。导入器核验 1.20a 的程序摘要，提取 Boss 参数和名称。构建时把指定版本的 PE 代码、常量和数据段嵌入本机运行库。导出的游戏运行时无需再启动原程序。只在 Unicorn 的隔离内存中调用数值函数，保留游戏自己的发弹、移动、随机数和空弹位分配。运行时无需 Wine、Python 或下载目录。
+
+本机生成的 `Resources/LenEn` 和 `.cache/lenen` 已排除在 Git 之外。运行库含原版程序段，含该运行库的安装包仅供本地验证。变更导入的作品或 `native/lenen/bridge.cpp` 后应重新编译各端运行库并重新打包。
+
+从项目根目录使用 Python 3.10+。Mac 使用 Xcode 命令行工具和 LuaJIT。首次采集道中需要本机 Wine、WineDbg、sandbox-exec 和 MinGW-w64。采集器只使用新建的临时 Wine 前缀及测试目录。重新导入相同版本时可以复用 .cache/lenen 中的观测结果。
+
+```sh
+python3 -m venv .cache/lenen/env
+py=.cache/lenen/env/bin/python
+"$py" -m pip install unicorn==2.1.4
+"$py" -B tools/lenen-tests/observe.py "$HOME/Downloads/Le01_1_20a.zip" "$HOME/Downloads/Le02_1_20a.zip"
+"$py" -B tools/lenen-tests/import_game.py "$HOME/Downloads/Le01_1_20a.zip" "$HOME/Downloads/Le02_1_20a.zip"
+"$py" -B tools/lenen-tests/check_balance.py "$HOME/Downloads/Le01_1_20a.zip" "$HOME/Downloads/Le02_1_20a.zip"
+"$py" -B tools/lenen-tests/build_native.py
+python3 -B macos/build.py --update-assets
+```
+
+Windows x64 和 Android ARM64 使用同一份 C++ 源码。在 macOS 上用 MinGW-w64 或 Android NDK 交叉编译。下面的命令使用 Unicorn 2.1.4 源码包，构建时只打开 x86 指令集，输出静态库。
+
+```sh
+sdk="$(mktemp -d /tmp/lenen-sdk.XXXXXXXX)"
+mkdir -p "$sdk"
+"$py" -m pip download --no-deps --no-binary=unicorn -d "$sdk" unicorn==2.1.4
+tar xf "$sdk/unicorn-2.1.4.tar.gz" -C "$sdk"
+build_lenen_sdk() {
+    local dst="$1"
+    shift
+    cmake -S "$sdk/unicorn-2.1.4/src" -B "$sdk/$dst" -G Ninja \
+      -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+      -DUNICORN_BUILD_TESTS=OFF -DUNICORN_ARCH=x86 -DBUILD_SHARED_LIBS=OFF \
+      -DUNICORN_LEGACY_STATIC_ARCHIVE=OFF -DCMAKE_POSITION_INDEPENDENT_CODE=ON "$@"
+    cmake --build "$sdk/$dst" -j 3
+}
+build_lenen_sdk win -DCMAKE_SYSTEM_NAME=Windows -DCMAKE_SYSTEM_PROCESSOR=x86_64 \
+  -DCMAKE_C_COMPILER=x86_64-w64-mingw32-gcc -DCMAKE_CXX_COMPILER=x86_64-w64-mingw32-g++
+"$py" -B tools/lenen-tests/build_native.py --target windows --sdk-build "$sdk/win"
+ndk="$HOME/Library/Android/sdk/ndk/26.3.11579264"
+build_lenen_sdk android -DCMAKE_TOOLCHAIN_FILE="$ndk/build/cmake/android.toolchain.cmake" \
+  -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-24 -DANDROID_STL=c++_static
+"$py" -B tools/lenen-tests/build_native.py --target android --ndk "$ndk" --sdk-build "$sdk/android"
+```
+
+Windows 的 `tools/package_windows.py` 会把本地 DLL 放在引擎旁。Android 的 `android/build.py` 会按架构附带本地 SO，更新资源时校验运行库指纹。Android 诊断需要 `--include-diagnostics`。
+
+## 验证
+
+```sh
+export BOSSRUSH_LENEN_LIBRARY="$PWD/.cache/lenen/libbossrush_lenen.dylib"
+for game in 1 2; do
+    for stage in 1 2 3 4 5 6 7; do
+        luajit tools/lenen-tests/check_bridge.lua "$game" "$stage"
+        luajit tools/lenen-tests/check_bridge.lua "$game" "$stage" full all
+        luajit tools/lenen-tests/check_bridge.lua "$game" "$stage" full roads
+    done
+done
+luajit tools/lenen-tests/check_pilots.lua
+unset BOSSRUSH_LENEN_LIBRARY
+python3 -B tools/lenen-tests/headless.py --full --capture --jobs 3 --timeout 720
+python3 -B tools/lenen-tests/headless.py --full --fire --jobs 3 --timeout 720
+python3 -B tools/lenen-tests/headless.py --routes --fire --jobs 3 --timeout 1200
+run_dir="$(mktemp -d)/pilots"
+python3 -B tools/lenen-tests/headless.py --routes --route-pilots --fire --jobs 3 --timeout 1200 --out "$run_dir"
+python3 -B tools/lenen-tests/summarize_routes.py --route-pilots "$run_dir"
+python3 -B tools/lenen-tests/headless.py --game 2 --mode practice --cases 556420 --pilot 3 --track --fire
+python3 -B tools/lenen-tests/headless.py --game 2 --mode practice --cases 557055 557355 --pilot 3 --fire
+```
+
+`check_bridge.lua` 默认每个函数取一组通常难度 1 或 Extra 参数 4，满血运行至计时结束。传 `full all` 对每条机体和难度配置跑满时限，传 `360 all` 只检查前 360 帧。`headless.py` 走 macOS 客户端真实入口，每个进程使用独立存档。计时测试默认不射击并保护自机。可用 `--fire` 单独检查射击路径。`check_native.cpp` 是 Windows 和 Android 的运行库调用检查。
+
+加上 `--routes` 时，测试工具读取导入目录生成各机体、难度的完整顺序模式路线，并将第六面附加符列为单独练习。加上 `--route-pilots` 会按表中角色选择同名原作机体。脚本逐一比对实际结束的 ID 和顺序，检查每段是否至少运行了一帧。`summarize_routes.py` 另核对时长、耐久、机体和出场数，并单列打到时限的非耐久攻击。默认固定站位，使用 `--track` 时只按左右键跟随首领，不更改坐标、伤害或敌人参数。每个测试使用单独的数据目录。测试会加速逻辑帧，保护自机，按间隔绘制，不检验无伤通关能力或真机性能。
+
+### Android 模拟器
+
+使用装有 ARM64 诊断包的专用模拟器。下方的 `serial` 要替换成该模拟器在 `adb devices` 中显示的序列号。脚本只在测试目录中写入请求，结束后还原原有诊断标记。
+
+```sh
+python3 -B tools/lenen-tests/android.py --serial "$serial" --game 1 --mode practice --fire --out .cache/lenen/a1.json
+python3 -B tools/lenen-tests/android.py --serial "$serial" --game 2 --mode sequence --route le02_0_1 --fire --out .cache/lenen/a2.json
+python3 -B tools/lenen-tests/android.py --serial "$serial" --game 2 --mode war --fire --out .cache/lenen/war.json
+```
+
+### 运行边界
+
+Le01 额外关第 19 号槽在 tick 2600 会发生除零。原版对照工具保留异常，游戏桥仅在这个确定位置回收非有限坐标的子弹并计数。其他阶段的非有限坐标仍视为错误。详见 [Le01 原版轨迹对照与地址记录](LE01.md)。
+
+## 本机整合验收
+
+| 作品 | 连续路线 | 附加练习 | 道中 | 非符 | 符卡含耐久 | 按路线累计敌机出场 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Le01 | 21 | 0 | 150 | 336 | 489 | 34,548 |
+| Le02 | 28 | 16 | 216 | 464 | 668 | 19,752 |
+
+在 macOS 客户端的隔离存档中用项目灵梦保护开火，按顺序对照每个 ID 的进入和结束。两作共 2,323 个不同条目。道中全部达到原始时限，54,300 次敌机出场与各场景的预期数量一致。58 条耐久符跑满时限，1,899 个其他首领攻击均在时限前结束。此轮检查位于原作机体的 Bomb 及贯穿弹修正之前。另在独立运行库里对每条道中按移动目标运行至关底，并检查实际激活数。
+
+普通 Bomb 的调用入口为 Le01 的 `4c63b0` 和 Le02 的 `4ba450`。贯穿弹命中后保留原程序中标记为持续的弹位。修正前，雀巳在一面固定站位测试中出现过五次普通攻击到时。修正后，七个机体逐一完成一面前后道中及六段首领战，所有攻击都在时限前结束。专项测试注入普通 Bomb 按键、擦弹事件以及 Flash 按键，验证充能上限、触发和阶段回收。贯穿弹修正后的 macOS 测试包完成了 22 组练习、章节和首领战记检查，并复测七个机体与两场道中战记。下面的命令可以重测其中两组。
+
+```sh
+python3 -B tools/lenen-tests/headless.py --game 1 --mode sequence --pilot 2 --fire --test-bomb
+python3 -B tools/lenen-tests/headless.py --mode war --road-war --fire
+```
+
+Android ARM64 专用模拟器用项目机体跑完两个作品的第一条 Normal 六面路线，Le01 共 64 段，Le02 共 66 段，另各跑完一场单人道中战记。加入普通 Bomb 和 Flash 后，两作 Extra 各跑完 23 段。贯穿弹修正后的 Android 包另用两作的雀巳跑完一面道中前半，检查射击、普通 Bomb 和 Flash 的触发。Android 未逐个重复全部 49 条路线。Windows 使用 Wine 下的 x64 LuaJIT 加载 DLL，测试 366 个道中入口的前 60 帧，两作各一面完整八段，以及七个机体的射击、激光和普通 Bomb。前 60 帧尚未涵盖全部刷怪。本机未找到具备当前分支全部原生接口的 Windows 引擎，未验证完整 Windows 客户端。
+
+### 原作机体全路线和修正后复测
+
+macOS 另以 `--routes --route-pilots --fire` 跑完 49 条路线和 16 个独立练习。Le01 为 1,190,163 帧，Le02 为 1,936,711 帧。2,323 个条目均有进入与结束，顺序和道中出场数与导入目录一致。此轮已包含贯穿弹修正，早于名牌和第二目标受击修正。固定站位有 10 个非耐久攻击在时限结束，按原机体重新进入独立练习，随机起点可能与连续路线不同。
+
+| 关卡 | 首轮到时数 | 单独复测 |
+| --- | ---: | --- |
+| Le01 Extra 终符 | 4 | 藪雨和雀巳的其中两组用方向键跟随即可击破。雀巳另外两组在跟随时每 600 帧按一次低速 Bomb，分别在 1,445、1,807 帧击破。使用正常库存，没有注入擦弹。 |
+| Le02 四面中首领 | 4 | 雀巳按左右键跟随目标后均在 3,600 帧前结束。Android 复测了其中一组。 |
+| Le02 五面分身 | 2 | 修正第二目标受击后，雀巳固定站位、不用 Bomb 即可在 1,764、2,148 帧击破。 |
+
+分身攻击的 16 种组合均在修正后重新进入练习并记录到分身命中扣血。另复测第五面顺序章节两组，首领和道中战记各一组。最终 Android 诊断包复测了 `557355`，使用方向键跟随，记录到 1,586 次第二目标命中扣血，2,312 帧结束。两个平台还检查了原版技能名牌以及 Le01 六面和 Extra 入口。完整数据和截图保存在本机 `macos/dist/reports/lenen/`，本轮报告为 `stage-validation.json`。单独复测不代表同一局全程击破。
+
+```sh
+python3 -B tools/lenen-tests/headless.py --game 1 --mode practice --cases 545930 546230 --pilot 2 --fire --track --bomb-every 600
+```
+
+首领战的独立数值测试记录在早期报告中。按版本锁定的原程序执行全部 1,957 个首领条目，固定种子 42，目标逐帧移动，维持满血，共 7,274,460 帧。每组均有子弹或激光。Le01 `0x46f510` 在 9 组输入下各回收 156 发非有限坐标子弹。其他条目没有非有限坐标回收。
+
+## 独立 macOS 应用
 
 在安装了 Wine 的 macOS 上，从项目根目录运行以下命令。加上 `--smoke` 需要可用的 `x86_64-w64-mingw32-g++`。
 
 ```sh
 python3 -B tools/lenen-tests/build_mac.py "$HOME/Downloads/Le01_1_20a.zip" --smoke
+python3 -B tools/lenen-tests/build_mac.py "$HOME/Downloads/Le02_1_20a.zip" --smoke
 open macos/dist/Le01.app
+open macos/dist/Le02.app
 ```
 
-启动器使用独立的 Wine 前缀，首次运行把游戏复制到 `~/Library/Application Support/Boss Rush HD/LenEn/Le01/game`，后续运行保留这份目录和存档。安装时只取用户本地 ZIP 中的程序、数据和必要文本，原 ZIP 保持不变。构建器不会覆盖已存在的应用，重复构建时可指定 `--out`。启动器在 macOS 沙盒中限制网络和文件写入，依赖本机的 Wine 和 `sandbox-exec`。
+启动器使用独立的 Wine 前缀，首次运行把游戏复制到 `~/Library/Application Support/Boss Rush HD/LenEn/<Le01 或 Le02>/game`，后续运行保留这份目录和存档。安装时只取用户本地 ZIP 中的程序、数据和必要文本，原 ZIP 保持不变。构建器不会覆盖已存在的应用，重复构建时可指定 `--out`。启动器在 macOS 沙盒中限制网络和文件写入，依赖本机的 Wine 和 `sandbox-exec`。
 
 启动询问是否全屏时选择「いいえ」可使用窗口模式。按原包说明，方向键移动，Z 确认或射击，X 取消或使用炸弹，Shift 低速，Esc 暂停。
 
@@ -21,4 +171,4 @@ open macos/dist/Le01.app
 
 本机 1.20a 的窗口客户区为 640×480。在一次独立诊断中观察到游戏开始加载暂停文本和符卡名，之后仍持续向 Direct3D 提交画面。隐藏窗口无法可靠读取最终像素，且无法区分自动演示与玩家操作。测试不证明玩家可操作或完整通关。
 
-构建器也会识别形如 `Le02.exe` 加 `dat.led` 的目录。本机没有找到指定的 `Le02_1_20a.zip`，尚未对第二作作出兼容性结论。
+Le02 1.20a 也已用本机 ZIP 通过独立启动测试。窗口为 640×480，记录到 13 次响应、1,997 次 Direct3D 9 Present 和 152,336 次绘制调用。程序 SHA-256 为 `22bba60f6250f95437c08cdcf1e1114ea16aa1537f26c4334f1a699dc37cb8c9`。这些数据只覆盖独立 Wine 运行。

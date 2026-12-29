@@ -70,6 +70,17 @@ if dofile('mod/GAME/original/sp/installed.lua') then
         addNative('sp_'..d:lower(),'潮圣书 · '..d,51,d:lower(),'sp')
     end
 end
+for _,g in ipairs(dofile('mod/GAME/ports/lenen/installed.lua')) do
+    for character,route in ipairs(g.routes) do
+        for rank,title in ipairs(g.ranks) do
+            local key=('le%02d_%d_%d'):format(g.game,character-1,rank-1)
+            local difficulty=({'easy','normal','hard','lunatic','extra','extra','extra'})[rank]
+            addNative(key,g.title..' · '..route..' · '..title,g.level,difficulty,'lenen')
+            local entry=C.entries[#C.entries]
+            entry.rank,entry.character=rank-1,character-1
+        end
+    end
+end
 C.byKey={}
 for _,entry in ipairs(C.entries) do C.byKey[entry.key]=entry end
 function C.get(key) return C.byKey[key] end
@@ -116,6 +127,7 @@ function C.chapterAllowed(entry,chapter,player)
     return true
 end
 local function selected(entry,row,player)
+    if entry.native=='lenen' then return row.difficulty==entry.rank and row.character==entry.character and not row.extension end
     if entry.native=='thbdb' then return row.difficulty==(entry.difficulty=='extra' and 5 or 4) end
     if entry.native=='sp' then return row.difficulty==({easy=0,normal=1,hard=2,lunatic=3,extra=4,carrefour=5})[entry.difficulty] end
     if entry.native=='hsob' then return row.difficulty==({easy=0,normal=1,hard=2,lunatic=3,extra=4,extra_easy=5})[entry.difficulty] end

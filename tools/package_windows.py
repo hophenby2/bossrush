@@ -117,6 +117,9 @@ def package(version,optimize=False,compression_profile=None,prepared=None,resour
     code,resources,dat_report=write_split_dat(dat_directory,version,
         compression_profile or ('slim' if optimize else 'original'),files,generated,resource_base)
     outer={'launch':ROOT/'launch','LuaSTGSub.exe':exe,code.name:code,resources.name:resources}
+    lenen=ROOT/'.cache/lenen/windows/bossrush_lenen.dll'
+    if (ROOT/'Resources/LenEn').is_dir() and lenen.is_file():
+        outer[lenen.name]=lenen
     for dll in ['d3dcompiler_47.dll','xaudio2_9redist.dll']:
         assert (ENGINE_ROOT/dll).is_file(),dll
         outer[dll]=ENGINE_ROOT/dll

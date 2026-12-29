@@ -34,6 +34,23 @@ static BOOL CALLBACK inspect(HWND h,LPARAM){
  return TRUE;
 }
 int wmain(int argc,wchar_t **argv){
+ if(argc==3 && !lstrcmp(argv[1],L"--scene-test")){
+  game=wcstoul(argv[2],nullptr,16);
+  if(!game)return 2;
+  for(int i=0;i<4500;++i){
+   Sleep(20);EnumWindows(inspect,0);
+   if(scene&&!IsWindow(scene))return 0;
+   if(!scene||IsWindowVisible(scene))continue;
+   if(!(i%40)){
+    PostMessage(scene,WM_ACTIVATEAPP,TRUE,0);
+    PostMessage(scene,WM_ACTIVATE,WA_ACTIVE,0);
+    PostMessage(scene,WM_SETFOCUS,0,0);
+   }
+   if(!(i%30))PostMessage(scene,WM_KEYDOWN,'Z',0x002c0001);
+   if(i%30==10)PostMessage(scene,WM_KEYUP,'Z',0xc02c0001);
+  }
+  return 4;
+ }
  if(argc!=2)return 2;
  STARTUPINFOW si{};si.cb=sizeof(si);si.dwFlags=STARTF_USESHOWWINDOW;si.wShowWindow=SW_HIDE;
  PROCESS_INFORMATION pi={};

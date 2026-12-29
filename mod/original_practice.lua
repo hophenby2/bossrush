@@ -23,6 +23,9 @@ local P={stages={
 }}
 if dofile('mod/GAME/original/hsob/installed.lua') then P.stages[#P.stages+1]={code='TH52',level=50,title='真珠岛原作'} end
 if dofile('mod/GAME/original/sp/installed.lua') then P.stages[#P.stages+1]={code='TH53',level=51,title='潮圣书原作'} end
+for _,game in ipairs(dofile('mod/GAME/ports/lenen/installed.lua'))do
+    P.stages[#P.stages+1]={code=game.code,level=game.level,title=game.title}
+end
 function P.allowed(level)
     for _,entry in ipairs(P.stages) do if entry.level==level then return true end end
     return false
@@ -57,7 +60,10 @@ function P.chapters(level)
         for _,row in ipairs(OriginalStageFlow.units(level)) do
             local allowed=catalog.chapterAllowed(route,row.chapter,'reimu_player') or catalog.chapterAllowed(route,row.chapter,'marisa_player')
             if route.native=='thbdb' then allowed=allowed and row.difficulty==(route.difficulty=='extra' and 5 or 4) end
-            local key=route.difficulty..':'..row.chapter
+            if route.native=='lenen' then
+                allowed=allowed and row.character==route.character and row.difficulty==route.rank and not row.extension
+            end
+            local key=(route.native=='lenen' and route.key or route.difficulty)..':'..row.chapter
             if allowed and not row.practiceOnly and not seen[key] then
                 seen[key]=true
                 local label=tonumber(row.chapter) and '第 '..row.chapter..' 面' or row.chapter

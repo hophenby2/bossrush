@@ -70,7 +70,8 @@ local function lastContinuous(rows,first)
     return index
 end
 local function media(scene,chapter,kind,row)
-    if chapter.level>=35 and chapter.level<=37 then return end
+    local port=GameContent and GameContent.ports and GameContent.ports[chapter.level]
+    if chapter.level>=35 and chapter.level<=37 or port and port.lenen then return end
     if OriginalSequenceMedia then OriginalSequenceMedia.enter(scene,chapter,kind,row) end
 end
 function S.finish(scene,won)
@@ -93,6 +94,7 @@ local function ordinaryChapter(scene,chapter)
         local last=chapter.level==31 and index or lastContinuous(rows,index)
         local role=rows[index].role
         media(scene,chapter,role=='boss' and 'boss' or 'stage',rows[index])
+        if rows[index].waitBefore then task.Wait(rows[index].waitBefore) end
         local actors=spawn(rows,index,last)
         while alive(actors) do task.Wait() end
         index=last+1
@@ -200,6 +202,7 @@ function S.run(scene,key,first)
             elseif entry.native=='thasl' then TH38.runChapter(scene,chapter)
             elseif entry.native=='thmhj3' then TH39.runChapter(scene,chapter)
             elseif entry.native=='thsss' then _editor_class.TH40.runChapter(scene,chapter,spawn,alive,media)
+            elseif entry.native=='lenen' then ordinaryChapter(scene,chapter)
             elseif GameContent and GameContent.ports[chapter.level] then GameContent.ports[chapter.level].runChapter(scene,chapter)
             elseif source then continuousChapter(scene,chapter,source) else ordinaryChapter(scene,chapter) end
             run.completed=index
@@ -227,10 +230,10 @@ end
 function S.machines(entry)
     if entry.native then
         local native=NativePlayers.machines(entry.level)
-        if entry.level>=42 and entry.level<=51 then
+        if entry.level>=42 and entry.level<=51 or entry.native=='lenen' then
             local rows={}
             local extra=entry.difficulty=='extra' or entry.difficulty=='extra_easy'
-            for _,machine in ipairs(native)do
+            for _,machine in ipairs(native or {})do
                 if entry.level~=50 or (extra and machine.color>=7) or (not extra and machine.color~=7)then
                     rows[#rows+1]=machine
                 end
@@ -251,7 +254,7 @@ function S.start(key,machine,loadout,practiceChapter)
     lstg.var.sequence_key=key
     lstg.var.sequence_practice_chapter=practiceChapter
     local projectPractice=false
-    local fullProject=entry.level>=42 and entry.level<=51 and type(machine)=='string'and machine:match('^project:')
+    local fullProject=entry.native=='lenen' or entry.level>=42 and entry.level<=51 and type(machine)=='string'and machine:match('^project:')
     if practiceChapter or fullProject then
         local selection=dofile('mod/practice_players.lua').configure(entry.level,machine or S.machines(entry)[1].id,loadout,key)
         projectPractice=selection.kind=='project'

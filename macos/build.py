@@ -32,6 +32,8 @@ def resources():
  payload+=''.join(p.relative_to(GAME).as_posix()+hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((GAME/'native/ssg').rglob('*')) if p.is_file())
  payload+=''.join(p.relative_to(GAME).as_posix()+hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((GAME/'native/bsm').rglob('*')) if p.is_file())
  payload+=(GAME/'tools/ssg-tests/build_native.py').read_text()
+ if (GAME/'Resources/LenEn').is_dir():
+  payload+=hashlib.sha256((GAME/'native/lenen/bridge.cpp').read_bytes()).hexdigest()
  (assets/'game/android/resume-version.txt').write_text(hashlib.sha256(payload.encode()).hexdigest())
  return assets
 
@@ -124,6 +126,9 @@ def main():
  ssg_spec=importlib.util.spec_from_file_location('bossrush_ssg_build',GAME/'tools/ssg-tests/build_native.py')
  ssg=importlib.util.module_from_spec(ssg_spec);ssg_spec.loader.exec_module(ssg)
  ssg.build(dest/'Frameworks/libbossrush_ssg.dylib',ROOT/'.cache/ssg')
+ lenen=GAME/'.cache/lenen/libbossrush_lenen.dylib'
+ if (GAME/'Resources/LenEn').is_dir() and lenen.is_file():
+  shutil.copy2(lenen,dest/'Frameworks'/lenen.name)
  notices=dest/'Resources/third_party';notices.mkdir(exist_ok=True)
  shutil.copy2(GAME/'native/bsm/ph3/LICENSE',notices/'ph3-LICENSE.txt')
  shutil.copy2(GAME/'native/bsm/sx/LICENSE',notices/'ph3sx-LICENSE.txt')

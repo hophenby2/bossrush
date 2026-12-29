@@ -1,0 +1,230 @@
+"""Use an installed private macOS test app with isolated data for each Len'en test."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def continuous_tasks(game, match_pilot=False):
+    # Read the imported catalogue independently of the client's route selection.
+    catalog = ROOT / f"Resources/LenEn/Le{game:02}/catalog.lua"
+    dump = "for _,r in ipairs(dofile(arg[1])) do print(r.character,r.rank,r.id,tostring(r.extension)) end"
+    output = subprocess.check_output(
+        ["luajit", "-", str(catalog)], input=dump, text=True
+    )
+    routes = {}
+    seen = set()
+    for line in output.splitlines():
+        character, rank, card, extension = line.split()
+        card = int(card)
+        if card in seen:
+            raise ValueError(f"Duplicate catalogue ID {card}")
+        seen.add(card)
+        if extension == "true":
+            yield {
+                "mode": "practice",
+                "id": card,
+                "game": game,
+                "complete": True,
+                "expected": [card],
+                **({"pilot": int(character)} if match_pilot else {}),
+            }
+        else:
+            routes.setdefault((character, rank), []).append(card)
+    if not routes:
+        raise ValueError(f"No routes in {catalog}")
+    for (character, rank), cards in routes.items():
+        yield {
+            "mode": "sequence",
+            "key": f"le{game:02}_{character}_{rank}",
+            "game": game,
+            "complete": True,
+            "phases": len(cards),
+            "steps": 96,
+            "max_frames": 300000,
+            "expected": cards,
+            **({"pilot": int(character)} if match_pilot else {}),
+        }
+
+
+def run(app, out, task, timeout):
+    task = task.copy()
+    expected = task.pop("expected", None)
+    key = task.get("id", task.get("key", "round") + "-" + task.get("chapter", "all"))
+    if "pilot" in task:
+        key = f"{key}-pilot{task['pilot']}"
+    if task.get("road"):
+        key = f"{key}-road"
+    work = out / f"le{task['game']:02}-{task['mode']}-{key}"
+    work.mkdir(parents=True)
+    (work / "bossrush/User/lenen.json").unlink(missing_ok=True)
+    config = work / "request.json"
+    config.write_text(json.dumps(task))
+    env = dict(
+        os.environ,
+        BOSSRUSH_MAC_DATA=str(work),
+        BOSSRUSH_MAC_HEADLESS="1",
+        BOSSRUSH_MAC_TEST="lenen",
+        BOSSRUSH_MAC_CASE_CONFIG=str(config),
+        BOSSRUSH_MAC_DIAGNOSTIC_SIZE="960x720",
+    )
+    env.pop("BOSSRUSH_MAC_LENEN_BOMB_INTERVAL", None)
+    if task.get("bombInterval"):
+        env["BOSSRUSH_MAC_LENEN_BOMB_INTERVAL"] = str(task["bombInterval"])
+    with (work / "run.log").open("wb") as log:
+        result = subprocess.run(
+            [app / "Contents/MacOS/BossRushHD", "-ApplePersistenceIgnoreState", "YES"],
+            cwd=work,
+            env=env,
+            timeout=timeout,
+            check=False,
+            stdout=log,
+            stderr=subprocess.STDOUT,
+        )
+    report = work / "bossrush/User/lenen.json"
+    data = json.loads(report.read_text()) if report.is_file() else {}
+    print(work.name, result.returncode, str(data)[:480], flush=True)
+    if expected is not None:
+        ended = [
+            c["id"]
+            for c in data.get("cases", [])
+            if c.get("ended") and c.get("tick", 0) > 0
+        ]
+        if ended != expected:
+            print(work.name, "expected", expected, "finished", ended, flush=True)
+            return False
+    return result.returncode == 0 and data.get("passed") is True
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--app", type=Path, default=ROOT / "macos/dist/Boss Rush HD.app"
+    )
+    parser.add_argument("--out", type=Path)
+    parser.add_argument(
+        "--mode", choices=["practice", "sequence", "war", "all"], default="all"
+    )
+    parser.add_argument("--game", type=int, choices=[1, 2])
+    parser.add_argument("--cases", nargs="+", type=int)
+    parser.add_argument(
+        "--full",
+        action="store_true",
+        help="All distinct boss functions, via chapter practice plus Le02's extension",
+    )
+    parser.add_argument(
+        "--routes",
+        action="store_true",
+        help="Validate every continuous route and each practice-only extension",
+    )
+    parser.add_argument(
+        "--route-pilots",
+        action="store_true",
+        help="Use each original shooter on its own routes and practice extensions",
+    )
+    parser.add_argument("--capture", action="store_true")
+    parser.add_argument("--fire", action="store_true")
+    parser.add_argument(
+        "--track", action="store_true", help="Follow the boss using horizontal inputs"
+    )
+    parser.add_argument("--test-bomb", action="store_true")
+    parser.add_argument(
+        "--bomb-every",
+        type=int,
+        metavar="TICKS",
+        help="Press the regular bomb key at intervals while the pilot has stock",
+    )
+    parser.add_argument("--pilot", type=int, help="Original shooter, zero-based")
+    parser.add_argument(
+        "--road-war", action="store_true", help="Filter the single war pool to roads"
+    )
+    parser.add_argument("--jobs", type=int, default=2)
+    parser.add_argument("--timeout", type=int, default=360)
+    args = parser.parse_args()
+    if args.bomb_every is not None and (
+        args.bomb_every < 2
+        or args.test_bomb
+        or args.mode == "war"
+        or (args.pilot is None and not args.route_pilots)
+    ):
+        parser.error("--bomb-every needs a pilot, at least 2 ticks, and no --test-bomb")
+    if args.route_pilots and (not args.routes or args.pilot is not None):
+        parser.error("--route-pilots requires --routes and excludes --pilot")
+    if args.routes and (
+        args.mode not in ("sequence", "all") or args.full or args.cases
+    ):
+        parser.error(
+            "--routes runs only continuous sequences, without --full or --cases"
+        )
+    if args.routes:
+        args.mode = "sequence"
+    out = (args.out or Path(tempfile.mkdtemp(prefix="br-lenen-run-"))).resolve()
+    print(out, flush=True)
+    tasks = []
+    for game in [args.game] if args.game else [1, 2]:
+        if args.pilot is not None and not 0 <= args.pilot < game + 2:
+            parser.error("Unknown pilot")
+        if args.mode in ("all", "practice"):
+            practice = [540331, 541429] if game == 1 else [550331, 550394]
+            if args.full and game == 2:
+                practice.append(550492)
+            for card in args.cases or practice:
+                tasks.append(
+                    {"mode": "practice", "id": card, "game": game, "complete": True}
+                )
+        if args.mode in ("all", "sequence"):
+            counts = [8, 10, 12, 10, 12, 12 if game == 1 else 14, 23]
+            if args.routes:
+                tasks.extend(continuous_tasks(game, args.route_pilots))
+                continue
+            phases = counts if args.full else counts[:1]
+            for stage, count in enumerate(phases, 1):
+                characters = range(2 if stage == 3 and game == 1 else 1)
+                for character in characters if args.pilot is None else [args.pilot]:
+                    chapter = "EX" if stage == 7 else str(stage)
+                    rank = 4 if stage == 7 else 1
+                    tasks.append(
+                        {
+                            "mode": "sequence",
+                            "key": f"le{game:02}_{character}_{rank}",
+                            "game": game,
+                            "chapter": chapter,
+                            "complete": True,
+                            "phases": count,
+                            "steps": 96,
+                            "max_frames": 120000,
+                        }
+                    )
+        if args.mode in ("all", "war"):
+            tasks.append({"mode": "war", "game": game, "complete": True})
+    tasks.sort(key=lambda t: -t.get("phases", 0))
+    for task in tasks:
+        task.update(capture=args.capture, fire=args.fire, track=args.track)
+        if task["mode"] == "war":
+            task["road"] = args.road_war
+        elif args.pilot is not None:
+            task["pilot"] = args.pilot
+        if "pilot" in task:
+            task["testBomb"] = args.test_bomb
+            if args.bomb_every:
+                task["bombInterval"] = args.bomb_every
+    with ThreadPoolExecutor(args.jobs) as executor:
+        checks = list(
+            executor.map(
+                lambda task: run(args.app.resolve(), out, task, args.timeout), tasks
+            )
+        )
+    if not all(checks):
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

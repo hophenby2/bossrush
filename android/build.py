@@ -452,6 +452,17 @@ def build_ssg(ndk,jobs):
     return target
 
 
+def lenen_library():
+    library = GAME/'.cache/lenen'/ABI/'libbossrush_lenen.so'
+    if (GAME/'Resources/LenEn').is_dir() and library.is_file():
+        return library
+
+
+def lenen_digest():
+    library = lenen_library()
+    return hashlib.sha256(library.read_bytes()).hexdigest() if library else '-'
+
+
 def package_apk(sdk, ndk, assets, ssg):
     tools = max((sdk / 'build-tools').iterdir(), key=lambda p: tuple(map(int, p.name.split('.'))))
     platforms = sorted((sdk / 'platforms').glob('*/android.jar'))
@@ -497,6 +508,8 @@ def package_apk(sdk, ndk, assets, ssg):
     unsigned = BUILD / 'unsigned.apk'
     shutil.copy2(BUILD / 'resources.apk', unsigned)
     libs = [ssg,*sorted(NATIVE.rglob('*.so'))]
+    if lenen_library():
+        libs.append(lenen_library())
     if not any(p.name == 'libcocos2dlua.so' for p in libs):
         raise RuntimeError('原生引擎尚未生成 libcocos2dlua.so，不能生成空壳 APK')
     triplet = {'arm64-v8a':'aarch64-linux-android', 'x86_64':'x86_64-linux-android'}[ABI]
@@ -526,6 +539,7 @@ def package_apk(sdk, ndk, assets, ssg):
                 apk.write(path, 'assets/' + path.relative_to(assets).as_posix(), compress_type=asset_compression(path))
     sign_apk(tools, keytool, unsigned)
     write_utf8(BUILD/'packaged-ssg.sha256',hashlib.sha256(ssg.read_bytes()).hexdigest())
+    write_utf8(BUILD/'packaged-lenen.sha256',lenen_digest())
 
 
 def sign_apk(tools, keytool, unsigned):
@@ -631,6 +645,10 @@ def main():
             raise RuntimeError('请先完成一次完整构建')
         previous = BUILD / 'packaged-manifest.sha256'
         marker=BUILD/'packaged-ssg.sha256'
+        previous_lenen=BUILD/'packaged-lenen.sha256'
+        if (previous_lenen.read_text().strip() if previous_lenen.exists() else '-')!=lenen_digest():
+            package_apk(sdk, ndk, assets, ssg)
+            return
         if (not marker.exists() or marker.read_text().strip()!=hashlib.sha256(ssg.read_bytes()).hexdigest()
                 or not previous.exists() or previous.read_text().strip()!=hashlib.sha256(manifest.read_bytes()).hexdigest()):
             # 安装清单在APK的二进制资源中；版本变更不能只替换Lua后沿用旧清单。

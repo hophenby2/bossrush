@@ -127,7 +127,11 @@ function H.resources(x1,x2,top,alpha)
         end
         local rows={{'机体',m.name},{'分数',('%010d'):format(lstg.var.score)},{'残机',math.max(0,native.life)}}
         rows[#rows+1]={native.level==40 and 'Mental' or 'Bomb',native.bombs}
-        if native.level==38 then
+        if native.lenen then
+            rows[4]={'Bomb',native.bombs}
+            rows[#rows+1]={'火力',native.power..' / 500'}
+            rows[#rows+1]={'Flash',('%d%%'):format(math.floor(native.flash/60))}
+        elseif native.level==38 then
             rows[#rows+1]={'火力',native.power..' / 400'}
             rows[#rows+1]={'星屑',native.star..' / 3000'}
             if native.enchantment then
@@ -150,6 +154,15 @@ function H.resources(x1,x2,top,alpha)
             local y=top-(i-1)*23
             text(row[1],x1,y,.69,alpha,colors.blue,'left','vcenter')
             text(row[2],x2,y,.69,alpha,colors.red,'right','vcenter')
+        end
+        if native.lenen and player and IsValid(player) then
+            local gun=player.lenenGun
+            local plate=gun and (gun.normal and gun.bombPlate or gun.flash and gun.flashPlate)
+            if plate then
+                SetImageState(plate,'',Color(alpha,255,255,255))
+                Render(plate,(x1+x2)*.5,top-#rows*23,0,math.min(1,(x2-x1)/206))
+                SetImageState(plate,'',Color(255,255,255,255))
+            end
         end
         return
     end

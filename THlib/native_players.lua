@@ -61,6 +61,7 @@ function P.register(level,stage,machines,adapter)
     assert(not profiles[level] and not stages[stage],'原作自机重复登记')
     assert(#machines>0 and type(adapter.spawn)=='function','独立原作自机缺少生成器')
     profiles[level],stages[stage],P.adapters[level]=machines,level,adapter
+    if adapter.respawnY then respawnY[level]=adapter.respawnY end
 end
 function P.machine(level,id)
     local list=profiles[level]
@@ -630,7 +631,8 @@ function Player:colli(other)
         OriginalBulletVisual.cancel_bullet(other,'Del',false)
     end
     local available
-    if s.level==36 then available=P.barriers(s)>=3
+    if s.lenen then available=s.bombs>=1
+    elseif s.level==36 then available=P.barriers(s)>=3
     elseif s.level==39 or s.level==41 then available=s.bombs>=1
     elseif s.level==40 then available=true -- 独立自机的Mental与命中状态由Like Dreamer自身处理。
     else available=s.bombs>=5 end
@@ -661,6 +663,9 @@ function Player:render()
     SourceVisual.focus(self)
 end
 CopyImage('native_asl_sub','reimu_bullet_blue')
+function P.spawnStandard()
+    return New(Player)
+end
 function P.spawn()
     local adapter=P.adapters[lstg.var.native_player_level]
     if adapter and adapter.spawn then return adapter.spawn(P.state()) end

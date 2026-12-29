@@ -28,6 +28,11 @@ if dofile('mod/GAME/original/sp/installed.lua') then
     M.sources[#M.sources+1]={level=51,code='TH53',title='潮圣书'}
     M.damageUnits[51]=1
 end
+local lenen=dofile('mod/GAME/ports/lenen/installed.lua')
+for _,g in ipairs(lenen) do
+    M.sources[#M.sources+1]={level=g.level,code=g.code,title=g.title}
+    M.damageUnits[g.level]=1
+end
 function M.tags()
     local out={}
     local function add(code,id,difficulty,role,survival,chapter,lastword)
@@ -84,6 +89,14 @@ function M.tags()
             local extra=chapter=='EX'or row.rank==4 or index<=3 and row.difficulty==4
             add('TH'..(43+index),row.id,extra and'extra'or'lunatic',row.role or row.kind,
                 row.survival==true,chapter)
+        end end
+    end
+    for _,g in ipairs(lenen) do
+        local work=_G[g.code]
+        if work then for _,row in ipairs(work.validation_manifest.cases) do
+            if (row.rank==3 or row.rank==4) and not row.extension then
+                add(g.code,row.id,row.rank==4 and 'extra' or 'lunatic',row.role,row.survival,row.stage)
+            end
         end end
     end
     if TH53 then for _,row in ipairs(TH53.validation_manifest.cases)do

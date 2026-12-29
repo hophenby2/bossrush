@@ -189,6 +189,7 @@ local function start()
     end
     lstg.SystemLog('BOSSRUSH_GAMEINIT: 完成')
     if desktop then load('game/macos/test.lua').install() end
+    if not desktop and diagnosticsMode=='lenen' then load('game/android/lenen_test.lua').install(true) end
     if not desktop and diagnosticsMode and diagnosticsMode:match('^official%-six')then load('game/android/official_six.lua').install()end
     if diagnosticsMode and (diagnosticsMode:match('^profile') or diagnosticsMode:match('^benchmark')) then
         load('game/android/performance_case.lua').install(diagnosticsMode)

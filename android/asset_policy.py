@@ -12,6 +12,7 @@ DREAMER_BACKGROUNDS = {
 DREAMER_SYSTEM = {'ConfigNumber.png', 'Num_s.png', 'TextBox.png', 'TextIcon.png', 'WhiteBack.png'}
 RUNTIME_SUFFIXES={'.lua','.png','.wav','.flac','.ogg','.ttf','.otf','.fnt','.psi','.hlsl','.vert','.frag'}
 DIAGNOSTIC_SCRIPTS={
+    'lenen_test.lua',
     'official_six.lua','official_six_test.lua','official_six_sequence_test.lua',
     'official_pc98_sequence_test.lua','official_six_war_test.lua','ssg_sequence_test.lua','ssg_test.lua','bsm_sequence_test.lua','bsm_test.lua',
     'atlas_usage_trace.lua','background_probe.lua','boss_visual_probe.lua','collision_check.lua',
