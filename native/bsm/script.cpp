@@ -38,6 +38,7 @@ Pack::Pack(string blob) {
     hsob=files.count("hsob")&&files.at("hsob")=="1.12";
     std::istringstream list(files.at("assets"));
     while(std::getline(list,line))assets.insert(line);
+    spMedia=files.count("sp")&&assets.count("img/bullet/shots.png");
     std::istringstream sizesIn(files.at("sizes"));
     int width,height;
     while(sizesIn>>width>>height){
@@ -52,6 +53,7 @@ Pack::Pack(string blob) {
              >>shot.alpha>>shot.add>>shot.fixed>>shot.spin)) throw std::runtime_error("Bad shot "+line);
         Rect rect;
         while(row>>time>>rect)shot.animation.emplace_back(time,rect);
+        if(player<0||player>(spMedia?2:1))throw std::runtime_error("invalid ShotData group");
         shots[player][id]=shot;
     }
 }

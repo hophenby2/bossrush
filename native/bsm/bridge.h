@@ -39,4 +39,5 @@ BSM_PUBLIC void BRSP_Cancel(double x,double y,double radius);
 BSM_PUBLIC void BRSP_Modifier(BRBSM_Move callback);
 BSM_PUBLIC void BRSP_Stop(void);
 BSM_PUBLIC int BRSP_Power(int initial);
+BSM_PUBLIC void BRSP_SoundMix(int index,float* gain,float* pan);
 #endif

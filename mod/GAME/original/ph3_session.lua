@@ -69,19 +69,20 @@ local function draw(e,layer)
   e.commands=e.lib.BRBSM_Render(count);e.length=tonumber(count[0]);e.drawTick=e.ticks
  end
  M.layout(e);SetViewMode('world')
- if layer==0 and profile.backdrop then profile.backdrop(e) end
+ if layer==0 and profile.backdrop then profile.backdrop(e,resource) end
  local target=layer==2 and Affixes.beginDraw(profile.game)
  for i=0,e.length-1 do
   local cmd=e.commands[i]
   if cmd.layer==layer then
    local path=ffi.string(cmd.texture)
-   local name=not profile.sx and resource(e,path,1)
+   local fallback=profile.sx and path:sub(1,1)=='@'
+   local name=not fallback and resource(e,path,1)
    for j=0,3 do
     local q,p=quad[j+1],cmd.vertices[j]
     q[1],q[2],q[3],q[4],q[5],q[6]=p.x-192,224-p.y,.5,p.u,p.v,Color(tonumber(p.color))
    end
    if cmd.bullet==0 or not Affixes.giant(profile.game,{state=1,x=(quad[1][1]+quad[3][1])/2,y=224-(quad[1][2]+quad[3][2])/2})then
-    if profile.sx then profile.draw(e,path,cmd,quad)else RenderTexture(name,cmd.blend==1 and'mul+add'or'',unpack(quad))end
+    if fallback then profile.draw(e,path,cmd,quad)else RenderTexture(name,cmd.blend==1 and'mul+add'or'',unpack(quad))end
    end
   end
  end
@@ -90,6 +91,7 @@ local function draw(e,layer)
  e.renders=e.renders+1
 end
 local inputs={{'up',1},{'down',2},{'left',4},{'right',8},{'shoot',16},{'slow',32},{'spell',64}}
+local mix=ffi.new('float[2]')
 local function step(e)
  if e.stopped or e.options.manual or e.lib.BRBSM_Read()[0].done~=0 then return end
  local m=e.session;local p=m.carrier;local keys,x,y=0,nil,nil
@@ -120,7 +122,11 @@ local function step(e)
  sync(m,s)
  for i=0,s.sounds-1 do
   local name=e.lib.BRBSM_Sound(i)
-  if name~=nil then PlaySound(resource(e,ffi.string(name),5),1,0)end
+  if name~=nil then
+   mix[0],mix[1]=1,0
+   if profile.sx then e.lib.BRSP_SoundMix(i,mix,mix+1)end
+   PlaySound(resource(e,ffi.string(name),5),mix[0],mix[1])
+  end
  end
 end
 jit.off(step,true)

@@ -50,6 +50,10 @@ void World::begin(string entry,int difficulty,int craft,bool withPlayer,bool con
     if(withPlayer){
         auto& ps=load("player/pl"+std::to_string(craft)+".dnh");pl=ps.id;ps.start();
     }
+    if(pack.spMedia){
+        areas["config"]["EFF_BKG"]=integer(1); // Original 2D backgrounds, without Direct3D shaders.
+        load("title/controlse.dnh").start();
+    }
     auto& resources=load("system/resources.dnh");resources.start();
     st["PL_POWER"]=integer(road&&stage<=2?(stage==1?100:300):400);
     auto& items=load("system/script_controlitem.dnh");item=items.id;items.start();
@@ -283,6 +287,7 @@ void World::step(int input) {
 #ifdef BR_PH3SX
     if(invincible>0)--invincible;
     grazedIds.clear();
+    soundMix.clear();
 #endif
     ++tick;previous=keys;keys=input;hit=false;sounds.clear();
     double dx=!!(keys&8)-!!(keys&4),dy=!!(keys&2)-!!(keys&1);

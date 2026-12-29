@@ -1,0 +1,58 @@
+#TouhouDanmakufu[Package]
+#Title["SP texture import"]
+#Text["Local import"]
+@Initialize {
+    ImportTextures();
+}
+@MainLoop { yield; }
+task ImportTextures() {
+    let root = GetModuleDirectory();
+    let pack = root ~ "script/img/img.dat";
+    AddArchiveFile(pack,12288);
+    let list = ObjFile_Create(OBJ_FILE_TEXT);
+    ObjFile_OpenNW(list,root ~ "textures.txt");
+    let dst = "canvas";
+    CreateRenderTargetEx(dst,2048,2048);
+    let sprite = ObjPrim_Create(OBJ_SPRITE_2D);
+    ObjRender_SetBlendType(sprite,BLEND_NONE);
+    ObjRender_SetTextureFilterMin(sprite,FILTER_POINT);
+    ObjRender_SetTextureFilterMag(sprite,FILTER_POINT);
+    let seq = 0;
+    for each (name in GetArchiveFilePathList(pack,false)) {
+        let suffix = name[length(name)-4..length(name)];
+        if (suffix == ".png" || suffix == ".PNG" || suffix == ".bmp") {
+            let src = root ~ "script/img/" ~ name;
+            if (LoadTexture(src)) {
+                let w = GetTextureWidth(src);
+                let h = GetTextureHeight(src);
+                let key = IntToString(seq);
+                ObjPrim_SetTexture(sprite,src);
+                let tile = 0;
+                let y = 0;
+                while (y < h) {
+                    let x = 0;
+                    while (x < w) {
+                        let tw = min(2048,w-x);
+                        let th = min(2048,h-y);
+                        ObjSprite2D_SetSourceRect(sprite,x,y,x+tw,y+th);
+                        ObjSprite2D_SetDestRect(sprite,0,0,tw,th);
+                        RenderToTextureB1(dst,sprite,true);
+                        let path = root ~ "out/" ~ key ~ "_" ~ IntToString(tile) ~ ".png";
+                        SaveRenderedTextureA3(dst,path,0,0,tw,th,IFF_PNG);
+                        x += tw;
+                        tile++;
+                    }
+                    y += 2048;
+                }
+                ObjFileT_AddLine(list,key ~ "|" ~ IntToString(w) ~ "|" ~ IntToString(h) ~ "|" ~ name);
+                RemoveTexture(src);
+                seq++;
+                yield;
+            }
+        }
+    }
+    ObjFile_Store(list);
+    Obj_Delete(sprite);
+    yield;
+    ClosePackage();
+}

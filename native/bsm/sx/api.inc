@@ -1,4 +1,30 @@
     switch(k){
+        case ObjSound_SetVolumeRate:if(auto o=w.find(i))o->gain=std::clamp(y*.01,0.,1.);return V();
+        case ObjSound_SetPanRate:if(auto o=w.find(i))o->pan=std::clamp(y*.01,-1.,1.);return V();
+        case ObjSound_Play:{
+            auto o=w.find(i);
+            if(o&&w.pack.assets.count(o->texture)){
+                // Multiple bullets can request the same sound object during a single tick.
+                auto it=std::find(w.sounds.begin(),w.sounds.end(),o->texture);
+                if(it==w.sounds.end()){
+                    w.sounds.push_back(o->texture);
+                    w.soundMix.emplace_back(o->gain,o->pan);
+                }else{
+                    auto& mix=w.soundMix[it-w.sounds.begin()];
+                    if(o->gain>mix.first)mix={float(o->gain),float(o->pan)};
+                }
+            }
+            return V();
+        }
+        case ObjRender_SetColor:
+            if(count==2){
+                if(auto o=w.find(i)){
+                    uint32_t rgb=uint32_t(a[1].as_int());
+                    o->red=(rgb>>16)&255;o->green=(rgb>>8)&255;o->blue=rgb&255;
+                }
+                return V();
+            }
+            break;
         case ColorARGBToHex:{
             if(count==1&&a[0].length_as_array()!=4)return w.integer(0);
             uint32_t color=0;

@@ -1,4 +1,4 @@
--- 东方潮圣书 v1.01a，ph3sx 独立解释器与 Boss Rush 的渲染资源。
+-- 东方潮圣书 v1.01a，使用 ph3sx 独立解释器。未导入媒体时保留旧版绘制路径。
 local catalog=dofile('Resources/SP/catalog.lua')
 local pilots={{'reimu','博丽灵梦'},{'marisa','雾雨魔理沙'},{'shou','寅丸星'},{'hecatia','赫卡提亚'}}
 local function music(case,id)
@@ -11,10 +11,21 @@ local function music(case,id)
  local t=catalog.music[track]
  if t then return t.file,{t.first,t.last}end
 end
-local function backdrop(e)
+local function backdrop(e,resource)
  SetImageState('white','',Color(255,10,16,37))
  RenderRect('white',-192,192,-224,224)
  SetImageState('white','',Color(255,255,255,255))
+ if catalog.media then
+  -- 道中与顺序模式由原关卡启动背景任务。单独进头目时补上同一关的底图。
+  if e.case.role~='road' then
+   local stage=e.case.stage
+   local suffix=(stage==1 or stage==3 or stage==5)and''or'0'
+   local tex=resource(e,('img/stage/stage%02d/st%02dwl_lite%s.png'):format(stage,stage,suffix),1)
+   local c=Color(255,255,255,255)
+   RenderTexture(tex,'',{-192,224,.5,0,0,c},{192,224,.5,384,0,c},{192,-224,.5,384,448,c},{-192,-224,.5,0,448,c})
+  end
+  return
+ end
  -- 以游戏时钟驱动星点，避免消耗关卡的随机数。
  for i=1,56 do
   local x,y=(i*713)%384-192,224-(i*157+e.ticks*(.15+i%3*.28))%448
@@ -54,7 +65,7 @@ local function overlay(e,layer)
   RenderRect('white',-188,-188+376*math.min(1,s.hp/s.maxhp),218,221)
   SetImageState('white','',Color(255,255,255,255))
  end
- if not e.session.project and s.down==0 then
+ if not catalog.media and not e.session.project and s.down==0 then
   Render('ball_small16',s.x-192,224-s.y,0,.52)
  end
 end

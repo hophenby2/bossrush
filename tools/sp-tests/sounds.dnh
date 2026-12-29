@@ -1,0 +1,35 @@
+#TouhouDanmakufu[Package]
+#Title["SP sound effects"]
+#Text["Local import"]
+@Initialize {
+    ImportSounds();
+}
+@MainLoop { yield; }
+task ImportSounds() {
+    let root = GetModuleDirectory();
+    let pack = root ~ "script/se/se.dat";
+    AddArchiveFile(pack);
+    let list = ObjFile_Create(OBJ_FILE_TEXT);
+    ObjFile_OpenNW(list,root ~ "sounds.txt");
+    let i = 0;
+    for each (name in GetArchiveFilePathList(pack,false)) {
+        let snd = ObjSound_Create();
+        if (ObjSound_Load(snd,root ~ "script/se/" ~ name)) {
+            let samples = ObjSound_GetInfo(snd,INFO_LENGTH_SAMPLE);
+            let rate = ObjSound_GetInfo(snd,INFO_SAMPLE_RATE);
+            let channels = ObjSound_GetInfo(snd,INFO_CHANNEL);
+            ObjFileT_AddLine(list,IntToString(i) ~ "|" ~ IntToString(samples) ~ "|" ~ IntToString(rate) ~ "|" ~ IntToString(channels) ~ "|" ~ name);
+            if(samples>rate*5) ObjSound_Play(snd);
+            i++;
+            yield;
+            if (samples > rate*2) loop(100) { yield; }
+            ObjSound_Stop(snd);
+            yield;
+        }
+        Obj_Delete(snd);
+        yield;
+    }
+    ObjFile_Store(list);
+    yield;
+    ClosePackage();
+}

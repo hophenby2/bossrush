@@ -24,7 +24,7 @@ void BRBSM_Stop(void);
 ]]
 if not pcall(ffi.typeof,'BRBSM_State')then
  ffi.cdef(declarations)
- ffi.cdef('int BRSP_Power(int initial);')
+ ffi.cdef('int BRSP_Power(int initial); void BRSP_SoundMix(int index,float* gain,float* pan);')
  for declaration in declarations:gmatch('[^\n]+')do
   if declaration:match('BRBSM_%w+%(') then ffi.cdef((declaration:gsub('BRBSM_(%w+)%(','BRSP_%1('))) end
  end

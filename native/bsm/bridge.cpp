@@ -95,7 +95,7 @@ void render(){
 #ifdef BR_PH3SX
         // Rain items hide the hit object and draw a separate sprite in the original script.
         if(!o.visible&&!(o.kind==Obj::Item&&o.graphic>=256&&o.graphic<=258))continue;
-        if(o.enemy()||(o.kind==Obj::Player&&world->pl)){
+        if(!world->pack.spMedia&&(o.enemy()||(o.kind==Obj::Player&&world->pl))){
             list.push_back(&o);
             continue;
         }
@@ -110,6 +110,16 @@ void render(){
         Obj& o=*object;
         if(o.bullet()){drawShot(o);continue;}
 #ifdef BR_PH3SX
+        if(o.kind==Obj::Item&&world->pack.spMedia){
+            auto& data=world->pack.shots[2];
+            auto it=data.find(o.graphic);
+            if(it!=data.end()){
+                const auto& d=it->second;
+                double r=(d.src.r-d.src.l)/2,h=(d.src.b-d.src.t)/2;
+                quad(d.image.c_str(),1,d.add,d.src,{-r,-h,r,h},o.x,o.y,o.sx,o.sy,o.rz,color(o,d.alpha/255.));
+            }
+            continue;
+        }
         if(o.enemy()||o.kind==Obj::Player||o.kind==Obj::Item){
             const bool boss=o.kind==Obj::Boss,player=o.kind==Obj::Player;
             const char* name=player?"@player":boss?"@boss":o.kind==Obj::Item?"@star_small15":"@enemy";
@@ -180,6 +190,12 @@ void render(){
 }
 using namespace bsm;
 #ifdef BR_PH3SX
+BSM_PUBLIC void BRSP_SoundMix(int index,float* gain,float* pan){
+    if(!world||index<0||size_t(index)>=world->soundMix.size())return;
+    auto mix=world->soundMix[index];
+    if(gain)*gain=mix.first;
+    if(pan)*pan=mix.second;
+}
 BSM_PUBLIC int BRSP_Power(int initial){
     auto& w=*world;
     auto& power=w.areas.at("stage").at("PL_POWER");

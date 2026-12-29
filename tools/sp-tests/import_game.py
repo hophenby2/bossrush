@@ -120,7 +120,29 @@ def fallback_shots(k,script):
         yield ' '.join(parts)
 
 
-def main(game):
+def media_files(directory):
+    files={}
+    for sub,ext in (('img','*.png'),('se','*.wav')):
+        for asset in sorted((directory/sub).rglob(ext)):
+            files[asset.relative_to(directory).as_posix()]=asset.read_bytes()
+    if files and (sum(k.startswith('img/') for k in files)!=441 or sum(k.startswith('se/') for k in files)!=48):
+        raise ValueError('潮圣书资源不完整，请使用 --directx 重新导入')
+    return files
+
+
+def main(game,directx=None,media=None):
+    if directx:
+        from media import render
+        files_local=render(game,directx)
+    else:
+        files_local=media_files(media or OUT)
+        if media and not files_local:raise ValueError('未找到已导入的 img 和 se')
+    sizes=[]
+    for name,raw in files_local.items():
+        if name.endswith('.png'):
+            if not raw.startswith(b'\x89PNG\r\n\x1a\n'):raise ValueError(name)
+            width,height=struct.unpack_from('>II',raw,16)
+            sizes.append(f'{width} {height} {name}')
     with ZipFile(game) as z:
         base=next(n[:-len('package.dnh')] for n in z.namelist() if n.lower().endswith('/script/package.dnh'))
         files={n[len(base):].lower():n for n in z.namelist() if n.startswith(base)}
@@ -136,7 +158,18 @@ def main(game):
         shots=[]
         for k,s in scripts.items():
             if re.search(r'shot_image\s*=',s):
-                shots.extend(fallback_shots(k,s.replace('"script/img/','"./../../img/')))
+                extract=shotdata if files_local else fallback_shots
+                shots.extend(extract(k,s.replace('"script/img/','"./../../img/')))
+            elif files_local and re.search(r'item_image\s*=',s):
+                definition=s.replace('item_image','shot_image').replace('ItemData','ShotData')
+                for row in shotdata(k,definition):
+                    shots.append('2'+row[1:])
+        if files_local:
+            missing={r.split()[2] for r in shots}-files_local.keys()
+            if missing:raise ValueError(f'未找到贴图 {missing}')
+            names=scripts['title/controlse.dnh'].split('SCRIPT_SOUND_PATHS = [',1)[1].split('];',1)[0]
+            sounds={'se/'+key.lower()+'.wav' for key in re.findall(r'"(\w+)"',names)}
+            if sounds-files_local.keys():raise ValueError(f'未找到音效 {sounds-files_local.keys()}')
         OUT.mkdir(parents=True,exist_ok=True)
         (OUT/'preview.png').write_bytes(z.read(base[:-7]+'resource/img/System_ScriptSelect_Background.png'))
         marker=OUT/'catalog.lua'
@@ -154,11 +187,16 @@ def main(game):
             tracks[i]=dict(file=name,first=a/rate,last=b/rate)
             (OUT/'music'/name).write_bytes(raw)
         if len(tracks)!=18:raise ValueError('音乐循环表不完整')
-    scripts.update(sp='1.01a',shots='\n'.join(shots),assets='',sizes='')
+    if directx or media:
+        for name,raw in files_local.items():
+            dest=OUT/name
+            dest.parent.mkdir(parents=True,exist_ok=True)
+            dest.write_bytes(raw)
+    scripts.update(sp='1.01a',shots='\n'.join(shots),assets='\n'.join(sorted(files_local)),sizes='\n'.join(sorted(sizes)))
     with (OUT/'script.bin').open('wb') as w:
         for k,s in sorted(scripts.items()):
             b=s.encode();w.write(f'{k}\t{len(b)}\n'.encode()+b)
-    meta='return {cases={\n'+',\n'.join(map(lua,rows))+'\n},music={'+','.join(f'[{i}]={lua(t)}' for i,t in sorted(tracks.items()))+'}}\n'
+    meta='return {media='+lua(bool(files_local))+',cases={\n'+',\n'.join(map(lua,rows))+'\n},music={'+','.join(f'[{i}]={lua(t)}' for i,t in sorted(tracks.items()))+'}}\n'
     marker.write_text(meta,encoding='utf-8')
     print(len(rows),collections.Counter(row['role'] for row in rows),len(shots),len(tracks))
     print(hashlib.sha256((OUT/'script.bin').read_bytes()).hexdigest())
@@ -167,4 +205,8 @@ def main(game):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('archive',type=Path)
-    main(parser.parse_args().archive)
+    options=parser.add_mutually_exclusive_group()
+    options.add_argument('--directx',type=Path,help='含 32 位 D3DCompiler_43.dll 的目录，在 macOS 用 Wine 运行原包资源导入')
+    options.add_argument('--media',type=Path,help='复用本机已导入的资源目录，内含 img 和 se')
+    args=parser.parse_args()
+    main(args.archive,args.directx,args.media)

@@ -77,6 +77,9 @@ struct Obj {
     double red=255,green=255,blue=255,alpha=255;
     int blend=BLEND_ALPHA,primitive=0;
     string texture,text;
+#ifdef BR_PH3SX
+    double gain=1,pan=0;
+#endif
     int fontSize=16,pitch=0,linePitch=0;
     Rect src,dst;
     vector<Vertex> vertices;
@@ -119,7 +122,8 @@ struct Pack {
 #endif
     map<string,string> files;
     map<string,Program> programs;
-    map<int,Shot> shots[2];
+    map<int,Shot> shots[3]; // Enemy shots, player shots, items.
+    bool spMedia=false;
     std::set<string> assets;
     map<string,std::pair<int,int>> sizes;
     explicit Pack(string blob);
@@ -158,6 +162,7 @@ struct World {
     std::vector<std::pair<string,string>> refs;
     int invincible=0,scope=22,collectLine=120;
     vector<V> grazedIds;
+    vector<std::pair<float,float>> soundMix;
     std::mt19937 effectRng{0};
 #endif
     map<int,vector<string>> groups;

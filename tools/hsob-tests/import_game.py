@@ -1,18 +1,16 @@
 """从用户的真珠岛 1.12 原包生成本机运行资源，不读取存档和录像。"""
 import argparse
 import hashlib
-import io
 import json
 from pathlib import Path
 import re
 import struct
 import sys
-import wave
-from array import array
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools/bsm-tests'))
 from export import archive,clean,shotdata
+from pcm import normalize_wav
 
 OUT=ROOT/'Resources/HSOB'
 
@@ -121,24 +119,6 @@ def lua(obj):
     if isinstance(obj,list):return '{\n'+',\n'.join(map(lua,obj))+'\n}'
     if isinstance(obj,dict):return '{'+','.join(str(k)+'='+lua(v) for k,v in obj.items())+'}'
     return json.dumps(obj,ensure_ascii=False)
-
-
-def normalize_wav(data):
-    # fire00.wav 是 IEEE float，桌面和移动端共用的资源处理器只接受 PCM。
-    offset=data.index(b'fmt ')+8
-    kind,channels,rate,_,_,bits=struct.unpack_from('<HHIIHH',data,offset)
-    if kind!=3:return data
-    if bits!=32:raise ValueError('不支持的浮点音频格式')
-    chunk=data.index(b'data',offset+16)
-    count=struct.unpack_from('<I',data,chunk+4)[0]
-    samples=struct.iter_unpack('<f',data[chunk+8:chunk+8+count])
-    pcm=array('h',(min(32767,max(-32768,round(x*32768))) for x, in samples))
-    if sys.byteorder!='little':pcm.byteswap()
-    out=io.BytesIO()
-    with wave.open(out,'wb') as f:
-        f.setparams((channels,2,rate,0,'NONE','NONE'))
-        f.writeframes(pcm.tobytes())
-    return out.getvalue()
 
 
 def main(game):
