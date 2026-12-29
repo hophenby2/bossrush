@@ -73,9 +73,50 @@ def audit_media(summary, report, data, use_pilots):
         summary[k] = summary.get(k, 0) + media.get(k, 0)
 
 
-def audit(root, game, use_pilots, check_media=False):
+def audit_rewards(summary, report, data, catalog):
+    play = data["economy"]
+    total = 0
+    spells = 0
+    drops = 0
+    for case in data["cases"]:
+        kind, _, _, _, survival = catalog[case["id"]]
+        if kind == "roads":
+            continue
+        if case["survival"] != survival or (case["bonus"] > 0) != (kind == "spells"):
+            raise ValueError(f"Invalid reward on {case['id']} at {report}")
+        total += case["bonus"]
+        spells += kind == "spells"
+        drops += 1
+    if not (0 <= play["flower"] <= 5000 and 0 <= play["points"] <= 9999):
+        raise ValueError(f"Invalid gauge at {report}")
+    if (
+        play["captures"] > spells
+        or play["phaseDrops"] < drops
+        or play["phaseDrops"] + play["cancelDrops"] > play["drops"]
+        or play["score"] < total
+    ):
+        raise ValueError(f"Inconsistent phase totals at {report}")
+    if data["mode"] == "sequence":
+        if data["game"] == 2 and len(data["cases"]) > 23:
+            flower = data["gateFlower"]
+            if (flower >= 3000) != bool(data.get("extension")) or data["ending"] != (
+                2 if flower >= 3000 else 0
+            ):
+                raise ValueError(f"Incorrect flower branch at {report}")
+            if data.get("extension") and play["livesEarned"] < flower // 1000:
+                raise ValueError(f"Missing flower reward at {report}")
+        for key in ("phaseDrops", "cancelDrops", "livesEarned", "captures", "hits"):
+            summary[key] = summary.get(key, 0) + play[key]
+    summary["settlements"] = summary.get("settlements", 0) + drops
+
+
+def audit(root, game, use_pilots, check_media=False, check_rewards=False):
     catalog = catalogue(game)
-    expected = {tuple(task["expected"]) for task in continuous_tasks(game, use_pilots)}
+    routes = {
+        tuple(task["expected"]): task.get("optional")
+        for task in continuous_tasks(game, use_pilots)
+    }
+    expected = set(routes)
     seen = set()
     summary = {
         "runs": 0,
@@ -93,8 +134,26 @@ def audit(root, game, use_pilots, check_media=False):
             raise ValueError(f"Failed or incomplete session at {report}")
         if check_media:
             audit_media(summary.setdefault("media", {}), report, data, use_pilots)
+        if check_rewards:
+            audit_rewards(summary.setdefault("rewards", {}), report, data, catalog)
         cases = data["cases"]
         order = tuple(case["id"] for case in cases)
+        if data.get("extension"):
+            # Count the independently practiced copy in unique catalogue totals.
+            extra = data["extension"]
+            if (
+                not use_pilots
+                or not order
+                or order[-1] != extra
+                or routes.get(order[:-1]) != extra
+                or not cases[-1]["ended"]
+                or cases[-1]["tick"] != catalog[extra][1]
+                or data.get("gateFlower", 0) < 3000
+                or data.get("ending") != 2
+            ):
+                raise ValueError(f"Unexpected extra survival spell at {report}")
+            summary.setdefault("unlocked", []).append(extra)
+            cases, order = cases[:-1], order[:-1]
         if order not in expected:
             raise ValueError(f"Unexpected, repeated or partial route at {report}")
         expected.remove(order)
@@ -139,11 +198,21 @@ if __name__ == "__main__":
     parser.add_argument("--game", type=int, choices=(1, 2))
     parser.add_argument("--route-pilots", action="store_true")
     parser.add_argument("--media", action="store_true")
+    parser.add_argument(
+        "--rewards",
+        action="store_true",
+        help="Check original pilot bonuses and Le02 stage 6 branch",
+    )
     args = parser.parse_args()
+    if args.rewards and not args.route_pilots:
+        parser.error("--rewards requires --route-pilots")
     games = (args.game,) if args.game else (1, 2)
     print(
         json.dumps(
-            {n: audit(args.results, n, args.route_pilots, args.media) for n in games},
+            {
+                n: audit(args.results, n, args.route_pilots, args.media, args.rewards)
+                for n in games
+            },
             indent=2,
         )
     )

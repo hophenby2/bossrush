@@ -40,6 +40,7 @@ local function laser(s,b,tick)
         s.lasers[b.slot]=o
         if s.pilot then
             o.group,o.layer,o.killflag=GROUP.PLAYER_BULLET,LAYER.PLAYER_BULLET,true
+            o.lenenGun=s
         end
     end
     o.media=s.media
@@ -84,8 +85,9 @@ local function sync(s,frame)
             local cancel=gun.normal or flashAction(gun.flash,o.x,o.y,b.radius)
             if cancel then
                 local reverse=cancel=='reverse'
-                api.cancel(s.vm,slot,reverse)
-                if not reverse then o.expired=true;object.RawDel(o);s.bullets[slot]=nil end
+                if api.cancel(s.vm,gun.vm,slot,reverse) then
+                    o.expired=true;object.RawDel(o);s.bullets[slot]=nil
+                end
             end
         end
     end
@@ -256,6 +258,7 @@ return function(number)
     W.story=dofile('mod/GAME/ports/lenen/story.lua')(game,media)
     dofile('mod/GAME/ports/lenen/pilot.lua')(game,api,laser,retire,art,media)
     local rows=dofile(game.path)
+    local rewards=dofile(game.rewards)
     local bands={}
     local function register(row)
         local chapter=row.stage==7 and 'EX' or tostring(row.stage)
@@ -290,6 +293,7 @@ return function(number)
         function card:init()
             local s={bullets={},lasers={},tick=0,row=row,vm=api.open(number,row,ran:Int(1,2147483646))}
             s.media,s.field=media,media.field(row)
+            self.lenenAward=nil
             s.actor=media.boss(row,false)
             if number==2 and row.stage==5 then s.extra=media.boss(row,true) end
             self.lenen=s
@@ -325,7 +329,20 @@ return function(number)
             media.stats.bosses=media.stats.bosses+1
         end
         function card:del()
-            stop(self.lenen)
+            local s=self.lenen
+            local gun=player and IsValid(player) and player.lenenGun
+            if s and s.vm and gun and gun.vm and s.tick>0
+                and (self.hp<=0 or self.timeout or s.tick>=row.ticks) then
+                local captured=self.chip_bonus and self.bombchip_bonus and self.sc_bonus
+                    and (row.survival or not self.timeout)
+                local base=row.effect>0 and assert(rewards[row.id]) or 0
+                local result=api.finish(gun.vm,s.vm,base,captured,row.survival)
+                gun:award(result,NativePlayers.state())
+                s.bonus=result.bonus
+                self.lenenAward=result.bonus
+                if self.sc_bonus then self.sc_bonus=result.bonus end
+            end
+            stop(s)
             self.lenen=nil
         end
         local label=('%s · %s · %s面 %s %02d · %s'):format(game.ranks[row.rank+1],
@@ -346,6 +363,24 @@ return function(number)
         W.rows[#W.rows+1]={id=row.id,index=row.index,unit=_sc_pr_table[game.level][row.index],
             chapter=row.chapter,role=row.role,stage=row.stage,difficulty=row.rank,
             character=row.character,extension=row.extension,waitBefore=row.waitBefore}
+    end
+    function W.finalSpell(row)
+        -- Only a completed non-continued native route reaches this point.
+        -- Le02 4c6957 checks stage 6, the continue flag and 3000 cloud flowers.
+        local gun=player and IsValid(player) and player.lenenGun
+        if number~=2 or row.stage~=6 or not gun or not gun.vm then return end
+        local run=lstg.var.sequence_run
+        if (run.continues or 0)>0 or run.lenenExtension then return end
+        local state=NativePlayers.state()
+        run.lenenFlower=state.flower
+        if not api.exchange(gun.vm) then return end
+        for _,unit in ipairs(W.rows) do
+            if unit.extension and unit.character==row.character and unit.difficulty==row.rank then
+                run.lenenExtension=unit.id
+                return unit
+            end
+        end
+        error('Missing Le02 stage 6 extension')
     end
     function W.units() return W.rows end
     W.validation_manifest={game='le0'..number,complete=false,cases=rows}

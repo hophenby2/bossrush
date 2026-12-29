@@ -94,6 +94,7 @@ def cases(n, exe, names):
                         "hp": hp,
                         "ticks": limit,
                         "effect": effect,
+                        "reward": value,
                         "title": title,
                     }
                 )
@@ -325,11 +326,17 @@ def install(archive):
         f"-- {tag} {hashlib.sha256(exe).hexdigest()} | tools/lenen-tests/import_game.py",
         "return {",
     ]
+    # Preserve the original base value even where it is not a round number.
+    rewards = [content[0], "return {"]
     for row in rows:
+        if "reward" in row:
+            rewards.append(f"  [{row['id']}]={row.pop('reward')},")
         content.append(
             "  {" + ",".join(f"{key}={lua(v)}" for key, v in row.items()) + "},"
         )
     content.append("}")
+    rewards.append("}")
+    (output / "rewards.lua").write_text("\n".join(rewards) + "\n", encoding="utf8")
     (output / "catalog.lua").write_text("\n".join(content) + "\n", encoding="utf8")
     print(
         tag,

@@ -14,7 +14,11 @@ if not pcall(ffi.typeof,'BRLE_Frame') then
                         const BRLE_Shot* shots;const BRLE_Beam* lasers;
                         const BRLE_Enemy* enemies; int live,activated,bombDamage,sound[54];
                         int kills,drops,collected,bombPickups,power,score,points,pickupCount;
-                        const BRLE_Pickup* pickups;} BRLE_Frame;
+                        const BRLE_Pickup* pickups;
+                        int lives,flower,bonus,phaseDrops,cancelDrops,hits,captures;} BRLE_Frame;
+        const BRLE_Frame* BRLE_Finish(void*,void*,int,int,int);
+        int BRLE_Hit(void*);
+        int BRLE_Exchange(void*);
         int BRLE_Drop(void*,void*,int);
         int BRLE_Miss(void*,float,float,int);
         int BRLE_Version(void);
@@ -27,7 +31,7 @@ if not pcall(ffi.typeof,'BRLE_Frame') then
         void* BRLE_OpenRoad(int,int,int,int,int,unsigned,const BRLE_Spawn*,int);
         void BRLE_Defeat(void*,int);
         const BRLE_Frame* BRLE_Step(void*,float,float,int);
-        void BRLE_Cancel(void*,int,int);
+        int BRLE_Cancel(void*,void*,int,int);
         void BRLE_Remove(void*,int,int);
         void BRLE_Close(void*);
     ]]
@@ -44,7 +48,7 @@ local function lib()
     return library
 end
 function api.available(game)
-    local ok,result=pcall(function()return lib().BRLE_Version()==5 and lib().BRLE_Available(game) end)
+    local ok,result=pcall(function()return lib().BRLE_Version()==6 and lib().BRLE_Available(game) end)
     return ok and result==1
 end
 function api.open(game,row,seed)
@@ -84,6 +88,19 @@ function api.road(game,row,seed)
     if p==nil then error(ffi.string(dll.BRLE_Error())) end
     return ffi.gc(p,dll.BRLE_Close)
 end
+function api.exchange(pilot)
+    return library.BRLE_Exchange(pilot)==1
+end
+function api.hit(pilot)
+    local score=library.BRLE_Hit(pilot)
+    if score<0 then error(ffi.string(library.BRLE_Error())) end
+    return score
+end
+function api.finish(pilot,phase,value,captured,survival)
+    local frame=library.BRLE_Finish(pilot,phase,value,captured and 1 or 0,survival and 1 or 0)
+    if frame==nil then error(ffi.string(library.BRLE_Error())) end
+    return frame[0]
+end
 function api.miss(pilot,x,y,power)
     local left=library.BRLE_Miss(pilot,x,y,power)
     if left<0 then error(ffi.string(library.BRLE_Error())) end
@@ -100,8 +117,10 @@ function api.step(p,x,y,hp)
     if frame==nil then error(ffi.string(library.BRLE_Error())) end
     return frame[0]
 end
-function api.cancel(p,slot,reverse)
-    library.BRLE_Cancel(p,slot,reverse and 1 or 0)
+function api.cancel(p,pilot,slot,reverse)
+    local result=library.BRLE_Cancel(p,pilot,slot,reverse and 1 or 0)
+    if result<0 then error(ffi.string(library.BRLE_Error())) end
+    return result==1
 end
 function api.remove(p,slot,age)
     library.BRLE_Remove(p,slot,age)

@@ -111,7 +111,17 @@ local function ordinaryChapter(scene,chapter)
         local actors=spawn(rows,index,last)
         while alive(actors) do task.Wait() end
         if row and last==#rows then
-            if row.stage==6 then story(row,0,true)
+            if row.stage==6 then
+                local extra=port.finalSpell(row)
+                if extra then
+                    local challenge=spawn({extra},1,1)
+                    while alive(challenge) do task.Wait() end
+                    if scene.sequence_finished then return end
+                end
+                local run=lstg.var.sequence_run
+                local ending=extra and 2 or (run.continues or 0)>0 and 1 or 0
+                run.lenenEnding=ending
+                story(row,ending,true,player and player.lenenGun~=nil)
             else story(row,row.stage==7 and 2 or 1) end
         end
         index=last+1

@@ -47,7 +47,7 @@ local Panel=Class(object,{
 })
 return function(game,media)
     local scripts={}
-    return function(row,part,ending)
+    return function(row,part,ending,locked)
         local route=row.character
         if not scripts[route] then
             scripts[route]=dofile(('Resources/LenEn/Le%02d/story-%d.lua'):format(game.game,route))
@@ -68,13 +68,14 @@ return function(game,media)
             panel.counter=('%d / %d'):format(index,#scene)
             panel.lines=split(line)
             if ending then
-                panel.ending='◀  '..({'ALL CLEAR','Bad End','ALL CLEAR II'})[part+1]..'  ▶'
+                local label=({'ALL CLEAR','Bad End','ALL CLEAR II'})[part+1]
+                panel.ending=locked and label or '◀  '..label..'  ▶'
             end
             task.Wait()
             local fire=KeyIsDown('shoot')
             held=fire and held+1 or 0
             if held>=24 and KeyIsDown('slow') then break end
-            if ending and (KeyIsPressed('left') or KeyIsPressed('right')) then
+            if ending and not locked and (KeyIsPressed('left') or KeyIsPressed('right')) then
                 part=(part+(KeyIsPressed('left') and -1 or 1))%(game.game+1)
                 index=1
             elseif KeyIsPressed('shoot') or held>=30 and held%8==0 then index=index+1 end

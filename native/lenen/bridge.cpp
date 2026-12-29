@@ -64,6 +64,7 @@ struct Frame {
     int sound[54];
     int kills,drops,collected,bombPickups,power,score,points,pickupCount;
     const Pickup* pickups;
+    int lives,flower,bonus,phaseDrops,cancelDrops,hits,captures;
 };
 thread_local std::string error;
 void check(uc_err e) {
@@ -81,9 +82,15 @@ struct Machine {
     int enemyCount=0;
     std::vector<U> freeVec;
     U next=HEAP;
+    // Only collect the argument list while the original phase drop routine
+    // runs. Its stack is owned by this VM, the pickup pool by the pilot.
+    bool settling=false,settled=false;
+    std::array<int,15> rewards{};
+    int rewardCount=0;
+    int exchangeCount=0,exchangeTick=0;
     int stage,slot,limit,hp,tick=0;
     Frame output{};
-    const char* failure=nullptr;
+    char failure[180]{};
 
     template<class T=U> T get(U addr) const {
         if (addr<M || addr-M>0x800000-sizeof(T)) throw std::runtime_error("invalid scene pointer");
@@ -102,7 +109,7 @@ struct Machine {
         set(STACK,END);set(STACK+4,arg);
         reg(UC_X86_REG_ESP,STACK);reg(UC_X86_REG_ECX,target);
         uc_err e=uc_emu_start(vm.get(),pc,stop,2000000,0);
-        if(failure) throw std::runtime_error(failure);
+        if(*failure) throw std::runtime_error(failure);
         if(e!=UC_ERR_OK || read(UC_X86_REG_EIP)!=stop) {
             char msg[128];
             std::snprintf(msg,sizeof msg,"Le%u tick %d at %x: %s",unsigned(&p-layouts+1),tick,
@@ -114,12 +121,23 @@ struct Machine {
         auto& s=*static_cast<Machine*>(user);
         if(address==s.p.item && s.spawning)return;
         try {s.external(U(address));}
-        catch(...) {s.failure="unsupported source allocation or call";uc_emu_stop(vm);}
+        catch(const std::exception& e) {
+            std::snprintf(s.failure,sizeof s.failure,"Le%u tick %d, call %x: %s",
+                          unsigned(&s.p-layouts+1),s.tick,unsigned(address),e.what());
+            uc_emu_stop(vm);
+        }
     }
+    U popup() const{return &p==layouts?0x4c4a30:0x4b8870;}
     void external(U address) {
         U sp=read(UC_X86_REG_ESP), ret=get(sp), arg=get(sp+4), pop=0;
+        if(address==p.item && settling){
+            int count=get<int>(sp+8);
+            if(rewardCount || (count!=1 && count!=15))throw std::runtime_error("unexpected phase drops");
+            for(int i=0;i<count;i++)rewards[i]=get<int>(arg+4*i);
+            rewardCount=count;
+        }
         if(address==p.alloc){
-            if(arg==0 || arg>4096) throw std::runtime_error("allocation");
+            if(arg==0 || arg>4096) throw std::runtime_error("unexpected allocation size "+std::to_string(arg));
             U ptr=next;
             if(arg==8 && !freeVec.empty()){ptr=freeVec.back();freeVec.pop_back();}
             else {next+=(arg+7)&~7u;if(next>=SETTINGS) throw std::runtime_error("heap");}
@@ -128,6 +146,9 @@ struct Machine {
             if(arg>=HEAP && arg<next) freeVec.push_back(arg);
         }else if(address==p.effect) pop=28;
         else if(address==p.item || address==p.clearEffect) pop=8;
+        // The host draws the score. Do not allocate the original renderer's
+        // transient point labels; the pickup function advances its own chain.
+        else if(address==popup())pop=4;
         else if(address==p.options) reg(UC_X86_REG_EAX,SETTINGS);
         else if(address==p.errorSlot) reg(UC_X86_REG_EAX,SETTINGS+0x10000);
         else if(address==p.atExit) reg(UC_X86_REG_EAX,0);
@@ -153,7 +174,7 @@ struct Machine {
         state=(uint8_t*)((uintptr_t(storage.get())+0x3fff)&~uintptr_t(0x3fff));
         check(uc_mem_map_ptr(raw,M,0x800000,rw,state));
         reg(UC_X86_REG_FPCW,0x37f);reg(UC_X86_REG_MXCSR,0x1f80);
-        for(U a:{p.alloc,p.release,p.effect,p.item,p.clearEffect,p.options,p.errorSlot,p.atExit}) if(a) {
+        for(U a:{p.alloc,p.release,p.effect,p.item,p.clearEffect,p.options,p.errorSlot,p.atExit,popup()}) if(a) {
             uc_hook h;
             check(uc_hook_add(raw,&h,UC_HOOK_CODE,reinterpret_cast<void*>(hook),this,a,a));
         }
@@ -197,13 +218,53 @@ struct Machine {
     ~Machine(){vm.reset();}
     // A separate item pool lives with the pilot so that drops can cross phases.
     // Le01 485f30/486060, Le02 477400. Six signed drop IDs at enemy+0x80.
-    static constexpr U ITEMS=M+0x700000, INDEX=ITEMS+0x1000, PICKUPS=ITEMS+0x6000;
-    static constexpr int maxDrops=4096;
+    static constexpr U ITEMS=M+0x700000, INDEX=ITEMS+0x1000, PICKUPS=ITEMS+0xe000;
+    static constexpr int maxDrops=12288;
+    static_assert(INDEX+maxDrops*4<=PICKUPS && PICKUPS+maxDrops*0x48<STACK-0x4000);
     std::vector<Pickup> pickups;
     void initDrops(){
         set(ITEMS+4,INDEX);set(ITEMS+8,INDEX+maxDrops*4);set(ITEMS+12,INDEX+maxDrops*4);
         set(ITEMS+16,FIELD);set(ITEMS+20,XY);set(ITEMS+0x1c,-1);
         for(int i=0;i<maxDrops;i++)set(INDEX+i*4,PICKUPS+i*0x48);
+    }
+    int addScore(int value){
+        int before=get<int>(B+0x58);
+        if(&p==layouts){
+            set(B+0x58,get(B+0x58)+U(value));
+            if(!get<uint8_t>(M+0x24c))call(0x4c4b80);
+        }else call(0x4b89c0,M,END,value);
+        return get<int>(B+0x58)-before;
+    }
+    void flower(int delta){
+        if(&p!=layouts)set(B+0x8c,std::clamp(get<int>(B+0x8c)+delta,0,5000));
+    }
+    bool beginExchange(){
+        if(slot!=-2 || &p==layouts || exchangeCount || get<int>(B+0x8c)<3000)return false;
+        exchangeCount=get<int>(B+0x8c)/1000;
+        exchangeTick=0;
+        return true;
+    }
+    void exchange(){
+        // 4c58f1..4c5a41. Use the saved pre-extension gauge, once per run.
+        if(!exchangeCount || exchangeTick>=600)return;
+        ++exchangeTick;
+        for(int i=0;i<exchangeCount;i++){
+            if(exchangeTick==100+i*60)flower(-1000);
+            if(exchangeTick==200+i*60){
+                set(B+0x48,get(B+0x48)+1);
+                word(p.soundReady+12+38*16,1);
+                word(p.soundReady+24+38*16,255);
+            }
+        }
+    }
+    void readTotals(){
+        output.power=get<int>(B+0x7c);
+        output.score=get<int>(B+0x58);
+        output.points=get<int>(B+0x84);
+        // The VM counts newly earned lives. The host owns the initial stock
+        // and the death controller deducts spent lives.
+        output.lives=get<int>(B+0x48);
+        output.flower=(&p==layouts)?0:get<int>(B+0x8c);
     }
     void spawn(Machine& road,int index){
         if(slot!=-2||road.slot!=-1||&p!=&road.p||index<0||index>=road.enemyCount)
@@ -217,8 +278,9 @@ struct Machine {
             set(ITEMS+0x100+4*i,kind);
             if(kind!=-1)n++;
         }
-        if(&p==layouts)set(B+0x58,get(B+0x58)+100);
-        else call(0x4b89c0,M,END,100);
+        // 4ce29b / 4c305e. The score uses the gauge *before* this kill.
+        addScore(100);
+        flower(10);
         output.kills++;
         U pos=road.get(src);
         if(n)emit(road.get<float>(pos),road.get<float>(pos+4),6,n);
@@ -230,7 +292,7 @@ struct Machine {
             throw std::runtime_error("invalid pilot miss");
         for(int i=0;i<10;i++)set(ITEMS+0x100+4*i,0);
         emit(x,y-20.f,10,10);
-        set(B+0x8c,std::max(0,get<int>(B+0x8c)-333));
+        flower(-333);
         return std::max(0,power-100);
     }
     void emit(float px,float py,int count,int n){
@@ -243,6 +305,52 @@ struct Machine {
         call(p.item,ITEMS,END,ITEMS+0x100);
         spawning=false;
         output.drops+=n;
+    }
+    void cancelDrop(float x,float y){
+        // 42ca4f / 42604f: one type 6 item per live bullet, no laser item.
+        set(ITEMS+0x100,6);
+        emit(x,y,1,1);
+        output.cancelDrops++;
+    }
+    void finish(Machine& phase,int value,bool captured,bool survival){
+        if(slot!=-2 || &p!=&phase.p || phase.slot<0 || phase.settled || value<0)
+            throw std::runtime_error("invalid phase settlement");
+        phase.settled=true;
+        const bool first=&p==layouts;
+        const U offset=4*(phase.stage*30+phase.slot);
+        // The active frame has already advanced its clock. Both 1.20a
+        // clients use the phase's remaining time and the original base award.
+        output.bonus=0;
+        if(value){
+            phase.set(B+8,survival?2:1);
+            phase.set(B+0x64,std::max(0,phase.limit-phase.tick));
+            phase.set(M+0x624+offset,phase.limit);
+            phase.set(M+0xad4+offset,value);
+            phase.set<uint8_t>(M+0xf0,!captured);
+            phase.call(first?0x4318f0:0x42a940);
+            output.bonus=addScore(phase.get<int>(M+0xe0));
+            flower(phase.get<int>(M+0xe4));
+            if(captured)output.captures++;
+        }
+        // 42cbe0 / 4261e0 clear even indestructible bullets at a phase
+        // boundary. Check the current slot again after player collisions.
+        for(const auto& shot:phase.shots){
+            U c=OBJECTS+shot.slot*0x100+0x30;
+            if(phase.get<int>(c+8)>0 && phase.get<int>(c+12)==shot.age)
+                cancelDrop(shot.x,shot.y);
+        }
+        phase.settling=true;
+        phase.call(first?0x430090:0x429050);
+        phase.settling=false;
+        if(!phase.rewardCount)throw std::runtime_error("missing phase drops");
+        for(int i=0;i<phase.rewardCount;i++){
+            int kind=phase.rewards[i];
+            if(kind<0 || kind>7)throw std::runtime_error("unknown phase drop");
+            set(ITEMS+0x100+4*i,kind);
+        }
+        emit(phase.output.x,phase.output.y-20.f,phase.rewardCount,phase.rewardCount);
+        output.phaseDrops+=phase.rewardCount;
+        readTotals();
     }
     bool spawning=false;
     void moveDrops(float x,float y){
@@ -276,15 +384,13 @@ struct Machine {
         }
         while(last>=0&&!get<uint8_t>(PICKUPS+last*0x48+0x3c))--last;
         set(ITEMS+0x1c,last);
-        output.power=get<int>(B+0x7c);
-        output.score=get<int>(B+0x58);
-        output.points=get<int>(B+0x84);
+        readTotals();
         output.pickups=pickups.data();output.pickupCount=int(pickups.size());
     }
 
     void initPilot(int character){
         initDrops();
-        set(B+0x58,0);set(B+0x5c,0);
+        set(B+0x48,0);set(B+0x58,0);set(B+0x5c,0);
         // 4c5200 / 4b911a. The shot controller owns eight auxiliary emitters.
         set(M,B);set(M+4,LASER);set(M+8,POOL);
         set(M+12,M+0x4100);set(M+16,M+0x4120);set(M+20,M+0x4120);
@@ -302,6 +408,7 @@ struct Machine {
             throw std::runtime_error("invalid bomb state");
         set(M+0x94,rank);set(B+0x60,stock);
         call(&p==layouts?0x4c63b0:0x4ba450);
+        flower(0);
         if(get<int>(B+0x60)!=stock-1) throw std::runtime_error("unexpected bomb cost");
         return get<int>(B+0x64);
     }
@@ -323,6 +430,14 @@ struct Machine {
         if(fire)call(first?0x489860:0x47add0);
         set(B+0x90,fire?get(B+0x90)+1:0);
         call(first?0x488af0:0x479e90);
+        // 4c899a / 4bd83a. Reset the cancel-item chain after 50 idle ticks.
+        U chain=M+(first?0x260:0x274);
+        int idle=get<int>(chain+4)+1;
+        set(chain+4,idle);
+        if(idle>=50)set(chain,100);
+        set(B+0x84,std::min(9999,get<int>(B+0x84)));
+        set(B+0x58,std::min(999999999,get<int>(B+0x58)));
+        exchange();
         moveDrops(x,y);
     }
     void initRoad(int start,const Spawn* rows,int size) {
@@ -449,7 +564,7 @@ struct Machine {
 };
 }
 API const char* BRLE_Error(){return error.c_str();}
-API int BRLE_Version(){return 5;}
+API int BRLE_Version(){return 6;}
 API int BRLE_Available(int game){return game>=1 && game<=int(std::size(images)) && images[game-1].text!=nullptr;}
 API Machine* BRLE_Open(int game,int stage,int slot,int rank,int character,int hp,int limit,U seed,U routine) {
     try {
@@ -465,6 +580,23 @@ API Machine* BRLE_OpenPilot(int game,int character,U seed){
         m->initPilot(character);
         return m.release();
     }catch(const std::exception& e){error=e.what();return nullptr;}
+}
+API const Frame* BRLE_Finish(Machine* pilot,Machine* phase,int value,int captured,int survival){
+    try{
+        if(!pilot||!phase)throw std::runtime_error("missing phase");
+        pilot->finish(*phase,value,captured!=0,survival!=0);
+        return &pilot->output;
+    }catch(const std::exception& e){error=e.what();return nullptr;}
+}
+API int BRLE_Exchange(Machine* pilot){
+    return pilot && pilot->beginExchange();
+}
+API int BRLE_Hit(Machine* pilot){
+    try{
+        if(!pilot||pilot->slot!=-2)throw std::runtime_error("invalid hit source");
+        pilot->output.hits++;
+        return pilot->addScore(10);
+    }catch(const std::exception& e){error=e.what();return -1;}
 }
 API int BRLE_Miss(Machine* m,float x,float y,int power){
     try{return m->miss(x,y,power);}
@@ -505,10 +637,19 @@ API const Frame* BRLE_Step(Machine* m,float x,float y,int hp) {
 }
 // Enemy bullets affected by the player bomb, and Kuroji's directional flash
 // (4c3675..4c36e5). The source updates both direction fields and velocity.
-API void BRLE_Cancel(Machine* m,int index,int reverse){
-    if(!m || m->slot==-2 || index<0 || index>=int(MAX_BULLETS))return;
+API int BRLE_Cancel(Machine* m,Machine* pilot,int index,int reverse){
+    if(!m || m->slot==-2 || !pilot || pilot->slot!=-2 || &pilot->p!=&m->p ||
+       index<0 || index>=int(MAX_BULLETS))return 0;
     U c=OBJECTS+index*0x100+0x30;
-    if(!reverse){m->set(c+8,0);return;}
+    if(!reverse){
+        if(m->get<uint8_t>(c+0x4c)||!m->get(c+8))return 0;
+        try{
+            U pos=m->get(c);
+            pilot->cancelDrop(m->get<float>(pos),m->get<float>(pos+4));
+            m->set(c+8,0);
+            return 1;
+        }catch(const std::exception& e){error=e.what();return -1;}
+    }
     constexpr double pi=3.14159265358979323846;
     m->set(c+0x18,m->get<double>(c+0x18)+pi);
     m->set(c+0x60,m->get<double>(c+0x60)+pi);
@@ -517,6 +658,7 @@ API void BRLE_Cancel(Machine* m,int index,int reverse){
         m->set(ptr,-m->get<float>(ptr));
         m->set(ptr+4,-m->get<float>(ptr+4));
     }
+    return 0;
 }
 API void BRLE_Remove(Machine* m,int slot,int age){
     if(slot<0 || slot>=int(MAX_BULLETS))return;

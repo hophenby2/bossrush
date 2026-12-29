@@ -21,6 +21,7 @@ def continuous_tasks(game, match_pilot=False):
         ["luajit", "-", str(catalog)], input=dump, text=True
     )
     routes = {}
+    extensions = {}
     seen = set()
     for line in output.splitlines():
         character, rank, card, extension = line.split()
@@ -29,6 +30,7 @@ def continuous_tasks(game, match_pilot=False):
             raise ValueError(f"Duplicate catalogue ID {card}")
         seen.add(card)
         if extension == "true":
+            extensions[character, rank] = card
             yield {
                 "mode": "practice",
                 "id": card,
@@ -51,6 +53,7 @@ def continuous_tasks(game, match_pilot=False):
             "steps": 96,
             "max_frames": 300000,
             "expected": cards,
+            "optional": extensions.get((character, rank)),
             **({"pilot": int(character)} if match_pilot else {}),
         }
 
@@ -58,6 +61,7 @@ def continuous_tasks(game, match_pilot=False):
 def run(app, out, task, timeout):
     task = task.copy()
     expected = task.pop("expected", None)
+    optional = task.pop("optional", None)
     key = task.get("id", task.get("key", "round") + "-" + task.get("chapter", "all"))
     if "pilot" in task:
         key = f"{key}-pilot{task['pilot']}"
@@ -98,6 +102,10 @@ def run(app, out, task, timeout):
             for c in data.get("cases", [])
             if c.get("ended") and c.get("tick", 0) > 0
         ]
+        if data.get("extension"):
+            if data["extension"] != optional or not data.get("pilot"):
+                raise ValueError(f"Unexpected extension at {work}")
+            expected = [*expected, optional]
         if ended != expected:
             print(work.name, "expected", expected, "finished", ended, flush=True)
             return False

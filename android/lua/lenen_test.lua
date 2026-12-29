@@ -64,6 +64,13 @@ function T.install(android)
             report.maxOffset=math.max(report.maxOffset or 0,math.abs(player.x))
         end
     end
+    local function recordEconomy(gun,stats)
+        report.economy={power=stats.power,start=stats.startPower,drops=gun.drops or 0,
+            life=stats.life,bombs=stats.bombs,points=stats.points,flower=stats.flower,
+            livesEarned=gun.addedLives,phaseDrops=gun.phaseDrops,cancelDrops=gun.cancelDrops,
+            hits=gun.hits,captures=gun.captures,
+            collected=gun.collected or 0,kills=gun.kills or 0,score=gun.score or 0}
+    end
     local function start()
         if android then
             report.renderer=assert(lstg.AndroidRendererInfo())
@@ -97,6 +104,13 @@ function T.install(android)
                     report.cases[#report.cases].secondHits=s.secondHits or 0
                 end
                 del(o)
+                if q.pilot and not card.lenen.road then
+                    assert(s.bonus~=nil,'missing original settlement '..v.id)
+                    recordEconomy(player.lenenGun,NativePlayers.state())
+                    assert(lstg.var.score==report.economy.score,'score drift at settlement')
+                    report.cases[#report.cases].bonus=s.bonus
+                    report.cases[#report.cases].survival=card.lenen.survival==true
+                end
                 assert(not s.target,'secondary boss leaked')
                 assert(not s.mobs or next(s.mobs)==nil,'road objects leaked')
                 assert(s and s.vm==nil and next(s.bullets)==nil and next(s.lasers)==nil,'phase not cleaned up')
@@ -165,9 +179,7 @@ function T.install(android)
                     and player.death==0 and (not q.fire or (gun.count or 0)+(gun.beams or 0)>0) then
                     report.miss.resumed=report.frames-report.miss.frame
                 end
-                report.economy={power=stats.power,start=stats.startPower,drops=gun.drops or 0,
-                    life=stats.life,bombs=stats.bombs,
-                    collected=gun.collected or 0,kills=gun.kills or 0,score=gun.score or 0}
+                recordEconomy(gun,stats)
                 if gun.normal then report.bomb=true end
                 if gun.flash then report.flash=true end
                 report.friendly=math.max(report.friendly or 0,(gun.count or 0)+(gun.beams or 0))
@@ -180,6 +192,11 @@ function T.install(android)
         local n=#report.cases
         local full=q.mode=='sequence' and not q.chapter
         local run=lstg.var.sequence_run
+        if full and run then
+            report.extension=run.lenenExtension
+            report.gateFlower=run.lenenFlower
+            report.ending=run.lenenEnding
+        end
         local done=not full or (run and run.finished and run.won)
         if q.complete and done and n>0 and report.cases[n].ended and n>=(q.phases or 1)
             or not q.complete and n>0 and report.cases[n].tick>=(q.ticks or 360) then
@@ -190,6 +207,18 @@ function T.install(android)
             if q.pilot then
                 assert(report.pilot==('le%02d_p%d'):format(q.game,q.pilot),'pilot selection mismatch')
                 if q.fire then assert((report.friendly or 0)>0,'missing player projectiles') end
+            end
+            if full and q.pilot then
+                local e=report.economy
+                assert(e.phaseDrops>0 and e.cancelDrops>0,'missing phase item generation')
+                assert(e.flower>=0 and e.flower<=5000,'cloud flower out of range')
+                if q.game==2 and n>23 then
+                    assert(report.gateFlower and (report.gateFlower>=3000)==(report.extension~=nil))
+                    assert(report.ending==(report.extension and 2 or 0),'Le02 ending mismatch')
+                    if report.extension then
+                        assert(e.livesEarned>=math.floor(report.gateFlower/1000),'missing flower extends')
+                    end
+                end
             end
             if q.testMiss then
                 assert(report.miss and report.economy.drops>=report.miss.before.drops+10,'no miss drops')

@@ -770,8 +770,9 @@ function system:resultSpell(info)
     local hist = self.boss.last_sc_hist
     if info.is_sc then
         if info.getcard then
-            local score = info.score - info.score % 10
-            lstg.var.score = lstg.var.score + score
+            local score = self.boss.lenenAward or info.score - info.score % 10
+            -- The Len'en VM already credited this exact amount, including its multiplier.
+            if not self.boss.lenenAward then lstg.var.score = lstg.var.score + score end
             if not (SequenceResources and SequenceResources.systemSound('cardget')) then PlaySound('cardget', 1.0, 0) end
             New(hinter_bonus, 'hint.getbonus', 0.6, 0, yoffset[1], 15, 120, true, score)
             New(kill_timer, 0, yoffset[2], info.current_timer)

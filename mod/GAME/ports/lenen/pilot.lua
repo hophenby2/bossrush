@@ -5,6 +5,7 @@ return function(game,api,laser,retire,art,media)
     function PilotShot:init(owner,slot)
         self.layer,self.group=LAYER.PLAYER_BULLET,GROUP.PLAYER_BULLET
         self.bound,self.session,self.slot=false,owner,slot
+        self.lenenGun=owner
     end
     function PilotShot:kill()
         local s=self.session
@@ -50,7 +51,7 @@ return function(game,api,laser,retire,art,media)
         local lives=(rank==0 or rank==1 or rank==4) and 3 or 2
         s.life,s.bombs,s.power=lives,stocks[m.character+1],power
         s.startPower=power
-        s.lenen,s.flash=true,0
+        s.lenen,s.flash,s.flower,s.points=true,0,0,0
         v.lifeleft,v.bomb,v.bomb_used,v.graze=s.life,s.bombs,0,0
     end
     function A.miss(p,s)
@@ -59,9 +60,25 @@ return function(game,api,laser,retire,art,media)
         s.bombs=stocks[p.machine.character+1]
         -- The shared death controller deducts the life and starts respawn.
     end
+    local function award(s,a,state)
+        state.bombs=state.bombs+a.bombPickups-s.addedBombs
+        state.life=state.life+a.lives-s.addedLives
+        state.points,state.flower=a.points,a.flower
+        s.score,s.addedBombs,s.addedLives=a.score,a.bombPickups,a.lives
+        s.collected,s.drops,s.kills=a.collected,a.drops,a.kills
+        s.phaseDrops,s.cancelDrops,s.hits=a.phaseDrops,a.cancelDrops,a.hits
+        s.captures=a.captures
+        lstg.var.lifeleft,lstg.var.bomb,lstg.var.score=state.life,state.bombs,s.score
+    end
+    local function shotHit(s)
+        if not s.vm then return end
+        local delta=api.hit(s.vm)
+        s.score=s.score+delta
+        lstg.var.score=s.score
+    end
     function A.init(p)
         p.A,p.B,p.grazeRadius=p.machine.radius,p.machine.radius,p.machine.graze
-        p.lenenGun={pilot=true,media=media,pickups={},score=0,addedBombs=0,vm=api.pilot(game.game,p.machine.character,ran:Int(1,2147483646)),bullets={},lasers={}}
+        p.lenenGun={pilot=true,media=media,pickups={},score=0,addedBombs=0,addedLives=0,award=award,shotHit=shotHit,vm=api.pilot(game.game,p.machine.character,ran:Int(1,2147483646)),bullets={},lasers={}}
         if p.machine.character<#machines-1 then
             p.lenenGun.bombPlate=art(game.game,'bom-'..p.machine.character)
             p.lenenGun.flashPlate=art(game.game,'flash-'..p.machine.character)
@@ -122,10 +139,7 @@ return function(game,api,laser,retire,art,media)
         local a=api.shoot(s.vm,p.x+192,224-p.y,state.power,p.lenenShoot,p.slow==1)
         media.sounds(a)
         state.power=a.power
-        state.bombs=state.bombs+a.bombPickups-s.addedBombs
-        lstg.var.score=(lstg.var.score or 0)+a.score-s.score
-        s.score,s.addedBombs=a.score,a.bombPickups
-        s.collected,s.drops,s.kills=a.collected,a.drops,a.kills
+        award(s,a,state)
         for i=0,a.pickupCount-1 do
             local b=a.pickups[i]
             local o=s.pickups[b.slot]

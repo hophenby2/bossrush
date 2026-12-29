@@ -95,7 +95,7 @@ function enemybase:take_damage(dmg)
     if SequenceResources and SequenceResources.enabled() then
         return
     end
-    lstg.var.score = lstg.var.score + 10
+    if not (player and player.lenenGun) then lstg.var.score = lstg.var.score + 10 end
     dmg = min(self.hp, dmg)
     AddMoney(dmg / 60)
     if SearchStageLevel[1] then
@@ -153,7 +153,8 @@ function enemybase:colli(other)
     if other.dmg then
         if other.native_th43 then NativePlayers.adapters[41].shotHit(other.dmg) end
         if other.native_main then NativePlayers.hitShot(self) end
-        lstg.var.score = lstg.var.score + 10
+        if other.lenenGun then other.lenenGun:shotHit()
+        else lstg.var.score = lstg.var.score + 10 end
         local dmg = GameDrops and GameDrops.damage(other.dmg,other) or other.dmg
         if other.native_summer and NativePlayers.state().enchantment=='red' then dmg=dmg*1.25 end
         Damage(self, dmg)

@@ -49,7 +49,7 @@ def main():
     ):
         parser.error("--id is for practice, --route is for sequence")
     request = {"game": args.game, "mode": args.mode, "complete": True}
-    expected = None
+    expected = optional = None
     if args.mode == "practice":
         request["id"] = (
             args.id if args.id is not None else (53 + args.game) * 10000 + 331
@@ -63,6 +63,7 @@ def main():
         if request is None:
             parser.error(f"Unknown route {key}")
         expected = request.pop("expected")
+        optional = request.pop("optional", None)
     request.update(fire=args.fire, track=args.track, steps=24)
     if args.pilot is not None:
         if args.mode == "war" or not 0 <= args.pilot < args.game + 2:
@@ -101,15 +102,43 @@ def main():
         private("tee", REQUEST, data=json.dumps(request).encode())
         private("rm", "-f", RESULT)
         shell("am", "start", "-n", PACKAGE + "/.BossRushActivity")
-        deadline = time.monotonic() + args.timeout
+        started = time.monotonic()
+        deadline = started + args.timeout
+        missing = 0
         while time.monotonic() < deadline:
             time.sleep(2)
             raw = private("cat", RESULT, check=False).stdout
             try:
                 report = json.loads(raw)
             except json.JSONDecodeError:
-                continue  # The app rewrites this file in place.
+                report = {}  # The app rewrites this file in place.
             if "passed" not in report:
+                # A killed app can leave a valid-looking partial report forever.
+                # Allow startup time and confirm the absence on two polls.
+                if time.monotonic() - started >= 15:
+                    pid = shell("pidof", PACKAGE, check=False)
+                    missing = (
+                        missing + 1
+                        if pid.returncode == 1 and not pid.stdout.strip()
+                        else 0
+                    )
+                    if missing >= 2:
+                        history = shell(
+                            "dumpsys", "activity", "exit-info", PACKAGE, check=False
+                        )
+                        detail = next(
+                            (
+                                line.strip()
+                                for line in history.stdout.decode(
+                                    "utf-8", "replace"
+                                ).splitlines()
+                                if "reason=" in line
+                            ),
+                            "exit reason unavailable",
+                        )
+                        raise RuntimeError(
+                            f"Android process exited before completing {request}: {detail}"
+                        )
                 continue
             args.out.parent.mkdir(parents=True, exist_ok=True)
             args.out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
@@ -119,6 +148,10 @@ def main():
             ended = [
                 c["id"] for c in report["cases"] if c.get("ended") and c["tick"] > 0
             ]
+            if report.get("extension"):
+                if report["extension"] != optional or not report.get("pilot"):
+                    raise ValueError("Unexpected extension")
+                expected = [*expected, optional]
             if not ended or (expected is not None and ended != expected):
                 raise RuntimeError(f"Expected {expected}, finished {ended}")
             return

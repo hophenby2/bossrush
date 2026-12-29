@@ -7,7 +7,9 @@ local installed={}
 local api
 for _,g in ipairs(games) do
     g.path=('Resources/LenEn/Le%02d/catalog.lua'):format(g.game)
-    if FileExist and FileExist(g.path) and FileExist(('Resources/LenEn/Le%02d/media/ready.lua'):format(g.game)) then
+    g.rewards=('Resources/LenEn/Le%02d/rewards.lua'):format(g.game)
+    if FileExist and FileExist(g.path) and FileExist(g.rewards)
+        and FileExist(('Resources/LenEn/Le%02d/media/ready.lua'):format(g.game)) then
         api=api or dofile('mod/GAME/ports/lenen/api.lua')
         if api.available(g.game) then
             g.ranks={'Easy','Normal','Hard','Unreal','Extra 1','Extra 2','Extra 3'}
