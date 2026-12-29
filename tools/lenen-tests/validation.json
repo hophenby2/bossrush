@@ -1,0 +1,10 @@
+{
+  "exe_sha256": "598752993abdd13a25ac9d0e3a1a5f581f6a1e4d455e418efc3ca0ff2944cf36",
+  "version": "1.20a",
+  "host": "macOS / Wine",
+  "window": "640x480",
+  "responses": 13,
+  "d3d9_present_calls": 2120,
+  "d3d9_draw_calls": 69649,
+  "stage_clear_verified": false
+}

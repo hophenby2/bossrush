@@ -12,6 +12,7 @@ USER='files/bossrush-six-validation/User'
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--sp',action='store_true')
     parser.add_argument('--hsob',action='store_true',help='验证真珠岛 1.12')
     parser.add_argument('--serial',required=True)
     parser.add_argument('--adb',default='adb')
@@ -20,18 +21,19 @@ def main():
     parser.add_argument('--mode',choices=['practice','sequence','war'],default='practice')
     parser.add_argument('--cases',type=int,nargs='+',default=None)
     parser.add_argument('--machines',nargs='+',default=None)
-    parser.add_argument('--rank',choices=['easy','normal','hard','lunatic','extra','extra_easy'],default='normal')
+    parser.add_argument('--rank',choices=['easy','normal','hard','lunatic','extra','extra_easy','carrefour'],default='normal')
     parser.add_argument('--timeout',type=int,default=1800)
     args=parser.parse_args()
 
     extra=args.rank.startswith('extra')
-    if extra and not args.hsob:parser.error('魔宝城没有 Extra')
-    if not args.cases:args.cases=[520001,520003,520006] if args.hsob else [510001,510002,510005]
-    if not args.machines:args.machines=['original:reimu_7' if extra else 'original:reimu_0' if args.hsob else 'original:reimu_a','project:reimu_player']
+    if args.sp and args.hsob:parser.error('请选择一个作品')
+    if extra and not args.hsob and not args.sp:parser.error('魔宝城没有 Extra')
+    if not args.cases:args.cases=[530001,530003,530005] if args.sp else [520001,520003,520006] if args.hsob else [510001,510002,510005]
+    if not args.machines:args.machines=['original:reimu' if args.sp else 'original:reimu_7' if extra else 'original:reimu_0' if args.hsob else 'original:reimu_a','project:reimu_player']
 
     def adb(*words,data=None,check=True):
         return subprocess.run([args.adb,'-s',args.serial,*words],input=data,
-                              stdout=subprocess.PIPE,check=check).stdout
+                              stdout=subprocess.PIPE,stderr=None if check else subprocess.PIPE,check=check).stdout
 
     def private(*words,**kw):
         return adb('shell','-T','run-as',PACKAGE,*words,**kw)
@@ -42,13 +44,13 @@ def main():
         result=adb('install','--streaming','-r',args.install.resolve())
         if b'Success' not in result:raise RuntimeError(result)
     adb('shell','am','force-stop',PACKAGE)
-    request=dict(kind=args.mode,game=102 if args.hsob else 101,seed=20261211,steps_per_draw=120,fast=True,
+    request=dict(kind=args.mode,game=103 if args.sp else 102 if args.hsob else 101,seed=20261211,steps_per_draw=120,fast=True,
                  run_id=uuid.uuid4().hex,portrait=False,capture=False)
     if args.mode=='practice':
         request.update(cases=args.cases,machines=args.machines)
         filename='bsm-result.json'
     elif args.mode=='sequence':
-        request.update(key=('hsob_' if args.hsob else 'bsm_')+args.rank,machine=args.machines[0].removeprefix('original:'))
+        request.update(key=('sp_' if args.sp else 'hsob_' if args.hsob else 'bsm_')+args.rank,machine=args.machines[0].removeprefix('original:'))
         filename='bsm-sequence.json'
     else:
         filename='official-six-war.json'
@@ -78,7 +80,7 @@ def main():
             assert sorted(r['key'] for r in rows)==sorted(f'{i}/{m}' for i in args.cases for m in args.machines)
             assert all(r['shots']>0 and r['remaining']==0 for r in rows)
         elif args.mode=='war':assert len(rows)==38
-        else:assert [row['name'] for row in rows]==(['EX'] if extra else list('123456'))
+        else:assert [row['name'] for row in rows]==(['CF'] if args.rank=='carrefour' else ['EX'] if extra else list('123456'))
         return
     raise TimeoutError(private('tail','-15','files/lstg_log.txt').decode(errors='replace'))
 

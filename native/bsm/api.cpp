@@ -29,6 +29,9 @@ V Script::api(Api k,int count,const V* a) {
     }
     double x=n(0),y=n(1);
     int i=indexOf(x),j=indexOf(y);
+#ifdef BR_PH3SX
+#include "sx/api.inc"
+#endif
     switch(k) {
         case sin:return num(sn(x));
         case cos:return num(cs(x));
@@ -104,12 +107,15 @@ V Script::api(Api k,int count,const V* a) {
         case SetAreaCommonData:{
             auto area=text(0),name=text(1);
             w.areas[area][name]=a[2];
+#ifdef BR_PH3SX
+            if(area=="title"&&name=="MUSIC_ID")w.music=indexOf(n(2));
+#endif
             if(area=="Title"&&(name=="Music_ID"||(w.pack.hsob&&name=="Music_ID2")))w.music=int(n(2));
             break;
         }
         case GetAreaCommonData:return get(w.areas[text(0)],text(1),a[2]);
         case GetPlayerReplayName:return str(w.pack.hsob?string("HSOB_PL0")+char('1'+w.player):string(playerNames[w.player]));
-        case SetPlayerClip:if(w.pack.hsob&&x<=n(2)&&y<=n(3))w.playerClip={x,y,n(2),n(3)};break;
+        case SetPlayerClip:if(w.pack.scriptedPlayer()&&x<=n(2)&&y<=n(3))w.playerClip={x,y,n(2),n(3)};break;
         case CallSpell:w.requestSpell=true;break;
         case GetPlayerScriptID:return num(w.pl);
         case GetPlayerObjectID:return num(1);
@@ -130,7 +136,7 @@ V Script::api(Api k,int count,const V* a) {
         case GetVirtualKeyState:{
             if(i==VK_OK&&w.sequence&&w.original<0)return num(w.tick%6==0?KEY_PUSH:KEY_FREE);
             int mask=i==VK_USER1?128:i==VK_USER2?256:i==VK_SHOT?16:i==VK_SLOWMOVE?32:i==VK_UP?1:i==VK_DOWN?2:i==VK_LEFT?4:i==VK_RIGHT?8:0;
-            return num(w.keys&mask?(w.previous&mask?KEY_HOLD:KEY_PUSH):w.pack.hsob&&(w.previous&mask)?KEY_PULL:KEY_FREE);
+            return num(w.keys&mask?(w.previous&mask?KEY_HOLD:KEY_PUSH):w.pack.scriptedPlayer()&&(w.previous&mask)?KEY_PULL:KEY_FREE);
         }
         case CollectAllItems:
             for(auto& [id,o]:w.objects)if(o.kind==Obj::Item)o.values["AUTO"]=flag(true);
@@ -169,6 +175,9 @@ V Script::api(Api k,int count,const V* a) {
                 }
             }
             std::stable_sort(points.begin(),points.end(),[](auto& a,auto& b){return a.first<b.first;});
+#ifdef BR_PH3SX
+            if(points.empty())return V(w.pack.types.get_array_type(w.pack.types.get_float_array_type()),std::wstring());
+#endif
             for(auto& point:points){
                 if(int(ids.size())>=n(2))break;
                 ids.push_back(w.array({num(int(point.second.x)),num(int(point.second.y))}));
@@ -207,6 +216,9 @@ V Script::api(Api k,int count,const V* a) {
         case ObjEnemy_Create:{
             auto& o=w.create(i==OBJ_ENEMY_BOSS?Obj::Boss:Obj::Enemy,id);
             if(o.kind==Obj::Boss&&w.boss<0)w.boss=o.id;
+#ifdef BR_PH3SX
+            if(o.kind==Obj::Boss&&w.hp>0)o.life=w.hp;
+#endif
             o.active=false;
             return num(o.id);
         }
@@ -309,13 +321,13 @@ V Script::objectApi(Api k,int count,const V* a) {
         case ObjMove_GetY:case ObjRender_GetY:return num(o.y);
         case ObjRender_GetZ:return num(o.z);
         case ObjMove_SetX:case ObjRender_SetX:
-            o.x=x;if(o.kind==Obj::Player&&w.pack.hsob)w.px=x;break;
+            o.x=x;if(o.kind==Obj::Player&&w.pack.scriptedPlayer())w.px=x;break;
         case ObjMove_SetY:case ObjRender_SetY:
-            o.y=x;if(o.kind==Obj::Player&&w.pack.hsob)w.py=x;break;
+            o.y=x;if(o.kind==Obj::Player&&w.pack.scriptedPlayer())w.py=x;break;
         case ObjRender_SetZ:o.z=x;break;
         case ObjMove_SetPosition:case ObjRender_SetPosition:
             o.x=x;o.y=y;o.z=z;
-            if(o.kind==Obj::Player&&w.pack.hsob){w.px=x;w.py=y;}
+            if(o.kind==Obj::Player&&w.pack.scriptedPlayer()){w.px=x;w.py=y;}
             break;
         case ObjMove_GetSpeed:return num(o.speed());
         case ObjMove_GetAngle:return num(o.direction());

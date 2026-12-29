@@ -1,6 +1,6 @@
 -- 与秋霜玉共用各平台原生模块，Windows 由主程序导出。
 local ffi=require('ffi')
-if not pcall(ffi.typeof,'BRBSM_State')then ffi.cdef[[
+local declarations=[[
 typedef struct {
     int phases, music, tick, done, hit, shots, timer, graze, lives, bombs, deaths, boss, enemies, bullets, sounds, down;
     double x,y,hp,maxhp,score,fast,slow;
@@ -21,7 +21,14 @@ void BRBSM_Cancel(double x,double y,double radius);
 typedef void (*BRBSM_Move)(int,int,double*,double*,double,double,double,int);
 void BRBSM_Modifier(BRBSM_Move callback);
 void BRBSM_Stop(void);
-]]end
+]]
+if not pcall(ffi.typeof,'BRBSM_State')then
+ ffi.cdef(declarations)
+ ffi.cdef('int BRSP_Power(int initial);')
+ for declaration in declarations:gmatch('[^\n]+')do
+  if declaration:match('BRBSM_%w+%(') then ffi.cdef((declaration:gsub('BRBSM_(%w+)%(','BRSP_%1('))) end
+ end
+end
 local A={ffi=ffi}
 function A.library()
  if A.lib then return A.lib end
@@ -29,5 +36,13 @@ function A.library()
  else A.lib=dofile('mod/GAME/original/ssg/api.lua').library()end
  assert(A.lib.BRBSM_Start and A.lib.BRBSM_Render and A.lib.BRBSM_Modifier,'魔宝城原生接口不完整')
  return A.lib
+end
+function A.sxLibrary()
+ local lib=A.library()
+ return setmetatable({},{__index=function(t,name)
+  local value=lib[(name:gsub('^BRBSM_','BRSP_'))]
+  t[name]=value
+  return value
+ end})
 end
 return A

@@ -12,8 +12,8 @@
     "android_sha256": "aa157d080e48a60e026200b7cbae33d689d70691efa75926cfb63d9a62d06dce"
   },
   "official_six_war_test.lua": {
-    "source_sha256": "12971862bc52e9bb2d351102a368c6cceb121e934afcc67286152bd4eaa63a9f",
-    "android_sha256": "7079f5e5d9047315e3d83738aeba496561b095cb0fcc178fe9c215d78f51f2c1"
+    "source_sha256": "19787b7cbf1bd2f4a8c18496e3f18cf6dc78196c2441ed9e97e478532e2f1a54",
+    "android_sha256": "5d8291150b1cfbdb1a8a6b6621f0c51fd66f80b77f021b790f4a522d30214253"
   },
   "ssg_test.lua": {
     "source_sha256": "06c76cab19b575e18e21121db14a6f0c109ffedf6211f1729a5435b96cf290b2",
@@ -24,11 +24,11 @@
     "android_sha256": "9032efed37e45e9619ef698d76eb74563bbceef1ecba5b3b85e3f7efeca8119c"
   },
   "bsm_test.lua": {
-    "source_sha256": "5008a26374dc2c2e656ec48cdc6f1183c7f54ec10d6defe9bc3dbd0cd5a38a4d",
-    "android_sha256": "a8cd56ea1fb1e0c65fa286e9c09d04b7973c7e4a8aa01485969c13b94079ecb3"
+    "source_sha256": "583b983b2684d018ce9093e3bb5df302430673a618f87424568393e9e8ec3592",
+    "android_sha256": "9e2f6768fb28dfda5c3ed0505b5b5db3cb5058dac41bc94bc6d458417810952b"
   },
   "bsm_sequence_test.lua": {
-    "source_sha256": "faeb3911ab4254062ed9df40bc02fe4d6181cc29d4e7d14f2f8171d288fdaa3b",
-    "android_sha256": "57e62ddabb0828ea4bb00af3fe4d6290647aefdaa24800c5a12bcb451ebf31ab"
+    "source_sha256": "c6423e9460b5497891043054985bca1052c5fe9f603e804b99f2b1e62a680074",
+    "android_sha256": "f849dd0fa87ba4804ab50bc4d2a80f40829d9fa1bb98f0cbf2c9cfdd92a51024"
   }
 }

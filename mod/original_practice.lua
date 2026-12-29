@@ -22,6 +22,7 @@ local P={stages={
     {code='TH51',level=49,title='魔宝城原作'},
 }}
 if dofile('mod/GAME/original/hsob/installed.lua') then P.stages[#P.stages+1]={code='TH52',level=50,title='真珠岛原作'} end
+if dofile('mod/GAME/original/sp/installed.lua') then P.stages[#P.stages+1]={code='TH53',level=51,title='潮圣书原作'} end
 function P.allowed(level)
     for _,entry in ipairs(P.stages) do if entry.level==level then return true end end
     return false

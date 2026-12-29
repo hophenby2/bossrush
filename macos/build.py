@@ -126,6 +126,7 @@ def main():
  ssg.build(dest/'Frameworks/libbossrush_ssg.dylib',ROOT/'.cache/ssg')
  notices=dest/'Resources/third_party';notices.mkdir(exist_ok=True)
  shutil.copy2(GAME/'native/bsm/ph3/LICENSE',notices/'ph3-LICENSE.txt')
+ shutil.copy2(GAME/'native/bsm/sx/LICENSE',notices/'ph3sx-LICENSE.txt')
  shutil.copy2(GAME/'native/ssg/upstream/LICENSE',notices/'ssg-LICENSE.txt')
  bundle_libraries(dest/'MacOS/BossRushHD')
  run('codesign','--force','--deep','--sign','-',APP)

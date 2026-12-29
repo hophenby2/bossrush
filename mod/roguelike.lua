@@ -83,6 +83,7 @@ function R.savedFilters(variant)
             if saved.stages[code]==nil then options.stages[code]=true end
         end
         if TH52 and saved.stages.TH52==nil then options.stages.TH52=true end
+        if TH53 and saved.stages.TH53==nil then options.stages.TH53=true end
         return options
     end
     if variant=='staged' or variant=='affixed' then

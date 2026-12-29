@@ -1,4 +1,4 @@
--- 两个 ph3 作品共用一个原生模块。只在切换作品时重载脚本包。
+-- ph3 系列共用一个原生模块。只在切换作品时重载脚本包。
 if NativePh3Session then return NativePh3Session end
 local loaded,owner
 function NativePh3Session(profile)
@@ -28,6 +28,10 @@ local function sync(m,s)
  end
  local v=lstg.var
  m.state.life,m.state.bombs=s.lives,s.bombs
+ if profile.sx then
+  m.state.power=m.root.lib.BRSP_Power(0)
+  m.spPower=m.state.power
+ end
  v.lifeleft,v.power,v.bomb=s.lives,m.state.power,s.bombs
  v.score,v.graze=m.baseScore+s.score,m.baseGraze+s.graze
  local o=m.carrier
@@ -65,21 +69,24 @@ local function draw(e,layer)
   e.commands=e.lib.BRBSM_Render(count);e.length=tonumber(count[0]);e.drawTick=e.ticks
  end
  M.layout(e);SetViewMode('world')
+ if layer==0 and profile.backdrop then profile.backdrop(e) end
  local target=layer==2 and Affixes.beginDraw(profile.game)
  for i=0,e.length-1 do
   local cmd=e.commands[i]
   if cmd.layer==layer then
-   local name=resource(e,ffi.string(cmd.texture),1)
+   local path=ffi.string(cmd.texture)
+   local name=not profile.sx and resource(e,path,1)
    for j=0,3 do
     local q,p=quad[j+1],cmd.vertices[j]
     q[1],q[2],q[3],q[4],q[5],q[6]=p.x-192,224-p.y,.5,p.u,p.v,Color(tonumber(p.color))
    end
    if cmd.bullet==0 or not Affixes.giant(profile.game,{state=1,x=(quad[1][1]+quad[3][1])/2,y=224-(quad[1][2]+quad[3][2])/2})then
-    RenderTexture(name,cmd.blend==1 and'mul+add'or'',unpack(quad))
+    if profile.sx then profile.draw(e,path,cmd,quad)else RenderTexture(name,cmd.blend==1 and'mul+add'or'',unpack(quad))end
    end
   end
  end
  if layer==2 then Affixes.endDraw(target)end
+ if profile.overlay then profile.overlay(e,layer)end
  e.renders=e.renders+1
 end
 local inputs={{'up',1},{'down',2},{'left',4},{'right',8},{'shoot',16},{'slow',32},{'spell',64}}
@@ -94,7 +101,10 @@ local function step(e)
    for _,pair in ipairs(inputs)do if KeyIsDown(pair[1])then keys=keys+pair[2]end end
   end
   p.slow=KeyIsDown('slow')and 1 or 0
-  if profile.game==102 and not p.dialog and not p.lock and KeyIsDown('special')then keys=keys+(p.slow==1 and 256 or 128)end
+  if not p.dialog and not p.lock and KeyIsDown('special')then
+   if profile.game==102 then keys=keys+(p.slow==1 and 256 or 128)
+   elseif profile.sx then keys=keys+128 end
+  end
   if p.protect>0 then p.protect=p.protect-1 end
   local s=e.lib.BRBSM_Read()[0]
   local dx,dy=e.touch(s.x,s.y,p.slow==1 and s.slow or s.fast)
@@ -167,12 +177,15 @@ function M.start(case,options)
   },true)
  end
  if owner and owner~=M then owner.stop()end
- local lib=A.library()
+ local lib=profile.sx and A.sxLibrary() or A.library()
  if loaded~=profile.base then
   local bytes=assert(lstg.LoadTextFile(profile.base..'script.bin'))
   check(lib.BRBSM_Open(bytes,#bytes));loaded=profile.base
  end
  check(lib.BRBSM_Start(case.source,case.rank,m.weapon,m.project and 0 or 1,ran:Int(0,2147483647),m.state.life,m.state.bombs,options and options.continuous and 1 or 0))
+ if profile.sx and not m.project and options and options.continuous and case.stage>1 and case.stage<=6 and m.spPower then
+  lib.BRSP_Power(m.spPower)
+ end
  owner=M
  local e=New(Root);M.serial=M.serial+1
  e.name=profile.name..':'..M.serial;e.options=options or{};e.case=case;e.lib=lib;e.session=m;e.pool=GetResourceStatus()

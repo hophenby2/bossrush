@@ -91,7 +91,17 @@ void render(){
     draws.clear();
     vector<Obj*> list;
     for(auto& [id,o]:world->objects){
-        if(o.removed||!o.visible||!o.active||o.alpha<=0)continue;
+        if(o.removed||!o.active||o.alpha<=0)continue;
+#ifdef BR_PH3SX
+        // Rain items hide the hit object and draw a separate sprite in the original script.
+        if(!o.visible&&!(o.kind==Obj::Item&&o.graphic>=256&&o.graphic<=258))continue;
+        if(o.enemy()||(o.kind==Obj::Player&&world->pl)){
+            list.push_back(&o);
+            continue;
+        }
+#else
+        if(!o.visible)continue;
+#endif
         if(o.bullet()||o.kind==Obj::Item||(!o.texture.empty()&&o.kind==Obj::Sprite&&world->pack.assets.count(o.texture)))
             list.push_back(&o);
     }
@@ -99,6 +109,17 @@ void render(){
     for(auto object:list){
         Obj& o=*object;
         if(o.bullet()){drawShot(o);continue;}
+#ifdef BR_PH3SX
+        if(o.enemy()||o.kind==Obj::Player||o.kind==Obj::Item){
+            const bool boss=o.kind==Obj::Boss,player=o.kind==Obj::Player;
+            const char* name=player?"@player":boss?"@boss":o.kind==Obj::Item?"@star_small15":"@enemy";
+            if(o.kind==Obj::Item&&o.graphic>=256&&o.graphic<=258)
+                name=o.graphic==256?"@star_small1":o.graphic==257?"@star_small11":"@star_small7";
+            double r=boss?32:player?16:o.kind==Obj::Item?5:15,h=player?24:r;
+            quad(name,1,false,{},{-r,-h,r,h},o.x,o.y,1,1,0,color(o,1));
+            continue;
+        }
+#endif
         if(o.kind==Obj::Item){
             // system/lib/Dat_ItemData.dnh
             Rect src;
@@ -158,6 +179,14 @@ void render(){
 }
 }
 using namespace bsm;
+#ifdef BR_PH3SX
+BSM_PUBLIC int BRSP_Power(int initial){
+    auto& w=*world;
+    auto& power=w.areas.at("stage").at("PL_POWER");
+    if(!w.tick&&initial>=100&&initial<=400)power=w.integer(initial);
+    return int(power.as_real());
+}
+#endif
 BSM_PUBLIC const char* BRBSM_Open(const char* bytes,int length){
     return checked([&]{
         if(!bytes||length<=0||world)throw std::runtime_error("invalid BSM pack state");
@@ -182,7 +211,7 @@ BSM_PUBLIC const char* BRBSM_Step(int keys,int safe,int position,double x,double
         if(position){w.px=x+(w.pack.hsob?32:0);w.py=y+(w.pack.hsob?16:0);keys&=~15;}
         if(!w.pl){w.hitRadius=0;w.grazeRadius=0;}
         auto requestSpell=[&]{
-            if(w.pack.hsob){
+            if(w.pack.scriptedPlayer()){
                 if(w.find(w.spellManager))return false;
                 w.spellManager=w.create(Obj::Sprite,w.pl).id;
             }
@@ -197,9 +226,20 @@ BSM_PUBLIC const char* BRBSM_Step(int keys,int safe,int position,double x,double
         if(w.pl&&!w.forbidSpell&&(keys&64)&&!(w.keys&64)&&(w.stock>0||w.pack.hsob)&&!w.down)
             requestSpell();
         w.step(keys);
+#ifdef BR_PH3SX
+        safe=safe||w.invincible>0;
+#endif
         if(w.pl){
             auto& player=*w.scripts.at(w.pl);
+#ifdef BR_PH3SX
+            if(!w.grazedIds.empty()){
+                const V args[]={w.integer(w.grazedIds.size()),w.array(w.grazedIds)};
+                player.dispatch(EV_GRAZE,args,2);
+                if(w.item)w.scripts.at(w.item)->dispatch(EV_GRAZE,args,2);
+            }
+#else
             if(w.graze!=previousGraze)player.notify(EV_GRAZE);
+#endif
             previousGraze=w.graze;
             if(w.down){
                 if(--w.down==0){
@@ -208,7 +248,7 @@ BSM_PUBLIC const char* BRBSM_Step(int keys,int safe,int position,double x,double
                 }
             }else if(w.hitFrames||(w.hit&&!safe&&w.hitRadius>0)){
                 if(!w.hitFrames){
-                    w.hitFrames=w.pack.hsob?std::max(0,w.rebirth):0;
+                    w.hitFrames=w.pack.scriptedPlayer()?std::max(0,w.rebirth):0;
                     player.notify(EV_HIT);
                     if(w.requestSpell){
                         w.requestSpell=false;

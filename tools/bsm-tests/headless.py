@@ -26,7 +26,7 @@ def batch(index):
         request.update(cases=ids,machines=[args.machine or machine],fire=args.fire)
     elif args.mode=='sequence':
         mode,filename='bsm-sequence','bsm-sequence.json'
-        request.update(key=('hsob_' if args.hsob else 'bsm_')+args.rank,machine=args.machine or MACHINES[0])
+        request.update(key=('sp_' if args.sp else 'hsob_' if args.hsob else 'bsm_')+args.rank,machine=args.machine or MACHINES[0])
     else:
         mode,filename='official-six-war','official-six-war.json'
         request.update(seed=20261211)
@@ -64,7 +64,7 @@ def batch(index):
             r['shots']>0 and r['source_renders']>0 and r['remaining']==0 and r['initialized']==r['ended']==1
             for r in records)
     elif args.mode=='sequence':
-        ok=ok and [r['name'] for r in records]==(['EX'] if args.rank.startswith('extra') else list('123456')) and all(
+        ok=ok and [r['name'] for r in records]==(['CF'] if args.rank=='carrefour' else ['EX'] if args.rank.startswith('extra') else list('123456')) and all(
             r['shots']>0 and r['phases']>0 and r['renders']>0 for r in records)
     else:
         ok=ok and len(records)==38 and all(
@@ -75,9 +75,10 @@ def batch(index):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--sp',action='store_true',help='验证潮圣书 1.01a')
     parser.add_argument('--hsob',action='store_true',help='验证真珠岛 1.12')
     parser.add_argument('--mode',choices=('practice','sequence','war'),default='practice')
-    parser.add_argument('--rank',choices=('easy','normal','hard','lunatic','extra','extra_easy'),default='lunatic')
+    parser.add_argument('--rank',choices=('easy','normal','hard','lunatic','extra','extra_easy','carrefour'),default='lunatic')
     parser.add_argument('--jobs',type=int,default=6)
     parser.add_argument('--steps',type=int,default=150)
     parser.add_argument('--machine')
@@ -86,12 +87,15 @@ if __name__=='__main__':
     parser.add_argument('--fire',action='store_true')
     parser.add_argument('--out',type=Path)
     args=parser.parse_args()
-    game=102 if args.hsob else 101
-    if args.hsob:
+    if args.hsob and args.sp:parser.error('请选择一个作品')
+    if args.rank=='carrefour' and not args.sp or args.rank=='extra_easy' and not args.hsob:parser.error('作品不支持指定难度')
+    game=103 if args.sp else 102 if args.hsob else 101
+    if args.hsob or args.sp:
         MACHINES=['reimu_0','marisa_1','sakuya_2','kaguya_3','reimu_4','marisa_5','sakuya_6','kaguya_8','reimu_9']
         if args.rank.startswith('extra'):MACHINES=['reimu_7','marisa_8','sakuya_9','kaguya_7']
+        if args.sp:MACHINES=['reimu','marisa','shou','hecatia']
         def cases():
-            with (ROOT/'Resources/HSOB/catalog.lua').open(encoding='utf8') as f:
+            with (ROOT/'Resources'/('SP' if args.sp else 'HSOB')/'catalog.lua').open(encoding='utf8') as f:
                 for line in f:
                     if line.startswith('{id='):yield (int(line.split(',')[0][4:]),)
     elif args.rank.startswith('extra'):
@@ -110,7 +114,7 @@ if __name__=='__main__':
         checks=list(pool.map(batch,range(args.jobs)))
     records=[r for _,rows in checks for r in rows]
     ok=all(passed for passed,_ in checks)
-    expected=dict(practice=len(entries),sequence=1 if args.rank.startswith('extra') else 6,war=38)[args.mode]
+    expected=dict(practice=len(entries),sequence=1 if args.rank=='carrefour' or args.rank.startswith('extra') else 6,war=38)[args.mode]
     summary=dict(expected=expected,checked=len(records),passed=ok,ticks=sum(r['ticks'] for r in records),
                  shots=sum(r['shots'] for r in records) if args.mode!='war' else None,core=hashlib.sha256((app/'Contents/Frameworks/libbossrush_ssg.dylib').read_bytes()).hexdigest())
     (out/'summary.json').write_text(json.dumps(summary,indent=2))

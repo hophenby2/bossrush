@@ -17,6 +17,9 @@ string path(string s) {
             parts.pop_back();
         } else parts.push_back(part);
     }
+#ifdef BR_PH3SX
+    if(!parts.empty()&&parts.front()=="script")parts.erase(parts.begin());
+#endif
     s.clear();
     for(auto& p:parts) {if(!s.empty())s+='/'; s+=p;}
     return s;
@@ -57,6 +60,30 @@ string Program::location(int line) const {
     if(it==locations.begin()) return "?";
     return std::prev(it)->second;
 }
+#ifdef BR_PH3SX
+static std::vector<function> bindings={
+#define SX_CONST(k)
+#define SX_FUNC(k,n) {#k,[](script_machine* m,int count,const V* args){return static_cast<Script*>(m->data)->api(k,count,args);},n},
+#include "sx/functions.inc"
+#undef SX_CONST
+#undef SX_FUNC
+};
+static int sxConstant(Api k){
+    switch(k){
+        case ID_INVALID:return -1;
+        case NO_CHANGE:return -16777216;
+        case EV_USER:return 1000000;
+        default:return int(k);
+    }
+}
+static std::vector<constant> constants={
+#define SX_CONST(k) {#k,sxConstant(k)},
+#define SX_FUNC(k,n)
+#include "sx/functions.inc"
+#undef SX_CONST
+#undef SX_FUNC
+};
+#else
 static const function bindings[]={
 #define PH3_CONST(k) PH3_FUNC(k,0)
 #define PH3_FUNC(k,n) {#k,[](script_machine* m,int count,const V* args){return static_cast<Script*>(m->data)->api(k,count,args);},n},
@@ -65,6 +92,7 @@ static const function bindings[]={
 #undef PH3_CONST
 #undef PH3_FUNC
 };
+#endif
 Program& Pack::compile(const string& file) {
     auto& p=programs[file];
     if(p.code&&!p.code->get_error())return p;
@@ -87,7 +115,11 @@ Program& Pack::compile(const string& file) {
         }
     };
     append(file);
+#ifdef BR_PH3SX
+    p.code=std::make_unique<script_engine>(to_wide(source),&bindings,&constants);
+#else
     p.code=std::make_unique<script_engine>(&types,source,int(std::size(bindings)),bindings);
+#endif
     if(p.code->get_error()) {
         int at=p.code->get_error_line();
         std::istringstream in(source);
@@ -112,6 +144,16 @@ void Script::start() {
     started=true;
     call("");call("Loading");call("Initialize");
 }
+#ifdef BR_PH3SX
+V Script::dispatch(int evt,const V* values,int count) {
+    // NotifyEvent accepts an arbitrary argument list. Nested events can reuse the same VM.
+    vector<V> previous(values,values+count);
+    eventArgs.swap(previous);
+    V answer=notify(evt,count?eventArgs[0]:V());
+    eventArgs.swap(previous);
+    return answer;
+}
+#endif
 V Script::notify(int evt,const V& arg) {
     int old=event;
     V previous=argument;

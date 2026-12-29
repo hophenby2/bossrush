@@ -30,6 +30,32 @@ void World::broadcast(int evt,const V& argument) {
 void World::begin(string entry,int difficulty,int craft,bool withPlayer,bool continuous) {
     sequence=continuous;
     file=path(entry);
+#ifdef BR_PH3SX
+    stage=file.at(7)-'0';
+    if(stage<1||stage>8||difficulty<0||difficulty>6||craft<0||craft>3)
+        throw std::runtime_error("invalid ph3sx entry");
+    rank=difficulty;player=craft;
+    road=file.find("/stage")!=string::npos;
+    auto& p=create(Obj::Player,0);p.x=px;p.y=py;
+    scene=create(Obj::Scene,0).id;
+    areas.try_emplace("spell"); // Disable the per-file standalone debug defaults.
+    auto& st=areas["stage"];
+    st["GM_MODE"]=integer(sequence?(stage>6?1:0):road?2:3);
+    st["GM_DIFF"]=integer(rank);st["GM_PLYR"]=integer(craft);
+    st["CURRENT_STAGE"]=integer(stage);st["PL_POWER"]=number(400);
+    st["STAGEPRAC_PHASE"]=integer(file.find("_part")==string::npos?0:file.at(file.find("_part")+5)-'0');
+    areas["config"]["EFF_CMN"]=integer(0);
+    areas["title"]["ST_INDEX"]=integer(stage);
+    areas["title"]["FIRST_STAGE"]=integer(stage);
+    if(withPlayer){
+        auto& ps=load("player/pl"+std::to_string(craft)+".dnh");pl=ps.id;ps.start();
+    }
+    auto& resources=load("system/resources.dnh");resources.start();
+    st["PL_POWER"]=integer(road&&stage<=2?(stage==1?100:300):400);
+    auto& items=load("system/script_controlitem.dnh");item=items.id;items.start();
+    auto& s=load(file);main=s.id;
+    if(road)s.start();else enter(s);
+#else
     stage=file.at(9)-'0';
     // 大于等于 40 的机体号编码 Extra 虹色的两个副装备，低两位仍表示角色。
     int pair=craft>=40?(craft-40)/4:1;
@@ -82,6 +108,7 @@ void World::begin(string entry,int difficulty,int craft,bool withPlayer,bool con
     if(!road&&!inspect)enter(s);
     else s.start();
     if(inspect)s.notify(file.find("06b_")!=string::npos?3000006:3000002,number(1));
+#endif
 }
 void World::enter(Script& s){
         phase=s.id;++phaseCount;
@@ -243,14 +270,23 @@ void World::collide() {
             }
         }
         if(d<hitRadius){hit=true;o.grazed=true;}
-        else if(d<grazeRadius&&!o.grazed){o.grazed=true;++graze;}
+        else if(d<grazeRadius&&!o.grazed){
+            o.grazed=true;++graze;
+#ifdef BR_PH3SX
+            grazedIds.push_back(integer(o.id));
+#endif
+        }
     }
 }
 void World::step(int input) {
     if(done)return;
+#ifdef BR_PH3SX
+    if(invincible>0)--invincible;
+    grazedIds.clear();
+#endif
     ++tick;previous=keys;keys=input;hit=false;sounds.clear();
     double dx=!!(keys&8)-!!(keys&4),dy=!!(keys&2)-!!(keys&1);
-    double speed=(keys&32?slow:fast)/(dx&&dy?sqrt(2.):1.);
+    double speed=(keys&32?slow:fast)/(dx&&dy?std::sqrt(2.):1.);
     px=std::clamp(px+dx*speed,playerClip.l,playerClip.r);py=std::clamp(py+dy*speed,playerClip.t,playerClip.b);
     auto& p=objects.at(1);p.x=px;p.y=py;
     for(auto& [id,s]:scripts)if(s->started&&!s->closed)s->call("MainLoop");

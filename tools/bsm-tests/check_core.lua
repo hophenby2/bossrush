@@ -1,8 +1,9 @@
 -- Independent of the host renderer. Exercise ABI layout, object dispatch and lifetime.
 local A=dofile('mod/GAME/original/bsm/api.lua')
-local lib,ffi=A.library(),A.ffi
+local sp=os.getenv('BOSSRUSH_SP_TEST')=='1'
+local lib,ffi=sp and A.sxLibrary() or A.library(),A.ffi
 local hsob=os.getenv('BOSSRUSH_HSOB_TEST')=='1'
-local f=assert(io.open(hsob and 'Resources/HSOB/script.bin' or 'Resources/BSM/script.bin','rb'))
+local f=assert(io.open(sp and 'Resources/SP/script.bin' or hsob and 'Resources/HSOB/script.bin' or 'Resources/BSM/script.bin','rb'))
 local bytes=f:read('*a');f:close()
 local function check(err)if err~=nil then error(ffi.string(err))end end
 check(lib.BRBSM_Open(bytes,#bytes))
@@ -12,7 +13,9 @@ local cb=ffi.cast('BRBSM_Move',function(phase,id,x,y,oldx,oldy,radius,laser)
  if phase==1 then moves=moves+1 end
 end)
 local function run(path,craft,sequence,keys,stage)
- check(lib.BRBSM_Start('stg/stage'..(stage or 1)..'/'..path,hsob and stage==7 and 4 or 3,craft,1,1,8,2,sequence))
+ local prefix=sp and 'stg/stg' or 'stg/stage'
+ local rank=sp and (stage or 1)>6 and stage-3 or hsob and stage==7 and 4 or 3
+ check(lib.BRBSM_Start(prefix..(stage or 1)..'/'..path,rank,craft,1,1,8,2,sequence))
  lib.BRBSM_Modifier(cb)
  local s=lib.BRBSM_Read()[0]
  local drawn,objects=0,0
@@ -37,14 +40,21 @@ end
 jit.off(run,true)
 if arg and arg[1]then
  local stage=assert(tonumber(arg[1]))
- run('road0'..stage..'.dnh',hsob and (stage-1)%4 or stage-1,1,48,stage)
+ run((sp and 'stage0' or 'road0')..stage..'.dnh',(hsob or sp) and (stage-1)%4 or stage-1,1,48,stage)
  cb:free();assert(moves>0)
  print('ph3 moves',moves)
  return
 end
+if sp then
+ run('stage01.dnh',0,0,0)
+ run('boss/main_non01.dnh',1,0,0)
+ run('boss/main_spell01.dnh',2,0,48)
+ run('stage01.dnh',3,1,48)
+else
 run('road01.dnh',0,0,0)
 run(hsob and 'boss/01a_attack01.dnh' or 'boss/01a_attack01b.dnh',1,0,0)
 run('boss/01b_spell01.dnh',2,0,48)
 run('road01.dnh',hsob and 3 or 4,1,48)
+end
 cb:free();assert(moves>0)
 print('ph3 moves',moves)

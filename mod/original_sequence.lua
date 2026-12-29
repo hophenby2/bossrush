@@ -227,7 +227,7 @@ end
 function S.machines(entry)
     if entry.native then
         local native=NativePlayers.machines(entry.level)
-        if entry.level>=42 and entry.level<=50 then
+        if entry.level>=42 and entry.level<=51 then
             local rows={}
             local extra=entry.difficulty=='extra' or entry.difficulty=='extra_easy'
             for _,machine in ipairs(native)do
@@ -251,7 +251,7 @@ function S.start(key,machine,loadout,practiceChapter)
     lstg.var.sequence_key=key
     lstg.var.sequence_practice_chapter=practiceChapter
     local projectPractice=false
-    local fullProject=entry.level>=42 and entry.level<=50 and type(machine)=='string'and machine:match('^project:')
+    local fullProject=entry.level>=42 and entry.level<=51 and type(machine)=='string'and machine:match('^project:')
     if practiceChapter or fullProject then
         local selection=dofile('mod/practice_players.lua').configure(entry.level,machine or S.machines(entry)[1].id,loadout,key)
         projectPractice=selection.kind=='project'

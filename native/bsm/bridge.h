@@ -25,3 +25,18 @@ BSM_PUBLIC void BRBSM_Cancel(double x,double y,double radius);
 typedef void (*BRBSM_Move)(int,int,double*,double*,double,double,double,int);
 BSM_PUBLIC void BRBSM_Modifier(BRBSM_Move callback);
 BSM_PUBLIC void BRBSM_Stop(void);
+
+#ifndef BR_PH3SX
+BSM_PUBLIC const char* BRSP_Open(const char* bytes,int length);
+BSM_PUBLIC const char* BRSP_Start(const char* path,int rank,int craft,int nativePlayer,unsigned int seed,int lives,int bombs,int sequence);
+BSM_PUBLIC const char* BRSP_Step(int keys,int safe,int position,double x,double y);
+BSM_PUBLIC const BRBSM_State* BRSP_Read(void);
+BSM_PUBLIC const BRBSM_Enemy* BRSP_Targets(int* count);
+BSM_PUBLIC const BRBSM_Draw* BRSP_Render(int* count);
+BSM_PUBLIC const char* BRSP_Sound(int index);
+BSM_PUBLIC void BRSP_Hit(int id,double damage);
+BSM_PUBLIC void BRSP_Cancel(double x,double y,double radius);
+BSM_PUBLIC void BRSP_Modifier(BRBSM_Move callback);
+BSM_PUBLIC void BRSP_Stop(void);
+BSM_PUBLIC int BRSP_Power(int initial);
+#endif

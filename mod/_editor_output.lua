@@ -1221,7 +1221,8 @@ end)
 for level,path in pairs({[42]='Resources/Original/11/stage01_0.png',[43]='Resources/Original/12/stage01_0.png',
     [44]='Resources/Original/16/st01wl_0.png',[45]='Resources/Original/2/preview.png',
     [46]='Resources/Original/4/preview.png',[47]='Resources/Original/5/preview.png',[48]='Resources/SSG/graph/07.png',[49]='Resources/BSM/img/title/load.png',
-    [50]=GameContent.levels[50] and 'Resources/HSOB/img/title/load.png' or nil})do
+    [50]=GameContent.levels[50] and 'Resources/HSOB/img/title/load.png' or nil,
+    [51]=GameContent.levels[51] and 'Resources/SP/preview.png' or nil})do
     table.insert(LoadRes,function()LoadTexture('stage_pic'..level,path)end)
 end
 

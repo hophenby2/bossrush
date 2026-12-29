@@ -53,3 +53,6 @@ LuaSTGSub.exe
 
 # 本机从真珠岛 1.12 原包生成，不随代码再分发。
 /Resources/HSOB/
+
+# 东方潮圣书本机构建内容
+/Resources/SP/

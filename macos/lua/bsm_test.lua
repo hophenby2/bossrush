@@ -2,7 +2,7 @@
 local T={}
 function T.install()
  local f=assert(io.open(assert(os.getenv('BOSSRUSH_MAC_CASE_CONFIG')),'rb'));local request=DeSerialize(f:read('*a'));f:close()
- local level=request.game==102 and 50 or 49
+ local level=request.game==103 and 51 or request.game==102 and 50 or 49
  local function work()return assert(GameContent.ports[level],'ph3 作品没有载入')end
  local report={run_id=request.run_id,source_fingerprint=request.source_fingerprint,records={},expected={},errors={}}
  local done=false;local queue,current;local cursor=0;local menuClass

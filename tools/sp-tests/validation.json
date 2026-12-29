@@ -1,0 +1,545 @@
+{
+  "script_sha256": "6db8ce2be0cb5127e4d84a008ff51d4bedb5a2bcff301d7afe58cff0348ce673",
+  "roles": {
+    "spell": 208,
+    "nonspell": 120,
+    "road": 56
+  },
+  "native_stages": {
+    "530242": {
+      "source": "stg/stg1/stage01.dnh",
+      "rank": 3,
+      "craft": 1,
+      "ticks": 14033,
+      "shots": 59637,
+      "phases": 7,
+      "draws": 19608
+    },
+    "530250": {
+      "source": "stg/stg2/stage02.dnh",
+      "rank": 3,
+      "craft": 1,
+      "ticks": 15323,
+      "shots": 23877,
+      "phases": 8,
+      "draws": 26616
+    },
+    "530260": {
+      "source": "stg/stg3/stage03.dnh",
+      "rank": 3,
+      "craft": 3,
+      "ticks": 22572,
+      "shots": 50115,
+      "phases": 10,
+      "draws": 52810
+    },
+    "530272": {
+      "source": "stg/stg4/stage04.dnh",
+      "rank": 3,
+      "craft": 3,
+      "ticks": 25402,
+      "shots": 70884,
+      "phases": 10,
+      "draws": 43734
+    },
+    "530296": {
+      "source": "stg/stg5/stage05.dnh",
+      "rank": 3,
+      "craft": 3,
+      "ticks": 27281,
+      "shots": 53997,
+      "phases": 11,
+      "draws": 101354
+    },
+    "530308": {
+      "source": "stg/stg6/stage06.dnh",
+      "rank": 3,
+      "craft": 3,
+      "ticks": 35631,
+      "shots": 73528,
+      "phases": 16,
+      "draws": 119121
+    },
+    "530324": {
+      "source": "stg/stg7/stage07.dnh",
+      "rank": 4,
+      "craft": 3,
+      "ticks": 52319,
+      "shots": 85073,
+      "phases": 21,
+      "draws": 89047
+    },
+    "530347": {
+      "source": "stg/stg8/stage08.dnh",
+      "rank": 5,
+      "craft": 2,
+      "ticks": 66062,
+      "shots": 71076,
+      "phases": 22,
+      "draws": 81207
+    }
+  },
+  "mac_practice": {
+    "expected": 384,
+    "checked": 384,
+    "passed": true,
+    "ticks": 1094725,
+    "shots": 2442217,
+    "core": "e2cb3cec8f53e8bcf618b6059aabf2dc71397d41a08cab42d1433403a8d137cb"
+  },
+  "mac_sequences": [
+    {
+      "key": "sp_normal",
+      "machine": "project:reimu_player",
+      "chapters": [
+        {
+          "difficulty": "normal",
+          "name": "1",
+          "shots": 63522,
+          "started": 322,
+          "phases": 6,
+          "renders": 288,
+          "ticks": 15420
+        },
+        {
+          "difficulty": "normal",
+          "name": "2",
+          "shots": 16388,
+          "started": 15903,
+          "phases": 8,
+          "renders": 372,
+          "ticks": 19942
+        },
+        {
+          "difficulty": "normal",
+          "name": "3",
+          "shots": 40326,
+          "started": 35881,
+          "phases": 10,
+          "renders": 519,
+          "ticks": 27741
+        },
+        {
+          "difficulty": "normal",
+          "name": "4",
+          "shots": 70238,
+          "started": 63644,
+          "phases": 10,
+          "renders": 564,
+          "ticks": 30139
+        },
+        {
+          "difficulty": "normal",
+          "name": "5",
+          "shots": 47309,
+          "started": 93895,
+          "phases": 11,
+          "renders": 639,
+          "ticks": 34273
+        },
+        {
+          "difficulty": "normal",
+          "name": "6",
+          "shots": 88177,
+          "started": 128297,
+          "phases": 14,
+          "renders": 942,
+          "ticks": 50472
+        }
+      ]
+    },
+    {
+      "key": "sp_lunatic",
+      "machine": "marisa",
+      "chapters": [
+        {
+          "started": 432,
+          "shots": 57466,
+          "ticks": 13157,
+          "phases": 7,
+          "renders": 183,
+          "difficulty": "lunatic",
+          "name": "1"
+        },
+        {
+          "started": 13805,
+          "shots": 23754,
+          "ticks": 15167,
+          "phases": 8,
+          "renders": 213,
+          "difficulty": "lunatic",
+          "name": "2"
+        },
+        {
+          "started": 28991,
+          "shots": 51186,
+          "ticks": 23137,
+          "phases": 10,
+          "renders": 324,
+          "difficulty": "lunatic",
+          "name": "3"
+        },
+        {
+          "started": 52297,
+          "shots": 67313,
+          "ticks": 27632,
+          "phases": 10,
+          "renders": 384,
+          "difficulty": "lunatic",
+          "name": "4"
+        },
+        {
+          "started": 80120,
+          "shots": 56048,
+          "ticks": 27652,
+          "phases": 11,
+          "renders": 387,
+          "difficulty": "lunatic",
+          "name": "5"
+        },
+        {
+          "started": 107788,
+          "shots": 81172,
+          "ticks": 38241,
+          "phases": 16,
+          "renders": 534,
+          "difficulty": "lunatic",
+          "name": "6"
+        }
+      ]
+    },
+    {
+      "key": "sp_extra",
+      "machine": "shou",
+      "chapters": [
+        {
+          "renders": 1356,
+          "shots": 118200,
+          "difficulty": "extra",
+          "started": 420,
+          "phases": 21,
+          "name": "EX",
+          "ticks": 63196
+        }
+      ]
+    },
+    {
+      "key": "sp_carrefour",
+      "machine": "hecatia",
+      "chapters": [
+        {
+          "shots": 43860,
+          "renders": 960,
+          "phases": 22,
+          "ticks": 44696,
+          "difficulty": "carrefour",
+          "started": 420,
+          "name": "CF"
+        }
+      ]
+    }
+  ],
+  "mac_war": {
+    "seed": 32823,
+    "completed": 38,
+    "ticks": 89736,
+    "route": [
+      530245,
+      530249,
+      530248,
+      530246,
+      530253,
+      530255,
+      530252,
+      530257,
+      530259,
+      530264,
+      530271,
+      530263,
+      530269,
+      530265,
+      530267,
+      530293,
+      530288,
+      530276,
+      530287,
+      530275,
+      530290,
+      530286,
+      530299,
+      530303,
+      530306,
+      530307,
+      530298,
+      530304,
+      530301,
+      530323,
+      530318,
+      530311,
+      530316,
+      530310,
+      530317,
+      530315,
+      530320,
+      530321
+    ]
+  },
+  "mac_project": [
+    "530001/project:reimu_player",
+    "530003/project:reimu_player",
+    "530005/project:reimu_player",
+    "530056/project:reimu_player",
+    "530059/project:reimu_player",
+    "530084/project:reimu_player",
+    "530384/project:reimu_player"
+  ],
+  "android": {
+    "and-final": [
+      "530001/original:hecatia",
+      "530001/project:reimu_player",
+      "530056/original:hecatia",
+      "530056/project:reimu_player",
+      "530059/original:hecatia",
+      "530059/project:reimu_player",
+      "530323/original:hecatia",
+      "530323/project:reimu_player",
+      "530384/original:hecatia",
+      "530384/project:reimu_player"
+    ],
+    "and-stage": {
+      "key": "sp_normal",
+      "machine": "marisa",
+      "chapters": [
+        {
+          "difficulty": "normal",
+          "name": "1",
+          "started": 480,
+          "renders": 357,
+          "ticks": 14249,
+          "shots": 54452,
+          "phases": 6
+        },
+        {
+          "difficulty": "normal",
+          "name": "2",
+          "started": 14849,
+          "renders": 402,
+          "ticks": 15971,
+          "shots": 11948,
+          "phases": 8
+        },
+        {
+          "difficulty": "normal",
+          "name": "3",
+          "started": 30851,
+          "renders": 597,
+          "ticks": 23842,
+          "shots": 33867,
+          "phases": 10
+        },
+        {
+          "difficulty": "normal",
+          "name": "4",
+          "started": 54802,
+          "renders": 696,
+          "ticks": 27756,
+          "shots": 46407,
+          "phases": 10
+        },
+        {
+          "difficulty": "normal",
+          "name": "5",
+          "started": 82596,
+          "renders": 696,
+          "ticks": 27804,
+          "shots": 33782,
+          "phases": 11
+        },
+        {
+          "difficulty": "normal",
+          "name": "6",
+          "started": 110484,
+          "renders": 957,
+          "ticks": 38241,
+          "shots": 62898,
+          "phases": 14
+        }
+      ]
+    },
+    "and-battle": {
+      "seed": 32025,
+      "completed": 38,
+      "ticks": 90714,
+      "route": [
+        530245,
+        530246,
+        530248,
+        530247,
+        530253,
+        530256,
+        530258,
+        530259,
+        530257,
+        530263,
+        530268,
+        530264,
+        530269,
+        530270,
+        530267,
+        530275,
+        530285,
+        530293,
+        530281,
+        530276,
+        530295,
+        530286,
+        530300,
+        530303,
+        530306,
+        530301,
+        530299,
+        530307,
+        530304,
+        530314,
+        530316,
+        530315,
+        530320,
+        530323,
+        530319,
+        530312,
+        530318,
+        530321
+      ]
+    }
+  },
+  "native_player_without_protection": [
+    {
+      "craft": 0,
+      "deaths": 4,
+      "graze": 84,
+      "score": 8400,
+      "ticks": 1910
+    },
+    {
+      "craft": 1,
+      "deaths": 4,
+      "graze": 134,
+      "score": 13400,
+      "ticks": 1910
+    },
+    {
+      "craft": 2,
+      "deaths": 3,
+      "graze": 104,
+      "score": 10400,
+      "ticks": 1910
+    },
+    {
+      "craft": 3,
+      "deaths": 4,
+      "graze": 92,
+      "score": 9200,
+      "ticks": 1910
+    }
+  ],
+  "windows_wine_ffi": [
+    {
+      "source": "stage01.dnh",
+      "craft": 0,
+      "ticks": 3150,
+      "shots": 12390,
+      "phases": 0,
+      "draws": 5318
+    },
+    {
+      "source": "boss/main_non01.dnh",
+      "craft": 1,
+      "ticks": 1910,
+      "shots": 11180,
+      "phases": 1,
+      "draws": 3194
+    },
+    {
+      "source": "boss/main_spell01.dnh",
+      "craft": 2,
+      "ticks": 2470,
+      "shots": 7344,
+      "phases": 1,
+      "draws": 6619
+    },
+    {
+      "source": "stage01.dnh",
+      "craft": 3,
+      "ticks": 13091,
+      "shots": 53581,
+      "phases": 7,
+      "draws": 20746
+    }
+  ],
+  "windows_wine_stages": [
+    {
+      "stage": 1,
+      "craft": 0,
+      "ticks": 11504,
+      "shots": 39987,
+      "phases": 7,
+      "draws": 15993
+    },
+    {
+      "stage": 2,
+      "craft": 1,
+      "ticks": 15237,
+      "shots": 23804,
+      "phases": 8,
+      "draws": 31455
+    },
+    {
+      "stage": 3,
+      "craft": 2,
+      "ticks": 27244,
+      "shots": 63423,
+      "phases": 10,
+      "draws": 85332
+    },
+    {
+      "stage": 4,
+      "craft": 3,
+      "ticks": 25755,
+      "shots": 71052,
+      "phases": 10,
+      "draws": 52126
+    },
+    {
+      "stage": 5,
+      "craft": 0,
+      "ticks": 22807,
+      "shots": 39575,
+      "phases": 11,
+      "draws": 108561
+    },
+    {
+      "stage": 6,
+      "craft": 1,
+      "ticks": 38235,
+      "shots": 80986,
+      "phases": 16,
+      "draws": 152154
+    },
+    {
+      "stage": 7,
+      "craft": 2,
+      "ticks": 62752,
+      "shots": 116556,
+      "phases": 21,
+      "draws": 129659
+    },
+    {
+      "stage": 8,
+      "craft": 3,
+      "ticks": 44618,
+      "shots": 43756,
+      "phases": 22,
+      "draws": 61049
+    }
+  ]
+}

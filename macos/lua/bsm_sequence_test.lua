@@ -14,7 +14,7 @@ function T.install()
   KeyState.left,KeyState.right,KeyState.up,KeyState.down=false,false,false,false
  end
  local function launch()
-  local work=assert(q.key:match('^hsob_')and TH52 or TH51)
+  local work=assert(q.key:match('^sp_')and TH53 or q.key:match('^hsob_')and TH52 or TH51)
   session=work.session
   local original=work.runChapter;local create=session.start
   session.start=function(...)
@@ -44,7 +44,9 @@ function T.install()
    local run=lstg.var.sequence_run
    if run and run.finished and scene and scene.stage_name=='menu'and scene.timer>=90 then
     assert(run.won and run.completed==run.total and #r.chapters==run.total,'顺序路线未完整通关')
-    if q.key:match('^hsob_extra')then
+    if q.key=='sp_carrefour'then
+     assert(#r.chapters==1 and r.chapters[1].name=='CF','Carrefour 章节错误')
+    elseif q.key=='sp_extra' or q.key:match('^hsob_extra')then
      assert(#r.chapters==1 and r.chapters[1].name=='EX','Extra 章节错误')
     elseif not q.chapter then
      assert(#r.chapters==6,'正篇 应恰好通关六面')

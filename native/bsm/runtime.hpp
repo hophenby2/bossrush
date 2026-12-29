@@ -1,5 +1,9 @@
 #pragma once
+#ifdef BR_PH3SX
+#include "sx/Script.hpp"
+#else
 #include "ph3/Script.hpp"
+#endif
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -16,7 +20,11 @@
 #include <vector>
 
 namespace bsm {
+#ifdef BR_PH3SX
+using namespace sxstd;
+#else
 using namespace gstd;
+#endif
 using std::string;
 using std::vector;
 using std::map;
@@ -35,6 +43,13 @@ enum Api {
 #include "hsob.inc"
 #undef PH3_CONST
 #undef PH3_FUNC
+#ifdef BR_PH3SX
+#define SX_CONST(k) k,
+#define SX_FUNC(k) k,
+#include "sx/extra.inc"
+#undef SX_FUNC
+#undef SX_CONST
+#endif
 };
 string path(string s);
 inline string directory(const string& p){return p.substr(0,p.rfind('/')+1);}
@@ -90,7 +105,18 @@ struct Program {
 };
 struct Pack {
     bool hsob=false;
+    bool scriptedPlayer() const {
+#ifdef BR_PH3SX
+        return true;
+#else
+        return hsob;
+#endif
+    }
+#ifdef BR_PH3SX
+    inline static script_type_manager types;
+#else
     script_type_manager types;
+#endif
     map<string,string> files;
     map<string,Program> programs;
     map<int,Shot> shots[2];
@@ -109,6 +135,10 @@ struct Script {
     bool started=false,closed=false;
     int event=0;
     V argument,result,argument2;
+#ifdef BR_PH3SX
+    vector<V> eventArgs;
+    V dispatch(int evt,const V* values,int count);
+#endif
     map<int,V> args;
     Script(World& w,int id,string file,Program& p):w(w),id(id),file(file),program(p),vm(p.code.get()){vm.data=this;}
     void call(const string& entry);
@@ -124,6 +154,12 @@ struct World {
     std::map<int,unique_ptr<Script>> scripts;
     std::set<int> enemyIds;
     map<string,Values> areas;
+#ifdef BR_PH3SX
+    std::vector<std::pair<string,string>> refs;
+    int invincible=0,scope=22,collectLine=120;
+    vector<V> grazedIds;
+    std::mt19937 effectRng{0};
+#endif
     map<int,vector<string>> groups;
     vector<string> sounds;
     Rect clip{64,64,64,64};
@@ -146,7 +182,12 @@ struct World {
     double hp=0,score=0,slow=2,fast=4,px=192,py=384,hitRadius=0,grazeRadius=0;
     string file;
     explicit World(Pack& pack,unsigned seed):pack(pack),rng(seed){}
+#ifdef BR_PH3SX
+    V number(double n){return V(pack.types.get_float_type(),n);}
+    V integer(int64_t n){return V(pack.types.get_int_type(),n);}
+#else
     V number(double n){return V(pack.types.get_real_type(),(long double)n);}
+#endif
     V boolean(bool b){return V(pack.types.get_boolean_type(),b);}
     V str(const string& s){return V(pack.types.get_string_type(),to_wide(s));}
     V array(const vector<V>& items) {

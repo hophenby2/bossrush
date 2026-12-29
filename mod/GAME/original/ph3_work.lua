@@ -1,16 +1,21 @@
--- 两作共享练习外壳和顺序入口，运行的攻击由各自的 DNH 目录决定。
+-- 共享练习外壳和顺序入口，运行的攻击由各自的 DNH 目录决定。
 return function(W,title,name)
 local Session=W.session
 local F=Session.practice
 W.hud={active=Session.activeNow,layout=function()if Session.activeNow()then Session.layout(Session.active.root)end end}
-local first={};F.by_id={}
+local first,classes={},{};F.by_id={}
 local difficulty={'Easy','Normal','Hard','Lunatic','Extra','Extra Easy'}
+if name=='sp' then difficulty[6],difficulty[7]='Carrefour','Last Word' end
 for _,case in ipairs(F.cases)do
  F.by_id[case.id]=case
  -- 鳶子道中通常用 CreateBossTalk 发三波弹后自行撤退，脚本没有受伤判定。
  case.script_phase=case.role=='road' or (W.level==49 and case.source=='stg/stage2/boss/02a_attack01.dnh')
  if case.role=='road'and not first[case.rank..':'..case.stage]then first[case.rank..':'..case.stage]=case end
  local band=tostring(case.id)..'a';local label=case.role=='road'and'道中'or title..'头目'
+ -- ph3sx 的数百张卡共用同一套回调，按关卡和角色类型注册，避免耗尽引擎类编号。
+ if name=='sp' then band='sp'..case.stage..case.role end
+ if not classes[band] then
+ classes[band]=true
  boss.Define(band,label,nil,nil,{0,112},nil,'img_void',W.level)
  local cls=_editor_boss[band..W.level];local init=cls.init
  cls.init=function(o,cards)
@@ -18,10 +23,12 @@ for _,case in ipairs(F.cases)do
   o._bosssys.CheckGetCard=function(system)o._getcard,o._getscore,o._timeout=false,0,o.timeout;system:finishSpellHist(false);return true end
   o._bosssys.resultSpell=function()end
  end
+ end
  local card=boss.card.New('',0,0,9999,1000)
  card.is_sc=case.role=='spell';card.own_phase_display=true;card.phase_name=case.title;card.phase_kind=case.role;card.bsm_case=case
  card.phase_source={chapter=case.chapter,kind=case.role,source=case.source}
  function card:before()
+  if name=='sp' then self.ID=tostring(case.id) end
   self.bsm_started=false;self.hide,self.colli,self._colli=true,false,false;self.group=GROUP.GHOST;SetAttr(self,'colli',false)
   self.no_killeff,self.no_clear,self.__NoPlayerProtect=false,true,true
   self.__dieinstantly,self.__NoCleanBullet,self.__no_drop_explode_cherry=true,true,true
@@ -51,8 +58,8 @@ function W.units()
  return rows
 end
 function W.runChapter(scene,chapter)
- local rank=assert(({easy=0,normal=1,hard=2,lunatic=3,extra=4,extra_easy=5})[chapter.difficulty])
- local root=Session.start(assert(first[rank..':'..(chapter.name=='EX'and 7 or chapter.name)]),{continuous=true})
+ local rank=assert(({easy=0,normal=1,hard=2,lunatic=3,extra=4,extra_easy=5,carrefour=5})[chapter.difficulty])
+ local root=Session.start(assert(first[rank..':'..(chapter.name=='EX'and 7 or chapter.name=='CF'and 8 or chapter.name)]),{continuous=true})
  while IsValid(root)and not Session.finished(root)do task.Wait()end
 end
 function W.stop()Session.stop()end

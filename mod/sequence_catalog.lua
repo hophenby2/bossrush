@@ -65,6 +65,11 @@ if dofile('mod/GAME/original/hsob/installed.lua') then
         addNative('hsob_'..d,'真珠岛 · '..names[d],50,d,'hsob')
     end
 end
+if dofile('mod/GAME/original/sp/installed.lua') then
+    for _,d in ipairs({'Easy','Normal','Hard','Lunatic','Extra','Carrefour'})do
+        addNative('sp_'..d:lower(),'潮圣书 · '..d,51,d:lower(),'sp')
+    end
+end
 C.byKey={}
 for _,entry in ipairs(C.entries) do C.byKey[entry.key]=entry end
 function C.get(key) return C.byKey[key] end
@@ -96,6 +101,9 @@ local function marisa(player)
 end
 function C.chapterAllowed(entry,chapter,player)
     if entry.native=='thasl' and (chapter=='分支' or chapter=='Last Spell') then return false end
+    if entry.native=='sp' and (entry.difficulty=='carrefour' or chapter=='CF') then
+        return entry.difficulty=='carrefour' and chapter=='CF'
+    end
     if entry.native=='hsob' and entry.difficulty=='extra_easy' then return chapter=='EX' end
     if entry.difficulty=='extra' then return chapter==(entry.native=='thasl' and 'EXA' or 'EX') end
     if entry.difficulty=='phantasm' then return chapter=='PH' end
@@ -109,6 +117,7 @@ function C.chapterAllowed(entry,chapter,player)
 end
 local function selected(entry,row,player)
     if entry.native=='thbdb' then return row.difficulty==(entry.difficulty=='extra' and 5 or 4) end
+    if entry.native=='sp' then return row.difficulty==({easy=0,normal=1,hard=2,lunatic=3,extra=4,carrefour=5})[entry.difficulty] end
     if entry.native=='hsob' then return row.difficulty==({easy=0,normal=1,hard=2,lunatic=3,extra=4,extra_easy=5})[entry.difficulty] end
     if entry.native=='ssg' or entry.native=='bsm' then return row.difficulty==({easy=0,normal=1,hard=2,lunatic=3,extra=4})[entry.difficulty] end
     local card=row.unit.sc_group[1].card
