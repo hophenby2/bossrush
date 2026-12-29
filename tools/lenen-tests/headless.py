@@ -133,9 +133,12 @@ def main():
     parser.add_argument("--capture", action="store_true")
     parser.add_argument("--fire", action="store_true")
     parser.add_argument(
-        "--track", action="store_true", help="Follow the boss using horizontal inputs"
+        "--track",
+        action="store_true",
+        help="Follow the boss and approach at short range as low-power Suzumi",
     )
     parser.add_argument("--test-bomb", action="store_true")
+    parser.add_argument("--test-miss", action="store_true")
     parser.add_argument(
         "--bomb-every",
         type=int,
@@ -149,6 +152,10 @@ def main():
     parser.add_argument("--jobs", type=int, default=2)
     parser.add_argument("--timeout", type=int, default=360)
     args = parser.parse_args()
+    if args.test_miss and (
+        args.pilot is None or args.mode != "sequence" or args.test_bomb
+    ):
+        parser.error("--test-miss needs a sequence pilot and no --test-bomb")
     if args.bomb_every is not None and (
         args.bomb_every < 2
         or args.test_bomb
@@ -214,6 +221,7 @@ def main():
             task["pilot"] = args.pilot
         if "pilot" in task:
             task["testBomb"] = args.test_bomb
+            task["testMiss"] = args.test_miss
             if args.bomb_every:
                 task["bombInterval"] = args.bomb_every
     with ThreadPoolExecutor(args.jobs) as executor:

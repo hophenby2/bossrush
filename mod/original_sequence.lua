@@ -90,13 +90,30 @@ function S.finish(scene,won)
 end
 local function ordinaryChapter(scene,chapter)
     local rows,index=chapter.units,1
+    local port=GameContent and GameContent.ports and GameContent.ports[chapter.level]
+    local story=port and port.lenen and not lstg.var.sequence_practice_chapter and port.story
+    local midSeen,bossSeen=false,false
     while index<=#rows do
         local last=chapter.level==31 and index or lastContinuous(rows,index)
         local role=rows[index].role
         media(scene,chapter,role=='boss' and 'boss' or 'stage',rows[index])
         if rows[index].waitBefore then task.Wait(rows[index].waitBefore) end
+        local row=story and rows[index].unit.sc_group[1].card.lenen
+        if row and not row.road then
+            if row.mid and not midSeen then
+                midSeen=true
+                if row.stage>=6 then story(row,0) end
+            elseif not row.mid and not bossSeen then
+                bossSeen=true
+                story(row,row.stage>=6 and 1 or 0)
+            end
+        end
         local actors=spawn(rows,index,last)
         while alive(actors) do task.Wait() end
+        if row and last==#rows then
+            if row.stage==6 then story(row,0,true)
+            else story(row,row.stage==7 and 2 or 1) end
+        end
         index=last+1
     end
 end

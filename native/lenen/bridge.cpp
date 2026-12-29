@@ -39,11 +39,11 @@ constexpr Layout layouts[] = {
      0xeddfdc,0xedc6e0,0xede024,0xedc6dc}
 };
 struct Shot {
-    double angle;
-    float x,y,speed,radius,scale,alpha;
+    double angle,rotation;
+    float x,y,speed,radius,scale,alpha,blend;
     int age,kind,color,phase,slot,flags,damage;
 };
-struct Beam {float corners[8]; int slot,color,active,damage;float alpha;};
+struct Beam {float corners[8]; int slot,color,active,damage,kind;float alpha;};
 // Data at a live update boundary, in source logical pixels and ticks.
 struct Spawn {
     float x,y,speed,radius;
@@ -52,7 +52,8 @@ struct Spawn {
     float moveArg;
     int extra[7];
 };
-struct Enemy { float x,y,radius; int slot,kind,hp,age,solid; };
+struct Enemy { float x,y,radius,angle; int slot,kind,hp,age,solid,row; };
+struct Pickup {float x,y,angle;int slot,kind,age;};
 struct Frame {
     float x,y,x2,y2;
     int second,count,beams,tick,invalid;
@@ -60,6 +61,9 @@ struct Frame {
     const Beam* lasers;
     const Enemy* enemies;
     int live,activated,bombDamage;
+    int sound[54];
+    int kills,drops,collected,bombPickups,power,score,points,pickupCount;
+    const Pickup* pickups;
 };
 thread_local std::string error;
 void check(uc_err e) {
@@ -108,6 +112,7 @@ struct Machine {
     }
     static void hook(uc_engine* vm,uint64_t address,uint32_t,void* user) noexcept {
         auto& s=*static_cast<Machine*>(user);
+        if(address==s.p.item && s.spawning)return;
         try {s.external(U(address));}
         catch(...) {s.failure="unsupported source allocation or call";uc_emu_stop(vm);}
     }
@@ -190,7 +195,96 @@ struct Machine {
         call(p.seed,M,END,seed);
     }
     ~Machine(){vm.reset();}
+    // A separate item pool lives with the pilot so that drops can cross phases.
+    // Le01 485f30/486060, Le02 477400. Six signed drop IDs at enemy+0x80.
+    static constexpr U ITEMS=M+0x700000, INDEX=ITEMS+0x1000, PICKUPS=ITEMS+0x6000;
+    static constexpr int maxDrops=4096;
+    std::vector<Pickup> pickups;
+    void initDrops(){
+        set(ITEMS+4,INDEX);set(ITEMS+8,INDEX+maxDrops*4);set(ITEMS+12,INDEX+maxDrops*4);
+        set(ITEMS+16,FIELD);set(ITEMS+20,XY);set(ITEMS+0x1c,-1);
+        for(int i=0;i<maxDrops;i++)set(INDEX+i*4,PICKUPS+i*0x48);
+    }
+    void spawn(Machine& road,int index){
+        if(slot!=-2||road.slot!=-1||&p!=&road.p||index<0||index>=road.enemyCount)
+            throw std::runtime_error("invalid drop source");
+        U src=ENEMY+256*index;
+        if(road.get<int>(src+8)<=0)return;
+        int n=0;
+        for(int i=0;i<6;i++){
+            int kind=road.get<int>(src+0x80+i*4);
+            if(kind<-1||kind>7)throw std::runtime_error("invalid drop kind");
+            set(ITEMS+0x100+4*i,kind);
+            if(kind!=-1)n++;
+        }
+        if(&p==layouts)set(B+0x58,get(B+0x58)+100);
+        else call(0x4b89c0,M,END,100);
+        output.kills++;
+        U pos=road.get(src);
+        if(n)emit(road.get<float>(pos),road.get<float>(pos+4),6,n);
+    }
+    int miss(float x,float y,int power){
+        // Standard rules: 4c5812..4c58c3 / 4b98b3..4b9964. The ten zero
+        // IDs use the same generator as enemy drops, 20 pixels above the pilot.
+        if(slot!=-2||power<0||power>500||!std::isfinite(x)||!std::isfinite(y))
+            throw std::runtime_error("invalid pilot miss");
+        for(int i=0;i<10;i++)set(ITEMS+0x100+4*i,0);
+        emit(x,y-20.f,10,10);
+        set(B+0x8c,std::max(0,get<int>(B+0x8c)-333));
+        return std::max(0,power-100);
+    }
+    void emit(float px,float py,int count,int n){
+        if(get<int>(ITEMS+0x1c)+n>=maxDrops)throw std::runtime_error("pickup pool exhausted");
+        float x[4]={px}, y[4]={py};
+        check(uc_reg_write(vm.get(),UC_X86_REG_XMM1,x));
+        check(uc_reg_write(vm.get(),UC_X86_REG_XMM2,y));
+        set(STACK+8,count);
+        spawning=true;
+        call(p.item,ITEMS,END,ITEMS+0x100);
+        spawning=false;
+        output.drops+=n;
+    }
+    bool spawning=false;
+    void moveDrops(float x,float y){
+        bool first=&p==layouts;
+        pickups.clear();
+        // Source auto-collect line and the independent near-player attraction test.
+        if(get<int>(ITEMS+0x1c)>=0){
+            if(y<100)call(first?0x485970:0x476d00,ITEMS);
+            call(first?0x486560:0x477900,ITEMS);
+        }
+        int last=get<int>(ITEMS+0x1c);
+        if(last>=maxDrops)throw std::runtime_error("invalid item count");
+        int character=get<int>(M+0x90);
+        const float collect=10+(character==0?2.5f:3.f);
+        const float pull=10+(!first&&character==2?100.f:80.f);
+        for(int i=0;i<=last;i++){
+            U a=PICKUPS+i*0x48;
+            if(!get<uint8_t>(a+0x3c))continue;
+            float px=get<float>(a),py=get<float>(a+4);
+            if(!std::isfinite(px)||!std::isfinite(py))throw std::runtime_error("invalid item coordinate");
+            int type=get<int>(a+0x34);
+            float dx=px-x,dy=py-y,d2=dx*dx+dy*dy;
+            if(get<int>(a+0x38)!=2)set(a+0x38,d2<=pull*pull?1:0);
+            if(d2<=collect*collect) {
+                int before=get<int>(B+0x60);
+                call(first?0x4c5ab0:0x4b9b70,M,END,type);
+                output.bombPickups+=get<int>(B+0x60)-before;
+                output.collected++;
+                set<uint8_t>(a+0x3c,0);
+            }else pickups.push_back({px,py,float(get<double>(a+0x28)),i,type,get<int>(a+0x30)});
+        }
+        while(last>=0&&!get<uint8_t>(PICKUPS+last*0x48+0x3c))--last;
+        set(ITEMS+0x1c,last);
+        output.power=get<int>(B+0x7c);
+        output.score=get<int>(B+0x58);
+        output.points=get<int>(B+0x84);
+        output.pickups=pickups.data();output.pickupCount=int(pickups.size());
+    }
+
     void initPilot(int character){
+        initDrops();
+        set(B+0x58,0);set(B+0x5c,0);
         // 4c5200 / 4b911a. The shot controller owns eight auxiliary emitters.
         set(M,B);set(M+4,LASER);set(M+8,POOL);
         set(M+12,M+0x4100);set(M+16,M+0x4120);set(M+20,M+0x4120);
@@ -229,6 +323,7 @@ struct Machine {
         if(fire)call(first?0x489860:0x47add0);
         set(B+0x90,fire?get(B+0x90)+1:0);
         call(first?0x488af0:0x479e90);
+        moveDrops(x,y);
     }
     void initRoad(int start,const Spawn* rows,int size) {
         if(!rows || size<1 || size>4096 || start<0)throw std::runtime_error("invalid scene");
@@ -279,7 +374,8 @@ struct Machine {
             U pos=get(o);
             float x=get<float>(pos),y=get<float>(pos+4);
             if(!std::isfinite(x)||!std::isfinite(y))throw std::runtime_error("non-finite enemy");
-            enemies.push_back({x,y,get<float>(o+0x38),i,get<int>(o+0x44),get<int>(o+0x60),get<int>(o+12),get<uint8_t>(o+0x4c)});
+            enemies.push_back({x,y,get<float>(o+0x38),float(get<double>(o+0x18)),i,
+                get<int>(o+0x44),get<int>(o+0x60),get<int>(o+12),get<uint8_t>(o+0x4c),get<int>(o+0x9c)});
         }
         output.enemies=enemies.data();output.live=int(enemies.size());
     }
@@ -290,6 +386,18 @@ struct Machine {
         if(get(B+0x100))call(p.motion,M,END,B);
         if(get(OTHER+0x100))call(p.motion,M,END,OTHER);
         if(enemyCount) roadFrame(); else call(p.step);
+        }
+        // The sound manager queues requests in a table of 16-byte records.
+        // Read each flag once, like the source mixer, and leave gain and handles alone.
+        U requests[54][4];
+        U queue=p.soundReady+12;
+        check(uc_mem_read(vm.get(),queue,requests,sizeof requests));
+        for (U i=0;i<54;++i) {
+            output.sound[i]=0;
+            if(requests[i][0]==1) {
+                output.sound[i]=int(requests[i][3]);
+                word(queue+16*i,0);
+            }
         }
         shots.clear();lasers.clear();
         int top=get<int>(POOL+32),last=get<int>(LASER+16);
@@ -308,8 +416,15 @@ struct Machine {
             }
             int kind=get<int>(c+0x44);
             if(kind<0||kind>=50) throw std::runtime_error("unknown bullet type");
-            shots.push_back({angle,sx,sy,get<float>(c+0x28),get<float>(POOL+36+kind*4),
-                get<float>(c+16),get<float>(c+20),get<int>(c+12),kind,get<int>(c+0x3c),
+            // Le01 4c936a..4c9493. The sprite's own rotation is on the wrapper.
+            // 0x10 is a blend setting. The draw scale is a double at core+0x30.
+            U wrapper=c-0x30;
+            double rot=get<double>(wrapper+0x20);
+            if(get<uint8_t>(wrapper+0x18)!=1)rot+=angle+1.5707963267945;
+            double scale=get<double>(c+0x30);
+            if(!std::isfinite(rot)||!std::isfinite(scale))throw std::runtime_error("invalid shot transform");
+            shots.push_back({angle,rot,sx,sy,get<float>(c+0x28),get<float>(POOL+36+kind*4),
+                float(scale),get<float>(c+20),get<float>(c+16),get<int>(c+12),kind,get<int>(c+0x3c),
                 get<int>(c+0x54),i,int(get<uint8_t>(c+0x4c))|(get<uint8_t>(c+0x83)?2:0),
                 slot==-2?get<int>(c+0x5c):0});
         }
@@ -319,7 +434,7 @@ struct Machine {
             Beam beam{};
             U rect=get(c+0x5c);
             for(int j=0;j<8;j++)beam.corners[j]=get<float>(rect+j*4);
-            beam.slot=i;beam.color=get<int>(c+0x3c);beam.active=get<uint8_t>(c+0x64);
+            beam.slot=i;beam.color=get<int>(c+0x3c);beam.kind=get<int>(c+0x44);beam.active=get<uint8_t>(c+0x64);
             beam.damage=slot==-2?get<int>(c+0xac):0;
             beam.alpha=get<float>(c+20);
             lasers.push_back(beam);
@@ -334,7 +449,7 @@ struct Machine {
 };
 }
 API const char* BRLE_Error(){return error.c_str();}
-API int BRLE_Version(){return 3;}
+API int BRLE_Version(){return 5;}
 API int BRLE_Available(int game){return game>=1 && game<=int(std::size(images)) && images[game-1].text!=nullptr;}
 API Machine* BRLE_Open(int game,int stage,int slot,int rank,int character,int hp,int limit,U seed,U routine) {
     try {
@@ -350,6 +465,10 @@ API Machine* BRLE_OpenPilot(int game,int character,U seed){
         m->initPilot(character);
         return m.release();
     }catch(const std::exception& e){error=e.what();return nullptr;}
+}
+API int BRLE_Miss(Machine* m,float x,float y,int power){
+    try{return m->miss(x,y,power);}
+    catch(const std::exception& e){error=e.what();return -1;}
 }
 API int BRLE_Bomb(Machine* m,int rank,int stock){
     try{return m->bomb(rank,stock);}
@@ -368,6 +487,11 @@ API Machine* BRLE_OpenRoad(int game,int stage,int rank,int character,int start,U
         m->initRoad(start,rows,size);
         return m.release();
     }catch(const std::exception& e){error=e.what();return nullptr;}
+}
+API int BRLE_Drop(Machine* pilot,Machine* road,int index){
+    if(!pilot||!road)return 0;
+    try{pilot->spawn(*road,index);return 1;}
+    catch(const std::exception& e){error=e.what();return 0;}
 }
 API void BRLE_Defeat(Machine* m,int index){
     if(m && index>=0 && index<m->enemyCount){

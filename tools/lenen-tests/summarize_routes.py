@@ -31,7 +31,49 @@ def catalogue(game):
     return result
 
 
-def audit(root, game, use_pilots):
+def audit_media(summary, report, data, use_pilots):
+    media = data["media"]
+    if (
+        not media["fields"]
+        or not media["bosses"]
+        or not media["shots"] + media["lasers"]
+    ):
+        raise ValueError(f"No original battle imagery at {report}")
+    if data["mode"] == "sequence":
+        extra = len(data["cases"]) == 23
+        if media.get("dialogues") != (3 if extra else 13) or not media["storyDraws"]:
+            raise ValueError(f"Missing story or ending at {report}")
+        if not media["mobs"] or not media["sounds"]:
+            raise ValueError(f"No mobs or sound requests at {report}")
+        if use_pilots:
+            play = data["economy"]
+            if play["start"] != 0 or not 0 <= play["power"] <= 500:
+                raise ValueError(f"Power out of range at {report}")
+            if (
+                not media["players"]
+                or not media["items"]
+                or not 0 < play["collected"] <= play["drops"]
+            ):
+                raise ValueError(f"No original player or item pickups at {report}")
+            for k in ("kills", "drops", "collected"):
+                summary[k] = summary.get(k, 0) + play[k]
+        summary["sequences"] = summary.get("sequences", 0) + 1
+    for k in (
+        "fields",
+        "bosses",
+        "mobs",
+        "players",
+        "shots",
+        "lasers",
+        "items",
+        "sounds",
+        "dialogues",
+        "storyDraws",
+    ):
+        summary[k] = summary.get(k, 0) + media.get(k, 0)
+
+
+def audit(root, game, use_pilots, check_media=False):
     catalog = catalogue(game)
     expected = {tuple(task["expected"]) for task in continuous_tasks(game, use_pilots)}
     seen = set()
@@ -49,6 +91,8 @@ def audit(root, game, use_pilots):
         data = json.loads(report.read_text())
         if data["game"] != game or not data.get("passed") or not data["renders"]:
             raise ValueError(f"Failed or incomplete session at {report}")
+        if check_media:
+            audit_media(summary.setdefault("media", {}), report, data, use_pilots)
         cases = data["cases"]
         order = tuple(case["id"] for case in cases)
         if order not in expected:
@@ -94,10 +138,12 @@ if __name__ == "__main__":
     parser.add_argument("results", type=Path)
     parser.add_argument("--game", type=int, choices=(1, 2))
     parser.add_argument("--route-pilots", action="store_true")
+    parser.add_argument("--media", action="store_true")
     args = parser.parse_args()
     games = (args.game,) if args.game else (1, 2)
     print(
         json.dumps(
-            {n: audit(args.results, n, args.route_pilots) for n in games}, indent=2
+            {n: audit(args.results, n, args.route_pilots, args.media) for n in games},
+            indent=2,
         )
     )

@@ -1,11 +1,5 @@
 -- All coordinates in the source VM use (0,0) at the top left of the 384 x 448 field.
 local api=dofile('mod/GAME/ports/lenen/api.lua')
--- THlib/bullet/bulletStyle.lua defines radii 2 and 4 for these project assets.
-local small,mid={},{}
-for color=0,7 do
-    small[color]='ball_small'..(color*2+1)
-    mid[color]='ball_mid'..(color*2+1)
-end
 local function cleared(o)
     local s=o.session
     if s and s.vm and not o.expired then api.remove(s.vm,o.slot,o.age) end
@@ -17,7 +11,7 @@ local Shot=Class(object,{
     end,
     del=cleared,kill=cleared,
     render=function(o)
-        Render(o.sprite,o.x,o.y,o.angle,o.size)
+        o.media.draw(o)
     end
 })
 local Laser=Class(object,{
@@ -25,10 +19,10 @@ local Laser=Class(object,{
         o.layer,o.bound,o.group,o.rect=LAYER.ENEMY_BULLET,false,GROUP.INDES,true
     end,
     render=function(o)
-        local c=o.colli and Color(o.opacity or 220,191,225,255) or Color(110,129,174,225)
-        SetImageState('white','',c)
-        Render4V('white',o.x0,o.y0,.5,o.x1,o.y1,.5,o.x2,o.y2,.5,o.x3,o.y3,.5)
-        SetImageState('white','',Color(255,255,255,255))
+        SetImageState(o.sprite,'mul+add',Color(o.opacity,255,255,255))
+        Render4V(o.sprite,o.x0,o.y0,.5,o.x1,o.y1,.5,o.x2,o.y2,.5,o.x3,o.y3,.5)
+        SetImageState(o.sprite,'',Color(255,255,255,255))
+        o.media.stats.lasers=o.media.stats.lasers+1
     end
 })
 local function retire(list,tick)
@@ -48,10 +42,10 @@ local function laser(s,b,tick)
             o.group,o.layer,o.killflag=GROUP.PLAYER_BULLET,LAYER.PLAYER_BULLET,true
         end
     end
-    if s.pilot then
-        o.dmg=b.damage*115.5/9300
-        o.opacity=math.max(0,math.min(255,b.alpha))
-    end
+    o.media=s.media
+    o.sprite=s.media.image('b',b.kind,math.max(b.color,0))
+    o.opacity=math.max(0,math.min(255,b.alpha))
+    if s.pilot then o.dmg=b.damage*115.5/9300 end
     local v=b.corners
     o.x0,o.y0,o.x1,o.y1=v[0]-192,224-v[1],v[2]-192,224-v[3]
     o.x2,o.y2,o.x3,o.y3=v[4]-192,224-v[5],v[6]-192,224-v[7]
@@ -70,6 +64,7 @@ local function flashAction(f,x,y,r)
 end
 local function sync(s,frame)
     local tick=frame.tick
+    s.media.sounds(frame)
     local gun=player and player.lenenGun
     for i=0,frame.count-1 do
         local b=frame.shots[i]
@@ -84,10 +79,7 @@ local function sync(s,frame)
         o.group=b.flags%2==1 and GROUP.INDES or GROUP.ENEMY_BULLET
         o.colli=b.flags>=2 and b.radius>0
         o.a,o.b=b.radius,b.radius
-        o.angle=-math.deg(b.angle)
-        if b.radius<=2 then o.sprite,o.size=small[b.color%8],b.radius/2
-        else o.sprite,o.size=mid[b.color%8],b.radius/4 end
-        o.hide=b.scale==0 or b.alpha<=0 or b.color<0
+        s.media.shot(o,b)
         if gun then
             local cancel=gun.normal or flashAction(gun.flash,o.x,o.y,b.radius)
             if cancel then
@@ -125,11 +117,14 @@ local SecondBody=Class(object,{
 })
 local function stop(s)
     if not s or not s.vm then return end
+    if s.field and IsValid(s.field) then object.RawDel(s.field) end
     api.close(s.vm)
     s.vm=nil
     retire(s.bullets,-1)
     retire(s.lasers,-1)
     if s.mobs then retire(s.mobs,-1) end
+    if s.pickups then retire(s.pickups,-1) end
+    if s.media.active==s then s.media.active=nil end
     if s.target and IsValid(s.target) then object.RawDel(s.target) end
     s.target=nil
     if s.banner and IsValid(s.banner) then object.RawDel(s.banner) end
@@ -140,10 +135,20 @@ local Mob=Class(enemy,{
         enemy.init(o,v.kind+1,v.hp*115.5/9300,false,false,false)
         o.session,o.slot=s,v.slot
         o.a,o.b=v.radius,v.radius
+        o._original_death_effect=function() s.media.sound(32,255) end
+    end,
+    render=function(o)
+        Render(o.sprite,o.x,o.y,o.rotation,o.size,o.size)
+        local stats=o.session.media.stats
+        stats.mobs=stats.mobs+1
     end,
     kill=function(o)
         local s=o.session
-        if s and s.vm then api.defeat(s.vm,o.slot) end
+        if s and s.vm and not o.expired then
+            local gun=player and IsValid(player) and player.lenenGun
+            if gun and gun.vm and o.hp<=0 then api.drop(gun.vm,s.vm,o.slot) end
+            api.defeat(s.vm,o.slot)
+        end
         enemy.kill(o)
     end,
     del=function(o)
@@ -186,7 +191,7 @@ local Banner=Class(object,{
         end
     end
 })
-local function roadCard(number,row)
+local function roadCard(number,row,media)
     local duration=row.ticks/60
     local card=boss.card.New('',0,0,duration,1)
     card.t3=row.ticks
@@ -200,7 +205,8 @@ local function roadCard(number,row)
         self._sequence_road_carrier=true
         if self.ui then self.ui.hide=true end
         if self._bosssys and IsValid(self._bosssys.aura) then self._bosssys.aura.hide=true end
-        self.lenen={bullets={},lasers={},mobs={},tick=0,row=row,vm=api.road(number,row,ran:Int(1,2147483646))}
+        self.lenen={media=media,field=media.field(row),bullets={},lasers={},mobs={},tick=0,row=row,vm=api.road(number,row,ran:Int(1,2147483646))}
+        media.active=self.lenen
         if row.start==0 then self.lenen.banner=New(Banner,self.lenen,number) end
     end
     function card:frame()
@@ -216,6 +222,7 @@ local function roadCard(number,row)
                 o=New(Mob,s,v)
                 s.mobs[v.slot]=o
             end
+            media.mob(o,v)
             o.x,o.y=v.x-192,224-v.y
             o.stamp=a.tick
         end
@@ -236,7 +243,18 @@ return function(number)
     assert(game,'连缘运行库与目录未安装')
     local W={lenen=true,code=game.code,level=game.level,rows={},cards={},game=number}
     _G[game.code],_editor_class[game.code],GameContent.ports[game.level]=W,W,W
-    dofile('mod/GAME/ports/lenen/pilot.lua')(game,api,laser,retire,art)
+    local media=dofile('mod/GAME/ports/lenen/media.lua')(game)
+    W.media=media
+    -- Sequence exit, chapter restart and normal completion can call stop twice.
+    function W.stop()
+        stop(media.active)
+        if player and IsValid(player) and player.native_level==game.level then
+            stop(player.lenenGun)
+            if player.lenenStory then player.lenenStory,player.dialog=nil,false end
+        end
+    end
+    W.story=dofile('mod/GAME/ports/lenen/story.lua')(game,media)
+    dofile('mod/GAME/ports/lenen/pilot.lua')(game,api,laser,retire,art,media)
     local rows=dofile(game.path)
     local bands={}
     local function register(row)
@@ -249,7 +267,7 @@ return function(number)
         row.chapter=chapter
         if row.road then
             row.role='road'
-            local card=roadCard(number,row)
+            local card=roadCard(number,row,media)
             local label=('%s · %s · %s面 %s'):format(game.ranks[row.rank+1],game.routes[row.character+1],chapter,row.title)
             boss.card.add({{card,band}},game.level,label,row.id)
             W.cards[row.id]=card
@@ -271,7 +289,11 @@ return function(number)
         card.phase_source={chapter=chapter,kind=row.role,source=('Le%02d.exe/%x'):format(number,row.routine)}
         function card:init()
             local s={bullets={},lasers={},tick=0,row=row,vm=api.open(number,row,ran:Int(1,2147483646))}
+            s.media,s.field=media,media.field(row)
+            s.actor=media.boss(row,false)
+            if number==2 and row.stage==5 then s.extra=media.boss(row,true) end
             self.lenen=s
+            media.active=s
             if row.nameplate then s.banner=New(Banner,s,number) end
             self.x,self.y=0,124
             self.a,self.b=25,25
@@ -297,9 +319,10 @@ return function(number)
         function card:render()
             local s=self.lenen
             if not s then return end
-            local sprite='enemy9_'..(1+math.floor(s.tick/8)%4)
-            Render(sprite,self.x,self.y)
-            if s.second then Render(sprite,s.x2,s.y2) end
+            local frame=math.floor(s.tick/10)%4
+            Render(media.image('boss',s.actor,frame),self.x,self.y)
+            if s.second then Render(media.image('boss',s.extra or s.actor,frame),s.x2,s.y2) end
+            media.stats.bosses=media.stats.bosses+1
         end
         function card:del()
             stop(self.lenen)

@@ -17,7 +17,29 @@ Le01《连缘无现里》和 Le02《连缘蛇丛剑》按作品单独安装。�
 
 ### 机体和范围
 
-可选择项目机体，或选择各作的原作射击。自机弹、子机及光束逻辑使用对应版本的数值函数。普通 Bomb 采用原版触发和逐帧更新，擦弹为 Flash 充能。游戏仍使用项目的玩家控制器、界面、碰撞系统和音效。原版图像与声音归档内的背景、角色、弹图、特效、音效及配乐未接入。道中、首领和自机外观使用项目素材。过场对话、结局、原作掉落、火力成长、计分、双目标受击和部分消弹行为仍未与整局原作完全对齐。练习和顺序中原作射击以火力 500 开始。不能将全关卡运行测试当作原版整局一致性验证。
+可选择项目机体，或选择各作的原作射击。自机弹、子机及光束逻辑使用对应版本的数值函数。普通 Bomb 采用原版触发和逐帧更新，擦弹为 Flash 充能。移动和命中对接项目控制器。
+
+### 原版图像和音效
+
+`media.py` 使用两份指定版本的原程序、Wine、apitrace 15.0.1 win32 和 ImageMagick 7。所有步骤都在新建的临时目录中执行。原程序自己打开游戏数据，导入器不读取归档内部结构。它从 Direct3D 9 跟踪里选择完整的第零级纹理上传，核对宽高、行跨度和像素摘要，去除行末填充并写为 RGBA PNG。首次菜单加载时把 DxLib 自带的异步加载开关设为关闭，固定弹图和音效的登记顺序。切关卡前结束这次菜单观察，实际场景另用默认加载方式运行。测试进程退出时跟踪尾部可能不完整，导入只接受清单匹配的已完成上传，缺一项就拒绝安装。
+
+临时前缀使用项目的离线 DirectSound 设备。Le01 的 `40e210` 和 Le02 的 `40e330` 两个初始化函数各发出 53 次音效请求，其中 `e_shot_00.wav` 出现两次。每次有三份用于重叠播放的缓冲，三份 PCM 及格式都必须与登记值一致。原始 24 位音效去除低八位，其余保持 16 位。没有录制系统声音，不导出配乐。两作分别使用 87、89 张贴图及各 53 个音效槽，包括全部 44 种弹图、十种杂兵、八种道具、机体、关底和分身以及各面背景图。角色图、音频、渲染跟踪和原程序不纳入源码。
+
+子弹图像索引来自弹体的种类和颜色。旋转取外层弹位的附加角，并按原绘制标志叠加运动角和直角。弹体 `+0x10` 表示混合设置，`+0x14` 是透明度，`+0x30` 才是双精度缩放值。按旧字段判断隐藏会错误隐藏可见弹。数值库接口版本升至 5，必须重新构建。音效标记来自数值库实际写入的 16 字节记录，每个逻辑帧读取并清除请求位。
+
+### 道具、火力与剧情
+
+选择原作机体时，通常路线和 Extra 都以火力 0 开局。符卡和选章练习按项目惯例从 500 开始。原程序用状态字节 `+0x14` 区分 Extra，开局火力 250、残机 9 的开关位于 `+0x19`，两者相互独立。Le01 的 `42b13c`、`48ea0c`、`48eaa4` 和 Le02 的 `423f3c`、`423f58` 可核对初始化。标准开局按难度索引 0、1、4 给 3 残机，其他难度给 2 残机。
+
+被击后扣 100 火力，最低为 0，Bomb 库存恢复至该机体的初始值。原作 `4c5812..4c58c3` 和 `4b98b3..4b9964` 在机体上方 20 像素处分发十个 0 号道具，交给与杂兵掉落相同的原作函数。复活时序、练习失败与重试仍由项目管理。
+
+击破道中敌人后按该敌机 `+0x80` 起的六个掉落编号出物。自机运行库执行原作生成、移动、回收与拾取函数。自动回收线为原作纵坐标 100，近身吸取半径由机体决定。项目分数叠加原作道中击破和拾取所得增量。玩家选用项目机体或进入战记时，沿用项目对应模式的成长规则。
+
+顺序模式加载原 ZIP 中的 51 和 72 份 `talk_dat` 文件。根据所选角色、关卡和战斗进度显示原文。按射击翻页，按住低速和射击跳过本段。第六面结束可用左右键切换原作结局文本。练习和战记不插入对话。
+
+### 已知差异
+
+当前只实现静态组合背景，未复现原作的滚动、视差、全部混合和特效。角色动作与对话使用项目的显示框架和原作战斗图，未复现全部立绘表情和分支解锁条件。结局由玩家手选。没有使用原版配乐。音量、混响、连发抑制和部分宿主动作音效仍与原版有差别。原作自机已接入道中杂兵掉落、被击掉落、火力和部分计分。首领奖励、消弹道具、结算、残机奖励、两作特殊量表与整局计分仍未完整对齐。保护自机的自动验收只能证明相关流程和数值有运行。
 
 ### 双目标受击
 
@@ -33,7 +55,7 @@ Le01《连缘无现里》和 Le02《连缘蛇丛剑》按作品单独安装。�
 
 本机生成的 `Resources/LenEn` 和 `.cache/lenen` 已排除在 Git 之外。运行库含原版程序段，含该运行库的安装包仅供本地验证。变更导入的作品或 `native/lenen/bridge.cpp` 后应重新编译各端运行库并重新打包。
 
-从项目根目录使用 Python 3.10+。Mac 使用 Xcode 命令行工具和 LuaJIT。首次采集道中需要本机 Wine、WineDbg、sandbox-exec 和 MinGW-w64。采集器只使用新建的临时 Wine 前缀及测试目录。重新导入相同版本时可以复用 .cache/lenen 中的观测结果。
+从项目根目录使用 Python 3.10+。Mac 使用 Xcode 命令行工具和 LuaJIT。首次采集需要本机 Wine、WineDbg、sandbox-exec、MinGW-w64、ImageMagick 7 和 [apitrace 15.0.1 的 win32 发行版](https://github.com/apitrace/apitrace/releases/tag/15.0.1)。将解包后的工具目录传给下方的 `--apitrace`，脚本核对其中两个工具文件的 SHA-256。采集器只使用新建的临时 Wine 前缀及测试目录。重新导入相同版本时可以复用 .cache/lenen 中的观测结果。
 
 ```sh
 python3 -m venv .cache/lenen/env
@@ -41,6 +63,7 @@ py=.cache/lenen/env/bin/python
 "$py" -m pip install unicorn==2.1.4
 "$py" -B tools/lenen-tests/observe.py "$HOME/Downloads/Le01_1_20a.zip" "$HOME/Downloads/Le02_1_20a.zip"
 "$py" -B tools/lenen-tests/import_game.py "$HOME/Downloads/Le01_1_20a.zip" "$HOME/Downloads/Le02_1_20a.zip"
+"$py" -B tools/lenen-tests/media.py --apitrace .cache/lenen/apitrace-15.0.1-win32 "$HOME/Downloads/Le01_1_20a.zip" "$HOME/Downloads/Le02_1_20a.zip"
 "$py" -B tools/lenen-tests/check_balance.py "$HOME/Downloads/Le01_1_20a.zip" "$HOME/Downloads/Le02_1_20a.zip"
 "$py" -B tools/lenen-tests/build_native.py
 python3 -B macos/build.py --update-assets
@@ -85,20 +108,24 @@ for game in 1 2; do
     done
 done
 luajit tools/lenen-tests/check_pilots.lua
+luajit tools/lenen-tests/check_items.lua
 unset BOSSRUSH_LENEN_LIBRARY
 python3 -B tools/lenen-tests/headless.py --full --capture --jobs 3 --timeout 720
 python3 -B tools/lenen-tests/headless.py --full --fire --jobs 3 --timeout 720
 python3 -B tools/lenen-tests/headless.py --routes --fire --jobs 3 --timeout 1200
 run_dir="$(mktemp -d)/pilots"
-python3 -B tools/lenen-tests/headless.py --routes --route-pilots --fire --jobs 3 --timeout 1200 --out "$run_dir"
-python3 -B tools/lenen-tests/summarize_routes.py --route-pilots "$run_dir"
+python3 -B tools/lenen-tests/headless.py --routes --route-pilots --fire --track --jobs 3 --timeout 1200 --out "$run_dir"
+python3 -B tools/lenen-tests/summarize_routes.py --route-pilots --media "$run_dir"
+python3 -B tools/lenen-tests/headless.py --mode sequence --pilot 0 --fire --test-miss
 python3 -B tools/lenen-tests/headless.py --game 2 --mode practice --cases 556420 --pilot 3 --track --fire
 python3 -B tools/lenen-tests/headless.py --game 2 --mode practice --cases 557055 557355 --pilot 3 --fire
 ```
 
 `check_bridge.lua` 默认每个函数取一组通常难度 1 或 Extra 参数 4，满血运行至计时结束。传 `full all` 对每条机体和难度配置跑满时限，传 `360 all` 只检查前 360 帧。`headless.py` 走 macOS 客户端真实入口，每个进程使用独立存档。计时测试默认不射击并保护自机。可用 `--fire` 单独检查射击路径。`check_native.cpp` 是 Windows 和 Android 的运行库调用检查。
 
-加上 `--routes` 时，测试工具读取导入目录生成各机体、难度的完整顺序模式路线，并将第六面附加符列为单独练习。加上 `--route-pilots` 会按表中角色选择同名原作机体。脚本逐一比对实际结束的 ID 和顺序，检查每段是否至少运行了一帧。`summarize_routes.py` 另核对时长、耐久、机体和出场数，并单列打到时限的非耐久攻击。默认固定站位，使用 `--track` 时只按左右键跟随首领，不更改坐标、伤害或敌人参数。每个测试使用单独的数据目录。测试会加速逻辑帧，保护自机，按间隔绘制，不检验无伤通关能力或真机性能。
+加上 `--routes` 时，测试工具读取导入目录生成各机体、难度的完整顺序模式路线，并将第六面附加符列为单独练习。加上 `--route-pilots` 会按表中角色选择同名原作机体。脚本逐一比对实际结束的 ID 和顺序，检查每段是否至少运行了一帧。`summarize_routes.py` 另核对时长、耐久、机体和出场数，并单列打到时限的非耐久攻击。`--media` 检查素材绘制、音效请求、原作机体初始火力和拾取，以及每条通常路线的 13 段、Extra 的 3 段剧情。顺序模式会等到整条路线结算成功。默认固定站位，`--track` 使用方向键跟随首领。雀巳射击函数在火力低于 100 时只有环绕弹，参见 Le02 的 `47fa40`。此时测试还会向道中敌人和首领靠近，火力足够后退至场地下方。测试不修改坐标、伤害或敌人参数。
+
+`--test-miss` 在顺序或选章练习中主动调用一次被击处理，检查残机和火力扣减、掉落以及后续流程。符卡练习会在被击时立即进入重试选单，不能用于复活测试。每个测试使用单独的数据目录。测试会加速逻辑帧，保护自机，按间隔绘制，不检验无伤通关能力或真机性能。
 
 ### Android 模拟器
 
@@ -114,7 +141,7 @@ python3 -B tools/lenen-tests/android.py --serial "$serial" --game 2 --mode war -
 
 Le01 额外关第 19 号槽在 tick 2600 会发生除零。原版对照工具保留异常，游戏桥仅在这个确定位置回收非有限坐标的子弹并计数。其他阶段的非有限坐标仍视为错误。详见 [Le01 原版轨迹对照与地址记录](LE01.md)。
 
-## 本机整合验收
+## 早期数值版验收
 
 | 作品 | 连续路线 | 附加练习 | 道中 | 非符 | 符卡含耐久 | 按路线累计敌机出场 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -142,7 +169,7 @@ macOS 另以 `--routes --route-pilots --fire` 跑完 49 条路线和 16 个独�
 | Le02 四面中首领 | 4 | 雀巳按左右键跟随目标后均在 3,600 帧前结束。Android 复测了其中一组。 |
 | Le02 五面分身 | 2 | 修正第二目标受击后，雀巳固定站位、不用 Bomb 即可在 1,764、2,148 帧击破。 |
 
-分身攻击的 16 种组合均在修正后重新进入练习并记录到分身命中扣血。另复测第五面顺序章节两组，首领和道中战记各一组。最终 Android 诊断包复测了 `557355`，使用方向键跟随，记录到 1,586 次第二目标命中扣血，2,312 帧结束。两个平台还检查了原版技能名牌以及 Le01 六面和 Extra 入口。完整数据和截图保存在本机 `macos/dist/reports/lenen/`，本轮报告为 `stage-validation.json`。单独复测不代表同一局全程击破。
+分身攻击的 16 种组合均在修正后重新进入练习并记录到分身命中扣血。另复测第五面顺序章节两组，首领和道中战记各一组。最终 Android 诊断包复测了 `557355`，使用方向键跟随，记录到 1,586 次第二目标命中扣血，2,312 帧结束。两个平台还检查了原版技能名牌以及 Le01 六面和 Extra 入口。完整数据和截图保存在本机 `macos/dist/reports/lenen/`，早期报告为 `stage-validation.json`。单独复测不代表同一局全程击破。
 
 ```sh
 python3 -B tools/lenen-tests/headless.py --game 1 --mode practice --cases 545930 546230 --pilot 2 --fire --track --bomb-every 600

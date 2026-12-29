@@ -3,15 +3,20 @@ local ffi=require('ffi')
 local api={}
 if not pcall(ffi.typeof,'BRLE_Frame') then
     ffi.cdef[[
-        typedef struct {double angle;float x,y,speed,radius,scale,alpha;
+        typedef struct {double angle,rotation;float x,y,speed,radius,scale,alpha,blend;
                         int age,kind,color,phase,slot,flags,damage;} BRLE_Shot;
-        typedef struct {float corners[8];int slot,color,active,damage;float alpha;} BRLE_Beam;
+        typedef struct {float corners[8];int slot,color,active,damage,kind;float alpha;} BRLE_Beam;
         typedef struct { float x,y,speed,radius; int kind,solid,time,delay,hp,move,fire,a,b;
             float moveArg;int extra[7]; } BRLE_Spawn;
-        typedef struct { float x,y,radius; int slot,kind,hp,age,solid; } BRLE_Enemy;
+        typedef struct { float x,y,radius,angle; int slot,kind,hp,age,solid,row; } BRLE_Enemy;
+        typedef struct {float x,y,angle;int slot,kind,age;} BRLE_Pickup;
         typedef struct {float x,y,x2,y2;int second,count,beams,tick,invalid;
                         const BRLE_Shot* shots;const BRLE_Beam* lasers;
-                        const BRLE_Enemy* enemies; int live,activated,bombDamage;} BRLE_Frame;
+                        const BRLE_Enemy* enemies; int live,activated,bombDamage,sound[54];
+                        int kills,drops,collected,bombPickups,power,score,points,pickupCount;
+                        const BRLE_Pickup* pickups;} BRLE_Frame;
+        int BRLE_Drop(void*,void*,int);
+        int BRLE_Miss(void*,float,float,int);
         int BRLE_Version(void);
         int BRLE_Available(int);
         const char* BRLE_Error(void);
@@ -39,7 +44,7 @@ local function lib()
     return library
 end
 function api.available(game)
-    local ok,result=pcall(function()return lib().BRLE_Version()==3 and lib().BRLE_Available(game) end)
+    local ok,result=pcall(function()return lib().BRLE_Version()==5 and lib().BRLE_Available(game) end)
     return ok and result==1
 end
 function api.open(game,row,seed)
@@ -78,6 +83,14 @@ function api.road(game,row,seed)
     local p=dll.BRLE_OpenRoad(game,row.stage,row.rank,row.character,row.start,seed,data,#actors)
     if p==nil then error(ffi.string(dll.BRLE_Error())) end
     return ffi.gc(p,dll.BRLE_Close)
+end
+function api.miss(pilot,x,y,power)
+    local left=library.BRLE_Miss(pilot,x,y,power)
+    if left<0 then error(ffi.string(library.BRLE_Error())) end
+    return left
+end
+function api.drop(pilot,road,slot)
+    if library.BRLE_Drop(pilot,road,slot)~=1 then error(ffi.string(library.BRLE_Error())) end
 end
 function api.defeat(p,slot)
     library.BRLE_Defeat(p,slot)

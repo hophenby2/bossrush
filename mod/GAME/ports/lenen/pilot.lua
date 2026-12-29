@@ -1,6 +1,6 @@
 -- Original player emitters and movement constants. The shared player controller
 -- owns input, spell use, lives and respawn. The VM retains the original shot slots.
-return function(game,api,laser,retire,art)
+return function(game,api,laser,retire,art,media)
     local PilotShot=Class(object)
     function PilotShot:init(owner,slot)
         self.layer,self.group=LAYER.PLAYER_BULLET,GROUP.PLAYER_BULLET
@@ -12,8 +12,17 @@ return function(game,api,laser,retire,art)
     end
     PilotShot.del=PilotShot.kill
     function PilotShot:render()
-        Render('reimu_bullet_blue',self.x,self.y,self.rot)
+        media.draw(self)
     end
+    local Pickup=Class(object,{
+        init=function(o)
+            o.group,o.bound,o.colli,o.layer=GROUP.GHOST,false,false,LAYER.ITEM
+        end,
+        render=function(o)
+            Render(o.image,o.x,o.y,o.rotation)
+            media.stats.items=media.stats.items+1
+        end
+    })
     local machines={}
     -- 4c54f3, 4c5511, 4c5530 / 4b955e, 4b957c, 4b959a. Focus halves the velocity.
     local speed=game.game==1 and {3.5,5,4} or {3.5,5,4,4}
@@ -24,21 +33,35 @@ return function(game,api,laser,retire,art)
             graze=graze[i],art='reimu'}
     end
     local A={spawn=NativePlayers.spawnStandard,respawnY=-208,lateFrame=true,ownBomb=true}
-    function A.images()
+    function A.images(p,m)
         local a={}
-        for i=1,24 do a[i]='reimu_player'..i end
+        for i=1,24 do a[i]=media.image('pilot',m.character,i-1) end
         return a
     end
+    local stocks=game.game==1 and {4,2,5} or {4,2,3,5}
     function A.reset(s,v)
         local m=NativePlayers.machine(game.level,v.native_player_id)
-        local stocks=game.game==1 and {4,2,5} or {4,2,3,5}
-        s.life,s.bombs,s.power=2,stocks[m.character+1],500
+        local run=v.sequence_key and not v.sc_group and not v.sequence_practice_chapter
+        local normal=run and OriginalSequence.catalog.get(v.sequence_key)
+        -- 4c50b2 / 4b8fbc: +0x19 is independent of the Extra flag at +0x14.
+        -- The standard game starts at zero. Chapter and spell practice use full power.
+        local power=normal and 0 or 500
+        local rank=normal and normal.rank
+        local lives=(rank==0 or rank==1 or rank==4) and 3 or 2
+        s.life,s.bombs,s.power=lives,stocks[m.character+1],power
+        s.startPower=power
         s.lenen,s.flash=true,0
         v.lifeleft,v.bomb,v.bomb_used,v.graze=s.life,s.bombs,0,0
     end
+    function A.miss(p,s)
+        local gun=p.lenenGun
+        s.power=api.miss(gun.vm,p.x+192,224-p.y,s.power)
+        s.bombs=stocks[p.machine.character+1]
+        -- The shared death controller deducts the life and starts respawn.
+    end
     function A.init(p)
         p.A,p.B,p.grazeRadius=p.machine.radius,p.machine.radius,p.machine.graze
-        p.lenenGun={pilot=true,vm=api.pilot(game.game,p.machine.character,ran:Int(1,2147483646)),bullets={},lasers={}}
+        p.lenenGun={pilot=true,media=media,pickups={},score=0,addedBombs=0,vm=api.pilot(game.game,p.machine.character,ran:Int(1,2147483646)),bullets={},lasers={}}
         if p.machine.character<#machines-1 then
             p.lenenGun.bombPlate=art(game.game,'bom-'..p.machine.character)
             p.lenenGun.flashPlate=art(game.game,'flash-'..p.machine.character)
@@ -61,7 +84,7 @@ return function(game,api,laser,retire,art)
     end
     function A.bomb(p,s)
         local gun=p.lenenGun
-        if gun.flash or gun.normal then return false end
+        if not gun.vm or gun.flash or gun.normal then return false end
         if p.slow==1 or p.hit then
             if s.bombs<1 then return false end
             local duration=api.bomb(gun.vm,rank(),s.bombs)
@@ -78,10 +101,10 @@ return function(game,api,laser,retire,art)
             s.flash=kind==3 and 3600 or 0
             p.bombTime=1
         end
-        PlaySound('nep00',.5)
         return true
     end
     function A.render(p)
+        media.stats.players=media.stats.players+1
         local f=p.lenenGun.flash
         if not f then return end
         SetImageState('white','',Color(88,123,214,255))
@@ -95,7 +118,26 @@ return function(game,api,laser,retire,art)
     end
     function A.frame(p,state)
         local s=p.lenenGun
+        if not s.vm then return end
         local a=api.shoot(s.vm,p.x+192,224-p.y,state.power,p.lenenShoot,p.slow==1)
+        media.sounds(a)
+        state.power=a.power
+        state.bombs=state.bombs+a.bombPickups-s.addedBombs
+        lstg.var.score=(lstg.var.score or 0)+a.score-s.score
+        s.score,s.addedBombs=a.score,a.bombPickups
+        s.collected,s.drops,s.kills=a.collected,a.drops,a.kills
+        for i=0,a.pickupCount-1 do
+            local b=a.pickups[i]
+            local o=s.pickups[b.slot]
+            if not (o and IsValid(o)) then
+                o=New(Pickup)
+                s.pickups[b.slot]=o
+            end
+            o.x,o.y=b.x-192,224-b.y
+            o.stamp,o.rotation=a.tick,-math.deg(b.angle)
+            o.image=media.image('item',b.kind)
+        end
+        retire(s.pickups,a.tick)
         p.lenenShoot=false
         s.tick,s.count,s.beams=a.tick,a.count,a.beams
         for i=0,a.count-1 do
@@ -104,14 +146,13 @@ return function(game,api,laser,retire,art)
             if not (o and IsValid(o)) then o=New(PilotShot,s,b.slot);s.bullets[b.slot]=o end
             o.stamp,o.age=a.tick,b.age
             o.x,o.y=b.x-192,224-b.y
-            o.rot=-math.deg(b.angle)-90
+            media.shot(o,b)
             o.a,o.b=b.radius,b.radius
             -- On hit the original pool tests core+0x4c before releasing a slot.
             -- Preserve piercing shots, including Suzumi's, until the VM retires them.
             o.killflag=b.flags%2==1
             o.colli=b.damage>0 and b.radius>0
             o.dmg=b.damage*115.5/9300
-            o.hide=b.alpha<=0 or b.scale==0
         end
         for i=0,a.beams-1 do laser(s,a.lasers[i],a.tick) end
         retire(s.bullets,a.tick)

@@ -33,9 +33,14 @@ def main():
     parser.add_argument("--track", action="store_true")
     parser.add_argument("--pilot", type=int)
     parser.add_argument("--test-bomb", action="store_true")
+    parser.add_argument("--test-miss", action="store_true")
     parser.add_argument("--road-war", action="store_true")
     parser.add_argument("--timeout", type=int, default=900)
     args = parser.parse_args()
+    if args.test_miss and (
+        args.pilot is None or args.mode != "sequence" or args.test_bomb
+    ):
+        parser.error("--test-miss needs a sequence pilot and no --test-bomb")
     if (
         args.id is not None
         and args.mode != "practice"
@@ -64,6 +69,7 @@ def main():
             parser.error("Choose a valid practice or sequence pilot")
         request["pilot"] = args.pilot
         request["testBomb"] = args.test_bomb
+        request["testMiss"] = args.test_miss
     if args.road_war:
         if args.mode != "war":
             parser.error("Use --road-war with --mode war")

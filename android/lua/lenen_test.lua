@@ -24,7 +24,8 @@ function T.install(android)
     function GetInput()
         input()
         if not started then return end
-        KeyState.shoot=q.fire==true;KeyState.spell=false;KeyState.slow=true
+        local story=player and IsValid(player) and player.lenenStory
+        KeyState.shoot=q.fire==true or story==true;KeyState.spell=false;KeyState.slow=true
         if q.testBomb and q.pilot and current and IsValid(current) and current.lenen then
             local tick=current.lenen.tick
             if tick==750 and not report.grazeTest then
@@ -36,9 +37,30 @@ function T.install(android)
         end
         KeyState.left,KeyState.right,KeyState.up,KeyState.down=false,false,false,false
         if q.track and current and IsValid(current) and current.lenen
-            and not current.lenen.row.road and player and IsValid(player) then
-            local dx=current.x-player.x
-            KeyState.left,KeyState.right=dx < -2,dx > 2
+            and not story and player and IsValid(player) then
+            local s=current.lenen
+            local target=not s.row.road and current
+            -- Suzumi's shots orbit the player below power 100 (47fa40).
+            -- Approach with direction keys only. Do not inject power or pickups.
+            if q.pilot==q.game+1 and player.lenenGun then
+                local near=NativePlayers.state().power<100
+                if near and s.mobs then
+                    local best=math.huge
+                    for _,o in pairs(s.mobs) do
+                        if IsValid(o) and o.hp>0 and math.abs(o.x)<195 and math.abs(o.y)<224 then
+                            local d=(o.x-player.x)^2+(o.y-player.y)^2
+                            if d<best then best,target=d,o end
+                        end
+                    end
+                end
+                local dy=(near and (target and target.y-24 or 108) or -176)-player.y
+                KeyState.up,KeyState.down=dy>2,dy < -2
+                if near then report.approach=(report.approach or 0)+1 end
+            end
+            if target then
+                local dx=target.x-player.x
+                KeyState.left,KeyState.right=dx < -2,dx > 2
+            end
             report.maxOffset=math.max(report.maxOffset or 0,math.abs(player.x))
         end
     end
@@ -51,6 +73,7 @@ function T.install(android)
         end
         local level=51+q.game
         local w=assert(GameContent.ports[level],'missing port '..level)
+        report.media=assert(w.media.stats)
         local lookup={}
         for _,v in ipairs(OriginalStageFlow.units(level))do
             local card=v.unit.sc_group[1].card
@@ -132,6 +155,19 @@ function T.install(android)
             if player and IsValid(player) and player.lenenGun then
                 local gun=player.lenenGun
                 report.pilot=player.machine.id
+                local stats=NativePlayers.state()
+                if q.testMiss and not report.miss and s.tick==210 then
+                    local before={life=stats.life,power=stats.power,bombs=stats.bombs,drops=gun.drops or 0}
+                    NativePlayers.miss(player,true)
+                    assert(stats.life==before.life-1 and stats.power==math.max(0,before.power-100))
+                    report.miss={before=before,life=stats.life,power=stats.power,bombs=stats.bombs,frame=report.frames}
+                elseif report.miss and not report.miss.resumed and not PlayerRespawn.locked(player)
+                    and player.death==0 and (not q.fire or (gun.count or 0)+(gun.beams or 0)>0) then
+                    report.miss.resumed=report.frames-report.miss.frame
+                end
+                report.economy={power=stats.power,start=stats.startPower,drops=gun.drops or 0,
+                    life=stats.life,bombs=stats.bombs,
+                    collected=gun.collected or 0,kills=gun.kills or 0,score=gun.score or 0}
                 if gun.normal then report.bomb=true end
                 if gun.flash then report.flash=true end
                 report.friendly=math.max(report.friendly or 0,(gun.count or 0)+(gun.beams or 0))
@@ -142,12 +178,22 @@ function T.install(android)
             if report.frames%300==0 then save() end
         end
         local n=#report.cases
-        if q.complete and n>0 and report.cases[n].ended and n>=(q.phases or 1)
+        local full=q.mode=='sequence' and not q.chapter
+        local run=lstg.var.sequence_run
+        local done=not full or (run and run.finished and run.won)
+        if q.complete and done and n>0 and report.cases[n].ended and n>=(q.phases or 1)
             or not q.complete and n>0 and report.cases[n].tick>=(q.ticks or 360) then
             assert(report.renders>0 and report.peak+report.lasers>0,'no rendered barrage')
+            assert(report.media.fields>0,'no original field rendered')
+            assert(report.media.mobs+report.media.bosses>0,'missing original enemies')
+            if q.pilot then assert(report.media.players>0,'missing original player') end
             if q.pilot then
                 assert(report.pilot==('le%02d_p%d'):format(q.game,q.pilot),'pilot selection mismatch')
                 if q.fire then assert((report.friendly or 0)>0,'missing player projectiles') end
+            end
+            if q.testMiss then
+                assert(report.miss and report.economy.drops>=report.miss.before.drops+10,'no miss drops')
+                assert(report.miss.resumed,'pilot failed to resume after a miss')
             end
             if q.testBomb then
                 assert(report.bomb,'bomb not activated')
@@ -165,6 +211,7 @@ function T.install(android)
             local ok,err=xpcall(step,debug.traceback)
             if not ok then finish(false,err)end
             if finished then return not android end
+            if player and IsValid(player) and player.lenenStory and not report.storyFrame then break end
         end
         return false
     end
@@ -172,9 +219,16 @@ function T.install(android)
         if finished then return end
         local ok,err=xpcall(function()
             render()
+            if player and IsValid(player) and player.lenenStory and not report.storyFrame then
+                report.storyFrame=report.frames
+                if q.capture then
+                    plus.CreateDirectory('snapshot')
+                    Snapshot('snapshot/story.png')
+                end
+            end
             if current and IsValid(current) and current.lenen then
                 report.renders=report.renders+1
-                if q.capture and not report.snapshot and current.lenen.tick>=240 then
+                if q.capture and not report.snapshot and current.lenen.tick>=480 then
                     plus.CreateDirectory('snapshot')
                     report.snapshot='snapshot/lenen-'..q.game..'.png'
                     Snapshot(report.snapshot)

@@ -77,6 +77,12 @@ function D.defer(p)
 end
 function D.miss(p)
     PlayerRespawn.commit(p)
+    if p.native_level==52 or p.native_level==53 then
+        -- Le01/02 use the shared respawn at death == 50. No source-specific
+        -- death animation advances this clock, so starting it would lock input.
+        p.native_death_clock,p.native_death_committed,p.native_miss_pending=nil,nil,nil
+        return
+    end
     p.native_death_committed=true;p.native_miss_pending=nil
     if p.native_level==35 or p.native_level==37 then
         p.protect=p.native_level==35 and 281-(p.native_death_clock or 30) or 301-(p.native_death_clock or 60)

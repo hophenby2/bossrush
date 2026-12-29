@@ -1,0 +1,720 @@
+{
+  "1": {
+    "graphics": {
+      "b0": "2b1162d6777503c18954a1898b913a9814dd76f0e741c44897d241715905d4fb",
+      "b1": "586b096d7806eea3e32f0b8ffdb302289cba13c0bbf1e0cb48eb13b3952c2b81",
+      "b2": "d5669950152677f19248e35cf06e2021e879596b2acb0d77ecb527a4adfadf0b",
+      "b3": "e03aac1a7c886b83d9180ce7856dffc1222102bc92165db3c8fbd237c0791df1",
+      "b4": "9861ad6ba2ac655d510c5dc1666700325f813c48b227a3445029e3c362778a1f",
+      "b5": "f57c6b38fe79e4682e292168dc8a1fe6fd915858f626c8d8e3c2e0c15a4f9dd8",
+      "b6": "6d9920baeef1dfe5186a3abe0b88f5d1dff66b3ef4fe33b7eb589688c78641b0",
+      "b7": "d04b80be4668b9e34fe9a8903b8702669eac43dfbbfb3608aa30f1dd6ac25a68",
+      "b8": "778750bacf920714417cdcb4309c4ae169a049aeab44b11d7afbb795cecb146c",
+      "b9": "64727b35f62c5845de2568ce2925acdc906b8449324777d397f28973445e6316",
+      "b10": "958f859ceba91a0e80f6f7562ebd84a75796e320b1d3b846c7c7546c0ed2d12b",
+      "b11": "7ea99607e9954d1c8013ef9af5512058d64be89c84bf9626869c3578da46bc4b",
+      "b12": "dcc26fd4eb0426b5a6ece0035cd7835f2ce75adbf20f0858b0890303f95a5635",
+      "b13": "c9f7a9c72984a1de7d640eb9be85ffad47f910587d70428e1c310d8a6647cc1b",
+      "b14": "814089b0fa3fdc8cac2456d5dc16e92d19019474204bab278cabd2b9eaf5de93",
+      "b15": "8cf668e3bd537700e4ae8bd2b4b734a4ea3aa16df9db4a35a263447f653cded0",
+      "b16": "652dc08ba5323cd66d79bf3153c3e14b95253c8340d8bf2cfb052d56cdc26355",
+      "b17": "b6929dcf7768ab04afa15a84e3db0bc762d071d736d2c54dca876ed7480f81af",
+      "b18": "2e27aba97eabc139e9fe29b70f8f36b2d8f1ec1369a0b286ddd5db2130017292",
+      "b19": "acaca05daf7b33d2d86266ee0ec2b93125469916ad2b1adbb4e323ce58b2812c",
+      "b20": "23dae2e3f047b8418a020e06b16b48faee4d3a05d186b772ac46790ea235d4ce",
+      "b21": "d60a9108773c7e6aa9e26db78a02d72397c87ab600b14c6fd9f01b6fb23660fd",
+      "b22": "732870b4a0f85d992f102e22ad980b209be6f2c21c74869cab4d49f6b2499058",
+      "b23": "d799160d8f3f27687cba13839ddf5f247c8be9b2162eb112158435bc25ae3d30",
+      "b24": "42853f4d7eaa6f49447bf50f786dc753efdd23e7bc2722fa88c945ea0f3e8c00",
+      "b25": "a8e9f9dbfd01cb987cc937bfdc2aebd4eb2453528b32282e3cdbefb8ccdf3104",
+      "b26": "020a25ff483febe5977d79cb4385a1c6a6bce96b8837f87240e5523f7aa2851b",
+      "b27": "193cd389da0b00a163e7ff3ed9dec73077fb1027d92a27bd22d2905ae7249274",
+      "b28": "297f8995c7c28024e0458a60241a675a51f6af5ccb6f8ed50169b1be1bf6e3a3",
+      "b29": "5d15954f9c3c3b901a315b4819a6b10b6d45b94bb1ea543d61598cc89ff65161",
+      "b30": "3780ca3c84262ddd343260ec5cf8d3cbf16f59095bba34d5b69ad481e6028616",
+      "b31": "54547bce3a16a22264a19f91f7c24313aaec15900ba84bf3a49822717b65ebb9",
+      "b32": "65a181b5395aed682bb3f1465f71df6d8689cbd55e56756347cd1112ae4e139a",
+      "b33": "f9b58463822d8da887bb5482a942e900e52d2e338f80eff5e79a6ce20e8ad4af",
+      "b34": "4d474e6ec3e5f523cdb99057e0105d9b5be7f51657130d709fa2c951cbd661f6",
+      "b35": "17b17076a4716251434fa204d3683acca1e79cfccdc6447e91f66096dabb53b7",
+      "b36": "662bbfd82ac2db591d8d2cfdf1999bff1ef2380ad91330c3e773d2cb7c7d0fc2",
+      "b37": "9c10ac81214d316083ff540bb451e9ee745f3b844725c6d781ee07692cf38308",
+      "b38": "3bbc95352f4d9e5cbe88cbe81d8e63f1cbeeeab596ef95f99eabe971c649102c",
+      "b39": "6290c022cab3ea46cffe9c2b6dff4e7d3e66b21bf6b8bde25de0184912f08ab3",
+      "b40": "d648ab9624feb5cae131fb1a2b83e8468bf4f86a1f8594417bcfbf5ef1e00fb1",
+      "b41": "82a92595b53c28fd677e1c26b2ff83418d7f999d2be9e4d5368ccbd55439590f",
+      "b42": "59f9b83ee760341160048991c459e39e8c6985f75b14457b0adb3206c24f5e9e",
+      "b43": "0efdbd9028f3bec106a6b64b137125405fd63351b4db62a0bf9552e56afde285",
+      "mob0": "e0c5a42b630596947c9d2f2f8774a4dccb9d6a4bebece6bf446ffaf2fb41fedb",
+      "mob1": "4663b4823dca334dd15f639677b68b5be7ea11640756d13391e03f13c1ba9550",
+      "mob2": "29911e6b7c279918e7a65bf88090f7788e0ae9f4ad40b7ce901ce9e2558c023a",
+      "mob3": "2e27bd9ab84b6d361b1cecd62a6a4076159cf5fc367d1534b9053295ed91b2b1",
+      "mob4": "c1b0f0152ead6bea787b7a9bd94ec68783a9cb65a6a6901f47a98c9d9743472e",
+      "mob5": "38365660aff58ec7a436aa3aa6131526b8b8d06d45dd4647446a1f1840757df7",
+      "mob6": "2c7907d9319ab5e7d95b949b33bddd581a3d3368a9a1487330d490b0af9b01a3",
+      "mob7": "01fd557529ebb48c3919eb218569010b04002f75d778257ff969820e7b45d32a",
+      "mob8": "285e3647fe80624cb02e71fef8ea9a6b69c33016d3e0cc10195d4ea936fcd72c",
+      "mob9": "cc25a8ab5734f5e3253773441f521ddcbb8a33c659f9e1a42676e328fde8cf96",
+      "item0": "312f3e8d439e9ea6103ec55ed8b9aeb4770d6961e478ada386dd2357a336a0cd",
+      "item1": "3f1a9f4a35177021e3078a420bd6e2fd35beb81ca559f854a336bd437ea3ab57",
+      "item2": "45feb16da43f2591d858a781c381dff0b06a6cbb6a517f5c1d9704ed1dbe32d7",
+      "item3": "a54a7f8af94672e6239aa6686214ca1cff27b3f82251c90f3fdbca5aa1b3267d",
+      "item4": "1cc1335f803b3039771bd5c95d06ab2774d701455a9093812ae3813430cdd33f",
+      "item5": "69dfcdcddb54d9f50cda3a4aca9f915d8e826e3435e4e50e656996f7b12a8f53",
+      "item6": "b4f6ddfb6fb7ba66b5e139f44ef5362890095efd2ca421dd6704bb6d5381e198",
+      "item7": "5786332eecdbf364075b70136041985d45f604cd38e4a81afd3dd68f339dff67",
+      "boss0": "6d41785f58dba2f8ea5f1a03fd92874cf21c50037862daaa2269cfdd194668ed",
+      "boss1": "6790e9e73851a918f78303b4769bab27e158ba14b12eaa563e9dd50916b35032",
+      "boss2": "c5b5980727284fc809c4430966e5ac834cfb3b5b5855c672f38343ccc26c026c",
+      "boss3": "a2f29bc35273b4c910df359e864c6631723873114bf059decb3ce69308f66c65",
+      "boss4": "c48473d6b928783405a7128ee997ed8b53780bc8265a6ab753b2e1840753de8a",
+      "boss5": "d8c55218b5940da86874bff9ef6b5275dd6dbb1e93ebe1e50d824004fcc767d0",
+      "boss6": "07b1e99d55b4a5dd00094acc48df49aaa414336a29eaa75176df7b11eb119dfb",
+      "boss7": "830d10bb9cc18947d4c11cfbc0f15c79eeeb857ca3d15c400451efa6902623ea",
+      "pilot0": "1d7fff778d51aa9dc805f7a0c4ee7ebd223585264d3f2e58f356ef679f8e5d2d",
+      "pilot1": "6d364af9fdc9e8d5b7afa97e9e2fc4925f23972b6e14866e59582f1be2629f5c",
+      "pilot2": "8023b229a0cdd29f9b98a2d0dbb61828a66b60be34fe559fcb4606993a5a158c",
+      "field0": "af2040bbe259edc000f4a6bbe1d92a9790f83821330b55ffd4efc178280acbc3",
+      "field1": "6fbce649e193e9f8be0fa1c1de40bcbbd07f07de235c6cbc22e67a3336085531",
+      "field2": "2bc9efca41ef5f7084ffb45f50a6906028991e0791d389b9243742ff02faa7c9",
+      "field3": "9d4eec6ce5bb0e17cd193880b86ec9943e984a8d4fad3d81d3c64e68d6ae2011",
+      "field4": "4c95a42db590586c3e987fcc508943e9b5a786d122296d5e7f32e8042b83479d",
+      "field5": "db8c4ef4d16d3057ceebecc4cfde60eb8da6c5bec4dbcaa53d2ae729d4052631",
+      "field6": "0e783a192b9d7cfa0923c29ae1e234e3f1df500acefd33f24d9d25687071078d",
+      "spell0": "57aa591671c703b505ad33e4c81bc49ec05723d61ed0987ff86d8243bf1610b6",
+      "spell1": "f13e99f510246ddace46fa848c21cd9a35b9179768195a130d79cdf56fe3d7f9",
+      "spell2": "fa7a5d09a00fece8aa82cadc8b229875d56036d65e53e32ef8c10c3f6caf591a",
+      "spell3": "61169d2f1cb9c432c8aafe37a92d0217b61fd9ee7ef35fa2db78e2bd2cb359dc",
+      "spell4": "8a2df19cf474e5ea8bafc6884e069987536a7ac5058707e8db3315a90acfc10c",
+      "spell5": "bfe4ade3cdf87d1593c4e3b8490af310171a8170e1c12f4d8f7cadbca35d777c",
+      "spell6": "57ec87da689f90504579ccf036e83547c84a5a23d94354dc2568e279ebd32029"
+    },
+    "effects": [
+      [
+        0,
+        "cursor_00.wav",
+        "8cf7e1b87a74b3f728f2ba6855f8c1b66b02fdef944be2393a605b2f55b91a9b"
+      ],
+      [
+        1,
+        "cursor_01.wav",
+        "4b9f43ad8f323a762ed9c31f2ed92193dbe2cacc98f76e62a6ec7bd293be0fcd"
+      ],
+      [
+        2,
+        "cursor_03.wav",
+        "1d1499d34cd6fbf866a0fcf0a3d3d284508519c30fad3a1fda322cc4ff13baf3"
+      ],
+      [
+        3,
+        "j_shot_00.wav",
+        "b0a1ac3557e67d941e5c456767d50fef667399123119df0e1a05f760f6931c2f"
+      ],
+      [
+        4,
+        "j_shot_01.wav",
+        "be780d9421c1517901870c06fd362e5a34e27e43b591b1628ba7843f1aff8a4c"
+      ],
+      [
+        5,
+        "j_shot_02.wav",
+        "134b7ea6bf21caf3f8a48f81fbdfa5f68b57686f45a725c83c203569d3cc67d8"
+      ],
+      [
+        6,
+        "laser_0.wav",
+        "1db4372541003be13dfe4093180897152a8093f5bc1913fef2950507a6d215c0"
+      ],
+      [
+        7,
+        "laser_1.wav",
+        "64f799e9f9868c1f415fecb549a1bf00cf54efe7bd629fefd665715c87295cbf"
+      ],
+      [
+        8,
+        "laser_2.wav",
+        "4e06fbd1ffc602ae9125e34744855ef1e91d39412f8ac6418ab3eac85583d97a"
+      ],
+      [
+        9,
+        "laser_3.wav",
+        "476ee3e5221413e2865a1adca9d450dae6d8f8692678e5b1607002128ed0d83d"
+      ],
+      [
+        10,
+        "burst_00.wav",
+        "b5bf5cdbf76cd18ab88cbbcc2843ee1d3f9ed22d51a60689e9e1cde7afd4d812"
+      ],
+      [
+        11,
+        "burst_01.wav",
+        "ec3fdca71c6b15768dca07cf6fe0ccf60cbdb4e1521a9aa788bd1eae0c8cf201"
+      ],
+      [
+        12,
+        "burst_02.wav",
+        "f462629b02924ee4d16ee259e5a71936fdb71ea7533bbc63a5789bdd3e76e016"
+      ],
+      [
+        13,
+        "bom_00.wav",
+        "b04b3f6704b0367dbcf01d70d3820b7d2af144c02287a3eb7a5a9ae7705d88b3"
+      ],
+      [
+        14,
+        "bom_01.wav",
+        "8f4ab66c8d47d4048b42b7a226e54617baf897bfdfcd50fe237818d27c289b76"
+      ],
+      [
+        15,
+        "bom_02.wav",
+        "43a06f96c674f77a20482470340c5990d180bded595c9d8abd1aab42f80be14e"
+      ],
+      [
+        16,
+        "bom_03.wav",
+        "25782d771ad0ac691585ab2fc002d39725ec9a01798ade5f13eedb514a59936b"
+      ],
+      [
+        17,
+        "bom_04.wav",
+        "2bb3ac908128fd611f1d3764ef60061827a9a5c1737abe068baf57ebad5a2da4"
+      ],
+      [
+        18,
+        "bom_05.wav",
+        "2dbb591dd94e6384b61a700cde096ac51ea811cf07d4b2bf460d4df16c6495d0"
+      ],
+      [
+        19,
+        "bom_06.wav",
+        "fc1ec1e9d6e3d2b3ea42484a24686c0f541f616c8bf936032cae1a85a84428e1"
+      ],
+      [
+        20,
+        "bom_flash_00.wav",
+        "0a706b754c0c4431014f2ddd2bda0264228666bb69b99d6fabee20654a7a0649"
+      ],
+      [
+        21,
+        "bom_flash_01.wav",
+        "70f3b8cbb7eec6f22164687027a63d19cfdd7e2bcc036347d4a808034dcc948b"
+      ],
+      [
+        23,
+        "j_hit.wav",
+        "ffe8138c87ecb1566463afdaa96027326080a36153db4e58c16e76a1e936be7c"
+      ],
+      [
+        24,
+        "j_barrier.wav",
+        "7044828d7840d39d90278db3bc067683f8b9e3ca2c6c34921f207bc049263fcc"
+      ],
+      [
+        25,
+        "j_barrier_on.wav",
+        "8569064233085b8d12b2f6a692dd73935ed57c218196a0e5b2815f041ecc5e64"
+      ],
+      [
+        26,
+        "j_end.wav",
+        "8a76dac6aadec9b34d5a7f97aae4db593c29a02b21104d8b174c8f057b30514d"
+      ],
+      [
+        27,
+        "power_up.wav",
+        "9ddbe09b89dfb3cf95e314cd06c242667d1173a5cef57f7f19a0ee6bac6b0af4"
+      ],
+      [
+        28,
+        "full_power.wav",
+        "8d62fc1b6c1b570f921b0b6a3e82153e907e40e5a73d0156008b9fdede484329"
+      ],
+      [
+        29,
+        "haniwa_00.wav",
+        "35c02befc0523dee1252c994a848cc93aea7dbb826c7dda16c2afefe8e990b44"
+      ],
+      [
+        30,
+        "e_shot_00.wav",
+        "6596d089aa8d71b1a0119cb4cbb98077055b412e7929372bc1bb62d0a6632de6"
+      ],
+      [
+        31,
+        "e_shot_01.wav",
+        "ca503a60f15bc4f43e5e473214fd7b04fe8fbf819a7934b2a5a0a17c2706e2bf"
+      ],
+      [
+        32,
+        "enemy_death.wav",
+        "f8bb6ca6c8727ce6c89010c5c6f557f1d6ed04f0e1c98486d7252db65e522fee"
+      ],
+      [
+        33,
+        "boss_d.wav",
+        "0fa96419fcf8596e8a2b7d41b8121180768400405338345f61b94647d2250503"
+      ],
+      [
+        34,
+        "e_shot_00.wav",
+        "6596d089aa8d71b1a0119cb4cbb98077055b412e7929372bc1bb62d0a6632de6"
+      ],
+      [
+        35,
+        "spell_0.wav",
+        "bc661c32f46e3ac131b14c0ef6951cbcd55a1b2e45986cf580a4f5a49e13bb60"
+      ],
+      [
+        36,
+        "boss_end.wav",
+        "bc514a683c117a6df91a214ba8ce8f78fc9f5d88ef82d71d75fe9d3b7ffbb731"
+      ],
+      [
+        37,
+        "item_00.wav",
+        "45dc80a26ecd7915505c3c05e39ec509cce41973eb7430b96728e005e937d797"
+      ],
+      [
+        38,
+        "1up.wav",
+        "d4dd6f880e7818a95553122e27c8cc8b641037f41f361c0c521e947da94aa0f3"
+      ],
+      [
+        40,
+        "damage_00.wav",
+        "c9ae9aacd732471c691ae55aaca4b89395e620b641ed35c0328588487d9a619e"
+      ],
+      [
+        41,
+        "damage_01.wav",
+        "5080dee74fec55ba9b79854b23719bc5150013f5fbdb020cd5c1c7456c2dca06"
+      ],
+      [
+        39,
+        "thrill.wav",
+        "232c13f44ad6ae30f5eace521582fb1d5828a31ec2254445aa7ca9e587ca585f"
+      ],
+      [
+        42,
+        "bullet_del.wav",
+        "8d4105a6862628d2eed8dcf9c7f8164531515e3951bb30dce7213afbfb9f3af4"
+      ],
+      [
+        43,
+        "talk_00.wav",
+        "4c0fdbf7d37c2364930aae98fcc6496c0e7a5b9e8c2aae0a2d17572eea2cdff8"
+      ],
+      [
+        44,
+        "charge_0.wav",
+        "45c20ef696be0356c5f0d9697453acab74702a3373333157032989706dee3dcb"
+      ],
+      [
+        45,
+        "charge_1.wav",
+        "7f37b63bbf8aa9b29344728c95a55916a3c1d4a4304d6daee308270001cdfe5f"
+      ],
+      [
+        46,
+        "charge_2.wav",
+        "7dc366b675a084cc5d90011b27094d4a862daa50892c93ebaea4061495281aa4"
+      ],
+      [
+        47,
+        "charge_up.wav",
+        "ecef5c3907e9057bf85a8be2dd9621a440c5440a22d39fa79cc5925605d6b04b"
+      ],
+      [
+        48,
+        "stop_02.wav",
+        "a82ec55866f3521747ff466ea87eb00ea9b0c994c9d9ad629763ca276b9c5c24"
+      ],
+      [
+        49,
+        "stop_03.wav",
+        "a0cd56315ce77c39459d8ec1ccfeec1cb03985a4efc804c2eb562dfae56009c2"
+      ],
+      [
+        50,
+        "endtime.wav",
+        "3c9b3bdbd6e303c820e3519f7397b5dd79616a275c6a364dabc1a394a6632885"
+      ],
+      [
+        51,
+        "warning.wav",
+        "3362c366869e448fc3dcfa2ad5e8fcb1c33e5ada3b1005e3babefae30f99eb38"
+      ],
+      [
+        52,
+        "freeze_00.wav",
+        "6921f11c56644672f086d91c0579991176606762ccc6c3668dfea6619300f239"
+      ],
+      [
+        53,
+        "noise_00.wav",
+        "abfb6ccab0d526743aff25cb894f636e1221250099df17f6f6cc8daaf8b5cad9"
+      ]
+    ]
+  },
+  "2": {
+    "graphics": {
+      "b0": "2b1162d6777503c18954a1898b913a9814dd76f0e741c44897d241715905d4fb",
+      "b1": "586b096d7806eea3e32f0b8ffdb302289cba13c0bbf1e0cb48eb13b3952c2b81",
+      "b2": "d5669950152677f19248e35cf06e2021e879596b2acb0d77ecb527a4adfadf0b",
+      "b3": "e03aac1a7c886b83d9180ce7856dffc1222102bc92165db3c8fbd237c0791df1",
+      "b4": "9861ad6ba2ac655d510c5dc1666700325f813c48b227a3445029e3c362778a1f",
+      "b5": "f57c6b38fe79e4682e292168dc8a1fe6fd915858f626c8d8e3c2e0c15a4f9dd8",
+      "b6": "6d9920baeef1dfe5186a3abe0b88f5d1dff66b3ef4fe33b7eb589688c78641b0",
+      "b7": "d04b80be4668b9e34fe9a8903b8702669eac43dfbbfb3608aa30f1dd6ac25a68",
+      "b8": "778750bacf920714417cdcb4309c4ae169a049aeab44b11d7afbb795cecb146c",
+      "b9": "64727b35f62c5845de2568ce2925acdc906b8449324777d397f28973445e6316",
+      "b10": "958f859ceba91a0e80f6f7562ebd84a75796e320b1d3b846c7c7546c0ed2d12b",
+      "b11": "7ea99607e9954d1c8013ef9af5512058d64be89c84bf9626869c3578da46bc4b",
+      "b12": "dcc26fd4eb0426b5a6ece0035cd7835f2ce75adbf20f0858b0890303f95a5635",
+      "b13": "c9f7a9c72984a1de7d640eb9be85ffad47f910587d70428e1c310d8a6647cc1b",
+      "b14": "814089b0fa3fdc8cac2456d5dc16e92d19019474204bab278cabd2b9eaf5de93",
+      "b15": "8cf668e3bd537700e4ae8bd2b4b734a4ea3aa16df9db4a35a263447f653cded0",
+      "b16": "652dc08ba5323cd66d79bf3153c3e14b95253c8340d8bf2cfb052d56cdc26355",
+      "b17": "b6929dcf7768ab04afa15a84e3db0bc762d071d736d2c54dca876ed7480f81af",
+      "b18": "2e27aba97eabc139e9fe29b70f8f36b2d8f1ec1369a0b286ddd5db2130017292",
+      "b19": "acaca05daf7b33d2d86266ee0ec2b93125469916ad2b1adbb4e323ce58b2812c",
+      "b20": "23dae2e3f047b8418a020e06b16b48faee4d3a05d186b772ac46790ea235d4ce",
+      "b21": "d60a9108773c7e6aa9e26db78a02d72397c87ab600b14c6fd9f01b6fb23660fd",
+      "b22": "732870b4a0f85d992f102e22ad980b209be6f2c21c74869cab4d49f6b2499058",
+      "b23": "d799160d8f3f27687cba13839ddf5f247c8be9b2162eb112158435bc25ae3d30",
+      "b24": "42853f4d7eaa6f49447bf50f786dc753efdd23e7bc2722fa88c945ea0f3e8c00",
+      "b25": "a8e9f9dbfd01cb987cc937bfdc2aebd4eb2453528b32282e3cdbefb8ccdf3104",
+      "b26": "020a25ff483febe5977d79cb4385a1c6a6bce96b8837f87240e5523f7aa2851b",
+      "b27": "193cd389da0b00a163e7ff3ed9dec73077fb1027d92a27bd22d2905ae7249274",
+      "b28": "297f8995c7c28024e0458a60241a675a51f6af5ccb6f8ed50169b1be1bf6e3a3",
+      "b29": "5d15954f9c3c3b901a315b4819a6b10b6d45b94bb1ea543d61598cc89ff65161",
+      "b30": "3780ca3c84262ddd343260ec5cf8d3cbf16f59095bba34d5b69ad481e6028616",
+      "b31": "54547bce3a16a22264a19f91f7c24313aaec15900ba84bf3a49822717b65ebb9",
+      "b32": "65a181b5395aed682bb3f1465f71df6d8689cbd55e56756347cd1112ae4e139a",
+      "b33": "f9b58463822d8da887bb5482a942e900e52d2e338f80eff5e79a6ce20e8ad4af",
+      "b34": "4d474e6ec3e5f523cdb99057e0105d9b5be7f51657130d709fa2c951cbd661f6",
+      "b35": "17b17076a4716251434fa204d3683acca1e79cfccdc6447e91f66096dabb53b7",
+      "b36": "662bbfd82ac2db591d8d2cfdf1999bff1ef2380ad91330c3e773d2cb7c7d0fc2",
+      "b37": "9c10ac81214d316083ff540bb451e9ee745f3b844725c6d781ee07692cf38308",
+      "b38": "3bbc95352f4d9e5cbe88cbe81d8e63f1cbeeeab596ef95f99eabe971c649102c",
+      "b39": "6290c022cab3ea46cffe9c2b6dff4e7d3e66b21bf6b8bde25de0184912f08ab3",
+      "b40": "d648ab9624feb5cae131fb1a2b83e8468bf4f86a1f8594417bcfbf5ef1e00fb1",
+      "b41": "82a92595b53c28fd677e1c26b2ff83418d7f999d2be9e4d5368ccbd55439590f",
+      "b42": "59f9b83ee760341160048991c459e39e8c6985f75b14457b0adb3206c24f5e9e",
+      "b43": "0efdbd9028f3bec106a6b64b137125405fd63351b4db62a0bf9552e56afde285",
+      "mob0": "e0c5a42b630596947c9d2f2f8774a4dccb9d6a4bebece6bf446ffaf2fb41fedb",
+      "mob1": "4663b4823dca334dd15f639677b68b5be7ea11640756d13391e03f13c1ba9550",
+      "mob2": "29911e6b7c279918e7a65bf88090f7788e0ae9f4ad40b7ce901ce9e2558c023a",
+      "mob3": "2e27bd9ab84b6d361b1cecd62a6a4076159cf5fc367d1534b9053295ed91b2b1",
+      "mob4": "c1b0f0152ead6bea787b7a9bd94ec68783a9cb65a6a6901f47a98c9d9743472e",
+      "mob5": "38365660aff58ec7a436aa3aa6131526b8b8d06d45dd4647446a1f1840757df7",
+      "mob6": "2c7907d9319ab5e7d95b949b33bddd581a3d3368a9a1487330d490b0af9b01a3",
+      "mob7": "01fd557529ebb48c3919eb218569010b04002f75d778257ff969820e7b45d32a",
+      "mob8": "285e3647fe80624cb02e71fef8ea9a6b69c33016d3e0cc10195d4ea936fcd72c",
+      "mob9": "cc25a8ab5734f5e3253773441f521ddcbb8a33c659f9e1a42676e328fde8cf96",
+      "item0": "312f3e8d439e9ea6103ec55ed8b9aeb4770d6961e478ada386dd2357a336a0cd",
+      "item1": "3f1a9f4a35177021e3078a420bd6e2fd35beb81ca559f854a336bd437ea3ab57",
+      "item2": "45feb16da43f2591d858a781c381dff0b06a6cbb6a517f5c1d9704ed1dbe32d7",
+      "item3": "a54a7f8af94672e6239aa6686214ca1cff27b3f82251c90f3fdbca5aa1b3267d",
+      "item4": "1cc1335f803b3039771bd5c95d06ab2774d701455a9093812ae3813430cdd33f",
+      "item5": "69dfcdcddb54d9f50cda3a4aca9f915d8e826e3435e4e50e656996f7b12a8f53",
+      "item6": "b4f6ddfb6fb7ba66b5e139f44ef5362890095efd2ca421dd6704bb6d5381e198",
+      "item7": "5786332eecdbf364075b70136041985d45f604cd38e4a81afd3dd68f339dff67",
+      "boss0": "b2ae5933b63404f2f499ce0535479cd4a62f9908d2be6a7af16db9025473ea1a",
+      "boss1": "5ad241f26fe50dd445deb150ed1edb6793a91033d647c5c2ab116c27afc7eecf",
+      "boss2": "3af98a01819bcab8e49af305943b6acf8f24b19f3b78a5f369bffedd9c924a6f",
+      "boss3": "8e88942c2fc5d146282763edcf43bfb7274b9d393e0dd92fdc1e5011718753a4",
+      "boss4": "d8b54c8db6a7ea2296629a374b0637d2aaabda0e19339a32fabcd839662b579d",
+      "boss5": "e117100dee74225b8daf8c60f7b0ad2cda7fa931edf175af8161db07624043ac",
+      "boss6": "356d10a974ffe16f5ab38a9aa732400597af8b5d4c97ea93b57052d365bb0931",
+      "boss7": "cb2a59424e5562f2c863d7f4addcef7f538796d3d727223c7379fa2290f1393b",
+      "boss8": "6a6641a50650c954ecc972f07c0a303a37d76dbb8d4ad4911c96b637b611eee2",
+      "pilot0": "1d7fff778d51aa9dc805f7a0c4ee7ebd223585264d3f2e58f356ef679f8e5d2d",
+      "pilot1": "6d364af9fdc9e8d5b7afa97e9e2fc4925f23972b6e14866e59582f1be2629f5c",
+      "pilot2": "b04f99e0537ffe5b585e55d302a9eda6193528f9bdfdb167e27cf7af2b584e9d",
+      "pilot3": "8023b229a0cdd29f9b98a2d0dbb61828a66b60be34fe559fcb4606993a5a158c",
+      "field0": "9d582c2758724eaffdc1480e283dd98d63ff9f5e35a35177a2c8fd3b335b4660",
+      "field1": "24caa56646f3d67199760e1df3837e2e200c202c1cc22a430d6971846c888999",
+      "field2": "7271de2d7a440c1f737cc82ff6fbfd13a03e750d6c1fa9082ebd42ddde6b8767",
+      "field3": "bbd765c1495e955dce572d350edc1a9d669f280bab0389ed28b01c7c2b0f5189",
+      "field4": "0ceb152dee4906cb987065c4daa2449b55ee51a428de88f6695af23056f4979c",
+      "field5": "af909e2625804068bc2c2251325d42f47efef22d967ea73f9177d1a3ac81e9f0",
+      "field6": "873d47e413ba4a6a47a17e56036f58b78f2f68cdffefd7689b848b02672e21af",
+      "spell0": "2fd1db5706f2dadd0c5e7a0f72844ee48f59a1d6ba98288a3a147184003e64da",
+      "spell1": "690dabb8c1e476885e340dba5192b02d45c9c593d3f372de0ff4d7ad160065c8",
+      "spell2": "8d8908ba39c725c717fdfaa9b351c3cad095e39cb6df08cf055bacb690f43548",
+      "spell3": "11df78a3da23dda616a9e1856554fe57d469272badb4ecf7fbc43a9b3dd22235",
+      "spell4": "17c5b0488f877a91261e8e4bef0d84d6fdb8c79fef93f45e7149e149b238d9db",
+      "spell5": "835f38455ad97222fbb1e48377aae1854a40466d4dddad79b73e9804c0394a4e",
+      "spell6": "b1f441f6debb6aa6094e516e0339921eb24c531d31236c3163cd9726e18af92a"
+    },
+    "effects": [
+      [
+        0,
+        "cursor_00.wav",
+        "8cf7e1b87a74b3f728f2ba6855f8c1b66b02fdef944be2393a605b2f55b91a9b"
+      ],
+      [
+        1,
+        "cursor_01.wav",
+        "4b9f43ad8f323a762ed9c31f2ed92193dbe2cacc98f76e62a6ec7bd293be0fcd"
+      ],
+      [
+        2,
+        "cursor_03.wav",
+        "1d1499d34cd6fbf866a0fcf0a3d3d284508519c30fad3a1fda322cc4ff13baf3"
+      ],
+      [
+        3,
+        "j_shot_00.wav",
+        "b0a1ac3557e67d941e5c456767d50fef667399123119df0e1a05f760f6931c2f"
+      ],
+      [
+        4,
+        "j_shot_01.wav",
+        "be780d9421c1517901870c06fd362e5a34e27e43b591b1628ba7843f1aff8a4c"
+      ],
+      [
+        5,
+        "j_shot_02.wav",
+        "134b7ea6bf21caf3f8a48f81fbdfa5f68b57686f45a725c83c203569d3cc67d8"
+      ],
+      [
+        6,
+        "laser_0.wav",
+        "1db4372541003be13dfe4093180897152a8093f5bc1913fef2950507a6d215c0"
+      ],
+      [
+        7,
+        "laser_1.wav",
+        "64f799e9f9868c1f415fecb549a1bf00cf54efe7bd629fefd665715c87295cbf"
+      ],
+      [
+        8,
+        "laser_2.wav",
+        "4e06fbd1ffc602ae9125e34744855ef1e91d39412f8ac6418ab3eac85583d97a"
+      ],
+      [
+        9,
+        "laser_3.wav",
+        "476ee3e5221413e2865a1adca9d450dae6d8f8692678e5b1607002128ed0d83d"
+      ],
+      [
+        10,
+        "burst_00.wav",
+        "b5bf5cdbf76cd18ab88cbbcc2843ee1d3f9ed22d51a60689e9e1cde7afd4d812"
+      ],
+      [
+        11,
+        "burst_01.wav",
+        "ec3fdca71c6b15768dca07cf6fe0ccf60cbdb4e1521a9aa788bd1eae0c8cf201"
+      ],
+      [
+        12,
+        "burst_02.wav",
+        "f462629b02924ee4d16ee259e5a71936fdb71ea7533bbc63a5789bdd3e76e016"
+      ],
+      [
+        13,
+        "bom_00.wav",
+        "b04b3f6704b0367dbcf01d70d3820b7d2af144c02287a3eb7a5a9ae7705d88b3"
+      ],
+      [
+        14,
+        "bom_01.wav",
+        "8f4ab66c8d47d4048b42b7a226e54617baf897bfdfcd50fe237818d27c289b76"
+      ],
+      [
+        15,
+        "bom_02.wav",
+        "43a06f96c674f77a20482470340c5990d180bded595c9d8abd1aab42f80be14e"
+      ],
+      [
+        16,
+        "bom_03.wav",
+        "25782d771ad0ac691585ab2fc002d39725ec9a01798ade5f13eedb514a59936b"
+      ],
+      [
+        17,
+        "bom_04.wav",
+        "2bb3ac908128fd611f1d3764ef60061827a9a5c1737abe068baf57ebad5a2da4"
+      ],
+      [
+        18,
+        "bom_05.wav",
+        "2dbb591dd94e6384b61a700cde096ac51ea811cf07d4b2bf460d4df16c6495d0"
+      ],
+      [
+        19,
+        "bom_06.wav",
+        "fc1ec1e9d6e3d2b3ea42484a24686c0f541f616c8bf936032cae1a85a84428e1"
+      ],
+      [
+        20,
+        "bom_flash_00.wav",
+        "0a706b754c0c4431014f2ddd2bda0264228666bb69b99d6fabee20654a7a0649"
+      ],
+      [
+        21,
+        "bom_flash_01.wav",
+        "70f3b8cbb7eec6f22164687027a63d19cfdd7e2bcc036347d4a808034dcc948b"
+      ],
+      [
+        23,
+        "j_hit.wav",
+        "ffe8138c87ecb1566463afdaa96027326080a36153db4e58c16e76a1e936be7c"
+      ],
+      [
+        24,
+        "j_barrier.wav",
+        "7044828d7840d39d90278db3bc067683f8b9e3ca2c6c34921f207bc049263fcc"
+      ],
+      [
+        25,
+        "j_barrier_on.wav",
+        "8569064233085b8d12b2f6a692dd73935ed57c218196a0e5b2815f041ecc5e64"
+      ],
+      [
+        26,
+        "j_end.wav",
+        "8a76dac6aadec9b34d5a7f97aae4db593c29a02b21104d8b174c8f057b30514d"
+      ],
+      [
+        27,
+        "power_up.wav",
+        "9ddbe09b89dfb3cf95e314cd06c242667d1173a5cef57f7f19a0ee6bac6b0af4"
+      ],
+      [
+        28,
+        "full_power.wav",
+        "8d62fc1b6c1b570f921b0b6a3e82153e907e40e5a73d0156008b9fdede484329"
+      ],
+      [
+        29,
+        "haniwa_00.wav",
+        "35c02befc0523dee1252c994a848cc93aea7dbb826c7dda16c2afefe8e990b44"
+      ],
+      [
+        30,
+        "e_shot_00.wav",
+        "6596d089aa8d71b1a0119cb4cbb98077055b412e7929372bc1bb62d0a6632de6"
+      ],
+      [
+        31,
+        "e_shot_01.wav",
+        "ca503a60f15bc4f43e5e473214fd7b04fe8fbf819a7934b2a5a0a17c2706e2bf"
+      ],
+      [
+        32,
+        "enemy_death.wav",
+        "f8bb6ca6c8727ce6c89010c5c6f557f1d6ed04f0e1c98486d7252db65e522fee"
+      ],
+      [
+        33,
+        "boss_d.wav",
+        "0fa96419fcf8596e8a2b7d41b8121180768400405338345f61b94647d2250503"
+      ],
+      [
+        34,
+        "e_shot_00.wav",
+        "6596d089aa8d71b1a0119cb4cbb98077055b412e7929372bc1bb62d0a6632de6"
+      ],
+      [
+        35,
+        "spell_0.wav",
+        "bc661c32f46e3ac131b14c0ef6951cbcd55a1b2e45986cf580a4f5a49e13bb60"
+      ],
+      [
+        36,
+        "boss_end.wav",
+        "bc514a683c117a6df91a214ba8ce8f78fc9f5d88ef82d71d75fe9d3b7ffbb731"
+      ],
+      [
+        37,
+        "item_00.wav",
+        "45dc80a26ecd7915505c3c05e39ec509cce41973eb7430b96728e005e937d797"
+      ],
+      [
+        38,
+        "1up.wav",
+        "d4dd6f880e7818a95553122e27c8cc8b641037f41f361c0c521e947da94aa0f3"
+      ],
+      [
+        40,
+        "damage_00.wav",
+        "c9ae9aacd732471c691ae55aaca4b89395e620b641ed35c0328588487d9a619e"
+      ],
+      [
+        41,
+        "damage_01.wav",
+        "5080dee74fec55ba9b79854b23719bc5150013f5fbdb020cd5c1c7456c2dca06"
+      ],
+      [
+        39,
+        "thrill.wav",
+        "232c13f44ad6ae30f5eace521582fb1d5828a31ec2254445aa7ca9e587ca585f"
+      ],
+      [
+        42,
+        "bullet_del.wav",
+        "8d4105a6862628d2eed8dcf9c7f8164531515e3951bb30dce7213afbfb9f3af4"
+      ],
+      [
+        43,
+        "talk_00.wav",
+        "4c0fdbf7d37c2364930aae98fcc6496c0e7a5b9e8c2aae0a2d17572eea2cdff8"
+      ],
+      [
+        44,
+        "charge_0.wav",
+        "45c20ef696be0356c5f0d9697453acab74702a3373333157032989706dee3dcb"
+      ],
+      [
+        45,
+        "charge_1.wav",
+        "7f37b63bbf8aa9b29344728c95a55916a3c1d4a4304d6daee308270001cdfe5f"
+      ],
+      [
+        46,
+        "charge_2.wav",
+        "7dc366b675a084cc5d90011b27094d4a862daa50892c93ebaea4061495281aa4"
+      ],
+      [
+        47,
+        "charge_up.wav",
+        "ecef5c3907e9057bf85a8be2dd9621a440c5440a22d39fa79cc5925605d6b04b"
+      ],
+      [
+        48,
+        "stop_02.wav",
+        "a82ec55866f3521747ff466ea87eb00ea9b0c994c9d9ad629763ca276b9c5c24"
+      ],
+      [
+        49,
+        "stop_03.wav",
+        "a0cd56315ce77c39459d8ec1ccfeec1cb03985a4efc804c2eb562dfae56009c2"
+      ],
+      [
+        50,
+        "endtime.wav",
+        "3c9b3bdbd6e303c820e3519f7397b5dd79616a275c6a364dabc1a394a6632885"
+      ],
+      [
+        51,
+        "warning.wav",
+        "3362c366869e448fc3dcfa2ad5e8fcb1c33e5ada3b1005e3babefae30f99eb38"
+      ],
+      [
+        52,
+        "freeze_00.wav",
+        "6921f11c56644672f086d91c0579991176606762ccc6c3668dfea6619300f239"
+      ],
+      [
+        53,
+        "noise_00.wav",
+        "abfb6ccab0d526743aff25cb894f636e1221250099df17f6f6cc8daaf8b5cad9"
+      ]
+    ]
+  }
+}

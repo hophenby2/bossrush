@@ -246,6 +246,49 @@ def install_titles(archive, n, output):
             )
 
 
+def install_story(archive, n, output):
+    # The two original script lines follow speaker ID, displayed name and face ID.
+    with ZipFile(archive) as z:
+        files = {
+            Path(p).name: p
+            for p in z.namelist()
+            if "/talk_dat/" in p and p.endswith(".txt")
+        }
+        if len(files) != (51 if n == 1 else 72):
+            raise ValueError("Missing dialogue files")
+        for pilot in range(GAMES[n][1]):
+            content = ["return {"]
+            for stage in (*range(1, 8), 99):
+                count = n + 1 if stage == 99 else 3 if stage == 7 else 2
+                content.append(f"  [{stage}]={{")
+                for part in range(count):
+                    name = f"talk_{stage}_{pilot}_{part}.txt"
+                    lines = z.read(files[name]).decode("utf-16").splitlines()
+                    content.append(f"    [{part}]={{")
+                    for line in lines:
+                        fields = line.split(",")
+                        if len(fields) not in (4, 5):
+                            raise ValueError(f"Invalid line in {name}")
+                        speaker = fields[1].strip()
+                        text = [
+                            s.strip().replace(chr(9), " ")
+                            for s in fields[3:]
+                            if s.strip()
+                        ]
+                        if text:
+                            content.append(
+                                "      {"
+                                + ",".join(lua(s) for s in [speaker, *text])
+                                + "},"
+                            )
+                    content.append("    },")
+                content.append("  },")
+            content.append("}")
+            (output / f"story-{pilot}.lua").write_text(
+                "\n".join(content) + "\n", encoding="utf-8"
+            )
+
+
 def install(archive):
     n, exe, names = read_source(archive)
     rows = cases(n, exe, names)
@@ -262,6 +305,7 @@ def install(archive):
     output.mkdir(exist_ok=True, parents=True)
     code.mkdir(exist_ok=True, parents=True)
     install_titles(archive, n, output)
+    install_story(archive, n, output)
     # Only the local build needs the PE sections. They never enter a shared resource pack.
     (code / "source.bin").write_bytes(exe)
     for source, actors in events.items():
