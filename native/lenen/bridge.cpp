@@ -64,7 +64,7 @@ struct Frame {
     int sound[54];
     int kills,drops,collected,bombPickups,power,score,points,pickupCount;
     const Pickup* pickups;
-    int lives,flower,bonus,phaseDrops,cancelDrops,hits,captures;
+    int lives,flower,bonus,phaseDrops,cancelDrops,hits,captures,totalPoints;
 };
 thread_local std::string error;
 void check(uc_err e) {
@@ -260,6 +260,8 @@ struct Machine {
     void readTotals(){
         output.power=get<int>(B+0x7c);
         output.score=get<int>(B+0x58);
+        // The HUD displays both counters. Type 7 only advances the latter.
+        output.totalPoints=get<int>(B+0x80);
         output.points=get<int>(B+0x84);
         // The VM counts newly earned lives. The host owns the initial stock
         // and the death controller deducts spent lives.
@@ -564,7 +566,7 @@ struct Machine {
 };
 }
 API const char* BRLE_Error(){return error.c_str();}
-API int BRLE_Version(){return 6;}
+API int BRLE_Version(){return 7;}
 API int BRLE_Available(int game){return game>=1 && game<=int(std::size(images)) && images[game-1].text!=nullptr;}
 API Machine* BRLE_Open(int game,int stage,int slot,int rank,int character,int hp,int limit,U seed,U routine) {
     try {

@@ -26,8 +26,13 @@ function P.configure(s)
 end
 -- 新六作中，整张原生界面与场地使用同一缩放，保留右侧原作HUD及其资源计数。
 -- PC-98像素上传已自行缩放；TH12/16的屏幕层则在applyMenuView中映射原始640画布。
+local function lenenPanel()
+    local h=ui and ui.OriginalHUD and ui.OriginalHUD.lenen
+    return h and h.active()
+end
 function P.originalCanvas()
     if not P.enabled() then return end
+    if lenenPanel() then return 480,32 end
     for _,row in ipairs({{TH47,400,2},{TH48,400,4},{TH49,400,5},{TH45,480,12},{TH46,480,16}}) do
         local game,height,id=row[1],row[2],row[3]
         if game and game.hud and game.hud.active() then
@@ -531,6 +536,8 @@ function P.loading(o,render)
     return shared(o,render)
 end
 function P.hud(alpha)
+    local port=lenenPanel()
+    if port then ui.OriginalHUD.lenen.draw(port);return end
     if P.originalCanvas() then return end
     SetViewMode('ui')
     local w=lstg.world
@@ -586,6 +593,10 @@ function P.elementPosition(id,layout)
     local x,y=w.scrl+d[1],w.scrb+d[2]
     if type(saved)=='table' and type(saved.x)=='number' and type(saved.y)=='number' then
         x=w.scrl+saved.x*(w.scrr-w.scrl);y=w.scrb+saved.y*(w.scrt-w.scrb)
+    elseif not layout and (id=='slow' or id=='bomb') and lenenPanel() and w.scrb>=100 then
+        -- Keep default touch targets outside the original canvas. The editor
+        -- and explicit player positions still use normalized field coordinates.
+        return x,w.scrb-66
     end
     local left,right,bottom,top=30,30,P.BOSS_BOTTOM_INSET+30,30
     if id=='life' or id=='bombs' then left,right,bottom,top=14,108,P.BOSS_BOTTOM_INSET+16,16 end
@@ -622,6 +633,7 @@ function P.drawSlowButton(b,active)
 end
 function P.pauseButton()
     local w=lstg.world
+    if lenenPanel() and screen.height-w.scrt>=100 then return w.scrl+32,w.scrt+66 end
     return w.scrl+32,w.scrt-28
 end
 function P.roguePanel(run)

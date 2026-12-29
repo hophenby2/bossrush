@@ -19,6 +19,10 @@ from import_game import GAMES, ROOT
 from observe import SCENE, TOOLS, sandbox
 
 SOURCES = json.loads((TOOLS / "media_sources.json").read_text())
+HUD = json.loads((TOOLS / "hud_sources.json").read_text())
+# Ranks select the small nameplate. Le01 selects the frame by pilot as well.
+HUD_ROUTES = ("10", "12", "11", "10", "70", "70", "70")
+STAR_SHA256 = "f5d1b1901a511682925651d76ac6296d7d366ba9e21e4a14ce0400caa871537c"
 TRACER = {
     "bin/apitrace.exe": "9d4975242b584ec3c360fb897107aead54cb9d8a166feed47c86170f4dad5b24",
     "lib/wrappers/d3d9.dll": "66594e8d80a29bb04566240244b496bb652f75ef4aad6e567b0c216f17f5c508",
@@ -86,10 +90,13 @@ def setup(root, api):
     if not device.parent.resolve().is_relative_to(root):
         raise ValueError("Unexpected output location")
     os.replace(root / "output.dll", device)
+    # The sandbox can read its temporary directory, not an arbitrary tool cache.
+    (root / "bin").mkdir()
+    shutil.copy2(api / "bin/apitrace.exe", root / "bin/apitrace.exe")
     return wine
 
 
-def capture(wine, folder, n, route):
+def capture(wine, folder, n, route, rank=None):
     boot = route == "00"
     start, menu, select, first = SITES[n]
     sites = (start, menu) if boot else (select, first)
@@ -146,16 +153,18 @@ def capture(wine, folder, n, route):
                 send("set *(unsigned int*)($esp+0) = 0", "cont")
             else:
                 stage, pilot = map(int, route)
+                if rank is None:
+                    rank = 4 if stage == 7 else 0
                 send(
                     f"set *(unsigned int*)($edi+0x30) = {stage}",
-                    f"set *(unsigned int*)($edi+0x34) = {4 if stage == 7 else 0}",
+                    f"set *(unsigned int*)($edi+0x34) = {rank}",
                     f"set *(unsigned int*)($edi+0x38) = {pilot}",
                     "cont",
                 )
             wait(f"Stopped on breakpoint 2 at 0x0*{sites[1]:x}")
             if not boot:
                 send("x/2x $ecx+0x23c")
-                wait(rf"0x[0-9a-f]+: +0000000{4 if stage == 7 else 0} 0000000{stage}")
+                wait(rf"0x[0-9a-f]+: +0000000{rank} 0000000{stage}")
                 send("detach")
             send("quit")
             proc.wait(timeout=15)
@@ -185,7 +194,7 @@ def capture(wine, folder, n, route):
                     driver.terminate()
 
 
-def surfaces(wine, api, folder):
+def surfaces(wine, api, folder, star=None):
     # Trace files can end mid-frame when the isolated session stops. Only accept
     # complete level-zero BGRA uploads matching both the pitch and content digest.
     def dump(path, *args):
@@ -207,6 +216,48 @@ def surfaces(wine, api, folder):
 
     calls = folder / "surfaces.txt"
     dump(calls, "--grep=::(LockRect|UnlockRect)")
+    if star is not None and not star.exists():
+        # DxLib uploads the star as a 13x13 glyph in a 64x64 A1R5G5B5 tile.
+        # The glyph's cache slot varies between routes, so match only its mask.
+        candidates = []
+        for line in calls.read_text().splitlines():
+            tile = re.match(
+                r"(\d+) IDirect3DSurface9::LockRect.*?Pitch = 1024,.*?left = (\d+), top = (\d+), right = (\d+), bottom = (\d+)",
+                line,
+            )
+            if tile:
+                number, x, y, right, bottom = map(int, tile.groups())
+                if right - x == 64 and bottom - y == 64:
+                    candidates.append(str(number + 1))
+        if candidates:
+            dump(folder / "tiles.txt", "--blobs", "--calls=" + ",".join(candidates))
+        for number in candidates:
+            tile = folder / f"blob_call{number}.bin"
+            if not tile.is_file() or tile.stat().st_size != 63 * 1024 + 128:
+                continue
+            raw = tile.read_bytes()
+            mask = bytes(
+                255 if raw[1024 * y + 2 * x + 1] & 128 else 0
+                for y in range(1, 14)
+                for x in range(1, 14)
+            )
+            if hashlib.sha256(mask).hexdigest() == STAR_SHA256:
+                rgba = b"".join(bytes((255, 255, 255, pixel)) for pixel in mask)
+                subprocess.run(
+                    [
+                        "magick",
+                        "-size",
+                        "13x13",
+                        "-depth",
+                        "8",
+                        "rgba:-",
+                        "-strip",
+                        "PNG32:" + str(star),
+                    ],
+                    input=rgba,
+                    check=True,
+                )
+                break
     locks = {}
     transfers = {}
     for line in calls.read_text().splitlines():
@@ -301,7 +352,7 @@ def publish(output, game, missing):
     )
 
 
-def install(api, archive):
+def install(api, archive, hud_only=False):
     with tempfile.TemporaryDirectory(prefix="br-lenen-media-") as td:
         root = Path(td).resolve()
         app, code = prepare(archive, root)
@@ -312,8 +363,21 @@ def install(api, archive):
         wine = setup(root, api)
         output = root / "media"
         output.mkdir()
-        missing = SOURCES[str(n)]["graphics"].copy()
-        for route in ("00", *ROUTES[n]):
+        missing = {} if hud_only else SOURCES[str(n)]["graphics"].copy()
+        hud = root / "hud"
+        hud.mkdir()
+        remaining = HUD[str(n)].copy()
+        star = hud / "star.png"
+        routes = [] if hud_only else [(None, r) for r in ("00", *ROUTES[n])]
+        routes.extend(enumerate(HUD_ROUTES))
+        for rank, route in routes:
+            if (
+                rank is not None
+                and f"mode{rank}" not in remaining
+                and star.exists()
+                and not any(k.startswith("frame") for k in remaining)
+            ):
+                continue
             with tempfile.TemporaryDirectory(dir=root) as temp:
                 folder = Path(temp)
                 for p in original.iterdir():
@@ -324,18 +388,47 @@ def install(api, archive):
                 (folder / "out").mkdir()
                 (folder / "save_dat").mkdir()
                 shutil.copyfile(api / "lib/wrappers/d3d9.dll", folder / "d3d9.dll")
-                capture(wine, folder, n, route)
+                capture(wine, folder, n, route, rank)
                 if route == "00":
                     effects(output, folder / "out", n)
-                graphics(output, missing, surfaces(wine, api, folder))
-                print(code, route, len(missing), "remaining", flush=True)
-        publish(output, n, missing)
+                uploads = list(
+                    surfaces(wine, root, folder, star if route != "00" else None)
+                )
+                if missing:
+                    graphics(output, missing, uploads)
+                graphics(hud, remaining, uploads)
+                print(
+                    code,
+                    route,
+                    rank,
+                    len(missing),
+                    len(remaining),
+                    "remaining",
+                    flush=True,
+                )
+        if remaining or not star.exists():
+            raise ValueError(
+                f"Le0{n} HUD incomplete: {sorted(remaining)}, star={star.exists()}"
+            )
+        if not hud_only:
+            publish(output, n, missing)
+        dest = ROOT / f"Resources/LenEn/Le0{n}"
+        if not (dest / "catalog.lua").is_file():
+            raise ValueError("Run import_game.py first")
+        shutil.copytree(hud, dest / "hud", dirs_exist_ok=True)
+        (dest / "hud/ready.lua").write_text("return 1\n")
+        print(code, len(HUD[str(n)]) + 1, "HUD textures")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apitrace", required=True, type=Path)
+    parser.add_argument(
+        "--hud-only",
+        action="store_true",
+        help="Refresh only original sequence HUD assets",
+    )
     parser.add_argument("archives", type=Path, nargs="+")
     args = parser.parse_args()
     for archive in args.archives:
-        install(args.apitrace.resolve(), archive)
+        install(args.apitrace.resolve(), archive, args.hud_only)

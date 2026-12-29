@@ -182,6 +182,12 @@ local Banner=Class(object,{
     end,
     render=function(o)
         SetImageState('white','',Color(155,5,7,19))
+        if o.text and ui.OriginalHUD and ui.OriginalHUD.lenen.active() then
+            RenderRect('white',-145,131,-18,18)
+            SetImageState('white','',Color(255,255,255,255))
+            Render(o.timer<90 and o.title or o.subtitle,-7,0,0,.7)
+            return
+        end
         if o.nameplate then RenderRect('white',-138,138,-52,52)
         else RenderRect('white',-182,182,-96,184) end
         SetImageState('white','',Color(255,255,255,255))
@@ -247,6 +253,8 @@ return function(number)
     _G[game.code],_editor_class[game.code],GameContent.ports[game.level]=W,W,W
     local media=dofile('mod/GAME/ports/lenen/media.lua')(game)
     W.media=media
+    W.routes=game.routes
+    W.hudInstalled=FileExist(('Resources/LenEn/Le0%d/hud/ready.lua'):format(number))
     -- Sequence exit, chapter restart and normal completion can call stop twice.
     function W.stop()
         stop(media.active)
@@ -260,6 +268,19 @@ return function(number)
     local rows=dofile(game.path)
     local rewards=dofile(game.rewards)
     local bands={}
+    local spellGroups={}
+    for _,row in ipairs(rows) do
+        if not row.road and row.effect>0 then
+            local group=(row.character*7+row.rank)*10+row.stage
+            local list=spellGroups[group] or {}
+            spellGroups[group]=list
+            list[#list+1]=row
+            row.spellNo=#list
+        end
+    end
+    for _,list in pairs(spellGroups) do
+        for _,row in ipairs(list) do row.spellCount=#list end
+    end
     local function register(row)
         local chapter=row.stage==7 and 'EX' or tostring(row.stage)
         local band=('le%d_%d_%s'):format(number,row.stage,row.road and 'r' or row.mid and 'm' or 'b')

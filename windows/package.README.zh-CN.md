@@ -33,7 +33,7 @@ Lua脚本、启动及显示逻辑、文件索引、续玩源码指纹放在代�
 
 各作的练习、顺序和战记入口共用对应的 Sub 接口。更新这些 Lua 代码时，配套的 `LuaSTGSub.exe` 也需要重建。打包工具会检查程序是否包含六作的绑定和秋霜玉的导出函数。基础包沿用原来的两个 DLL。
 
-[连缘本地测试](../tools/lenen-tests/README.md)另外使用 x64 的 `bossrush_lenen.dll`。本地目录和运行库都已生成时，打包脚本将它放到 `LuaSTGSub.exe` 旁边。安装这两作需要接口版本 6 的 DLL、对应的关卡目录、`rewards.lua` 和 `media/ready.lua` 标记，单独替换代码 DAT 无法完成安装。这个 DLL 内含本机导入的原程序段，连同包含它的 ZIP 仅供本机验证。
+[连缘本地测试](../tools/lenen-tests/README.md)另外使用 x64 的 `bossrush_lenen.dll`。本地目录和运行库都已生成时，打包脚本将它放到 `LuaSTGSub.exe` 旁边。安装这两作需要接口版本 7 的 DLL、对应的关卡目录、`rewards.lua` 和 `media/ready.lua` 标记，单独替换代码 DAT 无法完成安装。顺序模式的原作界面还需要本机导入的 `hud` 目录及其 `ready.lua` 标记。这个 DLL 内含本机导入的原程序段，连同包含它的 ZIP 仅供本机验证。
 
 - TH11、TH12 和 TH16 通过 Sub 音频解码器读原始音效，支持 DAT 内路径。每个音效槽用一个 XAudio2 立体声声源，按原作参数分别计算左右声道衰减，接入原有音效音量设置。
 - TH16 直接向 Sub 当前的 D3D11 渲染目标提交图元。独立处理十种混合、顶点雾、深度读写、逐轴寻址和采样，提交后恢复 Sub 的绘制状态。

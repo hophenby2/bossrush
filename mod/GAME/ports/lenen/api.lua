@@ -15,7 +15,7 @@ if not pcall(ffi.typeof,'BRLE_Frame') then
                         const BRLE_Enemy* enemies; int live,activated,bombDamage,sound[54];
                         int kills,drops,collected,bombPickups,power,score,points,pickupCount;
                         const BRLE_Pickup* pickups;
-                        int lives,flower,bonus,phaseDrops,cancelDrops,hits,captures;} BRLE_Frame;
+                        int lives,flower,bonus,phaseDrops,cancelDrops,hits,captures,totalPoints;} BRLE_Frame;
         const BRLE_Frame* BRLE_Finish(void*,void*,int,int,int);
         int BRLE_Hit(void*);
         int BRLE_Exchange(void*);
@@ -48,7 +48,7 @@ local function lib()
     return library
 end
 function api.available(game)
-    local ok,result=pcall(function()return lib().BRLE_Version()==6 and lib().BRLE_Available(game) end)
+    local ok,result=pcall(function()return lib().BRLE_Version()==7 and lib().BRLE_Available(game) end)
     return ok and result==1
 end
 function api.open(game,row,seed)

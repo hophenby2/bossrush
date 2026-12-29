@@ -57,6 +57,7 @@ for game=1,2 do
         power=r.power
     end
     assert(r.collected>0 and power>0)
+    assert(r.totalPoints==20 and r.points==20,'HUD counters after first capture')
     for i=1,10 do
         local a=api.open(game,first,42)
         api.step(a,192,380,first.hp)

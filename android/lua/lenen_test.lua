@@ -7,6 +7,17 @@ function T.install(android)
     local f=assert(io.open(android and 'User/lenen-request.json' or assert(os.getenv('BOSSRUSH_MAC_CASE_CONFIG')),'rb'))
     local q=DeSerialize(f:read('*a'));f:close()
     local report={mode=q.mode,game=q.game,frames=0,cases={},renders=0,peak=0,lasers=0}
+    if q.portrait and not android then
+        AndroidPortrait=assert(loadfile('android/portrait.lua'))()
+        setting.androidPortrait=true
+        AndroidPortrait.enabled=function()return stage.current_stage and not stage.current_stage.is_menu end
+        AndroidPortrait.resetScreen=function()
+            if not AndroidPortrait.enabled() then return false end
+            screen.width,screen.height,screen.scale=540,960,setting.resy/960
+            screen.dx,screen.dy=(setting.resx-540*screen.scale)/2,0
+            return true
+        end
+    end
     local started,finished,current=false,false,nil
     local function save()
         local out=assert(io.open('User/lenen.json','wb'))
@@ -155,6 +166,9 @@ function T.install(android)
             if player and IsValid(player) then player.protect=600 end
         end
         assert(not frame(),'early exit')
+        if started and q.portrait and not android and AndroidPortrait.resetScreen() then
+            AndroidPortrait.layoutWorld()
+        end
         local scene=stage.current_stage
         if not started then
             if scene and scene.stage_name=='menu' and scene.timer>=90 then start() end
@@ -208,6 +222,13 @@ function T.install(android)
                 assert(report.pilot==('le%02d_p%d'):format(q.game,q.pilot),'pilot selection mismatch')
                 if q.fire then assert((report.friendly or 0)>0,'missing player projectiles') end
             end
+            if full then
+                assert((report.media.hud or 0)>0,'sequence HUD not rendered')
+                if q.complete then assert((report.media.hudBoss or 0)>0,'missing original boss HUD') end
+                if q.portrait then assert(report.media.hudLayout=='portrait','orientation mismatch') end
+            else
+                assert(not report.media.hud,'sequence HUD leaked outside the route')
+            end
             if full and q.pilot then
                 local e=report.economy
                 assert(e.phaseDrops>0 and e.cancelDrops>0,'missing phase item generation')
@@ -257,6 +278,18 @@ function T.install(android)
             end
             if current and IsValid(current) and current.lenen then
                 report.renders=report.renders+1
+                if q.capture and report.media.hud and not report.hudSnapshot and not current.lenen.row.road
+                    and current.lenen.row.effect>0 and current.lenen.tick>=120 then
+                    plus.CreateDirectory('snapshot')
+                    report.hudSnapshot='snapshot/sequence-hud.png'
+                    Snapshot(report.hudSnapshot)
+                end
+                if q.capture and report.media.hud and current.lenen.row.extension
+                    and not report.longClockSnapshot and current.lenen.tick>=120 then
+                    plus.CreateDirectory('snapshot')
+                    report.longClockSnapshot='snapshot/sequence-clock.png'
+                    Snapshot(report.longClockSnapshot)
+                end
                 if q.capture and not report.snapshot and current.lenen.tick>=480 then
                     plus.CreateDirectory('snapshot')
                     report.snapshot='snapshot/lenen-'..q.game..'.png'

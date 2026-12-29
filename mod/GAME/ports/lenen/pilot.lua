@@ -51,7 +51,7 @@ return function(game,api,laser,retire,art,media)
         local lives=(rank==0 or rank==1 or rank==4) and 3 or 2
         s.life,s.bombs,s.power=lives,stocks[m.character+1],power
         s.startPower=power
-        s.lenen,s.flash,s.flower,s.points=true,0,0,0
+        s.lenen,s.flash,s.flower,s.points,s.totalPoints=true,0,0,0,0
         v.lifeleft,v.bomb,v.bomb_used,v.graze=s.life,s.bombs,0,0
     end
     function A.miss(p,s)
@@ -63,7 +63,7 @@ return function(game,api,laser,retire,art,media)
     local function award(s,a,state)
         state.bombs=state.bombs+a.bombPickups-s.addedBombs
         state.life=state.life+a.lives-s.addedLives
-        state.points,state.flower=a.points,a.flower
+        state.points,state.totalPoints,state.flower=a.points,a.totalPoints,a.flower
         s.score,s.addedBombs,s.addedLives=a.score,a.bombPickups,a.lives
         s.collected,s.drops,s.kills=a.collected,a.drops,a.kills
         s.phaseDrops,s.cancelDrops,s.hits=a.phaseDrops,a.cancelDrops,a.hits

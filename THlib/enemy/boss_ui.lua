@@ -21,6 +21,7 @@ boss.ui = Class(object)
 function boss.ui.renderHPRing(self)
     -- 随机模式由共用HUD统一绘制，避免宿主Boss出现两层血圈。
     if RogueBossHUD and RogueBossHUD.enabled() then return end
+    if self.boss.lenen and ui.OriginalHUD and ui.OriginalHUD.lenen.active() then return end
     hpRing.drawActors(self)
 end
 function boss.ui:init(system, b)

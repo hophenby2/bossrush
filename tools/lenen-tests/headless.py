@@ -58,6 +58,25 @@ def continuous_tasks(game, match_pilot=False):
         }
 
 
+def check_hud(task, report):
+    if task["mode"] != "sequence" or task.get("chapter"):
+        return
+    _, pilot, rank = task["key"].split("_")
+    media = report["media"]
+    if media.get("hudPilot") != task.get("pilot", int(pilot)) or media.get(
+        "hudRank"
+    ) != int(rank):
+        raise ValueError(f"Wrong sequence panel for {task}: {media}")
+    if task.get("capture") and not report.get("hudSnapshot"):
+        raise ValueError(f"No spell HUD captured for {task}")
+    if (
+        task.get("capture")
+        and report.get("extension")
+        and not report.get("longClockSnapshot")
+    ):
+        raise ValueError(f"No extension clock captured for {task}")
+
+
 def run(app, out, task, timeout):
     task = task.copy()
     expected = task.pop("expected", None)
@@ -78,7 +97,7 @@ def run(app, out, task, timeout):
         BOSSRUSH_MAC_HEADLESS="1",
         BOSSRUSH_MAC_TEST="lenen",
         BOSSRUSH_MAC_CASE_CONFIG=str(config),
-        BOSSRUSH_MAC_DIAGNOSTIC_SIZE="960x720",
+        BOSSRUSH_MAC_DIAGNOSTIC_SIZE="640x1080" if task.get("portrait") else "960x540",
     )
     env.pop("BOSSRUSH_MAC_LENEN_BOMB_INTERVAL", None)
     if task.get("bombInterval"):
@@ -109,7 +128,10 @@ def run(app, out, task, timeout):
         if ended != expected:
             print(work.name, "expected", expected, "finished", ended, flush=True)
             return False
-    return result.returncode == 0 and data.get("passed") is True
+    if result.returncode or data.get("passed") is not True:
+        return False
+    check_hud(task, data)
+    return True
 
 
 def main():
@@ -139,6 +161,11 @@ def main():
         help="Use each original shooter on its own routes and practice extensions",
     )
     parser.add_argument("--capture", action="store_true")
+    parser.add_argument(
+        "--portrait",
+        action="store_true",
+        help="Exercise portrait rendering in the hidden Mac client",
+    )
     parser.add_argument("--fire", action="store_true")
     parser.add_argument(
         "--track",
@@ -222,7 +249,12 @@ def main():
             tasks.append({"mode": "war", "game": game, "complete": True})
     tasks.sort(key=lambda t: -t.get("phases", 0))
     for task in tasks:
-        task.update(capture=args.capture, fire=args.fire, track=args.track)
+        task.update(
+            capture=args.capture,
+            fire=args.fire,
+            track=args.track,
+            portrait=args.portrait,
+        )
         if task["mode"] == "war":
             task["road"] = args.road_war
         elif args.pilot is not None:

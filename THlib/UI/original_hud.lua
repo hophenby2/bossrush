@@ -1,15 +1,17 @@
 -- 顺序模式使用原作front/ascii的像素与动画；竖屏只重排这些组件。
 -- 界面对象只读取资源账本；动画状态留在stage对象，不写入存档或录像初态。
-local H={}
+local H={lenen=dofile('mod/GAME/ports/lenen/hud.lua')}
 local A=OriginalANM
 local floor,min,max=math.floor,math.min,math.max
 local WHITE={255,255,255}
 function H.enabled(scene)
+    if H.lenen.active(scene) then return true end
     scene=scene or stage.current_stage
     return scene and not scene.is_menu and SequenceResources and SequenceResources.state()
         and screen.width>screen.height and not (AndroidPortrait and AndroidPortrait.enabled())
 end
 function H.layout(scene)
+    if H.lenen.active(scene) then H.lenen.layout();H.shifted=true;return end
     if TH52 and TH52.hud.active()then TH52.hud.layout();H.shifted=true;return end
     if TH53 and TH53.hud.active()then TH53.hud.layout();H.shifted=true;return end
     if TH51 and TH51.hud.active()then TH51.hud.layout();H.shifted=true;return end
@@ -185,6 +187,7 @@ local function current()
     return scene and scene.original_ui
 end
 function H.frame()
+    if H.lenen.active() then H.lenen.frame();return true end
     H.layout()
     if TH50 and TH50.hud.active()then return true end
     if TH49 and TH49.hud.active()then return true end
@@ -277,6 +280,8 @@ local function modernPanel(o,s)
     faithPanel(o,s)
 end
 function H.draw()
+    local port=H.lenen.active()
+    if port then H.lenen.draw(port);return true end
     if TH50 and TH50.hud.active()then return true end
     if TH49 and TH49.hud.active()then return true end
     if TH47 and TH47.hud.active()then return true end

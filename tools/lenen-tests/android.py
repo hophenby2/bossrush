@@ -6,7 +6,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from headless import continuous_tasks
+from headless import check_hud, continuous_tasks
 
 PACKAGE = "org.bossrush.hd"
 USER = "files/bossrush-six-validation/User"
@@ -145,6 +145,7 @@ def main():
             print(report, flush=True)
             if not report["passed"] or "GL error=0" not in report["renderer"]:
                 raise RuntimeError("Client validation failed")
+            check_hud(request, report)
             ended = [
                 c["id"] for c in report["cases"] if c.get("ended") and c["tick"] > 0
             ]
