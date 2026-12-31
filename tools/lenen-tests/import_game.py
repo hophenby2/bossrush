@@ -24,7 +24,20 @@ class Le02(Reference):
     assign, init, end_init = 0x42C2A0, 0x426440, 0x427C4B
 
 
-GAMES = {1: (Reference, 3, 185), 2: (Le02, 4, 141)}
+class Le03(Reference):
+    digest = "955cd8fe51cd95813decf1d429578b9844a63ef9a5b8ebf048be5c2322ca1426"
+    sections = (
+        (0x401000, 0x400, 0x3D728A),
+        (0x7D9000, 0x3D7800, 0x9C4D8),
+        (0x876000, 0x473E00, 0x199C00),
+    )
+    memset = 0x6EBA80
+    assign, init, end_init = 0x42F210, 0x427B70, 0x429C83
+    table_offsets = (0x38C8, 0x19C, 0x64C, 0xAFC, 0xFAC)
+    stages = 8
+
+
+GAMES = {1: (Reference, 3, 185), 2: (Le02, 4, 141), 3: (Le03, 4, 195)}
 
 
 def read_source(archive):
@@ -55,20 +68,35 @@ def cases(n, exe, names):
     used = set()
     for character in range(characters):
         for rank in range(7):
-            ordinal = [0] * 8
+            ordinal = [0] * (profile.stages + 1)
             for stage, slot, addr, hp, limit, value, effect in ref.table(
                 character, rank
             ):
-                if (rank >= 4) != (stage == 7):
+                if (rank >= 4) != (stage >= 7):
                     continue
-                mid, final, extension = ref.get(MANAGER + 0x1434 + stage * 12, "3i")
+                endpoints = 0x145C if n == 3 else 0x1434
+                mid, final, extension = ref.get(MANAGER + endpoints + stage * 12, "3i")
+                if n == 3 and final == -1:
+                    # Stages 4, 6 and the hidden Extra have only one encounter.
+                    mid, final = -1, mid
                 # Le02 0x428a6d checks three endpoints. Stage 6 has a separate final spell.
                 if slot > final and slot != extension:
                     continue
                 title = ""
+                changes = []
                 if effect > 0:
                     if n == 1:
                         path = spell_filename(stage, character, ordinal[stage], rank)
+                    elif n == 3 and stage == 4:
+                        path = f"spell_4_{character}_{ordinal[stage]}_{rank}.txt"
+                    elif n == 3 and stage == 6 and ordinal[stage] == 4:
+                        # 429ce3 selects fixed titles 4..8. 45b4d0 changes them
+                        # within the same attack; these are not extra HP bars.
+                        path = "spell_6_4_0.txt"
+                        for index in range(5, 9):
+                            sub = f"spell_6_{index}_0.txt"
+                            changes.append(names[sub])
+                            used.add(sub)
                     else:
                         path = f"spell_{stage}_{ordinal[stage]}_{0 if rank >= 4 else rank}.txt"
                     title = names[path]
@@ -96,6 +124,7 @@ def cases(n, exe, names):
                         "effect": effect,
                         "reward": value,
                         "title": title,
+                        **({"changes": changes} if changes else {}),
                     }
                 )
     if len(used) != name_count or used != names.keys():
@@ -106,6 +135,8 @@ def cases(n, exe, names):
 
 
 def lua(value):
+    if isinstance(value, list):
+        return "{" + ",".join(lua(v) for v in value) + "}"
     if isinstance(value, str):
         return json.dumps(value.replace("\r", ""), ensure_ascii=False)
     return str(value).lower()
@@ -119,19 +150,23 @@ def stages(n, exe, rows, directory):
     for pilot in range(pilots):
         for rank in range(7):
             list(ref.table(pilot, rank))
-            for stage in range(1, 8):
-                clocks[pilot, rank, stage] = ref.get(MANAGER + 0xFC + 12 * stage, "iii")
+            for stage in range(1, profile.stages + 1):
+                clock = 0x124 if n == 3 else 0xFC
+                times = ref.get(MANAGER + clock + 12 * stage, "iii")
+                if n == 3 and stage in (4, 6, 8):
+                    times = 0, times[0], -1
+                clocks[pilot, rank, stage] = times
     result, scenes, seen = [], {}, set()
     for row in rows:
         stage, pilot, rank = row["stage"], row["character"], row["rank"]
         mid, boss, _ = clocks[pilot, rank, stage]
         # 492826 selects either Extra route in Le01, 486526 selects the shared Le02 Extra scene.
         branch = int(n == 1 and stage == 7 and pilot != 0)
-        source_rank = 4 if stage == 7 else rank
+        source_rank = 4 if stage >= 7 else rank
         source = f"scene-{n}-{stage}-{source_rank}-{branch}.json"
         if source not in scenes:
             actors = json.loads((directory / source).read_text())
-            if not actors or any(
+            if (not actors and not (n == 3 and stage == 8)) or any(
                 x["index"] != i or not 0 <= x["time"] < boss
                 for i, x in enumerate(actors)
             ):
@@ -163,17 +198,22 @@ def stages(n, exe, rows, directory):
                     }
                 )
             else:
-                # Le01 stage 6 has no wave after the midboss. Preserve the gap in order play.
+                # Keep the silent interval, e.g. Le01 stage 6 or Le03 EX+α.
                 row["waitBefore"] = end - start
         if (
             not row["mid"]
             and not row["extension"]
             and result
-            and (result[-1].get("mid") or result[-1].get("road"))
+            and (
+                result[-1].get("mid")
+                or result[-1].get("road")
+                or (n == 3 and stage == 8 and row["slot"] == 0)
+            )
+            and not (n == 3 and stage == 4)
         ):
             row["nameplate"] = 8 if n == 1 and stage == 3 and pilot == 1 else stage
         result.append(row)
-    if len(scenes) != (26 if n == 1 else 25):
+    if len(scenes) != (25 if n == 2 else 26):
         raise ValueError("Missing original scenes")
     if len({row["id"] for row in result}) != len(result):
         raise ValueError("Conflicting boss or road ID")
@@ -217,6 +257,7 @@ BOSS_NAMES = {
         "Yabusame",
     ),
     2: ("Jun", "Shou", "Lumen", "Hibaru", "Sukune", "Yaorochi", "Saragimaru"),
+    3: ("sese", "tsugumi", "iyo", None, "humikado", "shion", "tenkai", "exsese"),
 }
 
 
@@ -227,7 +268,7 @@ def install_titles(archive, n, output):
             for s in z.namelist()
             if "text_img/" in s and s.endswith(".png")
         }
-        for stage in range(1, 8):
+        for stage in range(1, GAMES[n][0].stages + 1):
             for k in (0, 1):
                 dest = output / f"stage-{stage}-{k}.png"
                 dest.write_bytes(z.read(png[f"stage_name/stage_title_{stage}_{k}.png"]))
@@ -235,13 +276,19 @@ def install_titles(archive, n, output):
                 z.read(png[f"stage_text/stage_text_{stage:02d}.png"])
             )
         # The last playable character (Suzumi) has no loose action plates.
-        for index in range(GAMES[n][1] - 1):
+        for index in range(6 if n == 3 else GAMES[n][1] - 1):
             for ability in ("bom", "flash"):
                 target = output / f"{ability}-{index}.png"
                 target.write_bytes(
-                    z.read(png[f"bom_name/{ability}_name_{index:02}.png"])
+                    z.read(
+                        png[
+                            f"bom_name/{'flash_bom' if n == 3 and ability == 'flash' else ability}_name_{index:02}.png"
+                        ]
+                    )
                 )
         for i, name in enumerate(BOSS_NAMES[n], 1):
+            if name is None:
+                continue
             (output / f"name-{i}.png").write_bytes(
                 z.read(png[f"boss_name/{name}_name.png"])
             )
@@ -255,12 +302,14 @@ def install_story(archive, n, output):
             for p in z.namelist()
             if "/talk_dat/" in p and p.endswith(".txt")
         }
-        if len(files) != (51 if n == 1 else 72):
+        if len(files) != {1: 51, 2: 72, 3: 80}[n]:
             raise ValueError("Missing dialogue files")
         for pilot in range(GAMES[n][1]):
             content = ["return {"]
-            for stage in (*range(1, 8), 99):
+            for stage in (*range(1, GAMES[n][0].stages + 1), 99):
                 count = n + 1 if stage == 99 else 3 if stage == 7 else 2
+                if n == 3:
+                    count = {5: 3, 6: 1, 7: 3, 99: 3}.get(stage, 2)
                 content.append(f"  [{stage}]={{")
                 for part in range(count):
                     name = f"talk_{stage}_{pilot}_{part}.txt"

@@ -1,4 +1,4 @@
-"""Import the verified render surfaces and short sound effects of Le01/02 1.20a.
+"""Import the verified render surfaces and short sound effects of Le01/02 1.20a and Le03 1.21a.
 Only the stock executable loads its game archive. Captures stay local.
 """
 
@@ -31,11 +31,13 @@ TRACER = {
 SITES = {
     1: (0x4BDE27, 0x4BEE87, 0x4BF025, SCENE[1][1]),
     2: (0x4B1B27, 0x4B2B97, 0x4B2D35, SCENE[2][1]),
+    3: (0x4D7CD7, 0x4D8D59, 0x4D8F33, SCENE[3][1]),
 }
 # Include both third-stage bosses and every selectable shooter.
 ROUTES = {
     1: ("10", "21", "30", "31", "41", "52", "60", "70"),
     2: ("11", "12", "20", "30", "33", "41", "50", "61", "70"),
+    3: ("10", "21", "32", "43", "40", "41", "42", "50", "60", "70", "80"),
 }
 
 
@@ -103,7 +105,7 @@ def capture(wine, folder, n, route, rank=None):
     env = dict(
         os.environ,
         TRACE_FILE="game.trace",
-        BR_LE_OUTPUT="1",
+        BR_LE_OUTPUT="3" if n == 3 else "1",
         WINEDLLOVERRIDES=(
             "mscoree,mshtml,winecoreaudio.drv,xaudio2_8,xaudio2_7=;d3d9=n,b;dsound="
             + ("n" if boot else "b")
@@ -149,12 +151,12 @@ def capture(wine, folder, n, route, rank=None):
             send(*(f"break *{a:#x}" for a in sites), "cont")
             wait(f"Stopped on breakpoint 1 at 0x0*{sites[0]:x}")
             if boot:
-                # One synchronous menu load for a stable order of the 53 SE requests.
+                # One synchronous menu load for a stable order of the short SE requests.
                 send("set *(unsigned int*)($esp+0) = 0", "cont")
             else:
                 stage, pilot = map(int, route)
                 if rank is None:
-                    rank = 4 if stage == 7 else 0
+                    rank = 4 if stage >= 7 else 0
                 send(
                     f"set *(unsigned int*)($edi+0x30) = {stage}",
                     f"set *(unsigned int*)($edi+0x34) = {rank}",
@@ -163,7 +165,7 @@ def capture(wine, folder, n, route, rank=None):
                 )
             wait(f"Stopped on breakpoint 2 at 0x0*{sites[1]:x}")
             if not boot:
-                send("x/2x $ecx+0x23c")
+                send("x/2x $ecx+0x2a4" if n == 3 else "x/2x $ecx+0x23c")
                 wait(rf"0x[0-9a-f]+: +0000000{rank} 0000000{stage}")
                 send("detach")
             send("quit")
@@ -348,7 +350,11 @@ def publish(output, game, missing):
             shutil.copyfile(f, target / f.name)
     (target / "ready.lua").write_text("return 1\n")
     print(
-        f"Le0{game}", len(SOURCES[str(game)]["graphics"]), "textures, 53 effect slots"
+        f"Le0{game}",
+        len(SOURCES[str(game)]["graphics"]),
+        "textures,",
+        len(SOURCES[str(game)]["effects"]),
+        "effect slots",
     )
 
 
@@ -359,7 +365,8 @@ def install(api, archive, hud_only=False):
         n = int(code[-1])
         original = app / "Contents/Resources/game"
         if sha(original / f"{code}.exe") != GAMES[n][0].digest:
-            raise ValueError("Expected the original 1.20a package")
+            version = "1.21a" if n == 3 else "1.20a"
+            raise ValueError(f"Expected the original {code} {version} package")
         wine = setup(root, api)
         output = root / "media"
         output.mkdir()
@@ -369,7 +376,11 @@ def install(api, archive, hud_only=False):
         remaining = HUD[str(n)].copy()
         star = hud / "star.png"
         routes = [] if hud_only else [(None, r) for r in ("00", *ROUTES[n])]
-        routes.extend(enumerate(HUD_ROUTES))
+        routes.extend(
+            enumerate(
+                ("10", "21", "32", "43", "70", "80", "72") if n == 3 else HUD_ROUTES
+            )
+        )
         for rank, route in routes:
             if (
                 rank is not None

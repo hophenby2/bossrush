@@ -30,6 +30,16 @@ lstg.var.sequence_practice_chapter='1'
 assert(not p.originalCanvas())
 assert(select(2,p.bombButton())>w.scrb and select(2,p.pauseButton())<w.scrt)
 lstg.var.sequence_practice_chapter=nil
+for game=1,3 do
+    local level=51+game
+    GameContent.ports[level]=port
+    stage.current_stage.level=level
+    lstg.var.sequence_key=('le%02d_0_1'):format(game)
+    assert(h.active()==port)
+    lstg.var.sequence_practice_chapter=game==3 and 'EX+α' or 'EX'
+    assert(not h.active())
+    lstg.var.sequence_practice_chapter=nil
+end
 port.hudInstalled=false
 assert(not h.active())
 port.hudInstalled=true
@@ -37,4 +47,4 @@ setting.androidPortrait=false
 screen.width,screen.height=960,540
 h.layout()
 assert(w.scrl==156 and w.scrr==588 and w.scrb==18 and w.scrt==522)
-print('Le01/02 HUD layout and touch controls verified')
+print('Le01/02/03 HUD layout and touch controls verified')

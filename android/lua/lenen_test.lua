@@ -53,7 +53,7 @@ function T.install(android)
             local target=not s.row.road and current
             -- Suzumi's shots orbit the player below power 100 (47fa40).
             -- Approach with direction keys only. Do not inject power or pickups.
-            if q.pilot==q.game+1 and player.lenenGun then
+            if q.pilot==math.min(3,q.game+1) and player.lenenGun then
                 local near=NativePlayers.state().power<100
                 if near and s.mobs then
                     local best=math.huge
@@ -79,7 +79,8 @@ function T.install(android)
         report.economy={power=stats.power,start=stats.startPower,drops=gun.drops or 0,
             life=stats.life,bombs=stats.bombs,points=stats.points,flower=stats.flower,
             livesEarned=gun.addedLives,phaseDrops=gun.phaseDrops,cancelDrops=gun.cancelDrops,
-            hits=gun.hits,captures=gun.captures,
+            hits=gun.hits,captures=gun.captures,member=gun.member,souls=stats.souls,
+            reserve=stats.reservePower,bottle=stats.bottle,
             collected=gun.collected or 0,kills=gun.kills or 0,score=gun.score or 0}
     end
     local function start()
@@ -134,7 +135,7 @@ function T.install(android)
         report.catalogue=#practice.cards(level)
         assert(report.catalogue==#w.rows,'practice catalogue mismatch')
         report.chapters=#practice.chapters(level)
-        assert(report.chapters==(q.game==1 and 81 or 108),'practice chapter mismatch')
+        assert(report.chapters==(q.game==1 and 81 or q.game==3 and 120 or 108),'practice chapter mismatch')
         local default=dofile('mod/practice_players.lua').default(level)
         assert(default:match('^project:'),'missing project pilot')
         ran:Seed(42);math.randomseed(42)
@@ -184,13 +185,22 @@ function T.install(android)
                 local gun=player.lenenGun
                 report.pilot=player.machine.id
                 local stats=NativePlayers.state()
-                if q.testMiss and not report.miss and s.tick==210 then
-                    local before={life=stats.life,power=stats.power,bombs=stats.bombs,drops=gun.drops or 0}
+                -- Le03 switches to the reserve. Wait until its power differs
+                -- from the damaged member's so the test can detect a lost swap.
+                if q.testMiss and not report.miss and (q.game~=3 and s.tick==210
+                    or q.game==3 and s.tick>=210 and stats.reservePower~=math.max(0,stats.power-100)) then
+                    local before={life=stats.life,power=stats.power,bombs=stats.bombs,drops=gun.drops or 0,
+                        reserve=stats.reservePower,member=gun.member}
                     NativePlayers.miss(player,true)
-                    assert(stats.life==before.life-1 and stats.power==math.max(0,before.power-100))
+                    local power=q.game==3 and before.reserve or math.max(0,before.power-100)
+                    assert(stats.life==before.life-1 and stats.power==power)
                     report.miss={before=before,life=stats.life,power=stats.power,bombs=stats.bombs,frame=report.frames}
                 elseif report.miss and not report.miss.resumed and not PlayerRespawn.locked(player)
                     and player.death==0 and (not q.fire or (gun.count or 0)+(gun.beams or 0)>0) then
+                    if q.game==3 then
+                        assert(gun.member==1-report.miss.before.member,'miss did not switch pilot')
+                        report.miss.member=gun.member
+                    end
                     report.miss.resumed=report.frames-report.miss.frame
                 end
                 recordEconomy(gun,stats)
@@ -209,6 +219,7 @@ function T.install(android)
         if full and run then
             report.extension=run.lenenExtension
             report.gateFlower=run.lenenFlower
+            report.gateSouls=run.lenenSouls
             report.ending=run.lenenEnding
         end
         local done=not full or (run and run.finished and run.won)
@@ -241,13 +252,16 @@ function T.install(android)
                     end
                 end
             end
+            if full and q.game==3 and q.key:match('_[456]$') then
+                assert(report.gateSouls and (report.gateSouls>=1000)==(n>23),'unexpected EX+α branch')
+            end
             if q.testMiss then
                 assert(report.miss and report.economy.drops>=report.miss.before.drops+10,'no miss drops')
                 assert(report.miss.resumed,'pilot failed to resume after a miss')
             end
             if q.testBomb then
                 assert(report.bomb,'bomb not activated')
-                assert(report.grazeTest==6000,'flash did not charge')
+                assert(report.grazeTest==(q.game==3 and 4000 or 6000),'flash did not charge')
                 assert(report.flash,'flash did not activate')
             end
             if q.road then assert(report.cases[1].road,'war did not choose a road') end

@@ -20,7 +20,7 @@ local Panel=Class(object,{
         o.layer,o.group,o.bound,o.colli=LAYER.TOP,GROUP.GHOST,false,false
         o.stats=media.stats
         o.actor=media.image('boss',media.boss(row,false),0)
-        o.pilot=media.image('pilot',row.character,0)
+        o.pilot=media.image('pilot',media.portrait(row.character),0)
     end,
     render=function(o)
         if not o.lines then return end
@@ -76,7 +76,7 @@ return function(game,media)
             held=fire and held+1 or 0
             if held>=24 and KeyIsDown('slow') then break end
             if ending and not locked and (KeyIsPressed('left') or KeyIsPressed('right')) then
-                part=(part+(KeyIsPressed('left') and -1 or 1))%(game.game+1)
+                part=(part+(KeyIsPressed('left') and -1 or 1))%math.min(game.game+1,3)
                 index=1
             elseif KeyIsPressed('shoot') or held>=30 and held%8==0 then index=index+1 end
         end

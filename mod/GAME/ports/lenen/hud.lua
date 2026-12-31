@@ -1,4 +1,4 @@
--- Le01 / Le02 1.20a. Screen-space coordinates use the original 640 x 480
+-- Le01 / Le02 1.20a and Le03 1.21a. Screen-space coordinates use the original 640 x 480
 -- render target, origin at the upper left. Never change the simulation world.
 local H={}
 local floor,min,max,ceil=math.floor,math.min,math.max,math.ceil
@@ -117,7 +117,7 @@ local function panel(h,port)
     local lives,bombs,power,flash,points,total,cloud
     if machine then
         lives,bombs=s.life,s.bombs
-        power,flash=s.power,s.flash/6000
+        power,flash=s.power,s.flash/(s.flashMax or 6000)
         points,total,cloud=s.points,s.totalPoints,s.flower
     else
         lives=ui.RunHUD.spareLives()
@@ -147,6 +147,12 @@ local function panel(h,port)
     RenderTexture(strip,'',{7.5,20,.5,260,15,white},{7.5,280,.5,0,15,white},
         {22.5,280,.5,0,0,white},{22.5,20,.5,260,0,white})
     if h.game==2 then flower(h,min(5000,max(0,cloud or 0))) end
+    if h.game==3 and machine then
+        sprite(h,'vessel',455,277,149,138)
+        local tint=s.bottle>0 and Color(255,255,230,148) or white
+        text(tostring(s.souls),530,335,1,'center',tint)
+        text(('%.2f'):format(s.reservePower/100),530,367,.72,'center')
+    end
     local key='mode'..h.entry.rank
     local w,ht=GetTextureSize(texture(h,key))
     sprite(h,key,530-w/2,440-ht/2)
@@ -189,8 +195,9 @@ local function boss(h,b,port)
     if row.effect>0 then
         sprite(h,'spell',170,19,nil,nil,Color(255,165,148,142))
         text(('[ %02d / %02d ]'):format(row.spellNo,row.spellCount),41,39,.72)
-        local size=min(.8,284/(16*max(1,select(2,row.title:gsub('[^\128-\191]','')))))
-        text(row.title,401,39,size,'right')
+        local title=session.title or row.title
+        local size=min(.8,284/(16*max(1,select(2,title:gsub('[^\128-\191]','')))))
+        text(title,401,39,size,'right')
     end
     sprite(h,'enemy',199+b.x,464)
     local stats=port.media.stats

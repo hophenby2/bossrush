@@ -6,7 +6,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from headless import check_hud, continuous_tasks
+from headless import check_hud, continuous_tasks, expected_route
 
 PACKAGE = "org.bossrush.hd"
 USER = "files/bossrush-six-validation/User"
@@ -21,7 +21,7 @@ def main():
     parser.add_argument("--adb", default="adb")
     parser.add_argument("--serial", required=True)
     parser.add_argument("--out", required=True, type=Path)
-    parser.add_argument("--game", type=int, choices=(1, 2), required=True)
+    parser.add_argument("--game", type=int, choices=(1, 2, 3), required=True)
     parser.add_argument(
         "--mode", choices=("practice", "sequence", "war"), default="practice"
     )
@@ -66,7 +66,7 @@ def main():
         optional = request.pop("optional", None)
     request.update(fire=args.fire, track=args.track, steps=24)
     if args.pilot is not None:
-        if args.mode == "war" or not 0 <= args.pilot < args.game + 2:
+        if args.mode == "war" or not 0 <= args.pilot < min(4, args.game + 2):
             parser.error("Choose a valid practice or sequence pilot")
         request["pilot"] = args.pilot
         request["testBomb"] = args.test_bomb
@@ -149,10 +149,7 @@ def main():
             ended = [
                 c["id"] for c in report["cases"] if c.get("ended") and c["tick"] > 0
             ]
-            if report.get("extension"):
-                if report["extension"] != optional or not report.get("pilot"):
-                    raise ValueError("Unexpected extension")
-                expected = [*expected, optional]
+            expected = expected_route(expected, optional, report)
             if not ended or (expected is not None and ended != expected):
                 raise RuntimeError(f"Expected {expected}, finished {ended}")
             return

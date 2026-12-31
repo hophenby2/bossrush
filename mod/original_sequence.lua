@@ -100,12 +100,13 @@ local function ordinaryChapter(scene,chapter)
         if rows[index].waitBefore then task.Wait(rows[index].waitBefore) end
         local row=story and rows[index].unit.sc_group[1].card.lenen
         if row and not row.road then
+            local split=port.game==3 and (row.stage==5 or row.stage==7) or port.game~=3 and row.stage>=6
             if row.mid and not midSeen then
                 midSeen=true
-                if row.stage>=6 then story(row,0) end
+                if split then story(row,0) end
             elseif not row.mid and not bossSeen then
                 bossSeen=true
-                story(row,row.stage>=6 and 1 or 0)
+                story(row,split and 1 or 0)
             end
         end
         local actors=spawn(rows,index,last)
@@ -122,7 +123,7 @@ local function ordinaryChapter(scene,chapter)
                 local ending=extra and 2 or (run.continues or 0)>0 and 1 or 0
                 run.lenenEnding=ending
                 story(row,ending,true,player and player.lenenGun~=nil)
-            else story(row,row.stage==7 and 2 or 1) end
+            else story(row,(row.stage==7 or port.game==3 and row.stage==5) and 2 or 1) end
         end
         index=last+1
     end
@@ -233,10 +234,19 @@ function S.run(scene,key,first)
             elseif GameContent and GameContent.ports[chapter.level] then GameContent.ports[chapter.level].runChapter(scene,chapter)
             elseif source then continuousChapter(scene,chapter,source) else ordinaryChapter(scene,chapter) end
             run.completed=index
+            -- 1.21a, 4f57f2..4f580e. The separate EX+α practice entry
+            -- remains selectable regardless of the preceding Extra run.
+            if entry.native=='lenen' and entry.level==54 and chapter.name=='EX'
+                and not lstg.var.sequence_practice_chapter then
+                local state=NativePlayers.state()
+                run.lenenSouls=state and state.lenen and state.souls or 0
+                if run.lenenSouls<1000 then run.total=index end
+            end
             if SequenceResources then SequenceResources.endChapter(index) end
             resources=SequenceResources and SequenceResources.state()
             if resources and resources.game==8 and resources.clock>=12 and index<#chapters then S.finish(scene,false);return end
             if scene.sequence_finished then return end
+            if run.lenenSouls and run.lenenSouls<1000 then break end
         end
     end
     S.finish(scene,true)

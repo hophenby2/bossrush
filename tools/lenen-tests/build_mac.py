@@ -15,8 +15,8 @@ TOOL=Path(__file__).resolve().parent
 
 def prepare(archive,dist):
     with ZipFile(archive) as z:
-        names=[n for n in z.namelist() if re.fullmatch(r'(?:[^/]+/)?Le0[12]\.exe',n,re.I)]
-        if len(names)!=1:raise ValueError('未识别到唯一的 Le01.exe 或 Le02.exe')
+        names=[n for n in z.namelist() if re.fullmatch(r'(?:[^/]+/)?Le0[123]\.exe',n,re.I)]
+        if len(names)!=1:raise ValueError('未识别到唯一的 Le01.exe、Le02.exe 或 Le03.exe')
         entry=names[0]
         base=entry[:-8]
         code='Le0'+entry[-5]

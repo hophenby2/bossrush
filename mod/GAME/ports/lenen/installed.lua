@@ -2,6 +2,7 @@
 local games={
     {game=1,level=52,code='TH54',title='连缘无现里',routes={'藪雨','玄鳥','雀巳'}},
     {game=2,level=53,code='TH55',title='连缘蛇丛剑',routes={'藪雨','玄鳥','黒巫鳥','雀巳'}},
+    {game=3,level=54,code='TH56',title='连缘灵烈传',routes={'藪雨＆玄鳥','八尾呂智＆宿禰','黒巫鳥＆蛇穴丸','雀巳'}},
 }
 local installed={}
 local api

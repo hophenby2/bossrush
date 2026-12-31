@@ -130,9 +130,10 @@ function H.resources(x1,x2,top,alpha)
         if native.lenen then
             rows[4]={'Bomb',native.bombs}
             rows[#rows+1]={'火力',native.power..' / 500'}
-            rows[#rows+1]={'Flash',('%d%%'):format(math.floor(native.flash/60))}
+            rows[#rows+1]={'Flash',('%d%%'):format(math.floor(native.flash*100/(native.flashMax or 6000)))}
             rows[#rows+1]={'点数',native.points}
             if native.level==53 then rows[#rows+1]={'云花',native.flower..' / 5000'} end
+            if native.level==54 then rows[#rows+1]={'灵魂',native.souls} end
         elseif native.level==38 then
             rows[#rows+1]={'火力',native.power..' / 400'}
             rows[#rows+1]={'星屑',native.star..' / 3000'}

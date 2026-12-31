@@ -46,7 +46,7 @@ local function laser(s,b,tick)
     o.media=s.media
     o.sprite=s.media.image('b',b.kind,math.max(b.color,0))
     o.opacity=math.max(0,math.min(255,b.alpha))
-    if s.pilot then o.dmg=b.damage*115.5/9300 end
+    if s.pilot then o.dmg=b.damage*s.media.damageUnit end
     local v=b.corners
     o.x0,o.y0,o.x1,o.y1=v[0]-192,224-v[1],v[2]-192,224-v[3]
     o.x2,o.y2,o.x3,o.y3=v[4]-192,224-v[5],v[6]-192,224-v[7]
@@ -66,6 +66,7 @@ end
 local function sync(s,frame)
     local tick=frame.tick
     s.media.sounds(frame)
+    if s.row.changes then s.title=s.row.changes[frame.titleIndex] or s.row.title end
     local gun=player and player.lenenGun
     for i=0,frame.count-1 do
         local b=frame.shots[i]
@@ -134,10 +135,10 @@ end
 
 local Mob=Class(enemy,{
     init=function(o,s,v)
-        enemy.init(o,v.kind+1,v.hp*115.5/9300,false,false,false)
+        enemy.init(o,v.kind+1,v.hp*s.media.damageUnit,false,false,false)
         o.session,o.slot=s,v.slot
         o.a,o.b=v.radius,v.radius
-        o._original_death_effect=function() s.media.sound(32,255) end
+        o._original_death_effect=function() s.media.sound(s.media.enemyDeath,255) end
     end,
     render=function(o)
         Render(o.sprite,o.x,o.y,o.rotation,o.size,o.size)
@@ -282,7 +283,7 @@ return function(number)
         for _,row in ipairs(list) do row.spellCount=#list end
     end
     local function register(row)
-        local chapter=row.stage==7 and 'EX' or tostring(row.stage)
+        local chapter=row.stage==8 and 'EX+α' or row.stage==7 and 'EX' or tostring(row.stage)
         local band=('le%d_%d_%s'):format(number,row.stage,row.road and 'r' or row.mid and 'm' or 'b')
         if not bands[band] then
             boss.Define(band,game.title..(row.road and ' · 道中' or row.mid and ' · 中首领' or ' · 首领'),nil,nil,{0,112},nil,'img_void',game.level)
@@ -301,11 +302,12 @@ return function(number)
         -- sets it in 42fe10, Le02 at 428f4b, 4640a2 and 460937.
         row.survival=number==1 and row.stage==7 and (row.slot==18 or row.slot==19)
             or number==2 and (row.extension or row.stage==7 and (row.slot==2 or row.slot==19))
+            or number==3 and row.stage==7 and row.slot==19 -- 471889 sets state 2 on the first tick.
         local duration=row.ticks/60
         local protected=row.survival and duration or 0
         -- check_balance.py replays the common first pilot's focused full-power fire.
         -- Only the project HP unit changes. step() feeds the raw health fraction back.
-        local projectHP=row.hp*115.5/9300
+        local projectHP=row.hp*media.damageUnit
         local card=boss.card.New(row.title,protected,protected,duration,projectHP)
         row.role=card.is_sc and 'spell' or 'nonspell'
         row.chapter=chapter
@@ -316,7 +318,7 @@ return function(number)
             s.media,s.field=media,media.field(row)
             self.lenenAward=nil
             s.actor=media.boss(row,false)
-            if number==2 and row.stage==5 then s.extra=media.boss(row,true) end
+            if number==2 and row.stage==5 or number==3 and row.stage==4 then s.extra=media.boss(row,true) end
             self.lenen=s
             media.active=s
             if row.nameplate then s.banner=New(Banner,s,number) end

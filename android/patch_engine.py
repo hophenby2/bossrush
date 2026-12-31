@@ -23,6 +23,11 @@ def replace(path, before, after):
         raise RuntimeError(f'补丁上下文不匹配：{path}: {before[:80]}')
     target.write_text(text.replace(before, after), encoding='utf-8')
 
+# 三作连缘同时注册后，主菜单的科技树类会超过第 4096 号。保留固定地址，
+# 注册表用类地址作键，扩容时不能移动已经登记的对象。
+replace('frameworks/LSTG/Object/GameClass.h',
+    'MAX_CLASS_COUNT = 4096;', 'MAX_CLASS_COUNT = 8192;')
+
 # Lua对象可能在Director释放事件分发器后才析构；由ProgramState持有原分发器及监听器。
 # 监听器也需保留，避免Director清空监听器列表后留下悬空指针。
 replace('frameworks/cocos2d-x/cocos/renderer/backend/ProgramState.h',

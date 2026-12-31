@@ -16,20 +16,23 @@ ROOT = Path(__file__).resolve().parents[2]
 def continuous_tasks(game, match_pilot=False):
     # Read the imported catalogue independently of the client's route selection.
     catalog = ROOT / f"Resources/LenEn/Le{game:02}/catalog.lua"
-    dump = "for _,r in ipairs(dofile(arg[1])) do print(r.character,r.rank,r.id,tostring(r.extension)) end"
+    dump = "for _,r in ipairs(dofile(arg[1])) do print(r.character,r.rank,r.id,tostring(r.extension),r.stage) end"
     output = subprocess.check_output(
         ["luajit", "-", str(catalog)], input=dump, text=True
     )
     routes = {}
     extensions = {}
+    hidden = {}
     seen = set()
     for line in output.splitlines():
-        character, rank, card, extension = line.split()
+        character, rank, card, extension, stage = line.split()
         card = int(card)
         if card in seen:
             raise ValueError(f"Duplicate catalogue ID {card}")
         seen.add(card)
-        if extension == "true":
+        if game == 3 and stage == "8":
+            hidden.setdefault((character, rank), []).append(card)
+        elif extension == "true":
             extensions[character, rank] = card
             yield {
                 "mode": "practice",
@@ -44,7 +47,8 @@ def continuous_tasks(game, match_pilot=False):
     if not routes:
         raise ValueError(f"No routes in {catalog}")
     for (character, rank), cards in routes.items():
-        yield {
+        bonus = hidden.get((character, rank))
+        route = {
             "mode": "sequence",
             "key": f"le{game:02}_{character}_{rank}",
             "game": game,
@@ -53,9 +57,32 @@ def continuous_tasks(game, match_pilot=False):
             "steps": 96,
             "max_frames": 300000,
             "expected": cards,
-            "optional": extensions.get((character, rank)),
+            "optional": bonus or extensions.get((character, rank)),
             **({"pilot": int(character)} if match_pilot else {}),
         }
+
+        yield route
+        if bonus:
+            yield {
+                **route,
+                "chapter": "EX+α",
+                "phases": len(bonus),
+                "expected": bonus,
+                "optional": None,
+            }
+
+
+def expected_route(expected, optional, data):
+    if data.get("extension"):
+        if data["extension"] != optional or not data.get("pilot"):
+            raise ValueError("Unexpected extension")
+        return [*expected, optional]
+    if isinstance(optional, list):
+        if data.get("gateSouls") is None:
+            raise ValueError("Missing EX+α check")
+        if data["gateSouls"] >= 1000:
+            return [*expected, *optional]
+    return expected
 
 
 def check_hud(task, report):
@@ -121,10 +148,8 @@ def run(app, out, task, timeout):
             for c in data.get("cases", [])
             if c.get("ended") and c.get("tick", 0) > 0
         ]
-        if data.get("extension"):
-            if data["extension"] != optional or not data.get("pilot"):
-                raise ValueError(f"Unexpected extension at {work}")
-            expected = [*expected, optional]
+        if data.get("passed"):
+            expected = expected_route(expected, optional, data)
         if ended != expected:
             print(work.name, "expected", expected, "finished", ended, flush=True)
             return False
@@ -143,7 +168,7 @@ def main():
     parser.add_argument(
         "--mode", choices=["practice", "sequence", "war", "all"], default="all"
     )
-    parser.add_argument("--game", type=int, choices=[1, 2])
+    parser.add_argument("--game", type=int, choices=[1, 2, 3])
     parser.add_argument("--cases", nargs="+", type=int)
     parser.add_argument(
         "--full",
@@ -212,10 +237,14 @@ def main():
     print(out, flush=True)
     tasks = []
     for game in [args.game] if args.game else [1, 2]:
-        if args.pilot is not None and not 0 <= args.pilot < game + 2:
+        if args.pilot is not None and not 0 <= args.pilot < min(4, game + 2):
             parser.error("Unknown pilot")
         if args.mode in ("all", "practice"):
-            practice = [540331, 541429] if game == 1 else [550331, 550394]
+            practice = {
+                1: [540331, 541429],
+                2: [550331, 550394],
+                3: [560331, 560487, 561440],
+            }[game]
             if args.full and game == 2:
                 practice.append(550492)
             for card in args.cases or practice:
@@ -224,15 +253,23 @@ def main():
                 )
         if args.mode in ("all", "sequence"):
             counts = [8, 10, 12, 10, 12, 12 if game == 1 else 14, 23]
+            if game == 3:
+                counts = [8, 10, 12, 9, 13, 9, 23, 5]
             if args.routes:
                 tasks.extend(continuous_tasks(game, args.route_pilots))
                 continue
             phases = counts if args.full else counts[:1]
             for stage, count in enumerate(phases, 1):
-                characters = range(2 if stage == 3 and game == 1 else 1)
+                characters = range(
+                    4
+                    if stage == 4 and game == 3
+                    else 2
+                    if stage == 3 and game == 1
+                    else 1
+                )
                 for character in characters if args.pilot is None else [args.pilot]:
-                    chapter = "EX" if stage == 7 else str(stage)
-                    rank = 4 if stage == 7 else 1
+                    chapter = {7: "EX", 8: "EX+α"}.get(stage, str(stage))
+                    rank = 4 if stage >= 7 else 1
                     tasks.append(
                         {
                             "mode": "sequence",

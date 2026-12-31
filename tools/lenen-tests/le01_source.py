@@ -49,6 +49,8 @@ class Reference:
     """Only the numeric routines of this specific build. All addresses are guest addresses."""
 
     digest = DIGEST
+    stages = 7
+    table_offsets = (0x38A0, 0x174, 0x624, 0xAD4, 0xF84)
     sections = (
         (0x401000, 0x400, 0x3B516A),
         (0x7B7000, 0x3B5600, 0x9ACF6),
@@ -112,12 +114,12 @@ class Reference:
         self.call(self.assign)
         # Stop before the first DxLib file call, after all numeric tables were assigned.
         self.call(self.init, end=self.end_init)
-        for stage in range(1, 8):
+        for stage in range(1, self.stages + 1):
             for slot in range(30):
                 index = stage * 30 + slot
                 fn, hp, limit, value, effect = (
                     self.get(MANAGER + base + 4 * index)[0]
-                    for base in (0x38A0, 0x174, 0x624, 0xAD4, 0xF84)
+                    for base in self.table_offsets
                 )
                 if fn:
                     yield stage, slot, hex(fn), hp, limit, value, effect

@@ -24,19 +24,21 @@ function KeyIsDown()return false end
 local switch
 function KeyIsPressed(name)return name==(switch or 'shoot')end
 
-for game=1,2 do
+for game=1,3 do
     local media={stats={}}
+    function media.portrait(id)return game==3 and id*2 or id end
     function media.boss(row)return row.stage end
     function media.image(name,id)return name..id end
     function media.field()field={};return field end
     local story=dofile('mod/GAME/ports/lenen/story.lua')({game=game},media)
     local pages,scenes=0,0
-    for pilot=0,game+1 do
+    for pilot=0,math.min(game+1,3) do
         local scripts=dofile(('Resources/LenEn/Le%02d/story-%d.lua'):format(game,pilot))
-        for _,chapter in ipairs({1,2,3,4,5,6,7,99})do
+        for _,chapter in ipairs(game==3 and {1,2,3,4,5,6,7,8,99} or {1,2,3,4,5,6,7,99})do
             local ending=chapter==99
             local row={character=pilot,stage=ending and 6 or chapter}
             local last=ending and game or chapter==7 and 2 or 1
+            if game==3 then last=({[5]=2,[6]=0,[7]=2,[99]=2})[chapter] or 1 end
             for part=0,last do
                 local entries=assert(scripts[chapter][part])
                 assert(#entries>0)
@@ -63,7 +65,7 @@ for game=1,2 do
             end
         end
     end
-    assert(scenes==(game==1 and 51 or 72) and media.stats.dialogues==scenes)
-    assert(pages==(game==1 and 593 or 1090))
+    assert(scenes==({51,72,80})[game] and media.stats.dialogues==scenes)
+    assert(pages==({593,1090,1727})[game])
     print(game,scenes,pages)
 end

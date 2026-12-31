@@ -1,4 +1,4 @@
-"""Measure live gameplay properties at the first enemy update of each 1.20a scene.
+"""Measure live gameplay properties at the first enemy update of each supported scene.
 
 Only the stock game opens its own game data. No archive parser. The debugger
 observes the numeric enemy instances the game constructs for a test scene.
@@ -20,7 +20,7 @@ from build_mac import prepare
 from import_game import GAMES, ROOT
 
 TOOLS = Path(__file__).resolve().parent
-SCENE = {1: (0x492450, 0x492E60), 2: (0x486150, 0x486B50)}
+SCENE = {1: (0x492450, 0x492E60), 2: (0x486150, 0x486B50), 3: (0x49B180, 0x49BCE0)}
 
 
 def scenes(n):
@@ -29,6 +29,8 @@ def scenes(n):
             yield (n, stage, rank, 0)
     for route in range(2 if n == 1 else 1):
         yield (n, 7, 4, route)
+    if n == 3:
+        yield (n, 8, 4, 0)
 
 
 def fields(i):
@@ -47,7 +49,7 @@ def integers(lines):
             yield from (int(w, 16) for w in line.split(":")[-1].split())
 
 
-def decode(values, count):
+def decode(values, count, game=1):
     if len(values) != count * 23:
         raise RuntimeError(f"incomplete observation: {len(values)}, {count}")
     rows = []
@@ -60,8 +62,8 @@ def decode(values, count):
         if (
             i != idx
             or hp != maximum
-            or move >= 100
-            or not -1 <= fire < 81
+            or move >= (150 if game == 3 else 100)
+            or not -1 <= fire < (100 if game == 3 else 81)
             or tick > 100000
             or radius <= 0
         ):
@@ -156,13 +158,23 @@ def observe(root, wine, key):
                 ]
             )
             wait(r"Stopped on breakpoint 2 at 0x0*" + format(frame, "x"))
-            send(["x/2x $ecx", "x/2x $ecx+0x23c"])
+            send(["x/2x $ecx", "x/2x $ecx+0x2a4" if n == 3 else "x/2x $ecx+0x23c"])
             wait(
                 r"(?s)Stopped on breakpoint 2.*?0x[0-9a-f]+: +[0-9a-f]{8} [0-9a-f]{8}.*?0x[0-9a-f]+: +[0-9a-f]{8} [0-9a-f]{8}"
             )
             begin, end, gotrank, gotstage = list(
                 integers(out.read_text().split("Stopped on breakpoint 2")[-1])
             )
+            # 1.21a has a 250-tick introduction and no mobs in the hidden Extra.
+            if (
+                n == 3
+                and stage == 8
+                and begin == end
+                and (gotrank, gotstage) == (rank, stage)
+            ):
+                send(["quit"])
+                proc.wait(timeout=15)
+                return []
             if (
                 not 0 < end - begin <= 4 * 4096
                 or (end - begin) % 4
@@ -177,7 +189,7 @@ def observe(root, wine, key):
             values = list(
                 integers(out.read_text().split("Stopped on breakpoint 2")[-1])
             )[4:]
-            return decode(values, count)
+            return decode(values, count, n)
         finally:
             if proc.poll() is None:
                 try:

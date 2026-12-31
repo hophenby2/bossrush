@@ -111,6 +111,7 @@ local function marisa(player)
     return player=='marisa_player' or player=='Marisa'
 end
 function C.chapterAllowed(entry,chapter,player)
+    if entry.native=='lenen' and chapter=='EX+α' then return entry.difficulty=='extra' end
     if entry.native=='thasl' and (chapter=='分支' or chapter=='Last Spell') then return false end
     if entry.native=='sp' and (entry.difficulty=='carrefour' or chapter=='CF') then
         return entry.difficulty=='carrefour' and chapter=='CF'

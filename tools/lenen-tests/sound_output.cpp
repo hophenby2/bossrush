@@ -1,4 +1,4 @@
-// Offline DirectSound endpoint for the two verified 1.20a test clients.
+// Offline DirectSound endpoint for the verified 1.20a and 1.21a test clients.
 // Reuse the project's PCM writer. No streaming, music, or host sound devices.
 #include "../sp-tests/wave.cpp"
 #include <cstdarg>
@@ -20,7 +20,10 @@ struct Effect : Wave {
     HRESULT STDMETHODCALLTYPE Play(DWORD,DWORD,DWORD) override {return S_OK;}
     HRESULT STDMETHODCALLTYPE Unlock(void*,DWORD len,void*,DWORD) override {
         note("effect %u %lu %u %lu %u %zu\n",id,len,fmt.nChannels,fmt.nSamplesPerSec,fmt.wBitsPerSample,pcm.size());
-        if(id>=5 && id<164 && len==pcm.size() && fmt.nAvgBytesPerSec && len<fmt.nAvgBytesPerSec*20 && fmt.wFormatTag==WAVE_FORMAT_PCM){
+        char game[2]={};
+        GetEnvironmentVariableA("BR_LE_OUTPUT",game,sizeof(game));
+        unsigned end=game[0]=='3'?179:164; // three copies of 58 or 53 short SEs
+        if(id>=5 && id<end && len==pcm.size() && fmt.nAvgBytesPerSec && len<fmt.nAvgBytesPerSec*20 && fmt.wFormatTag==WAVE_FORMAT_PCM){
             char name[64];std::snprintf(name,sizeof(name),"out/effect%u.pcm",id);
             if(auto* f=std::fopen(name,"wb")) {
                 std::fwrite(pcm.data(),1,pcm.size(),f);
@@ -60,7 +63,7 @@ struct Factory : Ref<IClassFactory> {
 extern "C" HRESULT WINAPI DllGetClassObject(REFCLSID cls, REFIID iid, LPVOID* out) {
     note("device %lx %lx\n",cls.Data1,iid.Data1);
     char mode[8]={};
-    if(!out||GetEnvironmentVariableA("BR_LE_OUTPUT",mode,sizeof(mode))!=1||mode[0]!='1'
+    if(!out||GetEnvironmentVariableA("BR_LE_OUTPUT",mode,sizeof(mode))!=1||(mode[0]!='1'&&mode[0]!='3')
         ||(cls!=CLSID_DirectSound && cls!=CLSID_DirectSound8)||iid!=IID_IClassFactory)
         return CLASS_E_CLASSNOTAVAILABLE;
     *out=static_cast<IClassFactory*>(new Factory);
